@@ -1,0 +1,90 @@
+import { useMemo, useState } from 'react'
+import { ScrollView, Text, View } from 'react-native'
+import { EmptyState, ScreenToolbar, useKitTheme } from '@dominevo/viewer-kit'
+import { RATING, type Rating } from '../shared/fsrs.js'
+import { dueWordIds, reviewWord } from '../shared/progress.js'
+import { wordIndex } from './model/level-flow.js'
+import { localUtcOffsetMin, usePractice } from './practice.js'
+import { ActionButton, Bar, Note } from './ui.js'
+import { useAppT } from './use-t.js'
+
+/** Review: the words that are due, one card at a time, rated Again / Hard / Good / Easy (FSRS schedules the next one). */
+export function ReviewSection(): React.JSX.Element {
+  const t = useAppT()
+  const { colors, spacing, typography } = useKitTheme()
+  const { ready, modules, pair, progress, update } = usePractice()
+  const words = useMemo(() => wordIndex(modules.filter((m) => `${m.from}-${m.to}` === pair)), [modules, pair])
+  // The session's queue is taken once, when it starts: rating a card moves its due date, and the queue must not shift under the learner.
+  const [queue, setQueue] = useState<readonly string[] | null>(null)
+  const [position, setPosition] = useState(0)
+  const [revealed, setRevealed] = useState(false)
+
+  if (!ready) return <EmptyState icon="layers" title={t('common.loading')} />
+  if (progress === null || pair === null) return <EmptyState icon="layers" title={t('review.noneTitle')} body={t('review.noneBody')} />
+
+  const due = dueWordIds(progress, new Date()).filter((id) => words.has(id))
+  const start = (): void => {
+    setQueue(due)
+    setPosition(0)
+    setRevealed(false)
+  }
+
+  if (queue === null) {
+    return (
+      <View style={{ flex: 1 }}>
+        <ScreenToolbar title={t('review.title')} />
+        {due.length === 0 ? (
+          <EmptyState icon="check" title={t('review.caughtUpTitle')} body={t('review.caughtUpBody')} />
+        ) : (
+          <EmptyState icon="layers" title={t('review.dueTitle', { n: due.length })} body={t('review.dueBody')} action={{ label: t('review.start'), onPress: start }} />
+        )}
+      </View>
+    )
+  }
+
+  const id = queue[position]
+  const word = id === undefined ? undefined : words.get(id)
+  if (id === undefined || word === undefined) {
+    return <EmptyState icon="check" title={t('review.doneTitle')} body={t('review.doneBody', { n: queue.length })} action={{ label: t('common.continue'), onPress: () => setQueue(null) }} />
+  }
+
+  const rate = (rating: Rating): void => {
+    update((p, now) => reviewWord(p, id, rating, now, localUtcOffsetMin()))
+    setPosition(position + 1)
+    setRevealed(false)
+  }
+
+  return (
+    <View style={{ flex: 1 }}>
+      <ScreenToolbar title={t('review.title')} subtitle={t('player.progress', { n: position + 1, total: queue.length })} onBack={() => setQueue(null)} />
+      <ScrollView contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
+        <Bar fraction={position / queue.length} />
+        <Text style={{ color: colors.foreground, fontSize: typography.size.lg + 12, fontWeight: typography.weight.bold, textAlign: 'center', paddingTop: spacing['3xl'] }}>{word.term}</Text>
+        {revealed ? (
+          <View style={{ gap: spacing.md }}>
+            <Text style={{ color: colors.foreground, fontSize: typography.size.lg + 4, textAlign: 'center' }}>{word.meaning}</Text>
+            {word.example === undefined ? null : <Note>{word.example}</Note>}
+          </View>
+        ) : null}
+      </ScrollView>
+      <View style={{ padding: spacing.xl, gap: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.backgroundElevated }}>
+        {revealed ? (
+          <View style={{ flexDirection: 'row', gap: spacing.md }}>
+            {([
+              ['again', RATING.again],
+              ['hard', RATING.hard],
+              ['good', RATING.good],
+              ['easy', RATING.easy],
+            ] as const).map(([name, rating]) => (
+              <View key={name} style={{ flex: 1 }}>
+                <ActionButton label={t(`review.${name}`)} tone={name === 'good' ? 'primary' : 'neutral'} onPress={() => rate(rating)} />
+              </View>
+            ))}
+          </View>
+        ) : (
+          <ActionButton label={t('review.show')} onPress={() => setRevealed(true)} />
+        )}
+      </View>
+    </View>
+  )
+}

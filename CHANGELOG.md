@@ -1,0 +1,14 @@
+# Changelog
+
+## [Unreleased]
+
+### Added
+
+- First version: a native app in the viewer for learning a language. Four tabs (Learn, Review, Downloads, More) and a Settings entry for the daily reminder, in English and Italian (planning#1396)
+- Lesson modules per language pair and level, written ahead of time and served by the hub. Each is downloaded to the phone, shows its size before the download and works offline. This version ships English to Italian, A1 and A2, two units each
+- Exercises: choose, fill in, translate (forgiving of case, accents and punctuation), put the words in order, listening and pronunciation. Listening shows the sentence and pronunciation is self-assessed, because the viewer has no audio or speech module yet
+- A placement test and levels A1 to C2: the level moves up when every lesson of the current level is done at 70% or more
+- Spaced repetition (FSRS) for the words of finished lessons, rated Again, Hard, Good or Easy
+- Progress is kept on the phone first and on the hub per person, merged when the phone reconnects (best score per lesson, latest review per word, better streak)
+- A daily reminder at a time and on the days you pick, skipped on a day you already practised, sent as a hub notification event (`language-practice/reminder`)
+- An optional extra lesson written by the hub's language model, off with its reason when the hub has none

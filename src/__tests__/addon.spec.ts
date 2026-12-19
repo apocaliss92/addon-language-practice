@@ -1,0 +1,72 @@
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { AppDeclarationSchema } from '@dominevo/types'
+import { describe, expect, it } from 'vitest'
+import { z } from 'zod'
+import { APP_ID, buildApp, PLUGIN_HOST_API } from '../app-source.js'
+import { LANGUAGE_PRACTICE_EVENTS } from '../language-practice.addon.js'
+import { PLUGIN_NATIVE_ASSET, PLUGIN_WEB_ASSET, readPluginVersion } from '../plugin-version.js'
+
+const ManifestShape = z.object({
+  version: z.string(),
+  keywords: z.array(z.string()),
+  dominevo: z.object({ addons: z.array(z.object({ id: z.string(), capabilities: z.array(z.object({ name: z.string() })) })) }),
+})
+const manifest = ManifestShape.parse(JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')))
+
+function packageDirWithBundles(built: boolean, native = 'native v1'): string {
+  const dir = mkdtempSync(join(tmpdir(), 'language-practice-pkg-'))
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'x', version: '1.2.3' }))
+  if (built) {
+    mkdirSync(join(dir, 'dist', 'rn-app'), { recursive: true })
+    writeFileSync(join(dir, PLUGIN_NATIVE_ASSET), native)
+    writeFileSync(join(dir, PLUGIN_WEB_ASSET), 'web v1')
+  }
+  return dir
+}
+
+describe('manifest', () => {
+  it('declares the one addon, its app-source capability, and the keyword discovery uses', () => {
+    expect(manifest.dominevo.addons.map((a) => [a.id, a.capabilities.map((c) => c.name)])).toEqual([[APP_ID, ['app-source']]])
+    expect(manifest.keywords).toContain('dominevo-addon')
+  })
+})
+
+describe('app declaration', () => {
+  it('is a valid rn-plugin entry for the host API the bundle needs, pointing at the two built bundles', () => {
+    const [app] = buildApp('1.2.3+abc')
+    expect(AppDeclarationSchema.parse(app)).toMatchObject({
+      id: APP_ID,
+      entry: { kind: 'rn-plugin', native: PLUGIN_NATIVE_ASSET, web: PLUGIN_WEB_ASSET, hostApi: PLUGIN_HOST_API, version: '1.2.3+abc' },
+    })
+  })
+
+  it('declares no app until the bundles are built', () => {
+    expect(buildApp(null)).toEqual([])
+    const dir = packageDirWithBundles(false)
+    try {
+      expect(readPluginVersion(dir)).toBeNull()
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('changes the cache key when a bundle is rebuilt under the same package version', () => {
+    const a = packageDirWithBundles(true, 'native v1')
+    const b = packageDirWithBundles(true, 'native v2')
+    try {
+      expect(readPluginVersion(a)).toMatch(/^1\.2\.3\+[0-9a-f]{12}$/)
+      expect(readPluginVersion(b)).not.toBe(readPluginVersion(a))
+    } finally {
+      rmSync(a, { recursive: true, force: true })
+      rmSync(b, { recursive: true, force: true })
+    }
+  })
+})
+
+describe('events', () => {
+  it('declares the reminder under the addon id, so a notification rule can be written on it', () => {
+    expect(LANGUAGE_PRACTICE_EVENTS.reminder.declaration.label.key).toBe('language-practice:events.reminder')
+  })
+})
