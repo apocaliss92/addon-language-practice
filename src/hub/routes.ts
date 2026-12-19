@@ -1,0 +1,110 @@
+/**
+ * The addon's HTTP routes, served below `/addon/language-practice/backend/` behind the hub's own
+ * login. The module bytes travel here as plain HTTP bodies (never a field of a cap call); the
+ * hub puts the authenticated user's id in a header the client cannot forge, and every per-user
+ * route trusts only that.
+ */
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import { CALLER_USER_ID_HEADER, type DataPlaneHandler } from '@dominevo/types'
+import { z } from 'zod'
+import { LanguageSchema, LevelSchema, TopicSchema } from '../shared/content-schema.js'
+import { ProgressSchema, type Progress } from '../shared/progress.js'
+import type { ExtraLessonRequest } from './extra-lesson.js'
+import type { Exercise } from '../shared/content-schema.js'
+
+/** Where the built content lives; a path is `catalog.json`, `modules/<id>.json` or `placement/<id>.json`. */
+export interface ContentSource {
+  read(path: string): Buffer | null
+}
+
+export type ExtraLessonResult =
+  | { readonly ok: true; readonly exercises: readonly Exercise[] }
+  | { readonly ok: false; readonly reason: 'no-model' | 'failed' | 'unreadable' | 'empty' }
+
+export interface RouteDeps {
+  readonly content: ContentSource
+  readonly store: {
+    get(userId: string, pair: string): Promise<Progress | null>
+    save(userId: string, progress: Progress): Promise<Progress>
+  }
+  readonly extra: { run(request: ExtraLessonRequest): Promise<ExtraLessonResult> }
+}
+
+const MAX_BODY_BYTES = 512 * 1024
+const ID = /^[a-z0-9][a-z0-9-]*$/
+
+const ExtraRequestSchema = z.object({ from: LanguageSchema, to: LanguageSchema, level: LevelSchema, topic: TopicSchema })
+
+function send(res: ServerResponse, status: number, body: string | Buffer, cache = 'no-store'): void {
+  const bytes = typeof body === 'string' ? Buffer.from(body, 'utf8') : body
+  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'content-length': bytes.length, 'cache-control': cache })
+  res.end(bytes)
+}
+
+const sendJson = (res: ServerResponse, status: number, value: unknown): void => send(res, status, JSON.stringify(value))
+
+function callerId(req: IncomingMessage): string | null {
+  const raw = req.headers[CALLER_USER_ID_HEADER]
+  const value = Array.isArray(raw) ? raw[0] : raw
+  return value === undefined || value === '' ? null : value
+}
+
+async function readJson(req: IncomingMessage): Promise<unknown> {
+  const chunks: Buffer[] = []
+  let size = 0
+  for await (const chunk of req) {
+    const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk))
+    size += buffer.length
+    if (size > MAX_BODY_BYTES) throw new Error('body too large')
+    chunks.push(buffer)
+  }
+  return JSON.parse(Buffer.concat(chunks).toString('utf8'))
+}
+
+function contentPath(segments: readonly string[]): string | null {
+  const [head, id, extra] = segments
+  if (head === 'catalog' && id === undefined) return 'catalog.json'
+  if ((head === 'modules' || head === 'placement') && id !== undefined && extra === undefined && ID.test(id)) {
+    return `${head}/${id}.json`
+  }
+  return null
+}
+
+export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
+  return async (req, res) => {
+    const url = new URL(req.url ?? '/', 'http://hub')
+    const segments = url.pathname.split('/').filter((s) => s !== '')
+    const head = segments[0]
+    try {
+      if (req.method === 'GET' && (head === 'catalog' || head === 'modules' || head === 'placement')) {
+        const path = contentPath(segments)
+        const bytes = path === null ? null : deps.content.read(path)
+        if (bytes === null) return sendJson(res, 404, { error: 'not-found' })
+        return send(res, 200, bytes)
+      }
+      if (head === 'progress' || head === 'extra-lesson') {
+        const userId = callerId(req)
+        if (userId === null) return sendJson(res, 401, { error: 'unauthenticated' })
+        if (head === 'progress' && req.method === 'GET') {
+          const pair = url.searchParams.get('pair')
+          if (pair === null) return sendJson(res, 400, { error: 'pair required' })
+          return sendJson(res, 200, { progress: await deps.store.get(userId, pair) })
+        }
+        if (head === 'progress' && req.method === 'PUT') {
+          const parsed = ProgressSchema.safeParse(await readJson(req))
+          if (!parsed.success) return sendJson(res, 400, { error: 'invalid progress' })
+          return sendJson(res, 200, { progress: await deps.store.save(userId, parsed.data) })
+        }
+        if (head === 'extra-lesson' && req.method === 'POST') {
+          const parsed = ExtraRequestSchema.safeParse(await readJson(req))
+          if (!parsed.success) return sendJson(res, 400, { error: 'invalid request' })
+          return sendJson(res, 200, await deps.extra.run(parsed.data))
+        }
+      }
+      return sendJson(res, 404, { error: 'not-found' })
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      return sendJson(res, message === 'body too large' ? 413 : 400, { error: message })
+    }
+  }
+}

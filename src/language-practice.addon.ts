@@ -1,0 +1,123 @@
+/**
+ * Language Practice: an addon that ships a React Native app into the viewer shell.
+ *
+ * - `app-source` declares the app (`src/app-source.ts`).
+ * - `ctx.dataPlane.serve` hosts the routes (`src/hub/routes.ts`): the content modules the app
+ *   downloads, the per-user progress, and the optional AI extra lesson.
+ * - Progress lives in this addon's own collection of the settings store (`src/hub/progress-store.ts`).
+ * - A minute tick raises `language-practice/reminder` events for learners whose reminder is due; the
+ *   notification center delivers them.
+ */
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { BaseAddon, appSourceCapability, defineAddonEvents, emitAddonEvent, type ProviderRegistration } from '@dominevo/types/addon'
+import type { IAppSourceProvider } from '@dominevo/types'
+import { z } from 'zod'
+import { buildApp } from './app-source.js'
+import { buildExtraLessonPrompt, extraLessonFailure, parseExtraLesson } from './hub/extra-lesson.js'
+import { ProgressStore, settingsStoreDoor } from './hub/progress-store.js'
+import { REMINDER_TICK_MS, runReminderTick } from './hub/reminders.js'
+import { languageRoutes, type ExtraLessonResult } from './hub/routes.js'
+import { readPluginVersion } from './plugin-version.js'
+
+/** URL namespace of the routes: `/addon/language-practice/backend/*`. */
+export const BACKEND_PREFIX = 'backend'
+
+/** The package root (`dist/..`). The build is ESM, where `__dirname` does not exist. */
+const PACKAGE_DIR = fileURLToPath(new URL('..', import.meta.url))
+const CONTENT_DIR = join(PACKAGE_DIR, 'dist', 'content')
+const CONTENT_PATH = /^(catalog|modules\/[a-z0-9-]+|placement\/[a-z0-9-]+)\.json$/
+
+const ReminderPayload = z.object({ userId: z.string(), dueCount: z.number().int(), title: z.string(), body: z.string() })
+
+/** The event kinds the addon tells the hub about (`language-practice/reminder`), so a notification rule can be written on them. */
+export const LANGUAGE_PRACTICE_EVENTS = defineAddonEvents({
+  reminder: {
+    label: { key: 'language-practice:events.reminder', en: 'Practice reminder' },
+    description: {
+      key: 'language-practice:events.reminder.hint',
+      en: 'A learner picked a time to practise and has not practised today. Carries how many words are due for review.',
+    },
+    group: 'addons',
+    payload: ReminderPayload,
+    snoozeKey: 'userId',
+  },
+})
+
+export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
+  protected override readonly eventKinds = LANGUAGE_PRACTICE_EVENTS
+  private timer: ReturnType<typeof setInterval> | null = null
+
+  constructor() {
+    // Without `super({})` the addon dies at start while the hub still lists it as running.
+    super({})
+  }
+
+  protected async onInitialize(): Promise<ProviderRegistration[]> {
+    const { ctx } = this
+    if (readPluginVersion(PACKAGE_DIR) === null) {
+      ctx.logger.warn('the app bundles are not built (run `npm run build`): no app is declared')
+    }
+    const apps: IAppSourceProvider = { listApps: async () => buildApp(readPluginVersion(PACKAGE_DIR)) }
+
+    const store = new ProgressStore(settingsStoreDoor(ctx.api.settingsStore))
+    await store.init()
+
+    await ctx.dataPlane?.serve({
+      prefix: BACKEND_PREFIX,
+      access: 'authenticated',
+      handler: languageRoutes({
+        content: {
+          read: (path) => {
+            if (!CONTENT_PATH.test(path)) return null
+            try {
+              return readFileSync(join(CONTENT_DIR, path))
+            } catch {
+              return null
+            }
+          },
+        },
+        store,
+        extra: { run: (request) => this.runExtraLesson(request) },
+      }),
+    })
+
+    this.timer = setInterval(() => {
+      void runReminderTick(
+        store,
+        {
+          remind: (userId, dueCount) =>
+            emitAddonEvent(ctx.eventBus, LANGUAGE_PRACTICE_EVENTS.reminder, {
+              userId,
+              dueCount,
+              title: 'Time to practise',
+              body: dueCount > 0 ? `${dueCount} words are due for review` : 'A short lesson keeps your streak going',
+            }),
+        },
+        new Date(),
+        (userId, error) => ctx.logger.warn('reminder not sent; will retry on the next tick', { meta: { userId, error: String(error) } }),
+      )
+    }, REMINDER_TICK_MS)
+
+    ctx.logger.info('Language Practice addon initialized')
+    return [{ capability: appSourceCapability, provider: apps }]
+  }
+
+  protected override async onShutdown(): Promise<void> {
+    if (this.timer !== null) clearInterval(this.timer)
+    this.timer = null
+  }
+
+  private async runExtraLesson(request: Parameters<typeof buildExtraLessonPrompt>[0]): Promise<ExtraLessonResult> {
+    const { system, prompt } = buildExtraLessonPrompt(request)
+    const result = await this.ctx.api.llm.generate.mutate({ consumer: 'language-practice', system, prompt, maxTokens: 1500 })
+    if (!result.ok) {
+      this.ctx.logger.warn('extra lesson not generated', { meta: { code: result.code } })
+      return { ok: false, reason: extraLessonFailure(result.code) }
+    }
+    return parseExtraLesson(result.text, `x${Date.now().toString(36)}`)
+  }
+}
+
+export default LanguagePracticeAddon

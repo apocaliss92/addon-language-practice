@@ -36,7 +36,7 @@ export function settingsStoreDoor(client: SettingsStoreClient): StoreDoor {
       await client.declareCollection.mutate({ ...declaration })
     },
     query: async (collection, where) =>
-      (await client.query.query({ collection, ...(where ? { filter: { where } } : {}) })).map((record) => ({ ...record.data })),
+      (await client.query.query({ collection, ...(where ? { filter: { where } } : {}) })).map((record: { readonly data: Record<string, unknown> }) => ({ ...record.data })),
     upsert: async (collection, conflict, rows) => {
       await client.upsertMany.mutate({ collection, conflict: [...conflict], records: rows.map((data) => ({ data })) })
     },
