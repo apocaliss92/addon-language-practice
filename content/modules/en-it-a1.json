@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "en-it-a1",
+  "from": "en",
+  "to": "it",
+  "level": "A1",
+  "title": "Italian A1: first words",
+  "version": "1.0.0",
+  "source": "authored",
+  "units": [
+    {
+      "id": "a1-u1",
+      "title": "Meeting people",
+      "lessons": [
+        {
+          "id": "a1-u1-l1",
+          "title": "Greetings",
+          "skill": "speaking",
+          "topic": "personal",
+          "grammar": "essere: io sono",
+          "words": [
+            { "id": "a1-ciao", "term": "ciao", "meaning": "hi, bye", "example": "Ciao, sono Anna." },
+            { "id": "a1-buongiorno", "term": "buongiorno", "meaning": "good morning", "example": "Buongiorno, come stai?" },
+            { "id": "a1-piacere", "term": "piacere", "meaning": "nice to meet you", "example": "Piacere di conoscerti." },
+            { "id": "a1-felice", "term": "felice", "meaning": "happy", "example": "Sono felice." }
+          ],
+          "exercises": [
+            { "id": "a1-l1-e1", "type": "choice", "prompt": "How do you say \"good morning\"?", "options": ["buongiorno", "buonanotte", "arrivederci"], "answer": 0 },
+            { "id": "a1-l1-e2", "type": "fill", "prompt": "Io ___ Anna.", "answers": ["sono"] },
+            { "id": "a1-l1-e3", "type": "translate", "prompt": "Nice to meet you", "answers": ["piacere", "piacere di conoscerti", "molto piacere"] },
+            { "id": "a1-l1-e4", "type": "reorder", "prompt": "I am happy", "words": ["felice", "sono", "io"], "answer": ["io", "sono", "felice"] },
+            { "id": "a1-l1-e5", "type": "listening", "spoken": "Buongiorno, come stai?", "answers": ["buongiorno come stai"] },
+            { "id": "a1-l1-e6", "type": "pronunciation", "phrase": "Piacere di conoscerti", "meaning": "Nice to meet you" }
+          ]
+        },
+        {
+          "id": "a1-u1-l2",
+          "title": "Numbers and age",
+          "skill": "listening",
+          "topic": "personal",
+          "grammar": "avere: io ho",
+          "words": [
+            { "id": "a1-uno", "term": "uno", "meaning": "one" },
+            { "id": "a1-due", "term": "due", "meaning": "two" },
+            { "id": "a1-tre", "term": "tre", "meaning": "three" },
+            { "id": "a1-anni", "term": "anni", "meaning": "years", "example": "Ho venti anni." }
+          ],
+          "exercises": [
+            { "id": "a1-l2-e1", "type": "choice", "prompt": "Which one is \"three\"?", "options": ["due", "tre", "quattro"], "answer": 1 },
+            { "id": "a1-l2-e2", "type": "fill", "prompt": "Io ___ venti anni.", "answers": ["ho"] },
+            { "id": "a1-l2-e3", "type": "translate", "prompt": "I am twenty years old", "answers": ["io ho venti anni", "ho venti anni"] },
+            { "id": "a1-l2-e4", "type": "reorder", "prompt": "I am twenty years old", "words": ["anni", "venti", "io", "ho"], "answer": ["io", "ho", "venti", "anni"] },
+            { "id": "a1-l2-e5", "type": "listening", "spoken": "Ho venticinque anni", "answers": ["ho venticinque anni", "ho 25 anni"] },
+            { "id": "a1-l2-e6", "type": "pronunciation", "phrase": "Ho venti anni", "meaning": "I am twenty years old" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1-u2",
+      "title": "At the cafe",
+      "lessons": [
+        {
+          "id": "a1-u2-l1",
+          "title": "Ordering a coffee",
+          "skill": "reading",
+          "topic": "public",
+          "grammar": "vorrei + un/una",
+          "words": [
+            { "id": "a1-caffe", "term": "caffè", "meaning": "coffee", "example": "Vorrei un caffè." },
+            { "id": "a1-acqua", "term": "acqua", "meaning": "water", "example": "Vorrei un'acqua, per favore." },
+            { "id": "a1-vorrei", "term": "vorrei", "meaning": "I would like" },
+            { "id": "a1-conto", "term": "il conto", "meaning": "the bill", "example": "Il conto, per favore." }
+          ],
+          "exercises": [
+            { "id": "a1-l3-e1", "type": "choice", "prompt": "Which one means \"the bill\"?", "options": ["il conto", "il tavolo", "il menù"], "answer": 0 },
+            { "id": "a1-l3-e2", "type": "fill", "prompt": "Vorrei ___ caffè, per favore.", "answers": ["un"] },
+            { "id": "a1-l3-e3", "type": "translate", "prompt": "I would like a water, please", "answers": ["vorrei un'acqua, per favore", "vorrei acqua per favore"] },
+            { "id": "a1-l3-e4", "type": "reorder", "prompt": "The bill, please", "words": ["per", "il", "favore", "conto"], "answer": ["il", "conto", "per", "favore"] },
+            { "id": "a1-l3-e5", "type": "listening", "spoken": "Un caffè, per favore", "answers": ["un caffè, per favore"] },
+            { "id": "a1-l3-e6", "type": "pronunciation", "phrase": "Vorrei un caffè", "meaning": "I would like a coffee" }
+          ]
+        }
+      ]
+    }
+  ]
+}
