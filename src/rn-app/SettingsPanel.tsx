@@ -1,5 +1,5 @@
 import { ScrollView, View } from 'react-native'
-import { EmptyState, ScreenToolbar, SelectRow, Section, ToggleRow, useKitTheme } from '@dominevo/viewer-kit'
+import { EmptyState, ScreenToolbar, SelectRow, Section, ToggleRow, useKitLanguage, useKitTheme } from '@dominevo/viewer-kit'
 import { setReminder } from '../shared/progress.js'
 import { reminderTimes } from './model/stored.js'
 import { localUtcOffsetMin, usePractice } from './practice.js'
@@ -16,13 +16,14 @@ const WEEK = [1, 2, 3, 4, 5, 6, 0] as const
 export function SettingsPanel(): React.JSX.Element {
   const t = useAppT()
   const { spacing } = useKitTheme()
+  const { resolved: locale } = useKitLanguage()
   const { ready, progress, update } = usePractice()
   if (!ready) return <EmptyState icon="bell" title={t('common.loading')} />
   if (progress === null) return <EmptyState icon="bell" title={t('settings.noPairTitle')} body={t('settings.noPairBody')} />
   const reminder = progress.reminder
 
   const change = (patch: Partial<typeof reminder>): void =>
-    update((p, now) => setReminder(p, { ...p.reminder, ...patch, utcOffsetMin: localUtcOffsetMin() }, now))
+    update((p, now) => setReminder(p, { ...p.reminder, ...patch, utcOffsetMin: localUtcOffsetMin(), locale }, now))
 
   return (
     <View style={{ flex: 1 }}>

@@ -9,28 +9,38 @@ type Row = Record<string, unknown>
 function memoryDoor(): StoreDoor & { readonly rows: Row[]; readonly declared: string[] } {
   const rows: Row[] = []
   const declared: string[] = []
+  // A row belongs to the collection it was written to; a row pushed by hand is a progress row.
+  const owner = new WeakMap<Row, string>()
+  const own = (row: Row): string => owner.get(row) ?? 'language-practice:progress'
   return {
     rows,
     declared,
     declare: async (declaration) => {
       declared.push(declaration.collection)
     },
-    query: async (_collection, where) =>
-      rows.filter((row) => Object.entries(where ?? {}).every(([key, value]) => row[key] === value)).map((row) => ({ ...row })),
-    upsert: async (_collection, conflict, batch) => {
+    query: async (collection, where) =>
+      rows
+        .filter((row) => own(row) === collection && Object.entries(where ?? {}).every(([key, value]) => row[key] === value))
+        .map((row) => ({ ...row })),
+    upsert: async (collection, conflict, batch) => {
       for (const incoming of batch) {
-        const at = rows.findIndex((row) => conflict.every((key) => row[key] === incoming[key]))
-        if (at === -1) rows.push({ ...incoming })
-        else rows[at] = { ...incoming }
+        const at = rows.findIndex((row) => own(row) === collection && conflict.every((key) => row[key] === incoming[key]))
+        const next = { ...incoming }
+        owner.set(next, collection)
+        if (at === -1) rows.push(next)
+        else rows[at] = next
       }
     },
-    deleteWhere: async (_collection, where) => {
-      const before = rows.length
+    deleteWhere: async (collection, where) => {
+      let removed = 0
       for (let i = rows.length - 1; i >= 0; i--) {
         const row = rows[i]
-        if (row !== undefined && Object.entries(where).every(([key, value]) => row[key] === value)) rows.splice(i, 1)
+        if (row !== undefined && own(row) === collection && Object.entries(where).every(([key, value]) => row[key] === value)) {
+          rows.splice(i, 1)
+          removed++
+        }
       }
-      return before - rows.length
+      return removed
     },
   }
 }
@@ -41,7 +51,7 @@ describe('ProgressStore', () => {
   it('declares its collection under the addon name', async () => {
     const door = memoryDoor()
     await new ProgressStore(door).init()
-    expect(door.declared).toEqual(['language-practice:progress'])
+    expect(door.declared).toEqual(['language-practice:progress', 'language-practice:reminded'])
   })
 
   it('returns null for a user with no progress, and what was saved for one that has', async () => {
@@ -79,17 +89,40 @@ describe('ProgressStore', () => {
     const before = await store.reminderCandidates()
     expect(before.map((c) => c.userId)).toEqual(['on'])
     expect(before[0]?.lastReminderDay).toBeNull()
-    await store.markReminded('on', 'en-it', '2026-03-10')
+    await store.markReminded('on', '2026-03-10')
     expect((await store.reminderCandidates())[0]?.lastReminderDay).toBe('2026-03-10')
   })
 
-  it('a later save keeps the day a reminder was sent', async () => {
-    const store = new ProgressStore(memoryDoor())
+  it('a later save keeps the day a reminder was sent, and marking a day never rewrites the progress row', async () => {
+    const door = memoryDoor()
+    const store = new ProgressStore(door)
     await store.init()
     await store.save('on', setReminder(emptyProgress('en-it', NOW), { ...DEFAULT_REMINDER, enabled: true }, NOW))
-    await store.markReminded('on', 'en-it', '2026-03-10')
+    const progressRow = JSON.stringify(door.rows.filter((r) => r['pair'] === 'en-it'))
+    await store.markReminded('on', '2026-03-10')
+    expect(JSON.stringify(door.rows.filter((r) => r['pair'] === 'en-it'))).toBe(progressRow)
     await store.save('on', completeLesson(emptyProgress('en-it', NOW), 'l1', 1, NOW, 0))
     expect((await store.reminderCandidates())[0]?.lastReminderDay).toBe('2026-03-10')
+  })
+
+  it('one day per learner: every pair of the learner shows it', async () => {
+    const store = new ProgressStore(memoryDoor())
+    await store.init()
+    const on = { ...DEFAULT_REMINDER, enabled: true }
+    await store.save('u', setReminder(emptyProgress('en-it', NOW), on, NOW))
+    await store.save('u', setReminder(emptyProgress('de-it', NOW), on, NOW))
+    await store.markReminded('u', '2026-03-10')
+    expect((await store.reminderCandidates()).map((c) => c.lastReminderDay)).toEqual(['2026-03-10', '2026-03-10'])
+  })
+
+  it('deleting a user also forgets the day', async () => {
+    const door = memoryDoor()
+    const store = new ProgressStore(door)
+    await store.init()
+    await store.save('u', setReminder(emptyProgress('en-it', NOW), { ...DEFAULT_REMINDER, enabled: true }, NOW))
+    await store.markReminded('u', '2026-03-10')
+    await store.deleteUser('u')
+    expect(door.rows).toEqual([])
   })
 
   it('deletes everything a user has', async () => {
@@ -107,7 +140,7 @@ describe('ProgressStore', () => {
     const door = memoryDoor()
     const store = new ProgressStore(door)
     await store.init()
-    door.rows.push({ userId: 'u1', pair: 'en-it', state: { level: 'Z9' }, reminderEnabled: false, lastReminderDay: null, updatedAt: 'x' })
+    door.rows.push({ userId: 'u1', pair: 'en-it', state: { level: 'Z9' }, reminderEnabled: false, updatedAt: 'x' })
     expect(await store.get('u1', 'en-it')).toBeNull()
   })
 })

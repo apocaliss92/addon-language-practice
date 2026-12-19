@@ -9,7 +9,8 @@ import type { ReminderCandidate } from './progress-store.js'
 
 export interface ReminderSource {
   reminderCandidates(): Promise<readonly ReminderCandidate[]>
-  markReminded(userId: string, pair: string, day: string): Promise<void>
+  /** Records the local day a learner was reminded: one day per learner, whatever the pair. */
+  markReminded(userId: string, day: string): Promise<void>
 }
 
 export interface ReminderSink {
@@ -19,8 +20,10 @@ export interface ReminderSink {
 export const REMINDER_TICK_MS = 60_000
 
 /**
- * Runs one pass. A failure for one learner is thrown away from the others and the day is NOT
- * recorded for it, so the next tick tries again.
+ * Runs one pass. A learner gets at most ONE reminder per local day, however many language pairs they
+ * study: it is raised for the first pair whose picked time has passed, and it counts the words due in
+ * all of their pairs. A learner who practised any pair today is left alone. A failure for one learner
+ * is thrown away from the others and the day is NOT recorded for it, so the next tick tries again.
  */
 export async function runReminderTick(
   source: ReminderSource,
@@ -28,12 +31,18 @@ export async function runReminderTick(
   now: Date,
   onError: (userId: string, error: unknown) => void = () => undefined,
 ): Promise<void> {
+  const byUser = new Map<string, ReminderCandidate[]>()
   for (const candidate of await source.reminderCandidates()) {
-    const { userId, progress, lastReminderDay } = candidate
-    if (!shouldRemind(now, progress, lastReminderDay)) continue
+    byUser.set(candidate.userId, [...(byUser.get(candidate.userId) ?? []), candidate])
+  }
+  for (const [userId, candidates] of byUser) {
+    const last = candidates.map((c) => c.lastReminderDay).filter((d): d is string => d !== null).sort().at(-1) ?? null
+    const practisedToday = candidates.some((c) => c.progress.streak.lastDay === dayKey(now, c.progress.reminder.utcOffsetMin))
+    const due = practisedToday ? undefined : candidates.find((c) => shouldRemind(now, c.progress, last))
+    if (due === undefined) continue
     try {
-      sink.remind(userId, dueCount(progress, now), progress)
-      await source.markReminded(userId, progress.pair, dayKey(now, progress.reminder.utcOffsetMin))
+      sink.remind(userId, candidates.reduce((sum, c) => sum + dueCount(c.progress, now), 0), due.progress)
+      await source.markReminded(userId, dayKey(now, due.progress.reminder.utcOffsetMin))
     } catch (error) {
       // Left unrecorded on purpose: the next tick retries this learner. The caller logs it.
       onError(userId, error)

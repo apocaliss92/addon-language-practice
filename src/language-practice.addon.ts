@@ -8,6 +8,7 @@
  * - A minute tick raises `language-practice/reminder` events for learners whose reminder is due; the
  *   notification center delivers them.
  */
+import { makeReminderSink } from './hub/reminder-text.js'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -80,6 +81,7 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
         },
         store,
         extra: { run: (request) => this.runExtraLesson(request) },
+        log: (message) => ctx.logger.error(message),
       }),
     })
 
@@ -87,13 +89,7 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
       void runReminderTick(
         store,
         {
-          remind: (userId, dueCount) =>
-            emitAddonEvent(ctx.eventBus, LANGUAGE_PRACTICE_EVENTS.reminder, {
-              userId,
-              dueCount,
-              title: 'Time to practise',
-              body: dueCount > 0 ? `${dueCount} words are due for review` : 'A short lesson keeps your streak going',
-            }),
+          remind: makeReminderSink((payload) => emitAddonEvent(ctx.eventBus, LANGUAGE_PRACTICE_EVENTS.reminder, payload)).remind,
         },
         new Date(),
         (userId, error) => ctx.logger.warn('reminder not sent; will retry on the next tick', { meta: { userId, error: String(error) } }),

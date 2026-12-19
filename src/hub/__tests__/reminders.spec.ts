@@ -3,15 +3,15 @@ import { runReminderTick, type ReminderSink, type ReminderSource } from '../remi
 import { addWords, completeLesson, emptyProgress, setReminder } from '../../shared/progress.js'
 
 const MON_EVENING = new Date('2026-03-09T19:10:00.000Z')
-const progress = (enabled = true) =>
-  setReminder(addWords(emptyProgress('en-it', MON_EVENING), [{ id: 'w1' }, { id: 'w2' }], MON_EVENING), { enabled, time: '19:00', days: [1], utcOffsetMin: 0 }, MON_EVENING)
+const progress = (enabled = true, pair = 'en-it', words = ['w1', 'w2']) =>
+  setReminder(addWords(emptyProgress(pair, MON_EVENING), words.map((id) => ({ id })), MON_EVENING), { enabled, time: '19:00', days: [1], utcOffsetMin: 0 }, MON_EVENING)
 
 function fixture(candidates: Awaited<ReturnType<ReminderSource['reminderCandidates']>>) {
   const reminded: string[] = []
   const sent: { userId: string; dueCount: number }[] = []
   const source: ReminderSource = {
     reminderCandidates: async () => candidates,
-    markReminded: async (userId, _pair, day) => {
+    markReminded: async (userId, day) => {
       reminded.push(`${userId}@${day}`)
     },
   }
@@ -36,6 +36,26 @@ describe('runReminderTick', () => {
   it('skips a learner who already practised today', async () => {
     const practised = completeLesson(progress(), 'l1', 1, new Date('2026-03-09T08:00:00.000Z'), 0)
     const f = fixture([{ userId: 'u1', progress: practised, lastReminderDay: null }])
+    await runReminderTick(f.source, f.sink, MON_EVENING)
+    expect(f.sent).toEqual([])
+  })
+
+  it('sends ONE reminder per learner per day across language pairs, counting the words of all of them', async () => {
+    const f = fixture([
+      { userId: 'u1', progress: progress(true, 'en-it', ['a', 'b']), lastReminderDay: null },
+      { userId: 'u1', progress: progress(true, 'de-it', ['c']), lastReminderDay: null },
+    ])
+    await runReminderTick(f.source, f.sink, MON_EVENING)
+    expect(f.sent).toEqual([{ userId: 'u1', dueCount: 3 }])
+    expect(f.reminded).toEqual(['u1@2026-03-09'])
+  })
+
+  it('a learner who practised one pair today is not reminded about the other', async () => {
+    const practised = completeLesson(progress(true, 'en-it'), 'l1', 1, new Date('2026-03-09T08:00:00.000Z'), 0)
+    const f = fixture([
+      { userId: 'u1', progress: practised, lastReminderDay: null },
+      { userId: 'u1', progress: progress(true, 'de-it'), lastReminderDay: null },
+    ])
     await runReminderTick(f.source, f.sink, MON_EVENING)
     expect(f.sent).toEqual([])
   })

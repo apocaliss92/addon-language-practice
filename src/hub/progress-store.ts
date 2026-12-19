@@ -7,6 +7,8 @@ import type { SettingsStoreClient } from '@dominevo/types'
 import { ProgressSchema, mergeProgress, type Progress } from '../shared/progress.js'
 
 export const PROGRESS_COLLECTION = 'language-practice:progress'
+/** One row per learner: the local day the last reminder was sent. Kept apart from the progress row so marking a day never rewrites progress a phone is saving at the same moment. */
+export const REMINDED_COLLECTION = 'language-practice:reminded'
 
 export interface StoreColumn {
   readonly name: string
@@ -65,10 +67,17 @@ export class ProgressStore {
         { name: 'pair', type: 'TEXT', notNull: true },
         { name: 'state', type: 'JSON', notNull: true },
         { name: 'reminderEnabled', type: 'BOOLEAN', notNull: true },
-        { name: 'lastReminderDay', type: 'TEXT' },
         { name: 'updatedAt', type: 'TEXT', notNull: true },
       ],
       primaryKey: ['userId', 'pair'],
+    })
+    await this.door.declare({
+      collection: REMINDED_COLLECTION,
+      columns: [
+        { name: 'userId', type: 'TEXT', notNull: true },
+        { name: 'day', type: 'TEXT', notNull: true },
+      ],
+      primaryKey: ['userId'],
     })
   }
 
@@ -95,7 +104,6 @@ export class ProgressStore {
         pair: merged.pair,
         state: merged,
         reminderEnabled: merged.reminder.enabled,
-        lastReminderDay: row === undefined ? null : asString(row['lastReminderDay']),
         updatedAt: merged.updatedAt,
       },
     ])
@@ -104,25 +112,31 @@ export class ProgressStore {
 
   async reminderCandidates(): Promise<readonly ReminderCandidate[]> {
     const rows = await this.door.query(PROGRESS_COLLECTION, { reminderEnabled: true })
+    const days = new Map<string, string>()
+    for (const r of await this.door.query(REMINDED_COLLECTION, {})) {
+      const u = asString(r['userId'])
+      const d = asString(r['day'])
+      if (u !== null && d !== null) days.set(u, d)
+    }
     const out: ReminderCandidate[] = []
     for (const row of rows) {
       const userId = asString(row['userId'])
       const parsed = ProgressSchema.safeParse(row['state'])
       if (userId !== null && parsed.success) {
-        out.push({ userId, progress: parsed.data, lastReminderDay: asString(row['lastReminderDay']) })
+        out.push({ userId, progress: parsed.data, lastReminderDay: days.get(userId) ?? null })
       }
     }
     return out
   }
 
-  async markReminded(userId: string, pair: string, day: string): Promise<void> {
-    const row = await this.row(userId, pair)
-    if (row === undefined) return
-    await this.door.upsert(PROGRESS_COLLECTION, ['userId', 'pair'], [{ ...row, lastReminderDay: day }])
+  /** Writes only the learner's last-reminded day; the progress rows are never touched. */
+  async markReminded(userId: string, day: string): Promise<void> {
+    await this.door.upsert(REMINDED_COLLECTION, ['userId'], [{ userId, day }])
   }
 
   /** Everything one user has here (the user is gone). Returns the number of rows removed. */
-  deleteUser(userId: string): Promise<number> {
+  async deleteUser(userId: string): Promise<number> {
+    await this.door.deleteWhere(REMINDED_COLLECTION, { userId })
     return this.door.deleteWhere(PROGRESS_COLLECTION, { userId })
   }
 }

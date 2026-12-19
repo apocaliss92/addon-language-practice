@@ -10,5 +10,5 @@
 - A placement test and levels A1 to C2: the level moves up when every lesson of the current level is done at 70% or more
 - Spaced repetition (FSRS) for the words of finished lessons, rated Again, Hard, Good or Easy
 - Progress is kept on the phone first and on the hub per person, merged when the phone reconnects (best score per lesson, latest review per word, better streak)
-- A daily reminder at a time and on the days you pick, skipped on a day you already practised, sent as a hub notification event (`language-practice/reminder`)
+- A daily reminder at a time and on the days you pick, skipped on a day you already practised, sent as a hub notification event (`language-practice/reminder`), once per learner per day across all pairs and in the app's language; extra lessons are limited to 5 an hour
 - An optional extra lesson written by the hub's language model, off with its reason when the hub has none
