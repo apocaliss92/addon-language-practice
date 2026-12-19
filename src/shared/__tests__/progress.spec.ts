@@ -176,3 +176,18 @@ describe('shouldRemind', () => {
     expect(shouldRemind(at('2026-03-13T23:30:00.000Z'), plus2, null)).toBe(false)
   })
 })
+
+describe('ProgressSchema pair and locale', () => {
+  it('accepts only <lang>-<lang> from the supported languages', () => {
+    expect(ProgressSchema.safeParse(emptyProgress('en-it', NOW)).success).toBe(true)
+    for (const bad of ['en', 'en-fr', '../x', 'en-it-a1', 'EN-IT', '']) {
+      expect(ProgressSchema.safeParse({ ...emptyProgress('en-it', NOW), pair: bad }).success, bad).toBe(false)
+    }
+  })
+
+  it('carries an optional reminder locale that must look like a language tag', () => {
+    const base = emptyProgress('en-it', NOW)
+    expect(ProgressSchema.safeParse({ ...base, reminder: { ...base.reminder, locale: 'it' } }).success).toBe(true)
+    expect(ProgressSchema.safeParse({ ...base, reminder: { ...base.reminder, locale: 'x y' } }).success).toBe(false)
+  })
+})

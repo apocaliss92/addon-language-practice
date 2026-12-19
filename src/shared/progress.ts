@@ -7,7 +7,7 @@
  */
 import { z } from 'zod'
 import { newCard, reviewCard, type CardState, type FsrsCard, type Rating } from './fsrs.js'
-import { LevelSchema } from './content-schema.js'
+import { LanguageSchema, LevelSchema } from './content-schema.js'
 
 const iso = z.string().min(1)
 
@@ -22,6 +22,12 @@ export const StoredCardSchema = z.object({
 })
 export type StoredCard = z.infer<typeof StoredCardSchema>
 
+/** `<from>-<to>`, two supported languages: the one shape a pair can have, so it is safe in a path and in a row key. */
+export const PairSchema = z.string().refine((pair) => {
+  const [from, to, extra] = pair.split('-')
+  return extra === undefined && LanguageSchema.safeParse(from).success && LanguageSchema.safeParse(to).success
+}, 'a pair is <from>-<to>')
+
 export const ReminderSchema = z.object({
   enabled: z.boolean(),
   /** Local time, `HH:MM`. */
@@ -30,12 +36,14 @@ export const ReminderSchema = z.object({
   days: z.array(z.number().int().min(0).max(6)),
   /** Minutes east of UTC, sent by the phone (the hub has no idea where the person is). */
   utcOffsetMin: z.number().int().min(-840).max(840),
+  /** The language the learner's app speaks (`it`, `en`), so the reminder text matches it. Absent reads as English. */
+  locale: z.string().regex(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/).optional(),
 })
 export type Reminder = z.infer<typeof ReminderSchema>
 
 export const ProgressSchema = z.object({
   /** The language pair, `<from>-<to>`. */
-  pair: z.string().min(1),
+  pair: PairSchema,
   level: LevelSchema.nullable(),
   completed: z.record(z.string(), z.object({ score: z.number().min(0).max(1), at: iso })),
   cards: z.record(z.string(), StoredCardSchema),

@@ -27,7 +27,8 @@ async function start(overrides: Partial<RouteDeps> = {}): Promise<{ url: string;
     extra: { run: async () => ({ ok: false, reason: 'no-model' }) },
     ...overrides,
   }
-  server = createServer((req, res) => void languageRoutes(deps)(req, res))
+  const handler = languageRoutes(deps)
+  server = createServer((req, res) => void handler(req, res))
   await new Promise<void>((resolve) => server?.listen(0, '127.0.0.1', resolve))
   const address = server.address()
   if (address === null || typeof address === 'string') throw new Error('no port')
@@ -112,5 +113,48 @@ describe('unknown routes', () => {
   it('answers 404', async () => {
     const { url } = await start()
     expect((await fetch(`${url}/nope`)).status).toBe(404)
+  })
+})
+
+describe('errors and limits', () => {
+  const post = (url: string, body: string, user = 'u1'): Promise<Response> =>
+    fetch(url, { method: 'POST', headers: { ...asUser(user), 'content-type': 'application/json' }, body })
+  const extraBody = JSON.stringify({ from: 'en', to: 'it', level: 'A1', topic: 'work' })
+
+  it('answers 400 to a body that is not JSON, and 500 with a generic body (the detail logged) when the store breaks', async () => {
+    const logged: string[] = []
+    const { url } = await start({
+      store: {
+        get: async () => {
+          throw new Error('disk exploded at /secret/path')
+        },
+        save: async (_u, p) => p,
+      },
+      log: (message) => logged.push(message),
+    })
+    expect((await post(`${url}/extra-lesson`, '{not json')).status).toBe(400)
+    const res = await fetch(`${url}/progress?pair=en-it`, { headers: asUser('u1') })
+    expect(res.status).toBe(500)
+    expect(await res.text()).not.toContain('secret')
+    expect(logged.join(' ')).toContain('disk exploded')
+  })
+
+  it('refuses a progress whose pair is not <lang>-<lang>, on save and on read', async () => {
+    const { url, saved } = await start()
+    const bad = { ...emptyProgress('en-it', NOW), pair: '../../x' }
+    const put = await fetch(`${url}/progress`, { method: 'PUT', headers: { ...asUser('u1'), 'content-type': 'application/json' }, body: JSON.stringify(bad) })
+    expect(put.status).toBe(400)
+    expect(saved).toEqual([])
+    expect((await fetch(`${url}/progress?pair=zz-yy`, { headers: asUser('u1') })).status).toBe(400)
+  })
+
+  it('limits extra lessons per user per hour, and the window moves on', async () => {
+    let clock = Date.parse('2026-03-10T08:00:00.000Z')
+    const { url } = await start({ now: () => clock })
+    for (let i = 0; i < 5; i++) expect((await post(`${url}/extra-lesson`, extraBody)).status).toBe(200)
+    expect((await post(`${url}/extra-lesson`, extraBody)).status).toBe(429)
+    expect((await post(`${url}/extra-lesson`, extraBody, 'u2')).status).toBe(200)
+    clock += 61 * 60_000
+    expect((await post(`${url}/extra-lesson`, extraBody)).status).toBe(200)
   })
 })

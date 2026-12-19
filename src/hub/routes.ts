@@ -8,7 +8,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { CALLER_USER_ID_HEADER, type DataPlaneHandler } from '@dominevo/types'
 import { z } from 'zod'
 import { LanguageSchema, LevelSchema, TopicSchema } from '../shared/content-schema.js'
-import { ProgressSchema, type Progress } from '../shared/progress.js'
+import { PairSchema, ProgressSchema, type Progress } from '../shared/progress.js'
 import type { ExtraLessonRequest } from './extra-lesson.js'
 import type { Exercise } from '../shared/content-schema.js'
 
@@ -28,7 +28,18 @@ export interface RouteDeps {
     save(userId: string, progress: Progress): Promise<Progress>
   }
   readonly extra: { run(request: ExtraLessonRequest): Promise<ExtraLessonResult> }
+  /** Where the detail of an unexpected failure goes; the caller only ever sees a generic body. */
+  readonly log?: (message: string) => void
+  readonly now?: () => number
 }
+
+/** Extra lessons call a model, so each learner gets a few per rolling hour. */
+export const EXTRA_LESSONS_PER_HOUR = 5
+const HOUR_MS = 60 * 60 * 1000
+
+/** The caller sent something unreadable: the one failure that is theirs to fix. */
+class BadRequest extends Error {}
+class BodyTooLarge extends Error {}
 
 const MAX_BODY_BYTES = 512 * 1024
 const ID = /^[a-z0-9][a-z0-9-]*$/
@@ -55,10 +66,14 @@ async function readJson(req: IncomingMessage): Promise<unknown> {
   for await (const chunk of req) {
     const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk))
     size += buffer.length
-    if (size > MAX_BODY_BYTES) throw new Error('body too large')
+    if (size > MAX_BODY_BYTES) throw new BodyTooLarge('body too large')
     chunks.push(buffer)
   }
-  return JSON.parse(Buffer.concat(chunks).toString('utf8'))
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString('utf8'))
+  } catch {
+    throw new BadRequest('invalid json')
+  }
 }
 
 function contentPath(segments: readonly string[]): string | null {
@@ -71,6 +86,19 @@ function contentPath(segments: readonly string[]): string | null {
 }
 
 export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
+  const now = deps.now ?? Date.now
+  const extraCalls = new Map<string, number[]>()
+  /** Records one extra lesson for the learner, or says the hour's allowance is spent. */
+  const takeExtraSlot = (userId: string): boolean => {
+    const t = now()
+    const recent = (extraCalls.get(userId) ?? []).filter((at) => t - at < HOUR_MS)
+    if (recent.length >= EXTRA_LESSONS_PER_HOUR) {
+      extraCalls.set(userId, recent)
+      return false
+    }
+    extraCalls.set(userId, [...recent, t])
+    return true
+  }
   return async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://hub')
     const segments = url.pathname.split('/').filter((s) => s !== '')
@@ -87,7 +115,7 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
         if (userId === null) return sendJson(res, 401, { error: 'unauthenticated' })
         if (head === 'progress' && req.method === 'GET') {
           const pair = url.searchParams.get('pair')
-          if (pair === null) return sendJson(res, 400, { error: 'pair required' })
+          if (pair === null || !PairSchema.safeParse(pair).success) return sendJson(res, 400, { error: 'pair required' })
           return sendJson(res, 200, { progress: await deps.store.get(userId, pair) })
         }
         if (head === 'progress' && req.method === 'PUT') {
@@ -98,13 +126,16 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
         if (head === 'extra-lesson' && req.method === 'POST') {
           const parsed = ExtraRequestSchema.safeParse(await readJson(req))
           if (!parsed.success) return sendJson(res, 400, { error: 'invalid request' })
+          if (!takeExtraSlot(userId)) return sendJson(res, 429, { error: 'rate-limited' })
           return sendJson(res, 200, await deps.extra.run(parsed.data))
         }
       }
       return sendJson(res, 404, { error: 'not-found' })
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error)
-      return sendJson(res, message === 'body too large' ? 413 : 400, { error: message })
+      if (error instanceof BodyTooLarge) return sendJson(res, 413, { error: 'body too large' })
+      if (error instanceof BadRequest) return sendJson(res, 400, { error: error.message })
+      deps.log?.(`route failed: ${error instanceof Error ? error.message : String(error)}`)
+      return sendJson(res, 500, { error: 'internal' })
     }
   }
 }
