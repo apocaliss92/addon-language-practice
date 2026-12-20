@@ -4,6 +4,7 @@
 
 ### Added
 
+- The app icon is now part of the Dominevo app family, and the screens sit in the viewer shell: the bottom bar no longer covers content, and a lesson, test or review hides it and returns to the list on Back (planning#1396)
 - First version: a native app in the viewer for learning a language. Four tabs (Learn, Review, Downloads, More) and a Settings entry for the daily reminder, in English and Italian (planning#1396)
 - Lesson modules per language pair and level, written ahead of time and served by the hub. Each is downloaded to the phone, shows its size before the download and works offline. This version ships English to Italian, A1 and A2, two units each
 - Exercises: choose, fill in, translate (forgiving of case, accents and punctuation), put the words in order, listening and pronunciation. Listening shows the sentence and pronunciation is self-assessed, because the viewer has no audio or speech module yet
