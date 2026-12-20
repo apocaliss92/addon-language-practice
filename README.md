@@ -16,6 +16,8 @@ Package: `@apocaliss92/dominevo-addon-language-practice`. Addon id: `language-pr
 
 A language pair `en-it` is "I speak English, I learn Italian": prompts and explanations are in `from`, the exercises teach `to`.
 
+Generating or extending content: follow `.claude/skills/generate-language-content/SKILL.md`.
+
 ## Layout
 
 | Path | What |
