@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
-import { ScrollView, Text, View } from 'react-native'
-import { EmptyState, ScreenToolbar, useKitTheme } from '@dominevo/viewer-kit'
+import { Text, View } from 'react-native'
+import { EmptyState, KitScreenScroll, ScreenToolbar, useKitTheme } from '@dominevo/viewer-kit'
 import { RATING, type Rating } from '../shared/fsrs.js'
 import { dueWordIds, reviewWord } from '../shared/progress.js'
 import { wordIndex } from './model/level-flow.js'
 import { localUtcOffsetMin, usePractice } from './practice.js'
+import { usePushedScreen } from './pushed-screen.js'
 import { ActionButton, Bar, Note } from './ui.js'
 import { useAppT } from './use-t.js'
 
@@ -18,6 +19,8 @@ export function ReviewSection(): React.JSX.Element {
   const [queue, setQueue] = useState<readonly string[] | null>(null)
   const [position, setPosition] = useState(0)
   const [revealed, setRevealed] = useState(false)
+  // The card session (and its result page) is a pushed screen: no section bar, and Back ends it.
+  usePushedScreen(queue !== null, () => setQueue(null))
 
   if (!ready) return <EmptyState icon="layers" title={t('common.loading')} />
   if (progress === null || pair === null) return <EmptyState icon="layers" title={t('review.noneTitle')} body={t('review.noneBody')} />
@@ -57,7 +60,7 @@ export function ReviewSection(): React.JSX.Element {
   return (
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={t('review.title')} subtitle={t('player.progress', { n: position + 1, total: queue.length })} onBack={() => setQueue(null)} />
-      <ScrollView contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
+      <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
         <Bar fraction={position / queue.length} />
         <Text style={{ color: colors.foreground, fontSize: typography.size.lg + 12, fontWeight: typography.weight.bold, textAlign: 'center', paddingTop: spacing['3xl'] }}>{word.term}</Text>
         {revealed ? (
@@ -66,7 +69,7 @@ export function ReviewSection(): React.JSX.Element {
             {word.example === undefined ? null : <Note>{word.example}</Note>}
           </View>
         ) : null}
-      </ScrollView>
+      </KitScreenScroll>
       <View style={{ padding: spacing.xl, gap: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.backgroundElevated }}>
         {revealed ? (
           <View style={{ flexDirection: 'row', gap: spacing.md }}>

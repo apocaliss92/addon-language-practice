@@ -1,5 +1,5 @@
-import { ScrollView, View } from 'react-native'
-import { EmptyState, ScreenToolbar, SelectRow, Section, ToggleRow, useKitLanguage, useKitTheme } from '@dominevo/viewer-kit'
+import { View } from 'react-native'
+import { EmptyState, KitScreenScroll, ScreenToolbar, SelectRow, Section, ToggleRow, useKitLanguage, useKitTheme } from '@dominevo/viewer-kit'
 import { setReminder } from '../shared/progress.js'
 import { reminderTimes } from './model/stored.js'
 import { localUtcOffsetMin, usePractice } from './practice.js'
@@ -28,7 +28,7 @@ export function SettingsPanel(): React.JSX.Element {
   return (
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={t('settings.title')} />
-      <ScrollView contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
+      <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
         <Section title={t('settings.reminderSection')}>
           <ToggleRow label={t('settings.reminder')} description={t('settings.reminderHint')} value={reminder.enabled} onValueChange={(enabled) => change({ enabled })} haptic="action" />
           <SelectRow label={t('settings.time')} options={reminderTimes().map((time) => ({ value: time, label: time }))} value={reminder.time} onChange={(time) => change({ time })} last />
@@ -46,7 +46,7 @@ export function SettingsPanel(): React.JSX.Element {
           ))}
         </Section>
         <Note>{t('settings.note')}</Note>
-      </ScrollView>
+      </KitScreenScroll>
     </View>
   )
 }

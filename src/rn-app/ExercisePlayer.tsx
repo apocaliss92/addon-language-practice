@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { ScrollView, Text, TextInput, View } from 'react-native'
-import { ScreenToolbar, useKitTheme } from '@dominevo/viewer-kit'
+import { Text, TextInput, View } from 'react-native'
+import { KitScreenScroll, ScreenToolbar, useKitTheme } from '@dominevo/viewer-kit'
 import type { Exercise } from '../shared/content-schema.js'
 import { DEVICE_CAPABILITIES } from './capabilities.js'
 import { expectedAnswer, gradeExercise, type Answer } from './model/grade.js'
@@ -87,7 +87,7 @@ export function ExercisePlayer({ title, exercises, onFinish, onExit, silent = fa
   return (
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={title} subtitle={t('player.progress', { n: position + 1, total: exercises.length })} onBack={onExit} />
-      <ScrollView contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }} keyboardShouldPersistTaps="handled">
+      <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }} keyboardShouldPersistTaps="handled">
         <Bar fraction={position / exercises.length} />
         <Text style={{ color: colors.foregroundSubtle, fontSize: typography.size.sm }}>{t(`player.kind.${exercise.type}`)}</Text>
         <Text style={{ color: colors.foreground, fontSize: typography.size.lg + 6, fontWeight: typography.weight.medium }}>{promptOf(exercise, t)}</Text>
@@ -158,7 +158,7 @@ export function ExercisePlayer({ title, exercises, onFinish, onExit, silent = fa
             <OptionRow label={t('player.saidIt')} state={draft.said ? 'selected' : 'idle'} disabled={checked !== null} onPress={() => setDraft({ ...draft, said: !draft.said })} />
           </View>
         ) : null}
-      </ScrollView>
+      </KitScreenScroll>
 
       <View
         style={{

@@ -6,6 +6,6 @@
  */
 import { LanguageApp } from './LanguageApp.js'
 
-/** The host API this bundle needs: `useKitStorage` (the phone's own copy of modules and progress) is API 9. */
-export const hostApi = 9
+/** The host API this bundle needs: `KitScreenScroll` is API 13 (`AppSections` is 4, `useKitStorage` 9). */
+export const hostApi = 13
 export default LanguageApp

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ScrollView, Text, View } from 'react-native'
-import { EmptyState, MenuRow, ScreenToolbar, SelectRow, Section, StatTile, useKitTheme } from '@dominevo/viewer-kit'
+import { Text, View } from 'react-native'
+import { EmptyState, KitScreenScroll, MenuRow, ScreenToolbar, SelectRow, Section, StatTile, useKitTheme } from '@dominevo/viewer-kit'
 import { LEVELS, type ContentModule, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
 import { addWords, completeLesson, dueCount, setLevel, unitDone } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
@@ -9,6 +9,7 @@ import { lessonScore } from './model/grade.js'
 import { levelAfterProgress } from './model/level-flow.js'
 import { percent } from './model/format.js'
 import { localUtcOffsetMin, usePractice } from './practice.js'
+import { usePushedScreen } from './pushed-screen.js'
 import { ActionButton, LevelBadge, Note } from './ui.js'
 import { useAppT } from './use-t.js'
 
@@ -30,6 +31,8 @@ export function LearnSection(): React.JSX.Element {
   const { modules, pair, pairs, progress, update } = practice
   const [view, setView] = useState<View_>({ kind: 'list' })
   const [placementError, setPlacementError] = useState<string | null>(null)
+  // A lesson, the placement test and their result pages are pushed screens: no section bar, and Back returns to the list.
+  usePushedScreen(view.kind !== 'list', () => setView({ kind: 'list' }))
 
   if (!practice.ready) return <EmptyState icon="book" title={t('common.loading')} />
   if (modules.length === 0 || pair === null || progress === null) {
@@ -100,7 +103,7 @@ export function LearnSection(): React.JSX.Element {
   return (
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={t('learn.title')} />
-      <ScrollView contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
+      <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
         {pairs.length > 1 ? (
           <Section>
             <SelectRow label={t('learn.language')} options={pairs.map((p) => ({ value: p, label: pairLabel(p, t) }))} value={pair} onChange={practice.choosePair} last />
@@ -157,7 +160,7 @@ export function LearnSection(): React.JSX.Element {
             )
           }),
         )}
-      </ScrollView>
+      </KitScreenScroll>
     </View>
   )
 }

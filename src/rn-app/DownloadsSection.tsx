@@ -1,5 +1,5 @@
-import { ScrollView, Text, View } from 'react-native'
-import { EmptyState, JobProgress, MenuRow, ScreenToolbar, Section, ToggleRow, useKitTheme } from '@dominevo/viewer-kit'
+import { Text, View } from 'react-native'
+import { EmptyState, JobProgress, KitScreenScroll, MenuRow, ScreenToolbar, Section, ToggleRow, useKitTheme } from '@dominevo/viewer-kit'
 import type { CatalogModule } from '../shared/content-schema.js'
 import { pairLabel } from './LearnSection.js'
 import { formatBytes } from './model/format.js'
@@ -30,7 +30,7 @@ export function DownloadsSection(): React.JSX.Element {
   return (
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={t('downloads.title')} subtitle={t('downloads.used', { size: formatBytes(used) })} actions={[{ id: 'refresh', icon: 'refresh', label: t('downloads.refresh'), onPress: () => void practice.refreshCatalog() }]} />
-      <ScrollView contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
+      <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
         {practice.catalogError === null ? null : <Note>{t('downloads.offlineCatalog')}</Note>}
         {pairs.map((pair) => (
           <Section key={pair} title={pairLabel(pair, t)}>
@@ -66,7 +66,7 @@ export function DownloadsSection(): React.JSX.Element {
         <Section>
           <ToggleRow label={t('downloads.wifiOnly')} description={t('downloads.wifiOnlyHint')} value={practice.wifiOnly} onValueChange={practice.setWifiOnly} last />
         </Section>
-      </ScrollView>
+      </KitScreenScroll>
     </View>
   )
 }

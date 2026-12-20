@@ -1,12 +1,13 @@
 import { useState } from 'react'
-import { ScrollView, View } from 'react-native'
-import { EmptyState, ScreenToolbar, SelectRow, Section, useKitTheme } from '@dominevo/viewer-kit'
+import { View } from 'react-native'
+import { EmptyState, KitScreenScroll, ScreenToolbar, SelectRow, Section, useKitTheme } from '@dominevo/viewer-kit'
 import { TOPICS, type Exercise, type Language, type Topic } from '../shared/content-schema.js'
 import { ExercisePlayer } from './ExercisePlayer.js'
 import { pairLabel } from './LearnSection.js'
 import { lessonScore } from './model/grade.js'
 import { percent } from './model/format.js'
 import { usePractice } from './practice.js'
+import { usePushedScreen } from './pushed-screen.js'
 import { ActionButton, Note } from './ui.js'
 import { useAppT } from './use-t.js'
 
@@ -27,6 +28,8 @@ export function MoreSection(): React.JSX.Element {
   const { api, pair, pairs, progress, syncPending } = practice
   const [topic, setTopic] = useState<Topic>('personal')
   const [extra, setExtra] = useState<Extra>({ kind: 'idle' })
+  // The extra lesson and its result are pushed screens: no section bar, and Back returns to the list.
+  usePushedScreen(extra.kind === 'play' || extra.kind === 'done', () => setExtra({ kind: 'idle' }))
 
   if (!practice.ready) return <EmptyState icon="settings" title={t('common.loading')} />
 
@@ -62,7 +65,7 @@ export function MoreSection(): React.JSX.Element {
   return (
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={t('more.title')} />
-      <ScrollView contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
+      <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
         <Section title={t('more.extraSection')}>
           <SelectRow label={t('more.topic')} options={TOPICS.map((value) => ({ value, label: t(`topic.${value}`) }))} value={topic} onChange={setTopic} last />
         </Section>
@@ -81,7 +84,7 @@ export function MoreSection(): React.JSX.Element {
           </View>
         </Section>
         <Note>{t('more.gaps')}</Note>
-      </ScrollView>
+      </KitScreenScroll>
     </View>
   )
 }
