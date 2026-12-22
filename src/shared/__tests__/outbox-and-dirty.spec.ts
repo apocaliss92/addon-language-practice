@@ -74,29 +74,79 @@ describe('a queue that cannot be trusted (dirty)', () => {
   })
 })
 
-describe('a batch the hub refuses', () => {
-  it('is not confirmed: the state stays dirty, the data stays, and it is sent once per sync, not in a loop', async () => {
-    const state: SyncState = { progress: finishLesson(emptyProgress('en-it', NOW), 'l1', 0.9, NOW, 'UTC'), outbox: [] }
-    let sends = 0
-    const refusing: SyncPort = { fetch: async () => ({ progress: null, notModified: false }), send: async () => { sends += 1; throw new OpsRejected('malformed') } }
-    const result = await runSync(state, refusing, newId, NOW)
-    expect(result.rejected).toBeGreaterThan(0)
-    expect(result.state.dirty).toBe(true)
-    expect(result.state.progress.completed['l1']?.best).toBe(0.9)
-    expect(sends).toBe(result.rejected)
-  })
-})
+describe('a batch the hub refuses for good', () => {
+  const withBadOp = (): SyncState => {
+    const base = addWords(emptyProgress('en-it', NOW), Array.from({ length: 12 }, (_, i) => ({ id: `w${i}` })), NOW)
+    return applyLocalChange({ progress: emptyProgress('en-it', NOW), outbox: [] }, finishLesson(base, 'bad-lesson', 0.9, NOW, 'UTC'), newId)
+  }
+  /** A hub that refuses any batch holding the one malformed operation, and keeps what it accepts. */
+  const picky = (): { port: SyncPort; got: ProgressOp[]; sends: number[] } => {
+    const got: ProgressOp[] = []
+    const sends: number[] = []
+    const port: SyncPort = {
+      fetch: async () => ({ progress: null, notModified: false }),
+      send: async (_pair, ops) => {
+        sends.push(ops.length)
+        if (ops.some((op) => op.op === 'lesson' && op.lessonId === 'bad-lesson')) throw new OpsRejected('lesson record malformed')
+        got.push(...ops)
+        return ackOf(emptyProgress('en-it', NOW), ops.length)
+      },
+    }
+    return { port, got, sends }
+  }
 
-describe('a hub without the operations route (an older hub)', () => {
-  it('keeps the progress and the queue, reports the error and does not mark anything confirmed', async () => {
-    const base = addWords(emptyProgress('en-it', NOW), [{ id: 'w1' }], NOW)
-    const state = applyLocalChange({ progress: base, outbox: [] }, reviewWord(base, 'w1', RATING.good, NOW, 'UTC'), newId)
-    const old: SyncPort = { fetch: async () => ({ progress: null, notModified: false }), send: async () => { throw new Error('/progress answered 404') } }
-    const result = await runSync(state, old, newId, NOW)
+  it('is split until the one refused operation stands alone: the others land, it is dropped with its reason, and the flag clears', async () => {
+    const { port, got } = picky()
+    const state = { ...withBadOp(), dirty: true }
+    const result = await runSync(state, port, newId, NOW)
+    expect(result.error).toBeNull()
+    expect(result.rejected).toBe(1)
+    expect(result.refused[0]?.reason).toBe('lesson record malformed')
+    expect(result.refused[0]?.op).toMatchObject({ op: 'lesson', lessonId: 'bad-lesson' })
+    expect(result.state.outbox).toEqual([])
+    expect(result.state.dirty).toBeUndefined()
+    expect(got.flatMap((op) => (op.op === 'cards' ? Object.keys(op.cards) : []))).toHaveLength(12)
+    expect(result.state.progress.completed['bad-lesson']?.best).toBe(0.9)
+  })
+
+  it('is sent a bounded number of times and not again on the next sync', async () => {
+    const { port, sends } = picky()
+    const first = await runSync(withBadOp(), port, newId, NOW)
+    expect(sends.length).toBeLessThanOrEqual(2 * Math.ceil(Math.log2(Math.max(2, withBadOp().outbox.length))) + 2)
+    sends.length = 0
+    const second = await runSync(first.state, { ...port, fetch: async () => ({ progress: null, notModified: true }) }, newId, NOW)
+    expect(sends).toEqual([])
+    expect(second.rejected).toBe(0)
+  })
+
+  it('a hub that is down or answers 5xx keeps the queue exactly as it was', async () => {
+    const state = withBadOp()
+    const failing: SyncPort = { fetch: async () => ({ progress: null, notModified: false }), send: async () => { throw new Error('hub answered 503') } }
+    const result = await runSync(state, failing, newId, NOW)
     expect(result.error).toBeInstanceOf(Error)
-    expect(result.state.progress.cards['w1']?.reps).toBe(1)
-    expect(result.state.outbox.length).toBeGreaterThan(0)
     expect(result.rejected).toBe(0)
+    // the queue was rebuilt from the hub's document with new ids: the same operations, none dropped
+    expect(result.state.outbox.map((op) => op.op)).toEqual(state.outbox.map((op) => op.op))
+    expect(result.state.dirty).toBeUndefined()
+  })
+
+  it('a 5xx after part of a refused batch landed keeps the rest of the queue and marks it dirty', async () => {
+    const state = withBadOp()
+    let calls = 0
+    const flaky: SyncPort = {
+      fetch: async () => ({ progress: null, notModified: false }),
+      send: async (_pair, ops) => {
+        calls += 1
+        if (calls === 1) throw new OpsRejected('malformed')
+        if (calls === 3) throw new Error('hub answered 503')
+        return ackOf(emptyProgress('en-it', NOW), ops.length)
+      },
+    }
+    const result = await runSync(state, flaky, newId, NOW)
+    expect(result.error).toBeInstanceOf(Error)
+    expect(result.state.outbox.length).toBeGreaterThan(0)
+    expect(result.state.outbox.length).toBeLessThan(state.outbox.length)
+    expect(result.state.dirty).toBeUndefined()
   })
 })
 

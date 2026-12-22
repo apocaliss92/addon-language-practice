@@ -48,8 +48,15 @@ export interface SyncResult {
   readonly state: SyncState
   /** What stopped the sync (offline, the hub down); the state is still the best known. */
   readonly error: unknown
-  /** Batches the hub refused as malformed in this sync: their data is not on the hub, so the state stays `dirty`. */
+  /** Operations the hub refused for good, each on its own, in this sync: dropped from the queue (the rest of their batch landed). */
   readonly rejected: number
+  /** The refused operations and the hub's reason, for the log. */
+  readonly refused: readonly RefusedOp[]
+}
+
+export interface RefusedOp {
+  readonly op: ProgressOp
+  readonly reason: string
 }
 
 export function hasPendingSettings(outbox: readonly ProgressOp[]): boolean {
@@ -149,13 +156,35 @@ function adoptAck(progress: Progress, ack: Ack, outbox: readonly ProgressOp[]): 
 export async function runSync(state: SyncState, port: SyncPort, newId: () => string, now: Date): Promise<SyncResult> {
   let progress = state.progress
   let outbox = state.outbox
-  let rejected = 0
+  const refused: RefusedOp[] = []
   const pair = progress.pair
   const wasDirty = state.dirty === true
   const result = (error: unknown): SyncResult => {
-    // Only a clean, whole pass clears the flag; a refused batch is data the hub does not have.
-    const dirty = error !== null ? wasDirty : rejected > 0
-    return { state: { progress, outbox, ...(dirty ? { dirty: true } : {}) }, error, rejected }
+    // Only a clean, whole pass clears the flag. A refused operation is dropped for good, so after a clean pass nothing is left to retry.
+    const dirty = error !== null && (wasDirty || refused.length > 0)
+    return { state: { progress, outbox, ...(dirty ? { dirty: true } : {}) }, error, rejected: refused.length, refused }
+  }
+  const leave = (ops: readonly ProgressOp[]): void => {
+    outbox = outbox.filter((op) => !ops.includes(op))
+  }
+  /** Sends a batch; a batch refused for good is halved until the operation refused alone is found and dropped. Anything else (offline, a 5xx) throws and leaves the queue as it is. */
+  const sendBatch = async (batch: readonly ProgressOp[]): Promise<void> => {
+    try {
+      const ack = await port.send(pair, batch)
+      leave(batch)
+      progress = adoptAck(progress, ack, outbox)
+    } catch (error) {
+      if (!(error instanceof OpsRejected)) throw error
+      const [only] = batch
+      if (only !== undefined && batch.length === 1) {
+        refused.push({ op: only, reason: error.message })
+        leave(batch)
+        return
+      }
+      const middle = Math.ceil(batch.length / 2)
+      await sendBatch(batch.slice(0, middle))
+      await sendBatch(batch.slice(middle))
+    }
   }
   try {
     // A queue that cannot be trusted asks for the hub's whole document, whatever revision the phone holds.
@@ -165,18 +194,7 @@ export async function runSync(state: SyncState, port: SyncPort, newId: () => str
       progress = fetched.progress === null ? progress : adoptRemote(progress, remote, outbox)
       outbox = diffOps(remote, progress, newId)
     }
-    while (outbox.length > 0) {
-      const { batch, rest } = takeBatch(outbox)
-      try {
-        const ack = await port.send(pair, batch)
-        outbox = rest
-        progress = adoptAck(progress, ack, outbox)
-      } catch (error) {
-        if (!(error instanceof OpsRejected)) throw error
-        outbox = rest
-        rejected += 1
-      }
-    }
+    while (outbox.length > 0) await sendBatch(takeBatch(outbox).batch)
     return result(null)
   } catch (error) {
     return result(error)

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { keysOf } from '../../../shared/layout.js'
 import { addWords, emptyProgress, reviewWord, type Progress } from '../../../shared/progress.js'
-import { ackOf, diffOps } from '../../../shared/progress-ops.js'
+import { ackOf, diffOps, type ProgressOp } from '../../../shared/progress-ops.js'
 import { serialiseState } from '../../../shared/local-state.js'
 import { RATING } from '../../../shared/fsrs.js'
 import { applyLocalChange, OpsRejected, type SyncPort, type SyncState } from '../../../shared/sync.js'
@@ -276,13 +276,41 @@ describe('leaving a pair with a dubious queue', () => {
     expect(sent).toBeGreaterThan(0)
   })
 
-  it('an older hub without the operations route: nothing is deleted, no throw', async () => {
+  it('a hub answering 5xx keeps the pair and everything in it', async () => {
     const store = fake()
     await base(store)
-    const old = ok(async () => { throw new Error('/progress/ops answered 404') })
-    expect(await leavePair(store, 'en-it', old, newId, NOW, 'UTC')).toBe(false)
+    const failing = ok(async () => { throw new Error('hub answered 503') })
+    expect(await leavePair(store, 'en-it', failing, newId, NOW, 'UTC')).toBe(false)
     expect(store.log.filter((l) => l.startsWith('remove'))).toEqual([])
     expect(Object.keys((await loadPair(store, 'en-it', NOW, 'UTC', newId)).state.progress.cards)).toHaveLength(20)
+  })
+
+  /** A hub that refuses any batch holding a lesson record, and takes the rest. */
+  const refusesLessons = (taken: ProgressOp[]): SyncPort =>
+    ok(async (_pair, ops) => {
+      if (ops.some((op) => op.op === 'lesson')) throw new OpsRejected('lesson record malformed')
+      taken.push(...ops)
+      return ackOf(emptyProgress('en-it', NOW), ops.length)
+    })
+
+  it('one operation refused for good is dropped alone, the rest reach the hub, and the pair stays because that change never did', async () => {
+    const store = fake()
+    await persistPair(store, null, stateOf(finishLesson(words(20), 'l1', 0.9, NOW, 'UTC')))
+    store.log.length = 0
+    const taken: ProgressOp[] = []
+    expect(await leavePair(store, 'en-it', refusesLessons(taken), newId, NOW, 'UTC')).toBe(false)
+    expect(taken.flatMap((op) => (op.op === 'cards' ? Object.keys(op.cards) : []))).toHaveLength(20)
+    expect(store.data.has(keysOf('en-it').head)).toBe(true)
+    // the flag is clear afterwards: the next sync is not a full refetch and resend
+    expect(store.data.has(keysOf('en-it').dirty)).toBe(false)
+  })
+
+  it('the pair leaves once the hub has taken everything, with no operation refused', async () => {
+    const store = fake()
+    await persistPair(store, null, stateOf(words(20)))
+    const taken: ProgressOp[] = []
+    expect(await leavePair(store, 'en-it', refusesLessons(taken), newId, NOW, 'UTC')).toBe(true)
+    expect([...store.data.keys()].filter((k) => k.startsWith('p3:en-it'))).toEqual([])
   })
 })
 

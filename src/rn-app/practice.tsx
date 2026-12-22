@@ -251,7 +251,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
         const pending = result.error !== null || result.state.outbox.length > 0 || result.state.dirty === true
         setSyncPending(pending)
         if (result.error instanceof AppNeedsUpdate) setNeedsUpdate(true)
-        if (result.rejected > 0) logger.warn('language-practice', 'the hub refused some changes; they stay on the phone and the whole document is compared next time', { rejected: String(result.rejected) })
+        if (result.rejected > 0) logger.warn('language-practice', 'the hub refused some changes for good; each was dropped alone, the rest landed', { rejected: String(result.rejected), reasons: result.refused.map((r) => `${r.op.op}: ${r.reason}`).join('; ') })
         if (result.error !== null) logger.warn('language-practice', 'progress kept on the phone; the hub did not take it', { error: messageOf(result.error) })
       } while (syncAgain.current)
     } finally {
