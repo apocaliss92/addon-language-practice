@@ -41,7 +41,8 @@ export function headOf(progress: Progress): string {
 function encodeLessons(records: Readonly<Record<string, LessonRecord>>): string {
   const out: Record<string, unknown> = {}
   for (const [id, record] of Object.entries(records)) {
-    out[id] = [record.best, record.at, record.finished ? 1 : 0, record.run, Object.fromEntries(Object.entries(record.outcomes).map(([ex, outcome]) => [ex, OUTCOME_CODE[outcome]]))]
+    const coded = (outcomes: LessonRecord['outcomes']): Record<string, string> => Object.fromEntries(Object.entries(outcomes).map(([ex, outcome]) => [ex, OUTCOME_CODE[outcome]]))
+    out[id] = [record.best, record.at, record.finished ? 1 : 0, record.run, coded(record.outcomes), record.size ?? 0, record.held === undefined ? null : [record.held.run, coded(record.held.outcomes)]]
   }
   return JSON.stringify(out)
 }
@@ -61,9 +62,11 @@ function decodeLessons(text: string): { readonly records: Record<string, LessonR
   const records: Record<string, LessonRecord> = {}
   let dropped = 0
   for (const [id, tuple] of Object.entries(value)) {
-    const [best, at, finished, run, codes] = Array.isArray(tuple) ? tuple : []
-    const outcomes = isRecord(codes) ? Object.fromEntries(Object.entries(codes).map(([ex, code]) => [ex, typeof code === 'string' ? OUTCOME_OF[code] : undefined])) : null
-    const parsed = LessonRecordSchema.safeParse({ best, at, finished: finished === 1, run, outcomes })
+    const [best, at, finished, run, codes, size, held] = Array.isArray(tuple) ? tuple : []
+    const decoded = (value: unknown): Record<string, LessonOutcome | undefined> | null =>
+      isRecord(value) ? Object.fromEntries(Object.entries(value).map(([ex, code]) => [ex, typeof code === 'string' ? OUTCOME_OF[code] : undefined])) : null
+    const heldRun = Array.isArray(held) ? { run: held[0], outcomes: decoded(held[1]) } : undefined
+    const parsed = LessonRecordSchema.safeParse({ best, at, finished: finished === 1, run, outcomes: decoded(codes), ...(typeof size === 'number' && size > 0 ? { size } : {}), ...(heldRun === undefined ? {} : { held: heldRun }) })
     if (parsed.success) records[id] = parsed.data
     else dropped += 1
   }

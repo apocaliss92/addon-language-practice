@@ -32,7 +32,7 @@ function fullCourse(): Progress {
   for (const [n, id] of ids.entries()) p = reviewWord(p, id, n % 5 === 0 ? RATING.again : RATING.good, new Date(NOW.getTime() + (n % 400) * 60_000), 'UTC')
   const days: string[] = []
   for (let d = 0; d < 1000; d += 1) days.push(new Date(NOW.getTime() - d * 86_400_000).toISOString().slice(0, 10))
-  p = { ...p, days: days.toReversed(), reviewMinutesToday: { day: '2026-03-10', minutes: 10 } }
+  p = { ...p, days: days.toReversed(), reviewMinutesToday: { day: '2026-03-10', byDevice: { phone: 10 } } }
   for (let l = 0; l < LESSONS; l += 1) {
     const lesson = `unit-${(l / 3) | 0}-lesson-${l}`
     const exerciseIds = Array.from({ length: EXERCISES }, (_, e) => `${lesson}-exercise-${e}`)

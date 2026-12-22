@@ -13,7 +13,7 @@ function learner(): Progress {
   p = reviewWord(p, 'casa:recognise', RATING.good, NOW, 'UTC')
   p = markExercise(p, 'greetings', 'greetings-hello', 'right', NOW, 'UTC', [])
   p = markExercise(p, 'ordering', 'ordering-coffee', 'wrong', NOW, 'UTC', [])
-  return { ...p, level: 'A2', reviewMinutesToday: { day: '2026-03-10', minutes: 7 } }
+  return { ...p, level: 'A2', reviewMinutesToday: { day: '2026-03-10', byDevice: { phone: 7 } } }
 }
 
 describe('the stored layout', () => {
@@ -29,7 +29,7 @@ describe('the stored layout', () => {
     const head = JSON.parse(headOf(learner()))
     expect(head).not.toHaveProperty('cards')
     expect(head).not.toHaveProperty('completed')
-    expect(head).toMatchObject({ level: 'A2', reviewMinutesToday: { day: '2026-03-10', minutes: 7 }, days: ['2026-03-10'] })
+    expect(head).toMatchObject({ level: 'A2', reviewMinutesToday: { day: '2026-03-10', byDevice: { phone: 7 } }, days: ['2026-03-10'] })
   })
 
   it('every facet of an item is in one card shard, and a lesson is in the shard of its id', () => {

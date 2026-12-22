@@ -86,20 +86,44 @@ export const TimeZoneSchema = z.string().refine(isTimeZone, 'an IANA time-zone n
 export const ReviewMinutesSchema = z.union([z.literal(5), z.literal(10), z.literal(15)])
 export type ReviewMinutes = z.infer<typeof ReviewMinutesSchema>
 
-export const ReviewTodaySchema = z.object({ day: DaySchema, minutes: z.number().int().min(0).max(24 * 60) }).nullable()
+/** The most devices one learner's day of review minutes keeps an entry for. */
+export const MAX_REVIEW_DEVICES = 16
+
+/**
+ * The daily-review minutes of ONE local day (the latest one seen; older days are dropped), per device: each
+ * device only ever raises its own entry, and two copies merge by the larger entry per device, so the merge
+ * does not depend on order, a retry changes nothing and no additive operation is needed. What is shown is
+ * the sum (`reviewMinutesOn`): two devices with 5 minutes each give 10.
+ */
+export const ReviewTodaySchema = z
+  .object({
+    day: DaySchema,
+    byDevice: z.record(IdSchema, z.number().int().min(0).max(24 * 60)).refine((m) => Object.keys(m).length <= MAX_REVIEW_DEVICES, 'too many devices'),
+  })
+  .nullable()
 export type ReviewToday = z.infer<typeof ReviewTodaySchema>
 
-/** The review minutes done on `day`: what is stored counts only for its own day. */
+/** The review minutes done on `day`, over every device: what is stored counts only for its own day. */
 export function reviewMinutesOn(progress: Pick<Progress, 'reviewMinutesToday'>, day: string): number {
-  return progress.reviewMinutesToday !== null && progress.reviewMinutesToday.day === day ? progress.reviewMinutesToday.minutes : 0
+  const today = progress.reviewMinutesToday
+  return today === null || today.day !== day ? 0 : Object.values(today.byDevice).reduce((sum, minutes) => sum + minutes, 0)
 }
 
-/** Two copies of the daily-review minutes: the later day wins, the same day keeps the larger count. */
+/** Two copies of the daily-review minutes: the later day wins, the same day keeps the larger entry of each device. */
 export function mergeReviewToday(a: ReviewToday, b: ReviewToday): ReviewToday {
   if (a === null) return b
   if (b === null) return a
   if (a.day !== b.day) return a.day > b.day ? a : b
-  return a.minutes >= b.minutes ? a : b
+  const byDevice: Record<string, number> = { ...a.byDevice }
+  for (const [device, minutes] of Object.entries(b.byDevice)) byDevice[device] = Math.max(byDevice[device] ?? 0, minutes)
+  const kept = Object.fromEntries(Object.entries(byDevice).toSorted(([x], [y]) => (x < y ? -1 : 1)).slice(0, MAX_REVIEW_DEVICES))
+  return { day: a.day, byDevice: kept }
+}
+
+/** This device did `minutes` of daily review on `day` (its own running total for that day). */
+export function recordReviewMinutes(progress: Progress, day: string, deviceId: string, minutes: number, now: Date): Progress {
+  const mine = mergeReviewToday(progress.reviewMinutesToday, { day, byDevice: { [deviceId]: Math.min(minutes, 24 * 60) } })
+  return { ...progress, reviewMinutesToday: mine, updatedAt: now.toISOString() }
 }
 
 export const ReminderSchema = z.object({
@@ -131,12 +155,18 @@ const OUTCOME_RANK: Readonly<Record<LessonOutcome, number>> = { skipped: 0, ungr
  * earlier run was completed: a repeat never removes either. Of two copies the higher run wins, equal
  * runs merge their outcomes.
  */
+const OutcomesSchema = z.record(IdSchema, OutcomeSchema).refine((o) => Object.keys(o).length <= MAX_LESSON_EXERCISES, 'too many exercises')
+
 export const LessonRecordSchema = z.object({
   best: z.number().min(0).max(1).nullable(),
   at: iso,
   finished: z.boolean(),
   run: z.number().int().min(0),
-  outcomes: z.record(IdSchema, OutcomeSchema).refine((o) => Object.keys(o).length <= MAX_LESSON_EXERCISES, 'too many exercises'),
+  outcomes: OutcomesSchema,
+  /** How many exercises the lesson had when this was written; with it a merge can tell that two halves of one run are a whole one. Absent in records written before it existed. */
+  size: z.number().int().min(0).max(MAX_LESSON_EXERCISES).optional(),
+  /** The newest EARLIER run that was not complete when a later run began: other devices may still hold its other half, so it is kept (one run, never more) until the halves meet. */
+  held: z.object({ run: z.number().int().min(0), outcomes: OutcomesSchema }).optional(),
 })
 export type LessonRecord = z.infer<typeof LessonRecordSchema>
 
@@ -251,28 +281,63 @@ function maxScore(a: number | null, b: number | null): number | null {
   return Math.max(a, b)
 }
 
+function mergeOutcomes(into: Record<string, LessonOutcome>, from: Readonly<Record<string, LessonOutcome>>): void {
+  for (const [id, outcome] of Object.entries(from)) {
+    const have = into[id]
+    if (have === undefined || OUTCOME_RANK[outcome] > OUTCOME_RANK[have]) into[id] = outcome
+  }
+}
+
+function scoreOfOutcomes(outcomes: Readonly<Record<string, LessonOutcome>>): number | null {
+  const values = Object.values(outcomes)
+  const right = values.filter((o) => o === 'right').length
+  const wrong = values.filter((o) => o === 'wrong').length
+  return right + wrong === 0 ? null : right / (right + wrong)
+}
+
 /**
- * Two records of one lesson: the best score, `finished` if either is, and the outcomes of the later run.
- * `best` is only ever the maximum of the two: a score enters a record when a run is COMPLETED (the answer
- * that completes it, or a repeat starting), never from a partial run, so it cannot depend on which side is
- * merged first, with two devices or with three.
+ * Two records of one lesson. The facts are "run N, exercise E ended so": a set that only grows, so the
+ * result does not depend on the order copies meet in. A run whose exercises are all known (the lesson's
+ * `size`) joins `best` and is dropped (its lesson is `finished`); the highest run stays as the current one;
+ * and ONE earlier incomplete run is kept as `held`, so a device that already moved to a repeat does not
+ * lose the half another device still has to bring. Limit, by design: of several earlier incomplete runs
+ * only the newest is kept, so the guarantee holds for one run left half-done behind the current one.
+ * `best` is the maximum of the copies' own and of the runs completed here.
  */
 export function mergeLessonRecords(a: LessonRecord, b: LessonRecord): LessonRecord {
-  const run = Math.max(a.run, b.run)
-  const outcomes: Record<string, LessonOutcome> = {}
+  const runs = new Map<number, Record<string, LessonOutcome>>()
+  const add = (run: number, outcomes: Readonly<Record<string, LessonOutcome>>): void => {
+    const into = runs.get(run) ?? {}
+    mergeOutcomes(into, outcomes)
+    runs.set(run, into)
+  }
   for (const record of [a, b]) {
-    if (record.run !== run) continue
-    for (const [id, outcome] of Object.entries(record.outcomes)) {
-      const have = outcomes[id]
-      if (have === undefined || OUTCOME_RANK[outcome] > OUTCOME_RANK[have]) outcomes[id] = outcome
+    add(record.run, record.outcomes)
+    if (record.held !== undefined) add(record.held.run, record.held.outcomes)
+  }
+  const top = Math.max(a.run, b.run)
+  const size = Math.max(a.size ?? 0, b.size ?? 0)
+  let best = maxScore(a.best, b.best)
+  let finished = a.finished || b.finished
+  let held: { run: number; outcomes: Record<string, LessonOutcome> } | undefined
+  for (const [run, outcomes] of [...runs].toSorted(([x], [y]) => y - x)) {
+    const complete = size > 0 && Object.keys(outcomes).length >= size
+    if (complete) {
+      best = maxScore(best, scoreOfOutcomes(outcomes))
+      if (run < top) finished = true
+    } else if (run < top && held === undefined && Object.keys(outcomes).length > 0) {
+      held = { run, outcomes }
     }
   }
+  const outcomes = runs.get(top) ?? {}
   return {
-    best: maxScore(a.best, b.best),
+    best,
     at: a.at >= b.at ? a.at : b.at,
-    finished: a.finished || b.finished,
-    run,
+    finished,
+    run: top,
     outcomes: Object.fromEntries(Object.entries(outcomes).toSorted(([x], [y]) => (x < y ? -1 : 1)).slice(0, MAX_LESSON_EXERCISES)),
+    ...(size > 0 ? { size } : {}),
+    ...(held === undefined ? {} : { held: { run: held.run, outcomes: Object.fromEntries(Object.entries(held.outcomes).toSorted(([x], [y]) => (x < y ? -1 : 1)).slice(0, MAX_LESSON_EXERCISES)) } }),
   }
 }
 
@@ -333,7 +398,7 @@ export function exercisesDone(progress: Progress, lessonId: string, exerciseIds:
  */
 export function markExercise(progress: Progress, lessonId: string, exerciseId: string, outcome: LessonOutcome, now: Date, zone: string, exerciseIds: readonly string[]): Progress {
   const current = progress.completed[lessonId]
-  const fresh: LessonRecord = { best: null, at: now.toISOString(), finished: false, run: current?.run ?? 0, outcomes: { [exerciseId]: outcome } }
+  const fresh: LessonRecord = { best: null, at: now.toISOString(), finished: false, run: current?.run ?? 0, outcomes: { [exerciseId]: outcome }, ...(exerciseIds.length > 0 ? { size: exerciseIds.length } : {}) }
   const merged = withCompletedScore(withRecord(progress, lessonId, fresh), lessonId, exerciseIds)
   return stamped(outcome === 'skipped' ? merged : practised(merged, now, zone), now)
 }
@@ -346,7 +411,7 @@ export function markExercise(progress: Progress, lessonId: string, exerciseId: s
 export function startRepeat(progress: Progress, lessonId: string, exerciseIds: readonly string[], now: Date): Progress {
   const previous = progress.completed[lessonId]
   if (previous === undefined || !runComplete(previous, exerciseIds)) return progress
-  const record: LessonRecord = { best: lessonScoreOf(progress, lessonId, exerciseIds), at: now.toISOString(), finished: true, run: previous.run + 1, outcomes: {} }
+  const record: LessonRecord = { best: lessonScoreOf(progress, lessonId, exerciseIds), at: now.toISOString(), finished: true, run: previous.run + 1, outcomes: {}, ...(exerciseIds.length > 0 ? { size: exerciseIds.length } : {}) }
   return stamped({ ...progress, completed: { ...progress.completed, [lessonId]: record } }, now)
 }
 
