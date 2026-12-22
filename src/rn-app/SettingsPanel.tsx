@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { View } from 'react-native'
-import { EmptyState, KitScreenScroll, Row, ScreenToolbar, SelectRow, Section, ToggleRow, useKitLanguage, useKitTheme } from '@dominevo/viewer-kit'
+import { EmptyState, KitScreenScroll, Row, SaveDiscardBar, ScreenToolbar, SelectRow, Section, ToggleRow, useKitLanguage, useKitTheme } from '@dominevo/viewer-kit'
 import { setReminder } from '../shared/progress.js'
 import { reminderTimes } from './model/stored.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
@@ -9,6 +9,8 @@ import { formatMegabytes, missingOf } from './model/downloads.js'
 import { useExtraLesson } from './extra-lesson.js'
 import { DownloadsScreen } from './path/DownloadsScreen.js'
 import { usePushedScreen } from './pushed-screen.js'
+import { ReviewSettings } from './today/ReviewSettings.js'
+import { useReviewDraft } from './today/use-review-draft.js'
 import { Note } from './ui.js'
 import { useAppT } from './use-t.js'
 
@@ -26,6 +28,7 @@ export function SettingsPanel(): React.JSX.Element {
   const { ready, progress, update, downloads, unitRefs } = usePractice()
   const [showDownloads, setShowDownloads] = useState(false)
   const extra = useExtraLesson()
+  const review = useReviewDraft()
   usePushedScreen(showDownloads, () => setShowDownloads(false))
   if (extra.screen !== null) return extra.screen
   if (showDownloads && downloads !== null) {
@@ -44,6 +47,7 @@ export function SettingsPanel(): React.JSX.Element {
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={t('settings.title')} />
       <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
+        {review === null ? null : <ReviewSettings draft={review} />}
         <Section title={t('settings.reminderSection')}>
           <ToggleRow label={t('settings.reminder')} description={t('settings.reminderHint')} value={reminder.enabled} onValueChange={(enabled) => change({ enabled })} haptic="action" />
           <SelectRow label={t('settings.time')} options={reminderTimes().map((time) => ({ value: time, label: time }))} value={reminder.time} onChange={(time) => change({ time })} last />
@@ -75,6 +79,7 @@ export function SettingsPanel(): React.JSX.Element {
         )}
         <Note>{t('settings.note')}</Note>
       </KitScreenScroll>
+      {review !== null && review.dirty ? <SaveDiscardBar onSave={review.save} onDiscard={review.discard} message={t('activities.save')} dirty /> : null}
     </View>
   )
 }

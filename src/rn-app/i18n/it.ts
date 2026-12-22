@@ -1,9 +1,11 @@
 import type { AppCatalog } from './translate.js'
+import { TODAY_IT } from './today-it.js'
 
 /** Le stringhe italiane dell'app. Ogni chiave esiste anche in `en.ts` (uno spec le tiene uguali). */
 export const IT: AppCatalog = {
   locale: 'it',
   strings: {
+    ...TODAY_IT,
     'app.sections.lessons': 'Lezioni',
     'app.sections.review': 'Ripasso',
     'app.sections.today': 'Oggi',

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Today is the daily review: one plan a day of due cards, your mistakes and the rest, in 5, 10 or 15 minutes (a length chosen in Today holds for that day only; the usual one is in Settings), with the activities you choose, a streak and week row, the idiom of the day and a way back to the lesson. Cards are rated No, Barely, Yes or Instantly, each showing when it comes back; a card rated No returns once at the end of its group. Exercises use the lesson player and never touch the lesson records. The review needs no network when its units are on the phone. Listening and speaking show as not available until the phone can read aloud and listen (planning#1396)
 - The app needs viewer 0.1.203 or later (host API 22). The bottom bar now reads Lessons and Review, and Settings holds the reminder, the extra lesson, the language and the sync state that lived under More; Today and Idioms appear when they have a screen (planning#1396)
 - Lessons is a path: pick a level, see how far it is, continue where you stopped, open a unit to see its lessons. A lesson left half-way says how many exercises are done and resumes at the next one. A unit the hub lists but the app could not read is shown in its place, told apart as needing the network or damaged (planning#1396)
 - A lesson opens at its rule and examples with one button to start; a lesson left half-way goes straight back to the next exercise (planning#1396)

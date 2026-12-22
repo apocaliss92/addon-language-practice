@@ -1,0 +1,58 @@
+import { useState } from 'react'
+import { Text, View } from 'react-native'
+import { KitScreenScroll, Row, SaveDiscardBar, ScreenToolbar, Section, ToggleRow } from '@dominevo/viewer-kit'
+import { DEVICE_CAPABILITIES } from '../capabilities.js'
+import { activityStates } from '../model/today/activities.js'
+import { usePushedScreen } from '../pushed-screen.js'
+import { useTheme } from '../theme.js'
+import { useAppT } from '../use-t.js'
+import type { ReviewDraftState } from './use-review-draft.js'
+
+const ICONS = { cards: 'layers', listening: 'headphones', writing: 'pen-line', speaking: 'mic', idioms: 'quote', reading: 'book-open' } as const
+
+/** The activities the review draws from: a toggle each, at least one on, and an unavailable one visible with the true reason. */
+export function ActivityRows({ draft }: { readonly draft: ReviewDraftState }): React.JSX.Element {
+  const t = useAppT()
+  const { colors, typography, spacing } = useTheme()
+  const [refused, setRefused] = useState(false)
+  const states = activityStates(DEVICE_CAPABILITIES)
+  return (
+    <View style={{ gap: spacing.lg }}>
+      <Section>
+        {states.map((state, i) => {
+          const last = i === states.length - 1
+          if (state.reason !== null) {
+            return <Row key={state.id} icon={ICONS[state.id]} label={t(`activities.${state.id}`)} description={t(state.reason === 'speak' ? 'activities.noSpeak' : 'activities.noRecognise')} value={t('activities.unavailable')} disabled last={last} testID={`activity-${state.id}`} />
+          }
+          return <ToggleRow key={state.id} label={t(`activities.${state.id}`)} description={t(`activities.${state.id}Hint`)} value={draft.current.activities.includes(state.id)} onValueChange={() => setRefused(!draft.toggle(state.id))} last={last} />
+        })}
+      </Section>
+      {refused ? <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{t('activities.lastOne')}</Text> : null}
+    </View>
+  )
+}
+
+/** The activities screen opened from Today: its own draft and its own Save / Discard. */
+export function ActivitiesScreen({ draft, onBack }: { readonly draft: ReviewDraftState; readonly onBack: () => void }): React.JSX.Element {
+  const t = useAppT()
+  const { spacing, colors, typography } = useTheme()
+  const leave = (): void => {
+    draft.discard()
+    onBack()
+  }
+  const saveAndLeave = (): void => {
+    draft.save()
+    onBack()
+  }
+  usePushedScreen(true, leave)
+  return (
+    <View style={{ flex: 1 }}>
+      <ScreenToolbar title={t('activities.title')} onBack={leave} />
+      <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
+        <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{t('activities.intro')}</Text>
+        <ActivityRows draft={draft} />
+      </KitScreenScroll>
+      {draft.dirty ? <SaveDiscardBar onSave={saveAndLeave} onDiscard={draft.discard} message={t('activities.save')} dirty /> : null}
+    </View>
+  )
+}
