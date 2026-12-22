@@ -1,19 +1,27 @@
 import { useMemo, useState } from 'react'
 import { Text, TextInput, View } from 'react-native'
 import { KitScreenScroll, ScreenToolbar, useKitTheme } from '@dominevo/viewer-kit'
-import type { Exercise } from '../shared/content-schema.js'
+import type { Exercise, Language } from '../shared/content-schema.js'
 import { DEVICE_CAPABILITIES } from './capabilities.js'
-import { expectedAnswer, gradeExercise, type Answer } from './model/grade.js'
+import { choiceOrder } from './model/choice-order.js'
+import { expectedAnswer, gradeExercise, type Answer, type Graded } from './model/grade.js'
+import { attemptOf, currentExercise, groupOf, isOver, recordResult, skipGroup, startSession, summarise, type Session, type SessionSummary, type SkillGroup, type Settled, type Step } from './model/session.js'
 import { ActionButton, Bar, Note, OptionRow, WordChip, type OptionState } from './ui.js'
 import { useAppT } from './use-t.js'
 
 export interface ExercisePlayerProps {
   readonly title: string
   readonly exercises: readonly Exercise[]
-  /** Called once, after the last exercise, with the right/wrong of each in order. */
-  readonly onFinish: (results: readonly boolean[]) => void
+  /** The language the learner writes: typed answers are judged by its rules. */
+  readonly language: Language
+  /** Called once, when no exercise is left to ask (a wrong one has been asked again first). */
+  readonly onFinish: (summary: SessionSummary) => void
+  /** Called as each exercise leaves for good: answered (right, wrong or ungraded) or skipped. */
+  readonly onSettled?: (settled: Settled) => void
+  /** The exercises of a part-way lesson that are already done: they are not asked again. */
+  readonly doneIds?: readonly string[]
   readonly onExit: () => void
-  /** Placement shows no right answer: the learner is being placed, not taught. */
+  /** Placement shows no right answer and asks nothing twice: the learner is being placed, not taught. */
   readonly silent?: boolean
 }
 
@@ -27,6 +35,12 @@ interface Draft {
 }
 
 const EMPTY_DRAFT: Draft = { index: null, text: '', built: [], said: false }
+
+/** An answer was checked: how it was judged, and the session as it will be when the learner continues. */
+interface Checked {
+  readonly graded: Graded
+  readonly step: Step
+}
 
 function answerOf(exercise: Exercise, draft: Draft): Answer | null {
   switch (exercise.type) {
@@ -43,39 +57,37 @@ function answerOf(exercise: Exercise, draft: Draft): Answer | null {
   }
 }
 
+const isGood = (graded: Graded): boolean => graded.grade === 'right' || graded.grade === 'right-note' || graded.grade === 'ungraded'
+
 /** One lesson's exercises, one at a time: answer, check, see the right answer when wrong, continue. */
-export function ExercisePlayer({ title, exercises, onFinish, onExit, silent = false }: ExercisePlayerProps): React.JSX.Element {
+export function ExercisePlayer({ title, exercises, language, onFinish, onSettled, doneIds, onExit, silent = false }: ExercisePlayerProps): React.JSX.Element {
   const t = useAppT()
   const { colors, radius, spacing, typography } = useKitTheme()
-  const [position, setPosition] = useState(0)
+  const [session, setSession] = useState<Session>(() => startSession(exercises, doneIds, silent ? 1 : undefined))
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT)
-  const [checked, setChecked] = useState<boolean | null>(null)
-  const [results, setResults] = useState<readonly boolean[]>([])
+  const [checked, setChecked] = useState<Checked | null>(null)
 
-  const exercise = exercises[position]
-  const answer = useMemo(() => (exercise === undefined ? null : answerOf(exercise, draft)), [exercise, draft])
-  if (exercise === undefined) return <ScreenToolbar title={title} onBack={onExit} />
+  const exercise = currentExercise(session)
+  const answer = useMemo(() => (exercise === null ? null : answerOf(exercise, draft)), [exercise, draft])
+  // The options of a choice are shown shuffled, differently on each attempt of the same exercise.
+  const order = useMemo(() => (exercise === null ? [] : choiceOrder(exercise, `${title}:${attemptOf(session, exercise.id)}`)), [exercise, session, title])
+  if (exercise === null) return <ScreenToolbar title={title} onBack={onExit} />
 
-  const check = (): void => {
-    if (answer === null) return
-    const correct = gradeExercise(exercise, answer)
-    if (silent) {
-      advance([...results, correct])
-      return
-    }
-    setChecked(correct)
-    setResults([...results, correct])
-  }
-  const advance = (all: readonly boolean[]): void => {
-    if (position + 1 >= exercises.length) {
-      onFinish(all)
-      return
-    }
-    setResults(all)
-    setPosition(position + 1)
+  const settle = (step: Step): void => {
+    for (const one of step.settled) onSettled?.(one)
+    setSession(step.session)
     setDraft(EMPTY_DRAFT)
     setChecked(null)
+    if (isOver(step.session)) onFinish(summarise(step.session))
   }
+  const check = (): void => {
+    if (answer === null) return
+    const graded = gradeExercise(exercise, answer, { language })
+    const step = recordResult(session, graded.grade)
+    if (silent) settle(step)
+    else setChecked({ graded, step })
+  }
+  const skip = (group: SkillGroup): void => settle(skipGroup(session, group))
 
   const optionState = (i: number): OptionState => {
     if (exercise.type !== 'choice') return 'idle'
@@ -83,19 +95,22 @@ export function ExercisePlayer({ title, exercises, onFinish, onExit, silent = fa
     if (i === exercise.answer) return 'right'
     return draft.index === i ? 'wrong' : 'idle'
   }
+  const group = groupOf(exercise)
+  const last = checked !== null && isOver(checked.step.session)
+  const position = Math.min(exercises.length, exercises.length - session.queue.length + 1)
 
   return (
     <View style={{ flex: 1 }}>
-      <ScreenToolbar title={title} subtitle={t('player.progress', { n: position + 1, total: exercises.length })} onBack={onExit} />
+      <ScreenToolbar title={title} subtitle={t('player.progress', { n: position, total: exercises.length })} onBack={onExit} />
       <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }} keyboardShouldPersistTaps="handled">
-        <Bar fraction={position / exercises.length} />
+        <Bar fraction={(position - 1) / exercises.length} />
         <Text style={{ color: colors.foregroundSubtle, fontSize: typography.size.sm }}>{t(`player.kind.${exercise.type}`)}</Text>
         <Text style={{ color: colors.foreground, fontSize: typography.size.lg + 6, fontWeight: typography.weight.medium }}>{promptOf(exercise, t)}</Text>
 
         {exercise.type === 'choice' ? (
           <View style={{ gap: spacing.lg }}>
-            {exercise.options.map((option, i) => (
-              <OptionRow key={option} label={option} state={optionState(i)} disabled={checked !== null} onPress={() => setDraft({ ...draft, index: i })} />
+            {order.map((i) => (
+              <OptionRow key={exercise.options[i]} label={exercise.options[i] ?? ''} state={optionState(i)} disabled={checked !== null} onPress={() => setDraft({ ...draft, index: i })} />
             ))}
           </View>
         ) : null}
@@ -158,6 +173,10 @@ export function ExercisePlayer({ title, exercises, onFinish, onExit, silent = fa
             <OptionRow label={t('player.saidIt')} state={draft.said ? 'selected' : 'idle'} disabled={checked !== null} onPress={() => setDraft({ ...draft, said: !draft.said })} />
           </View>
         ) : null}
+
+        {group !== null && checked === null ? (
+          <ActionButton label={t(`player.skip.${group}`)} tone="neutral" onPress={() => skip(group)} />
+        ) : null}
       </KitScreenScroll>
 
       <View
@@ -166,22 +185,38 @@ export function ExercisePlayer({ title, exercises, onFinish, onExit, silent = fa
           gap: spacing.lg,
           borderTopWidth: 1,
           borderTopColor: colors.border,
-          backgroundColor: checked === null ? colors.backgroundElevated : checked ? colors.successFill : colors.dangerFill,
+          backgroundColor: checked === null ? colors.backgroundElevated : isGood(checked.graded) ? colors.successFill : colors.dangerFill,
         }}
       >
         {checked !== null ? (
-          <Text style={{ color: checked ? colors.successOn : colors.dangerOn, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>
-            {checked ? t('player.correct') : t('player.answerWas', { answer: expectedAnswer(exercise) })}
+          <Text style={{ color: isGood(checked.graded) ? colors.successOn : colors.dangerOn, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>
+            {feedbackOf(checked.graded, exercise, t)}
           </Text>
         ) : null}
         {checked === null ? (
           <ActionButton label={t('player.check')} disabled={answer === null} onPress={check} />
         ) : (
-          <ActionButton label={t(position + 1 >= exercises.length ? 'player.finish' : 'player.continue')} tone={checked ? 'primary' : 'neutral'} onPress={() => advance(results)} />
+          <ActionButton label={t(last ? 'player.finish' : 'player.continue')} tone={isGood(checked.graded) ? 'primary' : 'neutral'} onPress={() => settle(checked.step)} />
         )}
       </View>
     </View>
   )
+}
+
+function feedbackOf(graded: Graded, exercise: Exercise, t: ReturnType<typeof useAppT>): string {
+  const answer = expectedAnswer(exercise)
+  switch (graded.grade) {
+    case 'right':
+      return t('player.correct')
+    case 'right-note':
+      return t(`player.note.${graded.note ?? 'accent'}`, { answer })
+    case 'almost':
+      return t('player.almost', { answer })
+    case 'ungraded':
+      return t('player.ungraded')
+    case 'wrong':
+      return t('player.answerWas', { answer })
+  }
 }
 
 function promptOf(exercise: Exercise, t: ReturnType<typeof useAppT>): string {
@@ -191,8 +226,9 @@ function promptOf(exercise: Exercise, t: ReturnType<typeof useAppT>): string {
     case 'translate':
     case 'reorder':
       return exercise.prompt
+    // The sentence is not shown before the answer: this is a listening exercise.
     case 'listening':
-      return DEVICE_CAPABILITIES.speak ? t('player.listenPrompt') : exercise.spoken
+      return t('player.listenPrompt')
     case 'pronunciation':
       return `${exercise.phrase}\n${exercise.meaning}`
   }

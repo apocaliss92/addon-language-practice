@@ -9,6 +9,7 @@ import {
   dayKey,
   dueCount,
   emptyProgress,
+  markExerciseSkipped,
   lessonDone,
   markExerciseDone,
   mergeProgress,
@@ -256,5 +257,29 @@ describe('shouldRemind', () => {
     expect(shouldRemind(at('2026-03-28T07:05:00.000Z'), rome, null)).toBe(true) // 08:05 local
     expect(shouldRemind(at('2026-03-30T05:55:00.000Z'), rome, null)).toBe(false) // 07:55 local, summer time
     expect(shouldRemind(at('2026-03-30T06:05:00.000Z'), rome, null)).toBe(true) // 08:05 local
+  })
+})
+
+describe('skipped exercises', () => {
+  const ids = ['e1', 'e2', 'e3']
+  const at = new Date('2026-05-01T10:00:00.000Z')
+
+  it('are stored apart from done, count for finishing, and do not count as a practised day', () => {
+    let p = markExerciseSkipped(emptyProgress('en-it', at), 'l1', 'e2', ids, at, 'UTC')
+    expect(p.completed['l1']).toMatchObject({ done: [], skipped: ['e2'], finished: false })
+    expect(p.days).toEqual([])
+    p = markExerciseDone(p, 'l1', 'e1', ids, 0, at, 'UTC')
+    expect(resumeIndex(p, 'l1', ids)).toBe(2)
+    p = markExerciseDone(p, 'l1', 'e3', ids, 0, at, 'UTC')
+    expect(p.completed['l1']).toMatchObject({ done: ['e1', 'e3'], skipped: ['e2'], finished: true })
+    expect(resumeIndex(p, 'l1', ids)).toBeNull()
+  })
+
+  it('merge by union within a run and reset with a repeat', () => {
+    const a = markExerciseSkipped(emptyProgress('en-it', at), 'l1', 'e1', ids, at, 'UTC')
+    const b = markExerciseSkipped(emptyProgress('en-it', at), 'l1', 'e2', ids, at, 'UTC')
+    expect(mergeProgress(a, b).completed['l1']?.skipped).toEqual(['e1', 'e2'])
+    const done = completeLesson(a, 'l1', 0.9, at, 'UTC')
+    expect(startRepeat(done, 'l1', at).completed['l1']).toMatchObject({ skipped: [], done: [], score: 0.9, finished: true })
   })
 })

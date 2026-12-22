@@ -4,7 +4,6 @@ import { EmptyState, KitScreenScroll, ScreenToolbar, SelectRow, Section, useKitT
 import { TOPICS, type Exercise, type Language, type Topic } from '../shared/content-schema.js'
 import { ExercisePlayer } from './ExercisePlayer.js'
 import { pairLabel } from './LearnSection.js'
-import { lessonScore } from './model/grade.js'
 import { percent } from './model/format.js'
 import { usePractice } from './practice.js'
 import { usePushedScreen } from './pushed-screen.js'
@@ -51,8 +50,9 @@ export function MoreSection(): React.JSX.Element {
       <ExercisePlayer
         title={t('more.extraTitle')}
         exercises={extra.exercises}
+        language={isLanguage(to) ? to : 'en'}
         onExit={() => setExtra({ kind: 'idle' })}
-        onFinish={(results) => setExtra({ kind: 'done', score: lessonScore(results) })}
+        onFinish={(summary) => setExtra({ kind: 'done', score: summary.score })}
       />
     )
   }

@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { EmptyState, KitScreenScroll, MenuRow, ScreenToolbar, SelectRow, Section, StatTile, useKitTheme } from '@dominevo/viewer-kit'
-import { LEVELS, type ContentModule, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
-import { addWords, completeLesson, currentStreak, dueCount, setLevel, unitDone } from '../shared/progress.js'
+import { LEVELS, type ContentModule, type Language, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
+import { addWords, completeLesson, currentStreak, dueCount, markExerciseDone, markExerciseSkipped, resumeIndex, setLevel, startRepeat, unitDone } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
 import { ExercisePlayer } from './ExercisePlayer.js'
-import { lessonScore } from './model/grade.js'
+import { wordsMetIn } from './model/review-words.js'
 import { levelAfterProgress } from './model/level-flow.js'
 import { percent } from './model/format.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
@@ -16,7 +16,7 @@ import { useAppT } from './use-t.js'
 
 type View_ =
   | { readonly kind: 'list' }
-  | { readonly kind: 'lesson'; readonly lesson: Lesson }
+  | { readonly kind: 'lesson'; readonly lesson: Lesson; readonly doneIds: readonly string[] }
   | { readonly kind: 'lesson-done'; readonly lesson: Lesson; readonly score: number }
   | { readonly kind: 'placement'; readonly test: PlacementTest }
   | { readonly kind: 'placement-done'; readonly level: Level }
@@ -42,6 +42,19 @@ export function LearnSection(): React.JSX.Element {
   const mine = modules.filter((m) => `${m.from}-${m.to}` === pair).toSorted(byLevel)
   const level: Level = progress.level ?? 'A1'
   const available = mine.map((m) => m.level)
+  const language: Language = mine[0]?.to ?? 'en'
+
+  /** A finished lesson starts again from the first exercise; one left part-way resumes at the next. */
+  const startLesson = (lesson: Lesson): void => {
+    const ids = lesson.exercises.map((e) => e.id)
+    const record = progress.completed[lesson.id]
+    if (record !== undefined && resumeIndex(progress, lesson.id, ids) === null) {
+      update((p, now) => startRepeat(p, lesson.id, now))
+      setView({ kind: 'lesson', lesson, doneIds: [] })
+      return
+    }
+    setView({ kind: 'lesson', lesson, doneIds: [...(record?.done ?? []), ...(record?.skipped ?? [])] })
+  }
 
   const startPlacement = (): void => {
     setPlacementError(null)
@@ -57,10 +70,15 @@ export function LearnSection(): React.JSX.Element {
         title={t('learn.placementTitle')}
         exercises={view.test.items.map((item) => item.exercise)}
         silent
+        language={language}
         onExit={() => setView({ kind: 'list' })}
-        onFinish={(results) => {
+        onFinish={(summary) => {
+          // A skipped or ungraded exercise says nothing about the level: only right and wrong are placed on.
           const placed = placeLevel(
-            view.test.items.map((item, i) => ({ level: item.level, correct: results[i] === true })),
+            view.test.items.flatMap((item) => {
+              const outcome = summary.first[item.exercise.id]
+              return outcome === 'right' || outcome === 'wrong' ? [{ level: item.level, correct: outcome === 'right' }] : []
+            }),
             available,
           )
           update((p, now) => setLevel(p, placed, now))
@@ -76,16 +94,27 @@ export function LearnSection(): React.JSX.Element {
     const lesson = view.lesson
     return (
       <ExercisePlayer
+        key={lesson.id}
         title={lesson.title}
         exercises={lesson.exercises}
+        language={language}
+        doneIds={view.doneIds}
         onExit={() => setView({ kind: 'list' })}
-        onFinish={(results) => {
-          const score = lessonScore(results)
+        onSettled={(settled) => {
+          const ids = lesson.exercises.map((e) => e.id)
+          // A skipped exercise is stored apart and feeds nothing; only an exercise actually done brings its words to the review.
+          update((p, now) =>
+            settled.outcome === 'skipped'
+              ? markExerciseSkipped(p, lesson.id, settled.exercise.id, ids, now, deviceTimeZone())
+              : addWords(markExerciseDone(p, lesson.id, settled.exercise.id, ids, 0, now, deviceTimeZone()), wordsMetIn(settled.exercise, lesson.words), now),
+          )
+        }}
+        onFinish={(summary) => {
           update((p, now) => {
-            const done = addWords(completeLesson(p, lesson.id, score, now, deviceTimeZone()), lesson.words, now)
+            const done = completeLesson(p, lesson.id, summary.score, now, deviceTimeZone())
             return setLevel(done, levelAfterProgress(done, mine, done.level ?? 'A1'), now)
           })
-          setView({ kind: 'lesson-done', lesson, score })
+          setView({ kind: 'lesson-done', lesson, score: summary.score })
         }}
       />
     )
@@ -95,7 +124,7 @@ export function LearnSection(): React.JSX.Element {
       <EmptyState
         icon="check"
         title={t('learn.lessonDone', { title: view.lesson.title })}
-        body={t('learn.lessonScore', { score: percent(view.score), words: view.lesson.words.length })}
+        body={t('learn.lessonScore', { score: percent(view.score), words: view.lesson.words.filter((w) => progress.cards[w.id] !== undefined).length })}
         action={{ label: t('common.continue'), onPress: () => setView({ kind: 'list' }) }}
       />
     )
@@ -151,7 +180,7 @@ export function LearnSection(): React.JSX.Element {
                       label={lesson.title}
                       icon={locked ? 'lock' : best === undefined ? 'book' : 'check'}
                       disabled={locked}
-                      onPress={() => setView({ kind: 'lesson', lesson })}
+                      onPress={() => startLesson(lesson)}
                       trailing={<Text style={{ color: colors.foregroundMuted }}>{locked ? t('learn.locked', { level: module.level }) : best === undefined ? t(`skill.${lesson.skill}`) : percent(best.score)}</Text>}
                       testID={`lesson-${lesson.id}`}
                     />

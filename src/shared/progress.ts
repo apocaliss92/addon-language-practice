@@ -93,6 +93,8 @@ export const LessonRecordSchema = z.object({
   finished: z.boolean(),
   run: z.number().int().min(0),
   done: z.array(IdSchema).max(MAX_LESSON_EXERCISES),
+  /** Exercises the learner skipped (could not speak or listen): neither right nor wrong, and they do not block the lesson. */
+  skipped: z.array(IdSchema).max(MAX_LESSON_EXERCISES).default([]),
 })
 export type LessonRecord = z.infer<typeof LessonRecordSchema>
 
@@ -203,12 +205,14 @@ export function mergeLessonRecords(a: LessonRecord, b: LessonRecord): LessonReco
   const winner = b.score > a.score || (b.score === a.score && b.at > a.at) ? b : a
   const run = Math.max(a.run, b.run)
   const done = [...(a.run === run ? a.done : []), ...(b.run === run ? b.done : [])]
+  const skipped = [...(a.run === run ? a.skipped : []), ...(b.run === run ? b.skipped : [])]
   return {
     score: winner.score,
     at: winner.at,
     finished: a.finished || b.finished,
     run,
     done: [...new Set(done)].toSorted().slice(0, MAX_LESSON_EXERCISES),
+    skipped: [...new Set(skipped)].toSorted().slice(0, MAX_LESSON_EXERCISES),
   }
 }
 
@@ -231,19 +235,50 @@ export function markExerciseDone(
   now: Date,
   zone: string,
 ): Progress {
-  const run = progress.completed[lessonId]?.run ?? 0
+  return settleExercise(progress, lessonId, exerciseId, 'done', exerciseIds, score, now, zone)
+}
+
+/**
+ * One exercise was skipped (the learner cannot speak or listen right now). It is stored apart from `done`,
+ * it counts for finishing the lesson and for nothing else: not a score, not a practised day, not a review word.
+ */
+export function markExerciseSkipped(
+  progress: Progress,
+  lessonId: string,
+  exerciseId: string,
+  exerciseIds: readonly string[],
+  now: Date,
+  zone: string,
+): Progress {
+  return settleExercise(progress, lessonId, exerciseId, 'skipped', exerciseIds, 0, now, zone)
+}
+
+function settleExercise(
+  progress: Progress,
+  lessonId: string,
+  exerciseId: string,
+  bucket: 'done' | 'skipped',
+  exerciseIds: readonly string[],
+  score: number,
+  now: Date,
+  zone: string,
+): Progress {
   const current = progress.completed[lessonId]
+  const run = current?.run ?? 0
   const done = new Set(current !== undefined && current.run === run ? current.done : [])
-  done.add(exerciseId)
-  const all = exerciseIds.every((id) => done.has(id))
-  const fresh: LessonRecord = { score, at: now.toISOString(), finished: all, run, done: [...done] }
-  return stamped(practised(withRecord(progress, lessonId, fresh), now, zone), now)
+  const skipped = new Set(current !== undefined && current.run === run ? current.skipped : [])
+  if (bucket === 'done') done.add(exerciseId)
+  else skipped.add(exerciseId)
+  const all = exerciseIds.every((id) => done.has(id) || skipped.has(id))
+  const fresh: LessonRecord = { score, at: now.toISOString(), finished: all, run, done: [...done], skipped: [...skipped] }
+  const merged = withRecord(progress, lessonId, fresh)
+  return stamped(bucket === 'done' ? practised(merged, now, zone) : merged, now)
 }
 
 /** The whole lesson was finished in one go. */
 export function completeLesson(progress: Progress, lessonId: string, score: number, now: Date, zone: string): Progress {
   const run = progress.completed[lessonId]?.run ?? 0
-  const fresh: LessonRecord = { score, at: now.toISOString(), finished: true, run, done: [] }
+  const fresh: LessonRecord = { score, at: now.toISOString(), finished: true, run, done: [], skipped: [] }
   return stamped(practised(withRecord(progress, lessonId, fresh), now, zone), now)
 }
 
@@ -254,14 +289,15 @@ export function completeLesson(progress: Progress, lessonId: string, score: numb
 export function startRepeat(progress: Progress, lessonId: string, now: Date): Progress {
   const previous = progress.completed[lessonId]
   if (previous === undefined) return progress
-  const record: LessonRecord = { ...previous, run: previous.run + 1, done: [] }
+  const record: LessonRecord = { ...previous, run: previous.run + 1, done: [], skipped: [] }
   return stamped({ ...progress, completed: { ...progress.completed, [lessonId]: record } }, now)
 }
 
 /** The index of the exercise to resume at, or `null` when every exercise of the current run is done. */
 export function resumeIndex(progress: Progress, lessonId: string, exerciseIds: readonly string[]): number | null {
-  const done = progress.completed[lessonId]?.done ?? []
-  const at = exerciseIds.findIndex((id) => !done.includes(id))
+  const record = progress.completed[lessonId]
+  const passed = [...(record?.done ?? []), ...(record?.skipped ?? [])]
+  const at = exerciseIds.findIndex((id) => !passed.includes(id))
   return at === -1 ? null : at
 }
 

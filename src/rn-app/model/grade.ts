@@ -1,4 +1,4 @@
-import { checkChoice, checkReorder, checkText } from '../../shared/answer-check.js'
+import { checkChoice, checkReorder, judgeText, type TextNote, type TextRules } from '../../shared/answer-check.js'
 import type { Exercise } from '../../shared/content-schema.js'
 
 /** What the learner gave for one exercise; the kind says which exercise types it can answer. */
@@ -9,19 +9,42 @@ export type Answer =
   /** Pronunciation without speech recognition: the learner says it aloud and confirms. */
   | { readonly kind: 'done' }
 
-export function gradeExercise(exercise: Exercise, answer: Answer): boolean {
+/**
+ * How an answer was judged. `ungraded` is a pronunciation the learner confirmed: nothing heard it, so
+ * it is never right and never wrong, and it stays out of the score.
+ */
+export type Grade = 'right' | 'right-note' | 'almost' | 'wrong' | 'ungraded'
+
+export interface Graded {
+  readonly grade: Grade
+  /** What the learner wrote differently from the listed answer, for `right-note`. */
+  readonly note: TextNote | null
+}
+
+const graded = (grade: Grade, note: TextNote | null = null): Graded => ({ grade, note })
+
+/** Typed answers are judged per language: `rules.language` is the language the learner writes. */
+export function gradeExercise(exercise: Exercise, answer: Answer, rules: TextRules): Graded {
   switch (exercise.type) {
     case 'choice':
-      return answer.kind === 'index' && checkChoice(answer.value, exercise.answer)
+      return graded(answer.kind === 'index' && checkChoice(answer.value, exercise.answer) ? 'right' : 'wrong')
     case 'fill':
     case 'translate':
-    case 'listening':
-      return answer.kind === 'text' && checkText(answer.value, exercise.answers)
+    case 'listening': {
+      if (answer.kind !== 'text') return graded('wrong')
+      const judged = judgeText(answer.value, exercise.answers, rules)
+      return graded(judged.verdict, judged.note)
+    }
     case 'reorder':
-      return answer.kind === 'words' && checkReorder(answer.value, exercise.answer)
+      return graded(answer.kind === 'words' && checkReorder(answer.value, exercise.answer) ? 'right' : 'wrong')
     case 'pronunciation':
-      return answer.kind === 'done'
+      return graded(answer.kind === 'done' ? 'ungraded' : 'wrong')
   }
+}
+
+/** Right, or right with a remark about the spelling. */
+export function isRight(grade: Grade): boolean {
+  return grade === 'right' || grade === 'right-note'
 }
 
 /** The answer to show after a wrong one. */
@@ -38,10 +61,4 @@ export function expectedAnswer(exercise: Exercise): string {
     case 'pronunciation':
       return exercise.phrase
   }
-}
-
-/** The share of exercises answered right; no exercises is 0, never NaN. */
-export function lessonScore(results: readonly boolean[]): number {
-  if (results.length === 0) return 0
-  return results.filter(Boolean).length / results.length
 }
