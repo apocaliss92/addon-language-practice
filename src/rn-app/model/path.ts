@@ -31,8 +31,8 @@ export interface ReadyUnitRow {
   readonly resume: LessonRow | null
 }
 
-/** Why a listed unit is not here: its file was damaged, or it could not be fetched (no network, a refusal). */
-export type GapReason = 'damaged' | 'unreachable'
+/** Why a listed unit is not here: its file was damaged, it was written for a newer app, or it could not be fetched (no network, a refusal). */
+export type GapReason = 'damaged' | 'unreachable' | 'newer-app'
 
 /** A unit the hub lists whose file the loader left out; `position` is its place in the level's list. */
 export interface UnitGap {

@@ -42,14 +42,15 @@ function GapRow({ row, last }: { readonly row: GapUnitRow; readonly last: boolea
   const t = useAppT()
   const { colors, typography } = useTheme()
   const unreachable = row.reason === 'unreachable'
+  const newer = row.reason === 'newer-app'
   return (
     <Row
       label={row.title}
-      description={unreachable ? t('path.needsNetwork') : t('path.damaged')}
+      description={t(unreachable ? 'path.needsNetwork' : newer ? 'path.unitNewer' : 'path.damaged')}
       disabled
       last={last}
       leading={<StateDisc number={row.number} state={{ kind: 'ring', fraction: 0, current: false }} label={row.title} />}
-      right={<Icon name={unreachable ? 'cloud-off' : 'x'} size={typography.size.xl} color={colors.foregroundMuted} />}
+      right={<Icon name={unreachable ? 'cloud-off' : newer ? 'download' : 'x'} size={typography.size.xl} color={colors.foregroundMuted} />}
       testID={`unit-${row.id}`}
     />
   )

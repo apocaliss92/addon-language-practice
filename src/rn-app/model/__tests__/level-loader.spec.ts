@@ -188,7 +188,7 @@ describe('levels that cannot be read', () => {
     expect(out.unreadable).toEqual([{ level: 'A2', reason: 'unreadable' }])
   })
 
-  it('one damaged unit leaves out only that unit, one for a newer app fails the level', async () => {
+  it('one damaged unit, or one written for a newer app, leaves out only that unit and says why', async () => {
     const { f } = fetchers()
     const with1 = (failure: ConstructorParameters<typeof ContentUnreadableError>[0]): LevelFetchers => ({
       ...f,
@@ -198,7 +198,9 @@ describe('levels that cannot be read', () => {
     expect(damaged.unreadable).toEqual([])
     expect(damaged.loaded.map((l) => [l.content.units.map((u) => u.id), l.missing])).toEqual([[[unitA.id], [unitB.id]]])
     const newer = await loadLevelsTolerant([entry], with1({ ok: false, reason: 'needs-newer-app', found: 3 }), new HashCache(), new HashCache())
-    expect(newer.unreadable).toEqual([{ level: 'A1', reason: 'needs-newer-app' }])
+    expect(newer.unreadable).toEqual([])
+    expect(newer.loaded.map((l) => [l.content.units.map((u) => u.id), l.gaps.map((g) => [g.id, g.reason])])).toEqual([[[unitA.id], [[unitB.id, 'newer-app']]]])
+    expect(damaged.loaded[0]?.gaps.map((g) => g.reason)).toEqual(['damaged'])
   })
 
   it('a network failure is not "unreadable": the level is not named as damaged', async () => {

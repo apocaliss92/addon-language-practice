@@ -4,7 +4,7 @@
  * opening a level again asks for nothing and a changed file (a new hash) is fetched anew. Nothing here is
  * written to device storage: unit and idiom files are never key-value values.
  */
-import type { UnitGap } from './path.js'
+import type { GapReason, UnitGap } from './path.js'
 import { ContentUnreadableError, levelIdOf, type CatalogLevel, type IdiomDeck, type Level, type LevelContent, type LevelIndex, type UnitFile } from '../../shared/content-schema.js'
 
 /** The three requests, each of which throws on a network failure or a refusal. */
@@ -35,9 +35,14 @@ export interface LoadedLevel {
   readonly gaps: readonly UnitGap[]
 }
 
+function gapReasonOf(error: unknown): GapReason {
+  if (!(error instanceof ContentUnreadableError)) return 'unreachable'
+  return error.failure.reason === 'needs-newer-app' ? 'newer-app' : 'damaged'
+}
+
 /**
  * A level from its index and its unit files. One unit file that is damaged or cannot be fetched leaves only that unit out
- * (named in `missing`); one written for a newer app fails the level by that name; the index failing fails the level, because nothing can be listed without it.
+ * (named in `missing`); one written for a newer app is left out the same way, with its own reason; the index failing fails the level, because nothing can be listed without it.
  */
 export async function loadLevelTolerant(entry: CatalogLevel, fetch: LevelFetchers, indexes: HashCache<LevelIndex>, units: HashCache<UnitFile>): Promise<LoadedLevel> {
   const index = await indexes.through(entry.index.hash, () => fetch.index(entry))
@@ -50,10 +55,9 @@ export async function loadLevelTolerant(entry: CatalogLevel, fetch: LevelFetcher
       files.push(await units.through(unit.hash, () => fetch.unit(entry, unit.id)))
     } catch (error) {
       if (error instanceof ContentUnreadableError) damaged = error
-      // A level written for a newer app is named as such, never half open. One damaged file leaves out only its unit.
-      if (error instanceof ContentUnreadableError && error.failure.reason === 'needs-newer-app') throw error
+      // One file that is damaged, or written for a newer app, leaves out only its unit, and says which.
       missing.push(unit.id)
-      gaps.push({ id: unit.id, title: index.units.find((u) => u.id === unit.id)?.title ?? unit.id, position, reason: error instanceof ContentUnreadableError ? 'damaged' : 'unreachable' })
+      gaps.push({ id: unit.id, title: index.units.find((u) => u.id === unit.id)?.title ?? unit.id, position, reason: gapReasonOf(error) })
     }
   }
   // Nothing readable and at least one file damaged: the level itself is unreadable, not empty.
