@@ -4,6 +4,12 @@
   "level": "A1",
   "id": "kennenlernen",
   "title": "Conoscersi",
+  "review": {
+    "date": "2026-12-22",
+    "checker": "Second read by another language model (independent of the author); not checked by a native speaker",
+    "fixed": 25,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "hallo-sagen",
@@ -414,6 +420,10 @@
           "contrast": [
             "ß/ss"
           ],
+          "present": {
+            "du": "heißt",
+            "er": "heißt"
+          },
           "examples": [
             {
               "text": "Ich heiße Paul.",
@@ -768,6 +778,14 @@
           "contrast": [
             "sein irregolare"
           ],
+          "present": {
+            "ich": "bin",
+            "du": "bist",
+            "er": "ist",
+            "wir": "sind",
+            "ihr": "seid",
+            "sie": "sind"
+          },
           "examples": [
             {
               "text": "Ich bin Anna.",
@@ -1091,8 +1109,7 @@
           "spoken": "Hallo, wie geht's?",
           "answers": [
             "Hallo, wie geht's",
-            "Hallo, wie geht es",
-            "Hallo, wie gehts"
+            "Hallo, wie geht es"
           ]
         },
         {
@@ -1197,7 +1214,7 @@
         {
           "kind": "word",
           "pos": "pronoun",
-          "id": "er-he",
+          "id": "er",
           "term": "er",
           "meaning": "lui",
           "level": "A1",
@@ -1295,7 +1312,7 @@
             "frau",
             "du",
             "sie-formal",
-            "er-he",
+            "er",
             "sie-she"
           ],
           "skill": "reading",
@@ -1460,7 +1477,7 @@
           "id": "du-oder-sie-fill-er",
           "type": "fill",
           "items": [
-            "er-he",
+            "er",
             "heissen"
           ],
           "skill": "writing",
@@ -1598,7 +1615,9 @@
           "term": "aus",
           "meaning": "da (provenienza); di",
           "level": "A1",
-          "governs": "dativo",
+          "governs": {
+            "case": "dative"
+          },
           "examples": [
             {
               "text": "Anna kommt aus Deutschland.",
@@ -1886,7 +1905,12 @@
             "hier"
           ],
           "orders": [
-            "Ja, hier wohne ich"
+            [
+              "Ja,",
+              "hier",
+              "wohne",
+              "ich"
+            ]
           ]
         },
         {
