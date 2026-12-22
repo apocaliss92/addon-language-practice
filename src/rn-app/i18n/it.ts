@@ -192,5 +192,7 @@ export const IT: AppCatalog = {
     'intro.rule': 'Regola',
     'intro.start': 'Provo',
     'intro.examples': 'Esempi',
+    'save.phone': "Non salvato sul telefono: manca lo spazio. Quello che hai fatto è in memoria e va all'hub, ma se chiudi l'app può andare perso.",
+    'save.hub': "Salvato sul telefono, non ancora sull'hub. Si invia da solo appena c'è la rete.",
   },
 }

@@ -1,10 +1,13 @@
 import { useState } from 'react'
+import { View } from 'react-native'
 import { EmptyState, useHostBack, useKitNetwork } from '@dominevo/viewer-kit'
 import { LEVELS, type Language, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
 import { addWords, lessonScoreOf, markExercise, setLevel, startRepeat } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
 import { ContentNotice } from './ContentNotice.js'
 import { ExercisePlayer } from './ExercisePlayer.js'
+import { saveNotice } from './model/save-notice.js'
+import { SaveNoticeLine } from './path/SaveNoticeLine.js'
 import { lessonStart } from './model/lesson-start.js'
 import { cardsMetIn } from './model/review-words.js'
 import { recogniseCard } from '../shared/id-maps.js'
@@ -12,6 +15,7 @@ import { levelAfterProgress } from './model/level-flow.js'
 import { percent } from './model/format.js'
 import { continueTarget, levelPercent, unitRows, type ReadyUnitRow, type UnitRow } from './model/path.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
+import { useTheme } from './theme.js'
 import { usePractice } from './practice.js'
 import { usePushedScreen } from './pushed-screen.js'
 import type { LevelTab } from './path/LevelPicker.js'
@@ -38,10 +42,12 @@ export function LearnSection(): React.JSX.Element {
   const t = useAppT()
   const practice = usePractice()
   const network = useKitNetwork()
+  const { spacing } = useTheme()
   const { modules, pair, progress, update } = practice
   const [view, setView] = useState<View_>(LIST)
   const [chosen, setChosen] = useState<Level | null>(null)
   const [filter, setFilter] = useState<PathFilter>('all')
+  const saving = saveNotice(practice)
   const [placementError, setPlacementError] = useState<string | null>(null)
   // A lesson, the placement test and their result pages are pushed screens: no section bar, and Back returns where they came from.
   const pushed = view.kind !== 'list' && view.kind !== 'unit'
@@ -107,7 +113,7 @@ export function LearnSection(): React.JSX.Element {
   }
   if (view.kind === 'intro') {
     const intro = view
-    return <LessonIntro lesson={intro.lesson} done={intro.doneIds.length} onBack={() => setView(intro.from)} onStart={() => setView({ kind: 'lesson', lesson: intro.lesson, doneIds: intro.doneIds, from: intro.from })} />
+    return <LessonIntro lesson={intro.lesson} saving={saving} done={intro.doneIds.length} onBack={() => setView(intro.from)} onStart={() => setView({ kind: 'lesson', lesson: intro.lesson, doneIds: intro.doneIds, from: intro.from })} />
   }
   if (view.kind === 'lesson') {
     const lesson = view.lesson
@@ -142,7 +148,14 @@ export function LearnSection(): React.JSX.Element {
     // The score is computed from the whole lesson, so a lesson done in two sittings is scored on all of it; nothing graded has none.
     const score = lessonScoreOf(progress, done.id, done.exercises.map((e) => e.id))
     const body = score === null ? t('learn.lessonNoScore', { words }) : t('learn.lessonScore', { score: percent(score), words })
-    return <EmptyState icon="check" title={t('learn.lessonDone', { title: done.title })} body={body} action={{ label: t('common.continue'), onPress: () => setView(origin) }} />
+    return (
+      <View style={{ flex: 1 }}>
+        <View style={{ padding: spacing.xl }}>
+          <SaveNoticeLine notice={saving} />
+        </View>
+        <EmptyState icon="check" title={t('learn.lessonDone', { title: done.title })} body={body} action={{ label: t('common.continue'), onPress: () => setView(origin) }} />
+      </View>
+    )
   }
 
   const rowsOf = (level: Level): readonly UnitRow[] | null => {
@@ -154,7 +167,7 @@ export function LearnSection(): React.JSX.Element {
     const rows = rowsOf(view.level) ?? []
     const row = rows.find((r): r is ReadyUnitRow => r.kind === 'ready' && r.unit.id === view.unitId)
     if (row === undefined) return <EmptyState icon="book-open" title={t('content.loadingTitle')} body={t('content.loadingBody')} action={{ label: t('path.back'), onPress: () => setView(LIST) }} />
-    return <UnitScreen level={view.level} unitCount={rows.length} row={row} onBack={() => setView(LIST)} onOpenLesson={(lesson) => startLesson(lesson.lesson, view)} />
+    return <UnitScreen saving={saving} level={view.level} unitCount={rows.length} row={row} onBack={() => setView(LIST)} onOpenLesson={(lesson) => startLesson(lesson.lesson, view)} />
   }
 
   const offline = network?.kind === 'offline'
@@ -182,6 +195,7 @@ export function LearnSection(): React.JSX.Element {
 
   return (
     <PathScreen
+      saving={saving}
       title={t('app.sections.lessons')}
       offline={offline}
       tabs={tabs}

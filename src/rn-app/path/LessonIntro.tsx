@@ -3,17 +3,20 @@ import { Button, KitScreenScroll, Row, ScreenToolbar, Section } from '@dominevo/
 import type { Lesson } from '../../shared/content-schema.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
+import type { SaveNotice } from '../model/save-notice.js'
 import { Bar } from './Bar.js'
+import { SaveNoticeLine } from './SaveNoticeLine.js'
 
 export interface LessonIntroProps {
   readonly lesson: Lesson
   readonly done: number
+  readonly saving: SaveNotice | null
   readonly onBack: () => void
   readonly onStart: () => void
 }
 
 /** The rule a lesson teaches, with its examples, before the first exercise; one button goes on. */
-export function LessonIntro({ lesson, done, onBack, onStart }: LessonIntroProps): React.JSX.Element {
+export function LessonIntro({ lesson, done, saving, onBack, onStart }: LessonIntroProps): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
   const total = lesson.exercises.length
@@ -24,6 +27,7 @@ export function LessonIntro({ lesson, done, onBack, onStart }: LessonIntroProps)
         <Bar fraction={total === 0 ? 0 : done / total} />
       </View>
       <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
+        <SaveNoticeLine notice={saving} />
         <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.xl, fontWeight: typography.weight.medium }}>{t('intro.rule')}</Text>
         <Text accessibilityRole="header" style={{ color: colors.foreground, fontSize: typography.size.xxxl, fontWeight: typography.weight.bold }}>
           {lesson.grammar}

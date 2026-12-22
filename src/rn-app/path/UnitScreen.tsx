@@ -5,7 +5,9 @@ import type { LessonRow, ReadyUnitRow } from '../model/path.js'
 import { plural } from '../plural.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
+import type { SaveNotice } from '../model/save-notice.js'
 import { Notice } from './Notice.js'
+import { SaveNoticeLine } from './SaveNoticeLine.js'
 import { Pills } from './Pills.js'
 import { StateDisc } from './StateDisc.js'
 import { lessonSubtitle } from './unit-text.js'
@@ -14,6 +16,7 @@ export interface UnitScreenProps {
   readonly level: Level
   readonly unitCount: number
   readonly row: ReadyUnitRow
+  readonly saving: SaveNotice | null
   readonly onBack: () => void
   readonly onOpenLesson: (lesson: LessonRow) => void
 }
@@ -25,7 +28,7 @@ function facts(row: ReadyUnitRow, words: (n: number) => string): readonly string
 }
 
 /** One unit: where it stands, the lesson to take next, and its lessons. */
-export function UnitScreen({ level, unitCount, row, onBack, onOpenLesson }: UnitScreenProps): React.JSX.Element {
+export function UnitScreen({ level, unitCount, row, saving, onBack, onOpenLesson }: UnitScreenProps): React.JSX.Element {
   const t = useAppT()
   const { spacing } = useTheme()
   const next = row.resume ?? row.lessons.find((l) => l.state === 'next') ?? null
@@ -33,6 +36,7 @@ export function UnitScreen({ level, unitCount, row, onBack, onOpenLesson }: Unit
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={row.unit.title} subtitle={t('path.unitSubtitle', { level, n: row.number, total: unitCount })} onBack={onBack} />
       <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
+        <SaveNoticeLine notice={saving} />
         {row.resume === null ? null : <Notice icon="bookmark" text={t('path.paused', { title: row.resume.lesson.title, done: row.resume.done, total: row.resume.total })} testID="paused-notice" />}
         <Pills labels={facts(row, (n) => plural(t, 'path.words', n))} />
         {next === null ? null : <Button label={t(next.state === 'in-progress' ? 'path.continueLesson' : 'path.startLesson', { title: next.lesson.title })} size="lg" onPress={() => onOpenLesson(next)} testID="continue-unit" />}

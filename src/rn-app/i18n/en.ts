@@ -192,5 +192,7 @@ export const EN: AppCatalog = {
     'intro.rule': 'Rule',
     'intro.start': "Let's try",
     'intro.examples': 'Examples',
+    'save.phone': 'Not saved on the phone: there is no space. What you did is kept in memory and goes to the hub, but closing the app can lose it.',
+    'save.hub': 'Saved on the phone, not on the hub yet. It is sent on its own as soon as there is a network.',
   },
 }

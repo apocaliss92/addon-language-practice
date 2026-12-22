@@ -8,7 +8,9 @@ import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
 import { ContinueCard } from './ContinueCard.js'
 import { LevelPicker, type LevelTab } from './LevelPicker.js'
+import type { SaveNotice } from '../model/save-notice.js'
 import { Notice } from './Notice.js'
+import { SaveNoticeLine } from './SaveNoticeLine.js'
 import { StateDisc } from './StateDisc.js'
 import { unitSubtitle } from './unit-text.js'
 
@@ -22,6 +24,7 @@ export type PathBody =
 export interface PathScreenProps {
   readonly title: string
   readonly offline: boolean
+  readonly saving: SaveNotice | null
   readonly tabs: readonly LevelTab[]
   readonly selected: Level
   readonly onSelect: (level: Level) => void
@@ -66,6 +69,7 @@ export function PathScreen(props: PathScreenProps): React.JSX.Element {
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={props.title} />
       <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
+        <SaveNoticeLine notice={props.saving} />
         {props.offline ? <Notice icon="wifi-off" text={t('path.offline')} testID="offline-notice" /> : null}
         <LevelPicker tabs={props.tabs} selected={props.selected} onSelect={props.onSelect} />
         {body.kind === 'message' ? (
