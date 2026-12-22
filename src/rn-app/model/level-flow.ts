@@ -1,4 +1,6 @@
-import { LEVELS, type ContentModule, type Level, type Word } from '../../shared/content-schema.js'
+import { LEVELS, type Language, type LessonItem, type LevelContent, type Level } from '../../shared/content-schema.js'
+import { recogniseCard } from '../../shared/id-maps.js'
+import { genderBadge, profileOf } from '../../shared/languages/index.js'
 import { unitDone, type Progress } from '../../shared/progress.js'
 
 /**
@@ -6,7 +8,7 @@ import { unitDone, type Progress } from '../../shared/progress.js'
  * of the current level is done (each lesson at the pass score). Never a level whose module is not on the
  * device, and never down.
  */
-export function levelAfterProgress(progress: Progress, modules: readonly ContentModule[], current: Level): Level {
+export function levelAfterProgress(progress: Progress, modules: readonly LevelContent[], current: Level): Level {
   const here = modules.filter((m) => m.level === current)
   if (here.length === 0) return current
   if (!here.every((m) => m.units.every((unit) => unitDone(unit, progress)))) return current
@@ -14,15 +16,27 @@ export function levelAfterProgress(progress: Progress, modules: readonly Content
   return next ?? current
 }
 
-/** Every word of the downloaded modules by id: what a review card shows. */
-export function wordIndex(modules: readonly ContentModule[]): ReadonlyMap<string, Word> {
-  const words = new Map<string, Word>()
-  for (const m of modules) {
-    for (const unit of m.units) {
+/** What a review card shows: the item and the language it is in. */
+export interface CardView {
+  readonly item: LessonItem
+  readonly language: Language
+}
+
+/** Every review card of the downloaded levels by card id (`<item>:recognise`). */
+export function cardIndex(levels: readonly LevelContent[]): ReadonlyMap<string, CardView> {
+  const cards = new Map<string, CardView>()
+  for (const level of levels) {
+    for (const unit of level.units) {
       for (const lesson of unit.lessons) {
-        for (const word of lesson.words) words.set(word.id, word)
+        for (const item of lesson.items) cards.set(recogniseCard(item.id), { item, language: level.to })
       }
     }
   }
-  return words
+  return cards
+}
+
+/** The word as it is written on a card: a noun with its article, the gender being part of the word. */
+export function termShown(item: LessonItem, language: Language): string {
+  const badge = item.kind === 'word' && item.pos === 'noun' ? genderBadge(profileOf(language), item.gender) : null
+  return badge === null || badge.article === null ? item.term : `${badge.article} ${item.term}`
 }

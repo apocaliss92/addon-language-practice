@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import type { Exercise } from '../../../shared/content-schema.js'
+import * as make from './make.js'
 import { expectedAnswer, gradeExercise, isRight } from '../grade.js'
 
-const choice: Exercise = { id: 'c1', type: 'choice', prompt: 'Which one is "cat"?', options: ['cane', 'gatto', 'topo'], answer: 1 }
-const fill: Exercise = { id: 'f1', type: 'fill', prompt: 'Io ___ uno studente.', answers: ['sono'] }
-const translate: Exercise = { id: 't1', type: 'translate', prompt: 'Good morning', answers: ['Buongiorno', 'Buon giorno'] }
-const reorder: Exercise = { id: 'r1', type: 'reorder', prompt: 'I am happy', words: ['felice', 'sono', 'Io'], answer: ['Io', 'sono', 'felice'] }
-const listening: Exercise = { id: 'l1', type: 'listening', spoken: 'Come stai?', answers: ['Come stai?'] }
-const pronunciation: Exercise = { id: 'p1', type: 'pronunciation', phrase: 'Piacere', meaning: 'Nice to meet you' }
+const choice = make.choice('c1', 'Which one is "cat"?', ['cane', 'gatto', 'topo'], 1)
+const fill = make.fill('f1', 'Io ___ uno studente.', ['sono'])
+const translate = make.translate('t1', 'Good morning', ['Buongiorno', 'Buon giorno'])
+const reorder = make.reorder('r1', 'I am happy', ['felice', 'sono', 'Io'], ['Io', 'sono', 'felice'])
+const listening = make.listening('l1', 'Come stai?', ['How are you?', 'Where are you?'], 0)
+const dictation = make.dictation('d1', 'Come stai?', ['Come stai?'])
+const pronunciation = make.pronunciation('p1', 'Piacere', 'Nice to meet you')
 
 const rules = { language: 'it' } as const
 
@@ -22,13 +23,15 @@ describe('gradeExercise', () => {
     expect(gradeExercise(fill, { kind: 'text', value: ' SONO ' }, rules).grade).toBe('right')
     expect(gradeExercise(translate, { kind: 'text', value: 'buon giorno!' }, rules).grade).toBe('right')
     expect(gradeExercise(translate, { kind: 'text', value: 'buonasera' }, rules).grade).toBe('wrong')
-    expect(gradeExercise(listening, { kind: 'text', value: 'come stai' }, rules).grade).toBe('right')
+    expect(gradeExercise(dictation, { kind: 'text', value: 'come stai' }, rules).grade).toBe('right')
+    expect(gradeExercise(listening, { kind: 'index', value: 0 }, rules).grade).toBe('right')
+    expect(gradeExercise(listening, { kind: 'index', value: 1 }, rules).grade).toBe('wrong')
   })
 
   it('carries the note of an accepted spelling and the almost of a typo', () => {
-    const cosi: Exercise = { id: 'f2', type: 'fill', prompt: 'Va ___ bene.', answers: ['così'] }
+    const cosi = make.fill('f2', 'Va ___ bene.', ['così'])
     expect(gradeExercise(cosi, { kind: 'text', value: 'cosi' }, rules)).toEqual({ grade: 'right-note', note: 'accent' })
-    const long: Exercise = { id: 't2', type: 'translate', prompt: 'Library', answers: ['biblioteca'] }
+    const long = make.translate('t2', 'Library', ['biblioteca'])
     expect(gradeExercise(long, { kind: 'text', value: 'bibloteca' }, rules).grade).toBe('almost')
   })
 
@@ -48,10 +51,11 @@ describe('gradeExercise', () => {
 describe('expectedAnswer', () => {
   it('names the answer to show after a wrong one, per type', () => {
     expect(expectedAnswer(choice)).toBe('gatto')
-    expect(expectedAnswer(fill)).toBe('sono')
+    expect(expectedAnswer(fill)).toBe('Io sono uno studente.')
     expect(expectedAnswer(translate)).toBe('Buongiorno')
     expect(expectedAnswer(reorder)).toBe('Io sono felice')
-    expect(expectedAnswer(listening)).toBe('Come stai?')
+    expect(expectedAnswer(listening)).toBe('How are you?')
+    expect(expectedAnswer(dictation)).toBe('Come stai?')
     expect(expectedAnswer(pronunciation)).toBe('Piacere')
   })
 })

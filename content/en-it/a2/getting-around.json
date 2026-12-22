@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "pair": "en-it",
+  "level": "A2",
+  "id": "getting-around",
+  "title": "Getting around",
+  "lessons": [
+    {
+      "id": "directions",
+      "title": "Directions",
+      "canDo": "I can ask where the station is and understand left and right.",
+      "topic": "public",
+      "grammar": "prepositions a, in, da",
+      "intro": {
+        "text": "Italian uses a with destra and sinistra: a destra, a sinistra.",
+        "examples": [
+          {
+            "text": "Dov'è la stazione?",
+            "translation": "Where is the station?"
+          },
+          {
+            "text": "La stazione è a destra.",
+            "translation": "The station is on the right."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "dove",
+          "term": "dove",
+          "meaning": "where",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Dov'è la stazione?",
+              "translation": "Where is the station?"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "destra",
+          "term": "a destra",
+          "meaning": "to the right",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "La stazione è a destra.",
+              "translation": "The station is on the right."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "sinistra",
+          "term": "a sinistra",
+          "meaning": "to the left",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Gira a sinistra.",
+              "translation": "Turn left."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stazione",
+          "term": "stazione",
+          "meaning": "station",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Vado alla stazione.",
+              "translation": "I am going to the station."
+            }
+          ],
+          "gender": "feminine",
+          "plural": "stazioni",
+          "illustrable": true
+        }
+      ],
+      "exercises": [
+        {
+          "id": "directions-meaning",
+          "type": "choice",
+          "items": [
+            "dove",
+            "stazione"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Dov'è is where is.",
+          "prompt": "What does \"Dov'è la stazione?\" mean?",
+          "options": [
+            "When is the train?",
+            "Who is at the station?",
+            "Where is the station?"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "directions-left",
+          "type": "choice",
+          "items": [
+            "sinistra"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "A sinistra is to the left.",
+          "prompt": "How do you say \"to the left\"?",
+          "options": [
+            "a destra",
+            "a sinistra",
+            "dritto"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "directions-fill-right",
+          "type": "fill",
+          "items": [
+            "destra",
+            "stazione"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "A destra means to the right.",
+          "prompt": "La stazione è ___ destra. (on the right)",
+          "answers": [
+            "a"
+          ],
+          "full": "La stazione è a destra."
+        },
+        {
+          "id": "directions-fill-where",
+          "type": "fill",
+          "items": [
+            "dove",
+            "stazione"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dov'è is dove plus è.",
+          "prompt": "___ la stazione?",
+          "answers": [
+            "Dov'è"
+          ],
+          "full": "Dov'è la stazione?"
+        },
+        {
+          "id": "directions-turn",
+          "type": "translate",
+          "items": [
+            "sinistra"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Gira is the tu command; giri is the formal one.",
+          "prompt": "Turn left",
+          "answers": [
+            "gira a sinistra",
+            "giri a sinistra",
+            "svolta a sinistra"
+          ],
+          "full": "Gira a sinistra."
+        },
+        {
+          "id": "directions-station-right",
+          "type": "translate",
+          "items": [
+            "stazione",
+            "destra"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "La stazione è a destra.",
+          "prompt": "The station is on the right",
+          "answers": [
+            "la stazione è a destra",
+            "la stazione e a destra"
+          ],
+          "full": "La stazione è a destra."
+        },
+        {
+          "id": "directions-order",
+          "type": "reorder",
+          "items": [
+            "dove",
+            "stazione"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dov'è comes first in a question.",
+          "prompt": "Where is the station?",
+          "words": [
+            "la",
+            "stazione",
+            "dov'è"
+          ],
+          "answer": [
+            "dov'è",
+            "la",
+            "stazione"
+          ]
+        },
+        {
+          "id": "directions-hear",
+          "type": "listening",
+          "items": [
+            "stazione"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Vado alla stazione means I am going to the station.",
+          "spoken": "Vado alla stazione",
+          "options": [
+            "I am at the station",
+            "I am leaving the station",
+            "I am going to the station"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "directions-write",
+          "type": "dictation",
+          "items": [
+            "stazione"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Write what you hear.",
+          "spoken": "Vado alla stazione.",
+          "answers": [
+            "Vado alla stazione."
+          ]
+        },
+        {
+          "id": "directions-gender",
+          "type": "gender",
+          "items": [
+            "stazione"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Stazione is feminine: la stazione.",
+          "noun": "stazione",
+          "answer": "feminine"
+        },
+        {
+          "id": "directions-say",
+          "type": "pronunciation",
+          "items": [
+            "dove",
+            "stazione"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "Say dov'è as one word.",
+          "phrase": "Dov'è la stazione?",
+          "meaning": "Where is the station?"
+        }
+      ]
+    }
+  ]
+}

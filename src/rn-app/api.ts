@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { z } from 'zod'
 import { useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
-import { CatalogSchema, ContentModuleSchema, ExerciseSchema, PlacementTestSchema, type Catalog, type ContentModule, type Exercise, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
+import { CatalogSchema, ExerciseSchema, LevelIndexSchema, LevelContentSchema, PlacementTestSchema, UnitFileSchema, levelIdOf, type Catalog, type CatalogLevel, type Exercise, type Language, type LevelContent, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
 import { readProgress } from '../shared/progress-read.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { AckSchema, type Ack, type ProgressOp } from '../shared/progress-ops.js'
@@ -37,9 +37,12 @@ export interface ExtraLessonInput {
 /** Everything the app asks of the hub. Each call throws on a network failure or a non-2xx answer. */
 export interface LanguageApi {
   catalog(): Promise<Catalog>
-  /** The module file as text (it is stored as it came, so it works offline) plus its parsed form. */
-  module(id: string): Promise<{ readonly text: string; readonly module: ContentModule }>
-  placement(id: string): Promise<{ readonly text: string; readonly test: PlacementTest }>
+  /**
+   * One level as the screens read it: its index and every unit file, fetched by the name and hash the
+   * catalog lists. `text` is what is stored on the phone, so the level works offline.
+   */
+  level(entry: CatalogLevel): Promise<{ readonly text: string; readonly level: LevelContent }>
+  placement(pair: string): Promise<{ readonly text: string; readonly test: PlacementTest }>
   /** The hub's document, or `notModified` when its revision is still `knownRev`. */
   progress(pair: string, knownRev: number): Promise<FetchedProgress>
   /** Sends a batch of operations. A batch the hub calls malformed throws `OpsRejected`. */
@@ -83,12 +86,16 @@ export function useLanguageApi(): LanguageApi {
     }
     return {
       catalog: async () => CatalogSchema.parse(json(await request('/catalog'))),
-      module: async (id) => {
-        const text = await request(`/modules/${encodeURIComponent(id)}`)
-        return { text, module: ContentModuleSchema.parse(json(text)) }
+      level: async (entry) => {
+        const base = `${encodeURIComponent(entry.pair)}/${entry.level.toLowerCase()}`
+        const index = LevelIndexSchema.parse(json(await request(`/level/${base}`)))
+        const units = []
+        for (const unit of index.units) units.push(UnitFileSchema.parse(json(await request(`/unit/${base}/${encodeURIComponent(unit.id)}`))))
+        const level = LevelContentSchema.parse({ id: levelIdOf(entry.pair, entry.level), from: entry.from, to: entry.to, level: entry.level, title: index.title, version: index.version, units })
+        return { text: JSON.stringify(level), level }
       },
-      placement: async (id) => {
-        const text = await request(`/placement/${encodeURIComponent(id)}`)
+      placement: async (pair) => {
+        const text = await request(`/placement/${encodeURIComponent(pair)}`)
         return { text, test: PlacementTestSchema.parse(json(text)) }
       },
       progress: async (pair, knownRev) => {

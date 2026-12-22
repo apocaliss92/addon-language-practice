@@ -6,6 +6,7 @@
  */
 import type { z } from 'zod'
 import { LevelSchema } from './content-schema.js'
+import { applyIdMap, idMapOf } from './id-maps.js'
 import {
   ACTIVITIES,
   DaySchema,
@@ -173,7 +174,7 @@ export function readProgress(raw: unknown, fallbackPair: string | null, now: Dat
   if (pair === null || !PairSchema.safeParse(pair).success) return null
 
   const updatedAt = source['updatedAt']
-  const progress: Progress = {
+  const stored: Progress = {
     schemaVersion: PROGRESS_SCHEMA_VERSION,
     pair,
     level: readOr(LevelSchema.nullable(), source['level'], null, 'level', dropped),
@@ -188,7 +189,8 @@ export function readProgress(raw: unknown, fallbackPair: string | null, now: Dat
     rev: count(source['rev']),
     updatedAt: typeof updatedAt === 'string' && updatedAt.length > 0 ? updatedAt : now.toISOString(),
   }
-  return { progress, dropped, migratedFrom: legacy ? 1 : null }
+  // Progress written against the ids of an older content version moves to the new ones, once.
+  return { progress: applyIdMap(stored, idMapOf(pair)), dropped, migratedFrom: legacy ? 1 : null }
 }
 
 /** A short stable fingerprint of a value's JSON, to name a preserved raw copy (not a security hash). */

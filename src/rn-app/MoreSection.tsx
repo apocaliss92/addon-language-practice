@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { View } from 'react-native'
 import { EmptyState, KitScreenScroll, ScreenToolbar, SelectRow, Section, useKitTheme } from '@dominevo/viewer-kit'
-import { TOPICS, type Exercise, type Language, type Topic } from '../shared/content-schema.js'
+import { LANGUAGES, TOPICS, type Exercise, type Language, type Topic } from '../shared/content-schema.js'
 import { ExercisePlayer } from './ExercisePlayer.js'
 import { pairLabel } from './LearnSection.js'
 import { percent } from './model/format.js'
@@ -17,7 +17,7 @@ type Extra =
   | { readonly kind: 'play'; readonly exercises: readonly Exercise[] }
   | { readonly kind: 'done'; readonly score: number | null }
 
-const isLanguage = (value: string): value is Language => value === 'it' || value === 'en' || value === 'de'
+const isLanguage = (value: string): value is Language => LANGUAGES.some((language) => language === value)
 
 /** More: the optional AI extra lesson (through the hub's language model, off with the reason when there is none), the language and the sync state. */
 export function MoreSection(): React.JSX.Element {

@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 2,
+  "pair": "en-it",
+  "level": "A1",
+  "id": "at-the-cafe",
+  "title": "At the cafe",
+  "lessons": [
+    {
+      "id": "ordering-a-coffee",
+      "title": "Ordering a coffee",
+      "canDo": "I can order a coffee or a water and ask for the bill.",
+      "topic": "public",
+      "grammar": "vorrei + un/una",
+      "intro": {
+        "text": "Vorrei is the polite way to ask for something in a cafe.",
+        "examples": [
+          {
+            "text": "Vorrei un caffè.",
+            "translation": "I would like a coffee."
+          },
+          {
+            "text": "Il conto, per favore.",
+            "translation": "The bill, please."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "caffe",
+          "term": "caffè",
+          "meaning": "coffee",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Vorrei un caffè.",
+              "translation": "I would like a coffee."
+            }
+          ],
+          "gender": "masculine",
+          "plural": "caffè",
+          "illustrable": true
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "acqua",
+          "term": "acqua",
+          "meaning": "water",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Vorrei un'acqua, per favore.",
+              "translation": "I would like a water, please."
+            }
+          ],
+          "gender": "feminine",
+          "plural": "acque",
+          "illustrable": true
+        },
+        {
+          "kind": "phrase",
+          "id": "vorrei",
+          "term": "vorrei",
+          "meaning": "I would like",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Vorrei un caffè.",
+              "translation": "I would like a coffee."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "conto",
+          "term": "conto",
+          "meaning": "bill",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Il conto, per favore.",
+              "translation": "The bill, please."
+            }
+          ],
+          "gender": "masculine",
+          "plural": "conti",
+          "illustrable": false
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ordering-a-coffee-bill",
+          "type": "choice",
+          "items": [
+            "conto"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Il conto is the bill.",
+          "prompt": "Which one means \"the bill\"?",
+          "options": [
+            "il tavolo",
+            "il menù",
+            "il conto"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ordering-a-coffee-water",
+          "type": "choice",
+          "items": [
+            "acqua"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Acqua is water.",
+          "prompt": "How do you say \"water\"?",
+          "options": [
+            "pane",
+            "acqua",
+            "latte"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ordering-a-coffee-article",
+          "type": "fill",
+          "items": [
+            "vorrei",
+            "caffe"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Caffè is masculine, so it takes un.",
+          "prompt": "Vorrei ___ caffè, per favore.",
+          "answers": [
+            "un"
+          ],
+          "full": "Vorrei un caffè, per favore."
+        },
+        {
+          "id": "ordering-a-coffee-ask-bill",
+          "type": "fill",
+          "items": [
+            "conto"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il conto, per favore.",
+          "prompt": "Il ___, per favore.",
+          "answers": [
+            "conto"
+          ],
+          "full": "Il conto, per favore."
+        },
+        {
+          "id": "ordering-a-coffee-order-water",
+          "type": "translate",
+          "items": [
+            "vorrei",
+            "acqua"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Acqua is feminine and starts with a vowel, so un'acqua.",
+          "prompt": "I would like a water, please",
+          "answers": [
+            "vorrei un'acqua, per favore",
+            "vorrei un'acqua per favore"
+          ],
+          "full": "Vorrei un'acqua, per favore."
+        },
+        {
+          "id": "ordering-a-coffee-order-coffee",
+          "type": "translate",
+          "items": [
+            "caffe"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Un caffè, per favore is the shortest polite order.",
+          "prompt": "A coffee, please",
+          "answers": [
+            "un caffè, per favore",
+            "un caffè per favore"
+          ],
+          "full": "Un caffè, per favore."
+        },
+        {
+          "id": "ordering-a-coffee-order",
+          "type": "reorder",
+          "items": [
+            "conto"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il conto first, then per favore.",
+          "prompt": "The bill, please",
+          "words": [
+            "per",
+            "il",
+            "favore",
+            "conto"
+          ],
+          "answer": [
+            "il",
+            "conto",
+            "per",
+            "favore"
+          ]
+        },
+        {
+          "id": "ordering-a-coffee-hear",
+          "type": "listening",
+          "items": [
+            "caffe"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Un caffè is a coffee.",
+          "spoken": "Un caffè, per favore",
+          "options": [
+            "A water, please",
+            "A coffee, please",
+            "The bill, please"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ordering-a-coffee-write",
+          "type": "dictation",
+          "items": [
+            "vorrei",
+            "caffe"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Write what you hear.",
+          "spoken": "Vorrei un caffè.",
+          "answers": [
+            "Vorrei un caffè."
+          ]
+        },
+        {
+          "id": "ordering-a-coffee-gender-coffee",
+          "type": "gender",
+          "items": [
+            "caffe"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Caffè is masculine: il caffè.",
+          "noun": "caffè",
+          "answer": "masculine"
+        },
+        {
+          "id": "ordering-a-coffee-gender-water",
+          "type": "gender",
+          "items": [
+            "acqua"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Acqua is feminine: l'acqua, un'acqua.",
+          "noun": "acqua",
+          "answer": "feminine"
+        },
+        {
+          "id": "ordering-a-coffee-say",
+          "type": "pronunciation",
+          "items": [
+            "vorrei",
+            "caffe"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "Roll the r of vorrei lightly.",
+          "phrase": "Vorrei un caffè",
+          "meaning": "I would like a coffee"
+        }
+      ]
+    }
+  ]
+}

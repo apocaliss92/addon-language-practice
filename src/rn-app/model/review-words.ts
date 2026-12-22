@@ -1,30 +1,11 @@
-import { normalizeAnswer } from '../../shared/answer-check.js'
-import type { Exercise, Word } from '../../shared/content-schema.js'
-
-function textsOf(exercise: Exercise): readonly string[] {
-  switch (exercise.type) {
-    case 'choice':
-      return [exercise.prompt, ...exercise.options]
-    case 'fill':
-    case 'translate':
-      return [exercise.prompt, ...exercise.answers]
-    case 'reorder':
-      return [exercise.prompt, exercise.answer.join(' ')]
-    case 'listening':
-      return [exercise.spoken, ...exercise.answers]
-    case 'pronunciation':
-      return [exercise.phrase, exercise.meaning]
-  }
-}
+import type { Exercise } from '../../shared/content-schema.js'
+import { recogniseCard } from '../../shared/id-maps.js'
 
 /**
- * The words of a lesson that one exercise actually practised: the word (or its meaning) appears in
- * what the learner saw or wrote. A word no finished exercise met does not enter the review.
+ * The review cards one finished exercise brings: the items it names, each as the card it is first
+ * learned as. An exercise that names nothing (an extra lesson's) brings none, and a skipped one is
+ * never asked here.
  */
-export function wordsMetIn(exercise: Exercise, words: readonly Word[]): readonly Word[] {
-  const haystack = ` ${textsOf(exercise).map(normalizeAnswer).join(' ')} `
-  return words.filter((word) => [word.term, word.meaning].some((form) => {
-    const needle = normalizeAnswer(form)
-    return needle !== '' && haystack.includes(` ${needle} `)
-  }))
+export function cardsMetIn(exercise: Exercise): readonly { readonly id: string }[] {
+  return exercise.items.map((item) => ({ id: recogniseCard(item) }))
 }

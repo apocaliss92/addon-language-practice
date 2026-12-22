@@ -3,7 +3,8 @@
  * topic, on demand. Unlike the shipped modules it is not fixed content, so everything the model
  * returns goes through the exercise schema and is dropped when it does not fit.
  */
-import { ExerciseSchema, type Exercise, type Language, type Level, type Topic } from '../shared/content-schema.js'
+import { z } from 'zod'
+import { BLANK, ExerciseSchema, type ActivityId, type Exercise, type Language, type Level, type Skill, type Topic } from '../shared/content-schema.js'
 
 export interface ExtraLessonRequest {
   readonly from: Language
@@ -17,7 +18,8 @@ export function buildExtraLessonPrompt(request: ExtraLessonRequest): { readonly 
     'You write language-learning exercises. Answer with a JSON array only, no prose, no code fence. ' +
     'Each item has a "type" of choice, fill, translate or reorder. ' +
     'choice: {type,prompt,options[],answer(index)}. fill: {type,prompt containing ___,answers[]}. ' +
-    'translate: {type,prompt,answers[]}. reorder: {type,prompt,words[],answer[]}.'
+    'translate: {type,prompt,answers[]}. reorder: {type,prompt,words[],answer[]}. ' +
+    'Every item also has an "explanation": one sentence, in the learner\'s language, saying why the answer is right.'
   const prompt =
     `Write 6 varied exercises for a learner whose language is "${request.from}" who is learning "${request.to}", ` +
     `CEFR level ${request.level}, topic domain "${request.topic}". Prompts and explanations are in "${request.from}"; ` +
@@ -34,6 +36,33 @@ function stripFence(text: string): string {
   return (fenced?.[1] ?? text).trim()
 }
 
+const ModelExerciseSchema = z.looseObject({ type: z.enum(['choice', 'fill', 'translate', 'reorder']) })
+
+interface Place {
+  readonly skill: Skill
+  readonly activity: ActivityId
+}
+
+const PLACE: Readonly<Record<'choice' | 'fill' | 'translate' | 'reorder', Place>> = {
+  choice: { skill: 'reading', activity: 'cards' },
+  fill: { skill: 'writing', activity: 'writing' },
+  translate: { skill: 'writing', activity: 'writing' },
+  reorder: { skill: 'writing', activity: 'writing' },
+}
+
+/** What the model is not asked for: the id, the place of the exercise in the mix, and the full sentence of a fill or translate. */
+function completed(item: z.infer<typeof ModelExerciseSchema>, id: string): Record<string, unknown> {
+  const first = Array.isArray(item['answers']) ? item['answers'][0] : undefined
+  const prompt = item['prompt']
+  const full =
+    item.type === 'fill' && typeof prompt === 'string' && typeof first === 'string'
+      ? prompt.replace(BLANK, first)
+      : item.type === 'translate'
+        ? first
+        : undefined
+  return { ...PLACE[item.type], items: [], ...(full === undefined ? {} : { full }), ...item, id }
+}
+
 /** Reads the model's answer; `prefix` makes the ids of the exercises it keeps (`<prefix>-1`, ...). */
 export function parseExtraLesson(text: string, prefix: string): ExtraLessonParse {
   let raw: unknown
@@ -45,8 +74,9 @@ export function parseExtraLesson(text: string, prefix: string): ExtraLessonParse
   if (!Array.isArray(raw)) return { ok: false, reason: 'unreadable' }
   const exercises: Exercise[] = []
   for (const item of raw) {
-    if (typeof item !== 'object' || item === null) continue
-    const parsed = ExerciseSchema.safeParse({ ...item, id: `${prefix}-${exercises.length + 1}` })
+    const shape = ModelExerciseSchema.safeParse(item)
+    if (!shape.success) continue
+    const parsed = ExerciseSchema.safeParse(completed(shape.data, `${prefix}-${exercises.length + 1}`))
     if (parsed.success) exercises.push(parsed.data)
   }
   return exercises.length === 0 ? { ok: false, reason: 'empty' } : { ok: true, exercises }

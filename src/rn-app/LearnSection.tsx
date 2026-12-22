@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { EmptyState, KitScreenScroll, MenuRow, ScreenToolbar, SelectRow, Section, StatTile, useKitTheme } from '@dominevo/viewer-kit'
-import { LEVELS, type ContentModule, type Language, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
+import { LEVELS, type Language, type Lesson, type LevelContent, type Level, type PlacementTest } from '../shared/content-schema.js'
 import { addWords, currentStreak, dueCount, exercisesDone, lessonFinished, lessonScoreOf, markExercise, runComplete, setLevel, startRepeat, unitDone } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
 import { ExercisePlayer } from './ExercisePlayer.js'
-import { wordsMetIn } from './model/review-words.js'
+import { cardsMetIn } from './model/review-words.js'
+import { recogniseCard } from '../shared/id-maps.js'
 import { levelAfterProgress } from './model/level-flow.js'
 import { percent } from './model/format.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
@@ -22,7 +23,7 @@ type View_ =
   | { readonly kind: 'placement-done'; readonly level: Level }
 
 const levelIndex = (level: Level): number => LEVELS.indexOf(level)
-const byLevel = (a: ContentModule, b: ContentModule): number => levelIndex(a.level) - levelIndex(b.level)
+const byLevel = (a: LevelContent, b: LevelContent): number => levelIndex(a.level) - levelIndex(b.level)
 
 /** Learn: the level, the streak and what is due, then the units and lessons of the downloaded modules. */
 export function LearnSection(): React.JSX.Element {
@@ -106,7 +107,7 @@ export function LearnSection(): React.JSX.Element {
           // only an exercise actually done brings its words to the review.
           update((p, now) => {
             const marked = markExercise(p, lesson.id, settled.exercise.id, settled.outcome, now, deviceTimeZone())
-            return settled.outcome === 'skipped' ? marked : addWords(marked, wordsMetIn(settled.exercise, lesson.words), now)
+            return settled.outcome === 'skipped' ? marked : addWords(marked, cardsMetIn(settled.exercise), now)
           })
         }}
         onFinish={() => {
@@ -116,7 +117,7 @@ export function LearnSection(): React.JSX.Element {
       />
     )
   }
-  const words = (lesson: Lesson): number => lesson.words.filter((w) => progress.cards[w.id] !== undefined).length
+  const words = (lesson: Lesson): number => lesson.items.filter((item) => progress.cards[recogniseCard(item.id)] !== undefined).length
   // The score is computed from the whole lesson, so a lesson done in two sittings is scored on all of it; nothing graded has none.
   const lessonResult = (lesson: Lesson): string => {
     const score = lessonScoreOf(progress, lesson.id, lesson.exercises.map((e) => e.id))
@@ -188,7 +189,7 @@ export function LearnSection(): React.JSX.Element {
                     : done > 0 && done < ids.length
                       ? t('learn.lessonProgress', { n: done, total: ids.length })
                       : !finished
-                        ? t(`skill.${lesson.skill}`)
+                        ? t(`topic.${lesson.topic}`)
                         : score === null
                           ? t('learn.noScore')
                           : percent(score)

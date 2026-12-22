@@ -63,3 +63,13 @@ export const IdMapSchema = z.object({
   exercises: z.record(z.string(), ContentIdSchema.nullable()),
 })
 export type IdMap = z.infer<typeof IdMapSchema>
+
+/** The id a downloaded level is stored under: `<pair>-<level>`, as `en-it-a1`. */
+export function levelIdOf(pair: string, level: string): string {
+  return `${pair}-${level.toLowerCase()}`
+}
+
+/** What a device downloads for one level: the index and every unit. */
+export function levelBytes(entry: CatalogLevel): number {
+  return entry.index.bytes + entry.units.reduce((sum, unit) => sum + unit.bytes, 0)
+}

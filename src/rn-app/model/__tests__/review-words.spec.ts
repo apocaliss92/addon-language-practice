@@ -1,20 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import type { Exercise, Word } from '../../../shared/content-schema.js'
-import { wordsMetIn } from '../review-words.js'
+import * as make from './make.js'
+import { cardsMetIn } from '../review-words.js'
 
-const words: readonly Word[] = [
-  { id: 'cane', term: 'cane', meaning: 'dog' },
-  { id: 'gatto', term: 'gatto', meaning: 'cat' },
-  { id: 'libro', term: 'libro', meaning: 'book' },
-]
+describe('cardsMetIn', () => {
+  it('brings the card of each item an exercise names, as the card it is first learned as', () => {
+    expect(cardsMetIn(make.choice('c', 'Which one is "cat"?', ['cane', 'gatto'], 1, ['gatto', 'cane']))).toEqual([{ id: 'gatto:recognise' }, { id: 'cane:recognise' }])
+  })
 
-describe('wordsMetIn', () => {
-  it('returns the words an exercise practised, by the word or its meaning, whole words only', () => {
-    const choice: Exercise = { id: 'c', type: 'choice', prompt: 'Which one is "cat"?', options: ['cane', 'topo'], answer: 0 }
-    expect(wordsMetIn(choice, words).map((w) => w.id)).toEqual(['cane', 'gatto'])
-    const fill: Exercise = { id: 'f', type: 'fill', prompt: 'Il ___ è sul tavolo.', answers: ['libro'] }
-    expect(wordsMetIn(fill, words).map((w) => w.id)).toEqual(['libro'])
-    const near: Exercise = { id: 'n', type: 'fill', prompt: 'I ___ catalogs.', answers: ['gattonero'] }
-    expect(wordsMetIn(near, words)).toEqual([])
+  it('brings nothing for an exercise that names no item, whatever its text says', () => {
+    expect(cardsMetIn(make.fill('f', 'Il ___ è sul tavolo.', ['libro']))).toEqual([])
   })
 })

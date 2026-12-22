@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 2,
+  "pair": "en-it",
+  "level": "A1",
+  "id": "meeting-people",
+  "title": "Meeting people",
+  "lessons": [
+    {
+      "id": "greetings",
+      "title": "Greetings",
+      "canDo": "I can greet someone and say I am happy to meet them.",
+      "topic": "personal",
+      "grammar": "essere: io sono",
+      "intro": {
+        "text": "Italian greets with one word for hello and goodbye (ciao) and a time-of-day greeting.",
+        "examples": [
+          {
+            "text": "Ciao, sono Anna.",
+            "translation": "Hi, I am Anna."
+          },
+          {
+            "text": "Buongiorno, come stai?",
+            "translation": "Good morning, how are you?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "interjection",
+          "id": "ciao",
+          "term": "ciao",
+          "meaning": "hi, bye",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ciao, sono Anna.",
+              "translation": "Hi, I am Anna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "interjection",
+          "id": "buongiorno",
+          "term": "buongiorno",
+          "meaning": "good morning",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Buongiorno, come stai?",
+              "translation": "Good morning, how are you?"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "piacere",
+          "term": "piacere di conoscerti",
+          "meaning": "nice to meet you",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Piacere di conoscerti.",
+              "translation": "Nice to meet you."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "felice",
+          "term": "felice",
+          "meaning": "happy",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Sono felice.",
+              "translation": "I am happy."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "io-sono",
+          "term": "io sono",
+          "meaning": "I am",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Io sono Anna.",
+              "translation": "I am Anna."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "greetings-morning",
+          "type": "choice",
+          "items": [
+            "buongiorno"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Buongiorno is the greeting for the morning; buonanotte is for going to bed.",
+          "prompt": "How do you say \"good morning\"?",
+          "options": [
+            "buongiorno",
+            "buonanotte",
+            "arrivederci"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "greetings-happy",
+          "type": "choice",
+          "items": [
+            "felice"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Felice means happy.",
+          "prompt": "Which word means \"happy\"?",
+          "options": [
+            "triste",
+            "felice",
+            "stanco"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "greetings-name",
+          "type": "fill",
+          "items": [
+            "io-sono"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Sono is the I form of essere.",
+          "prompt": "Io ___ Anna.",
+          "answers": [
+            "sono"
+          ],
+          "full": "Io sono Anna."
+        },
+        {
+          "id": "greetings-feel",
+          "type": "fill",
+          "items": [
+            "felice"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "The adjective follows sono.",
+          "prompt": "Sono ___.",
+          "answers": [
+            "felice"
+          ],
+          "full": "Sono felice."
+        },
+        {
+          "id": "greetings-meet",
+          "type": "translate",
+          "items": [
+            "piacere"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Piacere is the short, polite way to say it.",
+          "prompt": "Nice to meet you",
+          "answers": [
+            "piacere",
+            "piacere di conoscerti",
+            "molto piacere"
+          ],
+          "full": "Piacere di conoscerti."
+        },
+        {
+          "id": "greetings-intro",
+          "type": "translate",
+          "items": [
+            "ciao",
+            "io-sono"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Ciao works for hello; sono introduces your name.",
+          "prompt": "Hi, I am Anna",
+          "answers": [
+            "ciao, sono anna",
+            "ciao, io sono anna"
+          ],
+          "full": "Ciao, sono Anna."
+        },
+        {
+          "id": "greetings-order",
+          "type": "reorder",
+          "items": [
+            "felice",
+            "io-sono"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "The subject comes first, then sono, then the adjective.",
+          "prompt": "I am happy",
+          "words": [
+            "felice",
+            "sono",
+            "io"
+          ],
+          "answer": [
+            "io",
+            "sono",
+            "felice"
+          ]
+        },
+        {
+          "id": "greetings-hear",
+          "type": "listening",
+          "items": [
+            "buongiorno"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Come stai asks how you are.",
+          "spoken": "Buongiorno, come stai?",
+          "options": [
+            "Good morning, how are you?",
+            "Good night, how are you?",
+            "Goodbye, how are you?"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "greetings-write",
+          "type": "dictation",
+          "items": [
+            "ciao",
+            "io-sono"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Write exactly what you hear.",
+          "spoken": "Ciao, sono Anna.",
+          "answers": [
+            "Ciao, sono Anna."
+          ]
+        },
+        {
+          "id": "greetings-say",
+          "type": "pronunciation",
+          "items": [
+            "piacere"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "Stress the second syllable of piacere.",
+          "phrase": "Piacere di conoscerti",
+          "meaning": "Nice to meet you"
+        }
+      ]
+    },
+    {
+      "id": "numbers-and-age",
+      "title": "Numbers and age",
+      "canDo": "I can count to three and say how old I am.",
+      "topic": "personal",
+      "grammar": "avere: io ho",
+      "intro": {
+        "text": "Italian says \"I have twenty years\" to give an age: it uses avere, not essere.",
+        "examples": [
+          {
+            "text": "Ho venti anni.",
+            "translation": "I am twenty years old."
+          },
+          {
+            "text": "Ho due anni.",
+            "translation": "I am two years old."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "numeral",
+          "id": "uno",
+          "term": "uno",
+          "meaning": "one",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Uno, due, tre.",
+              "translation": "One, two, three."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "numeral",
+          "id": "due",
+          "term": "due",
+          "meaning": "two",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ho due anni.",
+              "translation": "I am two years old."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "numeral",
+          "id": "tre",
+          "term": "tre",
+          "meaning": "three",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Uno, due, tre.",
+              "translation": "One, two, three."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anno",
+          "term": "anno",
+          "meaning": "year",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ho venti anni.",
+              "translation": "I am twenty years old."
+            }
+          ],
+          "gender": "masculine",
+          "plural": "anni",
+          "illustrable": false
+        },
+        {
+          "kind": "phrase",
+          "id": "io-ho",
+          "term": "io ho",
+          "meaning": "I have",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Io ho venti anni.",
+              "translation": "I am twenty years old."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "numbers-and-age-three",
+          "type": "choice",
+          "items": [
+            "tre"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Tre is three; due is two.",
+          "prompt": "Which one is \"three\"?",
+          "options": [
+            "due",
+            "tre",
+            "quattro"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "numbers-and-age-two",
+          "type": "choice",
+          "items": [
+            "due"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Due is two.",
+          "prompt": "Which one is \"two\"?",
+          "options": [
+            "uno",
+            "tre",
+            "due"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "numbers-and-age-age-fill",
+          "type": "fill",
+          "items": [
+            "io-ho",
+            "anno"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Italian uses avere for age: io ho.",
+          "prompt": "Io ___ venti anni.",
+          "answers": [
+            "ho"
+          ],
+          "full": "Io ho venti anni."
+        },
+        {
+          "id": "numbers-and-age-count",
+          "type": "fill",
+          "items": [
+            "uno",
+            "due",
+            "tre"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "The counting order is uno, due, tre.",
+          "prompt": "Uno, due, ___.",
+          "answers": [
+            "tre"
+          ],
+          "full": "Uno, due, tre."
+        },
+        {
+          "id": "numbers-and-age-age",
+          "type": "translate",
+          "items": [
+            "io-ho",
+            "anno"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Say \"I have twenty years\".",
+          "prompt": "I am twenty years old",
+          "answers": [
+            "io ho venti anni",
+            "ho venti anni"
+          ],
+          "full": "Io ho venti anni."
+        },
+        {
+          "id": "numbers-and-age-two-years",
+          "type": "translate",
+          "items": [
+            "due",
+            "anno"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "The plural of anno is anni, but with one or two you still use anni for two.",
+          "prompt": "I am two years old",
+          "answers": [
+            "ho due anni",
+            "io ho due anni"
+          ],
+          "full": "Ho due anni."
+        },
+        {
+          "id": "numbers-and-age-order",
+          "type": "reorder",
+          "items": [
+            "io-ho",
+            "anno"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Subject, ho, number, anni.",
+          "prompt": "I am twenty years old",
+          "words": [
+            "anni",
+            "venti",
+            "io",
+            "ho"
+          ],
+          "answer": [
+            "io",
+            "ho",
+            "venti",
+            "anni"
+          ]
+        },
+        {
+          "id": "numbers-and-age-hear",
+          "type": "listening",
+          "items": [
+            "anno"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Venticinque is twenty-five.",
+          "spoken": "Ho venticinque anni",
+          "options": [
+            "I am fifteen years old",
+            "I am twenty years old",
+            "I am twenty-five years old"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "numbers-and-age-write",
+          "type": "dictation",
+          "items": [
+            "io-ho",
+            "anno"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Write what you hear.",
+          "spoken": "Ho venti anni.",
+          "answers": [
+            "Ho venti anni."
+          ]
+        },
+        {
+          "id": "numbers-and-age-say",
+          "type": "pronunciation",
+          "items": [
+            "anno"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "Say each syllable of venti clearly.",
+          "phrase": "Ho venti anni",
+          "meaning": "I am twenty years old"
+        }
+      ]
+    }
+  ]
+}

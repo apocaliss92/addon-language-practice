@@ -1,33 +1,36 @@
 import { describe, expect, it } from 'vitest'
 import { emptyProgress, markExercise } from '../../../shared/progress.js'
-import type { ContentModule } from '../../../shared/content-schema.js'
-import { levelAfterProgress, wordIndex } from '../level-flow.js'
+import type { LevelContent } from '../../../shared/content-schema.js'
+import * as make from './make.js'
+import { levelAfterProgress, cardIndex, termShown } from '../level-flow.js'
 import { finishLesson } from '../../../shared/__tests__/fixtures.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
 
-function module(level: 'A1' | 'A2', lessonIds: readonly string[]): ContentModule {
+function module(level: 'A1' | 'A2', lessonIds: readonly string[]): LevelContent {
   return {
-    schemaVersion: 1,
     id: `en-it-${level.toLowerCase()}`,
     from: 'en',
     to: 'it',
     level,
     title: level,
     version: '1.0.0',
-    source: 'authored',
     units: [
       {
+        schemaVersion: 2,
+        pair: 'en-it',
+        level,
         id: `${level.toLowerCase()}-u1`,
         title: 'Unit',
         lessons: lessonIds.map((id) => ({
           id,
           title: id,
-          skill: 'reading' as const,
+          canDo: 'I can.',
           topic: 'personal' as const,
           grammar: 'g',
-          words: [{ id: `w-${id}`, term: `term ${id}`, meaning: `meaning ${id}` }],
-          exercises: [{ id: `e-${id}`, type: 'pronunciation' as const, phrase: 'p', meaning: 'm' }],
+          intro: { text: 'Intro.', examples: [{ text: 'a', translation: 'b' }, { text: 'c', translation: 'd' }] },
+          items: [{ kind: 'word' as const, pos: 'interjection' as const, id: `w-${id}`, term: `term ${id}`, meaning: `meaning ${id}`, level, examples: [{ text: 'x', translation: 'y' }] }],
+          exercises: Array.from({ length: 10 }, (_, i) => make.pronunciation(`e-${id}-${i}`, 'p', 'm')),
         })),
       },
     ],
@@ -51,22 +54,31 @@ describe('levelAfterProgress', () => {
 
   it('a level whose lessons were all skipped does not move up: a skip finishes a lesson, it does not pass it', () => {
     let p = emptyProgress('en-it', NOW)
-    for (const id of ['a1-l1', 'a1-l2']) p = markExercise(p, id, `e-${id}`, 'skipped', NOW, 'UTC')
+    for (const id of ['a1-l1', 'a1-l2']) p = markExercise(p, id, `e-${id}-0`, 'skipped', NOW, 'UTC')
     expect(levelAfterProgress(p, modules, 'A1')).toBe('A1')
   })
 
   it('stays when the next level is not downloaded, and when the current level has no module', () => {
     let p = finishLesson(emptyProgress('en-it', NOW), 'a1-l1', 1, NOW, 'UTC')
     p = finishLesson(p, 'a1-l2', 1, NOW, 'UTC')
-    expect(levelAfterProgress(p, [modules[0] as ContentModule], 'A1')).toBe('A1')
+    expect(levelAfterProgress(p, [modules[0] as LevelContent], 'A1')).toBe('A1')
     expect(levelAfterProgress(p, [], 'A1')).toBe('A1')
   })
 })
 
-describe('wordIndex', () => {
-  it('finds a word by id across modules', () => {
-    const index = wordIndex([module('A1', ['a1-l1']), module('A2', ['a2-l1'])])
-    expect(index.get('w-a2-l1')?.meaning).toBe('meaning a2-l1')
-    expect(index.get('missing')).toBeUndefined()
+describe('cardIndex', () => {
+  it('finds a review card by its id across levels', () => {
+    const index = cardIndex([module('A1', ['a1-l1']), module('A2', ['a2-l1'])])
+    expect(index.get('w-a2-l1:recognise')?.item.meaning).toBe('meaning a2-l1')
+    expect(index.get('w-a2-l1')).toBeUndefined()
+  })
+})
+
+describe('termShown', () => {
+  it('writes a noun of a language with genders with its article, and anything else as it is', () => {
+    const noun = { kind: 'word' as const, pos: 'noun' as const, id: 'caffe', term: 'caffè', meaning: 'coffee', level: 'A1' as const, gender: 'masculine' as const, plural: 'caffè', illustrable: true, examples: [{ text: 'x', translation: 'y' }] }
+    expect(termShown(noun, 'it')).toBe('il caffè')
+    expect(termShown(noun, 'en')).toBe('caffè')
+    expect(termShown({ ...noun, pos: 'adjective' as const }, 'it')).toBe('caffè')
   })
 })

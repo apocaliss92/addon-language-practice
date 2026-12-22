@@ -11,7 +11,7 @@
  */
 import { z } from 'zod'
 import { newCard, reviewCard, type CardState, type FsrsCard, type Rating } from './fsrs.js'
-import { LanguageSchema, LevelSchema } from './content-schema.js'
+import { ACTIVITIES, LanguageSchema, LevelSchema, type ActivityId } from './content-schema.js'
 import { dayKey, FALLBACK_ZONE, isTimeZone, localTime } from './time-zone.js'
 
 export { dayKey } from './time-zone.js'
@@ -29,12 +29,7 @@ export const MAX_ID_LENGTH = 100
 export const MAX_LESSON_EXERCISES = 200
 
 /** What the learner can put into the daily mix and the reviews. */
-export const ACTIVITIES = ['cards', 'listening', 'writing', 'speaking', 'idioms', 'reading'] as const
-export type ActivityId = (typeof ACTIVITIES)[number]
-
-export function isActivity(value: string): value is ActivityId {
-  return ACTIVITIES.some((id) => id === value)
-}
+export { ACTIVITIES, isActivity, type ActivityId } from './content/common.js'
 
 /**
  * A set of activity ids in canonical order. An id this version does not know (a newer client wrote it)

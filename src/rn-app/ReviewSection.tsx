@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { EmptyState, KitScreenScroll, ScreenToolbar, useKitTheme } from '@dominevo/viewer-kit'
 import { RATING, type Rating } from '../shared/fsrs.js'
 import { dueWordIds, reviewWord } from '../shared/progress.js'
-import { wordIndex } from './model/level-flow.js'
+import { cardIndex, termShown } from './model/level-flow.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { usePractice } from './practice.js'
 import { usePushedScreen } from './pushed-screen.js'
@@ -15,7 +15,7 @@ export function ReviewSection(): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useKitTheme()
   const { ready, modules, pair, progress, update } = usePractice()
-  const words = useMemo(() => wordIndex(modules.filter((m) => `${m.from}-${m.to}` === pair)), [modules, pair])
+  const words = useMemo(() => cardIndex(modules.filter((m) => `${m.from}-${m.to}` === pair)), [modules, pair])
   // The session's queue is taken once, when it starts: rating a card moves its due date, and the queue must not shift under the learner.
   const [queue, setQueue] = useState<readonly string[] | null>(null)
   const [position, setPosition] = useState(0)
@@ -47,8 +47,8 @@ export function ReviewSection(): React.JSX.Element {
   }
 
   const id = queue[position]
-  const word = id === undefined ? undefined : words.get(id)
-  if (id === undefined || word === undefined) {
+  const card = id === undefined ? undefined : words.get(id)
+  if (id === undefined || card === undefined) {
     return <EmptyState icon="check" title={t('review.doneTitle')} body={t('review.doneBody', { n: queue.length })} action={{ label: t('common.continue'), onPress: () => setQueue(null) }} />
   }
 
@@ -63,11 +63,11 @@ export function ReviewSection(): React.JSX.Element {
       <ScreenToolbar title={t('review.title')} subtitle={t('player.progress', { n: position + 1, total: queue.length })} onBack={() => setQueue(null)} />
       <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
         <Bar fraction={position / queue.length} />
-        <Text style={{ color: colors.foreground, fontSize: typography.size.lg + 12, fontWeight: typography.weight.bold, textAlign: 'center', paddingTop: spacing['3xl'] }}>{word.term}</Text>
+        <Text style={{ color: colors.foreground, fontSize: typography.size.lg + 12, fontWeight: typography.weight.bold, textAlign: 'center', paddingTop: spacing['3xl'] }}>{termShown(card.item, card.language)}</Text>
         {revealed ? (
           <View style={{ gap: spacing.md }}>
-            <Text style={{ color: colors.foreground, fontSize: typography.size.lg + 4, textAlign: 'center' }}>{word.meaning}</Text>
-            {word.example === undefined ? null : <Note>{word.example}</Note>}
+            <Text style={{ color: colors.foreground, fontSize: typography.size.lg + 4, textAlign: 'center' }}>{card.item.meaning}</Text>
+            {card.item.examples[0] === undefined ? null : <Note>{card.item.examples[0].text}</Note>}
           </View>
         ) : null}
       </KitScreenScroll>

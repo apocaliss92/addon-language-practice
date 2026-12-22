@@ -14,7 +14,7 @@ import { NewerDocument } from './progress-store.js'
 import type { ExtraLessonRequest } from './extra-lesson.js'
 import type { Exercise } from '../shared/content-schema.js'
 
-/** Where the built content lives; a path is `catalog.json`, `modules/<id>.json` or `placement/<id>.json`. */
+/** Where the built content lives; a path is `catalog.json`, `<pair>/<level>/index.json`, `<pair>/<level>/<unit>.json`, `<pair>/<level>/idioms.json` or `<pair>/placement.json`. */
 export interface ContentSource {
   read(path: string): Buffer | null
 }
@@ -78,13 +78,30 @@ async function readJson(req: IncomingMessage): Promise<unknown> {
   }
 }
 
+const CONTENT_HEADS: ReadonlySet<string> = new Set(['catalog', 'level', 'unit', 'idioms', 'placement'])
+const LEVEL_DIR = /^[a-c][12]$/
+
+/**
+ * The built file a request names, or null: `catalog`, `level/<pair>/<level>` (the index),
+ * `unit/<pair>/<level>/<unit>`, `idioms/<pair>/<level>` and `placement/<pair>`. Every segment is an id, so
+ * nothing can name a path outside the content folder.
+ */
 function contentPath(segments: readonly string[]): string | null {
-  const [head, id, extra] = segments
-  if (head === 'catalog' && id === undefined) return 'catalog.json'
-  if ((head === 'modules' || head === 'placement') && id !== undefined && extra === undefined && ID.test(id)) {
-    return `${head}/${id}.json`
+  const [head, ...rest] = segments
+  if (head === 'catalog') return rest.length === 0 ? 'catalog.json' : null
+  if (rest.some((segment) => !ID.test(segment))) return null
+  const [pair, level, unit] = rest
+  switch (head) {
+    case 'placement':
+      return pair !== undefined && level === undefined ? `${pair}/placement.json` : null
+    case 'level':
+    case 'idioms':
+      return pair !== undefined && level !== undefined && LEVEL_DIR.test(level) && unit === undefined ? `${pair}/${level}/${head === 'level' ? 'index' : 'idioms'}.json` : null
+    case 'unit':
+      return pair !== undefined && level !== undefined && LEVEL_DIR.test(level) && unit !== undefined && rest.length === 3 ? `${pair}/${level}/${unit}.json` : null
+    default:
+      return null
   }
-  return null
 }
 
 export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
@@ -106,7 +123,7 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
     const segments = url.pathname.split('/').filter((s) => s !== '')
     const head = segments[0]
     try {
-      if (req.method === 'GET' && (head === 'catalog' || head === 'modules' || head === 'placement')) {
+      if (req.method === 'GET' && (head !== undefined && CONTENT_HEADS.has(head))) {
         const path = contentPath(segments)
         const bytes = path === null ? null : deps.content.read(path)
         if (bytes === null) return sendJson(res, 404, { error: 'not-found' })

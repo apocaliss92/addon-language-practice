@@ -28,7 +28,7 @@ export const BACKEND_PREFIX = 'backend'
 /** The package root (`dist/..`). The build is ESM, where `__dirname` does not exist. */
 const PACKAGE_DIR = fileURLToPath(new URL('..', import.meta.url))
 const CONTENT_DIR = join(PACKAGE_DIR, 'dist', 'content')
-const CONTENT_PATH = /^(catalog|modules\/[a-z0-9-]+|placement\/[a-z0-9-]+)\.json$/
+const CONTENT_PATH = /^(catalog|[a-z0-9-]+\/placement|[a-z0-9-]+\/[a-c][12]\/[a-z0-9-]+)\.json$/
 
 const ReminderPayload = z.object({ userId: z.string(), dueCount: z.number().int(), title: z.string(), body: z.string() })
 

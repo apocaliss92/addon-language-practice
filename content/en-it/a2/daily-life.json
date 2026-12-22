@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 2,
+  "pair": "en-it",
+  "level": "A2",
+  "id": "daily-life",
+  "title": "Daily life",
+  "lessons": [
+    {
+      "id": "yesterday",
+      "title": "Yesterday",
+      "canDo": "I can say what I did yesterday.",
+      "topic": "personal",
+      "grammar": "passato prossimo with avere",
+      "intro": {
+        "text": "The passato prossimo is avere plus a past participle: ho mangiato, ho comprato.",
+        "examples": [
+          {
+            "text": "Ieri ho mangiato una pizza.",
+            "translation": "Yesterday I ate a pizza."
+          },
+          {
+            "text": "Ieri ho visto un film.",
+            "translation": "Yesterday I saw a film."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "ieri",
+          "term": "ieri",
+          "meaning": "yesterday",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ieri ho lavorato.",
+              "translation": "Yesterday I worked."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "mangiare",
+          "term": "mangiare",
+          "meaning": "to eat",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ieri ho mangiato una pizza.",
+              "translation": "Yesterday I ate a pizza."
+            }
+          ],
+          "auxiliary": "avere",
+          "participle": "mangiato"
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "comprare",
+          "term": "comprare",
+          "meaning": "to buy",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ho comprato il pane.",
+              "translation": "I bought bread."
+            }
+          ],
+          "auxiliary": "avere",
+          "participle": "comprato"
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vedere",
+          "term": "vedere",
+          "meaning": "to see",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ieri ho visto un film.",
+              "translation": "Yesterday I saw a film."
+            }
+          ],
+          "auxiliary": "avere",
+          "participle": "visto"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "film",
+          "term": "film",
+          "meaning": "film",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ieri ho visto un film.",
+              "translation": "Yesterday I saw a film."
+            }
+          ],
+          "gender": "masculine",
+          "plural": "film",
+          "illustrable": false
+        }
+      ],
+      "exercises": [
+        {
+          "id": "yesterday-ate",
+          "type": "choice",
+          "items": [
+            "mangiare"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Ho mangiato is the passato prossimo of mangiare.",
+          "prompt": "How do you say \"I ate\"?",
+          "options": [
+            "mangio",
+            "mangerò",
+            "ho mangiato"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "yesterday-word",
+          "type": "choice",
+          "items": [
+            "ieri"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Ieri is yesterday.",
+          "prompt": "Which word means \"yesterday\"?",
+          "options": [
+            "domani",
+            "ieri",
+            "oggi"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "yesterday-bought",
+          "type": "fill",
+          "items": [
+            "comprare"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "The participle of comprare is comprato.",
+          "prompt": "Ieri ho ___ un libro. (comprare)",
+          "answers": [
+            "comprato"
+          ],
+          "full": "Ieri ho comprato un libro."
+        },
+        {
+          "id": "yesterday-saw",
+          "type": "fill",
+          "items": [
+            "vedere"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "The participle of vedere is irregular: visto.",
+          "prompt": "Ieri ho ___ un film. (vedere)",
+          "answers": [
+            "visto"
+          ],
+          "full": "Ieri ho visto un film."
+        },
+        {
+          "id": "yesterday-film",
+          "type": "translate",
+          "items": [
+            "ieri",
+            "vedere",
+            "film"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Ieri can open or close the sentence.",
+          "prompt": "Yesterday I saw a film",
+          "answers": [
+            "ieri ho visto un film",
+            "ho visto un film ieri"
+          ],
+          "full": "Ieri ho visto un film."
+        },
+        {
+          "id": "yesterday-bread",
+          "type": "translate",
+          "items": [
+            "comprare"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il pane is the bread.",
+          "prompt": "I bought bread",
+          "answers": [
+            "ho comprato il pane",
+            "io ho comprato il pane"
+          ],
+          "full": "Ho comprato il pane."
+        },
+        {
+          "id": "yesterday-order",
+          "type": "reorder",
+          "items": [
+            "ieri",
+            "mangiare"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Ieri, then ho, then the participle.",
+          "prompt": "Yesterday I ate a pizza",
+          "words": [
+            "una",
+            "pizza",
+            "ieri",
+            "ho",
+            "mangiato"
+          ],
+          "answer": [
+            "ieri",
+            "ho",
+            "mangiato",
+            "una",
+            "pizza"
+          ]
+        },
+        {
+          "id": "yesterday-hear",
+          "type": "listening",
+          "items": [
+            "comprare",
+            "ieri"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Ho comprato is the past: I bought.",
+          "spoken": "Ieri ho comprato il pane",
+          "options": [
+            "Tomorrow I will buy bread",
+            "Yesterday I bought bread",
+            "Today I buy bread"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "yesterday-write",
+          "type": "dictation",
+          "items": [
+            "ieri",
+            "mangiare"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Write what you hear.",
+          "spoken": "Ieri ho mangiato una pizza.",
+          "answers": [
+            "Ieri ho mangiato una pizza."
+          ]
+        },
+        {
+          "id": "yesterday-say",
+          "type": "pronunciation",
+          "items": [
+            "ieri",
+            "vedere"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "Say visto with a clear s and t.",
+          "phrase": "Ieri ho visto un film",
+          "meaning": "Yesterday I saw a film"
+        }
+      ]
+    },
+    {
+      "id": "my-day",
+      "title": "My day",
+      "canDo": "I can say when I wake up, get up and work.",
+      "topic": "work",
+      "grammar": "reflexive verbs: mi alzo",
+      "intro": {
+        "text": "Reflexive verbs carry mi before the verb: mi alzo, mi sveglio.",
+        "examples": [
+          {
+            "text": "Mi sveglio presto.",
+            "translation": "I wake up early."
+          },
+          {
+            "text": "Mi alzo alle sette.",
+            "translation": "I get up at seven."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "svegliarsi",
+          "term": "svegliarsi",
+          "meaning": "to wake up",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Mi sveglio presto.",
+              "translation": "I wake up early."
+            }
+          ],
+          "auxiliary": "essere",
+          "participle": "svegliato"
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "alzarsi",
+          "term": "alzarsi",
+          "meaning": "to get up",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Mi alzo alle sette.",
+              "translation": "I get up at seven."
+            }
+          ],
+          "auxiliary": "essere",
+          "participle": "alzato"
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "lavorare",
+          "term": "lavorare",
+          "meaning": "to work",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "La mattina lavoro.",
+              "translation": "In the morning I work."
+            }
+          ],
+          "auxiliary": "avere",
+          "participle": "lavorato"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mattina",
+          "term": "mattina",
+          "meaning": "morning",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "La mattina lavoro.",
+              "translation": "In the morning I work."
+            }
+          ],
+          "gender": "feminine",
+          "plural": "mattine",
+          "illustrable": false
+        }
+      ],
+      "exercises": [
+        {
+          "id": "my-day-getup",
+          "type": "choice",
+          "items": [
+            "alzarsi"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Mi alzo alle sette: alle sette is at seven.",
+          "prompt": "What does \"Mi alzo alle sette\" mean?",
+          "options": [
+            "I go to bed at seven",
+            "I get up at seven",
+            "I eat at seven"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "my-day-wake",
+          "type": "choice",
+          "items": [
+            "svegliarsi"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Svegliarsi is to wake up.",
+          "prompt": "Which verb means \"to wake up\"?",
+          "options": [
+            "alzarsi",
+            "lavorare",
+            "svegliarsi"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "my-day-fill-up",
+          "type": "fill",
+          "items": [
+            "alzarsi"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Io mi alzo: mi plus the io form.",
+          "prompt": "Io mi ___ alle sette. (alzarsi)",
+          "answers": [
+            "alzo"
+          ],
+          "full": "Io mi alzo alle sette."
+        },
+        {
+          "id": "my-day-fill-wake",
+          "type": "fill",
+          "items": [
+            "svegliarsi"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Mi sveglio is the io form of svegliarsi.",
+          "prompt": "Mi ___ presto. (svegliarsi)",
+          "answers": [
+            "sveglio"
+          ],
+          "full": "Mi sveglio presto."
+        },
+        {
+          "id": "my-day-translate-up",
+          "type": "translate",
+          "items": [
+            "alzarsi"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Mi alzo alle sette.",
+          "prompt": "I get up at seven",
+          "answers": [
+            "mi alzo alle sette",
+            "io mi alzo alle sette"
+          ],
+          "full": "Mi alzo alle sette."
+        },
+        {
+          "id": "my-day-translate-work",
+          "type": "translate",
+          "items": [
+            "lavorare",
+            "mattina"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "La mattina means in the morning.",
+          "prompt": "I work in the morning",
+          "answers": [
+            "la mattina lavoro",
+            "lavoro la mattina",
+            "io lavoro la mattina"
+          ],
+          "full": "La mattina lavoro."
+        },
+        {
+          "id": "my-day-order",
+          "type": "reorder",
+          "items": [
+            "svegliarsi"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Mi comes before the verb.",
+          "prompt": "I wake up early",
+          "words": [
+            "sveglio",
+            "presto",
+            "mi"
+          ],
+          "answer": [
+            "mi",
+            "sveglio",
+            "presto"
+          ]
+        },
+        {
+          "id": "my-day-hear",
+          "type": "listening",
+          "items": [
+            "svegliarsi",
+            "mattina"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Presto means early.",
+          "spoken": "Mi sveglio presto la mattina",
+          "options": [
+            "I work early in the morning",
+            "I wake up early in the morning",
+            "I go to bed early in the morning"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "my-day-write",
+          "type": "dictation",
+          "items": [
+            "lavorare",
+            "mattina"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Write what you hear.",
+          "spoken": "La mattina lavoro.",
+          "answers": [
+            "La mattina lavoro."
+          ]
+        },
+        {
+          "id": "my-day-gender",
+          "type": "gender",
+          "items": [
+            "mattina"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Mattina is feminine: la mattina.",
+          "noun": "mattina",
+          "answer": "feminine"
+        },
+        {
+          "id": "my-day-say",
+          "type": "pronunciation",
+          "items": [
+            "alzarsi"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "Say the double z of alzo as ts.",
+          "phrase": "Mi alzo alle sette",
+          "meaning": "I get up at seven"
+        }
+      ]
+    }
+  ]
+}

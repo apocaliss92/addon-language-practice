@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import type { Exercise } from '../../../shared/content-schema.js'
+import * as make from './make.js'
 import { choiceOrder } from '../choice-order.js'
-import { attemptOf, currentExercise, groupOf, isOver, MAX_ASKS, recordResult, skipGroup, startSession, summarise } from '../session.js'
+import { attemptOf, currentExercise, groupOf, isOver, MAX_ASKS, recordResult, skipCurrent, skipGroup, startSession, summarise } from '../session.js'
 
-const fill = (id: string): Exercise => ({ id, type: 'fill', prompt: 'Io ___.', answers: ['sono'] })
-const listening: Exercise = { id: 'l1', type: 'listening', spoken: 'Come stai?', answers: ['Come stai?'] }
-const speak = (id: string): Exercise => ({ id, type: 'pronunciation', phrase: 'Piacere', meaning: 'Nice to meet you' })
-const choice: Exercise = { id: 'c1', type: 'choice', prompt: 'Which is "cat"?', options: ['cane', 'gatto', 'topo', 'pesce'], answer: 1 }
+const fill = (id: string): Exercise => make.fill(id, 'Io ___.', ['sono'])
+const listening: Exercise = make.listening('l1', 'Come stai?', ['How are you?', 'Where are you?'], 0)
+const speak = (id: string): Exercise => make.pronunciation(id, 'Piacere', 'Nice to meet you')
+const choice: Exercise = make.choice('c1', 'Which is "cat"?', ['cane', 'gatto', 'topo', 'pesce'], 1)
 
 describe('a lesson session', () => {
   it('asks a wrong exercise again before the lesson ends, and scores the first attempt', () => {
@@ -112,5 +113,15 @@ describe('choiceOrder', () => {
 
   it('is empty for an exercise without options', () => {
     expect(choiceOrder(fill('a'), 's')).toEqual([])
+  })
+})
+
+describe('an exercise the screen cannot ask', () => {
+  it('is skipped on its own, and the exercises around it are still asked', () => {
+    const s = startSession([fill('a'), fill('b')])
+    const step = skipCurrent(s)
+    expect(step.settled.map((x) => [x.exercise.id, x.outcome])).toEqual([['a', 'skipped']])
+    expect(currentExercise(step.session)?.id).toBe('b')
+    expect(step.session.skipped).toEqual([])
   })
 })

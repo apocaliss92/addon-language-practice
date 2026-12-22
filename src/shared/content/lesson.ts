@@ -3,7 +3,7 @@
  * no parts, no random draw. Its exercises run in the order written, a half-done lesson resumes at the next one.
  */
 import { z } from 'zod'
-import { CONTENT_SCHEMA_VERSION, ContentIdSchema, ExampleSchema, LevelSchema, PairIdSchema, SourceSchema, TopicSchema, text, type Language } from './common.js'
+import { CONTENT_SCHEMA_VERSION, ContentIdSchema, ExampleSchema, LevelSchema, PairIdSchema, LanguageSchema, SourceSchema, TopicSchema, text } from './common.js'
 import { ExerciseSchema } from './exercise.js'
 import { IdiomSchema, LessonItemSchema } from './item.js'
 
@@ -100,13 +100,17 @@ export const PlacementTestSchema = z.object({
 })
 export type PlacementTest = z.infer<typeof PlacementTestSchema>
 
-/** What the app holds of one level once it has read the index and its units: the shape the screens work on. */
-export interface LevelContent {
-  readonly id: string
-  readonly from: Language
-  readonly to: Language
-  readonly level: LevelIndex['level']
-  readonly title: string
-  readonly version: string
-  readonly units: readonly UnitFile[]
-}
+/**
+ * What the app holds of one level once it has read the index and its units: the shape the screens work on,
+ * and what is kept on the phone so a level works offline.
+ */
+export const LevelContentSchema = z.object({
+  id: ContentIdSchema,
+  from: LanguageSchema,
+  to: LanguageSchema,
+  level: LevelSchema,
+  title: text,
+  version: z.string(),
+  units: z.array(UnitFileSchema).min(1),
+})
+export type LevelContent = z.infer<typeof LevelContentSchema>

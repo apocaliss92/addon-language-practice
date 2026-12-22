@@ -70,13 +70,18 @@ function checkTyped(ref: ExerciseRef, answers: readonly string[], language: Lang
   return findings
 }
 
+/** A trailing "(comprare)" or "(on the right)" tells the learner what to put in; it is not part of the sentence. */
+function withoutHint(prompt: string): string {
+  return prompt.replace(/\s*\([^()]*\)\s*$/, '')
+}
+
 function checkFull(ref: ExerciseRef, prompt: string, answers: readonly string[], full: string, language: Language): Finding[] {
   const { exercise, file } = ref
   const fold = profileOf(language).fold
   const first = answers[0] ?? ''
   const findings: Finding[] = []
   if (exercise.type === 'fill' || exercise.type === 'idiom-complete') {
-    if (fold(prompt.replace(BLANK, first)) !== fold(full)) findings.push(error('full-mismatch', file, `"${first}" put into the blank does not give "${full}"`, [exercise.id]))
+    if (fold(withoutHint(prompt).replace(BLANK, first)) !== fold(full)) findings.push(error('full-mismatch', file, `"${first}" put into the blank does not give "${full}"`, [exercise.id]))
   } else if (!answers.some((a) => fold(a) === fold(full))) {
     findings.push(error('full-mismatch', file, `"${full}" is not one of the accepted answers`, [exercise.id]))
   }

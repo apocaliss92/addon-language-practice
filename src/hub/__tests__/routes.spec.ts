@@ -9,7 +9,6 @@ import { finishLesson } from '../../shared/__tests__/fixtures.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
 const ACK = ackOf(emptyProgress('en-it', NOW), 0)
-const MODULE_BYTES = Buffer.from(JSON.stringify({ id: 'en-it-a1', title: 'Italian è' }), 'utf8')
 
 let server: Server | undefined
 afterEach(async () => {
@@ -20,7 +19,7 @@ afterEach(async () => {
 async function start(overrides: Partial<RouteDeps> = {}): Promise<{ url: string; saved: { userId: string; pair: string; ops: readonly ProgressOp[] }[] }> {
   const saved: { userId: string; pair: string; ops: readonly ProgressOp[] }[] = []
   const deps: RouteDeps = {
-    content: { read: (path) => (path === 'modules/en-it-a1.json' ? MODULE_BYTES : path === 'catalog.json' ? Buffer.from('{"modules":[]}') : null) },
+    content: { read: (path) => (FILES[path] === undefined ? null : Buffer.from(FILES[path], 'utf8')) },
     store: {
       get: async (userId) => (userId === 'u1' ? finishLesson(emptyProgress('en-it', NOW), 'l1', 1, NOW, 'UTC') : null),
       apply: async (userId, pair, ops) => {
@@ -43,25 +42,44 @@ const ProgressAnswer = z.object({ progress: ProgressSchema.nullable(), notModifi
 
 const asUser = (id: string): Record<string, string> => ({ 'x-dominevo-user-id': id })
 
+const FILES: Readonly<Record<string, string>> = {
+  'catalog.json': '{"levels":[]}',
+  'en-it/a1/index.json': '{"level":"A1"}',
+  'en-it/a1/meeting-people.json': '{"title":"Meeting people è"}',
+  'en-it/a1/idioms.json': '{"idioms":[]}',
+  'en-it/placement.json': '{"items":[]}',
+}
+
 describe('content routes', () => {
-  it('serves a module with the exact byte length the catalog promised', async () => {
+  it('serves each built file with the exact byte length the catalog promised', async () => {
     const { url } = await start()
-    const res = await fetch(`${url}/modules/en-it-a1`)
-    expect(res.status).toBe(200)
-    expect(res.headers.get('content-length')).toBe(String(MODULE_BYTES.length))
-    expect(Buffer.from(await res.arrayBuffer()).equals(MODULE_BYTES)).toBe(true)
+    for (const [route, path] of [
+      ['catalog', 'catalog.json'],
+      ['level/en-it/a1', 'en-it/a1/index.json'],
+      ['unit/en-it/a1/meeting-people', 'en-it/a1/meeting-people.json'],
+      ['idioms/en-it/a1', 'en-it/a1/idioms.json'],
+      ['placement/en-it', 'en-it/placement.json'],
+    ] as const) {
+      const res = await fetch(`${url}/${route}`)
+      const expected = Buffer.from(FILES[path] ?? '', 'utf8')
+      expect(res.status).toBe(200)
+      expect(res.headers.get('content-length')).toBe(String(expected.length))
+      expect(Buffer.from(await res.arrayBuffer()).equals(expected)).toBe(true)
+    }
   })
 
-  it('serves the catalog and answers 404 for a module that does not exist', async () => {
+  it('answers 404 for a file that does not exist', async () => {
     const { url } = await start()
-    expect((await fetch(`${url}/catalog`)).status).toBe(200)
-    expect((await fetch(`${url}/modules/en-it-c2`)).status).toBe(404)
+    expect((await fetch(`${url}/unit/en-it/a1/nope`)).status).toBe(404)
+    expect((await fetch(`${url}/level/en-it/c2`)).status).toBe(404)
   })
 
   it('never lets a path leave the content folder', async () => {
     const { url } = await start()
-    expect((await fetch(`${url}/modules/..%2F..%2Fpackage`)).status).toBe(404)
-    expect((await fetch(`${url}/modules/a/b`)).status).toBe(404)
+    expect((await fetch(`${url}/unit/en-it/a1/..%2F..%2Fpackage`)).status).toBe(404)
+    expect((await fetch(`${url}/level/..%2F..%2Fpackage/a1`)).status).toBe(404)
+    expect((await fetch(`${url}/level/en-it/a1/extra`)).status).toBe(404)
+    expect((await fetch(`${url}/modules/en-it-a1`)).status).toBe(404)
   })
 })
 

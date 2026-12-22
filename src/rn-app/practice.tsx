@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { z } from 'zod'
 import { advanceJob, JOB_QUEUED, logger, useKitStorage, type JobState } from '@dominevo/viewer-kit'
-import { CatalogSchema, ContentModuleSchema, PlacementTestSchema, type Catalog, type CatalogModule, type ContentModule, type PlacementTest } from '../shared/content-schema.js'
+import { CatalogSchema, LevelContentSchema, PlacementTestSchema, levelIdOf, type Catalog, type CatalogLevel, type LevelContent, type PlacementTest } from '../shared/content-schema.js'
 import { loadState, serialiseState } from '../shared/local-state.js'
 import { setReminder, type Progress } from '../shared/progress.js'
 import type { ProgressOp } from '../shared/progress-ops.js'
@@ -36,7 +36,7 @@ export interface Practice {
   readonly api: LanguageApi
   readonly catalog: Catalog | null
   readonly catalogError: string | null
-  readonly modules: readonly ContentModule[]
+  readonly modules: readonly LevelContent[]
   readonly jobs: Readonly<Record<string, JobState>>
   readonly pair: string | null
   readonly pairs: readonly string[]
@@ -49,8 +49,8 @@ export interface Practice {
   readonly choosePair: (pair: string) => void
   readonly setWifiOnly: (value: boolean) => void
   readonly refreshCatalog: () => Promise<void>
-  readonly download: (entry: CatalogModule) => Promise<void>
-  readonly remove: (entry: CatalogModule) => Promise<void>
+  readonly download: (entry: CatalogLevel) => Promise<void>
+  readonly remove: (entry: CatalogLevel) => Promise<void>
   readonly update: (change: ProgressUpdate) => void
   /** The placement test of the active pair, from this phone or (when online) the hub. */
   readonly loadPlacement: () => Promise<PlacementTest | null>
@@ -81,7 +81,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   const [ready, setReady] = useState(false)
   const [catalog, setCatalog] = useState<Catalog | null>(null)
   const [catalogError, setCatalogError] = useState<string | null>(null)
-  const [modules, setModules] = useState<readonly ContentModule[]>([])
+  const [modules, setModules] = useState<readonly LevelContent[]>([])
   const [jobs, setJobs] = useState<Readonly<Record<string, JobState>>>({})
   const [chosen, setChosen] = useState<string | null>(null)
   const [wifiOnly, setWifiOnlyState] = useState(true)
@@ -102,9 +102,9 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     let alive = true
     void (async () => {
       const ids = parseStored(IdsSchema, await storage.getItem(KEY_IDS)) ?? []
-      const loaded: ContentModule[] = []
+      const loaded: LevelContent[] = []
       for (const id of ids) {
-        const module = parseStored(ContentModuleSchema, await storage.getItem(keyModule(id)))
+        const module = parseStored(LevelContentSchema, await storage.getItem(keyModule(id)))
         if (module !== null) loaded.push(module)
       }
       const cached = parseStored(CatalogSchema, await storage.getItem(KEY_CATALOG))
@@ -277,45 +277,46 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   }, [])
 
   const saveIds = useCallback(
-    (list: readonly ContentModule[]): void => writeKey(KEY_IDS, JSON.stringify(list.map((m) => m.id))),
+    (list: readonly LevelContent[]): void => writeKey(KEY_IDS, JSON.stringify(list.map((m) => m.id))),
     [writeKey],
   )
 
   const download = useCallback(
-    async (entry: CatalogModule): Promise<void> => {
-      setJobs((all) => ({ ...all, [entry.id]: JOB_QUEUED }))
-      setJob(entry.id, { type: 'start' })
+    async (entry: CatalogLevel): Promise<void> => {
+      const id = levelIdOf(entry.pair, entry.level)
+      setJobs((all) => ({ ...all, [id]: JOB_QUEUED }))
+      setJob(id, { type: 'start' })
       try {
-        const got = await api.module(entry.id)
-        const placementId = `${entry.from}-${entry.to}`
-        if (catalog?.placements.some((p) => p.id === placementId) === true) {
-          const placement = await api.placement(placementId)
-          writeKey(keyPlacement(placementId), placement.text)
+        const got = await api.level(entry)
+        if (catalog?.placements.some((p) => p.pair === entry.pair) === true) {
+          const placement = await api.placement(entry.pair)
+          writeKey(keyPlacement(entry.pair), placement.text)
         }
-        await store.current.setItem(keyModule(entry.id), got.text)
+        await store.current.setItem(keyModule(id), got.text)
         setModules((all) => {
-          const next = [...all.filter((m) => m.id !== got.module.id), got.module]
+          const next = [...all.filter((m) => m.id !== got.level.id), got.level]
           saveIds(next)
           return next
         })
-        setJob(entry.id, { type: 'succeed' })
+        setJob(id, { type: 'succeed' })
       } catch (error: unknown) {
-        setJob(entry.id, { type: 'fail', error: { name: error instanceof Error ? error.name : 'Error', message: messageOf(error) } })
+        setJob(id, { type: 'fail', error: { name: error instanceof Error ? error.name : 'Error', message: messageOf(error) } })
       }
     },
     [api, catalog, saveIds, setJob, writeKey],
   )
 
   const remove = useCallback(
-    async (entry: CatalogModule): Promise<void> => {
-      await store.current.removeItem(keyModule(entry.id))
+    async (entry: CatalogLevel): Promise<void> => {
+      const id = levelIdOf(entry.pair, entry.level)
+      await store.current.removeItem(keyModule(id))
       setModules((all) => {
-        const next = all.filter((m) => m.id !== entry.id)
+        const next = all.filter((m) => m.id !== id)
         saveIds(next)
         return next
       })
       setJobs((all) => {
-        const { [entry.id]: _gone, ...rest } = all
+        const { [id]: _gone, ...rest } = all
         return rest
       })
     },

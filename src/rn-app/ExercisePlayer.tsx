@@ -1,11 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Text, TextInput, View } from 'react-native'
 import { KitScreenScroll, ScreenToolbar, useKitTheme } from '@dominevo/viewer-kit'
-import type { Exercise, Language } from '../shared/content-schema.js'
+import type { Exercise, Gender, Language } from '../shared/content-schema.js'
+import { profileOf } from '../shared/languages/index.js'
 import { DEVICE_CAPABILITIES } from './capabilities.js'
 import { choiceOrder } from './model/choice-order.js'
-import { expectedAnswer, gradeExercise, type Answer, type Graded } from './model/grade.js'
-import { attemptOf, currentExercise, groupOf, isOver, recordResult, skipGroup, startSession, summarise, type Session, type SessionSummary, type SkillGroup, type Settled, type Step } from './model/session.js'
+import { expectedAnswer, gradeExercise, isPlayable, optionsOf, type Answer, type Graded } from './model/grade.js'
+import { attemptOf, currentExercise, groupOf, isOver, recordResult, skipCurrent, skipGroup, startSession, summarise, type Session, type SessionSummary, type SkillGroup, type Settled, type Step } from './model/session.js'
 import { ActionButton, Bar, Note, OptionRow, WordChip, type OptionState } from './ui.js'
 import { useAppT } from './use-t.js'
 
@@ -28,13 +29,14 @@ export interface ExercisePlayerProps {
 /** What the learner has entered so far for the current exercise. */
 interface Draft {
   readonly index: number | null
+  readonly gender: Gender | null
   readonly text: string
   /** Indices into the exercise's `words`, in the order tapped. */
   readonly built: readonly number[]
   readonly said: boolean
 }
 
-const EMPTY_DRAFT: Draft = { index: null, text: '', built: [], said: false }
+const EMPTY_DRAFT: Draft = { index: null, gender: null, text: '', built: [], said: false }
 
 /** An answer was checked: how it was judged, and the session as it will be when the learner continues. */
 interface Checked {
@@ -45,15 +47,23 @@ interface Checked {
 function answerOf(exercise: Exercise, draft: Draft): Answer | null {
   switch (exercise.type) {
     case 'choice':
+    case 'listening':
+    case 'idiom-meaning':
       return draft.index === null ? null : { kind: 'index', value: draft.index }
     case 'fill':
     case 'translate':
-    case 'listening':
+    case 'dictation':
+    case 'idiom-complete':
       return draft.text.trim() === '' ? null : { kind: 'text', value: draft.text }
     case 'reorder':
       return draft.built.length === 0 ? null : { kind: 'words', value: draft.built.map((i) => exercise.words[i] ?? '') }
+    case 'gender':
+      return draft.gender === null ? null : { kind: 'gender', value: draft.gender }
     case 'pronunciation':
       return draft.said ? { kind: 'done' } : null
+    case 'match':
+    case 'reading':
+      return null
   }
 }
 
@@ -71,7 +81,6 @@ export function ExercisePlayer({ title, exercises, language, onFinish, onSettled
   const answer = useMemo(() => (exercise === null ? null : answerOf(exercise, draft)), [exercise, draft])
   // The options of a choice are shown shuffled, differently on each attempt of the same exercise.
   const order = useMemo(() => (exercise === null ? [] : choiceOrder(exercise, `${title}:${attemptOf(session, exercise.id)}`)), [exercise, session, title])
-  if (exercise === null) return <ScreenToolbar title={title} onBack={onExit} />
 
   const settle = (step: Step): void => {
     for (const one of step.settled) onSettled?.(one)
@@ -80,6 +89,13 @@ export function ExercisePlayer({ title, exercises, language, onFinish, onSettled
     setChecked(null)
     if (isOver(step.session)) onFinish(summarise(step.session))
   }
+  // An exercise type this screen cannot ask is skipped, not left on screen with nothing to answer.
+  const unplayable = exercise !== null && !isPlayable(exercise)
+  useEffect(() => {
+    if (unplayable) settle(skipCurrent(session))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unplayable, session])
+  if (exercise === null || unplayable) return <ScreenToolbar title={title} onBack={onExit} />
   const check = (): void => {
     if (answer === null) return
     const graded = gradeExercise(exercise, answer, { language })
@@ -89,11 +105,19 @@ export function ExercisePlayer({ title, exercises, language, onFinish, onSettled
   }
   const skip = (group: SkillGroup): void => settle(skipGroup(session, group))
 
+  const options = optionsOf(exercise)
   const optionState = (i: number): OptionState => {
-    if (exercise.type !== 'choice') return 'idle'
+    if (exercise.type !== 'choice' && exercise.type !== 'listening' && exercise.type !== 'idiom-meaning') return 'idle'
     if (checked === null) return draft.index === i ? 'selected' : 'idle'
     if (i === exercise.answer) return 'right'
     return draft.index === i ? 'wrong' : 'idle'
+  }
+  const genders = profileOf(language).genders
+  const genderState = (gender: Gender): OptionState => {
+    if (exercise.type !== 'gender') return 'idle'
+    if (checked === null) return draft.gender === gender ? 'selected' : 'idle'
+    if (gender === exercise.answer) return 'right'
+    return draft.gender === gender ? 'wrong' : 'idle'
   }
   const group = groupOf(exercise)
   const last = checked !== null && isOver(checked.step.session)
@@ -107,17 +131,26 @@ export function ExercisePlayer({ title, exercises, language, onFinish, onSettled
         <Text style={{ color: colors.foregroundSubtle, fontSize: typography.size.sm }}>{t(`player.kind.${exercise.type}`)}</Text>
         <Text style={{ color: colors.foreground, fontSize: typography.size.lg + 6, fontWeight: typography.weight.medium }}>{promptOf(exercise, t)}</Text>
 
-        {exercise.type === 'choice' ? (
+        {options !== null ? (
           <View style={{ gap: spacing.lg }}>
+            {exercise.type === 'listening' && !DEVICE_CAPABILITIES.speak ? <Note>{t('player.listeningNoAudio')}</Note> : null}
             {order.map((i) => (
-              <OptionRow key={exercise.options[i]} label={exercise.options[i] ?? ''} state={optionState(i)} disabled={checked !== null} onPress={() => setDraft({ ...draft, index: i })} />
+              <OptionRow key={options[i]} label={options[i] ?? ''} state={optionState(i)} disabled={checked !== null} onPress={() => setDraft({ ...draft, index: i })} />
             ))}
           </View>
         ) : null}
 
-        {exercise.type === 'fill' || exercise.type === 'translate' || exercise.type === 'listening' ? (
+        {exercise.type === 'gender' ? (
+          <View style={{ gap: spacing.lg }}>
+            {genders.map((entry) => (
+              <OptionRow key={entry.gender} label={entry.article ?? entry.gender} state={genderState(entry.gender)} disabled={checked !== null} onPress={() => setDraft({ ...draft, gender: entry.gender })} />
+            ))}
+          </View>
+        ) : null}
+
+        {exercise.type === 'fill' || exercise.type === 'translate' || exercise.type === 'dictation' || exercise.type === 'idiom-complete' ? (
           <View style={{ gap: spacing.md }}>
-            {exercise.type === 'listening' && !DEVICE_CAPABILITIES.speak ? <Note>{t('player.listeningNoAudio')}</Note> : null}
+            {exercise.type === 'dictation' && !DEVICE_CAPABILITIES.speak ? <Note>{t('player.listeningNoAudio')}</Note> : null}
             <TextInput
               value={draft.text}
               onChangeText={(text) => setDraft({ ...draft, text })}
@@ -225,11 +258,21 @@ function promptOf(exercise: Exercise, t: ReturnType<typeof useAppT>): string {
     case 'fill':
     case 'translate':
     case 'reorder':
+    case 'idiom-complete':
       return exercise.prompt
     // The sentence is not shown before the answer: this is a listening exercise.
     case 'listening':
+      return t('player.listenPick')
+    case 'dictation':
       return t('player.listenPrompt')
     case 'pronunciation':
       return `${exercise.phrase}\n${exercise.meaning}`
+    case 'gender':
+      return t('player.genderPrompt', { noun: exercise.noun })
+    case 'idiom-meaning':
+      return exercise.idiom
+    case 'match':
+    case 'reading':
+      return ''
   }
 }

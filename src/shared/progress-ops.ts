@@ -7,6 +7,7 @@
  */
 import { z } from 'zod'
 import { LevelSchema } from './content-schema.js'
+import { applyIdMap, idMapOf } from './id-maps.js'
 import { dayKey } from './time-zone.js'
 import {
   ActivitiesSchema,
@@ -170,6 +171,7 @@ export function clampOp(op: ProgressOp, now: Date): ProgressOp | null {
  */
 export function applyOps(progress: Progress, ops: readonly ProgressOp[], appliedIds: readonly string[], now: Date): Applied {
   const seen = new Set(appliedIds)
+  const idMap = idMapOf(progress.pair)
   let next = progress
   let applied = 0
   const remembered = [...appliedIds]
@@ -180,7 +182,8 @@ export function applyOps(progress: Progress, ops: readonly ProgressOp[], applied
     if (incoming.op === 'settings' && incoming.basedOn < progress.settingsRev) continue
     const op = clampOp(incoming, now)
     if (op === null) continue
-    next = applyOne(next, op)
+    // An operation queued before the content moved to new ids lands on the new ones.
+    next = applyIdMap(applyOne(next, op), idMap)
     applied += 1
   }
   const kept = remembered.slice(-APPLIED_IDS_KEPT)

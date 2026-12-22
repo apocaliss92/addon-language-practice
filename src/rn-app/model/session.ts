@@ -39,7 +39,7 @@ export interface Step {
 
 export function groupOf(exercise: Exercise): SkillGroup | null {
   if (exercise.type === 'pronunciation') return 'speaking'
-  if (exercise.type === 'listening') return 'listening'
+  if (exercise.type === 'listening' || exercise.type === 'dictation') return 'listening'
   return null
 }
 
@@ -119,6 +119,17 @@ export function skipGroup(session: Session, group: SkillGroup): Step {
     settled.push({ exercise, outcome })
   }
   return { session: { ...session, queue, first, skipped: [...session.skipped, group] }, settled }
+}
+
+/** The current exercise cannot be asked on this screen (no player for its type yet): it is skipped, and nothing else is. */
+export function skipCurrent(session: Session): Step {
+  const exercise = currentExercise(session)
+  if (exercise === null) return { session, settled: [] }
+  const first = session.first[exercise.id] ?? 'skipped'
+  return {
+    session: { ...session, queue: session.queue.slice(1), first: { ...session.first, [exercise.id]: first } },
+    settled: [{ exercise, outcome: first }],
+  }
 }
 
 export interface SessionSummary {

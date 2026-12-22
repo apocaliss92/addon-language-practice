@@ -86,6 +86,13 @@ describe('answer keys, against the real checker', () => {
     expect(codes(out.findings)).toContain('full-mismatch')
   })
 
+  it('ignores a trailing hint in a fill prompt when comparing it with the full sentence', () => {
+    const hinted = build({ unit: withExercise(2, (e) => (e.type === 'fill' ? { ...e, prompt: 'Der ___ schläft. (cane)' } : e)) })
+    expect(codes(hinted.findings)).not.toContain('full-mismatch')
+    const wrong = build({ unit: withExercise(2, (e) => (e.type === 'fill' ? { ...e, prompt: 'Der ___ schläft. (cane)', full: 'Der Hund bellt.' } : e)) })
+    expect(codes(wrong.findings)).toContain('full-mismatch')
+  })
+
   it('refuses a translate whose full answer is not accepted', () => {
     const out = build({ unit: withExercise(4, (e) => (e.type === 'translate' ? { ...e, full: 'Die Katze miaut.' } : e)) })
     expect(codes(out.findings)).toContain('full-mismatch')

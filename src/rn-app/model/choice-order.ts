@@ -1,4 +1,5 @@
 import type { Exercise } from '../../shared/content-schema.js'
+import { optionsOf } from './grade.js'
 
 /** A small string hash (FNV-1a) to seed the shuffle. */
 function seedOf(text: string): number {
@@ -26,8 +27,9 @@ function randomFrom(seed: number): () => number {
  * whatever index its author wrote; the learner never sees it fixed.
  */
 export function choiceOrder(exercise: Exercise, seed: string): readonly number[] {
-  if (exercise.type !== 'choice') return []
-  const order = exercise.options.map((_, i) => i)
+  const options = optionsOf(exercise)
+  if (options === null) return []
+  const order = options.map((_, i) => i)
   const random = randomFrom(seedOf(`${exercise.id}:${seed}`))
   for (let i = order.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1))
