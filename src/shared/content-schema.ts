@@ -21,9 +21,8 @@ export const TOPICS = ['personal', 'public', 'work', 'education'] as const
 export const TopicSchema = z.enum(TOPICS)
 export type Topic = z.infer<typeof TopicSchema>
 
-/** The languages a module can be written for or in. */
-export const LanguageSchema = z.enum(['it', 'en', 'de'])
-export type Language = z.infer<typeof LanguageSchema>
+export { LanguageSchema, type Language } from './content/common.js'
+import { LanguageSchema } from './content/common.js'
 
 export const EXERCISE_TYPES = ['choice', 'fill', 'translate', 'reorder', 'listening', 'pronunciation'] as const
 export type ExerciseType = (typeof EXERCISE_TYPES)[number]

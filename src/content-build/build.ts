@@ -1,0 +1,137 @@
+/**
+ * Turns the authored files into what the hub serves: every file validated and serialised once, stamped
+ * with its size and a hash, and listed in a catalog. Pure: the scripts read the tree and write the files.
+ */
+import { createHash } from 'node:crypto'
+import { CONTENT_SCHEMA_VERSION, levelIndex, type Level } from '../shared/content/common.js'
+import { CatalogSchema, type Catalog, type CatalogLevel } from '../shared/content/catalog.js'
+import type { FileStamp, LessonHeader, LevelIndex } from '../shared/content/lesson.js'
+import { hasErrors, type Finding } from './findings.js'
+import { modelOf, type LevelModel, type PairModel } from './model.js'
+import type { ContentTree } from './tree.js'
+import { validatePair } from './validate.js'
+
+export interface OutputFile {
+  /** Path under `dist/content/`. */
+  readonly path: string
+  readonly content: string
+}
+
+export interface BuiltContent {
+  readonly catalog: Catalog
+  /** Every level, unit, idiom and placement file, the id maps, then `catalog.json`. */
+  readonly files: readonly OutputFile[]
+  readonly findings: readonly Finding[]
+  readonly models: readonly PairModel[]
+  readonly failed: boolean
+}
+
+export function stampOf(content: string): FileStamp {
+  return { bytes: Buffer.byteLength(content, 'utf8'), hash: createHash('sha256').update(content).digest('hex').slice(0, 16) }
+}
+
+const dirOf = (pair: string, level: Level): string => `${pair}/${level.toLowerCase()}`
+
+function builtLevel(pair: PairModel, level: LevelModel, files: OutputFile[]): CatalogLevel | null {
+  const stamps = new Map<string, FileStamp>()
+  const counts = new Map<string, { lessons: number; exercises: number; items: number }>()
+  const headers = new Map<string, LessonHeader[]>()
+  for (const { unit } of level.units) {
+    const content = JSON.stringify(unit)
+    stamps.set(unit.id, stampOf(content))
+    files.push({ path: `${dirOf(pair.pair, level.level)}/${unit.id}.json`, content })
+    const lessonHeaders = unit.lessons.map((l) => ({ id: l.id, title: l.title, canDo: l.canDo, topic: l.topic, grammar: l.grammar, exercises: l.exercises.length, items: l.items.length }))
+    headers.set(unit.id, lessonHeaders)
+    counts.set(unit.id, {
+      lessons: unit.lessons.length,
+      exercises: unit.lessons.reduce((n, l) => n + l.exercises.length, 0),
+      items: unit.lessons.reduce((n, l) => n + l.items.length, 0),
+    })
+  }
+  const idioms = level.deck === null ? null : (() => {
+    const content = JSON.stringify(level.deck.deck)
+    files.push({ path: `${dirOf(pair.pair, level.level)}/idioms.json`, content })
+    return { ...stampOf(content), count: level.deck.deck.idioms.length }
+  })()
+
+  const units: LevelIndex['units'] = level.index.units.flatMap((u) => {
+    const stamp = stamps.get(u.id)
+    return stamp === undefined ? [] : [{ id: u.id, title: u.title, ...stamp, lessons: headers.get(u.id) ?? [] }]
+  })
+  if (units.length === 0) return null
+  const index: LevelIndex = { schemaVersion: CONTENT_SCHEMA_VERSION, pair: pair.pair, level: level.level, title: level.index.title, version: level.index.version, source: level.index.source, units, idioms }
+  const content = JSON.stringify(index)
+  files.push({ path: `${dirOf(pair.pair, level.level)}/index.json`, content })
+  return {
+    pair: pair.pair,
+    from: pair.from,
+    to: pair.to,
+    level: level.level,
+    title: level.index.title,
+    version: level.index.version,
+    index: stampOf(content),
+    units: units.flatMap((u) => {
+      const c = counts.get(u.id)
+      return c === undefined ? [] : [{ id: u.id, bytes: u.bytes, hash: u.hash, ...c }]
+    }),
+    idioms,
+  }
+}
+
+export function buildContent(tree: ContentTree, now: Date): BuiltContent {
+  const findings: Finding[] = []
+  const files: OutputFile[] = []
+  const levels: CatalogLevel[] = []
+  const placements: Catalog['placements'] = []
+  const models: PairModel[] = []
+  const seen = new Set<string>()
+
+  for (const pairTree of tree.pairs) {
+    const model = modelOf(pairTree, findings)
+    if (model === null) continue
+    if (seen.has(model.pair)) continue
+    seen.add(model.pair)
+    models.push(model)
+    findings.push(...validatePair(model, pairTree))
+    for (const level of model.levels) {
+      const built = builtLevel(model, level, files)
+      if (built !== null) levels.push(built)
+    }
+    if (model.placement !== null) {
+      const content = JSON.stringify(model.placement.test)
+      files.push({ path: `${model.pair}/placement.json`, content })
+      placements.push({ pair: model.pair, ...stampOf(content) })
+    }
+    if (model.idMap !== null) files.push({ path: `${model.pair}/id-map.json`, content: JSON.stringify(model.idMap.map) })
+  }
+
+  levels.sort((a, b) => a.pair.localeCompare(b.pair) || levelIndex(a.level) - levelIndex(b.level))
+  const catalog = CatalogSchema.parse({ schemaVersion: CONTENT_SCHEMA_VERSION, generatedAt: now.toISOString(), levels, placements })
+  files.push({ path: 'catalog.json', content: JSON.stringify(catalog) })
+  return { catalog, files, findings, models, failed: hasErrors(findings) }
+}
+
+export interface CoverageRow {
+  readonly pair: string
+  readonly level: Level
+  readonly lessons: number
+  readonly topics: Readonly<Record<string, number>>
+  readonly skills: Readonly<Record<string, number>>
+}
+
+/** What each level covers: lessons per topic and exercises per skill. A report, not a check. */
+export function coverageOf(models: readonly PairModel[]): readonly CoverageRow[] {
+  return models.flatMap((m) =>
+    m.levels.map((l) => {
+      const topics: Record<string, number> = {}
+      const skills: Record<string, number> = {}
+      for (const { unit } of l.units) {
+        for (const lesson of unit.lessons) {
+          topics[lesson.topic] = (topics[lesson.topic] ?? 0) + 1
+          for (const e of lesson.exercises) skills[e.skill] = (skills[e.skill] ?? 0) + 1
+        }
+      }
+      return { pair: m.pair, level: l.level, lessons: Object.values(topics).reduce((a, b) => a + b, 0), topics, skills }
+    }),
+  )
+}

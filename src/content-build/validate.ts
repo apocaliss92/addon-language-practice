@@ -1,0 +1,35 @@
+/** Every check of the content validator, for one pair. Errors stop the build; near-duplicates warn. */
+import { error, type Finding } from './findings.js'
+import { checkExercises } from './checks/exercises.js'
+import { checkIdMap, checkIds, checkLock } from './checks/ids.js'
+import { checkItems } from './checks/items.js'
+import { checkTextRules } from './checks/text-rules.js'
+import type { PairModel } from './model.js'
+import type { PairTree, SourceFile } from './tree.js'
+
+/** Pairs whose units are not shipped until a second, independent check is recorded on them. */
+export const REVIEW_REQUIRED: ReadonlySet<string> = new Set(['it-de'])
+
+function checkReview(model: PairModel): Finding[] {
+  if (!REVIEW_REQUIRED.has(model.pair)) return []
+  return model.levels.flatMap((l) =>
+    l.units.filter(({ unit }) => unit.review === undefined).map(({ file, unit }) => error('review-missing', file, `unit ${unit.id} has no review record; ${model.pair} does not ship without one`, [unit.id])),
+  )
+}
+
+const filesOf = (tree: PairTree): readonly SourceFile[] => [
+  ...tree.levels.flatMap((l) => [l.index, ...l.units, ...(l.idioms === null ? [] : [l.idioms])]),
+  ...(tree.placement === null ? [] : [tree.placement]),
+]
+
+export function validatePair(model: PairModel, tree: PairTree): Finding[] {
+  return [
+    ...checkIds(model),
+    ...checkLock(model),
+    ...checkIdMap(model),
+    ...checkItems(model),
+    ...checkExercises(model),
+    ...checkReview(model),
+    ...filesOf(tree).flatMap((f) => checkTextRules(f.file, f.json)),
+  ]
+}

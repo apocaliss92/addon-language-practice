@@ -58,7 +58,8 @@
     "build:app": "dominevo-develop build-rn-plugin src/rn-app/index.tsx dist/rn-app",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "validate:content": "tsx scripts/build-content.ts --check",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "content:lock": "tsx scripts/lock-ids.ts",
     "deploy": "dominevo deploy ."
   },
   "peerDependencies": {

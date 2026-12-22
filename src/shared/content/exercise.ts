@@ -1,0 +1,167 @@
+/**
+ * Exercises, as a discriminated union on `type`. Every exercise names the items it tests (so a wrong
+ * answer can feed review), the skill and the activity it belongs to, and carries an explanation in the
+ * known language. Typed answers are judged by `answer-check` with the rules written on the exercise.
+ */
+import { z } from 'zod'
+import { ActivitySchema, ContentIdSchema, SkillSchema, text } from './common.js'
+import { GenderSchema } from './item.js'
+
+export const BLANK = '___'
+
+const common = {
+  id: ContentIdSchema,
+  /** The ids of the items it tests. Placement and extra lessons may leave it empty; a lesson may not. */
+  items: z.array(ContentIdSchema),
+  skill: SkillSchema,
+  activity: ActivitySchema,
+  /** Shown after the answer, in the known language. */
+  explanation: text,
+  /** Other forms that are right words but not the answer to this prompt: a typo that lands on one is wrong, never "almost". */
+  others: z.array(text).optional(),
+  /** The point of the exercise is an accent (e / è): a missing or wrong accent is wrong. */
+  strictAccents: z.boolean().optional(),
+  /** Spellings that fold to an accepted answer but are another word (Masse for Maße): wrong. */
+  distinct: z.array(text).optional(),
+  /** What the phone speaks when it differs from the visible text. */
+  speech: text.optional(),
+}
+
+const options = z.array(text).min(2).max(6)
+
+function checkOptions(e: { readonly options: readonly string[]; readonly answer: number }, ctx: z.RefinementCtx): void {
+  if (e.answer >= e.options.length) ctx.addIssue({ code: 'custom', message: 'answer is not an option index' })
+  if (new Set(e.options).size !== e.options.length) ctx.addIssue({ code: 'custom', message: 'duplicate options' })
+}
+
+export const ChoiceSchema = z
+  .object({ ...common, type: z.literal('choice'), prompt: text, options, answer: z.number().int().min(0) })
+  .superRefine(checkOptions)
+
+export const FillSchema = z.object({
+  ...common,
+  type: z.literal('fill'),
+  /** The sentence with one `___` blank. */
+  prompt: text.refine((p) => p.split(BLANK).length === 2, 'a fill-in prompt needs exactly one ___ blank'),
+  answers: z.array(text).min(1),
+  /** The complete correct sentence. */
+  full: text,
+})
+
+export const TranslateSchema = z.object({
+  ...common,
+  type: z.literal('translate'),
+  /** Text in the known language. */
+  prompt: text,
+  /** Accepted translations in the learned language. */
+  answers: z.array(text).min(1),
+  /** The translation shown as the right answer. */
+  full: text,
+})
+
+export const ReorderSchema = z
+  .object({
+    ...common,
+    type: z.literal('reorder'),
+    /** The meaning in the known language. */
+    prompt: text,
+    /** The words, shuffled. */
+    words: z.array(text).min(2),
+    /** The words in the right order. */
+    answer: z.array(text).min(2),
+    /** Other correct orders, each a sentence made of exactly the same words. */
+    orders: z.array(text).optional(),
+  })
+  .superRefine((e, ctx) => {
+    const sorted = (a: readonly string[]): string => [...a].sort().join('\u0000')
+    if (sorted(e.words) !== sorted(e.answer)) ctx.addIssue({ code: 'custom', message: 'words are not the answer in some order' })
+    for (const order of e.orders ?? []) {
+      if (sorted(order.split(/\s+/)) !== sorted(e.answer)) ctx.addIssue({ code: 'custom', message: `the order "${order}" does not use the same words` })
+    }
+  })
+
+/** Hear a sentence, pick what it means. */
+export const ListeningSchema = z
+  .object({ ...common, type: z.literal('listening'), spoken: text, options, answer: z.number().int().min(0) })
+  .superRefine(checkOptions)
+
+export const PronunciationSchema = z.object({ ...common, type: z.literal('pronunciation'), phrase: text, meaning: text })
+
+export const MatchSchema = z
+  .object({
+    ...common,
+    type: z.literal('match'),
+    /** Left in the learned language, right in the known one; the pair at the same index belongs together. */
+    pairs: z.array(z.object({ left: text, right: text })).min(3).max(6),
+  })
+  .superRefine((e, ctx) => {
+    if (new Set(e.pairs.map((p) => p.left)).size !== e.pairs.length) ctx.addIssue({ code: 'custom', message: 'duplicate left side' })
+    if (new Set(e.pairs.map((p) => p.right)).size !== e.pairs.length) ctx.addIssue({ code: 'custom', message: 'duplicate right side' })
+  })
+
+/** Pick the gender of a noun; the choices are the genders of the learned language. */
+export const GenderExerciseSchema = z.object({ ...common, type: z.literal('gender'), noun: text, answer: GenderSchema })
+
+/** Hear a sentence, write it. */
+export const DictationSchema = z.object({ ...common, type: z.literal('dictation'), spoken: text, answers: z.array(text).min(1) })
+
+export const IdiomMeaningSchema = z
+  .object({ ...common, type: z.literal('idiom-meaning'), idiom: text, options, answer: z.number().int().min(0) })
+  .superRefine(checkOptions)
+
+export const IdiomCompleteSchema = z.object({
+  ...common,
+  type: z.literal('idiom-complete'),
+  prompt: text.refine((p) => p.split(BLANK).length === 2, 'an idiom prompt needs exactly one ___ blank'),
+  answers: z.array(text).min(1),
+  full: text,
+})
+
+export const ReadingSchema = z.object({
+  ...common,
+  type: z.literal('reading'),
+  /** The passage, in the learned language. */
+  passage: text,
+  questions: z
+    .array(
+      z
+        .object({ prompt: text, options, answer: z.number().int().min(0) })
+        .superRefine(checkOptions),
+    )
+    .min(1)
+    .max(4),
+})
+
+export const ExerciseSchema = z.discriminatedUnion('type', [
+  ChoiceSchema,
+  FillSchema,
+  TranslateSchema,
+  ReorderSchema,
+  ListeningSchema,
+  PronunciationSchema,
+  MatchSchema,
+  GenderExerciseSchema,
+  DictationSchema,
+  IdiomMeaningSchema,
+  IdiomCompleteSchema,
+  ReadingSchema,
+])
+export type Exercise = z.infer<typeof ExerciseSchema>
+export type ExerciseType = Exercise['type']
+
+export const EXERCISE_TYPES = [
+  'choice', 'fill', 'translate', 'reorder', 'listening', 'pronunciation', 'match', 'gender', 'dictation', 'idiom-meaning', 'idiom-complete', 'reading',
+] as const satisfies readonly ExerciseType[]
+
+/** The accepted answers of a typed exercise, or null when the exercise is not typed. */
+export function typedAnswers(exercise: Exercise): readonly string[] | null {
+  switch (exercise.type) {
+    case 'fill':
+    case 'translate':
+    case 'dictation':
+    case 'idiom-complete':
+      return exercise.answers
+    default:
+      return null
+  }
+}

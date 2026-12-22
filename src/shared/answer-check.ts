@@ -4,17 +4,11 @@
  * order and the words themselves are.
  */
 
-import type { Language } from './content-schema.js'
+import type { Language } from './content/common.js'
+import { profileOf, stripAccents } from './languages/index.js'
 
 /** Lower-case, accents removed, every non-letter/digit run turned into one space. */
-export function normalizeAnswer(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/\p{M}+/gu, '')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim()
-}
+export const normalizeAnswer = stripAccents
 
 export type TextVerdict = 'right' | 'right-note' | 'almost' | 'wrong'
 /** What the learner wrote differently from the listed answer, when it was still accepted. */
@@ -36,17 +30,8 @@ export interface TextRules {
   readonly others?: readonly string[]
 }
 
-/** German forms that carry the case: an edit to one of them is a different form, not a typo. */
-const GERMAN_ARTICLES: ReadonlySet<string> = new Set([
-  'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem', 'einer', 'eines',
-  'kein', 'keine', 'keinen', 'keinem', 'keiner', 'mein', 'meine', 'meinen', 'meinem', 'meiner',
-  'dein', 'deine', 'sein', 'seine', 'ihr', 'ihre',
-])
 /** Fewest letters an answer needs before one wrong letter can be a typo rather than another word. */
 export const ALMOST_MIN_LETTERS = 5
-
-/** How many closing letters of a word are its ending (a different ending is another form, not a typo). */
-const ENDING_LETTERS: Readonly<Record<Language, number>> = { en: 1, de: 2, it: 3 }
 
 /** The letter-and-digit words of a text, as written. */
 function wordsOf(text: string): readonly string[] {
@@ -60,7 +45,7 @@ const isLower = (word: string): boolean => word.charAt(0) !== word.charAt(0).toU
  * A German noun is capitalised; the first word of a longer answer is capitalised for another reason, so
  * only the later words (or the single word) count.
  */
-function missingGermanCapital(listed: string, typed: string): boolean {
+function missingCapital(listed: string, typed: string): boolean {
   const want = wordsOf(listed)
   const given = wordsOf(typed)
   return want.some((word, i) => (want.length === 1 || i > 0) && isUpper(word) && isLower(given[i] ?? ''))
@@ -75,14 +60,8 @@ function stripMarks(text: string): string {
   return text.normalize('NFD').replace(/\p{M}+/gu, '')
 }
 
-/** German: ä ö ü ß are written ae oe ue ss, so both spellings meet; every other accent is dropped. */
-function foldGerman(text: string): string {
-  const spelled = text.normalize('NFC').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
-  return normalizeAnswer(spelled)
-}
-
 function fold(language: Language, text: string): string {
-  return language === 'de' ? foldGerman(text) : normalizeAnswer(text)
+  return profileOf(language).fold(text)
 }
 
 function editDistanceIsOne(a: string, b: string): boolean {
@@ -114,9 +93,9 @@ function isTypo(language: Language, given: string, target: string): boolean {
   const word = a[at] ?? ''
   const want = b[at] ?? ''
   if (!editDistanceIsOne(word, want)) return false
-  if (language === 'de' && (GERMAN_ARTICLES.has(word) || GERMAN_ARTICLES.has(want))) return false
-  const endLength = ENDING_LETTERS[language]
-  return commonPrefix(word, want) < want.length - endLength
+  const profile = profileOf(language)
+  if (profile.caseWords.has(word) || profile.caseWords.has(want)) return false
+  return commonPrefix(word, want) < want.length - profile.endingLetters
 }
 
 /**
@@ -132,14 +111,14 @@ export function judgeText(input: string, accepted: readonly string[], rules: Tex
   const typed = plain(input)
   const exact = accepted.find((answer) => plain(answer) === typed)
   if (exact !== undefined) {
-    return language === 'de' && missingGermanCapital(exact, input) ? { verdict: 'right-note', note: 'capital' } : { verdict: 'right', note: null }
+    return profileOf(language).capitalisedNouns && missingCapital(exact, input) ? { verdict: 'right-note', note: 'capital' } : { verdict: 'right', note: null }
   }
   if (rules.distinct?.some((form) => plain(form) === typed)) return { verdict: 'wrong', note: null }
 
   const folded = accepted.find((answer) => fold(language, answer) === given)
   if (folded !== undefined) {
     const accentOnly = stripMarks(plain(folded)) === stripMarks(typed)
-    if (accentOnly && rules.strictAccents === true && language !== 'de') return { verdict: 'wrong', note: null }
+    if (accentOnly && rules.strictAccents === true && !profileOf(language).transliterates) return { verdict: 'wrong', note: null }
     return { verdict: 'right-note', note: accentOnly ? 'accent' : 'umlaut' }
   }
 

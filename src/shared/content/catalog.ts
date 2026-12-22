@@ -1,0 +1,65 @@
+/**
+ * What the hub lists before anything is fetched: per level the units with their size, hash and counts,
+ * the idiom deck, and the placement test. The whole course's catalog stays under 100 KB.
+ */
+import { z } from 'zod'
+import { CONTENT_SCHEMA_VERSION, LanguageSchema, LevelSchema, PairIdSchema, text } from './common.js'
+import { ContentIdSchema } from './common.js'
+import { FileStampSchema } from './lesson.js'
+
+export const CatalogUnitSchema = FileStampSchema.extend({
+  id: ContentIdSchema,
+  lessons: z.number().int().min(0),
+  exercises: z.number().int().min(0),
+  items: z.number().int().min(0),
+})
+export type CatalogUnit = z.infer<typeof CatalogUnitSchema>
+
+export const CatalogLevelSchema = z.object({
+  pair: PairIdSchema,
+  from: LanguageSchema,
+  to: LanguageSchema,
+  level: LevelSchema,
+  title: text,
+  version: z.string(),
+  /** The level's own index file. */
+  index: FileStampSchema,
+  units: z.array(CatalogUnitSchema).min(1),
+  idioms: FileStampSchema.extend({ count: z.number().int().min(1) }).nullable(),
+})
+export type CatalogLevel = z.infer<typeof CatalogLevelSchema>
+
+export const CatalogSchema = z.object({
+  schemaVersion: z.literal(CONTENT_SCHEMA_VERSION),
+  generatedAt: z.string(),
+  levels: z.array(CatalogLevelSchema),
+  placements: z.array(FileStampSchema.extend({ pair: PairIdSchema })),
+})
+export type Catalog = z.infer<typeof CatalogSchema>
+
+/** The ids of a pair ever published, so a rename or a removal cannot go unnoticed. Written only by `npm run content:lock`. */
+export const IdsLockSchema = z.object({
+  schemaVersion: z.literal(CONTENT_SCHEMA_VERSION),
+  pair: PairIdSchema,
+  /** Item id to its lemma: an id never changes its lemma. */
+  items: z.record(ContentIdSchema, z.object({ term: text })),
+  lessons: z.array(ContentIdSchema),
+  exercises: z.array(ContentIdSchema),
+  /** Ids that were published and have been taken away on purpose, with the reason. They are never reused. */
+  removed: z.array(z.object({ id: ContentIdSchema, reason: text })),
+})
+export type IdsLock = z.infer<typeof IdsLockSchema>
+
+/**
+ * Progress written against the ids of the previous content version, moved once to the new ids. A target
+ * of `null` means the thing has no counterpart any more (its record is dropped).
+ */
+export const IdMapSchema = z.object({
+  schemaVersion: z.literal(CONTENT_SCHEMA_VERSION),
+  pair: PairIdSchema,
+  /** Old word id to the new item id; its card becomes `<item>:recognise`. */
+  words: z.record(z.string(), ContentIdSchema.nullable()),
+  lessons: z.record(z.string(), ContentIdSchema.nullable()),
+  exercises: z.record(z.string(), ContentIdSchema.nullable()),
+})
+export type IdMap = z.infer<typeof IdMapSchema>
