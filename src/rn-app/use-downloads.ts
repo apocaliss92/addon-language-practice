@@ -1,19 +1,24 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { logger, useKitNetwork } from '@dominevo/viewer-kit'
 import type { UnitFile } from '../shared/content-schema.js'
 import type { ContentCache } from './model/content-cache.js'
-import { downloadState, nextToStart, type DownloadState, type LinkKind, type UnitRef } from './model/downloads.js'
+import { INITIAL, queueStep, startable, wantsFile, type UnitStatus } from './model/download-queue.js'
+import { downloadState, type DownloadState, type LinkKind, type UnitRef } from './model/downloads.js'
+import type { WriteFailure } from './model/file-store.js'
 import type { LevelFetchers } from './model/level-loader.js'
 
+export type DownloadFailure = WriteFailure | 'network'
+
 export interface Downloads {
-  /** Hashes of the unit files on the phone. */
+  /** Hashes of the unit files on the phone (they read). */
   readonly kept: ReadonlySet<string>
   readonly active: UnitRef | null
+  /** Waiting units, not the running one. */
   readonly queue: readonly UnitRef[]
   /** The link the device is on; null until the platform answers. */
   readonly link: LinkKind | null
-  /** The last download that did not land: no space on the phone, or the hub did not answer. Cleared by the next one. */
-  readonly failure: 'space' | 'network' | null
+  /** The last download that did not land, and why; cleared by the next one. */
+  readonly failure: DownloadFailure | null
   stateOf(ref: UnitRef): DownloadState
   /** Waits for Wi-Fi when the link is cellular; starts at once on Wi-Fi. */
   download(refs: readonly UnitRef[]): void
@@ -27,72 +32,77 @@ export interface Downloads {
 export function useDownloads(cache: ContentCache | null, online: LevelFetchers, listed: readonly UnitRef[]): Downloads | null {
   const network = useKitNetwork()
   const link: LinkKind | null = network === null ? null : network.kind
-  const [kept, setKept] = useState<ReadonlySet<string>>(new Set())
-  const [queue, setQueue] = useState<readonly UnitRef[]>([])
-  const [active, setActive] = useState<UnitRef | null>(null)
-  const [failure, setFailure] = useState<'space' | 'network' | null>(null)
-  const cancelled = useRef(new Set<string>())
-  const hashes = useMemo(() => listed.map((ref) => ref.hash), [listed])
+  const [statuses, setStatuses] = useState<ReadonlyMap<string, UnitStatus>>(new Map())
+  const [state, dispatch] = useReducer(queueStep, INITIAL)
+  const [failure, setFailure] = useState<DownloadFailure | null>(null)
+  const byHash = useMemo(() => new Map(listed.map((ref) => [ref.hash, ref])), [listed])
+  const latest = useRef({ statuses, byHash, state })
+  latest.current = { statuses, byHash, state }
 
-  const refresh = useCallback(async (): Promise<void> => {
-    if (cache !== null) setKept(await cache.keptUnits(hashes))
-  }, [cache, hashes])
+  const look = useCallback(
+    async (hashes: readonly string[]): Promise<void> => {
+      if (cache === null || hashes.length === 0) return
+      const seen = await cache.unitStatuses(hashes)
+      setStatuses((prev) => new Map([...prev, ...seen]))
+    },
+    [cache],
+  )
+  // Each unit is looked at once; a download, a removal or a keep looks at its own file again.
   useEffect(() => {
-    void refresh()
-  }, [refresh])
+    void look(listed.map((ref) => ref.hash).filter((hash) => !latest.current.statuses.has(hash)))
+  }, [listed, look])
 
+  const runningHash = startable(state, link)
   useEffect(() => {
-    if (cache === null) return
-    const next = nextToStart(
-      queue.map((ref) => ref.hash),
-      active === null ? null : active.hash,
-      link,
-    )
-    const ref = queue.find((q) => q.hash === next)
-    if (ref === undefined) return
-    setActive(ref)
+    if (cache === null || runningHash === null) return
+    const ref = latest.current.byHash.get(runningHash)
+    if (ref === undefined) {
+      dispatch({ kind: 'finish', hash: runningHash })
+      return
+    }
+    dispatch({ kind: 'start', hash: runningHash })
     void (async () => {
-      let result: 'space' | 'network' | null = null
+      let result: DownloadFailure | null = null
+      let unit: UnitFile | null = null
       try {
-        const unit = await online.unit(ref.entry, ref.id)
-        if (!cancelled.current.has(ref.hash) && !(await cache.write('unit', ref.hash, JSON.stringify(unit)))) result = 'space'
+        unit = await online.unit(ref.entry, ref.id)
       } catch (error) {
         logger.warn('language-practice', 'could not download a unit', { unit: ref.id, error: error instanceof Error ? error.message : String(error) })
         result = 'network'
       }
-      cancelled.current.delete(ref.hash)
+      // A cancel while it ran discards the result, unless the unit was asked for again meanwhile.
+      const wanted = !latest.current.state.discard
+      dispatch({ kind: 'finish', hash: ref.hash })
+      if (unit !== null && wanted) result = await cache.write('unit', ref.hash, JSON.stringify(unit))
       setFailure(result)
-      setQueue((q) => q.filter((item) => item.hash !== ref.hash))
-      setActive(null)
-      await refresh()
+      await look([ref.hash])
     })()
-  }, [queue, active, link, cache, online, refresh])
-
+  }, [runningHash, cache, online, look])
+  const kept = useMemo(() => new Set([...statuses].filter(([, s]) => s === 'kept').map(([h]) => h)), [statuses])
+  const queued = useMemo(() => state.queue.filter((h) => h !== state.active), [state])
   const stateOf = useCallback(
-    (ref: UnitRef): DownloadState => downloadState({ kept: kept.has(ref.hash), active: active?.hash === ref.hash, queued: queue.some((q) => q.hash === ref.hash), link }),
-    [kept, active, queue, link],
+    (ref: UnitRef): DownloadState =>
+      downloadState({ status: statuses.get(ref.hash) ?? 'unknown', active: state.active === ref.hash && !state.discard, queued: state.queue.includes(ref.hash), link }),
+    [statuses, state, link],
   )
   if (cache === null) return null
   return {
     kept,
-    active,
-    queue,
+    active: state.active === null || state.discard ? null : (byHash.get(state.active) ?? null),
+    queue: queued.flatMap((h) => byHash.get(h) ?? []),
     link,
     failure,
     stateOf,
-    download: (refs) => setQueue((q) => [...q, ...refs.filter((ref) => !kept.has(ref.hash) && !q.some((item) => item.hash === ref.hash))]),
-    cancel: (ref) => {
-      if (active?.hash === ref.hash) cancelled.current.add(ref.hash)
-      setQueue((q) => q.filter((item) => item.hash !== ref.hash))
-    },
+    download: (refs) => dispatch({ kind: 'enqueue', hashes: refs.map((r) => r.hash), statuses }),
+    cancel: (ref) => dispatch({ kind: 'cancel', hash: ref.hash }),
     remove: (ref) => {
-      void cache.remove('unit', ref.hash).then(refresh)
+      void cache.remove('unit', ref.hash).then(() => look([ref.hash]))
     },
     keep: (ref, unit) => {
-      if (kept.has(ref.hash)) return
-      void cache.write('unit', ref.hash, JSON.stringify(unit)).then((ok) => {
-        if (!ok) setFailure('space')
-        return refresh()
+      if (!wantsFile(statuses.get(ref.hash) ?? 'unknown')) return
+      void cache.write('unit', ref.hash, JSON.stringify(unit)).then((why) => {
+        if (why !== null) setFailure(why)
+        return look([ref.hash])
       })
     },
   }

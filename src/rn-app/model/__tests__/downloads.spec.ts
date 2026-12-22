@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { UnitFileSchema, levelIdOf, type Catalog, type LevelContent } from '../../../shared/content-schema.js'
 import { describe, expect, it } from 'vitest'
-import { canDownloadOn, downloadState, formatMegabytes, missingOf, nextToStart, unitRefsOf } from '../downloads.js'
+import { canDownloadOn, downloadState, formatMegabytes, missingOf, unitRefsOf } from '../downloads.js'
 
 describe('downloading a unit', () => {
   it('downloads only over Wi-Fi or a cable, never on a cellular or unknown link', () => {
@@ -13,24 +13,20 @@ describe('downloading a unit', () => {
     expect(canDownloadOn(null)).toBe(false)
   })
 
-  it('names the state of a unit: on the phone, downloading, waiting for Wi-Fi, needing the network, or just not there', () => {
-    const base = { kept: false, active: false, queued: false, link: 'wifi' as const }
-    expect(downloadState({ ...base, kept: true })).toBe('on-phone')
+  it('names the state of a unit: on the phone, downloading, queued, waiting for Wi-Fi, needing the network, unknown, or just not there', () => {
+    const base = { status: 'absent' as const, active: false, queued: false, link: 'wifi' as const }
+    expect(downloadState({ ...base, status: 'kept' })).toBe('on-phone')
     expect(downloadState({ ...base, active: true, queued: true })).toBe('downloading')
+    expect(downloadState({ ...base, queued: true })).toBe('queued')
     expect(downloadState({ ...base, queued: true, link: 'cellular' })).toBe('waiting-wifi')
     expect(downloadState({ ...base, link: 'offline' })).toBe('needs-network')
     expect(downloadState(base)).toBe('not-on-phone')
+    expect(downloadState({ ...base, status: 'unknown' })).toBe('unknown')
   })
 
-  it('a unit on the phone is on the phone whatever the link', () => {
-    expect(downloadState({ kept: true, active: false, queued: false, link: 'offline' })).toBe('on-phone')
-  })
-
-  it('starts the first waiting unit when the link allows it and nothing is running', () => {
-    expect(nextToStart(['a', 'b'], null, 'wifi')).toBe('a')
-    expect(nextToStart(['a', 'b'], 'a', 'wifi')).toBeNull()
-    expect(nextToStart(['a'], null, 'cellular')).toBeNull()
-    expect(nextToStart([], null, 'wifi')).toBeNull()
+  it('a unit on the phone is on the phone whatever the link; an unread one is never shown as absent', () => {
+    expect(downloadState({ status: 'kept', active: false, queued: false, link: 'offline' })).toBe('on-phone')
+    expect(downloadState({ status: 'unknown', active: false, queued: false, link: 'offline' })).toBe('unknown')
   })
 
   it('lists the units of a level that are not on the phone, with their size', () => {

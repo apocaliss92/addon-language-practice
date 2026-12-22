@@ -8,6 +8,8 @@ const ICON: Readonly<Record<DownloadState, string>> = {
   'on-phone': 'smartphone',
   'not-on-phone': 'download',
   downloading: 'loader',
+  queued: 'clock',
+  unknown: 'info',
   'waiting-wifi': 'wifi',
   'needs-network': 'cloud-off',
 }
@@ -15,6 +17,8 @@ const LABEL: Readonly<Record<DownloadState, string>> = {
   'on-phone': 'dl.stateOnPhone',
   'not-on-phone': 'dl.stateNot',
   downloading: 'dl.stateWorking',
+  queued: 'dl.stateQueued',
+  unknown: 'dl.stateUnknown',
   'waiting-wifi': 'dl.stateWifi',
   'needs-network': 'dl.stateNet',
 }

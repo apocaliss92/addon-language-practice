@@ -56,7 +56,7 @@ export function DownloadsScreen({ downloads, units, level, onBack }: DownloadsSc
           <Button label={t('dl.all', { level, size: size(rest.bytes) })} onPress={() => downloads.download(rest.units.flatMap((m) => units.filter((u) => u.hash === m.hash)))} />
         ) : null}
         {downloads.link === 'offline' ? <Notice icon="cloud-off" text={t('dl.offline')} /> : null}
-        {failure === null ? null : <Notice icon="x" text={t(failure === 'space' ? 'dl.failSpace' : 'dl.failNetwork')} />}
+        {failure === null ? null : <Notice icon="x" text={t(`dl.fail.${failure}`)} />}
         {running.length === 0 ? null : (
           <View style={{ gap: spacing.md }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: spacing.md }}>
@@ -68,7 +68,7 @@ export function DownloadsScreen({ downloads, units, level, onBack }: DownloadsSc
                 <Row
                   key={u.hash}
                   label={u.title}
-                  description={t(waiting ? 'dl.waiting' : 'dl.working', { level: u.entry.level, size: size(u.bytes) })}
+                  description={t(downloads.active?.hash === u.hash ? 'dl.working' : waiting ? 'dl.waiting' : 'dl.queued', { level: u.entry.level, size: size(u.bytes) })}
                   right={<RowAction icon="x" label={t('dl.cancel')} onPress={() => downloads.cancel(u)} />}
                   last={i === running.length - 1}
                   testID={`running-${u.id}`}

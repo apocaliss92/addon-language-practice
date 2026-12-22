@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { ContentUnreadableError, IdiomDeckSchema, LevelIndexSchema, UnitFileSchema, type Catalog, type CatalogLevel, type LevelIndex } from '../../../shared/content-schema.js'
 import { ContentCache } from '../content-cache.js'
 import { cachedFetchers, catalogThroughCache } from '../cached-fetchers.js'
-import type { FileStore } from '../file-store.js'
+import { FileStoreError, type FileStore } from '../file-store.js'
 import type { LevelFetchers } from '../level-loader.js'
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../../../content/en-it/a1/${path}`, import.meta.url), 'utf8'))
@@ -29,6 +29,7 @@ function memoryStore(): FileStore & { readonly files: Map<string, string> } {
     remove: async (name) => {
       files.delete(name)
     },
+    list: async () => [...files.keys()],
   }
 }
 
@@ -95,17 +96,29 @@ describe('the course behind the phone copy', () => {
   })
 
   it('a store that cannot write leaves the online read working', async () => {
-    const broken: FileStore = { has: async () => false, read: async () => null, write: async () => Promise.reject(new Error('no space')), remove: async () => undefined }
+    const broken: FileStore = { has: async () => false, read: async () => null, write: async () => Promise.reject(new Error('no space')), remove: async () => undefined, list: async () => [] }
     const fetchers = cachedFetchers(hub({ value: false }, []), new ContentCache(broken))
     expect((await fetchers.index(entry)).title).toBe(index.title)
   })
 
-  it('says which units are on the phone', async () => {
-    const cache = new ContentCache(memoryStore())
-    await cache.write('unit', 'aaaaaaaaaaaaaaaa', 'x')
-    expect([...(await cache.keptUnits(['aaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbb']))]).toEqual(['aaaaaaaaaaaaaaaa'])
+  it('says which units are on the phone: a file that parses is kept, a damaged one is absent, an unreadable one is unknown', async () => {
+    const store = memoryStore()
+    const cache = new ContentCache(store)
+    await cache.write('unit', 'aaaaaaaaaaaaaaaa', JSON.stringify(unitA))
+    await cache.write('unit', 'cccccccccccccccc', '{"id":')
+    const flaky: FileStore = { ...store, read: async (name) => (name.includes('dddddddddddddddd') ? Promise.reject(new Error('io')) : store.read(name)) }
+    const statuses = await new ContentCache(flaky).unitStatuses(['aaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbb', 'cccccccccccccccc', 'dddddddddddddddd'])
+    expect([...statuses]).toEqual([['aaaaaaaaaaaaaaaa', 'kept'], ['bbbbbbbbbbbbbbbb', 'absent'], ['cccccccccccccccc', 'absent'], ['dddddddddddddddd', 'unknown']])
     await cache.remove('unit', 'aaaaaaaaaaaaaaaa')
-    expect((await cache.keptUnits(['aaaaaaaaaaaaaaaa'])).size).toBe(0)
+    expect((await cache.unitStatuses(['aaaaaaaaaaaaaaaa'])).get('aaaaaaaaaaaaaaaa')).toBe('absent')
+  })
+
+  it('a write that fails says why', async () => {
+    const full: FileStore = { ...memoryStore(), write: async () => Promise.reject(new FileStoreError('quota')) }
+    expect(await new ContentCache(full).write('unit', 'aaaaaaaaaaaaaaaa', 'x')).toBe('quota')
+    expect(await new ContentCache(memoryStore()).write('unit', 'aaaaaaaaaaaaaaaa', 'x')).toBeNull()
+    const odd: FileStore = { ...memoryStore(), write: async () => Promise.reject(new Error('boom')) }
+    expect(await new ContentCache(odd).write('unit', 'aaaaaaaaaaaaaaaa', 'x')).toBe('io-error')
   })
 })
 
@@ -121,5 +134,33 @@ describe('the catalog behind the phone copy', () => {
     await expect(catalogThroughCache(async () => Promise.reject(new Error('no network')), cache)).rejects.toThrow('no network')
     await catalogThroughCache(async () => catalog, cache)
     await expect(catalogThroughCache(async () => Promise.reject(new ContentUnreadableError({ ok: false, reason: 'needs-newer-app', found: 99 })), cache)).rejects.toBeInstanceOf(ContentUnreadableError)
+  })
+})
+
+describe('pruning what the catalog no longer lists', () => {
+  const catalog: Catalog = { schemaVersion: 2, generatedAt: '2026-01-01T00:00:00Z', levels: [entry, { ...entry, pair: 'de-it', index: { bytes: 1, hash: '0000000000000002' }, units: [{ id: 'u2', bytes: 1, hash: 'bbbbbbbbbbbbbbbb', lessons: 1, exercises: 1, items: 1 }] }], placements: [] }
+  async function seeded(): Promise<{ store: ReturnType<typeof memoryStore>; cache: ContentCache }> {
+    const store = memoryStore()
+    const cache = new ContentCache(store)
+    for (const h of ['aaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbb', 'oldoldoldoldold1']) await cache.write('unit', h, '{}')
+    await cache.write('index', '0000000000000001', '{}')
+    await cache.write('index', 'oldoldoldoldold2', '{}')
+    return { store, cache }
+  }
+
+  it('after a new catalog is read and kept, removes the files it no longer names, and only those, across every language pair', async () => {
+    const { store, cache } = await seeded()
+    await catalogThroughCache(async () => catalog, cache)
+    expect([...store.files.keys()].sort()).toEqual(['catalog.json', 'index-0000000000000001.json', 'unit-aaaaaaaaaaaaaaaa.json', 'unit-bbbbbbbbbbbbbbbb.json'])
+  })
+
+  it('removes nothing when the read failed, or when the new catalog could not be kept', async () => {
+    const { store, cache } = await seeded()
+    const before = [...store.files.keys()].length
+    await expect(catalogThroughCache(async () => Promise.reject(new Error('no network')), cache)).rejects.toThrow()
+    expect(store.files.size).toBe(before)
+    const noWrite = new ContentCache({ ...store, write: async (name, text) => (name === 'catalog.json' ? Promise.reject(new FileStoreError('quota')) : store.write(name, text)) })
+    await catalogThroughCache(async () => catalog, noWrite)
+    expect(store.files.size).toBe(before)
   })
 })

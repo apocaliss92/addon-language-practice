@@ -1,27 +1,23 @@
 /** Downloading a unit to the phone: when it may start, what state it is in, how big it is. Pure. */
 import type { KitNetwork } from '@dominevo/viewer-kit'
 import { levelIdOf, type Catalog, type CatalogLevel, type LevelContent } from '../../shared/content-schema.js'
+import type { UnitStatus } from './download-queue.js'
 import type { UnitGap } from './path.js'
 
 export type LinkKind = KitNetwork['kind']
-export type DownloadState = 'on-phone' | 'not-on-phone' | 'downloading' | 'waiting-wifi' | 'needs-network'
+export type DownloadState = 'on-phone' | 'not-on-phone' | 'downloading' | 'queued' | 'waiting-wifi' | 'needs-network' | 'unknown'
 
 /** A download is for Wi-Fi or a cable: a cellular link, an unknown one and no link all wait. */
 export function canDownloadOn(link: LinkKind | null): boolean {
   return link === 'wifi' || link === 'ethernet'
 }
 
-export function downloadState(input: { readonly kept: boolean; readonly active: boolean; readonly queued: boolean; readonly link: LinkKind | null }): DownloadState {
-  if (input.kept) return 'on-phone'
+export function downloadState(input: { readonly status: UnitStatus; readonly active: boolean; readonly queued: boolean; readonly link: LinkKind | null }): DownloadState {
+  if (input.status === 'kept') return 'on-phone'
   if (input.active) return 'downloading'
-  if (input.queued && input.link !== 'offline') return canDownloadOn(input.link) ? 'downloading' : 'waiting-wifi'
+  if (input.queued && input.link !== 'offline') return canDownloadOn(input.link) ? 'queued' : 'waiting-wifi'
+  if (input.status === 'unknown') return 'unknown'
   return input.link === 'offline' ? 'needs-network' : 'not-on-phone'
-}
-
-/** The unit to start now: the first waiting one, when the link allows it and no other is running. */
-export function nextToStart(queue: readonly string[], active: string | null, link: LinkKind | null): string | null {
-  if (active !== null || !canDownloadOn(link)) return null
-  return queue[0] ?? null
 }
 
 export interface UnitSize {

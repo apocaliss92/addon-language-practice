@@ -4,7 +4,9 @@
  * Files are named by the hash the catalog lists, so a changed file is a new name and an old one is never
  * read as the new. Every write is best effort: a full or missing store leaves the app working online.
  */
-import type { FileStore } from './file-store.js'
+import { UnitFileSchema, contentOrThrow, readContent } from '../../shared/content-schema.js'
+import type { UnitStatus } from './download-queue.js'
+import { FileStoreError, type FileStore, type WriteFailure } from './file-store.js'
 
 export type CacheKind = 'index' | 'unit' | 'idioms'
 
@@ -18,16 +20,17 @@ export class ContentCache {
     return this.safeRead(CATALOG)
   }
 
+  /** True when the catalog is now on the phone. */
   async writeCatalog(text: string): Promise<boolean> {
-    return this.safeWrite(CATALOG, text)
+    return (await this.safeWrite(CATALOG, text)) === null
   }
 
   async read(kind: CacheKind, hash: string): Promise<string | null> {
     return this.safeRead(nameOf(kind, hash))
   }
 
-  /** True when the file is now on the phone; false when it could not be written (no space, no store). */
-  async write(kind: CacheKind, hash: string, text: string): Promise<boolean> {
+  /** null when the file is now on the phone; otherwise why it is not. */
+  async write(kind: CacheKind, hash: string, text: string): Promise<WriteFailure | null> {
     return this.safeWrite(nameOf(kind, hash), text)
   }
 
@@ -39,10 +42,49 @@ export class ContentCache {
     }
   }
 
-  /** Which of these unit hashes are on the phone. */
-  async keptUnits(hashes: readonly string[]): Promise<ReadonlySet<string>> {
-    const kept = await Promise.all(hashes.map(async (hash) => ((await this.safeHas(nameOf('unit', hash))) ? hash : null)))
-    return new Set(kept.filter((hash): hash is string => hash !== null))
+  /** What the phone holds of each unit: a file that reads is `kept`; one that is missing or does not parse is `absent`; one that could not be looked at is `unknown`. */
+  async unitStatuses(hashes: readonly string[]): Promise<ReadonlyMap<string, UnitStatus>> {
+    const found = await Promise.all(hashes.map(async (hash): Promise<readonly [string, UnitStatus]> => [hash, await this.unitStatus(hash)]))
+    return new Map(found)
+  }
+
+  /**
+   * After a new catalog was read and kept: removes the files it no longer lists, in every language pair. `referenced` is every
+   * hash of the whole catalog. A listing that fails removes nothing.
+   */
+  async prune(referenced: ReadonlySet<string>): Promise<void> {
+    let names: readonly string[]
+    try {
+      names = await this.store.list()
+    } catch {
+      return
+    }
+    for (const name of names) {
+      const match = /^(index|unit|idioms)-(.+)\.json$/.exec(name)
+      const hash = match?.[2]
+      if (match === null || hash === undefined || referenced.has(hash)) continue
+      try {
+        await this.store.remove(name)
+      } catch {
+        // Left for the next catalog.
+      }
+    }
+  }
+
+  private async unitStatus(hash: string): Promise<UnitStatus> {
+    let text: string | null
+    try {
+      text = await this.store.read(nameOf('unit', hash))
+    } catch {
+      return 'unknown'
+    }
+    if (text === null) return 'absent'
+    try {
+      contentOrThrow(readContent(UnitFileSchema, JSON.parse(text)))
+      return 'kept'
+    } catch {
+      return 'absent'
+    }
   }
 
   private async safeRead(name: string): Promise<string | null> {
@@ -53,20 +95,12 @@ export class ContentCache {
     }
   }
 
-  private async safeHas(name: string): Promise<boolean> {
-    try {
-      return await this.store.has(name)
-    } catch {
-      return false
-    }
-  }
-
-  private async safeWrite(name: string, text: string): Promise<boolean> {
+  private async safeWrite(name: string, text: string): Promise<WriteFailure | null> {
     try {
       await this.store.write(name, text)
-      return true
-    } catch {
-      return false
+      return null
+    } catch (error) {
+      return error instanceof FileStoreError ? error.reason : 'io-error'
     }
   }
 }

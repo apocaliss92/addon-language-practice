@@ -5,11 +5,28 @@
  */
 import type { KitFiles } from '@dominevo/viewer-kit'
 
+/** Why a write did not land: over the one-file limit, over the file-count limit, no room left (the app's quota or the disk), or any other failure. */
+export type WriteFailure = 'too-large' | 'too-many-files' | 'quota' | 'io-error'
+
+export class FileStoreError extends Error {
+  constructor(readonly reason: WriteFailure) {
+    super(`the phone refused the file: ${reason}`)
+    this.name = 'FileStoreError'
+  }
+}
+
+function failureOf(reason: string): WriteFailure {
+  if (reason === 'too-large' || reason === 'too-many-files') return reason
+  return reason === 'quota-exceeded' || reason === 'disk-full' ? 'quota' : 'io-error'
+}
+
 export interface FileStore {
+  /** The names of the files held. */
+  list(): Promise<readonly string[]>
   has(name: string): Promise<boolean>
   /** The text, or null when there is no such file; any other failure throws. */
   read(name: string): Promise<string | null>
-  /** Throws, naming the reason, when the host refuses (no space, over the limits). */
+  /** Throws a `FileStoreError` naming the reason when the host refuses (no space, over the limits). */
   write(name: string, text: string): Promise<void>
   remove(name: string): Promise<void>
 }
@@ -32,7 +49,12 @@ export function fileStoreOf(files: KitFiles): FileStore | null {
     },
     async write(name, text) {
       const written = await files.write(name, text)
-      if (!written.ok) throw new Error(`could not write ${name}: ${written.reason}`)
+      if (!written.ok) throw new FileStoreError(failureOf(written.reason))
+    },
+    async list() {
+      const listed = await files.list()
+      if (!listed.ok) throw new Error(`could not list the files: ${listed.reason}`)
+      return listed.files.map((f) => f.name)
     },
     async remove(name) {
       const removed = await files.remove(name)

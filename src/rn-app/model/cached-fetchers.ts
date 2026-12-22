@@ -46,11 +46,15 @@ export function cachedFetchers(online: LevelFetchers, cache: ContentCache): Leve
   }
 }
 
+/** Every file hash the catalog names, across all its language pairs. */
+const hashesOf = (catalog: Catalog): ReadonlySet<string> =>
+  new Set(catalog.levels.flatMap((l) => [l.index.hash, ...l.units.map((u) => u.hash), ...(l.idioms === null ? [] : [l.idioms.hash])]))
+
 /** The catalog from the hub, kept; when the hub cannot be reached the kept one answers. A catalog the app cannot read is the hub's answer, not an outage. */
 export async function catalogThroughCache(ask: () => Promise<Catalog>, cache: ContentCache | null): Promise<Catalog> {
   try {
     const fresh = await ask()
-    if (cache !== null) await cache.writeCatalog(JSON.stringify(fresh))
+    if (cache !== null && (await cache.writeCatalog(JSON.stringify(fresh)))) await cache.prune(hashesOf(fresh))
     return fresh
   } catch (error) {
     if (cache === null || error instanceof ContentUnreadableError) throw error
