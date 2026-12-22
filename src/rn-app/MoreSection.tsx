@@ -24,7 +24,7 @@ export function MoreSection(): React.JSX.Element {
   const t = useAppT()
   const { spacing } = useKitTheme()
   const practice = usePractice()
-  const { api, pair, pairs, progress, syncPending } = practice
+  const { api, pair, pairs, progress, syncPending, saveFailed } = practice
   const [topic, setTopic] = useState<Topic>('personal')
   const [extra, setExtra] = useState<Extra>({ kind: 'idle' })
   // The extra lesson and its result are pushed screens: no section bar, and Back returns to the list.
@@ -80,7 +80,7 @@ export function MoreSection(): React.JSX.Element {
 
         <Section title={t('more.syncSection')}>
           <View style={{ padding: spacing.xl }}>
-            <Note>{syncPending ? t('more.syncPending') : t('more.synced')}</Note>
+            <Note>{saveFailed ? t('more.notSaved') : syncPending ? t('more.syncPending') : t('more.synced')}</Note>
           </View>
         </Section>
         <Note>{t('more.gaps')}</Note>

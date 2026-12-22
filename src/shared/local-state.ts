@@ -48,7 +48,7 @@ function parseJson(text: string | null): unknown {
   }
 }
 
-function readOutbox(value: unknown): { readonly ops: readonly ProgressOp[]; readonly readable: boolean } {
+export function readOutbox(value: unknown): { readonly ops: readonly ProgressOp[]; readonly readable: boolean } {
   if (!Array.isArray(value)) return { ops: [], readable: false }
   const ops: ProgressOp[] = []
   let readable = true

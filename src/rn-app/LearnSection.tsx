@@ -4,6 +4,7 @@ import { EmptyState, KitScreenScroll, MenuRow, ScreenToolbar, SelectRow, Section
 import { LEVELS, type Language, type Lesson, type LevelContent, type Level, type PlacementTest } from '../shared/content-schema.js'
 import { addWords, currentStreak, dueCount, exercisesDone, lessonFinished, lessonScoreOf, markExercise, runComplete, setLevel, startRepeat, unitDone } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
+import { ContentNotice } from './ContentNotice.js'
 import { ExercisePlayer } from './ExercisePlayer.js'
 import { cardsMetIn } from './model/review-words.js'
 import { recogniseCard } from '../shared/id-maps.js'
@@ -25,7 +26,7 @@ type View_ =
 const levelIndex = (level: Level): number => LEVELS.indexOf(level)
 const byLevel = (a: LevelContent, b: LevelContent): number => levelIndex(a.level) - levelIndex(b.level)
 
-/** Learn: the level, the streak and what is due, then the units and lessons of the downloaded modules. */
+/** Learn: the level, the streak and what is due, then the units and lessons of the levels read from the hub. */
 export function LearnSection(): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing } = useKitTheme()
@@ -38,9 +39,8 @@ export function LearnSection(): React.JSX.Element {
 
   if (!practice.ready) return <EmptyState icon="book" title={t('common.loading')} />
   if (practice.needsUpdate && progress === null) return <EmptyState icon="download" title={t('learn.updateTitle')} body={t('learn.updateBody')} />
-  if (modules.length === 0 || pair === null || progress === null) {
-    return <EmptyState icon="download" title={t('learn.emptyTitle')} body={t('learn.emptyBody')} />
-  }
+  if (practice.content !== 'ready') return <ContentNotice icon="book" />
+  if (modules.length === 0 || pair === null || progress === null) return <EmptyState icon="book" title={t('content.loadingTitle')} body={t('content.loadingBody')} />
   const mine = modules.filter((m) => `${m.from}-${m.to}` === pair).toSorted(byLevel)
   const level: Level = progress.level ?? 'A1'
   const available = mine.map((m) => m.level)

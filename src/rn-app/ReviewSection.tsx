@@ -3,6 +3,7 @@ import { Text, View } from 'react-native'
 import { EmptyState, KitScreenScroll, ScreenToolbar, useKitTheme } from '@dominevo/viewer-kit'
 import { RATING, type Rating } from '../shared/fsrs.js'
 import { dueWordIds, reviewWord } from '../shared/progress.js'
+import { ContentNotice } from './ContentNotice.js'
 import { cardIndex, termShown } from './model/level-flow.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { usePractice } from './practice.js'
@@ -14,7 +15,7 @@ import { useAppT } from './use-t.js'
 export function ReviewSection(): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useKitTheme()
-  const { ready, modules, pair, progress, update } = usePractice()
+  const { ready, content, modules, pair, progress, update } = usePractice()
   const words = useMemo(() => cardIndex(modules.filter((m) => `${m.from}-${m.to}` === pair)), [modules, pair])
   // The session's queue is taken once, when it starts: rating a card moves its due date, and the queue must not shift under the learner.
   const [queue, setQueue] = useState<readonly string[] | null>(null)
@@ -24,6 +25,7 @@ export function ReviewSection(): React.JSX.Element {
   usePushedScreen(queue !== null, () => setQueue(null))
 
   if (!ready) return <EmptyState icon="layers" title={t('common.loading')} />
+  if (content !== 'ready' && progress !== null) return <ContentNotice icon="layers" />
   if (progress === null || pair === null) return <EmptyState icon="layers" title={t('review.noneTitle')} body={t('review.noneBody')} />
 
   const due = dueWordIds(progress, new Date()).filter((id) => words.has(id))

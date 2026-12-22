@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatBytes, percent } from '../format.js'
-
-describe('formatBytes', () => {
-  it('shows bytes, kilobytes and megabytes', () => {
-    expect(formatBytes(900)).toBe('900 B')
-    expect(formatBytes(3600)).toBe('3.5 KB')
-    expect(formatBytes(1.5 * 1024 * 1024)).toBe('1.5 MB')
-  })
-})
+import { percent } from '../format.js'
 
 describe('percent', () => {
   it('rounds a fraction to a whole per cent', () => {

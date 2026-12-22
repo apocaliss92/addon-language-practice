@@ -1,60 +1,46 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { z } from 'zod'
-import { advanceJob, JOB_QUEUED, logger, useKitStorage, type JobState } from '@dominevo/viewer-kit'
-import { saveThenDropLegacy } from './model/legacy-keys.js'
-import { CatalogSchema, LevelContentSchema, PlacementTestSchema, levelIdOf, type Catalog, type CatalogLevel, type LevelContent, type PlacementTest } from '../shared/content-schema.js'
-import { loadState, serialiseState } from '../shared/local-state.js'
+import { logger, useKitStorage } from '@dominevo/viewer-kit'
+import type { Catalog, CatalogLevel, IdiomDeck, LevelContent, LevelIndex, PlacementTest, UnitFile } from '../shared/content-schema.js'
 import { setReminder, type Progress } from '../shared/progress.js'
 import type { ProgressOp } from '../shared/progress-ops.js'
-import { fingerprint } from '../shared/progress-read.js'
 import { AppNeedsUpdate, adoptRemote, applyLocalChange, runSync, type SyncPort, type SyncState } from '../shared/sync.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { useLanguageApi, type LanguageApi } from './api.js'
-import { activePair, parseStored } from './model/stored.js'
+import { HashCache, contentStateOf, loadIdioms, loadLevel, type ContentProgress, type ContentState } from './model/level-loader.js'
+import { cleanLeftovers, leavePair, loadPair, migrateLegacy, persistPair, rawKeyOf } from './model/phone-store.js'
+import { activePair } from './model/stored.js'
 
 const NAMESPACE = 'language-practice'
-const KEY_CATALOG = 'catalog'
-const KEY_IDS = 'ids'
 const KEY_PAIR = 'pair'
-const KEY_WIFI = 'wifi-only'
-const keyModule = (id: string): string => `module:${id}`
-const keyPlacement = (pair: string): string => `placement:${pair}`
-/** The progress and the queue of unsent operations, written as one value so a crash cannot separate them. */
-const keyState = (pair: string): string => `state:${pair}`
-/** The two keys of the previous version: read once, then removed. */
-const keyLegacyProgress = (pair: string): string => `progress:${pair}`
-const keyLegacyOutbox = (pair: string): string => `outbox:${pair}`
-/** The raw copy of a stored progress that could not be read whole, kept before anything is written over it. */
-const keyDamaged = (pair: string, raw: string): string => `progress-raw:${pair}:${fingerprint(raw)}`
-
-const IdsSchema = z.array(z.string())
 
 export type ProgressUpdate = (progress: Progress, now: Date) => Progress
 
 export interface Practice {
-  /** `false` until the device storage has been read: not-yet-known is never "nothing downloaded". */
+  /** `false` until the device storage has been read: not-yet-known is never "nothing there". */
   readonly ready: boolean
   readonly api: LanguageApi
   readonly catalog: Catalog | null
-  readonly catalogError: string | null
+  /** The content of the active pair, read online: still asking, the hub cannot be reached, the hub has nothing for it, or ready. */
+  readonly content: ContentState
+  /** The levels of the active pair (`content === 'ready'`). */
   readonly modules: readonly LevelContent[]
-  readonly jobs: Readonly<Record<string, JobState>>
   readonly pair: string | null
   readonly pairs: readonly string[]
   readonly progress: Progress | null
   /** The progress is saved on this phone but the hub has not confirmed it yet. */
   readonly syncPending: boolean
+  /** The phone could not write the progress (no space): the answer is kept in memory and sent to the hub, but a restart would lose what the hub has not taken. */
+  readonly saveFailed: boolean
   /** The hub or the phone holds a document written by a newer app: this one writes nothing over it and must be updated. */
   readonly needsUpdate: boolean
-  readonly wifiOnly: boolean
   readonly choosePair: (pair: string) => void
-  readonly setWifiOnly: (value: boolean) => void
-  readonly refreshCatalog: () => Promise<void>
-  readonly download: (entry: CatalogLevel) => Promise<void>
-  readonly remove: (entry: CatalogLevel) => Promise<void>
+  /** Asks the hub for the catalog and the active pair's levels again. */
+  readonly retryContent: () => void
   readonly update: (change: ProgressUpdate) => void
-  /** The placement test of the active pair, from this phone or (when online) the hub. */
+  /** The placement test of the active pair, read from the hub. */
   readonly loadPlacement: () => Promise<PlacementTest | null>
+  /** The idiom deck of a level, read from the hub (null when the level has none). */
+  readonly loadIdioms: (entry: CatalogLevel) => Promise<IdiomDeck | null>
 }
 
 const PracticeContext = createContext<Practice | null>(null)
@@ -68,10 +54,11 @@ export function usePractice(): Practice {
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error))
 
 /**
- * The app's state: what is on the device (catalog, downloaded modules, progress per language pair) and its
- * sync with the hub. The phone is the first copy: progress is written to storage before anything is sent,
- * every change is queued as small operations (`outbox`, also on the phone) and a send that fails leaves `syncPending` set; the next sync merges the hub's copy in (`runSync`).
- * One provider above `AppSections`, so every section sees the same state.
+ * The app's state: the progress of the active language pair (on the phone, in shards) and its sync with the
+ * hub, and the course content read online. The phone is the first copy of progress: it is written before
+ * anything is sent, every change is queued as small operations (`outbox`, also on the phone) and a send that
+ * fails leaves `syncPending` set; the next sync merges the hub's copy in (`runSync`). One provider above
+ * `AppSections`, so every section sees the same state.
  */
 export function PracticeProvider({ children }: { readonly children: ReactNode }): React.JSX.Element {
   const api = useLanguageApi()
@@ -81,17 +68,19 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
 
   const [ready, setReady] = useState(false)
   const [catalog, setCatalog] = useState<Catalog | null>(null)
-  const [catalogError, setCatalogError] = useState<string | null>(null)
+  const [catalogAsk, setCatalogAsk] = useState<ContentProgress['catalog']>('pending')
+  const [levelsAsk, setLevelsAsk] = useState<ContentProgress['levels']>('pending')
   const [modules, setModules] = useState<readonly LevelContent[]>([])
-  const [jobs, setJobs] = useState<Readonly<Record<string, JobState>>>({})
+  const [retry, setRetry] = useState(0)
   const [chosen, setChosen] = useState<string | null>(null)
-  const [wifiOnly, setWifiOnlyState] = useState(true)
   const [progress, setProgress] = useState<Progress | null>(null)
   const [syncPending, setSyncPending] = useState(false)
+  const [saveFailed, setSaveFailed] = useState(false)
   const [needsUpdate, setNeedsUpdate] = useState(false)
 
-  const pairs = useMemo(() => [...new Set(modules.map((m) => `${m.from}-${m.to}`))], [modules])
-  const pair = activePair(chosen, pairs)
+  const pairs = useMemo(() => [...new Set((catalog?.levels ?? []).map((l) => l.pair))], [catalog])
+  // Progress lives on the phone: without the catalog the chosen pair still works.
+  const pair = pairs.length > 0 ? activePair(chosen, pairs) : chosen
 
   const writeKey = useCallback((key: string, value: string): void => {
     store.current.setItem(key, value).catch((error: unknown) => logger.warn('language-practice', `could not save ${key}`, { error: messageOf(error) }))
@@ -102,20 +91,10 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     if (!storage.ready) return
     let alive = true
     void (async () => {
-      const ids = parseStored(IdsSchema, await storage.getItem(KEY_IDS)) ?? []
-      const loaded: LevelContent[] = []
-      for (const id of ids) {
-        const module = parseStored(LevelContentSchema, await storage.getItem(keyModule(id)))
-        if (module !== null) loaded.push(module)
-      }
-      const cached = parseStored(CatalogSchema, await storage.getItem(KEY_CATALOG))
       const pairName = await storage.getItem(KEY_PAIR)
-      const wifi = await storage.getItem(KEY_WIFI)
+      await cleanLeftovers(storage)
       if (!alive) return
-      setModules(loaded)
-      setCatalog(cached)
       setChosen(pairName)
-      setWifiOnlyState(wifi !== 'false')
       setReady(true)
     })().catch((error: unknown) => {
       logger.warn('language-practice', 'could not read the device storage', { error: messageOf(error) })
@@ -124,25 +103,72 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     return () => {
       alive = false
     }
-  }, [storage.ready])
+  }, [storage.ready, storage])
 
-  const refreshCatalog = useCallback(async (): Promise<void> => {
-    try {
-      const fresh = await api.catalog()
-      setCatalog(fresh)
-      setCatalogError(null)
-      writeKey(KEY_CATALOG, JSON.stringify(fresh))
-    } catch (error: unknown) {
-      setCatalogError(messageOf(error))
-    }
-  }, [api, writeKey])
+  // 2. the content, online: the catalog, then the levels of the active pair; files are cached in memory by hash
+  const indexes = useRef(new HashCache<LevelIndex>())
+  const unitFiles = useRef(new HashCache<UnitFile>())
+  const decks = useRef(new HashCache<IdiomDeck>())
 
   useEffect(() => {
-    if (ready) void refreshCatalog()
-  }, [ready, refreshCatalog])
+    if (!ready) return
+    let alive = true
+    setCatalogAsk('pending')
+    api.catalog().then(
+      (fresh) => {
+        if (!alive) return
+        setCatalog(fresh)
+        setCatalogAsk('answered')
+      },
+      (error: unknown) => {
+        logger.warn('language-practice', 'could not read the catalog', { error: messageOf(error) })
+        if (alive) setCatalogAsk('failed')
+      },
+    )
+    return () => {
+      alive = false
+    }
+  }, [ready, api, retry])
 
-  // 2. the progress of the active pair: phone first, then synced with the hub as small operations
+  useEffect(() => {
+    if (catalog === null || pair === null) {
+      setModules([])
+      setLevelsAsk(catalogAsk === 'answered' ? 'none' : 'pending')
+      return
+    }
+    const mine = catalog.levels.filter((l) => l.pair === pair)
+    if (mine.length === 0) {
+      setModules([])
+      setLevelsAsk('none')
+      return
+    }
+    let alive = true
+    setLevelsAsk('pending')
+    Promise.all(mine.map((entry) => loadLevel(entry, api.files, indexes.current, unitFiles.current))).then(
+      (levels) => {
+        if (!alive) return
+        setModules(levels)
+        setLevelsAsk('loaded')
+      },
+      (error: unknown) => {
+        logger.warn('language-practice', 'could not read the levels', { error: messageOf(error) })
+        if (alive) setLevelsAsk('failed')
+      },
+    )
+    return () => {
+      alive = false
+    }
+  }, [catalog, catalogAsk, pair, api, retry])
+
+  const content = contentStateOf({ catalog: catalogAsk, levels: levelsAsk })
+  const retryContent = useCallback((): void => setRetry((n) => n + 1), [])
+
+  // 3. the progress of the active pair: phone first, then synced with the hub as small operations
   const stateRef = useRef<SyncState | null>(null)
+  /** What the phone holds for the active pair, as far as it is known; null before the first read and after a failed move. */
+  const saved = useRef<SyncState | null>(null)
+  /** Saves run one after another: a save writes the difference from the last one that succeeded. */
+  const writes = useRef<Promise<unknown>>(Promise.resolve())
   const syncing = useRef(false)
   const syncAgain = useRef(false)
   /** Operations of changes made while a sync was in flight; the sync's result does not contain them. */
@@ -154,13 +180,23 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     return `${deviceId.current}${Date.now().toString(36)}${counter.current.toString(36)}`
   }, [])
 
+  const save = useCallback((next: SyncState): void => {
+    writes.current = writes.current.then(async () => {
+      const failed = await persistPair(store.current, saved.current, next)
+      if (failed.length === 0) saved.current = next
+      // On a failure `saved` stays where it was, so the next save writes this change's shards again.
+      setSaveFailed(failed.length > 0)
+      if (failed.length > 0) logger.warn('language-practice', 'the phone could not save the progress; it is kept in memory and sent to the hub', { keys: failed.join(',') })
+    })
+  }, [])
+
   const commit = useCallback(
     (next: SyncState): void => {
       stateRef.current = next
       setProgress(next.progress)
-      writeKey(keyState(next.progress.pair), serialiseState(next))
+      save(next)
     },
-    [writeKey],
+    [save],
   )
 
   const port = useMemo<SyncPort>(() => ({ fetch: (p, rev) => api.progress(p, rev), send: (p, ops) => api.sendOps(p, ops) }), [api])
@@ -199,39 +235,37 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   useEffect(() => {
     if (!ready || pair === null) {
       stateRef.current = null
+      saved.current = null
       setProgress(null)
       return
     }
     let alive = true
     void (async () => {
-      const loaded = loadState(
-        pair,
-        {
-          state: await store.current.getItem(keyState(pair)),
-          legacyProgress: await store.current.getItem(keyLegacyProgress(pair)),
-          legacyOutbox: await store.current.getItem(keyLegacyOutbox(pair)),
-        },
-        new Date(),
-        deviceTimeZone(),
-        newId,
-      )
+      const loaded = await loadPair(store.current, pair, new Date(), deviceTimeZone(), newId)
       if (!alive) return
-      // Anything this build could not read whole, or is about to rewrite in a new shape, is kept as it was.
-      if (loaded.keepRaw !== null) {
-        writeKey(keyDamaged(pair, loaded.keepRaw), loaded.keepRaw)
-        logger.warn('language-practice', 'the progress on the phone was not in this build\'s shape; the raw copy is kept', {})
-      }
       setNeedsUpdate(loaded.newerVersion)
       // A document from a newer app is not ours to rewrite: it stays on the phone exactly as it is.
       if (loaded.newerVersion) {
         stateRef.current = null
+        saved.current = null
         setProgress(null)
         return
       }
       stateRef.current = loaded.state
       setProgress(loaded.state.progress)
-      // The old keys go only once the new state is on the device; a failed write keeps them.
-      await saveThenDropLegacy(store.current, keyState(pair), serialiseState(loaded.state), [keyLegacyProgress(pair), keyLegacyOutbox(pair)], (message) => logger.warn('language-practice', message, {}))
+      if (loaded.migrate) {
+        // Every new key is written, the raw copy included, before one old key goes; a failure keeps them all.
+        const moved = await migrateLegacy(store.current, pair, loaded, (message) => logger.warn('language-practice', message, {}))
+        saved.current = moved ? loaded.state : null
+      } else {
+        saved.current = loaded.state
+        if (loaded.keepRaw !== null) {
+          // Anything this build could not read whole is kept as it was, and awaited like any other write.
+          const raw = loaded.keepRaw
+          await store.current.setItem(rawKeyOf(pair, raw), raw).catch((error: unknown) => logger.warn('language-practice', 'could not keep the raw copy of the progress', { error: messageOf(error) }))
+          logger.warn('language-practice', 'the progress on the phone was not in this build\'s shape; the raw copy is kept', {})
+        }
+      }
       await sync()
       const current = stateRef.current
       const zone = deviceTimeZone()
@@ -243,7 +277,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     return () => {
       alive = false
     }
-  }, [ready, pair, commit, sync, newId, writeKey])
+  }, [ready, pair, commit, sync, newId])
 
   const update = useCallback(
     (change: ProgressUpdate): void => {
@@ -259,84 +293,32 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
 
   const choosePair = useCallback(
     (next: string): void => {
+      const previous = pair
       setChosen(next)
       writeKey(KEY_PAIR, next)
+      if (previous === null || previous === next) return
+      // The hub is the authority: the old pair leaves the phone only once the hub has taken every change of it.
+      writes.current = writes.current.then(() =>
+        leavePair(store.current, previous, port, newId, new Date(), deviceTimeZone()).then(
+          (removed) => logger.info('language-practice', removed ? `${previous} is on the hub only now` : `${previous} stays on the phone until the hub has taken it`, {}),
+          (error: unknown) => logger.warn('language-practice', `could not leave ${previous}`, { error: messageOf(error) }),
+        ),
+      )
     },
-    [writeKey],
-  )
-
-  const setWifiOnly = useCallback(
-    (value: boolean): void => {
-      setWifiOnlyState(value)
-      writeKey(KEY_WIFI, String(value))
-    },
-    [writeKey],
-  )
-
-  // 3. downloads
-  const setJob = useCallback((id: string, event: Parameters<typeof advanceJob>[1]): void => {
-    setJobs((all) => ({ ...all, [id]: advanceJob(all[id] ?? JOB_QUEUED, event) }))
-  }, [])
-
-  const saveIds = useCallback(
-    (list: readonly LevelContent[]): void => writeKey(KEY_IDS, JSON.stringify(list.map((m) => m.id))),
-    [writeKey],
-  )
-
-  const download = useCallback(
-    async (entry: CatalogLevel): Promise<void> => {
-      const id = levelIdOf(entry.pair, entry.level)
-      setJobs((all) => ({ ...all, [id]: JOB_QUEUED }))
-      setJob(id, { type: 'start' })
-      try {
-        const got = await api.level(entry)
-        if (catalog?.placements.some((p) => p.pair === entry.pair) === true) {
-          const placement = await api.placement(entry.pair)
-          writeKey(keyPlacement(entry.pair), placement.text)
-        }
-        await store.current.setItem(keyModule(id), got.text)
-        setModules((all) => {
-          const next = [...all.filter((m) => m.id !== got.level.id), got.level]
-          saveIds(next)
-          return next
-        })
-        setJob(id, { type: 'succeed' })
-      } catch (error: unknown) {
-        setJob(id, { type: 'fail', error: { name: error instanceof Error ? error.name : 'Error', message: messageOf(error) } })
-      }
-    },
-    [api, catalog, saveIds, setJob, writeKey],
-  )
-
-  const remove = useCallback(
-    async (entry: CatalogLevel): Promise<void> => {
-      const id = levelIdOf(entry.pair, entry.level)
-      await store.current.removeItem(keyModule(id))
-      setModules((all) => {
-        const next = all.filter((m) => m.id !== id)
-        saveIds(next)
-        return next
-      })
-      setJobs((all) => {
-        const { [id]: _gone, ...rest } = all
-        return rest
-      })
-    },
-    [saveIds],
+    [pair, writeKey, port, newId],
   )
 
   const loadPlacement = useCallback(async (): Promise<PlacementTest | null> => {
     if (pair === null) return null
-    const stored = parseStored(PlacementTestSchema, await store.current.getItem(keyPlacement(pair)))
-    if (stored !== null) return stored
-    const fetched = await api.placement(pair)
-    writeKey(keyPlacement(pair), fetched.text)
-    return fetched.test
-  }, [api, pair, writeKey])
+    if (catalog !== null && !catalog.placements.some((p) => p.pair === pair)) return null
+    return api.placement(pair)
+  }, [api, pair, catalog])
+
+  const readIdioms = useCallback((entry: CatalogLevel): Promise<IdiomDeck | null> => loadIdioms(entry, api.files, decks.current), [api])
 
   const value = useMemo<Practice>(
-    () => ({ ready, api, catalog, catalogError, modules, jobs, pair, pairs, progress, syncPending, needsUpdate, wifiOnly, choosePair, setWifiOnly, refreshCatalog, download, remove, update, loadPlacement }),
-    [ready, api, catalog, catalogError, modules, jobs, pair, pairs, progress, syncPending, needsUpdate, wifiOnly, choosePair, setWifiOnly, refreshCatalog, download, remove, update, loadPlacement],
+    () => ({ ready, api, catalog, content, modules, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, loadIdioms: readIdioms }),
+    [ready, api, catalog, content, modules, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, readIdioms],
   )
   return <PracticeContext.Provider value={value}>{children}</PracticeContext.Provider>
 }

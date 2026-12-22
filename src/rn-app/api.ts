@@ -1,7 +1,8 @@
 import { useMemo, useRef } from 'react'
 import { z } from 'zod'
 import { useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
-import { CatalogSchema, ExerciseSchema, LevelIndexSchema, LevelContentSchema, PlacementTestSchema, UnitFileSchema, levelIdOf, type Catalog, type CatalogLevel, type Exercise, type Language, type LevelContent, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
+import { CatalogSchema, ExerciseSchema, IdiomDeckSchema, LevelIndexSchema, PlacementTestSchema, UnitFileSchema, type Catalog, type CatalogLevel, type Exercise, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
+import type { LevelFetchers } from './model/level-loader.js'
 import { readProgress } from '../shared/progress-read.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { AckSchema, type Ack, type ProgressOp } from '../shared/progress-ops.js'
@@ -37,12 +38,9 @@ export interface ExtraLessonInput {
 /** Everything the app asks of the hub. Each call throws on a network failure or a non-2xx answer. */
 export interface LanguageApi {
   catalog(): Promise<Catalog>
-  /**
-   * One level as the screens read it: its index and every unit file, fetched by the name and hash the
-   * catalog lists. `text` is what is stored on the phone, so the level works offline.
-   */
-  level(entry: CatalogLevel): Promise<{ readonly text: string; readonly level: LevelContent }>
-  placement(pair: string): Promise<{ readonly text: string; readonly test: PlacementTest }>
+  /** The three content requests, each by the name the catalog lists; `loadLevel` and `loadIdioms` (model/level-loader) cache them by hash. */
+  readonly files: LevelFetchers
+  placement(pair: string): Promise<PlacementTest>
   /** The hub's document, or `notModified` when its revision is still `knownRev`. */
   progress(pair: string, knownRev: number): Promise<FetchedProgress>
   /** Sends a batch of operations. A batch the hub calls malformed throws `OpsRejected`. */
@@ -75,6 +73,7 @@ export function useLanguageApi(): LanguageApi {
       return text
     }
     const json = (text: string): unknown => JSON.parse(text)
+    const levelPath = (entry: CatalogLevel): string => `${encodeURIComponent(entry.pair)}/${entry.level.toLowerCase()}`
     /** The hub refuses a document written by a newer app by name: that is "update the app", not a failure to retry. */
     async function requestProgress(path: string, init?: { readonly method: string; readonly body: string }): Promise<string> {
       try {
@@ -86,18 +85,12 @@ export function useLanguageApi(): LanguageApi {
     }
     return {
       catalog: async () => CatalogSchema.parse(json(await request('/catalog'))),
-      level: async (entry) => {
-        const base = `${encodeURIComponent(entry.pair)}/${entry.level.toLowerCase()}`
-        const index = LevelIndexSchema.parse(json(await request(`/level/${base}`)))
-        const units = []
-        for (const unit of index.units) units.push(UnitFileSchema.parse(json(await request(`/unit/${base}/${encodeURIComponent(unit.id)}`))))
-        const level = LevelContentSchema.parse({ id: levelIdOf(entry.pair, entry.level), from: entry.from, to: entry.to, level: entry.level, title: index.title, version: index.version, units })
-        return { text: JSON.stringify(level), level }
+      files: {
+        index: async (entry) => LevelIndexSchema.parse(json(await request(`/level/${levelPath(entry)}`))),
+        unit: async (entry, unitId) => UnitFileSchema.parse(json(await request(`/unit/${levelPath(entry)}/${encodeURIComponent(unitId)}`))),
+        idioms: async (entry) => IdiomDeckSchema.parse(json(await request(`/idioms/${levelPath(entry)}`))),
       },
-      placement: async (pair) => {
-        const text = await request(`/placement/${encodeURIComponent(pair)}`)
-        return { text, test: PlacementTestSchema.parse(json(text)) }
-      },
+      placement: async (pair) => PlacementTestSchema.parse(json(await request(`/placement/${encodeURIComponent(pair)}`))),
       progress: async (pair, knownRev) => {
         const answer = ProgressAnswerSchema.parse(json(await requestProgress(`/progress?pair=${encodeURIComponent(pair)}&rev=${knownRev}`)))
         if (answer.notModified) return { progress: null, notModified: true }

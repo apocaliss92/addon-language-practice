@@ -1,17 +1,16 @@
 # Language Practice (Dominevo addon)
 
 A native app for the Dominevo viewer shell that teaches a language. The addon ships an `rn-plugin` app
-(`app-source` capability) and a small backend on the hub; the phone downloads a level (its index and unit files) and keeps
-working offline.
+(`app-source` capability) and a small backend on the hub; the phone reads the course (the catalog, a level's index and its unit files) from the hub, online, and keeps
+your progress on the phone first.
 
 Package: `@apocaliss92/dominevo-addon-language-practice`. Addon id: `language-practice`. Planning: #1396.
 
 ## What it does
 
-- **Learn**: units and lessons of the downloaded levels, the CEFR level (A1 to C2), the streak, the placement test.
+- **Learn**: units and lessons of the levels read from the hub, the CEFR level (A1 to C2), the streak, the placement test.
 - **Review**: spaced repetition of the words met in lessons (FSRS-5, default weights, 90% retention).
-- **Downloads**: one level per language pair, size known before the download, remove, update when a newer version is on the hub.
-- **More**: an optional extra lesson written by the hub's language model; the language when more than one pair is downloaded; the sync state.
+- **More**: an optional extra lesson written by the hub's language model; the language when the hub has more than one pair; the sync state.
 - **Settings** (added by the kit): the daily reminder, time and days.
 
 A language pair `en-it` is "I speak English, I learn Italian": prompts and explanations are in `from`, the exercises teach `to`.
@@ -57,8 +56,7 @@ dominevo deploy .        # to the dev hub, after a build; the addon runs from it
 | --- | --- | --- |
 | Speaking a sentence (listening exercises) | The sentence is shown; `src/rn-app/capabilities.ts` has the flag. | A text to speech host module (for example `expo-speech`) in `viewer/src/plugins/host-modules.ts`, listed in `RN_PLUGIN_HOST_MODULES` and typed in `packages/viewer-kit/index.d.ts`, with a new host API number. |
 | Scoring pronunciation | Self-assessed ("I said it out loud"). | A speech recognition host module, same files. |
-| Storing levels on the phone | `useKitStorage` (a string key-value store): a downloaded level is stored whole as one value for now. | A file-system host module, or per-unit storage with the loading by hash. |
-| Download on Wi-Fi only | The switch is stored, nothing holds a download back. | A network-type API in the kit. |
+| Offline course | The course is read online and cached in memory by file hash; no download entry is shown. Progress (a head, 32 card shards, 32 lesson shards and the queue) lives in key-value storage, at most 256 KB per value and about 1 MB for the whole app, measured by a spec at the plan's full size. `src/rn-app/model/file-store.ts` is the interface a download would use. | A file store in the viewer kit (device files, not the key-value store). |
 | Reminder delivery | The addon emits `language-practice/reminder` (payload `userId`, `dueCount`, `title`, `body`) once per learner per local day across all language pairs, with `title` and `body` in the app language the learner had when saving the reminder (English or Italian; English otherwise). The last-reminded day lives in its own collection (`language-practice:reminded`), so sending never rewrites progress. Extra lessons are limited to 5 per learner per hour. | A user-targeted notification target in the notification center (`packages/addon-notifications` or its rule cap), so a rule can send that event to the learner named in `userId`. |
 | Removing a user | `ProgressStore.deleteUser(userId)` exists and is tested; nothing calls it. | A user-removal hook for addons in `packages/types` (the way `device-removal-hook` works for devices). |
 | Extra lesson availability | The screen learns "no model" from the first refused call. | A cheap "is a model reachable" probe on `ctx.api.llm`. |

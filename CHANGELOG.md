@@ -5,8 +5,8 @@
 ### Added
 
 - The app icon is now part of the Dominevo app family, and the screens sit in the viewer shell: the bottom bar no longer covers content, and a lesson, test or review hides it and returns to the list on Back (planning#1396)
-- First version: a native app in the viewer for learning a language. Four tabs (Learn, Review, Downloads, More) and a Settings entry for the daily reminder, in English and Italian (planning#1396)
-- Lessons per language pair and level, written ahead of time and served by the hub as an index and one file per unit. Each level is downloaded to the phone, shows its size before the download and works offline. This version ships English to Italian, A1 and A2, two units each (planning#1396)
+- First version: a native app in the viewer for learning a language. Three tabs (Learn, Review, More) and a Settings entry for the daily reminder, in English and Italian (planning#1396)
+- Lessons per language pair and level, written ahead of time and served by the hub as an index and one file per unit. The app reads the lessons from the hub while you are online. This version ships English to Italian, A1 and A2, two units each (planning#1396)
 - Exercises: choose, fill in, translate (forgiving of case, accents and punctuation), put the words in order, listening (hear and pick), dictation, gender (the article of a noun) and pronunciation. Idiom exercises, matching and reading are in the content format and the app skips them until it has a screen for them. Listening shows no sentence and pronunciation is self-assessed, because the viewer has no audio or speech module yet
 - A placement test and levels A1 to C2: the level moves up when every lesson of the current level is done at 70% or more
 - Spaced repetition (FSRS) for the words of finished lessons, rated Again, Hard, Good or Easy
@@ -16,6 +16,8 @@
 
 ### Changed
 
+- Progress is stored on the phone in small pieces (settings, then the words and the lessons spread over 32 parts each) so one answer rewrites a few kilobytes, a full course fits the phone's storage limits, and the hub stores it per person, language pair and part. Your existing progress moves once, on the phone and on the hub, and the old copy is removed only after the new one is written. A phone that cannot save for lack of space keeps your answer in memory, sends it to the hub and tells you. Switching language removes the other language from the phone only after the hub has all of it. A lesson you finished before the update stays finished, and a half-done repeat no longer raises the best score (planning#1396)
+- The app no longer downloads levels: lessons, units and the idiom deck are read from the hub when you are online, and the screens say apart whether they are loading, the hub cannot be reached, or the hub has no course for the language. Anything the earlier version stored on the phone for downloads is removed (planning#1396)
 - Content format 2: every lesson names what you can do after it, has an introduction with examples and an explanation on every exercise; words carry what the language needs (the article and plural of a noun, the auxiliary and participle of a verb from A2); the English to Italian lessons were rewritten in it and have ten or more exercises each. Your progress on the old lessons and words is moved to the new ids the first time it is read (planning#1396)
 
 - Progress sync no longer stops as your word list grows: the phone sends small changes instead of the whole record, they survive being offline and a retry never counts twice, two phones end up with the same progress, the streak counts the days of all your devices, the reminder follows your time zone through daylight-saving changes, and a record that cannot be fully read is kept and repaired instead of being overwritten (planning#1396)
