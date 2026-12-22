@@ -8,7 +8,6 @@ import type { z } from 'zod'
 import { LevelSchema } from './content-schema.js'
 import {
   ACTIVITIES,
-  ActivitiesSchema,
   DaySchema,
   DEFAULT_REMINDER,
   DEFAULT_REVIEW_MINUTES,
@@ -24,7 +23,7 @@ import {
   StoredCardSchema,
   type Progress,
 } from './progress.js'
-import { zoneFromUtcOffset } from './time-zone.js'
+import { FALLBACK_ZONE, zoneFromUtcOffset } from './time-zone.js'
 
 export interface DroppedPart {
   readonly part: string
@@ -44,12 +43,12 @@ function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
 }
 
 /** A version-1 document as a version-2 shaped value: each part is still validated by `readProgress`. */
-function migrateV1(raw: Readonly<Record<string, unknown>>): Record<string, unknown> {
+function migrateV1(raw: Readonly<Record<string, unknown>>, deviceZone: string): Record<string, unknown> {
   const completed: Record<string, unknown> = {}
   if (isRecord(raw['completed'])) {
     for (const [id, entry] of Object.entries(raw['completed'])) {
-      // A lesson done in version 1 was done whole.
-      completed[id] = isRecord(entry) ? { ...entry, finished: true, run: 0, done: [] } : entry
+      // A lesson done in version 1 was done whole: its score is the best, and it counts as finished.
+      completed[id] = isRecord(entry) ? { best: entry['score'], at: entry['at'], finished: true, run: 0, outcomes: {} } : entry
     }
   }
   const days: string[] = []
@@ -66,7 +65,7 @@ function migrateV1(raw: Readonly<Record<string, unknown>>): Record<string, unkno
   let reminder: unknown = raw['reminder']
   if (isRecord(reminder)) {
     const { utcOffsetMin, ...rest } = reminder
-    reminder = { ...rest, timeZone: typeof utcOffsetMin === 'number' ? zoneFromUtcOffset(utcOffsetMin) : undefined }
+    reminder = { ...rest, timeZone: typeof utcOffsetMin === 'number' ? zoneFromUtcOffset(utcOffsetMin) : deviceZone }
   }
   return {
     schemaVersion: PROGRESS_SCHEMA_VERSION,
@@ -141,17 +140,31 @@ function readOr<S extends z.ZodType>(schema: S, value: unknown, fallback: z.infe
   return fallback
 }
 
+/**
+ * Ids this version does not know are ignored; a set with nothing left (an id that no longer exists, such as
+ * a retired activity, was all that was stored) means "everything on", and is not damage.
+ */
+function readActivities(value: unknown, dropped: DroppedPart[]): Progress['activities'] {
+  if (value === undefined) return ACTIVITIES
+  if (!Array.isArray(value) || value.some((id) => typeof id !== 'string')) {
+    dropped.push({ part: 'activities', count: 1 })
+    return ACTIVITIES
+  }
+  const known = ACTIVITIES.filter((id) => value.includes(id))
+  return known.length === 0 ? ACTIVITIES : known
+}
+
 const count = (value: unknown): number => (typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : 0)
 
 /**
  * Reads one stored value as a progress. `fallbackPair` stands in for a missing pair (the row key knows
  * it). Returns `null` only when nothing at all can be made of it (not an object, or no usable pair).
  */
-export function readProgress(raw: unknown, fallbackPair: string | null, now: Date): ReadProgress | null {
+export function readProgress(raw: unknown, fallbackPair: string | null, now: Date, deviceZone: string = FALLBACK_ZONE): ReadProgress | null {
   if (!isRecord(raw)) return null
   const version = raw['schemaVersion']
   const legacy = version === undefined
-  const source = legacy ? migrateV1(raw) : raw
+  const source = legacy ? migrateV1(raw, deviceZone) : raw
   const dropped: DroppedPart[] = []
   if (typeof version === 'number' && version > PROGRESS_SCHEMA_VERSION) dropped.push({ part: 'newer-version', count: 1 })
 
@@ -170,7 +183,7 @@ export function readProgress(raw: unknown, fallbackPair: string | null, now: Dat
     daily: normalizeDaily(readDaily(source['daily'], dropped)),
     reminder: readOr(ReminderSchema, source['reminder'], DEFAULT_REMINDER, 'reminder', dropped),
     reviewMinutes: readOr(ReviewMinutesSchema, source['reviewMinutes'], DEFAULT_REVIEW_MINUTES, 'reviewMinutes', dropped),
-    activities: readOr(ActivitiesSchema, source['activities'], ACTIVITIES, 'activities', dropped),
+    activities: readActivities(source['activities'], dropped),
     settingsRev: count(source['settingsRev']),
     rev: count(source['rev']),
     updatedAt: typeof updatedAt === 'string' && updatedAt.length > 0 ? updatedAt : now.toISOString(),

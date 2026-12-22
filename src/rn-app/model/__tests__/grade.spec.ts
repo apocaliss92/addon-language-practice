@@ -29,7 +29,7 @@ describe('gradeExercise', () => {
     const cosi: Exercise = { id: 'f2', type: 'fill', prompt: 'Va ___ bene.', answers: ['così'] }
     expect(gradeExercise(cosi, { kind: 'text', value: 'cosi' }, rules)).toEqual({ grade: 'right-note', note: 'accent' })
     const long: Exercise = { id: 't2', type: 'translate', prompt: 'Library', answers: ['biblioteca'] }
-    expect(gradeExercise(long, { kind: 'text', value: 'bibliotca' }, rules).grade).toBe('almost')
+    expect(gradeExercise(long, { kind: 'text', value: 'bibloteca' }, rules).grade).toBe('almost')
   })
 
   it('grades a reorder by the built order', () => {

@@ -29,7 +29,7 @@ export const MAX_ID_LENGTH = 100
 export const MAX_LESSON_EXERCISES = 200
 
 /** What the learner can put into the daily mix and the reviews. */
-export const ACTIVITIES = ['cards', 'listening', 'writing', 'speaking', 'idioms', 'lesson', 'reading'] as const
+export const ACTIVITIES = ['cards', 'listening', 'writing', 'speaking', 'idioms', 'reading'] as const
 export type ActivityId = (typeof ACTIVITIES)[number]
 
 export function isActivity(value: string): value is ActivityId {
@@ -81,20 +81,28 @@ export const ReminderSchema = z.object({
 })
 export type Reminder = z.infer<typeof ReminderSchema>
 
+/** How one exercise ended, by its first attempt in the run. `skipped` is neither right nor wrong. */
+export const OUTCOMES = ['right', 'wrong', 'ungraded', 'skipped'] as const
+export const OutcomeSchema = z.enum(OUTCOMES)
+export type LessonOutcome = z.infer<typeof OutcomeSchema>
+
+/** When two copies disagree about one exercise: right beats wrong, any answer beats a skip. */
+const OUTCOME_RANK: Readonly<Record<LessonOutcome, number>> = { skipped: 0, ungraded: 1, wrong: 2, right: 3 }
+
 /**
- * What the learner has done in one lesson. `done` holds the ids of the exercises finished in the current
- * `run`, so a lesson left half-way resumes at the next one; `finished` is sticky (a repeat never undoes
- * it) and `score` is the best ever (a repeat never lowers it). A repeat starts a new `run` with nothing
- * done; of two copies the higher run wins and equal runs union their `done`.
+ * What the learner has done in one lesson. `outcomes` holds, per exercise id of the current `run`, how
+ * the first attempt ended; whether the run is complete is DERIVED from it against the lesson's exercise
+ * ids (so half on one phone and half on another is a finished lesson). `best` is the best score of the
+ * runs completed before this one (null when none had anything graded) and `finished` is true once any
+ * earlier run was completed: a repeat never removes either. Of two copies the higher run wins, equal
+ * runs merge their outcomes.
  */
 export const LessonRecordSchema = z.object({
-  score: z.number().min(0).max(1),
+  best: z.number().min(0).max(1).nullable(),
   at: iso,
   finished: z.boolean(),
   run: z.number().int().min(0),
-  done: z.array(IdSchema).max(MAX_LESSON_EXERCISES),
-  /** Exercises the learner skipped (could not speak or listen): neither right nor wrong, and they do not block the lesson. */
-  skipped: z.array(IdSchema).max(MAX_LESSON_EXERCISES).default([]),
+  outcomes: z.record(IdSchema, OutcomeSchema).refine((o) => Object.keys(o).length <= MAX_LESSON_EXERCISES, 'too many exercises'),
 })
 export type LessonRecord = z.infer<typeof LessonRecordSchema>
 
@@ -200,19 +208,29 @@ function stamped(progress: Progress, now: Date): Progress {
   return { ...progress, updatedAt: now.toISOString() }
 }
 
-/** Two records of one lesson: the best score, `finished` if either is, and the exercises of the later run. */
+function maxScore(a: number | null, b: number | null): number | null {
+  if (a === null) return b
+  if (b === null) return a
+  return Math.max(a, b)
+}
+
+/** Two records of one lesson: the best score, `finished` if either is, and the outcomes of the later run. */
 export function mergeLessonRecords(a: LessonRecord, b: LessonRecord): LessonRecord {
-  const winner = b.score > a.score || (b.score === a.score && b.at > a.at) ? b : a
   const run = Math.max(a.run, b.run)
-  const done = [...(a.run === run ? a.done : []), ...(b.run === run ? b.done : [])]
-  const skipped = [...(a.run === run ? a.skipped : []), ...(b.run === run ? b.skipped : [])]
+  const outcomes: Record<string, LessonOutcome> = {}
+  for (const record of [a, b]) {
+    if (record.run !== run) continue
+    for (const [id, outcome] of Object.entries(record.outcomes)) {
+      const have = outcomes[id]
+      if (have === undefined || OUTCOME_RANK[outcome] > OUTCOME_RANK[have]) outcomes[id] = outcome
+    }
+  }
   return {
-    score: winner.score,
-    at: winner.at,
+    best: maxScore(a.best, b.best),
+    at: a.at >= b.at ? a.at : b.at,
     finished: a.finished || b.finished,
     run,
-    done: [...new Set(done)].toSorted().slice(0, MAX_LESSON_EXERCISES),
-    skipped: [...new Set(skipped)].toSorted().slice(0, MAX_LESSON_EXERCISES),
+    outcomes: Object.fromEntries(Object.entries(outcomes).toSorted(([x], [y]) => (x < y ? -1 : 1)).slice(0, MAX_LESSON_EXERCISES)),
   }
 }
 
@@ -222,96 +240,80 @@ function withRecord(progress: Progress, lessonId: string, fresh: LessonRecord): 
   return { ...progress, completed: { ...progress.completed, [lessonId]: record } }
 }
 
-/**
- * One exercise of a lesson was done. `exerciseIds` is the whole lesson: when every one is done the lesson
- * is finished. `score` is the learner's score for the lesson so far; the best one is kept.
- */
-export function markExerciseDone(
-  progress: Progress,
-  lessonId: string,
-  exerciseId: string,
-  exerciseIds: readonly string[],
-  score: number,
-  now: Date,
-  zone: string,
-): Progress {
-  return settleExercise(progress, lessonId, exerciseId, 'done', exerciseIds, score, now, zone)
+/** Every exercise of the lesson has an outcome in the current run. */
+export function runComplete(record: LessonRecord | undefined, exerciseIds: readonly string[]): boolean {
+  return record !== undefined && exerciseIds.length > 0 && exerciseIds.every((id) => record.outcomes[id] !== undefined)
+}
+
+/** Right over (right + wrong) of the run's first attempts; null when nothing in it was graded. */
+export function runScore(record: LessonRecord | undefined, exerciseIds: readonly string[]): number | null {
+  if (record === undefined) return null
+  const outcomes = exerciseIds.map((id) => record.outcomes[id])
+  const right = outcomes.filter((o) => o === 'right').length
+  const wrong = outcomes.filter((o) => o === 'wrong').length
+  return right + wrong === 0 ? null : right / (right + wrong)
 }
 
 /**
- * One exercise was skipped (the learner cannot speak or listen right now). It is stored apart from `done`,
- * it counts for finishing the lesson and for nothing else: not a score, not a practised day, not a review word.
+ * The lesson's score: the best of the earlier runs and, once the current run is complete, this one.
+ * Computed from the whole lesson, so a lesson done in two sittings is scored on all of it. Null when
+ * nothing was ever graded (a lesson whose graded exercises were all skipped).
  */
-export function markExerciseSkipped(
-  progress: Progress,
-  lessonId: string,
-  exerciseId: string,
-  exerciseIds: readonly string[],
-  now: Date,
-  zone: string,
-): Progress {
-  return settleExercise(progress, lessonId, exerciseId, 'skipped', exerciseIds, 0, now, zone)
+export function lessonScoreOf(progress: Progress, lessonId: string, exerciseIds: readonly string[]): number | null {
+  const record = progress.completed[lessonId]
+  if (record === undefined) return null
+  return runComplete(record, exerciseIds) ? maxScore(record.best, runScore(record, exerciseIds)) : record.best
 }
 
-function settleExercise(
-  progress: Progress,
-  lessonId: string,
-  exerciseId: string,
-  bucket: 'done' | 'skipped',
-  exerciseIds: readonly string[],
-  score: number,
-  now: Date,
-  zone: string,
-): Progress {
+/** Completed now, or in an earlier run. */
+export function lessonFinished(progress: Progress, lessonId: string, exerciseIds: readonly string[]): boolean {
+  const record = progress.completed[lessonId]
+  return record !== undefined && (record.finished || runComplete(record, exerciseIds))
+}
+
+/** How many exercises of the current run have an outcome, for "3 of 8". */
+export function exercisesDone(progress: Progress, lessonId: string, exerciseIds: readonly string[]): number {
+  const record = progress.completed[lessonId]
+  return record === undefined ? 0 : exerciseIds.filter((id) => record.outcomes[id] !== undefined).length
+}
+
+/**
+ * One exercise of a lesson ended with `outcome` (its first attempt). Nothing else is stored: the lesson
+ * is finished when every exercise has an outcome, and its score is computed from them.
+ */
+export function markExercise(progress: Progress, lessonId: string, exerciseId: string, outcome: LessonOutcome, now: Date, zone: string): Progress {
   const current = progress.completed[lessonId]
-  const run = current?.run ?? 0
-  const done = new Set(current !== undefined && current.run === run ? current.done : [])
-  const skipped = new Set(current !== undefined && current.run === run ? current.skipped : [])
-  if (bucket === 'done') done.add(exerciseId)
-  else skipped.add(exerciseId)
-  const all = exerciseIds.every((id) => done.has(id) || skipped.has(id))
-  const fresh: LessonRecord = { score, at: now.toISOString(), finished: all, run, done: [...done], skipped: [...skipped] }
+  const fresh: LessonRecord = { best: null, at: now.toISOString(), finished: false, run: current?.run ?? 0, outcomes: { [exerciseId]: outcome } }
   const merged = withRecord(progress, lessonId, fresh)
-  return stamped(bucket === 'done' ? practised(merged, now, zone) : merged, now)
-}
-
-/** The whole lesson was finished in one go. */
-export function completeLesson(progress: Progress, lessonId: string, score: number, now: Date, zone: string): Progress {
-  const run = progress.completed[lessonId]?.run ?? 0
-  const fresh: LessonRecord = { score, at: now.toISOString(), finished: true, run, done: [], skipped: [] }
-  return stamped(practised(withRecord(progress, lessonId, fresh), now, zone), now)
+  return stamped(outcome === 'skipped' ? merged : practised(merged, now, zone), now)
 }
 
 /**
- * The learner repeats a lesson: it starts again from the first exercise. What was finished stays
- * finished and the best score stays, so a repeat can never lower either.
+ * The learner repeats a completed lesson: a new run from the first exercise. The completion and the best
+ * score of the run that ended are folded into the record first, so a repeat can never lower or remove
+ * either. A lesson that is not complete is left as it is (it resumes).
  */
-export function startRepeat(progress: Progress, lessonId: string, now: Date): Progress {
+export function startRepeat(progress: Progress, lessonId: string, exerciseIds: readonly string[], now: Date): Progress {
   const previous = progress.completed[lessonId]
-  if (previous === undefined) return progress
-  const record: LessonRecord = { ...previous, run: previous.run + 1, done: [], skipped: [] }
+  if (previous === undefined || !runComplete(previous, exerciseIds)) return progress
+  const record: LessonRecord = { best: lessonScoreOf(progress, lessonId, exerciseIds), at: now.toISOString(), finished: true, run: previous.run + 1, outcomes: {} }
   return stamped({ ...progress, completed: { ...progress.completed, [lessonId]: record } }, now)
 }
 
-/** The index of the exercise to resume at, or `null` when every exercise of the current run is done. */
-export function resumeIndex(progress: Progress, lessonId: string, exerciseIds: readonly string[]): number | null {
-  const record = progress.completed[lessonId]
-  const passed = [...(record?.done ?? []), ...(record?.skipped ?? [])]
-  const at = exerciseIds.findIndex((id) => !passed.includes(id))
-  return at === -1 ? null : at
+export interface LessonShape {
+  readonly id: string
+  readonly exercises: readonly { readonly id: string }[]
 }
 
-export function lessonDone(progress: Progress, lessonId: string, minScore: number = UNIT_PASS_SCORE): boolean {
-  const record = progress.completed[lessonId]
-  return record !== undefined && record.finished && record.score >= minScore
+/** Finished, and scored at least `minScore`. A lesson with no score (everything graded was skipped) is never "passed". */
+export function lessonDone(progress: Progress, lesson: LessonShape, minScore: number = UNIT_PASS_SCORE): boolean {
+  const ids = lesson.exercises.map((e) => e.id)
+  const score = lessonScoreOf(progress, lesson.id, ids)
+  return lessonFinished(progress, lesson.id, ids) && score !== null && score >= minScore
 }
 
-export function unitDone(
-  unit: { readonly lessons: readonly { readonly id: string }[] },
-  progress: Progress,
-  minScore: number = UNIT_PASS_SCORE,
-): boolean {
-  return unit.lessons.every((lesson) => lessonDone(progress, lesson.id, minScore))
+export function unitDone(unit: { readonly lessons: readonly LessonShape[] }, progress: Progress, minScore: number = UNIT_PASS_SCORE): boolean {
+  return unit.lessons.every((lesson) => lessonDone(progress, lesson, minScore))
 }
 
 /** Marks blocks of the daily review done for a local day. */

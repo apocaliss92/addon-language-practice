@@ -10,6 +10,7 @@ import { z } from 'zod'
 import { LanguageSchema, LevelSchema, TopicSchema } from '../shared/content-schema.js'
 import { PairSchema, type Progress } from '../shared/progress.js'
 import { OpBatchSchema, type Ack, type OpBatch } from '../shared/progress-ops.js'
+import { NewerDocument } from './progress-store.js'
 import type { ExtraLessonRequest } from './extra-lesson.js'
 import type { Exercise } from '../shared/content-schema.js'
 
@@ -140,6 +141,7 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
       return sendJson(res, 404, { error: 'not-found' })
     } catch (error) {
       if (error instanceof BodyTooLarge) return sendJson(res, 413, { error: 'body too large' })
+      if (error instanceof NewerDocument) return sendJson(res, 409, { error: 'newer-version' })
       if (error instanceof BadRequest) return sendJson(res, 400, { error: error.message })
       deps.log?.(`route failed: ${error instanceof Error ? error.message : String(error)}`)
       return sendJson(res, 500, { error: 'internal' })

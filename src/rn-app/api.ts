@@ -3,8 +3,9 @@ import { z } from 'zod'
 import { useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
 import { CatalogSchema, ContentModuleSchema, ExerciseSchema, PlacementTestSchema, type Catalog, type ContentModule, type Exercise, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
 import { readProgress } from '../shared/progress-read.js'
+import { deviceTimeZone } from '../shared/time-zone.js'
 import { AckSchema, type Ack, type ProgressOp } from '../shared/progress-ops.js'
-import { OpsRejected, type FetchedProgress } from '../shared/sync.js'
+import { AppNeedsUpdate, OpsRejected, type FetchedProgress } from '../shared/sync.js'
 
 /** The addon's own routes (`ctx.dataPlane.serve`, prefix `backend`), below the hub address. */
 export const BACKEND_PATH = '/addon/language-practice/backend'
@@ -71,6 +72,15 @@ export function useLanguageApi(): LanguageApi {
       return text
     }
     const json = (text: string): unknown => JSON.parse(text)
+    /** The hub refuses a document written by a newer app by name: that is "update the app", not a failure to retry. */
+    async function requestProgress(path: string, init?: { readonly method: string; readonly body: string }): Promise<string> {
+      try {
+        return await request(path, init)
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 409) throw new AppNeedsUpdate(error.message)
+        throw error
+      }
+    }
     return {
       catalog: async () => CatalogSchema.parse(json(await request('/catalog'))),
       module: async (id) => {
@@ -82,14 +92,14 @@ export function useLanguageApi(): LanguageApi {
         return { text, test: PlacementTestSchema.parse(json(text)) }
       },
       progress: async (pair, knownRev) => {
-        const answer = ProgressAnswerSchema.parse(json(await request(`/progress?pair=${encodeURIComponent(pair)}&rev=${knownRev}`)))
+        const answer = ProgressAnswerSchema.parse(json(await requestProgress(`/progress?pair=${encodeURIComponent(pair)}&rev=${knownRev}`)))
         if (answer.notModified) return { progress: null, notModified: true }
-        const read = answer.progress === null ? null : readProgress(answer.progress, pair, new Date())
+        const read = answer.progress === null ? null : readProgress(answer.progress, pair, new Date(), deviceTimeZone())
         return { progress: read === null ? null : read.progress, notModified: false }
       },
       sendOps: async (pair, ops) => {
         try {
-          return AckAnswerSchema.parse(json(await request(`/progress?pair=${encodeURIComponent(pair)}`, { method: 'POST', body: JSON.stringify({ ops }) }))).ack
+          return AckAnswerSchema.parse(json(await requestProgress(`/progress?pair=${encodeURIComponent(pair)}`, { method: 'POST', body: JSON.stringify({ ops }) }))).ack
         } catch (error) {
           if (error instanceof ApiError && error.status === 400) throw new OpsRejected(error.message)
           throw error

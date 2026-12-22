@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { emptyProgress, completeLesson } from '../../../shared/progress.js'
+import { emptyProgress, markExercise } from '../../../shared/progress.js'
 import type { ContentModule } from '../../../shared/content-schema.js'
 import { levelAfterProgress, wordIndex } from '../level-flow.js'
+import { finishLesson } from '../../../shared/__tests__/fixtures.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
 
@@ -37,20 +38,26 @@ describe('levelAfterProgress', () => {
   const modules = [module('A1', ['a1-l1', 'a1-l2']), module('A2', ['a2-l1'])]
 
   it('keeps the level while a lesson of it is below the pass score', () => {
-    let p = completeLesson(emptyProgress('en-it', NOW), 'a1-l1', 0.9, NOW, 'UTC')
-    p = completeLesson(p, 'a1-l2', 0.5, NOW, 'UTC')
+    let p = finishLesson(emptyProgress('en-it', NOW), 'a1-l1', 0.9, NOW, 'UTC')
+    p = finishLesson(p, 'a1-l2', 0.5, NOW, 'UTC')
     expect(levelAfterProgress(p, modules, 'A1')).toBe('A1')
   })
 
   it('moves up to the next downloaded level once every unit of the current one is done', () => {
-    let p = completeLesson(emptyProgress('en-it', NOW), 'a1-l1', 0.9, NOW, 'UTC')
-    p = completeLesson(p, 'a1-l2', 0.7, NOW, 'UTC')
+    let p = finishLesson(emptyProgress('en-it', NOW), 'a1-l1', 0.9, NOW, 'UTC')
+    p = finishLesson(p, 'a1-l2', 0.7, NOW, 'UTC')
     expect(levelAfterProgress(p, modules, 'A1')).toBe('A2')
   })
 
+  it('a level whose lessons were all skipped does not move up: a skip finishes a lesson, it does not pass it', () => {
+    let p = emptyProgress('en-it', NOW)
+    for (const id of ['a1-l1', 'a1-l2']) p = markExercise(p, id, `e-${id}`, 'skipped', NOW, 'UTC')
+    expect(levelAfterProgress(p, modules, 'A1')).toBe('A1')
+  })
+
   it('stays when the next level is not downloaded, and when the current level has no module', () => {
-    let p = completeLesson(emptyProgress('en-it', NOW), 'a1-l1', 1, NOW, 'UTC')
-    p = completeLesson(p, 'a1-l2', 1, NOW, 'UTC')
+    let p = finishLesson(emptyProgress('en-it', NOW), 'a1-l1', 1, NOW, 'UTC')
+    p = finishLesson(p, 'a1-l2', 1, NOW, 'UTC')
     expect(levelAfterProgress(p, [modules[0] as ContentModule], 'A1')).toBe('A1')
     expect(levelAfterProgress(p, [], 'A1')).toBe('A1')
   })

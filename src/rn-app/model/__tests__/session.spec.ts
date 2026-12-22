@@ -77,7 +77,7 @@ describe('skipping speaking or listening for the session', () => {
     const s = skipGroup(startSession([speak('p1'), listening]), 'speaking')
     const t = skipGroup(s.session, 'listening')
     expect(isOver(t.session)).toBe(true)
-    expect(summarise(t.session)).toMatchObject({ right: 0, wrong: 0, skipped: 2 })
+    expect(summarise(t.session)).toMatchObject({ right: 0, wrong: 0, skipped: 2, score: null })
   })
 
   it('keeps the wrong first attempt of a listening exercise that was waiting to be asked again', () => {

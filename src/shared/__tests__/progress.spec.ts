@@ -4,16 +4,17 @@ import {
   ProgressSchema,
   addWords,
   completeDailyBlocks,
-  completeLesson,
   currentStreak,
   dayKey,
   dueCount,
   emptyProgress,
-  markExerciseSkipped,
   lessonDone,
-  markExerciseDone,
+  markExercise,
+  exercisesDone,
+  lessonFinished,
+  lessonScoreOf,
+  runComplete,
   mergeProgress,
-  resumeIndex,
   reviewWord,
   setActivities,
   shouldRemind,
@@ -23,6 +24,7 @@ import {
   type Progress,
 } from '../progress.js'
 import { RATING } from '../fsrs.js'
+import { finishLesson, lessonOf } from './fixtures.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z') // a Tuesday
 const at = (iso: string): Date => new Date(iso)
@@ -42,17 +44,17 @@ describe('dayKey', () => {
 
 describe('streak from the days practised', () => {
   it('practising adds today once; a second lesson the same day changes nothing', () => {
-    let p = completeLesson(emptyProgress('en-it', NOW), 'l1', 0.8, NOW, Z)
-    p = completeLesson(p, 'l2', 0.5, at('2026-03-10T18:00:00.000Z'), Z)
+    let p = finishLesson(emptyProgress('en-it', NOW), 'l1', 0.8, NOW, Z)
+    p = finishLesson(p, 'l2', 0.5, at('2026-03-10T18:00:00.000Z'), Z)
     expect(p.days).toEqual(['2026-03-10'])
     expect(currentStreak(p, NOW, Z)).toBe(1)
   })
 
   it('the next day extends it, a missed day restarts it', () => {
-    let p = completeLesson(emptyProgress('en-it', NOW), 'l1', 1, NOW, Z)
-    p = completeLesson(p, 'l2', 1, at('2026-03-11T09:00:00.000Z'), Z)
+    let p = finishLesson(emptyProgress('en-it', NOW), 'l1', 1, NOW, Z)
+    p = finishLesson(p, 'l2', 1, at('2026-03-11T09:00:00.000Z'), Z)
     expect(currentStreak(p, at('2026-03-11T10:00:00.000Z'), Z)).toBe(2)
-    p = completeLesson(p, 'l3', 1, at('2026-03-14T09:00:00.000Z'), Z)
+    p = finishLesson(p, 'l3', 1, at('2026-03-14T09:00:00.000Z'), Z)
     expect(currentStreak(p, at('2026-03-14T10:00:00.000Z'), Z)).toBe(1)
   })
 
@@ -72,54 +74,100 @@ describe('streak from the days practised', () => {
   it('does not mutate its input', () => {
     const p = emptyProgress('en-it', NOW)
     const before = JSON.stringify(p)
-    completeLesson(p, 'l1', 1, NOW, Z)
+    finishLesson(p, 'l1', 1, NOW, Z)
     expect(JSON.stringify(p)).toBe(before)
   })
 })
 
-describe('a lesson left half-way', () => {
+describe('a lesson, exercise by exercise', () => {
   const ids = ['e1', 'e2', 'e3']
+  const lesson = lessonOf('l1', ids)
+  const mark = (p: Progress, id: string, outcome: Parameters<typeof markExercise>[3]): Progress => markExercise(p, 'l1', id, outcome, NOW, Z)
 
-  it('stores the exercises done and resumes at the next one; it is finished when all are done', () => {
-    let p = markExerciseDone(emptyProgress('en-it', NOW), 'l1', 'e1', ids, 0.5, NOW, Z)
-    p = markExerciseDone(p, 'l1', 'e2', ids, 0.6, NOW, Z)
-    expect(resumeIndex(p, 'l1', ids)).toBe(2)
-    expect(lessonDone(p, 'l1', 0)).toBe(false)
-    p = markExerciseDone(p, 'l1', 'e3', ids, 0.8, NOW, Z)
-    expect(resumeIndex(p, 'l1', ids)).toBeNull()
-    expect(lessonDone(p, 'l1')).toBe(true)
+  it('is finished when every exercise has an outcome, and not before', () => {
+    let p = mark(emptyProgress('en-it', NOW), 'e1', 'right')
+    p = mark(p, 'e2', 'right')
+    expect(lessonFinished(p, 'l1', ids)).toBe(false)
+    expect(exercisesDone(p, 'l1', ids)).toBe(2)
+    p = mark(p, 'e3', 'right')
+    expect(lessonFinished(p, 'l1', ids)).toBe(true)
+    expect(lessonDone(p, lesson)).toBe(true)
   })
 
-  it('two devices that did different exercises merge to the union', () => {
-    const a = markExerciseDone(emptyProgress('en-it', NOW), 'l1', 'e1', ids, 0.5, NOW, Z)
-    const b = markExerciseDone(emptyProgress('en-it', NOW), 'l1', 'e3', ids, 0.7, NOW, Z)
+  it('scores the whole lesson, not the sitting that finished it', () => {
+    let p = mark(emptyProgress('en-it', NOW), 'e1', 'wrong')
+    p = mark(p, 'e2', 'wrong')
+    // a later sitting does the last exercise right: the score is 1 of 3, never 1 of 1
+    p = mark(p, 'e3', 'right')
+    expect(lessonScoreOf(p, 'l1', ids)).toBeCloseTo(1 / 3)
+    expect(lessonDone(p, lesson)).toBe(false)
+  })
+
+  it('half on one phone and half on another is a finished lesson, whichever merges first', () => {
+    const a = mark(mark(emptyProgress('en-it', NOW), 'e1', 'right'), 'e2', 'right')
+    const b = mark(emptyProgress('en-it', NOW), 'e3', 'right')
     const merged = mergeProgress(a, b)
-    expect(merged.completed['l1']?.done).toEqual(['e1', 'e3'])
-    expect(resumeIndex(merged, 'l1', ids)).toBe(1)
+    expect(lessonFinished(merged, 'l1', ids)).toBe(true)
+    expect(lessonScoreOf(merged, 'l1', ids)).toBe(1)
     expect(mergeProgress(b, a).completed).toEqual(merged.completed)
+    expect(runComplete(merged.completed['l1'], ids)).toBe(true)
   })
 
-  it('repeating a finished lesson starts at the first exercise and never lowers the best score or the finished state', () => {
-    let p = completeLesson(emptyProgress('en-it', NOW), 'l1', 0.9, NOW, Z)
-    p = startRepeat(p, 'l1', NOW)
-    expect(resumeIndex(p, 'l1', ids)).toBe(0)
-    p = markExerciseDone(p, 'l1', 'e1', ids, 0.4, NOW, Z)
-    expect(p.completed['l1']).toMatchObject({ score: 0.9, finished: true, run: 1, done: ['e1'] })
-    // A copy still in the old run cannot bring its exercises back into the new one.
-    const stale = completeLesson(emptyProgress('en-it', NOW), 'l1', 0.9, NOW, Z)
-    expect(mergeProgress(p, stale).completed['l1']?.done).toEqual(['e1'])
+  it('on a merge of the same run right beats wrong and any answer beats a skip', () => {
+    const a = mark(mark(emptyProgress('en-it', NOW), 'e1', 'wrong'), 'e2', 'skipped')
+    const b = mark(mark(emptyProgress('en-it', NOW), 'e1', 'right'), 'e2', 'ungraded')
+    const outcomes = mergeProgress(a, b).completed['l1']?.outcomes
+    expect(outcomes).toEqual({ e1: 'right', e2: 'ungraded' })
+    expect(mergeProgress(b, a).completed['l1']?.outcomes).toEqual(outcomes)
+  })
+
+  it('skipped exercises do not block the lesson, are not scored and leave no practised day', () => {
+    let p = mark(emptyProgress('en-it', NOW), 'e1', 'skipped')
+    expect(p.days).toEqual([])
+    p = mark(mark(p, 'e2', 'right'), 'e3', 'skipped')
+    expect(lessonFinished(p, 'l1', ids)).toBe(true)
+    expect(lessonScoreOf(p, 'l1', ids)).toBe(1)
+  })
+
+  it('a lesson whose graded exercises were all skipped is finished with NO score, and is never passed', () => {
+    const p = mark(mark(mark(emptyProgress('en-it', NOW), 'e1', 'skipped'), 'e2', 'ungraded'), 'e3', 'skipped')
+    expect(lessonFinished(p, 'l1', ids)).toBe(true)
+    expect(lessonScoreOf(p, 'l1', ids)).toBeNull()
+    expect(lessonDone(p, lesson, 0)).toBe(false)
+  })
+
+  it('repeating starts a new run and never lowers the best score or removes the completion', () => {
+    let p = mark(mark(mark(emptyProgress('en-it', NOW), 'e1', 'right'), 'e2', 'right'), 'e3', 'wrong')
+    p = startRepeat(p, 'l1', ids, NOW)
+    expect(p.completed['l1']).toMatchObject({ run: 1, finished: true, outcomes: {} })
+    expect(lessonScoreOf(p, 'l1', ids)).toBeCloseTo(2 / 3)
+    p = mark(p, 'e1', 'wrong')
+    expect(lessonFinished(p, 'l1', ids)).toBe(true)
+    expect(lessonScoreOf(p, 'l1', ids)).toBeCloseTo(2 / 3)
+    // a copy still in the old run cannot bring its outcomes back into the new one
+    const stale = mark(mark(mark(emptyProgress('en-it', NOW), 'e1', 'right'), 'e2', 'right'), 'e3', 'right')
+    const merged = mergeProgress(p, stale)
+    expect(merged.completed['l1']?.outcomes).toEqual({ e1: 'wrong' })
+    // finishing the repeat better raises the best
+    p = mark(mark(p, 'e2', 'right'), 'e3', 'right')
+    expect(lessonScoreOf(p, 'l1', ids)).toBeCloseTo(2 / 3)
+  })
+
+  it('a repeat of a lesson that is not complete is a resume: nothing is thrown away', () => {
+    const p = mark(emptyProgress('en-it', NOW), 'e1', 'right')
+    expect(startRepeat(p, 'l1', ids, NOW)).toBe(p)
   })
 
   it('a unit is done only when every lesson is finished at the minimum score', () => {
-    const unit = { lessons: [{ id: 'a' }, { id: 'b' }] }
-    let p = completeLesson(emptyProgress('en-it', NOW), 'a', 0.9, NOW, Z)
+    const a = lessonOf('a', ['e1'])
+    const b = lessonOf('b', ['e1'])
+    const unit = { lessons: [a, b] }
+    let p = finishLesson(emptyProgress('en-it', NOW), 'a', 0.9, NOW, Z)
     expect(unitDone(unit, p, 0.7)).toBe(false)
-    p = completeLesson(p, 'b', 0.6, NOW, Z)
+    p = finishLesson(p, 'b', 0.6, NOW, Z)
     expect(unitDone(unit, p, 0.7)).toBe(false)
-    p = completeLesson(p, 'b', 0.7, NOW, Z)
+    p = finishLesson(p, 'b', 0.7, NOW, Z)
     expect(unitDone(unit, p, 0.7)).toBe(true)
-    const partial = markExerciseDone(emptyProgress('en-it', NOW), 'a', 'e1', ids, 1, NOW, Z)
-    expect(unitDone({ lessons: [{ id: 'a' }] }, partial, 0.7)).toBe(false)
   })
 })
 
@@ -162,10 +210,10 @@ describe('mergeProgress', () => {
   const base = addWords(emptyProgress('en-it', NOW), [{ id: 'w1' }], NOW)
 
   it('keeps the later review of each card and the best score of each lesson', () => {
-    const phone = reviewWord(completeLesson(base, 'l1', 0.6, NOW, Z), 'w1', RATING.good, at('2026-03-11T08:00:00.000Z'), Z)
-    const hub = completeLesson(reviewWord(base, 'w1', RATING.easy, NOW, Z), 'l1', 0.9, NOW, Z)
+    const phone = reviewWord(finishLesson(base, 'l1', 0.6, NOW, Z), 'w1', RATING.good, at('2026-03-11T08:00:00.000Z'), Z)
+    const hub = finishLesson(reviewWord(base, 'w1', RATING.easy, NOW, Z), 'l1', 0.9, NOW, Z)
     const merged = mergeProgress(phone, hub)
-    expect(merged.completed['l1']?.score).toBe(0.9)
+    expect(merged.completed['l1']?.best).toBe(0.9)
     expect(merged.cards['w1']?.lastReview).toBe(phone.cards['w1']?.lastReview)
   })
 
@@ -236,7 +284,7 @@ describe('shouldRemind', () => {
   })
 
   it('skips when practised today, fires once a day, and not when off', () => {
-    expect(shouldRemind(evening, completeLesson(progress(), 'l1', 1, at('2026-03-10T07:00:00.000Z'), Z), null)).toBe(false)
+    expect(shouldRemind(evening, finishLesson(progress(), 'l1', 1, at('2026-03-10T07:00:00.000Z'), Z), null)).toBe(false)
     expect(shouldRemind(evening, progress(), '2026-03-10')).toBe(false)
     expect(shouldRemind(evening, progress(), '2026-03-09')).toBe(true)
     expect(shouldRemind(evening, progress({ reminder: { ...reminder, enabled: false } }), null)).toBe(false)
@@ -257,29 +305,5 @@ describe('shouldRemind', () => {
     expect(shouldRemind(at('2026-03-28T07:05:00.000Z'), rome, null)).toBe(true) // 08:05 local
     expect(shouldRemind(at('2026-03-30T05:55:00.000Z'), rome, null)).toBe(false) // 07:55 local, summer time
     expect(shouldRemind(at('2026-03-30T06:05:00.000Z'), rome, null)).toBe(true) // 08:05 local
-  })
-})
-
-describe('skipped exercises', () => {
-  const ids = ['e1', 'e2', 'e3']
-  const at = new Date('2026-05-01T10:00:00.000Z')
-
-  it('are stored apart from done, count for finishing, and do not count as a practised day', () => {
-    let p = markExerciseSkipped(emptyProgress('en-it', at), 'l1', 'e2', ids, at, 'UTC')
-    expect(p.completed['l1']).toMatchObject({ done: [], skipped: ['e2'], finished: false })
-    expect(p.days).toEqual([])
-    p = markExerciseDone(p, 'l1', 'e1', ids, 0, at, 'UTC')
-    expect(resumeIndex(p, 'l1', ids)).toBe(2)
-    p = markExerciseDone(p, 'l1', 'e3', ids, 0, at, 'UTC')
-    expect(p.completed['l1']).toMatchObject({ done: ['e1', 'e3'], skipped: ['e2'], finished: true })
-    expect(resumeIndex(p, 'l1', ids)).toBeNull()
-  })
-
-  it('merge by union within a run and reset with a repeat', () => {
-    const a = markExerciseSkipped(emptyProgress('en-it', at), 'l1', 'e1', ids, at, 'UTC')
-    const b = markExerciseSkipped(emptyProgress('en-it', at), 'l1', 'e2', ids, at, 'UTC')
-    expect(mergeProgress(a, b).completed['l1']?.skipped).toEqual(['e1', 'e2'])
-    const done = completeLesson(a, 'l1', 0.9, at, 'UTC')
-    expect(startRepeat(done, 'l1', at).completed['l1']).toMatchObject({ skipped: [], done: [], score: 0.9, finished: true })
   })
 })

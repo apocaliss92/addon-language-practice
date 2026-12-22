@@ -29,6 +29,9 @@ export interface SyncPort {
 /** The hub refused a batch as malformed: it will never be accepted, so it is dropped, not retried. */
 export class OpsRejected extends Error {}
 
+/** The hub holds a newer document than this app understands: nothing is written, and the app must be updated. */
+export class AppNeedsUpdate extends Error {}
+
 /** A batch stays far below the route's body cap. */
 export const MAX_BATCH_BYTES = 200 * 1024
 
@@ -44,7 +47,21 @@ export function hasPendingSettings(outbox: readonly ProgressOp[]): boolean {
 
 /** A change the learner made: applied to the local document, queued as operations. */
 export function applyLocalChange(state: SyncState, next: Progress, newId: () => string): SyncState {
-  return { progress: next, outbox: [...state.outbox, ...diffOps(state.progress, next, newId)] }
+  return { progress: next, outbox: coalesceSettings([...state.outbox, ...diffOps(state.progress, next, newId)]) }
+}
+
+/**
+ * Settings changes still waiting are one operation (the later fields win, the older base is kept): two
+ * edits made offline on one revision must not look like a replay of each other to the hub.
+ */
+export function coalesceSettings(outbox: readonly ProgressOp[]): readonly ProgressOp[] {
+  const settings = outbox.filter((op) => op.op === 'settings')
+  if (settings.length < 2) return outbox
+  const first = settings[0]
+  const last = settings[settings.length - 1]
+  if (first === undefined || last === undefined || first.op !== 'settings') return outbox
+  const merged: ProgressOp = { ...first, ...Object.fromEntries(settings.flatMap((op) => (op.op === 'settings' ? Object.entries(op) : []))), id: last.id, basedOn: first.basedOn }
+  return [...outbox.filter((op) => op.op !== 'settings'), merged]
 }
 
 function takeBatch(outbox: readonly ProgressOp[]): { readonly batch: readonly ProgressOp[]; readonly rest: readonly ProgressOp[] } {

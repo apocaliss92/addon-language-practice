@@ -18,7 +18,7 @@ export function normalizeAnswer(text: string): string {
 
 export type TextVerdict = 'right' | 'right-note' | 'almost' | 'wrong'
 /** What the learner wrote differently from the listed answer, when it was still accepted. */
-export type TextNote = 'accent' | 'umlaut'
+export type TextNote = 'accent' | 'umlaut' | 'capital'
 
 export interface TextJudgement {
   readonly verdict: TextVerdict
@@ -44,6 +44,27 @@ const GERMAN_ARTICLES: ReadonlySet<string> = new Set([
 ])
 /** Fewest letters an answer needs before one wrong letter can be a typo rather than another word. */
 export const ALMOST_MIN_LETTERS = 5
+
+/** How many closing letters of a word are its ending (a different ending is another form, not a typo). */
+const ENDING_LETTERS: Readonly<Record<Language, number>> = { en: 1, de: 2, it: 3 }
+
+/** The letter-and-digit words of a text, as written. */
+function wordsOf(text: string): readonly string[] {
+  return text.match(/[\p{L}\p{N}]+/gu) ?? []
+}
+
+const isUpper = (word: string): boolean => word !== '' && word === word.charAt(0).toUpperCase() + word.slice(1) && word.charAt(0) !== word.charAt(0).toLowerCase()
+const isLower = (word: string): boolean => word.charAt(0) !== word.charAt(0).toUpperCase()
+
+/**
+ * A German noun is capitalised; the first word of a longer answer is capitalised for another reason, so
+ * only the later words (or the single word) count.
+ */
+function missingGermanCapital(listed: string, typed: string): boolean {
+  const want = wordsOf(listed)
+  const given = wordsOf(typed)
+  return want.some((word, i) => (want.length === 1 || i > 0) && isUpper(word) && isLower(given[i] ?? ''))
+}
 
 /** Case and punctuation ignored, accents KEPT. */
 function plain(text: string): string {
@@ -94,7 +115,7 @@ function isTypo(language: Language, given: string, target: string): boolean {
   const want = b[at] ?? ''
   if (!editDistanceIsOne(word, want)) return false
   if (language === 'de' && (GERMAN_ARTICLES.has(word) || GERMAN_ARTICLES.has(want))) return false
-  const endLength = language === 'de' ? 2 : 1
+  const endLength = ENDING_LETTERS[language]
   return commonPrefix(word, want) < want.length - endLength
 }
 
@@ -109,7 +130,10 @@ export function judgeText(input: string, accepted: readonly string[], rules: Tex
   const given = fold(language, input)
   if (given === '') return { verdict: 'wrong', note: null }
   const typed = plain(input)
-  if (accepted.some((answer) => plain(answer) === typed)) return { verdict: 'right', note: null }
+  const exact = accepted.find((answer) => plain(answer) === typed)
+  if (exact !== undefined) {
+    return language === 'de' && missingGermanCapital(exact, input) ? { verdict: 'right-note', note: 'capital' } : { verdict: 'right', note: null }
+  }
   if (rules.distinct?.some((form) => plain(form) === typed)) return { verdict: 'wrong', note: null }
 
   const folded = accepted.find((answer) => fold(language, answer) === given)

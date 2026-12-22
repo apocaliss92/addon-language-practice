@@ -4,7 +4,6 @@ import { memoryDoor } from '../../hub/__tests__/memory-door.js'
 import { RATING } from '../fsrs.js'
 import {
   addWords,
-  completeLesson,
   emptyProgress,
   reviewWord,
   setLevel,
@@ -12,6 +11,7 @@ import {
   type Progress,
 } from '../progress.js'
 import { OpsRejected, applyLocalChange, runSync, type SyncPort, type SyncState } from '../sync.js'
+import { finishLesson } from './fixtures.js'
 
 const PAIR = 'en-it'
 const T0 = new Date('2026-03-10T08:00:00.000Z')
@@ -29,7 +29,7 @@ interface Hub {
 }
 
 async function hub(): Promise<Hub> {
-  const store = new ProgressStore(memoryDoor(), () => T0)
+  const store = new ProgressStore(memoryDoor(), () => day(5))
   await store.init()
   return { store, loseNextAck: false, offline: false, sends: 0 }
 }
@@ -74,8 +74,8 @@ describe('phone and hub sync as small operations', () => {
 
   it('two devices that worked apart converge on the same document', async () => {
     const h = await hub()
-    let a = act(phone(), (p) => completeLesson(addWords(p, [{ id: 'x' }], T0), 'l1', 0.8, T0, 'UTC'))
-    let b = act(phone(), (p) => completeLesson(addWords(p, [{ id: 'y' }], T0), 'l2', 0.9, day(1), 'UTC'))
+    let a = act(phone(), (p) => finishLesson(addWords(p, [{ id: 'x' }], T0), 'l1', 0.8, T0, 'UTC'))
+    let b = act(phone(), (p) => finishLesson(addWords(p, [{ id: 'y' }], T0), 'l2', 0.9, day(1), 'UTC'))
     a = (await runSync(a, portFor(h), newId, T0)).state
     b = (await runSync(b, portFor(h), newId, T0)).state
     a = (await runSync(a, portFor(h), newId, T0)).state
@@ -93,8 +93,8 @@ describe('phone and hub sync as small operations', () => {
 
   it('the streak counts the days of both devices, which neither saw whole', async () => {
     const h = await hub()
-    let a = act(phone(), (p) => completeLesson(completeLesson(p, 'l1', 1, day(0), 'UTC'), 'l2', 1, day(1), 'UTC'))
-    let b = act(phone(), (p) => completeLesson(completeLesson(p, 'l3', 1, day(1), 'UTC'), 'l4', 1, day(2), 'UTC'))
+    let a = act(phone(), (p) => finishLesson(finishLesson(p, 'l1', 1, day(0), 'UTC'), 'l2', 1, day(1), 'UTC'))
+    let b = act(phone(), (p) => finishLesson(finishLesson(p, 'l3', 1, day(1), 'UTC'), 'l4', 1, day(2), 'UTC'))
     a = (await runSync(a, portFor(h), newId, T0)).state
     b = (await runSync(b, portFor(h), newId, T0)).state
     a = (await runSync(a, portFor(h), newId, T0)).state
@@ -105,7 +105,7 @@ describe('phone and hub sync as small operations', () => {
   it('works offline: changes queue, survive, and go out once the hub is back', async () => {
     const h = await hub()
     h.offline = true
-    let s = act(phone(), (p) => completeLesson(p, 'l1', 0.8, T0, 'UTC'))
+    let s = act(phone(), (p) => finishLesson(p, 'l1', 0.8, T0, 'UTC'))
     const failed = await runSync(s, portFor(h), newId, T0)
     expect(failed.error).not.toBeNull()
     expect(failed.state.outbox.length).toBeGreaterThan(0)
@@ -115,12 +115,12 @@ describe('phone and hub sync as small operations', () => {
     const ok = await runSync(s, portFor(h), newId, T0)
     expect(ok.error).toBeNull()
     expect(ok.state.outbox).toEqual([])
-    expect((await h.store.get('u1', PAIR))?.completed['l1']?.score).toBe(0.8)
+    expect((await h.store.get('u1', PAIR))?.completed['l1']?.best).toBe(0.8)
   })
 
   it('a batch whose answer was lost is applied once: the retry changes nothing on the hub', async () => {
     const h = await hub()
-    const s = act(phone(), (p) => setLevel(completeLesson(p, 'l1', 0.8, T0, 'UTC'), 'A2', T0))
+    const s = act(phone(), (p) => setLevel(finishLesson(p, 'l1', 0.8, T0, 'UTC'), 'A2', T0))
     h.loseNextAck = true
     const first = await runSync(s, portFor(h), newId, T0)
     expect(first.error).not.toBeNull()
@@ -164,7 +164,7 @@ describe('phone and hub sync as small operations', () => {
   it('a batch the hub calls malformed is dropped, not retried forever', async () => {
     const h = await hub()
     const port: SyncPort = { ...portFor(h), send: async () => { throw new OpsRejected('bad') } }
-    const s = act(phone(), (p) => completeLesson(p, 'l1', 1, T0, 'UTC'))
+    const s = act(phone(), (p) => finishLesson(p, 'l1', 1, T0, 'UTC'))
     const result = await runSync(s, port, newId, T0)
     expect(result.error).toBeNull()
     expect(result.state.outbox).toEqual([])
@@ -172,11 +172,20 @@ describe('phone and hub sync as small operations', () => {
 
   it('does not download the document again when the hub revision is the one the phone already holds', async () => {
     const h = await hub()
-    let s = act(phone(), (p) => completeLesson(p, 'l1', 1, T0, 'UTC'))
+    let s = act(phone(), (p) => finishLesson(p, 'l1', 1, T0, 'UTC'))
     s = (await runSync(s, portFor(h), newId, T0)).state
     let fetched = 0
     const counting: SyncPort = { ...portFor(h), fetch: async (pair, rev) => { const r = await portFor(h).fetch(pair, rev); if (!r.notModified) fetched += 1; return r } }
     await runSync(s, counting, newId, T0)
     expect(fetched).toBe(0)
+  })
+
+  it('settings changed several times before a sync wait as ONE operation, based on the revision they started from', () => {
+    let s = phone()
+    s = act(s, (p) => setLevel(p, 'A2', T0))
+    s = act(s, (p) => setLevel(p, 'B1', T0))
+    const settings = s.outbox.filter((op) => op.op === 'settings')
+    expect(settings).toHaveLength(1)
+    expect(settings[0]).toMatchObject({ level: 'B1', basedOn: 0 })
   })
 })

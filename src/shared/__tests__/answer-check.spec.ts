@@ -75,9 +75,28 @@ describe('judgeText: German umlauts', () => {
   })
 })
 
+describe('judgeText: a German noun written without its capital', () => {
+  it('is right, with a note', () => {
+    expect(judgeText('haus', ['Haus'], de)).toEqual({ verdict: 'right-note', note: 'capital' })
+    expect(judgeText('Das haus', ['Das Haus'], de)).toEqual({ verdict: 'right-note', note: 'capital' })
+  })
+
+  it('is plain right when the capital is there, and the first word of a sentence is not a noun check', () => {
+    expect(judgeText('Haus', ['Haus'], de)).toEqual({ verdict: 'right', note: null })
+    expect(judgeText('das Haus', ['Das Haus'], de)).toEqual({ verdict: 'right', note: null })
+    expect(judgeText('ich sehe den Hund', ['Ich sehe den Hund'], de)).toEqual({ verdict: 'right', note: null })
+    expect(judgeText('Ich sehe den hund', ['Ich sehe den Hund'], de)).toEqual({ verdict: 'right-note', note: 'capital' })
+  })
+
+  it('leaves a missing umlaut note to the umlaut, and other languages alone', () => {
+    expect(judgeText('kuehlschrank', ['Kühlschrank'], de)).toEqual({ verdict: 'right-note', note: 'umlaut' })
+    expect(judgeText('casa', ['Casa'], it_)).toEqual({ verdict: 'right', note: null })
+  })
+})
+
 describe('judgeText: almost', () => {
   it('is one edit away on an answer of five letters or more', () => {
-    expect(judgeText('bibliotca', ['biblioteca'], it_).verdict).toBe('almost')
+    expect(judgeText('bibloteca', ['biblioteca'], it_).verdict).toBe('almost')
     expect(judgeText('Kuehlschrnk', ['Kühlschrank'], de).verdict).toBe('almost')
   })
 
@@ -88,6 +107,9 @@ describe('judgeText: almost', () => {
 
   it('is never almost when the edit changes an ending (another valid form)', () => {
     expect(judgeText('gatti', ['gatto'], it_).verdict).toBe('wrong')
+    // The last three letters of an Italian word are its ending: mangiamo / mangiano are two forms of one verb.
+    expect(judgeText('mangiano', ['mangiamo'], it_).verdict).toBe('wrong')
+    expect(judgeText('parliamo', ['parlino'], it_).verdict).toBe('wrong')
     expect(judgeText('Ich sehe den Hund', ['Ich sehe dem Hund'], de).verdict).toBe('wrong')
     expect(judgeText('mit dem Freunde', ['mit dem Freund'], de).verdict).toBe('wrong')
   })
@@ -99,7 +121,7 @@ describe('judgeText: almost', () => {
 
   it('is never almost when the typo is another form the exercise can show', () => {
     expect(judgeText('Kuehlschrnk', ['Kühlschrank'], { language: 'de', others: ['Kühlschrnk'] }).verdict).toBe('wrong')
-    expect(judgeText('bibliotca', ['biblioteca'], { language: 'it', others: ['bibliotca'] }).verdict).toBe('wrong')
+    expect(judgeText('bibloteca', ['biblioteca'], { language: 'it', others: ['bibloteca'] }).verdict).toBe('wrong')
   })
 })
 

@@ -122,8 +122,8 @@ export function skipGroup(session: Session, group: SkillGroup): Step {
 }
 
 export interface SessionSummary {
-  /** Right over (right + wrong) of the first attempts. Skipped and ungraded count for nothing; with nothing graded it is 1. */
-  readonly score: number
+  /** Right over (right + wrong) of the first attempts. Skipped and ungraded count for nothing; with nothing graded it is null, never a number. */
+  readonly score: number | null
   readonly right: number
   readonly wrong: number
   readonly skipped: number
@@ -136,5 +136,5 @@ export function summarise(session: Session): SessionSummary {
   const right = outcomes.filter((o) => o === 'right').length
   const wrong = outcomes.filter((o) => o === 'wrong').length
   const skipped = outcomes.filter((o) => o === 'skipped').length
-  return { score: right + wrong === 0 ? 1 : right / (right + wrong), right, wrong, skipped, first: session.first }
+  return { score: right + wrong === 0 ? null : right / (right + wrong), right, wrong, skipped, first: session.first }
 }

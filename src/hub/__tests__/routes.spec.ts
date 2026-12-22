@@ -1,9 +1,11 @@
 import { createServer, type Server } from 'node:http'
 import { afterEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
+import { NewerDocument } from '../progress-store.js'
 import { languageRoutes, type RouteDeps } from '../routes.js'
-import { ProgressSchema, completeLesson, emptyProgress } from '../../shared/progress.js'
+import { ProgressSchema, emptyProgress } from '../../shared/progress.js'
 import { ackOf, type ProgressOp } from '../../shared/progress-ops.js'
+import { finishLesson } from '../../shared/__tests__/fixtures.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
 const ACK = ackOf(emptyProgress('en-it', NOW), 0)
@@ -20,7 +22,7 @@ async function start(overrides: Partial<RouteDeps> = {}): Promise<{ url: string;
   const deps: RouteDeps = {
     content: { read: (path) => (path === 'modules/en-it-a1.json' ? MODULE_BYTES : path === 'catalog.json' ? Buffer.from('{"modules":[]}') : null) },
     store: {
-      get: async (userId) => (userId === 'u1' ? completeLesson(emptyProgress('en-it', NOW), 'l1', 1, NOW, 'UTC') : null),
+      get: async (userId) => (userId === 'u1' ? finishLesson(emptyProgress('en-it', NOW), 'l1', 1, NOW, 'UTC') : null),
       apply: async (userId, pair, ops) => {
         saved.push({ userId, pair, ops })
         return ACK
@@ -72,7 +74,7 @@ describe('progress routes', () => {
   it('reads the caller own progress, and null when there is none', async () => {
     const { url } = await start()
     const mine = ProgressAnswer.parse(await (await fetch(`${url}/progress?pair=en-it`, { headers: asUser('u1') })).json())
-    expect(mine.progress?.completed['l1']?.score).toBe(1)
+    expect(mine.progress?.completed['l1']?.best).toBe(1)
     const none = ProgressAnswer.parse(await (await fetch(`${url}/progress?pair=en-it`, { headers: asUser('u2') })).json())
     expect(none.progress).toBeNull()
   })
@@ -100,8 +102,8 @@ describe('progress routes', () => {
     const { url, saved } = await start()
     const post = (path: string, body: string): Promise<Response> => fetch(`${url}${path}`, { method: 'POST', headers: asUser('u1'), body })
     expect((await post('/progress?pair=en-it', '{"level":"Z9"}')).status).toBe(400)
-    expect((await post('/progress?pair=en-it', JSON.stringify({ ops: [{ op: 'settings', id: 'a', activities: [] }] }))).status).toBe(400)
-    expect((await post('/progress?pair=en-it', JSON.stringify({ ops: [{ op: 'settings', id: 'a', activities: ['cards', 'telepathy'] }] }))).status).toBe(200)
+    expect((await post('/progress?pair=en-it', JSON.stringify({ ops: [{ op: 'settings', id: 'a', basedOn: 0, activities: [] }] }))).status).toBe(400)
+    expect((await post('/progress?pair=en-it', JSON.stringify({ ops: [{ op: 'settings', id: 'a', basedOn: 0, activities: ['cards', 'telepathy'] }] }))).status).toBe(200)
     expect((await post('/progress?pair=zz-yy', JSON.stringify({ ops: [] }))).status).toBe(400)
     expect((await post('/progress', JSON.stringify({ ops: [] }))).status).toBe(400)
     expect(saved).toHaveLength(1)
@@ -142,6 +144,20 @@ describe('unknown routes', () => {
   it('answers 404', async () => {
     const { url } = await start()
     expect((await fetch(`${url}/nope`)).status).toBe(404)
+  })
+})
+
+describe('a newer document', () => {
+  it('is answered 409 newer-version on read and on write, a typed reason and not a failure', async () => {
+    const refuse = async (): Promise<never> => {
+      throw new NewerDocument()
+    }
+    const { url } = await start({ store: { get: refuse, apply: refuse } })
+    const read = await fetch(`${url}/progress?pair=en-it`, { headers: asUser('u1') })
+    expect(read.status).toBe(409)
+    expect(await read.json()).toEqual({ error: 'newer-version' })
+    const write = await fetch(`${url}/progress?pair=en-it`, { method: 'POST', headers: asUser('u1'), body: JSON.stringify({ ops: [] }) })
+    expect(write.status).toBe(409)
   })
 })
 

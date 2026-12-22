@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { EmptyState, KitScreenScroll, MenuRow, ScreenToolbar, SelectRow, Section, StatTile, useKitTheme } from '@dominevo/viewer-kit'
 import { LEVELS, type ContentModule, type Language, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
-import { addWords, completeLesson, currentStreak, dueCount, markExerciseDone, markExerciseSkipped, resumeIndex, setLevel, startRepeat, unitDone } from '../shared/progress.js'
+import { addWords, currentStreak, dueCount, exercisesDone, lessonFinished, lessonScoreOf, markExercise, runComplete, setLevel, startRepeat, unitDone } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
 import { ExercisePlayer } from './ExercisePlayer.js'
 import { wordsMetIn } from './model/review-words.js'
@@ -17,7 +17,7 @@ import { useAppT } from './use-t.js'
 type View_ =
   | { readonly kind: 'list' }
   | { readonly kind: 'lesson'; readonly lesson: Lesson; readonly doneIds: readonly string[] }
-  | { readonly kind: 'lesson-done'; readonly lesson: Lesson; readonly score: number }
+  | { readonly kind: 'lesson-done'; readonly lesson: Lesson }
   | { readonly kind: 'placement'; readonly test: PlacementTest }
   | { readonly kind: 'placement-done'; readonly level: Level }
 
@@ -36,6 +36,7 @@ export function LearnSection(): React.JSX.Element {
   usePushedScreen(view.kind !== 'list', () => setView({ kind: 'list' }))
 
   if (!practice.ready) return <EmptyState icon="book" title={t('common.loading')} />
+  if (practice.needsUpdate && progress === null) return <EmptyState icon="download" title={t('learn.updateTitle')} body={t('learn.updateBody')} />
   if (modules.length === 0 || pair === null || progress === null) {
     return <EmptyState icon="download" title={t('learn.emptyTitle')} body={t('learn.emptyBody')} />
   }
@@ -48,12 +49,12 @@ export function LearnSection(): React.JSX.Element {
   const startLesson = (lesson: Lesson): void => {
     const ids = lesson.exercises.map((e) => e.id)
     const record = progress.completed[lesson.id]
-    if (record !== undefined && resumeIndex(progress, lesson.id, ids) === null) {
-      update((p, now) => startRepeat(p, lesson.id, now))
+    if (runComplete(record, ids)) {
+      update((p, now) => startRepeat(p, lesson.id, ids, now))
       setView({ kind: 'lesson', lesson, doneIds: [] })
       return
     }
-    setView({ kind: 'lesson', lesson, doneIds: [...(record?.done ?? []), ...(record?.skipped ?? [])] })
+    setView({ kind: 'lesson', lesson, doneIds: ids.filter((id) => record?.outcomes[id] !== undefined) })
   }
 
   const startPlacement = (): void => {
@@ -101,30 +102,32 @@ export function LearnSection(): React.JSX.Element {
         doneIds={view.doneIds}
         onExit={() => setView({ kind: 'list' })}
         onSettled={(settled) => {
-          const ids = lesson.exercises.map((e) => e.id)
-          // A skipped exercise is stored apart and feeds nothing; only an exercise actually done brings its words to the review.
-          update((p, now) =>
-            settled.outcome === 'skipped'
-              ? markExerciseSkipped(p, lesson.id, settled.exercise.id, ids, now, deviceTimeZone())
-              : addWords(markExerciseDone(p, lesson.id, settled.exercise.id, ids, 0, now, deviceTimeZone()), wordsMetIn(settled.exercise, lesson.words), now),
-          )
-        }}
-        onFinish={(summary) => {
+          // The outcome of the first attempt is all that is stored; a skipped exercise feeds nothing, and
+          // only an exercise actually done brings its words to the review.
           update((p, now) => {
-            const done = completeLesson(p, lesson.id, summary.score, now, deviceTimeZone())
-            return setLevel(done, levelAfterProgress(done, mine, done.level ?? 'A1'), now)
+            const marked = markExercise(p, lesson.id, settled.exercise.id, settled.outcome, now, deviceTimeZone())
+            return settled.outcome === 'skipped' ? marked : addWords(marked, wordsMetIn(settled.exercise, lesson.words), now)
           })
-          setView({ kind: 'lesson-done', lesson, score: summary.score })
+        }}
+        onFinish={() => {
+          update((p, now) => setLevel(p, levelAfterProgress(p, mine, p.level ?? 'A1'), now))
+          setView({ kind: 'lesson-done', lesson })
         }}
       />
     )
+  }
+  const words = (lesson: Lesson): number => lesson.words.filter((w) => progress.cards[w.id] !== undefined).length
+  // The score is computed from the whole lesson, so a lesson done in two sittings is scored on all of it; nothing graded has none.
+  const lessonResult = (lesson: Lesson): string => {
+    const score = lessonScoreOf(progress, lesson.id, lesson.exercises.map((e) => e.id))
+    return score === null ? t('learn.lessonNoScore', { words: words(lesson) }) : t('learn.lessonScore', { score: percent(score), words: words(lesson) })
   }
   if (view.kind === 'lesson-done') {
     return (
       <EmptyState
         icon="check"
         title={t('learn.lessonDone', { title: view.lesson.title })}
-        body={t('learn.lessonScore', { score: percent(view.score), words: view.lesson.words.filter((w) => progress.cards[w.id] !== undefined).length })}
+        body={lessonResult(view.lesson)}
         action={{ label: t('common.continue'), onPress: () => setView({ kind: 'list' }) }}
       />
     )
@@ -139,6 +142,8 @@ export function LearnSection(): React.JSX.Element {
             <SelectRow label={t('learn.language')} options={pairs.map((p) => ({ value: p, label: pairLabel(p, t) }))} value={pair} onChange={practice.choosePair} last />
           </Section>
         ) : null}
+
+        {practice.needsUpdate ? <Note>{t('learn.updateBody')}</Note> : null}
 
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xl }}>
           {progress.level === null ? null : <LevelBadge label={progress.level} />}
@@ -173,15 +178,28 @@ export function LearnSection(): React.JSX.Element {
             return (
               <Section key={unit.id} title={`${module.level} · ${unit.title}`} titleValue={unitDone(unit, progress) ? t('learn.unitDone') : undefined}>
                 {unit.lessons.map((lesson) => {
-                  const best = progress.completed[lesson.id]
+                  const ids = lesson.exercises.map((e) => e.id)
+                  const finished = lessonFinished(progress, lesson.id, ids)
+                  const done = exercisesDone(progress, lesson.id, ids)
+                  const score = lessonScoreOf(progress, lesson.id, ids)
+                  // A lesson left half-way shows how far it got, not a check or 0%.
+                  const trailing = locked
+                    ? t('learn.locked', { level: module.level })
+                    : done > 0 && done < ids.length
+                      ? t('learn.lessonProgress', { n: done, total: ids.length })
+                      : !finished
+                        ? t(`skill.${lesson.skill}`)
+                        : score === null
+                          ? t('learn.noScore')
+                          : percent(score)
                   return (
                     <MenuRow
                       key={lesson.id}
                       label={lesson.title}
-                      icon={locked ? 'lock' : best === undefined ? 'book' : 'check'}
+                      icon={locked ? 'lock' : finished ? 'check' : 'book'}
                       disabled={locked}
                       onPress={() => startLesson(lesson)}
-                      trailing={<Text style={{ color: colors.foregroundMuted }}>{locked ? t('learn.locked', { level: module.level }) : best === undefined ? t(`skill.${lesson.skill}`) : percent(best.score)}</Text>}
+                      trailing={<Text style={{ color: colors.foregroundMuted }}>{trailing}</Text>}
                       testID={`lesson-${lesson.id}`}
                     />
                   )

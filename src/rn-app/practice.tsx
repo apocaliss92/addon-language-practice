@@ -2,10 +2,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { z } from 'zod'
 import { advanceJob, JOB_QUEUED, logger, useKitStorage, type JobState } from '@dominevo/viewer-kit'
 import { CatalogSchema, ContentModuleSchema, PlacementTestSchema, type Catalog, type CatalogModule, type ContentModule, type PlacementTest } from '../shared/content-schema.js'
-import { emptyProgress, setReminder, type Progress } from '../shared/progress.js'
-import { ProgressOpSchema, type ProgressOp } from '../shared/progress-ops.js'
-import { fingerprint, readProgress } from '../shared/progress-read.js'
-import { adoptRemote, applyLocalChange, runSync, type SyncPort, type SyncState } from '../shared/sync.js'
+import { loadState, serialiseState } from '../shared/local-state.js'
+import { setReminder, type Progress } from '../shared/progress.js'
+import type { ProgressOp } from '../shared/progress-ops.js'
+import { fingerprint } from '../shared/progress-read.js'
+import { AppNeedsUpdate, adoptRemote, applyLocalChange, runSync, type SyncPort, type SyncState } from '../shared/sync.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { useLanguageApi, type LanguageApi } from './api.js'
 import { activePair, parseStored } from './model/stored.js'
@@ -17,8 +18,11 @@ const KEY_PAIR = 'pair'
 const KEY_WIFI = 'wifi-only'
 const keyModule = (id: string): string => `module:${id}`
 const keyPlacement = (pair: string): string => `placement:${pair}`
-const keyProgress = (pair: string): string => `progress:${pair}`
-const keyOutbox = (pair: string): string => `outbox:${pair}`
+/** The progress and the queue of unsent operations, written as one value so a crash cannot separate them. */
+const keyState = (pair: string): string => `state:${pair}`
+/** The two keys of the previous version: read once, then removed. */
+const keyLegacyProgress = (pair: string): string => `progress:${pair}`
+const keyLegacyOutbox = (pair: string): string => `outbox:${pair}`
 /** The raw copy of a stored progress that could not be read whole, kept before anything is written over it. */
 const keyDamaged = (pair: string, raw: string): string => `progress-raw:${pair}:${fingerprint(raw)}`
 
@@ -39,6 +43,8 @@ export interface Practice {
   readonly progress: Progress | null
   /** The progress is saved on this phone but the hub has not confirmed it yet. */
   readonly syncPending: boolean
+  /** The hub or the phone holds a document written by a newer app: this one writes nothing over it and must be updated. */
+  readonly needsUpdate: boolean
   readonly wifiOnly: boolean
   readonly choosePair: (pair: string) => void
   readonly setWifiOnly: (value: boolean) => void
@@ -81,6 +87,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   const [wifiOnly, setWifiOnlyState] = useState(true)
   const [progress, setProgress] = useState<Progress | null>(null)
   const [syncPending, setSyncPending] = useState(false)
+  const [needsUpdate, setNeedsUpdate] = useState(false)
 
   const pairs = useMemo(() => [...new Set(modules.map((m) => `${m.from}-${m.to}`))], [modules])
   const pair = activePair(chosen, pairs)
@@ -150,8 +157,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     (next: SyncState): void => {
       stateRef.current = next
       setProgress(next.progress)
-      writeKey(keyProgress(next.progress.pair), JSON.stringify(next.progress))
-      writeKey(keyOutbox(next.progress.pair), JSON.stringify(next.outbox))
+      writeKey(keyState(next.progress.pair), serialiseState(next))
     },
     [writeKey],
   )
@@ -181,6 +187,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
         })
         const pending = result.error !== null || result.state.outbox.length > 0
         setSyncPending(pending)
+        if (result.error instanceof AppNeedsUpdate) setNeedsUpdate(true)
         if (result.error !== null) logger.warn('language-practice', 'progress kept on the phone; the hub did not take it', { error: messageOf(result.error) })
       } while (syncAgain.current)
     } finally {
@@ -196,33 +203,33 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     }
     let alive = true
     void (async () => {
-      const rawProgress = await store.current.getItem(keyProgress(pair))
-      let parsed: unknown = null
-      try {
-        parsed = rawProgress === null ? null : JSON.parse(rawProgress)
-      } catch {
-        parsed = null
-      }
-      const read = rawProgress === null ? null : readProgress(parsed, pair, new Date())
-      // Anything this build could not read whole is kept as it was, then the readable part carries on.
-      if (rawProgress !== null && (read === null || read.dropped.length > 0)) {
-        writeKey(keyDamaged(pair, rawProgress), rawProgress)
-        logger.warn('language-practice', 'part of the progress on the phone was unreadable; the raw copy is kept', {})
-      }
-      const rawOutbox = await store.current.getItem(keyOutbox(pair))
-      const queued: ProgressOp[] = []
-      try {
-        const list: unknown = rawOutbox === null ? [] : JSON.parse(rawOutbox)
-        for (const entry of Array.isArray(list) ? list : []) {
-          const op = ProgressOpSchema.safeParse(entry)
-          if (op.success) queued.push(op.data)
-        }
-      } catch {
-        // An unreadable queue is rebuilt by the next sync from what the hub lacks.
-      }
+      const loaded = loadState(
+        pair,
+        {
+          state: await store.current.getItem(keyState(pair)),
+          legacyProgress: await store.current.getItem(keyLegacyProgress(pair)),
+          legacyOutbox: await store.current.getItem(keyLegacyOutbox(pair)),
+        },
+        new Date(),
+        deviceTimeZone(),
+        newId,
+      )
       if (!alive) return
-      const local = read === null ? emptyProgress(pair, new Date()) : read.progress
-      commit({ progress: local, outbox: queued })
+      // Anything this build could not read whole, or is about to rewrite in a new shape, is kept as it was.
+      if (loaded.keepRaw !== null) {
+        writeKey(keyDamaged(pair, loaded.keepRaw), loaded.keepRaw)
+        logger.warn('language-practice', 'the progress on the phone was not in this build\'s shape; the raw copy is kept', {})
+      }
+      setNeedsUpdate(loaded.newerVersion)
+      // A document from a newer app is not ours to rewrite: it stays on the phone exactly as it is.
+      if (loaded.newerVersion) {
+        stateRef.current = null
+        setProgress(null)
+        return
+      }
+      commit(loaded.state)
+      void store.current.removeItem(keyLegacyProgress(pair))
+      void store.current.removeItem(keyLegacyOutbox(pair))
       await sync()
       const current = stateRef.current
       const zone = deviceTimeZone()
@@ -325,8 +332,8 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   }, [api, pair, writeKey])
 
   const value = useMemo<Practice>(
-    () => ({ ready, api, catalog, catalogError, modules, jobs, pair, pairs, progress, syncPending, wifiOnly, choosePair, setWifiOnly, refreshCatalog, download, remove, update, loadPlacement }),
-    [ready, api, catalog, catalogError, modules, jobs, pair, pairs, progress, syncPending, wifiOnly, choosePair, setWifiOnly, refreshCatalog, download, remove, update, loadPlacement],
+    () => ({ ready, api, catalog, catalogError, modules, jobs, pair, pairs, progress, syncPending, needsUpdate, wifiOnly, choosePair, setWifiOnly, refreshCatalog, download, remove, update, loadPlacement }),
+    [ready, api, catalog, catalogError, modules, jobs, pair, pairs, progress, syncPending, needsUpdate, wifiOnly, choosePair, setWifiOnly, refreshCatalog, download, remove, update, loadPlacement],
   )
   return <PracticeContext.Provider value={value}>{children}</PracticeContext.Provider>
 }

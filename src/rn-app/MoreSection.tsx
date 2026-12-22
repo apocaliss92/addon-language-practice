@@ -15,7 +15,7 @@ type Extra =
   | { readonly kind: 'busy' }
   | { readonly kind: 'refused'; readonly reason: 'no-model' | 'failed' | 'unreadable' | 'empty' }
   | { readonly kind: 'play'; readonly exercises: readonly Exercise[] }
-  | { readonly kind: 'done'; readonly score: number }
+  | { readonly kind: 'done'; readonly score: number | null }
 
 const isLanguage = (value: string): value is Language => value === 'it' || value === 'en' || value === 'de'
 
@@ -57,7 +57,7 @@ export function MoreSection(): React.JSX.Element {
     )
   }
   if (extra.kind === 'done') {
-    return <EmptyState icon="check" title={t('more.extraDone')} body={t('more.extraScore', { score: percent(extra.score) })} action={{ label: t('common.continue'), onPress: () => setExtra({ kind: 'idle' }) }} />
+    return <EmptyState icon="check" title={t('more.extraDone')} body={extra.score === null ? t('more.extraNoScore') : t('more.extraScore', { score: percent(extra.score) })} action={{ label: t('common.continue'), onPress: () => setExtra({ kind: 'idle' }) }} />
   }
 
   const reason = !ready ? t('more.extraNeedsLevel') : extra.kind === 'refused' ? t(`more.refused.${extra.reason}`) : null

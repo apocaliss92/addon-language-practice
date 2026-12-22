@@ -7,6 +7,7 @@
  */
 import { z } from 'zod'
 import { LevelSchema } from './content-schema.js'
+import { dayKey } from './time-zone.js'
 import {
   ActivitiesSchema,
   DaySchema,
@@ -40,6 +41,8 @@ export const ProgressOpSchema = z.discriminatedUnion('op', [
   z.object({
     op: z.literal('settings'),
     id: OpIdSchema,
+    /** The `settingsRev` the author held when it made the change: an op older than the hub's revision is a replay and changes nothing. */
+    basedOn: z.number().int().min(0),
     level: LevelSchema.nullable().optional(),
     reminder: ReminderSchema.optional(),
     reviewMinutes: ReviewMinutesSchema.optional(),
@@ -115,32 +118,74 @@ export interface Applied {
   readonly progress: Progress
   /** The ids remembered after this batch, oldest first. */
   readonly appliedIds: readonly string[]
-  /** How many operations were new. */
+  /** How many operations changed something. */
   readonly applied: number
+}
+
+/** The latest local day any time zone can be in (UTC+14): a day after it is the future whatever the author's zone. */
+export const MAX_ZONE_AHEAD_MS = 14 * 3_600_000
+
+/**
+ * A client's times are never trusted past the hub's own clock. A card reviewed "in the future" is
+ * treated as reviewed now with its interval kept; a practised day later than the day it already is
+ * somewhere on Earth is dropped. A day that is "tomorrow" only because the learner's zone is ahead of
+ * UTC (up to UTC+14) is accepted: it is today for them.
+ */
+export function clampOp(op: ProgressOp, now: Date): ProgressOp | null {
+  const latestDay = dayKey(new Date(now.getTime() + MAX_ZONE_AHEAD_MS), 'UTC')
+  switch (op.op) {
+    case 'cards': {
+      const cards: Record<string, StoredCard> = {}
+      for (const [id, card] of Object.entries(op.cards)) {
+        const reviewed = card.lastReview === null ? null : Date.parse(card.lastReview)
+        const due = Date.parse(card.due)
+        if (reviewed !== null && reviewed > now.getTime()) {
+          cards[id] = { ...card, lastReview: now.toISOString(), due: new Date(now.getTime() + Math.max(0, due - reviewed)).toISOString() }
+        } else if (reviewed === null && due > now.getTime()) {
+          cards[id] = { ...card, due: now.toISOString() }
+        } else {
+          cards[id] = card
+        }
+      }
+      return { ...op, cards }
+    }
+    case 'days': {
+      const days = op.days.filter((day) => day <= latestDay)
+      return days.length === 0 ? null : { ...op, days }
+    }
+    case 'daily':
+      return op.day > latestDay ? null : op
+    case 'lesson':
+      return op.record.at > now.toISOString() ? { ...op, record: { ...op.record, at: now.toISOString() } } : op
+    case 'settings':
+      return op
+  }
 }
 
 /**
  * Applies a batch. An operation whose id is already in `appliedIds` is skipped, so a retry changes
- * nothing. The document revision moves once per batch that applied anything.
+ * nothing; a settings operation based on an older revision than the hub's at the start of the batch is a
+ * replay (its id fell out of the remembered window) and is skipped too. The document revision moves once
+ * per batch that changed anything.
  */
 export function applyOps(progress: Progress, ops: readonly ProgressOp[], appliedIds: readonly string[], now: Date): Applied {
   const seen = new Set(appliedIds)
   let next = progress
   let applied = 0
   const remembered = [...appliedIds]
-  for (const op of ops) {
-    if (seen.has(op.id)) continue
-    seen.add(op.id)
-    remembered.push(op.id)
+  for (const incoming of ops) {
+    if (seen.has(incoming.id)) continue
+    seen.add(incoming.id)
+    remembered.push(incoming.id)
+    if (incoming.op === 'settings' && incoming.basedOn < progress.settingsRev) continue
+    const op = clampOp(incoming, now)
+    if (op === null) continue
     next = applyOne(next, op)
     applied += 1
   }
-  if (applied === 0) return { progress, appliedIds, applied: 0 }
-  return {
-    progress: { ...next, rev: next.rev + 1, updatedAt: now.toISOString() },
-    appliedIds: remembered.slice(-APPLIED_IDS_KEPT),
-    applied,
-  }
+  const kept = remembered.slice(-APPLIED_IDS_KEPT)
+  if (applied === 0) return { progress, appliedIds: kept, applied: 0 }
+  return { progress: { ...next, rev: next.rev + 1, updatedAt: now.toISOString() }, appliedIds: kept, applied }
 }
 
 function chunks<T>(items: readonly T[], size: number): T[][] {
@@ -175,6 +220,7 @@ export function diffOps(before: Progress, after: Progress, newId: () => string):
     ops.push({
       op: 'settings',
       id: newId(),
+      basedOn: after.settingsRev,
       ...(level ? { level: after.level } : {}),
       ...(reminder ? { reminder: after.reminder } : {}),
       ...(reviewMinutes ? { reviewMinutes: after.reviewMinutes } : {}),

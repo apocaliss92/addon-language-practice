@@ -68,6 +68,17 @@ function appliedIdsOf(state: unknown): readonly string[] {
   return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : []
 }
 
+/** The stored document was written by a newer version of the app: nothing here may read it as ours, or write over it. */
+export class NewerDocument extends Error {
+  constructor() {
+    super('newer-version')
+  }
+}
+
+function isNewer(read: ReturnType<typeof readProgress>): boolean {
+  return read !== null && read.dropped.some((d) => d.part === 'newer-version')
+}
+
 export class ProgressStore {
   /** One write at a time per (user, pair): the row is read, changed and written back. */
   private readonly queues = new Map<string, Promise<unknown>>()
@@ -120,7 +131,9 @@ export class ProgressStore {
   async get(userId: string, pair: string): Promise<Progress | null> {
     const row = await this.row(userId, pair)
     if (row === undefined) return null
-    return readProgress(row['state'], pair, this.now())?.progress ?? null
+    const read = readProgress(row['state'], pair, this.now())
+    if (isNewer(read)) throw new NewerDocument()
+    return read?.progress ?? null
   }
 
   private serial<T>(key: string, work: () => Promise<T>): Promise<T> {
@@ -138,12 +151,14 @@ export class ProgressStore {
     return this.serial(`${userId}\u0000${pair}`, async () => {
       const row = await this.row(userId, pair)
       const read = row === undefined ? null : readProgress(row['state'], pair, this.now())
-      if (row !== undefined && (read === null || read.dropped.length > 0)) {
+      if (isNewer(read)) throw new NewerDocument()
+      // A v1 row is rewritten as v2 by this write: its raw copy is kept once, like any row the read had to repair.
+      if (row !== undefined && (read === null || read.dropped.length > 0 || read.migratedFrom !== null)) {
         const raw = row['state']
         await this.door.upsert(DAMAGED_COLLECTION, ['userId', 'pair', 'fingerprint'], [
           { userId, pair, fingerprint: fingerprint(raw), raw, savedAt: this.now().toISOString() },
         ])
-        this.onDamaged(userId, pair, read === null ? 'unreadable' : read.dropped.map((d) => `${d.part} (${d.count})`).join(', '))
+        this.onDamaged(userId, pair, read === null ? 'unreadable' : read.dropped.length === 0 ? `migrated from v${read.migratedFrom}` : read.dropped.map((d) => `${d.part} (${d.count})`).join(', '))
       }
       const base = read?.progress ?? emptyProgress(pair, this.now())
       const result = applyOps(base, ops, row === undefined ? [] : appliedIdsOf(row['state']), this.now())

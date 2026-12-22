@@ -30,7 +30,7 @@ describe('readProgress', () => {
     const p = read?.progress
     expect(ProgressSchema.safeParse(p).success).toBe(true)
     expect(p?.level).toBe('A2')
-    expect(p?.completed['l1']).toMatchObject({ score: 0.9, finished: true, run: 0, done: [] })
+    expect(p?.completed['l1']).toMatchObject({ best: 0.9, finished: true, run: 0, outcomes: {} })
     expect(p?.cards['w1']?.reps).toBe(1)
     expect(p?.days).toEqual(['2026-03-08', '2026-03-09', '2026-03-10'])
     expect(p?.reminder).toMatchObject({ enabled: true, locale: 'it', timeZone: 'Etc/GMT-2' })
@@ -46,7 +46,7 @@ describe('readProgress', () => {
     }
     const read = readProgress(damaged, 'en-it', NOW)
     expect(Object.keys(read?.progress.cards ?? {})).toEqual(['w1'])
-    expect(read?.progress.completed['l1']?.score).toBe(0.9)
+    expect(read?.progress.completed['l1']?.best).toBe(0.9)
     expect(read?.progress.reminder.enabled).toBe(false)
     expect(read?.dropped).toEqual(expect.arrayContaining([{ part: 'cards', count: 1 }, { part: 'reminder', count: 1 }]))
   })
@@ -60,6 +60,16 @@ describe('readProgress', () => {
     const read = readProgress({ ...emptyProgress('en-it', NOW), activities: ['cards', 'telepathy'] }, 'en-it', NOW)
     expect(read?.progress.activities).toEqual(['cards'])
     expect(read?.dropped).toEqual([])
+  })
+
+  it('the retired lesson activity is dropped silently; a set of only that means every activity', () => {
+    expect((ACTIVITIES as readonly string[]).includes('lesson')).toBe(false)
+    const mixed = readProgress({ ...emptyProgress('en-it', NOW), activities: ['cards', 'lesson'] }, 'en-it', NOW)
+    expect(mixed?.progress.activities).toEqual(['cards'])
+    expect(mixed?.dropped).toEqual([])
+    const alone = readProgress({ ...emptyProgress('en-it', NOW), activities: ['lesson'] }, 'en-it', NOW)
+    expect(alone?.progress.activities).toEqual(ACTIVITIES)
+    expect(alone?.dropped).toEqual([])
   })
 
   it('nothing to read: not an object, or no usable pair', () => {
