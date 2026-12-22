@@ -1,6 +1,6 @@
 import { LEVELS, type Language, type LessonItem, type LevelContent, type Level } from '../../shared/content-schema.js'
 import { recogniseCard } from '../../shared/id-maps.js'
-import { genderBadge, profileOf } from '../../shared/languages/index.js'
+import { profileOf, shownTerm } from '../../shared/languages/index.js'
 import { unitDone, type Progress } from '../../shared/progress.js'
 
 /**
@@ -35,8 +35,7 @@ export function cardIndex(levels: readonly LevelContent[]): ReadonlyMap<string, 
   return cards
 }
 
-/** The word as it is written on a card: a noun with its article, the gender being part of the word. */
+/** The word as it is written on a card: a noun with its article (`der Hund`, `l'acqua`), from the language's rule or the noun's own. */
 export function termShown(item: LessonItem, language: Language): string {
-  const badge = item.kind === 'word' && item.pos === 'noun' ? genderBadge(profileOf(language), item.gender) : null
-  return badge === null || badge.article === null ? item.term : `${badge.article} ${item.term}`
+  return shownTerm(profileOf(language), item)
 }

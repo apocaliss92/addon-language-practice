@@ -6,10 +6,11 @@ import { judgeText, normalizeAnswer } from '../../shared/answer-check.js'
 import { rulesOf } from '../../shared/answer-rules.js'
 import type { ActivityId, Language } from '../../shared/content/common.js'
 import { BLANK, typedAnswers, type Exercise } from '../../shared/content/exercise.js'
-import { isNoun, type Item } from '../../shared/content/item.js'
+import { gendersOf, isNoun, type Item } from '../../shared/content/item.js'
+import { lessonShapeProblems } from '../../shared/content/lesson.js'
 import { profileOf } from '../../shared/languages/index.js'
-import { error, type Finding } from '../findings.js'
-import { exercisesOf, itemsOf, type ExerciseRef, type PairModel } from '../model.js'
+import { error, warning, type Finding } from '../findings.js'
+import { exercisesOf, itemsOf, lessonsOf, type ExerciseRef, type PairModel } from '../model.js'
 import { NEAR_DUPLICATE, similarPairs } from './similarity.js'
 
 const accepted = (verdict: string): boolean => verdict === 'right' || verdict === 'right-note'
@@ -30,10 +31,32 @@ const ACTIVITIES_OF: Readonly<Record<Exercise['type'], readonly ActivityId[]>> =
   reading: ['reading'],
 }
 
-/** Whole-word containment of `needle` in `haystack`, accents and case ignored. */
-const contains = (haystack: string, needle: string): boolean => {
-  const n = normalizeAnswer(needle)
-  return n !== '' && ` ${normalizeAnswer(haystack)} `.includes(` ${n} `)
+/** The words of a text as written: case folded, accents KEPT (è is not e), punctuation dropped. */
+const wordsOf = (text: string): readonly string[] => text.normalize('NFC').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
+
+/** Whether `needle` occurs in `haystack` as a run of whole words, the same forms and the same accents. */
+function shownIn(haystack: string, needle: string): boolean {
+  const n = wordsOf(needle)
+  if (n.length === 0) return false
+  // every blank splits the prompt, so words on either side of it are never read as neighbours
+  return haystack.split(BLANK).some((part) => ` ${wordsOf(part).join(' ')} `.includes(` ${n.join(' ')} `))
+}
+
+/**
+ * The answer written in its own prompt. Only a whole answer SENTENCE (two words or more) shown in the prompt
+ * gives the exercise away, so that is an error; one word that happens to occur elsewhere in the prompt
+ * ("... und du hast auch ___ Hund" for `einen`) is a warning. Forms are compared exactly: `e` is not `è`.
+ */
+function answerInPrompt(ref: ExerciseRef, prompt: string, texts: readonly string[]): Finding[] {
+  const { exercise, file } = ref
+  const findings: Finding[] = []
+  for (const text of new Set(texts)) {
+    if (!shownIn(prompt, text)) continue
+    const sentence = wordsOf(text).length >= 2
+    const make = sentence ? error : warning
+    findings.push(make('answer-in-prompt', file, `the answer "${text}" is written in the prompt${sentence ? '' : ' (one word; check that the prompt does not give it away)'}`, [exercise.id]))
+  }
+  return findings
 }
 
 function checkChoiceLike(ref: ExerciseRef, prompt: string, options: readonly string[], answer: number, language: Language): Finding[] {
@@ -45,7 +68,7 @@ function checkChoiceLike(ref: ExerciseRef, prompt: string, options: readonly str
       findings.push(error('distractor-accepted', file, `option "${option}" is accepted as the answer "${right}"`, [exercise.id]))
     }
   })
-  if (contains(prompt, right)) findings.push(error('answer-in-prompt', file, `the answer "${right}" is written in the prompt`, [exercise.id]))
+  findings.push(...answerInPrompt(ref, prompt, [right]))
   return findings
 }
 
@@ -77,15 +100,20 @@ function checkFull(ref: ExerciseRef, prompt: string, answers: readonly string[],
   } else if (!answers.some((a) => fold(a) === fold(full))) {
     findings.push(error('full-mismatch', file, `"${full}" is not one of the accepted answers`, [exercise.id]))
   }
-  for (const answer of answers) {
-    if (contains(prompt.replace(BLANK, ' '), answer)) findings.push(error('answer-in-prompt', file, `the answer "${answer}" is written in the prompt`, [exercise.id]))
-  }
+  findings.push(...answerInPrompt(ref, withoutHint(prompt), [...answers, full]))
   return findings
 }
 
+/** Orders are compared as tile sequences, the way the player compares them: tile by tile, case and accents ignored. */
 function checkReorder(ref: ExerciseRef, exercise: Extract<Exercise, { type: 'reorder' }>): Finding[] {
-  const orders = [exercise.answer.join(' '), ...(exercise.orders ?? [])].map(normalizeAnswer)
+  const orders = [exercise.answer, ...(exercise.orders ?? [])].map((tiles) => JSON.stringify(tiles.map(normalizeAnswer)))
   return new Set(orders).size === orders.length ? [] : [error('reorder-order', ref.file, 'a listed order repeats another', [exercise.id])]
+}
+
+/** What is spoken is one of the answers: a dictation whose audio the learner could not write is broken. */
+function checkDictation(ref: ExerciseRef, exercise: Extract<Exercise, { type: 'dictation' }>, language: Language): Finding[] {
+  const verdict = judgeText(exercise.spoken, exercise.answers, rulesOf(exercise, language)).verdict
+  return verdict === 'right' ? [] : [error('dictation-spoken', ref.file, `what is spoken ("${exercise.spoken}") is not among the accepted answers`, [exercise.id])]
 }
 
 /** The index of the right option of an exercise that has one, for the position spread. */
@@ -101,12 +129,18 @@ function checkOne(ref: ExerciseRef, model: PairModel, items: ReadonlyMap<string,
 
   for (const id of exercise.items) {
     const found = items.get(id)
-    if (found === undefined) findings.push(error('exercise-item', file, `exercise ${exercise.id} tests ${id}, which does not exist`, [exercise.id, id]))
+    if (found === undefined) {
+      // a unit that failed its schema takes its items with it: that error is already reported once
+      if (!model.incomplete) findings.push(error('exercise-item', file, `exercise ${exercise.id} tests ${id}, which does not exist`, [exercise.id, id]))
+    }
     else if (ref.order !== null && found.order > ref.order) findings.push(error('exercise-item-late', file, `exercise ${exercise.id} tests ${id}, which a later lesson introduces`, [exercise.id, id]))
   }
   if (ref.order !== null && exercise.items.length === 0) findings.push(error('exercise-no-items', file, `exercise ${exercise.id} names no item it tests`, [exercise.id]))
   if (!ACTIVITIES_OF[exercise.type].includes(exercise.activity)) findings.push(error('activity-type', file, `a ${exercise.type} exercise cannot be the ${exercise.activity} activity`, [exercise.id]))
 
+  if (exercise.strictAccents === true && profileOf(to).transliterates) {
+    findings.push(warning('strict-accents-no-effect', file, `strictAccents has no effect in ${to}: it writes ä ö ü ß as ae oe ue ss, so an accent can never be the point`, [exercise.id]))
+  }
   const answers = typedAnswers(exercise)
   if (answers !== null) findings.push(...checkTyped(ref, answers, to))
   switch (exercise.type) {
@@ -124,6 +158,9 @@ function checkOne(ref: ExerciseRef, model: PairModel, items: ReadonlyMap<string,
       else if (profileOf(known).fold(right) !== profileOf(known).fold(idiom.meaning)) findings.push(error('idiom-meaning-item', file, `the right option "${right}" is not the meaning of ${idiom.id}`, [exercise.id, idiom.id]))
       break
     }
+    case 'dictation':
+      findings.push(...checkDictation(ref, exercise, to))
+      break
     case 'fill':
     case 'idiom-complete':
     case 'translate':
@@ -138,7 +175,14 @@ function checkOne(ref: ExerciseRef, model: PairModel, items: ReadonlyMap<string,
       if (profile.genders.length === 0) findings.push(error('gender-exercise', file, `${to} has no genders to ask for`, [exercise.id]))
       else if (!profile.genders.some((g) => g.gender === exercise.answer)) findings.push(error('gender-exercise', file, `${exercise.answer} is not a gender of ${to}`, [exercise.id]))
       if (noun === undefined) findings.push(error('gender-exercise', file, `the noun "${exercise.noun}" is not among the items of ${exercise.id}`, [exercise.id]))
-      else if (isNoun(noun) && noun.gender !== exercise.answer) findings.push(error('gender-exercise', file, `${noun.id} is ${noun.gender ?? 'unmarked'}, not ${exercise.answer}`, [exercise.id, noun.id]))
+      else if (isNoun(noun)) {
+        const given = [exercise.answer, exercise.alsoAnswer].filter((g) => g !== undefined).toSorted()
+        const right = gendersOf(noun).toSorted()
+        if (noun.pluralOnly === true) findings.push(error('gender-exercise', file, `${noun.id} exists only in the plural: it has no gender to ask for`, [exercise.id, noun.id]))
+        else if (right.length === 0 || given.join() !== right.join()) {
+          findings.push(error('gender-exercise', file, `${noun.id} is ${right.join(' and ') || 'unmarked'}; the exercise accepts ${given.join(' and ')} (every accepted gender of the noun, and only those)`, [exercise.id, noun.id]))
+        }
+      }
       break
     }
     default:
@@ -175,6 +219,9 @@ export function checkExercises(model: PairModel): Finding[] {
   const items = new Map(itemsOf(model).map((r) => [r.item.id, { item: r.item, order: r.order }]))
   const refs = exercisesOf(model)
   const findings = refs.flatMap((ref) => checkOne(ref, model, items))
+  for (const ref of lessonsOf(model)) {
+    for (const problem of lessonShapeProblems(ref.lesson)) findings.push(error('lesson-shape', ref.file, `lesson ${ref.lesson.id}: ${problem}`, [ref.lesson.id]))
+  }
   findings.push(...checkPositions(refs))
 
   const seen = new Map<string, string>()

@@ -31,6 +31,11 @@ export function isActivity(value: string): value is ActivityId {
   return ACTIVITIES.some((id) => id === value)
 }
 
+/** The cases a word can govern. Which of them a language has is declared by its profile (`shared/languages`). */
+export const CASES = ['nominative', 'accusative', 'dative', 'genitive'] as const
+export const CaseSchema = z.enum(CASES)
+export type Case = z.infer<typeof CaseSchema>
+
 export const REGISTERS = ['neutral', 'colloquial', 'formal', 'regional'] as const
 export const RegisterSchema = z.enum(REGISTERS)
 
@@ -60,5 +65,5 @@ export function splitPair(pair: string): { readonly from: Language; readonly to:
 export const levelIndex = (level: Level): number => LEVELS.indexOf(level)
 
 /** A sentence with its translation into the known language. */
-export const ExampleSchema = z.object({ text, translation: text })
+export const ExampleSchema = z.strictObject({ text, translation: text })
 export type Example = z.infer<typeof ExampleSchema>

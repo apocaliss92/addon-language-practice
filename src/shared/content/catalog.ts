@@ -15,7 +15,7 @@ export const CatalogUnitSchema = FileStampSchema.extend({
 })
 export type CatalogUnit = z.infer<typeof CatalogUnitSchema>
 
-export const CatalogLevelSchema = z.object({
+export const CatalogLevelSchema = z.strictObject({
   pair: PairIdSchema,
   from: LanguageSchema,
   to: LanguageSchema,
@@ -29,7 +29,7 @@ export const CatalogLevelSchema = z.object({
 })
 export type CatalogLevel = z.infer<typeof CatalogLevelSchema>
 
-export const CatalogSchema = z.object({
+export const CatalogSchema = z.strictObject({
   schemaVersion: z.literal(CONTENT_SCHEMA_VERSION),
   generatedAt: z.string(),
   levels: z.array(CatalogLevelSchema),
@@ -38,15 +38,21 @@ export const CatalogSchema = z.object({
 export type Catalog = z.infer<typeof CatalogSchema>
 
 /** The ids of a pair ever published, so a rename or a removal cannot go unnoticed. Written only by `npm run content:lock`. */
-export const IdsLockSchema = z.object({
+export const IdsLockSchema = z.strictObject({
   schemaVersion: z.literal(CONTENT_SCHEMA_VERSION),
   pair: PairIdSchema,
   /** Item id to its lemma: an id never changes its lemma. */
-  items: z.record(ContentIdSchema, z.object({ term: text })),
+  items: z.record(ContentIdSchema, z.strictObject({ term: text })),
   lessons: z.array(ContentIdSchema),
   exercises: z.array(ContentIdSchema),
   /** Ids that were published and have been taken away on purpose, with the reason. They are never reused. */
-  removed: z.array(z.object({ id: ContentIdSchema, reason: text })),
+  removed: z.array(z.strictObject({ id: ContentIdSchema, reason: text })),
+  /**
+   * Item ids whose lemma was respelled: the old id was published, the new one carries the corrected lemma,
+   * and the learner's progress moves from one to the other (through `renames` of the id map). The old id is
+   * never reused.
+   */
+  renamed: z.array(z.strictObject({ from: ContentIdSchema, to: ContentIdSchema })).default([]),
 })
 export type IdsLock = z.infer<typeof IdsLockSchema>
 
@@ -54,13 +60,15 @@ export type IdsLock = z.infer<typeof IdsLockSchema>
  * Progress written against the ids of the previous content version, moved once to the new ids. A target
  * of `null` means the thing has no counterpart any more (its record is dropped).
  */
-export const IdMapSchema = z.object({
+export const IdMapSchema = z.strictObject({
   schemaVersion: z.literal(CONTENT_SCHEMA_VERSION),
   pair: PairIdSchema,
   /** Old word id to the new item id; its card becomes `<item>:recognise`. */
   words: z.record(z.string(), ContentIdSchema.nullable()),
   lessons: z.record(z.string(), ContentIdSchema.nullable()),
   exercises: z.record(z.string(), ContentIdSchema.nullable()),
+  /** Item id to its respelled id (written by `content:lock --rename`): every card of the item, whatever its facet, moves. */
+  renames: z.record(ContentIdSchema, ContentIdSchema).optional(),
 })
 export type IdMap = z.infer<typeof IdMapSchema>
 

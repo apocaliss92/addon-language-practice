@@ -1,30 +1,39 @@
 /**
  * Writes `content/<pair>/ids.lock.json`: the one command that changes the lock. The build only reads it.
+ * Arguments are named, in any order (`src/content-build/lock-args.ts`):
  *
- *   npm run content:lock -- en-it                               add the new ids
- *   npm run content:lock -- en-it --remove bank-geld=merged     take a published id away, with the reason
+ *   npm run content:lock -- --pair it-de --first                    the first lock of a pair that has none
+ *   npm run content:lock -- --pair en-it                            add the new ids
+ *   npm run content:lock -- --pair en-it --remove bank-geld=merged  take a published id away, with the reason
+ *   npm run content:lock -- --pair en-it --rename gesundhiet=gesundheit   a lemma respelled: progress follows
  */
-import { writeFileSync } from 'node:fs'
+import { existsSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { readTree } from '../src/content-build/read-tree.js'
 import { modelOf } from '../src/content-build/model.js'
-import { updateLock } from '../src/content-build/lock.js'
-import { IdsLockSchema } from '../src/shared/content/catalog.js'
+import { updateLock, withRenames } from '../src/content-build/lock.js'
+import { LOCK_USAGE, parseLockArgs } from '../src/content-build/lock-args.js'
+import { IdMapSchema, IdsLockSchema } from '../src/shared/content/catalog.js'
 import { describeFinding, type Finding } from '../src/content-build/findings.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const args = process.argv.slice(2)
-const pair = args.find((a) => !a.startsWith('--'))
-const removals: Record<string, string> = {}
-args.forEach((a, i) => {
-  if (a !== '--remove') return
-  const [id, ...reason] = (args[i + 1] ?? '').split('=')
-  if (id !== undefined && id !== '' && reason.length > 0) removals[id] = reason.join('=')
-})
-const tree = readTree(join(ROOT, 'content')).pairs.find((p) => p.pair === pair)
-if (pair === undefined || tree === undefined) {
-  console.error('usage: npm run content:lock -- <pair> [--remove <id>=<reason>]')
+const args = parseLockArgs(process.argv.slice(2))
+const tree = readTree(join(ROOT, 'content')).pairs.find((p) => p.pair === args.pair)
+if (args.errors.length > 0 || args.pair === null || tree === undefined) {
+  for (const e of args.errors) console.error(e)
+  if (args.pair !== null && tree === undefined) console.error(`no content for ${args.pair}`)
+  console.error(LOCK_USAGE)
+  process.exit(1)
+}
+const pair = args.pair
+const lockFile = join(ROOT, 'content', pair, 'ids.lock.json')
+if (!existsSync(lockFile) && !args.first) {
+  console.error(`${pair} has no lock yet. Create the first one with: npm run content:lock -- --pair ${pair} --first`)
+  process.exit(1)
+}
+if (existsSync(lockFile) && args.first) {
+  console.error(`${pair} already has a lock; leave out --first`)
   process.exit(1)
 }
 const parseIssues: Finding[] = []
@@ -33,12 +42,14 @@ if (model === null || parseIssues.length > 0) {
   for (const f of parseIssues) console.error(describeFinding(f))
   process.exit(1)
 }
-const previous = model.lock?.lock ?? null
-const { lock, problems } = updateLock(model, previous, removals)
+const { lock, problems } = updateLock(model, model.lock?.lock ?? null, { removals: args.removals, renames: args.renames })
 if (problems.length > 0) {
   for (const p of problems) console.error(p)
   process.exit(1)
 }
-const file = join(ROOT, 'content', pair, 'ids.lock.json')
-writeFileSync(file, `${JSON.stringify(IdsLockSchema.parse(lock), null, 2)}\n`)
-console.log(`${pair}: ${Object.keys(lock.items).length} items, ${lock.lessons.length} lessons, ${lock.exercises.length} exercises, ${lock.removed.length} removed -> ${file}`)
+writeFileSync(lockFile, `${JSON.stringify(IdsLockSchema.parse(lock), null, 2)}\n`)
+if (Object.keys(args.renames).length > 0) {
+  const map = withRenames(model.idMap?.map ?? null, pair, args.renames)
+  writeFileSync(join(ROOT, 'content', pair, 'id-map.json'), `${JSON.stringify(IdMapSchema.parse(map), null, 2)}\n`)
+}
+console.log(`${pair}: ${Object.keys(lock.items).length} items, ${lock.lessons.length} lessons, ${lock.exercises.length} exercises, ${lock.removed.length} removed, ${lock.renamed.length} renamed -> ${lockFile}`)

@@ -5,7 +5,7 @@
  */
 
 import type { Language } from './content/common.js'
-import { profileOf, stripAccents } from './languages/index.js'
+import { dropApostrophes, profileOf, stripAccents } from './languages/index.js'
 
 /** Lower-case, accents removed, every non-letter/digit run turned into one space. */
 export const normalizeAnswer = stripAccents
@@ -24,7 +24,7 @@ export interface TextRules {
   readonly language: Language
   /** An exercise whose point is an accent (e / è): a missing or wrong accent is wrong. */
   readonly strictAccents?: boolean
-  /** Spellings that fold to an accepted answer but are another word (Masse for Maße): wrong. */
+  /** Spellings that fold to an accepted answer but are another word (Masse for Maße, sie for Sie): wrong, capitals included. */
   readonly distinct?: readonly string[]
   /** Other valid forms the exercise can show; a typo that lands on one is wrong, never "almost". */
   readonly others?: readonly string[]
@@ -104,11 +104,25 @@ function isTypo(language: Language, given: string, target: string): boolean {
  * (never a missing umlaut: schon is not schön). `almost` is a single typo, five letters or more, that
  * does not touch an ending or an article. Everything else is `wrong`.
  */
-export function judgeText(input: string, accepted: readonly string[], rules: TextRules): TextJudgement {
+export function judgeText(rawInput: string, rawAccepted: readonly string[], rawRules: TextRules): TextJudgement {
+  const { language } = rawRules
+  if (profileOf(language).joinsApostrophe) {
+    const drop = (list: readonly string[] | undefined): readonly string[] | undefined => list?.map(dropApostrophes)
+    const { distinct, others } = rawRules
+    return judge(dropApostrophes(rawInput), rawAccepted.map(dropApostrophes), { ...rawRules, ...(distinct === undefined ? {} : { distinct: drop(distinct) }), ...(others === undefined ? {} : { others: drop(others) }) })
+  }
+  return judge(rawInput, rawAccepted, rawRules)
+}
+
+function judge(input: string, accepted: readonly string[], rules: TextRules): TextJudgement {
   const { language } = rules
   const given = fold(language, input)
   if (given === '') return { verdict: 'wrong', note: null }
   const typed = plain(input)
+  // A form listed as `distinct` is another word whatever the capitals (Sie / sie): it is checked before
+  // case is forgiven anywhere, against exactly what was typed.
+  const written = wordsOf(input).join(' ')
+  if (rules.distinct?.some((form) => wordsOf(form).join(' ') === written) && !accepted.some((answer) => wordsOf(answer).join(' ') === written)) return { verdict: 'wrong', note: null }
   const exact = accepted.find((answer) => plain(answer) === typed)
   if (exact !== undefined) {
     return profileOf(language).capitalisedNouns && missingCapital(exact, input) ? { verdict: 'right-note', note: 'capital' } : { verdict: 'right', note: null }

@@ -1,24 +1,34 @@
+import type { Gender } from '../content/item.js'
 import type { LanguageProfile } from './profile.js'
-import { DEFAULT_MAX_WORDS, stripAccents } from './profile.js'
+import { DEFAULT_MAX_WORDS, dropApostrophes, plainArticle, stripAccents } from './profile.js'
 
 const NONE = new Set<string>()
+const NO_FORMS: ReadonlySet<string> = NONE
 
 /** German: ä ö ü ß are written ae oe ue ss, so both spellings meet; every other accent is dropped. */
 function foldGerman(text: string): string {
   const spelled = text.normalize('NFC').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
-  return stripAccents(spelled)
+  return stripAccents(dropApostrophes(spelled))
 }
+
+const GERMAN_GENDERS: LanguageProfile['genders'] = [
+  { gender: 'masculine', article: 'der' },
+  { gender: 'feminine', article: 'die' },
+  { gender: 'neuter', article: 'das' },
+]
 
 export const GERMAN: LanguageProfile = {
   language: 'de',
-  genders: [
-    { gender: 'masculine', article: 'der' },
-    { gender: 'feminine', article: 'die' },
-    { gender: 'neuter', article: 'das' },
-  ],
+  genders: GERMAN_GENDERS,
+  pluralArticle: 'die',
+  articleForms: new Set(['der', 'die', 'das']),
+  articleFor: plainArticle(GERMAN_GENDERS),
+  cases: ['accusative', 'dative', 'genitive'],
+  persons: ['ich', 'du', 'er', 'wir', 'ihr', 'sie'],
   nounsNeedPlural: true,
   verbRequiredFrom: { separable: 'A1', auxiliary: 'A2', participle: 'A2', preterite: 'A2' },
   fold: foldGerman,
+  joinsApostrophe: true,
   transliterates: true,
   capitalisedNouns: true,
   endingLetters: 2,
@@ -30,15 +40,35 @@ export const GERMAN: LanguageProfile = {
   maxWords: DEFAULT_MAX_WORDS,
 }
 
+/** A masculine noun takes `lo` before s+consonant, z, gn, ps, pn, x and y; every noun takes `l'` before a vowel. */
+const LO_START = /^(s[^aeiouàèéìòù\s]|z|gn|ps|pn|x|y)/i
+const VOWEL_START = /^[aeiouàèéìòùh]/i
+
+/** The Italian article of a noun, from its first letters. `h` is silent (l'hotel); override the exceptions on the noun. */
+function italianArticle(term: string, gender: Gender): string | null {
+  const word = term.normalize('NFC').trim()
+  if (VOWEL_START.test(word)) return "l'"
+  if (gender === 'feminine') return 'la'
+  return LO_START.test(word) ? 'lo' : 'il'
+}
+
+const ITALIAN_GENDERS: LanguageProfile['genders'] = [
+  { gender: 'masculine', article: 'il' },
+  { gender: 'feminine', article: 'la' },
+]
+
 export const ITALIAN: LanguageProfile = {
   language: 'it',
-  genders: [
-    { gender: 'masculine', article: 'il' },
-    { gender: 'feminine', article: 'la' },
-  ],
+  genders: ITALIAN_GENDERS,
+  pluralArticle: null,
+  articleForms: new Set(['il', 'lo', "l'", 'la', 'i', 'gli', 'le']),
+  articleFor: italianArticle,
+  cases: [],
+  persons: ['io', 'tu', 'lui', 'noi', 'voi', 'loro'],
   nounsNeedPlural: true,
   verbRequiredFrom: { separable: null, auxiliary: 'A2', participle: 'A2', preterite: null },
   fold: stripAccents,
+  joinsApostrophe: false,
   transliterates: false,
   capitalisedNouns: false,
   endingLetters: 3,
@@ -49,9 +79,15 @@ export const ITALIAN: LanguageProfile = {
 export const ENGLISH: LanguageProfile = {
   language: 'en',
   genders: [],
+  pluralArticle: null,
+  articleForms: NO_FORMS,
+  articleFor: () => null,
+  cases: [],
+  persons: ['I', 'you', 'he', 'we', 'they'],
   nounsNeedPlural: true,
   verbRequiredFrom: { separable: null, auxiliary: null, participle: null, preterite: null },
   fold: stripAccents,
+  joinsApostrophe: false,
   transliterates: false,
   capitalisedNouns: false,
   endingLetters: 1,
@@ -59,15 +95,23 @@ export const ENGLISH: LanguageProfile = {
   maxWords: DEFAULT_MAX_WORDS,
 }
 
+const DUTCH_GENDERS: LanguageProfile['genders'] = [
+  { gender: 'common', article: 'de' },
+  { gender: 'neuter', article: 'het' },
+]
+
 export const DUTCH: LanguageProfile = {
   language: 'nl',
-  genders: [
-    { gender: 'common', article: 'de' },
-    { gender: 'neuter', article: 'het' },
-  ],
+  genders: DUTCH_GENDERS,
+  pluralArticle: 'de',
+  articleForms: new Set(['de', 'het']),
+  articleFor: plainArticle(DUTCH_GENDERS),
+  cases: [],
+  persons: ['ik', 'jij', 'hij', 'wij', 'jullie', 'zij'],
   nounsNeedPlural: true,
   verbRequiredFrom: { separable: 'A1', auxiliary: 'A2', participle: 'A2', preterite: 'A2' },
   fold: stripAccents,
+  joinsApostrophe: false,
   transliterates: false,
   capitalisedNouns: false,
   endingLetters: 2,

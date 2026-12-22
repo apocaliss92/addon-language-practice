@@ -117,7 +117,7 @@ export function ExercisePlayer({ title, exercises, language, onFinish, onSettled
   const genderState = (gender: Gender): OptionState => {
     if (exercise.type !== 'gender') return 'idle'
     if (checked === null) return draft.gender === gender ? 'selected' : 'idle'
-    if (gender === exercise.answer) return 'right'
+    if (gender === exercise.answer || gender === exercise.alsoAnswer) return 'right'
     return draft.gender === gender ? 'wrong' : 'idle'
   }
   const group = groupOf(exercise)

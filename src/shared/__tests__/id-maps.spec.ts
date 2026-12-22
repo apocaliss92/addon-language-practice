@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
-import { applyIdMap, idMapOf } from '../id-maps.js'
+import { join } from 'node:path'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { applyIdMap, idMapOf, loadIdMaps } from '../id-maps.js'
 import { applyOps, type ProgressOp } from '../progress-ops.js'
 import { readProgress } from '../progress-read.js'
 import { UnitFileSchema } from '../content-schema.js'
@@ -20,8 +21,18 @@ function oldProgress(): Progress {
   }
 }
 
+const CONTENT = join(import.meta.dirname, '..', '..', '..', 'content')
+
+// The maps come from the content on disk, the way the hub loads them: nothing is registered by hand.
+beforeAll(async () => {
+  expect(await loadIdMaps(['en-it'], async (path) => readFileSync(join(CONTENT, path), 'utf8'))).toEqual([])
+})
+
 describe('applyIdMap', () => {
-  const map = idMapOf('en-it')
+  let map: ReturnType<typeof idMapOf> = null
+  beforeAll(() => {
+    map = idMapOf('en-it')
+  })
 
   it('moves a lesson record, its exercise outcomes and a word card to the new ids, keeping what they hold', () => {
     const moved = applyIdMap(oldProgress(), map)
@@ -104,5 +115,40 @@ describe('a lesson finished in the old content', () => {
     const op: ProgressOp = { op: 'lesson', id: 'o9', lessonId: 'a1-u1-l1', record }
     const { progress } = applyOps(emptyProgress('en-it', NOW), [op], [], NOW)
     expect(lessonFinished(progress, 'greetings', newIds)).toBe(true)
+  })
+})
+
+describe('a chain of renames', () => {
+  const chain = { schemaVersion: 2 as const, pair: 'it-de', words: {}, lessons: {}, exercises: {}, renames: { hund: 'hunde', hunde: 'hundee' } }
+  const held = (...ids: string[]): Progress => ({ ...emptyProgress('it-de', NOW), cards: Object.fromEntries(ids.map((id, i) => [id, card(i + 1)])) })
+
+  it('brings a card of the oldest id straight to the last one, whatever its facet', () => {
+    const moved = applyIdMap(held('hund:recognise', 'hund:gender'), chain)
+    expect(Object.keys(moved.cards).toSorted()).toEqual(['hundee:gender', 'hundee:recognise'])
+    expect(moved.cards['hundee:recognise']?.stability).toBe(1)
+  })
+
+  it('moves a card of the middle id too, and merges the cards that meet', () => {
+    const moved = applyIdMap(held('hund:recognise', 'hunde:recognise'), chain)
+    expect(Object.keys(moved.cards)).toEqual(['hundee:recognise'])
+  })
+
+  it('changes nothing the second time', () => {
+    const once = applyIdMap(held('hund:recognise', 'hunde:gender'), chain)
+    expect(applyIdMap(once, chain)).toEqual(once)
+  })
+
+  it('stops at a cycle instead of looping, and still changes nothing the second time', () => {
+    const loop = { ...chain, renames: { a: 'b', b: 'a' } }
+    const once = applyIdMap(held('a:recognise', 'b:recognise'), loop)
+    expect(applyIdMap(once, loop)).toEqual(once)
+  })
+
+  it('follows a word map and then the renames, and follows a chain in the lesson table', () => {
+    const table = { ...chain, words: { 'a1-hund': 'hund' }, lessons: { 'old-l': 'mid-l', 'mid-l': 'new-l' } }
+    const progress: Progress = { ...held('a1-hund'), completed: { 'old-l': { best: 0.9, at: NOW.toISOString(), finished: true, run: 0, outcomes: {} } } }
+    const moved = applyIdMap(progress, table)
+    expect(Object.keys(moved.cards)).toEqual(['hundee:recognise'])
+    expect(Object.keys(moved.completed)).toEqual(['new-l'])
   })
 })

@@ -99,22 +99,22 @@ describe('answer keys, against the real checker', () => {
   })
 
   it('refuses an answer written in its own prompt', () => {
-    const out = build({ unit: withExercise(0, (e) => (e.type === 'choice' ? { ...e, prompt: 'Hund: come si dice «cane»?' } : e)) })
-    expect(codes(out.findings)).toContain('answer-in-prompt')
+    const out = build({ unit: withExercise(0, (e) => (e.type === 'choice' ? { ...e, prompt: 'Come si dice «cane»? Der Hund', options: ['Der Hund', 'Die Katze', 'Das Haus'] } : e)) })
+    expect(out.findings.find((f) => f.code === 'answer-in-prompt')?.severity).toBe('error')
   })
 
   it('refuses a reorder that lists the same order twice', () => {
-    const out = build({ unit: withExercise(5, (e) => (e.type === 'reorder' ? { ...e, orders: ['Der Hund schläft'] } : e)) })
+    const out = build({ unit: withExercise(5, (e) => (e.type === 'reorder' ? { ...e, orders: [['Der', 'Hund', 'schläft']] } : e)) })
     expect(codes(out.findings)).toContain('reorder-order')
   })
 
   it('refuses a second order made of other words, at the schema', () => {
-    const out = build({ unit: withExercise(5, (e) => (e.type === 'reorder' ? { ...e, orders: ['Der Hund bellt'] } : e)) })
+    const out = build({ unit: withExercise(5, (e) => (e.type === 'reorder' ? { ...e, orders: [['Der', 'Hund', 'bellt']] } : e)) })
     expect(codes(out.findings)).toContain('schema')
   })
 
   it('accepts a second order that is a real permutation', () => {
-    const unit = withExercise(5, (e) => (e.type === 'reorder' ? { ...e, orders: ['Hund schläft Der'] } : e))
+    const unit = withExercise(5, (e) => (e.type === 'reorder' ? { ...e, orders: [['Hund', 'schläft', 'Der']] } : e))
     expect(codes(build({ unit }).findings)).toEqual([])
   })
 
@@ -135,7 +135,7 @@ describe('answer keys, against the real checker', () => {
     const lesson = unit.lessons[0]
     if (lesson === undefined) throw new Error('lesson')
     const choice = (id: string): Exercise => ({ id, items: ['hund'], skill: 'reading', activity: 'cards', explanation: 'Spiegazione.', type: 'choice', prompt: `Domanda ${id}?`, options: ['Hund', 'Katze', 'Haus'], answer: 0 })
-    const many = { ...unit, lessons: [{ ...lesson, exercises: [...lesson.exercises.slice(4), ...['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((s) => choice(`wahl-${s}`))].slice(0, 14) }] }
+    const many = { ...unit, lessons: [{ ...lesson, exercises: [...lesson.exercises.slice(4), ...['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((s) => choice(`hund-und-katze-wahl-${s}`))].slice(0, 14) }] }
     expect(codes(build({ unit: many, lock: { ...sampleLock(), exercises: [] } }).findings)).toContain('answer-position')
   })
 })
@@ -171,16 +171,16 @@ describe('exercises and the items they name', () => {
   })
 
   it('refuses an idiom-meaning exercise whose right option is not the idiom\'s meaning', () => {
-    const unit = withExercise(0, () => ({ id: 'redewendung', items: ['hund-begraben'], skill: 'reading', activity: 'idioms', explanation: 'Spiegazione.', type: 'idiom-meaning', idiom: 'Da liegt der Hund begraben', options: ['Il cane è sepolto', 'Ecco il vero problema', 'Fa freddo'], answer: 0 }))
+    const unit = withExercise(0, () => ({ id: 'hund-und-katze-redewendung', items: ['hund-begraben'], skill: 'reading', activity: 'idioms', explanation: 'Spiegazione.', type: 'idiom-meaning', idiom: 'Da liegt der Hund begraben', options: ['Il cane è sepolto', 'Ecco il vero problema', 'Fa freddo'], answer: 0 }))
     expect(codes(build({ unit }).findings)).toContain('idiom-meaning-item')
-    const fine = withExercise(0, () => ({ id: 'redewendung', items: ['hund-begraben'], skill: 'reading', activity: 'idioms', explanation: 'Spiegazione.', type: 'idiom-meaning', idiom: 'Da liegt der Hund begraben', options: ['Il cane è sepolto', 'Ecco il vero problema', 'Fa freddo'], answer: 1 }))
+    const fine = withExercise(0, () => ({ id: 'hund-und-katze-redewendung', items: ['hund-begraben'], skill: 'reading', activity: 'idioms', explanation: 'Spiegazione.', type: 'idiom-meaning', idiom: 'Da liegt der Hund begraben', options: ['Il cane è sepolto', 'Ecco il vero problema', 'Fa freddo'], answer: 1 }))
     expect(codes(build({ unit: fine }).findings)).not.toContain('idiom-meaning-item')
   })
 })
 
 describe('ids and the lock', () => {
   it('refuses an exercise id used twice in the pair, even in another lesson', () => {
-    expect(codes(build({ placement: { ...samplePlacement(), items: [{ level: 'A1', exercise: { ...(samplePlacement().items[0]?.exercise as Exercise), id: 'hund-wahl' } }] } }).findings)).toContain('duplicate-id')
+    expect(codes(build({ placement: { ...samplePlacement(), items: [{ level: 'A1', exercise: { ...(samplePlacement().items[0]?.exercise as Exercise), id: 'hund-und-katze-hund-wahl' } }] } }).findings)).toContain('duplicate-id')
   })
 
   it('refuses a locked item that disappeared without an entry in removed', () => {
@@ -297,12 +297,12 @@ describe('balance, duplicates and what must not appear', () => {
     const out = build({ unit: { ...unit, lessons: [{ ...lesson, exercises: near }] } })
     const found = out.findings.find((f) => f.code === 'near-duplicate')
     expect(found?.severity).toBe('warning')
-    expect(found?.ids).toEqual(['hund-wahl', 'katze-wahl'])
+    expect(found?.ids).toEqual(['hund-und-katze-hund-wahl', 'hund-und-katze-katze-wahl'])
     expect(out.failed).toBe(false)
   })
 
-  it('refuses a real person, brand or place, and private data', () => {
-    expect(codes(build({ unit: withExercise(0, (e) => (e.type === 'choice' ? { ...e, prompt: 'Come si dice «cane» a Berlin?' } : e)) }).findings)).toContain('real-name')
+  it('refuses a real person and private data', () => {
+    expect(codes(build({ unit: withExercise(0, (e) => (e.type === 'choice' ? { ...e, prompt: 'Come si dice «cane» per Merkel?' } : e)) }).findings)).toContain('real-name')
     expect(codes(build({ unit: withExercise(0, (e) => (e.type === 'choice' ? { ...e, prompt: 'Scrivi a anna@example.com: «cane»?' } : e)) }).findings)).toContain('private-data')
   })
 

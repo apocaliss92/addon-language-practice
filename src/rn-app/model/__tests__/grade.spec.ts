@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import * as make from './make.js'
+import { ExerciseSchema } from '../../../shared/content/exercise.js'
 import { expectedAnswer, gradeExercise, isRight } from '../grade.js'
 
 const choice = make.choice('c1', 'Which one is "cat"?', ['cane', 'gatto', 'topo'], 1)
@@ -57,5 +58,26 @@ describe('expectedAnswer', () => {
     expect(expectedAnswer(listening)).toBe('How are you?')
     expect(expectedAnswer(dictation)).toBe('Come stai?')
     expect(expectedAnswer(pronunciation)).toBe('Piacere')
+  })
+})
+
+describe('the format review: reorder tiles and two genders', () => {
+  const tiles = { ...make.reorder('r2', 'Vado oggi', ['gehe', 'heute', 'Ich'], ['Ich', 'gehe', 'heute']), orders: [['Heute', 'gehe', 'ich']] }
+  it('accepts a second order of tiles, the capital of its first tile included', () => {
+    expect(gradeExercise(tiles, { kind: 'words', value: ['heute', 'gehe', 'Ich'] }, rules).grade).toBe('right')
+    expect(gradeExercise(tiles, { kind: 'words', value: ['gehe', 'heute', 'Ich'] }, rules).grade).toBe('wrong')
+  })
+  it('compares a tile that holds two words as one tile', () => {
+    const phrase = make.reorder('r3', 'Ho dormito bene', ['bene', 'ha dormito', 'Er'], ['Er', 'ha dormito', 'bene'])
+    expect(gradeExercise(phrase, { kind: 'words', value: ['Er', 'Ha Dormito', 'bene'] }, rules).grade).toBe('right')
+    // The same words cut into other tiles are not the tiles of the answer, even with as many tiles.
+    expect(gradeExercise(phrase, { kind: 'words', value: ['Er ha', 'dormito', 'bene'] }, rules).grade).toBe('wrong')
+    expect(gradeExercise(phrase, { kind: 'words', value: ['Er', 'ha', 'dormito', 'bene'] }, rules).grade).toBe('wrong')
+    expect(expectedAnswer(phrase)).toBe('Er ha dormito bene')
+  })
+  it('accepts either gender of a noun with two', () => {
+    const gender = ExerciseSchema.parse({ id: 'g', items: ['joghurt'], skill: 'reading', activity: 'cards', explanation: 'x', type: 'gender', noun: 'Joghurt', answer: 'masculine', alsoAnswer: 'neuter' })
+    expect(gradeExercise(gender, { kind: 'gender', value: 'neuter' }, rules).grade).toBe('right')
+    expect(gradeExercise(gender, { kind: 'gender', value: 'feminine' }, rules).grade).toBe('wrong')
   })
 })

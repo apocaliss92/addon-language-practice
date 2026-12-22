@@ -2,26 +2,91 @@
  * Progress written against the ids of an older content version is moved once to the new ids. The map is
  * committed with the content (`content/<pair>/id-map.json`, checked by the validator against the live
  * ids) and applied wherever a stored progress is read, so a phone, the hub's store and a merge all see
- * the same new ids. Applying it twice changes nothing: a new id is never also an old one.
+ * the same new ids. A chain of renames is followed to its end in one application, so applying a map twice
+ * changes nothing.
  */
-import enIt from '../../content/en-it/id-map.json'
-import { IdMapSchema, type IdMap } from './content/catalog.js'
+import { CatalogSchema, IdMapSchema, type IdMap } from './content/catalog.js'
+import { readContent } from './content/read.js'
 import { laterCard, mergeLessonRecords, runScore, type LessonRecord, type Progress, type StoredCard } from './progress.js'
 
-const MAPS: Readonly<Record<string, IdMap>> = { 'en-it': IdMapSchema.parse(enIt) }
+/**
+ * The maps of the content in hand, by pair. Nothing is listed here by hand: a pair's map is whatever its
+ * `id-map.json` says, loaded from the content (`loadIdMaps`) by whoever reads the content - the hub from its
+ * built content at start, the phone from the hub when it reads the catalog.
+ */
+const MAPS = new Map<string, IdMap>()
 
 /** The card an item is first learned as. */
 export const recogniseCard = (itemId: string): string => `${itemId}:recognise`
 
 export function idMapOf(pair: string): IdMap | null {
-  return MAPS[pair] ?? null
+  return MAPS.get(pair) ?? null
 }
 
-/** A moved id, itself when the map does not know it, `null` when its counterpart is gone. */
+/** Sets the map of a pair (null removes it). The content loaders call this; a spec may too. */
+export function registerIdMap(pair: string, map: IdMap | null): void {
+  if (map === null) MAPS.delete(pair)
+  else MAPS.set(pair, map)
+}
+
+/** The pairs the catalog lists, in order, each once. */
+export function pairsOfCatalog(raw: unknown): readonly string[] {
+  const read = readContent(CatalogSchema, raw)
+  if (!read.ok) return []
+  return [...new Set([...read.value.levels.map((l) => l.pair), ...read.value.placements.map((p) => p.pair)])]
+}
+
+/** Why one pair's map is not in use. A pair with no `id-map.json` is not a failure: it has nothing to move. */
+export interface IdMapFailure {
+  readonly pair: string
+  readonly message: string
+}
+
+/**
+ * Reads `<pair>/id-map.json` for each pair through `read` (a path of the built content to its text, or null
+ * when there is no such file) and registers what parses. A map that cannot be read is reported and left
+ * unregistered, so progress is never moved by half a map.
+ */
+export async function loadIdMaps(pairs: readonly string[], read: (path: string) => Promise<string | null>): Promise<readonly IdMapFailure[]> {
+  const failures: IdMapFailure[] = []
+  for (const pair of pairs) {
+    try {
+      const text = await read(`${pair}/id-map.json`)
+      if (text === null) {
+        registerIdMap(pair, null)
+        continue
+      }
+      const parsed = readContent(IdMapSchema, JSON.parse(text))
+      if (parsed.ok) registerIdMap(pair, parsed.value)
+      else failures.push({ pair, message: parsed.reason === 'needs-newer-app' ? 'written for a newer app' : parsed.message })
+    } catch (error) {
+      failures.push({ pair, message: error instanceof Error ? error.message : 'unreadable' })
+    }
+  }
+  return failures
+}
+
+/**
+ * Where an id ends up: every step of a chain is followed (`hund` to `hunde` to `hundee` is `hundee` at once),
+ * itself when the map does not know it, `null` when a step has no counterpart. A cycle stops where it
+ * closes, so applying a map twice never changes a result.
+ */
+function settled(table: Readonly<Record<string, string | null>>, id: string): string | null {
+  const seen = new Set<string>()
+  let current = id
+  while (Object.hasOwn(table, current) && !seen.has(current)) {
+    seen.add(current)
+    const to = table[current]
+    if (to === null || to === undefined) return null
+    current = to
+  }
+  return current
+}
+
+/** A moved id, itself when the map does not know it, `null` when its counterpart is gone. `wrap` shapes an id the map DID move. */
 function moved(table: Readonly<Record<string, string | null>>, id: string, wrap: (id: string) => string = (x) => x): string | null {
-  if (!Object.hasOwn(table, id)) return id
-  const to = table[id]
-  return to === null || to === undefined ? null : wrap(to)
+  const to = settled(table, id)
+  return to === null ? null : to === id ? id : wrap(to)
 }
 
 /**
@@ -45,6 +110,16 @@ function finishedInOldContent(record: LessonRecord, map: IdMap, newLessonId: str
   return { ...record, best, finished: true, run: record.run + 1, outcomes: {} }
 }
 
+/** The card a stored card becomes: through the word map, then its item through the renames, whatever its facet. `null` when its counterpart is gone. */
+function cardTarget(map: IdMap, cardId: string): string | null {
+  const viaWords = moved(map.words, cardId, recogniseCard)
+  if (viaWords === null) return null
+  const at = viaWords.indexOf(':')
+  if (at === -1) return viaWords
+  const item = settled(map.renames ?? {}, viaWords.slice(0, at))
+  return `${item ?? viaWords.slice(0, at)}${viaWords.slice(at)}`
+}
+
 export function applyIdMap(progress: Progress, map: IdMap | null): Progress {
   if (map === null) return progress
   const completed: Record<string, LessonRecord> = {}
@@ -62,7 +137,7 @@ export function applyIdMap(progress: Progress, map: IdMap | null): Progress {
   }
   const cards: Record<string, StoredCard> = {}
   for (const [cardId, card] of Object.entries(progress.cards)) {
-    const id = moved(map.words, cardId, recogniseCard)
+    const id = cardTarget(map, cardId)
     if (id === null) continue
     const have = cards[id]
     cards[id] = have === undefined ? card : laterCard(have, card)

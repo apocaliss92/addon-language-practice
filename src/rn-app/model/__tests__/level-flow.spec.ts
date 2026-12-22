@@ -79,6 +79,7 @@ describe('termShown', () => {
     const noun = { kind: 'word' as const, pos: 'noun' as const, id: 'caffe', term: 'caffè', meaning: 'coffee', level: 'A1' as const, gender: 'masculine' as const, plural: 'caffè', illustrable: true, examples: [{ text: 'x', translation: 'y' }] }
     expect(termShown(noun, 'it')).toBe('il caffè')
     expect(termShown(noun, 'en')).toBe('caffè')
+    expect(termShown({ ...noun, id: 'acqua', term: 'acqua', gender: 'feminine' as const }, 'it')).toBe("l'acqua")
     expect(termShown({ ...noun, pos: 'adjective' as const }, 'it')).toBe('caffè')
   })
 })

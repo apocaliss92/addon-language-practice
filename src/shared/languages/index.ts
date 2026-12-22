@@ -1,5 +1,5 @@
 import type { Language } from '../content/common.js'
-import type { Gender } from '../content/item.js'
+import type { Gender, Item, Noun } from '../content/item.js'
 import { DUTCH, ENGLISH, GERMAN, ITALIAN } from './profiles.js'
 import type { GenderColour, LanguageProfile } from './profile.js'
 
@@ -41,4 +41,44 @@ export function genderBadge(profile: LanguageProfile, gender: Gender | undefined
   const entry = profile.genders.find((g) => g.gender === gender)
   if (gender === undefined || entry === undefined) return null
   return { gender, article: entry.article, colour: genderColour(profile, gender) }
+}
+
+/**
+ * The article written before a noun: the noun's own `article` when it names one (the exception), the
+ * plural article of a plural-only noun, else the profile's rule for its gender and spelling. `null` when the
+ * language writes none.
+ */
+export function articleOf(profile: LanguageProfile, noun: Noun): string | null {
+  if (noun.article !== undefined) return noun.article
+  if (noun.pluralOnly === true) return profile.pluralArticle
+  return noun.gender === undefined ? null : profile.articleFor(noun.term, noun.gender)
+}
+
+/** An article and its noun as written: `der Hund`, `l'acqua` (an apostrophe takes no space). */
+export const withArticle = (article: string, term: string): string => (article.endsWith("'") ? `${article}${term}` : `${article} ${term}`)
+
+/** The word as it is written on a card and in a list: a noun with its article. */
+export function shownTerm(profile: LanguageProfile, item: Item): string {
+  if (item.kind !== 'word' || item.pos !== 'noun') return item.term
+  const article = articleOf(profile, item)
+  return article === null ? item.term : withArticle(article, item.term)
+}
+
+/** The kinds of review card an item can have (a card is `<item>:<facet>`). */
+export const FACETS = ['recognise', 'produce', 'gender', 'plural', 'idiom-meaning'] as const
+export type Facet = (typeof FACETS)[number]
+
+/**
+ * The facets that apply to an item. A noun has a gender card when it has a gender, and a plural card when it
+ * has a plural form: a plural-only noun (Eltern) has neither, a noun with no plural (`plural: null`) has no
+ * plural card, a language without genders has no gender card.
+ */
+export function facetsOf(profile: LanguageProfile, item: Item): readonly Facet[] {
+  if (item.kind === 'idiom') return ['idiom-meaning']
+  const facets: Facet[] = ['recognise', 'produce']
+  if (item.kind === 'word' && item.pos === 'noun' && item.pluralOnly !== true) {
+    if (profile.genders.length > 0 && item.gender !== undefined) facets.push('gender')
+    if (typeof item.plural === 'string') facets.push('plural')
+  }
+  return facets
 }

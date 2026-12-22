@@ -5,6 +5,7 @@
  */
 import { z } from 'zod'
 import { ActivitySchema, ContentIdSchema, SkillSchema, text } from './common.js'
+import { stripAccents } from '../languages/profile.js'
 import { GenderSchema } from './item.js'
 
 export const BLANK = '___'
@@ -35,10 +36,10 @@ function checkOptions(e: { readonly options: readonly string[]; readonly answer:
 }
 
 export const ChoiceSchema = z
-  .object({ ...common, type: z.literal('choice'), prompt: text, options, answer: z.number().int().min(0) })
+  .strictObject({ ...common, type: z.literal('choice'), prompt: text, options, answer: z.number().int().min(0) })
   .superRefine(checkOptions)
 
-export const FillSchema = z.object({
+export const FillSchema = z.strictObject({
   ...common,
   type: z.literal('fill'),
   /** The sentence with one `___` blank. */
@@ -48,7 +49,7 @@ export const FillSchema = z.object({
   full: text,
 })
 
-export const TranslateSchema = z.object({
+export const TranslateSchema = z.strictObject({
   ...common,
   type: z.literal('translate'),
   /** Text in the known language. */
@@ -60,7 +61,7 @@ export const TranslateSchema = z.object({
 })
 
 export const ReorderSchema = z
-  .object({
+  .strictObject({
     ...common,
     type: z.literal('reorder'),
     /** The meaning in the known language. */
@@ -69,30 +70,35 @@ export const ReorderSchema = z
     words: z.array(text).min(2),
     /** The words in the right order. */
     answer: z.array(text).min(2),
-    /** Other correct orders, each a sentence made of exactly the same words. */
-    orders: z.array(text).optional(),
+    /**
+     * Other correct orders, each a sequence of the SAME tiles as `words` (a tile can hold several words:
+     * "Der Hund"). The player compares tile by tile without case or accents, so a second order may write
+     * its first tile with a capital the answer does not have (Ich gehe heute / Heute gehe ich).
+     */
+    orders: z.array(z.array(text).min(2)).optional(),
   })
   .superRefine((e, ctx) => {
-    const sorted = (a: readonly string[]): string => [...a].sort().join('\u0000')
-    if (sorted(e.words) !== sorted(e.answer)) ctx.addIssue({ code: 'custom', message: 'words are not the answer in some order' })
+    const sorted = (a: readonly string[], fold: (t: string) => string): string => a.map(fold).toSorted().join('\u0000')
+    const same = (t: string): string => t
+    if (sorted(e.words, same) !== sorted(e.answer, same)) ctx.addIssue({ code: 'custom', message: 'words are not the answer in some order' })
     for (const order of e.orders ?? []) {
-      if (sorted(order.split(/\s+/)) !== sorted(e.answer)) ctx.addIssue({ code: 'custom', message: `the order "${order}" does not use the same words` })
+      if (sorted(order, stripAccents) !== sorted(e.answer, stripAccents)) ctx.addIssue({ code: 'custom', message: `the order "${order.join(' ')}" does not use the same tiles as the answer` })
     }
   })
 
 /** Hear a sentence, pick what it means. */
 export const ListeningSchema = z
-  .object({ ...common, type: z.literal('listening'), spoken: text, options, answer: z.number().int().min(0) })
+  .strictObject({ ...common, type: z.literal('listening'), spoken: text, options, answer: z.number().int().min(0) })
   .superRefine(checkOptions)
 
-export const PronunciationSchema = z.object({ ...common, type: z.literal('pronunciation'), phrase: text, meaning: text })
+export const PronunciationSchema = z.strictObject({ ...common, type: z.literal('pronunciation'), phrase: text, meaning: text })
 
 export const MatchSchema = z
-  .object({
+  .strictObject({
     ...common,
     type: z.literal('match'),
     /** Left in the learned language, right in the known one; the pair at the same index belongs together. */
-    pairs: z.array(z.object({ left: text, right: text })).min(3).max(6),
+    pairs: z.array(z.strictObject({ left: text, right: text })).min(3).max(6),
   })
   .superRefine((e, ctx) => {
     if (new Set(e.pairs.map((p) => p.left)).size !== e.pairs.length) ctx.addIssue({ code: 'custom', message: 'duplicate left side' })
@@ -100,16 +106,27 @@ export const MatchSchema = z
   })
 
 /** Pick the gender of a noun; the choices are the genders of the learned language. */
-export const GenderExerciseSchema = z.object({ ...common, type: z.literal('gender'), noun: text, answer: GenderSchema })
+export const GenderExerciseSchema = z
+  .strictObject({
+    ...common,
+    type: z.literal('gender'),
+    noun: text,
+    answer: GenderSchema,
+    /** The noun's second accepted gender (der/das Joghurt): picking it is right too. */
+    alsoAnswer: GenderSchema.optional(),
+  })
+  .superRefine((e, ctx) => {
+    if (e.alsoAnswer === e.answer) ctx.addIssue({ code: 'custom', message: 'alsoAnswer is the same as answer' })
+  })
 
 /** Hear a sentence, write it. */
-export const DictationSchema = z.object({ ...common, type: z.literal('dictation'), spoken: text, answers: z.array(text).min(1) })
+export const DictationSchema = z.strictObject({ ...common, type: z.literal('dictation'), spoken: text, answers: z.array(text).min(1) })
 
 export const IdiomMeaningSchema = z
-  .object({ ...common, type: z.literal('idiom-meaning'), idiom: text, options, answer: z.number().int().min(0) })
+  .strictObject({ ...common, type: z.literal('idiom-meaning'), idiom: text, options, answer: z.number().int().min(0) })
   .superRefine(checkOptions)
 
-export const IdiomCompleteSchema = z.object({
+export const IdiomCompleteSchema = z.strictObject({
   ...common,
   type: z.literal('idiom-complete'),
   prompt: text.refine((p) => p.split(BLANK).length === 2, 'an idiom prompt needs exactly one ___ blank'),
@@ -117,7 +134,7 @@ export const IdiomCompleteSchema = z.object({
   full: text,
 })
 
-export const ReadingSchema = z.object({
+export const ReadingSchema = z.strictObject({
   ...common,
   type: z.literal('reading'),
   /** The passage, in the learned language. */
@@ -125,7 +142,7 @@ export const ReadingSchema = z.object({
   questions: z
     .array(
       z
-        .object({ prompt: text, options, answer: z.number().int().min(0) })
+        .strictObject({ prompt: text, options, answer: z.number().int().min(0) })
         .superRefine(checkOptions),
     )
     .min(1)

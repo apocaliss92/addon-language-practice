@@ -1,7 +1,7 @@
 /** Every check of the content validator, for one pair. Errors stop the build; near-duplicates warn. */
 import { error, type Finding } from './findings.js'
 import { checkExercises } from './checks/exercises.js'
-import { checkIdMap, checkIds, checkLock } from './checks/ids.js'
+import { checkIdFormats, checkIdMap, checkIds, checkLock } from './checks/ids.js'
 import { checkItems } from './checks/items.js'
 import { checkTextRules } from './checks/text-rules.js'
 import type { PairModel } from './model.js'
@@ -25,6 +25,7 @@ const filesOf = (tree: PairTree): readonly SourceFile[] => [
 export function validatePair(model: PairModel, tree: PairTree): Finding[] {
   return [
     ...checkIds(model),
+    ...checkIdFormats(model),
     ...checkLock(model),
     ...checkIdMap(model),
     ...checkItems(model),

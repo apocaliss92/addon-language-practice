@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto'
 import { CONTENT_SCHEMA_VERSION, levelIndex, type Level } from '../shared/content/common.js'
 import { CatalogSchema, type Catalog, type CatalogLevel } from '../shared/content/catalog.js'
 import type { FileStamp, LessonHeader, LevelIndex } from '../shared/content/lesson.js'
-import { hasErrors, type Finding } from './findings.js'
+import { error, hasErrors, type Finding } from './findings.js'
 import { modelOf, type LevelModel, type PairModel } from './model.js'
 import type { ContentTree } from './tree.js'
 import { validatePair } from './validate.js'
@@ -24,6 +24,25 @@ export interface BuiltContent {
   readonly findings: readonly Finding[]
   readonly models: readonly PairModel[]
   readonly failed: boolean
+}
+
+/** One unit file is read whole by a phone: it stays under 60 KB, and the catalog the hub lists first under 100 KB. */
+export const UNIT_MAX_BYTES = 60_000
+export const CATALOG_MAX_BYTES = 100_000
+
+/** The size limits, for the units of a catalog and the catalog itself. */
+export function sizeFindings(catalog: Catalog): Finding[] {
+  const findings: Finding[] = []
+  for (const level of catalog.levels) {
+    for (const unit of level.units) {
+      if (unit.bytes > UNIT_MAX_BYTES) {
+        findings.push(error('unit-size', `${level.pair}/${level.level.toLowerCase()}/${unit.id}.json`, `unit ${unit.id} is ${unit.bytes} bytes, over the ${UNIT_MAX_BYTES} a unit may take; split it`, [unit.id]))
+      }
+    }
+  }
+  const bytes = Buffer.byteLength(JSON.stringify(catalog), 'utf8')
+  if (bytes > CATALOG_MAX_BYTES) findings.push(error('catalog-size', 'catalog.json', `the catalog is ${bytes} bytes, over the ${CATALOG_MAX_BYTES} it may take`))
+  return findings
 }
 
 export function stampOf(content: string): FileStamp {
@@ -108,6 +127,7 @@ export function buildContent(tree: ContentTree, now: Date): BuiltContent {
   levels.sort((a, b) => a.pair.localeCompare(b.pair) || levelIndex(a.level) - levelIndex(b.level))
   const catalog = CatalogSchema.parse({ schemaVersion: CONTENT_SCHEMA_VERSION, generatedAt: now.toISOString(), levels, placements })
   files.push({ path: 'catalog.json', content: JSON.stringify(catalog) })
+  findings.push(...sizeFindings(catalog))
   return { catalog, files, findings, models, failed: hasErrors(findings) }
 }
 

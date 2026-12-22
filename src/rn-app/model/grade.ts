@@ -57,9 +57,9 @@ export function gradeExercise(exercise: Exercise, answer: Answer, rules: TextRul
       return graded(judged.verdict, judged.note)
     }
     case 'reorder':
-      return graded(answer.kind === 'words' && (checkReorder(answer.value, exercise.answer) || (exercise.orders ?? []).some((order) => checkReorder(answer.value, order.split(/\s+/)))) ? 'right' : 'wrong')
+      return graded(answer.kind === 'words' && (checkReorder(answer.value, exercise.answer) || (exercise.orders ?? []).some((order) => checkReorder(answer.value, order))) ? 'right' : 'wrong')
     case 'gender':
-      return graded(answer.kind === 'gender' && answer.value === exercise.answer ? 'right' : 'wrong')
+      return graded(answer.kind === 'gender' && (answer.value === exercise.answer || answer.value === exercise.alsoAnswer) ? 'right' : 'wrong')
     case 'pronunciation':
       return graded(answer.kind === 'done' ? 'ungraded' : 'wrong')
     case 'match':
@@ -90,7 +90,7 @@ export function expectedAnswer(exercise: Exercise): string {
     case 'reorder':
       return exercise.answer.join(' ')
     case 'gender':
-      return exercise.answer
+      return exercise.alsoAnswer === undefined ? exercise.answer : `${exercise.answer} / ${exercise.alsoAnswer}`
     case 'pronunciation':
       return exercise.phrase
     case 'match':

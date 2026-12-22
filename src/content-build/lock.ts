@@ -1,10 +1,11 @@
 /**
  * The ids lock. The build only READS it; this is the one place that writes it, run by `npm run content:lock`.
  * An id that vanished is refused unless the command names it in `removals` with a reason; an id whose lemma
- * changed is always refused (the new word gets a new id).
+ * changed is always refused: a corrected spelling is a RENAME (`renames`, old id to new id), which keeps the
+ * learner's progress, and any other change of meaning is a new word with a new id.
  */
 import { CONTENT_SCHEMA_VERSION } from '../shared/content/common.js'
-import type { IdsLock } from '../shared/content/catalog.js'
+import type { IdMap, IdsLock } from '../shared/content/catalog.js'
 import { exercisesOf, itemsOf, lessonsOf, type PairModel } from './model.js'
 
 export interface LockResult {
@@ -14,7 +15,17 @@ export interface LockResult {
 
 const sorted = (ids: Iterable<string>): string[] => [...new Set(ids)].toSorted()
 
-export function updateLock(model: PairModel, previous: IdsLock | null, removals: Readonly<Record<string, string>>): LockResult {
+export interface LockChanges {
+  /** Published ids taken away on purpose, each with its reason. */
+  readonly removals: Readonly<Record<string, string>>
+  /** Item ids whose lemma was respelled: old id to the new id. */
+  readonly renames: Readonly<Record<string, string>>
+}
+
+export const NO_CHANGES: LockChanges = { removals: {}, renames: {} }
+
+export function updateLock(model: PairModel, previous: IdsLock | null, changes: LockChanges = NO_CHANGES): LockResult {
+  const { removals, renames } = changes
   const problems: string[] = []
   const items = new Map(itemsOf(model).map((r) => [r.item.id, r.item.term]))
   const lessons = new Set(lessonsOf(model).map((r) => r.lesson.id))
@@ -22,6 +33,19 @@ export function updateLock(model: PairModel, previous: IdsLock | null, removals:
   const removed = new Map((previous?.removed ?? []).map((r) => [r.id, r.reason]))
 
   const itemLock: Record<string, { term: string }> = { ...(previous?.items ?? {}) }
+  const renamed = new Map((previous?.renamed ?? []).map((r) => [r.from, r.to]))
+  for (const [from, to] of Object.entries(renames)) {
+    const term = items.get(to)
+    if (itemLock[from] === undefined) problems.push(`${from} was never published, there is nothing to rename`)
+    else if (items.has(from)) problems.push(`${from} is still in the content: a rename moves the id, it does not copy it`)
+    else if (term === undefined) problems.push(`${to} is not in the content: write the respelled item first`)
+    else if (itemLock[to] !== undefined || removed.has(to) || renamed.has(to)) problems.push(`${to} was already published and cannot be the target of a rename`)
+    else {
+      itemLock[to] = { term }
+      delete itemLock[from]
+      renamed.set(from, to)
+    }
+  }
   for (const [id, term] of items) {
     if (removed.has(id)) problems.push(`${id} was removed and cannot be published again`)
     else if (itemLock[id] !== undefined && itemLock[id].term !== term) problems.push(`item ${id} changed its lemma from "${itemLock[id].term}" to "${term}"`)
@@ -56,6 +80,13 @@ export function updateLock(model: PairModel, previous: IdsLock | null, removals:
     lessons: dropped(lessonIds),
     exercises: dropped(exerciseIds),
     removed: [...removed].map(([id, reason]) => ({ id, reason })).toSorted((a, b) => a.id.localeCompare(b.id)),
+    renamed: [...renamed].map(([from, to]) => ({ from, to })).toSorted((a, b) => a.from.localeCompare(b.from)),
   }
   return { lock, problems }
+}
+
+/** The id map with the renames of the lock added, so a card `<old>:<facet>` follows its item. */
+export function withRenames(map: IdMap | null, pair: string, renames: Readonly<Record<string, string>>): IdMap {
+  const base: IdMap = map ?? { schemaVersion: CONTENT_SCHEMA_VERSION, pair, words: {}, lessons: {}, exercises: {} }
+  return { ...base, renames: { ...(base.renames ?? {}), ...renames } }
 }

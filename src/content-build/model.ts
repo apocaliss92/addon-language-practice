@@ -28,6 +28,16 @@ export interface PairModel {
   readonly idMap: { readonly file: string; readonly map: IdMap } | null
   readonly placement: { readonly file: string; readonly test: PlacementTest } | null
   readonly levels: readonly LevelModel[]
+  /** A `ids.lock.json` file exists (it may have failed its schema, which is reported once, on its own). */
+  readonly lockPresent: boolean
+  /**
+   * A file of the pair failed its schema and is missing from this model. What only a complete model can say
+   * (an id lost against the lock, an item that "does not exist", a listed unit with no file) is not said then:
+   * the schema error is the one finding, the rest would be its echo.
+   */
+  readonly incomplete: boolean
+  /** The ids of the units whose file failed its schema (from the file name), so they are not also "missing". */
+  readonly failedUnits: ReadonlySet<string>
 }
 
 /** One lesson in reading order. `order` rises with the level, the unit and the lesson. */
@@ -107,19 +117,27 @@ export function modelOf(tree: PairTree, findings: Finding[]): PairModel | null {
   const map = tree.idMap === null ? null : parseFile(IdMapSchema, tree.idMap, findings)
   const placement = tree.placement === null ? null : parseFile(PlacementTestSchema, tree.placement, findings)
   const levels: LevelModel[] = []
+  const failedUnits = new Set<string>()
+  let incomplete = false
   for (const lt of tree.levels) {
     const level = LevelNameSchema.safeParse(lt.level)
     const index = parseFile(LevelSourceSchema, lt.index, findings)
     if (!level.success || index === null) {
       if (!level.success) findings.push(error('schema', lt.index.file, `the directory ${lt.level} is not a level`))
+      incomplete = true
       continue
     }
     const units: { file: string; unit: UnitFile }[] = []
     for (const source of lt.units) {
       const unit = parseFile(UnitFileSchema, source, findings)
       if (unit !== null) units.push({ file: source.file, unit })
+      else {
+        failedUnits.add(source.file.replace(/^.*\//, '').replace(/\.json$/, ''))
+        incomplete = true
+      }
     }
     const deck = lt.idioms === null ? null : parseFile(IdiomDeckSchema, lt.idioms, findings)
+    if (lt.idioms !== null && deck === null) incomplete = true
     levels.push({ level: level.data, index, indexFile: lt.index.file, units, deck: deck === null || lt.idioms === null ? null : { file: lt.idioms.file, deck } })
   }
   levels.sort((a, b) => levelIndex(a.level) - levelIndex(b.level))
@@ -131,5 +149,8 @@ export function modelOf(tree: PairTree, findings: Finding[]): PairModel | null {
     idMap: map === null || tree.idMap === null ? null : { file: tree.idMap.file, map },
     placement: placement === null || tree.placement === null ? null : { file: tree.placement.file, test: placement },
     levels,
+    lockPresent: tree.lock !== null,
+    incomplete: incomplete || (tree.placement !== null && placement === null),
+    failedUnits,
   }
 }

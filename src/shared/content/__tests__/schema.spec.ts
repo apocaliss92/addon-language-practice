@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ItemSchema } from '../item.js'
 import { ExerciseSchema } from '../exercise.js'
-import { LessonSchema } from '../lesson.js'
+import { LessonSchema, lessonShapeProblems } from '../lesson.js'
 import { sampleUnit } from './sample.js'
 
 const lesson = () => {
@@ -24,7 +24,7 @@ describe('content schema v2', () => {
 
   it('refuses a noun field on a verb', () => {
     const verb = lesson().items.find((i) => i.id === 'aufstehen')
-    expect(ItemSchema.safeParse({ ...verb, gender: 'masculine' }).success).toBe(true)
+    expect(ItemSchema.safeParse({ ...verb, gender: 'masculine' }).success).toBe(false)
     expect(ItemSchema.safeParse({ ...verb, pos: 'verb', kind: 'idiom' }).success).toBe(false)
   })
 
@@ -39,11 +39,11 @@ describe('content schema v2', () => {
 
   it('refuses a lesson with fewer than 10 exercises or fewer than 4 types', () => {
     const l = lesson()
-    expect(LessonSchema.safeParse({ ...l, exercises: l.exercises.slice(0, 9) }).success).toBe(false)
+    expect(lessonShapeProblems(LessonSchema.parse({ ...l, exercises: l.exercises.slice(0, 9) }))).not.toEqual([])
     const one = l.exercises.filter((e) => e.type === 'choice')
     const first = one[0]
     if (first === undefined) throw new Error('choice')
-    expect(LessonSchema.safeParse({ ...l, exercises: Array.from({ length: 10 }, (_, i) => ({ ...first, id: `c-${i}` })) }).success).toBe(false)
+    expect(lessonShapeProblems(LessonSchema.parse({ ...l, exercises: Array.from({ length: 10 }, (_, i) => ({ ...first, id: `c-${i}` })) }))).not.toEqual([])
   })
 
   it('refuses an exercise without an explanation', () => {
@@ -53,6 +53,6 @@ describe('content schema v2', () => {
 
   it('refuses a reorder order that is not a permutation of the answer', () => {
     const reorder = lesson().exercises.find((e) => e.type === 'reorder')
-    expect(ExerciseSchema.safeParse({ ...reorder, orders: ['Der Hund schläft nicht'] }).success).toBe(false)
+    expect(ExerciseSchema.safeParse({ ...reorder, orders: [['Der', 'Hund', 'nicht']] }).success).toBe(false)
   })
 })
