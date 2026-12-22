@@ -101,3 +101,8 @@ export function loadState(pair: string, stored: StoredForPair, now: Date, device
   const rev = queue.readable ? progress.rev : 0
   return { state: { progress: { ...progress, rev }, outbox: queue.ops }, keepRaw, newerVersion, fresh: false }
 }
+
+/** The queue of unsent operations, as its own stored value. */
+export function serialiseOutbox(outbox: readonly ProgressOp[]): string {
+  return JSON.stringify(outbox)
+}

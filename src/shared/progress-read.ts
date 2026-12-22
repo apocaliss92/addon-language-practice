@@ -21,6 +21,7 @@ import {
   PROGRESS_SCHEMA_VERSION,
   ReminderSchema,
   ReviewMinutesSchema,
+  ReviewTodaySchema,
   StoredCardSchema,
   type Progress,
 } from './progress.js'
@@ -184,6 +185,7 @@ export function readProgress(raw: unknown, fallbackPair: string | null, now: Dat
     daily: normalizeDaily(readDaily(source['daily'], dropped)),
     reminder: readOr(ReminderSchema, source['reminder'], DEFAULT_REMINDER, 'reminder', dropped),
     reviewMinutes: readOr(ReviewMinutesSchema, source['reviewMinutes'], DEFAULT_REVIEW_MINUTES, 'reviewMinutes', dropped),
+    reviewMinutesToday: readOr(ReviewTodaySchema, source['reviewMinutesToday'] ?? null, null, 'reviewMinutesToday', dropped),
     activities: readActivities(source['activities'], dropped),
     settingsRev: count(source['settingsRev']),
     rev: count(source['rev']),

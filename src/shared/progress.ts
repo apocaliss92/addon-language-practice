@@ -40,16 +40,39 @@ export const ActivitiesSchema = z
   .transform((ids): readonly ActivityId[] => ACTIVITIES.filter((id) => ids.includes(id)))
   .refine((ids) => ids.length > 0, 'at least one activity must stay on')
 
-export const StoredCardSchema = z.object({
-  due: iso,
+const validTime = (value: string): boolean => !Number.isNaN(Date.parse(value))
+
+const CardShapeSchema = z.object({
+  due: iso.refine(validTime, 'a date and time'),
   stability: z.number(),
   difficulty: z.number(),
   reps: z.number().int(),
   lapses: z.number().int(),
-  lastReview: iso.nullable(),
+  lastReview: iso.refine(validTime, 'a date and time').nullable(),
   state: z.enum(['new', 'review', 'relearning']),
 })
-export type StoredCard = z.infer<typeof StoredCardSchema>
+
+const MINUTE_MS = 60_000
+const roundToMinute = (value: string): string => new Date(Math.round(Date.parse(value) / MINUTE_MS) * MINUTE_MS).toISOString()
+const roundTo = (value: number, places: number): number => Math.round(value * 10 ** places) / 10 ** places
+
+/**
+ * The one precision a card is kept at, everywhere (phone, hub, wire): times to the minute, stability and
+ * difficulty to two places. The compact stored form holds exactly this, so a card read back is the card that
+ * was written and two copies never differ by a rounding. Idempotent.
+ */
+export function canonicalCard(card: z.infer<typeof CardShapeSchema>): z.infer<typeof CardShapeSchema> {
+  return {
+    ...card,
+    due: roundToMinute(card.due),
+    stability: roundTo(card.stability, 2),
+    difficulty: roundTo(card.difficulty, 2),
+    lastReview: card.lastReview === null ? null : roundToMinute(card.lastReview),
+  }
+}
+
+export const StoredCardSchema = CardShapeSchema.transform(canonicalCard)
+export type StoredCard = z.output<typeof StoredCardSchema>
 
 /** `<from>-<to>`, two supported languages: the one shape a pair can have, so it is safe in a path and in a row key. */
 export const PairSchema = z.string().refine((pair) => {
@@ -62,6 +85,22 @@ export const IdSchema = z.string().min(1).max(MAX_ID_LENGTH)
 export const TimeZoneSchema = z.string().refine(isTimeZone, 'an IANA time-zone name')
 export const ReviewMinutesSchema = z.union([z.literal(5), z.literal(10), z.literal(15)])
 export type ReviewMinutes = z.infer<typeof ReviewMinutesSchema>
+
+export const ReviewTodaySchema = z.object({ day: DaySchema, minutes: z.number().int().min(0).max(24 * 60) }).nullable()
+export type ReviewToday = z.infer<typeof ReviewTodaySchema>
+
+/** The review minutes done on `day`: what is stored counts only for its own day. */
+export function reviewMinutesOn(progress: Pick<Progress, 'reviewMinutesToday'>, day: string): number {
+  return progress.reviewMinutesToday !== null && progress.reviewMinutesToday.day === day ? progress.reviewMinutesToday.minutes : 0
+}
+
+/** Two copies of the daily-review minutes: the later day wins, the same day keeps the larger count. */
+export function mergeReviewToday(a: ReviewToday, b: ReviewToday): ReviewToday {
+  if (a === null) return b
+  if (b === null) return a
+  if (a.day !== b.day) return a.day > b.day ? a : b
+  return a.minutes >= b.minutes ? a : b
+}
 
 export const ReminderSchema = z.object({
   enabled: z.boolean(),
@@ -115,6 +154,8 @@ export const ProgressSchema = z.object({
   reminder: ReminderSchema,
   /** How long the daily review is. Lessons are not timed. */
   reviewMinutes: ReviewMinutesSchema,
+  /** The minutes of daily review done on one local day; it holds for that day only (see `reviewMinutesOn`). */
+  reviewMinutesToday: ReviewTodaySchema,
   /** The activities that go into the daily review. */
   activities: ActivitiesSchema,
   /** Counted by the hub each time it accepts a settings change; the higher one wins a merge. */
@@ -141,6 +182,7 @@ export function emptyProgress(pair: string, now: Date): Progress {
     daily: {},
     reminder: DEFAULT_REMINDER,
     reviewMinutes: DEFAULT_REVIEW_MINUTES,
+    reviewMinutesToday: null,
     activities: ACTIVITIES,
     settingsRev: 0,
     rev: 0,
@@ -324,7 +366,7 @@ export function completeDailyBlocks(progress: Progress, day: string, blockIds: r
 }
 
 export function toStored(card: FsrsCard): StoredCard {
-  return {
+  return canonicalCard({
     due: card.due.toISOString(),
     stability: card.stability,
     difficulty: card.difficulty,
@@ -332,7 +374,7 @@ export function toStored(card: FsrsCard): StoredCard {
     lapses: card.lapses,
     lastReview: card.lastReview === null ? null : card.lastReview.toISOString(),
     state: card.state,
-  }
+  })
 }
 
 function fromStored(card: StoredCard): FsrsCard {
@@ -443,6 +485,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     daily: normalizeDaily(daily),
     reminder: settings.reminder,
     reviewMinutes: settings.reviewMinutes,
+    reviewMinutesToday: mergeReviewToday(a.reviewMinutesToday, b.reviewMinutesToday),
     activities: settings.activities,
     settingsRev: Math.max(a.settingsRev, b.settingsRev),
     rev: Math.max(a.rev, b.rev),
