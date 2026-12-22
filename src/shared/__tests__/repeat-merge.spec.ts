@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { emptyProgress, markExercise, mergeProgress, mergeReviewToday, recordReviewMinutes, reviewMinutesOn, startRepeat, type Progress } from '../progress.js'
+import { emptyProgress, lessonScoreOf, markExercise, mergeProgress, mergeReviewToday, recordReviewMinutes, reviewMinutesOn, startRepeat, type Progress } from '../progress.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
 const IDS = ['a', 'b', 'c', 'd']
@@ -15,7 +15,7 @@ function devices(): { readonly a: Progress; readonly b: Progress; readonly c: Pr
   return { a, b, c }
 }
 
-const bestOf = (p: Progress): number | null | undefined => p.completed['l1']?.best
+const bestOf = (p: Progress): number | null => lessonScoreOf(p, 'l1', IDS)
 const permutations = <T,>(items: readonly T[]): T[][] => (items.length <= 1 ? [[...items]] : items.flatMap((item, i) => permutations([...items.slice(0, i), ...items.slice(i + 1)]).map((rest) => [item, ...rest])))
 
 describe('a lesson repeated on one device while the halves of its first run are on two others', () => {
@@ -44,12 +44,13 @@ describe('a lesson repeated on one device while the halves of its first run are 
     expect(sample?.finished).toBe(true)
   })
 
-  it('keeps one earlier half-done run as held until its other half arrives, and then drops it', () => {
+  it('keeps the earlier run whole, so the half that arrives later still counts', () => {
     const { a, b, c } = devices()
     const early = mergeProgress(c, a).completed['l1']
-    expect(early?.held?.outcomes).toEqual({ a: 'right', b: 'right' })
-    const whole = mergeProgress(mergeProgress(c, a), b).completed['l1']
-    expect(whole?.held).toBeUndefined()
+    expect(early?.earlier?.[0]?.outcomes).toEqual({ a: 'right', b: 'right', c: 'wrong', d: 'wrong' })
+    const whole = mergeProgress(mergeProgress(c, a), b)
+    expect(whole.completed['l1']?.earlier?.[0]?.outcomes).toEqual({ a: 'right', b: 'right', c: 'right', d: 'right' })
+    expect(bestOf(whole)).toBe(1)
   })
 })
 

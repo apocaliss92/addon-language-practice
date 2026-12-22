@@ -230,12 +230,13 @@ describe('mergeProgress', () => {
     const rec = (run: number, best: number | null, outcomes: LessonRecord['outcomes']): LessonRecord => ({ best, at: NOW.toISOString(), finished: run > 0, run, outcomes })
     const all = { e1: 'right', e2: 'right', e3: 'right', e4: 'wrong', e5: 'wrong' } as const
 
-    it('is folded in when the answer that completes a run is recorded, and only then', () => {
+    it('of the current run is derived when it is read, never stored from a copy that may still change', () => {
       let p = emptyProgress('en-it', NOW)
       for (const id of ids.slice(0, 4)) p = markExercise(p, 'l1', id, 'right', NOW, Z, ids)
-      expect(p.completed['l1']?.best).toBeNull()
+      expect(lessonScoreOf(p, 'l1', ids)).toBeNull()
       p = markExercise(p, 'l1', 'e5', 'wrong', NOW, Z, ids)
-      expect(p.completed['l1']?.best).toBe(0.8)
+      expect(lessonScoreOf(p, 'l1', ids)).toBe(0.8)
+      expect(p.completed['l1']?.best).toBeNull()
     })
 
     it('a partial run on a stale device never lifts it: one right answer is not 100%', () => {
