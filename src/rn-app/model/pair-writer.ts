@@ -19,6 +19,8 @@ export class PairWriter {
     private readonly log: PairWriterLog,
     /** Called after each save with whether it landed and the keys it could not write. */
     private readonly onSaved: (landed: boolean, failed: readonly string[], next: SyncState) => void,
+    /** Called when a queued task throws: the pair is then not known to be saved. The chain goes on either way. */
+    private readonly onTaskFailed: (message: string) => void = () => undefined,
   ) {}
 
   /** What the phone holds as far as it is known; null before the first read and after a failed move. */
@@ -30,8 +32,19 @@ export class PairWriter {
     this.known = null
   }
 
-  run(task: () => Promise<unknown>): void {
-    this.chain = this.chain.then(task)
+  /**
+   * Queues a task after everything before it. The caller sees the task's own rejection; the chain itself
+   * goes on, so one failed write never stops the ones behind it. A failure is logged and reported through
+   * `onTaskFailed`, never swallowed.
+   */
+  run(task: () => Promise<unknown>): Promise<void> {
+    const mine = this.chain.then(task).then(() => undefined)
+    this.chain = mine.catch((error: unknown) => {
+      const message = error instanceof Error ? error.message : String(error)
+      this.log.warn('a write on the phone failed; the writes behind it still run', { error: message })
+      this.onTaskFailed(message)
+    })
+    return mine
   }
 
   /** Resolves when everything queued so far has run. */
@@ -62,11 +75,16 @@ export class PairWriter {
 
   save(next: SyncState): void {
     this.run(async () => {
-      const result = await persistPair(this.store(), this.known, next)
-      const landed = result.failed.length === 0
+      let failed: readonly string[]
+      try {
+        failed = (await persistPair(this.store(), this.known, next)).failed
+      } catch (error: unknown) {
+        failed = [error instanceof Error ? error.message : String(error)]
+      }
+      const landed = failed.length === 0
       // On a failure the known state stays where it was, so the next save writes this change's shards again.
       if (landed) this.known = next
-      this.onSaved(landed, result.failed, next)
-    })
+      this.onSaved(landed, failed, next)
+    }).catch(() => undefined)
   }
 }

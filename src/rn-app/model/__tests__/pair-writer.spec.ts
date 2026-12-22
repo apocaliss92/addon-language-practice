@@ -52,3 +52,68 @@ describe('the writer of a pair', () => {
     expect((await loadPair(slow, 'en-it', NOW, 'UTC', newId)).state.progress.cards['word-1']?.reps).toBe(1)
   })
 })
+
+describe('a write that throws', () => {
+  const quiet: KeyValues = { getItem: async () => null, setItem: async () => undefined, removeItem: async () => undefined }
+
+  it('reaches its caller, is logged and reported, and the write behind it still runs', async () => {
+    const warnings: string[] = []
+    const failures: string[] = []
+    const writer = new PairWriter(() => quiet, { warn: (m) => warnings.push(m) }, () => undefined, (m) => failures.push(m))
+    const ran: string[] = []
+    const first = writer.run(async () => {
+      throw new Error('storage gone')
+    })
+    const second = writer.run(async () => {
+      ran.push('second')
+    })
+    await expect(first).rejects.toThrow('storage gone')
+    await second
+    expect(ran).toEqual(['second'])
+    expect(failures).toEqual(['storage gone'])
+    expect(warnings.some((w) => w.includes('write on the phone failed'))).toBe(true)
+  })
+
+  it('a save whose report throws does not stop the next save', async () => {
+    const data = new Map<string, string>()
+    const store: KeyValues = { getItem: async (k) => data.get(k) ?? null, setItem: async (k, v) => void data.set(k, v), removeItem: async (k) => void data.delete(k) }
+    let reports = 0
+    const failures: string[] = []
+    const writer = new PairWriter(() => store, { warn: () => undefined }, () => {
+      reports += 1
+      if (reports === 1) throw new Error('report failed')
+    }, (m) => failures.push(m))
+    const progress = addWords(emptyProgress('en-it', NOW), [{ id: 'a' }], NOW)
+    const state: SyncState = { progress, outbox: diffOps(emptyProgress('en-it', NOW), progress, newId) }
+    writer.save(state)
+    writer.save(state)
+    await writer.idle()
+    expect(reports).toBe(2)
+    expect(failures).toEqual(['report failed'])
+    expect(data.has(keysOf('en-it').head)).toBe(true)
+  })
+
+  it('a store that throws while saving is reported as not saved, and the next save runs', async () => {
+    let broken = true
+    const data = new Map<string, string>()
+    const store: KeyValues = {
+      getItem: async (k) => data.get(k) ?? null,
+      setItem: async (k, v) => {
+        if (broken) throw new Error('disk full')
+        data.set(k, v)
+      },
+      removeItem: async (k) => void data.delete(k),
+    }
+    const landed: boolean[] = []
+    const writer = new PairWriter(() => store, { warn: () => undefined }, (ok) => landed.push(ok))
+    const progress = addWords(emptyProgress('en-it', NOW), [{ id: 'a' }], NOW)
+    const state: SyncState = { progress, outbox: diffOps(emptyProgress('en-it', NOW), progress, newId) }
+    writer.save(state)
+    await writer.idle()
+    broken = false
+    writer.save(state)
+    await writer.idle()
+    expect(landed).toEqual([false, true])
+    expect(writer.saved).toBe(state)
+  })
+})

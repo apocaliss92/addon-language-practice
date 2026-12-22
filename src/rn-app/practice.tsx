@@ -205,6 +205,11 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
           if (latest !== null && latest.dirty !== true && latest.progress.pair === next.progress.pair) stateRef.current = { ...latest, dirty: true }
           logger.warn('language-practice', 'the phone could not save the progress; it is kept in memory and sent to the hub', { keys: failed.join(',') })
         },
+        () => {
+          setSaveFailed(true)
+          const latest = stateRef.current
+          if (latest !== null && latest.dirty !== true) stateRef.current = { ...latest, dirty: true }
+        },
       ),
     [],
   )
