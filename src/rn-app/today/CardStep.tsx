@@ -43,9 +43,9 @@ export function CardStep({ card, cardId, progress, onRate }: { readonly card: Ca
             <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md, textAlign: 'center' }}>{t('session.remember')}</Text>
             <View style={{ flexDirection: 'row', gap: spacing.md }}>
               {RATINGS.map(([name, rating]) => (
-                <View key={name} style={{ flex: 1, gap: spacing.sm, alignItems: 'center' }}>
+                <View key={name} style={{ flex: 1, gap: spacing.sm }}>
                   <Button label={t(`session.rate.${name}`)} kind={name === 'good' ? 'primary' : 'secondary'} grow onPress={() => onRate(rating)} testID={`rate-${name}`} />
-                  {intervals === null ? null : <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.sm }}>{say(intervals[name])}</Text>}
+                  {intervals === null ? null : <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.sm, textAlign: 'center' }}>{say(intervals[name])}</Text>}
                 </View>
               ))}
             </View>

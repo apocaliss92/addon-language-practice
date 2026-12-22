@@ -14,7 +14,7 @@ export function PlanList({ stats, started, finished }: { readonly stats: readonl
       {shown.map((group, i) => {
         const value = finished
           ? group.id === 'mistakes' && group.graded > 0
-            ? t('today.rightOf', { right: group.right, graded: group.graded })
+            ? t(`today.rightOf.${group.right === 1 ? 'one' : 'other'}`, { right: group.right, graded: group.graded })
             : plural(t, 'today.reviewed', group.done)
           : started && group.done > 0
             ? t('today.groupProgress', { done: group.done, total: group.total })

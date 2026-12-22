@@ -66,8 +66,8 @@ export function TodayHome({ today, idiom, onStart, onActivities, onIdiom, onLess
           <Section>
             <Row
               icon="book-open"
-              label={t(lesson.lesson.done > 0 ? 'today.continueLesson' : 'today.startLesson', { title: lesson.lesson.lesson.title })}
-              description={t('today.lessonCount', { done: lesson.lesson.done, total: lesson.lesson.total })}
+              label={t(lesson.lesson.done > 0 ? 'today.continueLesson' : 'today.startLesson')}
+              description={t('today.lessonCount', { title: lesson.lesson.lesson.title, done: lesson.lesson.done, total: lesson.lesson.total })}
               onPress={onLesson}
               last
               testID="today-lesson"

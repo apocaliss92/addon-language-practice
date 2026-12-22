@@ -21,7 +21,7 @@ export function ReviewSettings({ draft }: { readonly draft: ReviewDraftState }):
           <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{t(`settings.reviewLengthHint.${n === 1 ? 'one' : 'other'}`, { n })}</Text>
         </View>
       </Section>
-      <ActivityRows draft={draft} />
+      <ActivityRows draft={draft} title={t('settings.reviewActivities')} />
     </>
   )
 }

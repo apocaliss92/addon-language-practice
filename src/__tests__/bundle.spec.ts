@@ -109,7 +109,7 @@ describe('the built native app', () => {
     expect(list.map((s) => s.id)).toEqual(['lessons', 'today', 'review'])
     expect(list.length).toBeLessThanOrEqual(4)
     expect(list.every((s) => s.icon.length > 0)).toBe(true)
-    expect(list.map((s) => s.label)).toEqual(['Lezioni', 'Ripasso'])
+    expect(list.map((s) => s.label)).toEqual(['Lezioni', 'Oggi', 'Ripasso'])
     expect(typeof (sections.props.settings as { render?: unknown }).render).toBe('function')
   })
 })
