@@ -27,7 +27,8 @@ Generating or extending content: follow `.claude/skills/generate-language-conten
 | `src/shared/languages/` | One profile per language: genders and articles, whether plurals are required, which verb fields from which level, the answer normaliser. A new language is a profile and its tests. |
 | `src/content-build/` | The validator and the builder: id checks, profile checks, the real answer checker run on every exercise, duplicates, review record. |
 | `scripts/validate-content.ts` | `npm run validate:content`: findings (errors fail, warnings print), sizes, coverage. |
-| `scripts/lock-ids.ts` | `npm run content:lock -- <pair> [--remove <id>=<reason>]`: the only command that writes `ids.lock.json`. |
+| `src/shared/content/read.ts` | How the phone reads content: version first, unknown keys ignored, an unknown exercise kind skipped, an unreadable level reported. The schemas stay strict for the build. |
+| `scripts/lock-ids.ts` | `npm run content:lock -- --pair <pair> [--first] [--remove <id>=<reason>] [--rename <old>=<new>]` (named arguments, any order): the only command that writes `ids.lock.json` (`--first` creates it; `--rename` also writes `id-map.json`). |
 | `scripts/build-content.ts` | Validates, then writes `dist/content`: the catalog (level, unit, bytes, hash, counts), the index, units, idiom deck and placement per pair. |
 | `src/shared/` | Pure logic shared by hub, app and tests: FSRS, answer checking, placement, progress and its merge, the content schema. |
 | `src/hub/` | The backend: routes, the per-user progress store, the reminder rule, the extra lesson. |

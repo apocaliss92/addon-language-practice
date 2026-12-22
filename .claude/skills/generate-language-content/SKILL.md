@@ -29,11 +29,25 @@ edited on a node. (The optional "extra lesson" in the app is a different thing: 
 
 ## 2. Schema v2, in brief
 
-- **Ids:** `^[a-z0-9][a-z0-9-]*$`. Item `<lemma>-<sense>` (`bank-geld`), lesson a slug, exercise
-  `<lesson>-<slug>`; unique inside the pair. An id never changes its lemma and is never reused.
+- **Strict keys:** every object refuses a key it does not know, so a misspelt optional key is an error that
+  names it.
+- **Ids:** `^[a-z0-9][a-z0-9-]*$`. A `word` is the lemma slug (`ä`=ae, `ö`=oe, `ü`=ue, `ß`=ss, accents dropped,
+  other characters `-`): `hund`, and `<lemma>-<sense>` (`bank-geld`) ONLY when the lemma has several senses
+  (at most one sense may keep the bare id; a lemma with ONE sense never carries a suffix: `hund-tier` for a lone
+  `Hund` is refused). A phrase or idiom has a free slug. A lesson is a slug, an exercise
+  `<lesson>-<slug>` (`placement-<slug>` in the placement test); unique inside the pair. An id never changes its
+  lemma and is never reused; a wrong id is moved with a rename (section 3, step 4).
 - **Item** (`kind`): `word` (then `pos`), `phrase`, `idiom` (only in the deck). A noun carries `gender` and
   `plural` (text, or `null` when it has none); a verb carries `separable`, `auxiliary`, `participle`,
   `preterite` as the language profile asks from the level on; `illustrable: true` on a concrete noun.
+  Optional per language: noun `genitive`, `alsoGender` (a second accepted gender in the same sense, different
+  from `gender`), `article` (the article shown, overriding the profile rule: Italian `l'`, `lo`, `il`; the rule
+  already gives `l'acqua`, `lo zio`), `pluralOnly: true` (no `gender`, no `plural`, no `alsoGender`, no
+  `genitive`, no gender exercise or card, the profile's plural article; an Italian plural-only noun keeps its
+  gender because its article depends on it); verb `reflexive: true` and `present` (irregular forms by person,
+  persons from the profile); an adjective has its own `pos: adjective` with optional `comparative` and
+  `superlative`. `governs` is `{ case, preposition? }` with `case` from the profile's closed set (German:
+  accusative, dative, genitive).
   Common: `term` (lemma, no article: the article comes from the gender), `meaning`, `level`, `topics`,
   `register`, `examples` (>= 1), optional `speech`, `contrast`, `governs`.
 - **Idiom:** `literal`, `equivalent`, `equivalence` (`same-image|different-image|none`), `register` (required),
@@ -46,8 +60,22 @@ edited on a node. (The optional "extra lesson" in the app is a different thing: 
   (`cards|listening|writing|speaking|idioms|reading`, valid for the type), and a required `explanation`.
   `fill` and `translate` also carry `full` (the whole sentence). Optional on any: `others` (other VALID forms:
   a typo that lands on one is wrong, never "almost"), `distinct` (spellings that fold to an answer but are
-  another word: wrong), `strictAccents`, `speech`. `reorder` may add `orders` (other accepted orders, as
-  sentences). `match` and `reading` are in the format; the app skips them until it has a screen.
+  another word: wrong; a `distinct` entry equal to the typed text is wrong even where capitals are a note, so
+  `Sie`/`sie` works), `strictAccents` (a warning where the language gives it no effect), `speech`. `reorder`
+  may add `orders`: other accepted orders as TILE SEQUENCES (`[["Der","Hund"],...]`), each the same tiles as
+  `words`; a second order may differ in the capital of its first word. A `gender` exercise has `answer` and,
+  for a noun with `alsoGender`, `alsoAnswer`. The answer checker drops an apostrophe with no space in German
+  (`geht's` = `gehts`, also `’`) and keeps it as a space in English and Italian. `match` and `reading` are in the format; the app skips them until it has a screen.
+- **Reading is tolerant, writing is strict - from this one definition.** The build refuses an unknown key;
+  the phone (`src/shared/content/read.ts`) reads `schemaVersion` first (a newer one is "this needs a newer
+  app"), ignores unknown keys, skips an exercise whose `type` it does not know (the lesson is read, and can be
+  finished, without it; it is never recorded) and reports a level it cannot read instead of dropping it.
+  So a new exercise kind or field is safe to add to the format: older apps keep working. The size and the mix of
+  a lesson (10 to 14 exercises, 4 types) are authoring rules the validator reports as `lesson-shape`, not part
+  of the format.
+- **The id map is content.** `content/<pair>/id-map.json` is served by the hub (`/idmap/<pair>`) and loaded by
+  the hub at start and by the phone with the catalog, for every pair: nothing lists pairs in code. A chain of
+  renames (`hund`, `hunde`, `hundee`) is followed to its end in one application.
 - **Unit:** an optional `review` record (`date`, `checker`, `fixed`, `dropped`): the second pass. A pair listed
   in `REVIEW_REQUIRED` (`src/content-build/validate.ts`, today `it-de`) does not ship a unit without it.
 
@@ -61,8 +89,12 @@ edited on a node. (The optional "extra lesson" in the app is a different thing: 
    attribution in the CHANGELOG line.
 3. **Write the unit file** and add the unit to `index.json`. Rotate exercise types (section 4). Every
    exercise names its `items` and explains the answer. Vary the position of the right option of a `choice`.
-4. **Lock the ids:** `npm run content:lock -- <pair>` records the new ids. Taking a published id away needs
-   `--remove <id>=<reason>`; the build refuses a vanished id, a changed lemma or a reused id otherwise.
+4. **Lock the ids:** `npm run content:lock -- --pair <pair>` records the new ids (named arguments, any order;
+   `--key=value` works too). The FIRST lock of a pair is `npm run content:lock -- --pair <pair> --first`;
+   without `ids.lock.json` the validator errors and prints it, and `--first` is refused once a lock exists.
+   Taking a published id away needs `--remove <id>=<reason>`. Moving a published id keeps the learner's
+   progress: `--rename <old>=<new>` writes `renamed` in the lock and `renames` in `id-map.json` (cards
+   `<old>:<facet>` follow). The build refuses a vanished id, a changed lemma or a reused id otherwise.
 5. **Validate:** `npm run validate:content`. Errors exit 1. The checks are listed in section 5.
 6. **Correctness pass** (a second read, a different model or a fresh context, with the schema and this file as
    the only input). For EVERY exercise: the sentence is grammatical and natural (accents, articles, gender,
@@ -101,11 +133,19 @@ noun without gender or plural, a verb without the fields its profile needs; an e
 later item; a typed answer the real checker does not accept; a distractor, `others` or `distinct` entry the
 checker accepts; `full` that does not match; the answer inside its own prompt; a reorder with two orders; a
 gender exercise on a non-noun; an activity not valid for the type; a choice whose right answer sits in one
-position in more than half of a unit's choices; a duplicate exercise or item; an item above its level;
+position in more than half of a unit's choices; a duplicate exercise or item; an item above its level; a `distinct` entry equal to a choice's own options
+(without the other form listed); a dictation whose `spoken` is not an accepted answer; a missing
+`ids.lock.json`; an id not in the id format; a unit over 60 KB or a catalog over 100 KB; a plural-only noun with
+a gender exercise; a `governs` case, article form or present person the profile does not know; the answer
+inside its prompt as two or more whole words (accents compared exactly); a real person's name;
 a sentence over the level's word limit; a real-looking name, an address, an e-mail or a number string; a
 missing `review` where the pair requires it.
 
-Warnings (printed, exit 0): near-duplicate prompts or example sentences; a separable verb with no example
+A schema error in one unit is reported once: the follow-on lock and unit-missing errors are suppressed.
+
+Warnings (printed, exit 0): a one-word answer inside its prompt; a real brand (a short list, matched as a
+capitalised whole word; countries, cities and nationalities are allowed); `strictAccents` where it has no
+effect; near-duplicate prompts or example sentences; a separable verb with no example
 that shows it separated.
 
 Not checked yet: grammar tags against the syllabus spine, and cross-checks against an open lexicon.
