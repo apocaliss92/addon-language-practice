@@ -1,21 +1,21 @@
 import { useState } from 'react'
-import { View } from 'react-native'
 import { EmptyState, useHostBack, useKitNetwork } from '@dominevo/viewer-kit'
 import { LEVELS, type Language, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
 import { addWords, lessonScoreOf, markExercise, setLevel, startRepeat } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
 import { ContentNotice } from './ContentNotice.js'
-import { ExercisePlayer } from './ExercisePlayer.js'
+import { ExercisePlayer } from './player/ExercisePlayer.js'
 import { saveNotice } from './model/save-notice.js'
-import { SaveNoticeLine } from './path/SaveNoticeLine.js'
+import { DEVICE_CAPABILITIES } from './capabilities.js'
+import { lessonResult, nextLesson } from './model/lesson-result.js'
+import { isShown } from './model/shown.js'
+import { LessonResult } from './player/LessonResult.js'
 import { lessonStart } from './model/lesson-start.js'
 import { cardsMetIn } from './model/review-words.js'
 import { recogniseCard } from '../shared/id-maps.js'
 import { levelAfterProgress } from './model/level-flow.js'
-import { percent } from './model/format.js'
 import { continueTarget, levelPercent, unitRows, type ReadyUnitRow, type UnitRow } from './model/path.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
-import { useTheme } from './theme.js'
 import { usePractice } from './practice.js'
 import { usePushedScreen } from './pushed-screen.js'
 import type { LevelTab } from './path/LevelPicker.js'
@@ -43,7 +43,6 @@ export function LearnSection(): React.JSX.Element {
   const t = useAppT()
   const practice = usePractice()
   const network = useKitNetwork()
-  const { spacing } = useTheme()
   const { modules, pair, progress, update } = practice
   const [view, setView] = useState<View_>(LIST)
   const [chosen, setChosen] = useState<Level | null>(null)
@@ -127,6 +126,7 @@ export function LearnSection(): React.JSX.Element {
         exercises={lesson.exercises}
         language={language}
         doneIds={view.doneIds}
+        saving={saving}
         onExit={() => setView(origin)}
         onSettled={(settled) => {
           // The outcome of the first attempt is all that is stored; a skipped exercise feeds nothing, and
@@ -147,16 +147,21 @@ export function LearnSection(): React.JSX.Element {
     const done = view.lesson
     const origin = view.from
     const words = done.items.filter((item) => progress.cards[recogniseCard(item.id)] !== undefined).length
-    // The score is computed from the whole lesson, so a lesson done in two sittings is scored on all of it; nothing graded has none.
+    // Counted from the whole lesson, so a lesson done in two sittings is one result; nothing graded has no score.
     const score = lessonScoreOf(progress, done.id, done.exercises.map((e) => e.id))
-    const body = score === null ? t('learn.lessonNoScore', { words }) : t('learn.lessonScore', { score: percent(score), words })
     return (
-      <View style={{ flex: 1 }}>
-        <View style={{ padding: spacing.xl }}>
-          <SaveNoticeLine notice={saving} />
-        </View>
-        <EmptyState icon="check" title={t('learn.lessonDone', { title: done.title })} body={body} action={{ label: t('common.continue'), onPress: () => setView(origin) }} />
-      </View>
+      <LessonResult
+        lesson={done}
+        result={lessonResult(progress, done, DEVICE_CAPABILITIES)}
+        words={words}
+        score={score}
+        total={done.exercises.filter((e) => isShown(e, DEVICE_CAPABILITIES)).length}
+        next={nextLesson(mine, done.id)}
+        saving={saving}
+        onBack={() => setView(origin)}
+        onDone={() => setView(origin)}
+        onNext={(lesson) => startLesson(lesson, origin)}
+      />
     )
   }
 

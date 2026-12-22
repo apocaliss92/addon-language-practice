@@ -29,7 +29,7 @@ describe('the player grades under the exercise rules', () => {
   })
 
   it('the ExercisePlayer screen grades through checkAnswer, not around it', () => {
-    const source = readFileSync(new URL('../../ExercisePlayer.tsx', import.meta.url), 'utf8')
+    const source = readFileSync(new URL('../../player/ExerciseStage.tsx', import.meta.url), 'utf8')
     expect(source).toContain('checkAnswer(exercise, answer, language)')
     expect(source).not.toContain('gradeExercise(')
   })

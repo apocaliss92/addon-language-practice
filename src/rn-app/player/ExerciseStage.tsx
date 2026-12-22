@@ -1,0 +1,115 @@
+import { useMemo, useState } from 'react'
+import { Text, View } from 'react-native'
+import { Button, KitScreenScroll } from '@dominevo/viewer-kit'
+import type { Exercise, Language } from '../../shared/content-schema.js'
+import { checkAnswer } from '../model/check-answer.js'
+import { choiceOrder, shuffledOrder } from '../model/choice-order.js'
+import { answerOf, emptyDraft, type Draft } from '../model/draft.js'
+import { feedbackOf, type Feedback } from '../model/feedback.js'
+import { optionsOf, rightIndexOf } from '../model/grade.js'
+import { groupOf, recordResult, type Session, type SkillGroup, type Step } from '../model/session.js'
+import type { SaveNotice } from '../model/save-notice.js'
+import { SaveNoticeLine } from '../path/SaveNoticeLine.js'
+import { Notice } from '../path/Notice.js'
+import { useTheme } from '../theme.js'
+import { useAppT } from '../use-t.js'
+import { FeedbackPanel } from './FeedbackPanel.js'
+import { GenderBody } from './GenderBody.js'
+import { MatchBody } from './MatchBody.js'
+import { PickBody } from './PickBody.js'
+import { promptOf } from './prompt.js'
+import { ReadingBody } from './ReadingBody.js'
+import { ReorderBody } from './ReorderBody.js'
+import { TextBody } from './TextBody.js'
+
+export interface ExerciseStageProps {
+  readonly exercise: Exercise
+  readonly session: Session
+  /** The language the learner writes: typed answers are judged by its rules. */
+  readonly language: Language
+  /** The seed of the shuffles: an exercise asked again is shown in another order. */
+  readonly seed: string
+  readonly silent: boolean
+  readonly saving: SaveNotice | null
+  readonly onSettle: (step: Step) => void
+  readonly onSkip: (group: SkillGroup) => void
+}
+
+/** What was checked: how it was judged, what the panel says, and the session as it will be after Continue. */
+interface Checked {
+  readonly feedback: Feedback
+  readonly step: Step
+}
+
+/** One exercise: its answer area, the Check button, the panel after it, and the skip when the exercise is one a learner may skip. Keyed by exercise and attempt, so the draft starts empty each time. */
+export function ExerciseStage({ exercise, session, language, seed, silent, saving, onSettle, onSkip }: ExerciseStageProps): React.JSX.Element {
+  const t = useAppT()
+  const { colors, spacing, typography } = useTheme()
+  const [draft, setDraft] = useState<Draft>(() => emptyDraft(exercise))
+  const [checked, setChecked] = useState<Checked | null>(null)
+  const answer = answerOf(exercise, draft)
+  const locked = checked !== null
+  const options = optionsOf(exercise)
+  const order = useMemo(() => choiceOrder(exercise, seed), [exercise, seed])
+  const rightOrder = useMemo(() => (exercise.type === 'match' ? shuffledOrder(exercise.pairs.length, `${exercise.id}:${seed}`) : []), [exercise, seed])
+  const group = groupOf(exercise)
+
+  const check = (): void => {
+    if (answer === null || locked) return
+    const graded = checkAnswer(exercise, answer, language)
+    const step = recordResult(session, graded.grade)
+    if (silent) onSettle(step)
+    else setChecked({ feedback: feedbackOf(graded, exercise, step.settled.length === 0), step })
+  }
+
+  const waiting = exercise.type === 'match' && draft.match.pending !== null ? exercise.pairs[draft.match.pending]?.left : undefined
+  const checkLabel = waiting === undefined ? t('player.check') : t('player.matchTapMeaning', { word: waiting })
+
+  return (
+    <>
+      <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }} keyboardShouldPersistTaps="handled">
+        <SaveNoticeLine notice={saving} />
+        {session.skipped.map((skipped) => (
+          <Notice key={skipped} icon="mic-off" text={t(`player.skipped.${skipped}`)} testID={`skipped-${skipped}`} />
+        ))}
+        <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>{t(`player.kind.${exercise.type}`)}</Text>
+        {exercise.type === 'match' ? null : (
+          <Text style={{ color: colors.foreground, fontSize: exercise.type === 'reading' ? typography.size.xl : typography.size.xxl, fontWeight: exercise.type === 'reading' ? typography.weight.regular : typography.weight.bold }}>
+            {promptOf(exercise, t)}
+          </Text>
+        )}
+
+        {options !== null && exercise.type !== 'reading' ? (
+          <PickBody options={options} order={order} picked={draft.index} answer={checked === null ? null : rightIndexOf(exercise)} onPick={(index) => setDraft({ ...draft, index })} />
+        ) : null}
+        {exercise.type === 'gender' ? (
+          <GenderBody language={language} picked={draft.gender} right={checked === null ? null : [exercise.answer, ...(exercise.alsoAnswer === undefined ? [] : [exercise.alsoAnswer])]} onPick={(gender) => setDraft({ ...draft, gender })} />
+        ) : null}
+        {exercise.type === 'fill' || exercise.type === 'translate' || exercise.type === 'dictation' || exercise.type === 'idiom-complete' ? (
+          <TextBody value={draft.text} locked={locked} tall={exercise.type === 'translate'} onChange={(text) => setDraft({ ...draft, text })} onSubmit={check} />
+        ) : null}
+        {exercise.type === 'reorder' ? <ReorderBody words={exercise.words} built={draft.built} locked={locked} onChange={(built) => setDraft({ ...draft, built })} /> : null}
+        {exercise.type === 'match' ? <MatchBody pairs={exercise.pairs} state={draft.match} rightOrder={rightOrder} checked={locked} onChange={(match) => setDraft({ ...draft, match })} /> : null}
+        {exercise.type === 'reading' ? (
+          <ReadingBody exercise={exercise} picks={draft.picks} checked={locked} onPick={(q, option) => setDraft({ ...draft, picks: draft.picks.map((p, i) => (i === q ? option : p)) })} />
+        ) : null}
+        {exercise.type === 'pronunciation' ? <SaidIt said={draft.said} locked={locked} onToggle={() => setDraft({ ...draft, said: !draft.said })} /> : null}
+      </KitScreenScroll>
+
+      <View style={{ padding: spacing.xl, gap: spacing.lg, borderTopWidth: checked === null ? 1 : 2, borderTopColor: checked === null ? colors.border : checked.feedback.tone === 'good' ? colors.success : colors.danger, backgroundColor: colors.backgroundElevated }}>
+        {checked === null ? null : <FeedbackPanel feedback={checked.feedback} />}
+        {checked === null ? (
+          <Button label={checkLabel} size="lg" disabled={answer === null} onPress={check} testID="check" />
+        ) : (
+          <Button label={t('player.continue')} size="lg" kind={checked.feedback.tone === 'good' ? 'primary' : 'secondary'} onPress={() => onSettle(checked.step)} testID="continue" />
+        )}
+        {group !== null && checked === null ? <Button label={t(`player.skip.${group}`)} kind="secondary" onPress={() => onSkip(group)} testID={`skip-${group}`} /> : null}
+      </View>
+    </>
+  )
+}
+
+function SaidIt({ said, locked, onToggle }: { readonly said: boolean; readonly locked: boolean; readonly onToggle: () => void }): React.JSX.Element {
+  const t = useAppT()
+  return <Button label={t('player.saidIt')} kind={said ? 'primary' : 'secondary'} disabled={locked} onPress={onToggle} />
+}

@@ -186,6 +186,7 @@ declare module 'react-native' {
     readonly keyboardShouldPersistTaps?: 'always' | 'never' | 'handled'
     readonly nestedScrollEnabled?: boolean
     readonly showsHorizontalScrollIndicator?: boolean
+    readonly testID?: string
     readonly children?: ReactNode
   }
   /** The imperative handle of a ScrollView ref. */
@@ -281,6 +282,13 @@ declare module 'react-native' {
     readonly absoluteFill: ViewStyle
     readonly create: <T extends Readonly<Record<string, ViewStyle | TextStyle>>>(styles: T) => T
   }
+  export interface KeyboardAvoidingViewProps {
+    readonly style?: StyleProp<ViewStyle>
+    /** `padding` lifts the content by the keyboard's height; leave it off where the window already resizes. */
+    readonly behavior?: 'height' | 'position' | 'padding'
+    readonly children?: ReactNode
+  }
+  export const KeyboardAvoidingView: ComponentType<KeyboardAvoidingViewProps>
   export const Platform: { readonly OS: string }
   export const AppState: {
     readonly addEventListener: (
