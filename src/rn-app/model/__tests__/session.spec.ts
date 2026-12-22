@@ -3,7 +3,7 @@ import type { Exercise } from '../../../shared/content-schema.js'
 import * as make from './make.js'
 import { choiceOrder, shuffledOrder } from '../choice-order.js'
 import { isShown } from '../shown.js'
-import { attemptOf, currentExercise, groupOf, isOver, MAX_ASKS, progressOf, recordResult, settleHidden, skipGroup, startSession, summarise } from '../session.js'
+import { attemptOf, currentExercise, groupOf, isOver, MAX_ASKS, progressOf, heldSkips, openSession, recordResult, skipGroup, startSession, summarise, type SkillGroup, type Step } from '../session.js'
 
 const fill = (id: string): Exercise => make.fill(id, 'Io ___.', ['sono'])
 const listening: Exercise = make.listening('l1', 'Come stai?', ['How are you?', 'Where are you?'], 0)
@@ -117,26 +117,31 @@ describe('choiceOrder', () => {
   })
 })
 
-const SILENT = { speak: false, recognise: false } as const
+const SILENT: { readonly speak: boolean; readonly recognise: boolean } = { speak: false, recognise: false }
 const shownWith = (caps: { readonly speak: boolean; readonly recognise: boolean }) => (e: Exercise): boolean => isShown(e, caps)
 
+type Caps = { readonly speak: boolean; readonly recognise: boolean }
+const open = (exercises: Exercise[], doneIds: string[] = [], caps: Caps = SILENT, held: readonly SkillGroup[] = []): Step => openSession(exercises, { doneIds, maxAsks: MAX_ASKS, shown: shownWith(caps), held })
+
 describe('exercises that are not shown (speech is not released)', () => {
-  it('are settled as skipped at once, and the shown ones around them are still asked', () => {
-    const s = startSession([fill('a'), speak('p1'), listening, fill('b')], [], MAX_ASKS, shownWith(SILENT))
-    const step = settleHidden(s)
-    expect(step.settled.map((x) => [x.exercise.id, x.outcome])).toEqual([['p1', 'skipped'], ['l1', 'skipped']])
+  it('leave the queue at once and are never settled, so nothing about them is stored', () => {
+    const step = open([fill('a'), speak('p1'), listening, fill('b')])
+    expect(step.settled).toEqual([])
     expect(step.session.queue).toEqual(['a', 'b'])
     expect(step.session.skipped).toEqual([])
+    expect(step.session.first).toEqual({})
   })
 
-  it('never block the end: a lesson of only hidden exercises is over, with nothing graded and nothing the learner skipped', () => {
-    const step = settleHidden(startSession([speak('p1'), listening], [], MAX_ASKS, shownWith(SILENT)))
+  it('never block the end: a lesson of only hidden exercises is over, with nothing graded, nothing skipped and nothing stored', () => {
+    const step = open([speak('p1'), listening])
     expect(isOver(step.session)).toBe(true)
+    expect(step.settled).toEqual([])
     expect(summarise(step.session)).toMatchObject({ right: 0, wrong: 0, skipped: 0, score: null })
+    expect(progressOf(step.session)).toEqual({ done: 0, total: 0 })
   })
 
   it('stay out of the progress count: n of m counts the shown exercises only', () => {
-    let s = settleHidden(startSession([fill('a'), speak('p1'), fill('b')], [], MAX_ASKS, shownWith(SILENT))).session
+    let s = open([fill('a'), speak('p1'), fill('b')]).session
     expect(progressOf(s)).toEqual({ done: 0, total: 2 })
     s = recordResult(s, 'wrong').session
     expect(progressOf(s)).toEqual({ done: 0, total: 2 })
@@ -145,19 +150,62 @@ describe('exercises that are not shown (speech is not released)', () => {
   })
 
   it('count a resumed lesson from where it stood', () => {
-    const s = settleHidden(startSession([fill('a'), speak('p1'), fill('b')], ['a'], MAX_ASKS, shownWith(SILENT))).session
-    expect(progressOf(s)).toEqual({ done: 1, total: 2 })
+    expect(progressOf(open([fill('a'), speak('p1'), fill('b')], ['a']).session)).toEqual({ done: 1, total: 2 })
   })
 
-  it('are shown once the device can do them', () => {
-    const s = startSession([speak('p1'), listening], [], MAX_ASKS, shownWith({ speak: true, recognise: true }))
-    expect(settleHidden(s).settled).toEqual([])
-    expect(s.queue).toEqual(['p1', 'l1'])
+  it('are asked once the device can do them', () => {
+    const step = open([speak('p1'), listening], [], { speak: true, recognise: true })
+    expect(step.session.queue).toEqual(['p1', 'l1'])
+    expect(step.settled).toEqual([])
+  })
+})
+
+describe('a skip the learner made, on resume', () => {
+  const lesson = [fill('a'), speak('p1'), listening, speak('p2'), fill('b')]
+  const both = { speak: true, recognise: true }
+
+  it('is read from the stored skipped outcome of a group', () => {
+    expect(heldSkips({ p1: 'skipped', a: 'right' }, lesson)).toEqual(['speaking'])
+    expect(heldSkips({ p1: 'right', l1: 'wrong' }, lesson)).toEqual([])
+    expect(heldSkips({ l1: 'skipped', p1: 'skipped' }, lesson).toSorted()).toEqual(['listening', 'speaking'])
   })
 
-  it('a hidden exercise already settled by an earlier sitting is not settled again', () => {
-    const s = startSession([fill('a'), speak('p1')], ['p1'], MAX_ASKS, shownWith(SILENT))
-    expect(settleHidden(s).settled).toEqual([])
+  it('holds for the rest of the lesson: the group is skipped again, stored, the other group still asked', () => {
+    const step = open(lesson, ['a', 'p1'], both, ['speaking'])
+    expect(step.settled.map((x) => [x.exercise.id, x.outcome])).toEqual([['p2', 'skipped']])
+    expect(step.session.skipped).toEqual(['speaking'])
+    expect(step.session.queue).toEqual(['l1', 'b'])
+  })
+
+  it('a lesson of the next run (no stored skip) asks the group again', () => {
+    expect(open(lesson, [], both, heldSkips({}, lesson)).session.queue).toEqual(['a', 'p1', 'l1', 'p2', 'b'])
+  })
+})
+
+describe('an exercise answered wrong and not yet asked again', () => {
+  it('is reported as waiting with its wrong first attempt, so it can be stored before the learner leaves', () => {
+    const s = startSession([fill('a'), fill('b')])
+    const step = recordResult(s, 'wrong')
+    expect(step.settled).toEqual([])
+    expect(step.waiting.map((x) => [x.exercise.id, x.outcome])).toEqual([['a', 'wrong']])
+  })
+  it('reports nothing waiting for a right answer, for the retry that settles it, or after the last ask', () => {
+    const s = startSession([fill('a')], [], 2)
+    expect(recordResult(s, 'right').waiting).toEqual([])
+    const again = recordResult(s, 'wrong').session
+    expect(recordResult(again, 'right').waiting).toEqual([])
+    expect(recordResult(again, 'wrong').waiting).toEqual([])
+  })
+})
+
+describe('a mistake that was reviewed', () => {
+  it('counts only an exercise answered wrong first and right on a later ask, never one still wrong at the end', () => {
+    let s = startSession([fill('a'), fill('b')], [], 2)
+    s = recordResult(s, 'wrong').session
+    s = recordResult(s, 'wrong').session
+    s = recordResult(s, 'right').session
+    s = recordResult(s, 'wrong').session
+    expect(summarise(s)).toMatchObject({ wrong: 2, recovered: 1 })
   })
 })
 

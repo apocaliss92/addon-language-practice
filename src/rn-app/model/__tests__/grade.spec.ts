@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import * as make from './make.js'
 import { ExerciseSchema } from '../../../shared/content/exercise.js'
-import { expectedAnswer, gradeExercise, isRight, rightIndexOf } from '../grade.js'
+import { expectedAnswer, gradeExercise, isRight, rightIndexOf, type GenderLabel } from '../grade.js'
+
+const label: GenderLabel = (g) => `<${g}>`
 
 const choice = make.choice('c1', 'Which one is "cat"?', ['cane', 'gatto', 'topo'], 1)
 const fill = make.fill('f1', 'Io ___ uno studente.', ['sono'])
@@ -51,13 +53,13 @@ describe('gradeExercise', () => {
 
 describe('expectedAnswer', () => {
   it('names the answer to show after a wrong one, per type', () => {
-    expect(expectedAnswer(choice)).toBe('gatto')
-    expect(expectedAnswer(fill)).toBe('Io sono uno studente.')
-    expect(expectedAnswer(translate)).toBe('Buongiorno')
-    expect(expectedAnswer(reorder)).toBe('Io sono felice')
-    expect(expectedAnswer(listening)).toBe('How are you?')
-    expect(expectedAnswer(dictation)).toBe('Come stai?')
-    expect(expectedAnswer(pronunciation)).toBe('Piacere')
+    expect(expectedAnswer(choice, label)).toBe('gatto')
+    expect(expectedAnswer(fill, label)).toBe('Io sono uno studente.')
+    expect(expectedAnswer(translate, label)).toBe('Buongiorno')
+    expect(expectedAnswer(reorder, label)).toBe('Io sono felice')
+    expect(expectedAnswer(listening, label)).toBe('How are you?')
+    expect(expectedAnswer(dictation, label)).toBe('Come stai?')
+    expect(expectedAnswer(pronunciation, label)).toBe('Piacere')
   })
 })
 
@@ -73,7 +75,7 @@ describe('the format review: reorder tiles and two genders', () => {
     // The same words cut into other tiles are not the tiles of the answer, even with as many tiles.
     expect(gradeExercise(phrase, { kind: 'words', value: ['Er ha', 'dormito', 'bene'] }, rules).grade).toBe('wrong')
     expect(gradeExercise(phrase, { kind: 'words', value: ['Er', 'ha', 'dormito', 'bene'] }, rules).grade).toBe('wrong')
-    expect(expectedAnswer(phrase)).toBe('Er ha dormito bene')
+    expect(expectedAnswer(phrase, label)).toBe('Er ha dormito bene')
   })
   it('accepts either gender of a noun with two', () => {
     const gender = ExerciseSchema.parse({ id: 'g', items: ['joghurt'], skill: 'reading', activity: 'cards', explanation: 'x', type: 'gender', noun: 'Joghurt', answer: 'masculine', alsoAnswer: 'neuter' })
@@ -100,8 +102,20 @@ describe('match and reading', () => {
     expect(gradeExercise(passage, { kind: 'answers', value: [0, null] }, rules).grade).toBe('wrong')
   })
   it('shows the pairs, or the right option of each question, as the answer', () => {
-    expect(expectedAnswer(pairs)).toBe('der Zug - il treno, das Gleis - il binario, die Verspätung - il ritardo')
-    expect(expectedAnswer(passage)).toBe('Köln, Zug')
+    expect(expectedAnswer(pairs, label)).toBe('der Zug - il treno, das Gleis - il binario, die Verspätung - il ritardo')
+    expect(expectedAnswer(passage, label)).toBe('Köln, Zug')
+  })
+})
+
+describe('the expected answer of a gender exercise', () => {
+  it('is the gender written out, never the raw enum, in a three-gender language and a two-class one', () => {
+    expect(expectedAnswer(make.gender('g1', 'Verspätung', 'feminine'), label)).toBe('<feminine>')
+    expect(expectedAnswer(make.gender('g2', 'huis', 'neuter'), label)).toBe('<neuter>')
+    expect(expectedAnswer(make.gender('g3', 'kat', 'common'), label)).toBe('<common>')
+  })
+  it('names both genders when a noun has two', () => {
+    const two = ExerciseSchema.parse({ id: 'g', items: [], skill: 'reading', activity: 'cards', explanation: 'x', type: 'gender', noun: 'Joghurt', answer: 'masculine', alsoAnswer: 'neuter' })
+    expect(expectedAnswer(two, label)).toBe('<masculine> / <neuter>')
   })
 })
 

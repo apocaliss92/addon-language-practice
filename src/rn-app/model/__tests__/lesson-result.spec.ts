@@ -28,9 +28,20 @@ describe('lessonResult', () => {
     expect(r.review).toEqual([])
   })
 
-  it('counts a skip of an exercise the device could do as the learner\'s own skip', () => {
-    const r = lessonResult(progressWith({ p: 'skipped' }), lessonOf('L1'), { speak: false, recognise: true })
-    expect(r.skipped).toBe(1)
+  it('counts a stored skip of an exercise the device can do as the learner\'s own skip, and leaves it out when the device cannot do it', () => {
+    const p = progressWith({ a: 'right', p: 'skipped' })
+    expect(lessonResult(p, lessonOf('L1'), { speak: false, recognise: true }).skipped).toBe(1)
+    expect(lessonResult(p, lessonOf('L1'), none).skipped).toBe(0)
+  })
+
+  it('a lesson of only hidden exercises has a total of 0, nothing counted and nothing to review', () => {
+    const spoken = { ...lessonOf('L1'), exercises: [make.pronunciation('p', 'Ciao', 'Hello'), make.listening('l', 'Ciao', ['x', 'y'], 0)] }
+    expect(lessonResult(emptyProgress('it-de', NOW), spoken, none)).toEqual({ total: 0, right: 0, wrong: 0, skipped: 0, review: [] })
+  })
+
+  it('reports how many exercises the device shows', () => {
+    expect(lessonResult(emptyProgress('it-de', NOW), lessonOf('L1'), none).total).toBe(3)
+    expect(lessonResult(emptyProgress('it-de', NOW), lessonOf('L1'), { speak: true, recognise: true }).total).toBe(5)
   })
 
   it('is empty for a lesson with no record', () => {

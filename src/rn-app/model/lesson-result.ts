@@ -5,6 +5,8 @@ import type { DeviceCapabilities } from '../capabilities.js'
 import { isShown } from './shown.js'
 
 export interface LessonResult {
+  /** How many exercises this device shows in the lesson: 0 for a lesson of only spoken ones. */
+  readonly total: number
   readonly right: number
   readonly wrong: number
   /** Skipped by the learner. An exercise that was never shown is not a skip, and a skip is never a wrong answer. */
@@ -19,6 +21,7 @@ export function lessonResult(progress: Progress, lesson: Lesson, caps: DeviceCap
   const shown = lesson.exercises.filter((e) => isShown(e, caps))
   const review = shown.filter((e) => outcomes[e.id] === 'wrong')
   return {
+    total: shown.length,
     right: shown.filter((e) => outcomes[e.id] === 'right').length,
     wrong: review.length,
     skipped: shown.filter((e) => outcomes[e.id] === 'skipped').length,

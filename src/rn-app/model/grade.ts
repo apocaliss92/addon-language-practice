@@ -85,8 +85,11 @@ export function isRight(grade: Grade): boolean {
   return grade === 'right' || grade === 'right-note'
 }
 
-/** The answer to show after a wrong one. */
-export function expectedAnswer(exercise: Exercise): string {
+/** A gender written out in the learner's language (the app's `gender.*` text). */
+export type GenderLabel = (gender: Gender) => string
+
+/** The answer to show after a wrong one. A gender is shown by its label, never by the raw value. */
+export function expectedAnswer(exercise: Exercise, genderLabel: GenderLabel): string {
   switch (exercise.type) {
     case 'choice':
     case 'listening':
@@ -102,7 +105,7 @@ export function expectedAnswer(exercise: Exercise): string {
     case 'reorder':
       return exercise.answer.join(' ')
     case 'gender':
-      return exercise.alsoAnswer === undefined ? exercise.answer : `${exercise.answer} / ${exercise.alsoAnswer}`
+      return exercise.alsoAnswer === undefined ? genderLabel(exercise.answer) : `${genderLabel(exercise.answer)} / ${genderLabel(exercise.alsoAnswer)}`
     case 'pronunciation':
       return exercise.phrase
     case 'match':

@@ -5,6 +5,8 @@ import * as make from './make.js'
 import { levelAfterProgress, cardIndex, termShown } from '../level-flow.js'
 import { finishLesson } from '../../../shared/__tests__/fixtures.js'
 
+/** The content below is spoken exercises: counted as a device that can speak would. */
+const ALL = { speak: true, recognise: true }
 const NOW = new Date('2026-03-10T08:00:00.000Z')
 
 function module(level: 'A1' | 'A2', lessonIds: readonly string[]): LevelContent {
@@ -43,26 +45,30 @@ describe('levelAfterProgress', () => {
   it('keeps the level while a lesson of it is below the pass score', () => {
     let p = finishLesson(emptyProgress('en-it', NOW), 'a1-l1', 0.9, NOW, 'UTC')
     p = finishLesson(p, 'a1-l2', 0.5, NOW, 'UTC')
-    expect(levelAfterProgress(p, modules, 'A1')).toBe('A1')
+    expect(levelAfterProgress(p, modules, 'A1', ALL)).toBe('A1')
   })
 
   it('moves up to the next downloaded level once every unit of the current one is done', () => {
     let p = finishLesson(emptyProgress('en-it', NOW), 'a1-l1', 0.9, NOW, 'UTC')
     p = finishLesson(p, 'a1-l2', 0.7, NOW, 'UTC')
-    expect(levelAfterProgress(p, modules, 'A1')).toBe('A2')
+    expect(levelAfterProgress(p, modules, 'A1', ALL)).toBe('A2')
   })
 
   it('a level whose lessons were all skipped moves up: a skip never blocks completion', () => {
     let p = emptyProgress('en-it', NOW)
     for (const id of ['a1-l1', 'a1-l2']) for (let i = 0; i < 10; i += 1) p = markExercise(p, id, `e-${id}-${i}`, 'skipped', NOW, 'UTC', [])
-    expect(levelAfterProgress(p, modules, 'A1')).toBe('A2')
+    expect(levelAfterProgress(p, modules, 'A1', ALL)).toBe('A2')
+  })
+
+  it('a lesson with nothing this device can do does not hold the level back', () => {
+    expect(levelAfterProgress(emptyProgress('en-it', NOW), modules, 'A1', { speak: false, recognise: false })).toBe('A2')
   })
 
   it('stays when the next level is not downloaded, and when the current level has no module', () => {
     let p = finishLesson(emptyProgress('en-it', NOW), 'a1-l1', 1, NOW, 'UTC')
     p = finishLesson(p, 'a1-l2', 1, NOW, 'UTC')
-    expect(levelAfterProgress(p, [modules[0] as LevelContent], 'A1')).toBe('A1')
-    expect(levelAfterProgress(p, [], 'A1')).toBe('A1')
+    expect(levelAfterProgress(p, [modules[0] as LevelContent], 'A1', ALL)).toBe('A1')
+    expect(levelAfterProgress(p, [], 'A1', ALL)).toBe('A1')
   })
 })
 

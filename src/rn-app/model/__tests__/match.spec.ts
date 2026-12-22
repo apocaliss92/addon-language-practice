@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { emptyMatch, isComplete, pairNumber, tapLeft, tapRight } from '../match.js'
+import { emptyMatch, isComplete, isStacked, pairNumber, tapLeft, tapRight } from '../match.js'
 
 describe('the match exercise state', () => {
   it('pairs a left word with the right one tapped after it, and numbers pairs in the order they were made', () => {
@@ -49,5 +49,16 @@ describe('the match exercise state', () => {
     expect(isComplete(s)).toBe(false)
     s = tapRight(tapLeft(s, 1), 0)
     expect(isComplete(s)).toBe(true)
+  })
+})
+
+describe('a match whose words do not fit two columns', () => {
+  const pairsOf = (...left: string[]): readonly { readonly left: string; readonly right: string }[] => left.map((l) => ({ left: l, right: 'x' }))
+  it('stacks when any single word is longer than a half-width column holds, whatever the language', () => {
+    expect(isStacked(pairsOf('der Bahnsteig', 'die Fahrplanauskunft', 'das Gleis'))).toBe(true)
+    expect(isStacked([{ left: 'il binario', right: 'Anschlussverbindungen' }])).toBe(true)
+  })
+  it('stays in two columns for short words, however many words a label has', () => {
+    expect(isStacked(pairsOf('der Bahnsteig', 'die Verspätung', 'le informazioni sugli orari'))).toBe(false)
   })
 })

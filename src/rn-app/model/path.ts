@@ -4,6 +4,9 @@
  */
 import type { Lesson, LevelContent, UnitFile } from '../../shared/content-schema.js'
 import { exercisesDone, lessonFinished, lessonScoreOf, unitDone, type Progress } from '../../shared/progress.js'
+import { DEVICE_CAPABILITIES, type DeviceCapabilities } from '../capabilities.js'
+import { askableIds, countedShape } from './lesson-ids.js'
+import { isShown } from './shown.js'
 
 export type LessonState = 'done' | 'in-progress' | 'next' | 'open'
 
@@ -52,9 +55,10 @@ export interface GapUnitRow {
 
 export type UnitRow = ReadyUnitRow | GapUnitRow
 
-function lessonRows(unit: UnitFile, progress: Progress): readonly LessonRow[] {
+function lessonRows(unit: UnitFile, progress: Progress, caps: DeviceCapabilities): readonly LessonRow[] {
   const rows = unit.lessons.map((lesson) => {
-    const ids = lesson.exercises.map((e) => e.id)
+    // Counted over what this device shows: an exercise it cannot do is neither done nor left.
+    const ids = askableIds(progress.completed[lesson.id], lesson.exercises, caps)
     const finished = lessonFinished(progress, lesson.id, ids)
     // A lesson finished as a whole may carry no per-exercise outcome: it counts in full.
     const done = finished ? ids.length : exercisesDone(progress, lesson.id, ids)
@@ -65,11 +69,11 @@ function lessonRows(unit: UnitFile, progress: Progress): readonly LessonRow[] {
   return rows.map((row, i) => (i === next && row.state === 'open' ? { ...row, state: 'next' as const } : row))
 }
 
-function readyRow(unit: UnitFile, number: number, progress: Progress): ReadyUnitRow {
-  const lessons = lessonRows(unit, progress)
+function readyRow(unit: UnitFile, number: number, progress: Progress, caps: DeviceCapabilities): ReadyUnitRow {
+  const lessons = lessonRows(unit, progress, caps)
   const total = lessons.reduce((sum, l) => sum + l.total, 0)
   const done = lessons.reduce((sum, l) => sum + l.done, 0)
-  const state: UnitState = unitDone(unit, progress) ? 'done' : done > 0 ? 'in-progress' : 'not-started'
+  const state: UnitState = unitDone({ lessons: unit.lessons.map((lesson) => countedShape(progress, lesson, caps)).filter((lesson) => lesson.exercises.length > 0) }, progress) ? 'done' : done > 0 ? 'in-progress' : 'not-started'
   return {
     kind: 'ready',
     number,
@@ -83,7 +87,7 @@ function readyRow(unit: UnitFile, number: number, progress: Progress): ReadyUnit
 }
 
 /** The units of a level in the hub's order: those read, with the ones left out put back in their place. */
-export function unitRows(module: LevelContent, gaps: readonly UnitGap[], progress: Progress): readonly UnitRow[] {
+export function unitRows(module: LevelContent, gaps: readonly UnitGap[], progress: Progress, caps: DeviceCapabilities = DEVICE_CAPABILITIES): readonly UnitRow[] {
   const rows: UnitRow[] = []
   const ready = [...module.units]
   const total = ready.length + gaps.length
@@ -91,7 +95,7 @@ export function unitRows(module: LevelContent, gaps: readonly UnitGap[], progres
     const gap = gaps.find((g) => g.position === position)
     const unit = gap === undefined ? ready.shift() : undefined
     if (gap !== undefined) rows.push({ kind: 'gap', number: position + 1, id: gap.id, title: gap.title, reason: gap.reason })
-    else if (unit !== undefined) rows.push(readyRow(unit, position + 1, progress))
+    else if (unit !== undefined) rows.push(readyRow(unit, position + 1, progress, caps))
   }
   return rows
 }
@@ -114,13 +118,16 @@ export function continueTarget(rows: readonly UnitRow[]): ContinueTarget | null 
 }
 
 /** Exercises done over `listedExercises`, the count the hub lists for the whole level, so a unit left out is not counted as done. 0..100. */
-export function levelPercent(module: LevelContent, listedExercises: number, progress: Progress): number {
-  if (listedExercises <= 0) return 0
+export function levelPercent(module: LevelContent, listedExercises: number, progress: Progress, caps: DeviceCapabilities = DEVICE_CAPABILITIES): number {
+  // The hub's count includes the exercises this device cannot do; they are not part of its level.
+  const hidden = module.units.flatMap((u) => u.lessons).reduce((sum, lesson) => sum + lesson.exercises.filter((e) => !isShown(e, caps)).length, 0)
+  const listed = listedExercises - hidden
+  if (listed <= 0) return 0
   const done = module.units
     .flatMap((u) => u.lessons)
     .reduce((sum, lesson) => {
-      const ids = lesson.exercises.map((e) => e.id)
+      const ids = askableIds(progress.completed[lesson.id], lesson.exercises, caps)
       return sum + (lessonFinished(progress, lesson.id, ids) ? ids.length : exercisesDone(progress, lesson.id, ids))
     }, 0)
-  return Math.min(100, Math.round((done / listedExercises) * 100))
+  return Math.min(100, Math.round((done / listed) * 100))
 }

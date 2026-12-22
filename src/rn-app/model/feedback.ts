@@ -1,5 +1,5 @@
 import type { Exercise } from '../../shared/content-schema.js'
-import { expectedAnswer, type Graded } from './grade.js'
+import { expectedAnswer, type GenderLabel, type Graded } from './grade.js'
 
 export interface RightNote {
   /** The text key of the remark (`player.note.<note>`). */
@@ -21,8 +21,8 @@ export interface Feedback {
   readonly again: boolean
 }
 
-export function feedbackOf(graded: Graded, exercise: Exercise, again: boolean): Feedback {
-  const answer = expectedAnswer(exercise)
+export function feedbackOf(graded: Graded, exercise: Exercise, again: boolean, genderLabel: GenderLabel): Feedback {
+  const answer = expectedAnswer(exercise, genderLabel)
   const base = { explanation: exercise.explanation, again, note: null, answer: null }
   switch (graded.grade) {
     case 'right':
