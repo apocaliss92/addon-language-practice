@@ -323,7 +323,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«Auf Wiedersehen» è l'addio formale, alla lettera «fino a rivederci», come «arrivederci». Si scrive in due parole e «Wiedersehen» ha la maiuscola.",
+          "explanation": "«Auf Wiedersehen» è il congedo formale, alla lettera «fino a rivederci», come «arrivederci». Si scrive in due parole e «Wiedersehen» ha la maiuscola.",
           "prompt": "Arrivederci! (in modo formale)",
           "answers": [
             "Auf Wiedersehen"
@@ -490,7 +490,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«Wie heißt du?» è alla lettera «come ti chiami», ma «heißen» non è riflessivo come «chiamarsi»: non c'è nessun «ti». «Wie bist du?» chiederebbe invece com'è una persona.",
+          "explanation": "«Wie heißt du?» vuol dire «come ti chiami?», ma in tedesco non c'è nessun «ti». «Wie bist du?» chiederebbe invece com'è una persona.",
           "prompt": "Come chiedi a un amico «Come ti chiami?»",
           "options": [
             "Wie bist du?",
@@ -597,7 +597,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "In una presentazione il soggetto va detto: «Heiße Anna» non è corretto, a differenza dell'italiano «Mi chiamo Anna». In mezzo alla frase «ich» ha la minuscola.",
+          "explanation": "Di norma «ich» si dice sempre, a differenza dell'italiano «Mi chiamo Anna», dove l'«io» si omette. In mezzo alla frase «ich» ha la minuscola.",
           "prompt": "Hallo, ___ heiße Anna.",
           "answers": [
             "ich"
@@ -689,7 +689,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Serve «ich»: «Heiße Lena» non è corretto. E non c'è nessun «mi»: il verbo «heißen» da solo vuol già dire «chiamarsi».",
+          "explanation": "Di norma serve «ich», che in italiano si omette. E non c'è nessun «mi»: il verbo «heißen» da solo vuol già dire «chiamarsi».",
           "prompt": "Mi chiamo Lena. (con «heißen»)",
           "answers": [
             "Ich heiße Lena"
@@ -740,11 +740,11 @@
         "examples": [
           {
             "text": "Ich bin müde.",
-            "translation": "Sono stanco."
+            "translation": "Sono stanco/a."
           },
           {
             "text": "Du bist super.",
-            "translation": "Sei fantastico."
+            "translation": "Sei fantastico/a."
           },
           {
             "text": "Hallo Anna, wie geht's?",
@@ -775,7 +775,7 @@
             },
             {
               "text": "Du bist müde.",
-              "translation": "Sei stanco."
+              "translation": "Sei stanco/a."
             }
           ]
         },
@@ -815,7 +815,7 @@
           "pos": "adjective",
           "id": "muede",
           "term": "müde",
-          "meaning": "stanco",
+          "meaning": "stanco/a",
           "level": "A1",
           "contrast": [
             "ü"
@@ -823,7 +823,7 @@
           "examples": [
             {
               "text": "Ich bin müde.",
-              "translation": "Sono stanco."
+              "translation": "Sono stanco/a."
             }
           ]
         },
@@ -905,10 +905,10 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«bin» è «sono» (sein, con «ich») e «müde» è «stanco». «Mir geht's schlecht» sarebbe invece «sto male».",
+          "explanation": "«bin» è «sono» (sein, con «ich») e «müde» è «stanco/a». «Mir geht's schlecht» sarebbe invece «sto male».",
           "prompt": "Che cosa significa «Ich bin müde»?",
           "options": [
-            "Sono stanco",
+            "Sono stanco/a",
             "Sto male",
             "Sono bravo"
           ],
@@ -943,8 +943,8 @@
           "explanation": "«Mir geht's gut» vuol dire «sto bene» e «danke» vuol dire «grazie». «Gut» significa bene.",
           "spoken": "Mir geht's gut, danke.",
           "options": [
-            "Sono stanco, grazie.",
-            "Come stai, grazie?",
+            "Sono stanco/a, grazie.",
+            "Come stai? Grazie",
             "Sto bene, grazie."
           ],
           "answer": 2
@@ -973,7 +973,7 @@
             },
             {
               "left": "müde",
-              "right": "stanco"
+              "right": "stanco/a"
             },
             {
               "left": "super",
@@ -1045,7 +1045,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«dir» vuol dire «a te»: «Und dir?» è la domanda di ritorno, come l'italiano «e tu?». In tedesco si dice proprio «e a te?», quindi non si usa «du» qui.",
+          "explanation": "«dir» vuol dire «a te»: «Und dir?» è la domanda di ritorno, alla lettera «e a te?». Anche «Und du?» si sente spesso, ma qui il suggerimento chiede «a te».",
           "prompt": "Mir geht's gut. Und ___? (a te)",
           "answers": [
             "dir"
@@ -1106,7 +1106,7 @@
           "skill": "writing",
           "activity": "writing",
           "explanation": "Per «io» serve «ich» e la forma di «sein» è «bin»: Ich bin müde. Se non hai la «ü» sulla tastiera scrivi «ue»: «muede». I due puntini fanno parte della parola e cambiano il suono: «mude» è un errore.",
-          "prompt": "Sono stanco.",
+          "prompt": "Sono stanco/a.",
           "answers": [
             "Ich bin müde"
           ],
@@ -1127,7 +1127,10 @@
             "Mir geht's gut, danke",
             "Mir geht es gut, danke",
             "Es geht mir gut, danke",
-            "Gut, danke"
+            "Gut, danke",
+            "Danke, gut",
+            "Danke, mir geht's gut",
+            "Danke, mir geht es gut"
           ],
           "full": "Mir geht's gut, danke."
         },
@@ -1462,7 +1465,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«er» è lui e «sie» minuscolo è lei. Con «er» e «sie» il verbo finisce in «-t»: er heißt, sie heißt.",
+          "explanation": "«er» è lui e «sie» minuscolo è lei. Con «er» e con «sie» (lei) il verbo finisce in «-t»: er heißt, sie heißt. Con «sie» (loro) finisce in «-en».",
           "prompt": "___ heißt Paul. (lui)",
           "answers": [
             "Er"
@@ -1521,7 +1524,7 @@
           ],
           "skill": "speaking",
           "activity": "speaking",
-          "explanation": "In «Sie» la «s» è sonora, come in «rosa», e «ie» si legge «i» lunga. Anche «Wie» ha la «w» che suona come una «v» italiana.",
+          "explanation": "In «Sie» la «s» è sonora, come la «s» di «sbaglio», e «ie» si legge «i» lunga. Anche «Wie» ha la «w» che suona come una «v» italiana.",
           "phrase": "Wie heißen Sie?",
           "meaning": "Come si chiama? (formale)"
         }
@@ -1899,7 +1902,9 @@
           "explanation": "«Woher» chiede la provenienza («da dove») e «wo» chiede il luogo («dove»): Woher kommst du? vuol dire da quale posto vieni, Wo wohnst du? dove abiti. Il verbo viene subito dopo la parola interrogativa e con «du» finisce in «-st».",
           "prompt": "Da dove vieni?",
           "answers": [
-            "Woher kommst du"
+            "Woher kommst du",
+            "Woher bist du",
+            "Wo kommst du her"
           ],
           "full": "Woher kommst du?"
         },
@@ -1975,11 +1980,11 @@
               "answer": 2
             },
             {
-              "prompt": "Dove abita Anna?",
+              "prompt": "Che cosa dice Anna su dove abita?",
               "options": [
-                "Qui",
-                "In Italia",
-                "Non lo dice"
+                "Dice che abita qui",
+                "Dice che abita in Italia",
+                "Non dice niente"
               ],
               "answer": 0
             }
