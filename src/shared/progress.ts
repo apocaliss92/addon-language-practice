@@ -209,7 +209,12 @@ function maxScore(a: number | null, b: number | null): number | null {
   return Math.max(a, b)
 }
 
-/** Two records of one lesson: the best score, `finished` if either is, and the outcomes of the later run. */
+/**
+ * Two records of one lesson: `finished` if either is, the outcomes of the later run, and the best score over
+ * ALL runs of both. A run that lost to a later run on the other device still contributes its own score, so
+ * the result does not depend on which side is merged first. A partial lower run scores only what it graded,
+ * so it can over-credit; a score is never taken away.
+ */
 export function mergeLessonRecords(a: LessonRecord, b: LessonRecord): LessonRecord {
   const run = Math.max(a.run, b.run)
   const outcomes: Record<string, LessonOutcome> = {}
@@ -220,8 +225,9 @@ export function mergeLessonRecords(a: LessonRecord, b: LessonRecord): LessonReco
       if (have === undefined || OUTCOME_RANK[outcome] > OUTCOME_RANK[have]) outcomes[id] = outcome
     }
   }
+  const lowerRuns = [a, b].filter((record) => record.run !== run).map((record) => runScore(record, Object.keys(record.outcomes)))
   return {
-    best: maxScore(a.best, b.best),
+    best: [a.best, b.best, ...lowerRuns].reduce(maxScore, null),
     at: a.at >= b.at ? a.at : b.at,
     finished: a.finished || b.finished,
     run,
@@ -300,11 +306,11 @@ export interface LessonShape {
   readonly exercises: readonly { readonly id: string }[]
 }
 
-/** Finished, and scored at least `minScore`. A lesson with no score (everything graded was skipped) is never "passed". */
+/** Finished, and either unscored (everything graded was skipped: a skip never blocks completion) or scored at least `minScore`. */
 export function lessonDone(progress: Progress, lesson: LessonShape, minScore: number = UNIT_PASS_SCORE): boolean {
   const ids = lesson.exercises.map((e) => e.id)
   const score = lessonScoreOf(progress, lesson.id, ids)
-  return lessonFinished(progress, lesson.id, ids) && score !== null && score >= minScore
+  return lessonFinished(progress, lesson.id, ids) && (score === null || score >= minScore)
 }
 
 export function unitDone(unit: { readonly lessons: readonly LessonShape[] }, progress: Progress, minScore: number = UNIT_PASS_SCORE): boolean {

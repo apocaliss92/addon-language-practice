@@ -14,6 +14,7 @@ import {
   lessonFinished,
   lessonScoreOf,
   runComplete,
+  mergeLessonRecords,
   mergeProgress,
   reviewWord,
   setActivities,
@@ -21,6 +22,7 @@ import {
   startRepeat,
   streakOf,
   unitDone,
+  type LessonRecord,
   type Progress,
 } from '../progress.js'
 import { RATING } from '../fsrs.js'
@@ -129,11 +131,17 @@ describe('a lesson, exercise by exercise', () => {
     expect(lessonScoreOf(p, 'l1', ids)).toBe(1)
   })
 
-  it('a lesson whose graded exercises were all skipped is finished with NO score, and is never passed', () => {
+  it('a lesson whose graded exercises were all skipped is finished with NO score, and still counts as done', () => {
     const p = mark(mark(mark(emptyProgress('en-it', NOW), 'e1', 'skipped'), 'e2', 'ungraded'), 'e3', 'skipped')
     expect(lessonFinished(p, 'l1', ids)).toBe(true)
     expect(lessonScoreOf(p, 'l1', ids)).toBeNull()
-    expect(lessonDone(p, lesson, 0)).toBe(false)
+    expect(lessonDone(p, lesson)).toBe(true)
+  })
+
+  it('a lesson with a score still has to reach the pass mark', () => {
+    const p = mark(mark(mark(emptyProgress('en-it', NOW), 'e1', 'right'), 'e2', 'wrong'), 'e3', 'wrong')
+    expect(lessonDone(p, lesson, 0.7)).toBe(false)
+    expect(lessonDone(p, lesson, 0.3)).toBe(true)
   })
 
   it('repeating starts a new run and never lowers the best score or removes the completion', () => {
@@ -215,6 +223,15 @@ describe('mergeProgress', () => {
     const merged = mergeProgress(phone, hub)
     expect(merged.completed['l1']?.best).toBe(0.9)
     expect(merged.cards['w1']?.lastReview).toBe(phone.cards['w1']?.lastReview)
+  })
+
+  it('keeps the best of ALL runs of all devices, whatever the merge order', () => {
+    const rec = (run: number, best: number | null, outcomes: LessonRecord['outcomes']): LessonRecord => ({ best, at: NOW.toISOString(), finished: run > 0, run, outcomes })
+    const repeatOnA = rec(1, 0.5, { e1: 'wrong' })
+    const firstOnB = rec(0, null, { e1: 'right', e2: 'right' })
+    expect(mergeLessonRecords(repeatOnA, firstOnB).best).toBe(1)
+    expect(mergeLessonRecords(firstOnB, repeatOnA).best).toBe(1)
+    expect(mergeLessonRecords(repeatOnA, firstOnB).outcomes).toEqual({ e1: 'wrong' })
   })
 
   it('is symmetric and keeps cards only one side has', () => {

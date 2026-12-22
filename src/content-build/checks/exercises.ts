@@ -2,7 +2,8 @@
  * Exercises: the answer keys against the real answer checker, the items an exercise names, and the
  * balance of a unit. Accepted answers must pass the checker; a distractor must be refused by it.
  */
-import { judgeText, normalizeAnswer, type TextRules } from '../../shared/answer-check.js'
+import { judgeText, normalizeAnswer } from '../../shared/answer-check.js'
+import { rulesOf } from '../../shared/answer-rules.js'
 import type { ActivityId, Language } from '../../shared/content/common.js'
 import { BLANK, typedAnswers, type Exercise } from '../../shared/content/exercise.js'
 import { isNoun, type Item } from '../../shared/content/item.js'
@@ -27,15 +28,6 @@ const ACTIVITIES_OF: Readonly<Record<Exercise['type'], readonly ActivityId[]>> =
   'idiom-meaning': ['idioms'],
   'idiom-complete': ['idioms'],
   reading: ['reading'],
-}
-
-function rulesOf(exercise: Exercise, language: Language): TextRules {
-  return {
-    language,
-    ...(exercise.strictAccents === undefined ? {} : { strictAccents: exercise.strictAccents }),
-    ...(exercise.distinct === undefined ? {} : { distinct: exercise.distinct }),
-    ...(exercise.others === undefined ? {} : { others: exercise.others }),
-  }
 }
 
 /** Whole-word containment of `needle` in `haystack`, accents and case ignored. */

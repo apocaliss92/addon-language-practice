@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { z } from 'zod'
 import { advanceJob, JOB_QUEUED, logger, useKitStorage, type JobState } from '@dominevo/viewer-kit'
+import { saveThenDropLegacy } from './model/legacy-keys.js'
 import { CatalogSchema, LevelContentSchema, PlacementTestSchema, levelIdOf, type Catalog, type CatalogLevel, type LevelContent, type PlacementTest } from '../shared/content-schema.js'
 import { loadState, serialiseState } from '../shared/local-state.js'
 import { setReminder, type Progress } from '../shared/progress.js'
@@ -227,9 +228,10 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
         setProgress(null)
         return
       }
-      commit(loaded.state)
-      void store.current.removeItem(keyLegacyProgress(pair))
-      void store.current.removeItem(keyLegacyOutbox(pair))
+      stateRef.current = loaded.state
+      setProgress(loaded.state.progress)
+      // The old keys go only once the new state is on the device; a failed write keeps them.
+      await saveThenDropLegacy(store.current, keyState(pair), serialiseState(loaded.state), [keyLegacyProgress(pair), keyLegacyOutbox(pair)], (message) => logger.warn('language-practice', message, {}))
       await sync()
       const current = stateRef.current
       const zone = deviceTimeZone()

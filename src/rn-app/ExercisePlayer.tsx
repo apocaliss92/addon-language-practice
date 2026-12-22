@@ -5,7 +5,8 @@ import type { Exercise, Gender, Language } from '../shared/content-schema.js'
 import { profileOf } from '../shared/languages/index.js'
 import { DEVICE_CAPABILITIES } from './capabilities.js'
 import { choiceOrder } from './model/choice-order.js'
-import { expectedAnswer, gradeExercise, isPlayable, optionsOf, type Answer, type Graded } from './model/grade.js'
+import { checkAnswer } from './model/check-answer.js'
+import { expectedAnswer, isPlayable, optionsOf, type Answer, type Graded } from './model/grade.js'
 import { attemptOf, currentExercise, groupOf, isOver, recordResult, skipCurrent, skipGroup, startSession, summarise, type Session, type SessionSummary, type SkillGroup, type Settled, type Step } from './model/session.js'
 import { ActionButton, Bar, Note, OptionRow, WordChip, type OptionState } from './ui.js'
 import { useAppT } from './use-t.js'
@@ -98,7 +99,7 @@ export function ExercisePlayer({ title, exercises, language, onFinish, onSettled
   if (exercise === null || unplayable) return <ScreenToolbar title={title} onBack={onExit} />
   const check = (): void => {
     if (answer === null) return
-    const graded = gradeExercise(exercise, answer, { language })
+    const graded = checkAnswer(exercise, answer, language)
     const step = recordResult(session, graded.grade)
     if (silent) settle(step)
     else setChecked({ graded, step })

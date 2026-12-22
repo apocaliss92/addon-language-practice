@@ -52,10 +52,10 @@ describe('levelAfterProgress', () => {
     expect(levelAfterProgress(p, modules, 'A1')).toBe('A2')
   })
 
-  it('a level whose lessons were all skipped does not move up: a skip finishes a lesson, it does not pass it', () => {
+  it('a level whose lessons were all skipped moves up: a skip never blocks completion', () => {
     let p = emptyProgress('en-it', NOW)
-    for (const id of ['a1-l1', 'a1-l2']) p = markExercise(p, id, `e-${id}-0`, 'skipped', NOW, 'UTC')
-    expect(levelAfterProgress(p, modules, 'A1')).toBe('A1')
+    for (const id of ['a1-l1', 'a1-l2']) for (let i = 0; i < 10; i += 1) p = markExercise(p, id, `e-${id}-${i}`, 'skipped', NOW, 'UTC')
+    expect(levelAfterProgress(p, modules, 'A1')).toBe('A2')
   })
 
   it('stays when the next level is not downloaded, and when the current level has no module', () => {
