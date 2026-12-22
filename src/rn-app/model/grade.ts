@@ -7,6 +7,10 @@ export type Answer =
   | { readonly kind: 'text'; readonly value: string }
   | { readonly kind: 'words'; readonly value: readonly string[] }
   | { readonly kind: 'gender'; readonly value: Gender | null }
+  /** A match: for each left word, the index of the right word the learner paired to it. */
+  | { readonly kind: 'pairs'; readonly value: readonly (number | null)[] }
+  /** A reading: the option picked for each question. */
+  | { readonly kind: 'answers'; readonly value: readonly (number | null)[] }
   /** Pronunciation without speech recognition: the learner says it aloud and confirms. */
   | { readonly kind: 'done' }
 
@@ -24,11 +28,6 @@ export interface Graded {
 
 const graded = (grade: Grade, note: TextNote | null = null): Graded => ({ grade, note })
 
-/** The exercise types the player can ask. `match` and `reading` are in the schema and have no screen yet: they are skipped. */
-export function isPlayable(exercise: Exercise): boolean {
-  return exercise.type !== 'match' && exercise.type !== 'reading'
-}
-
 /** The options of an exercise answered by picking one, in the order the author wrote them. */
 export function optionsOf(exercise: Exercise): readonly string[] | null {
   switch (exercise.type) {
@@ -36,6 +35,18 @@ export function optionsOf(exercise: Exercise): readonly string[] | null {
     case 'listening':
     case 'idiom-meaning':
       return exercise.options
+    default:
+      return null
+  }
+}
+
+/** The index of the right option of an exercise answered by picking one; null for any other. */
+export function rightIndexOf(exercise: Exercise): number | null {
+  switch (exercise.type) {
+    case 'choice':
+    case 'listening':
+    case 'idiom-meaning':
+      return exercise.answer
     default:
       return null
   }
@@ -63,8 +74,9 @@ export function gradeExercise(exercise: Exercise, answer: Answer, rules: TextRul
     case 'pronunciation':
       return graded(answer.kind === 'done' ? 'ungraded' : 'wrong')
     case 'match':
+      return graded(answer.kind === 'pairs' && answer.value.length === exercise.pairs.length && answer.value.every((right, left) => right === left) ? 'right' : 'wrong')
     case 'reading':
-      return graded('wrong')
+      return graded(answer.kind === 'answers' && answer.value.length === exercise.questions.length && exercise.questions.every((question, i) => answer.value[i] === question.answer) ? 'right' : 'wrong')
   }
 }
 

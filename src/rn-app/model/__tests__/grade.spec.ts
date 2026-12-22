@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import * as make from './make.js'
 import { ExerciseSchema } from '../../../shared/content/exercise.js'
-import { expectedAnswer, gradeExercise, isRight } from '../grade.js'
+import { expectedAnswer, gradeExercise, isRight, rightIndexOf } from '../grade.js'
 
 const choice = make.choice('c1', 'Which one is "cat"?', ['cane', 'gatto', 'topo'], 1)
 const fill = make.fill('f1', 'Io ___ uno studente.', ['sono'])
@@ -79,5 +79,36 @@ describe('the format review: reorder tiles and two genders', () => {
     const gender = ExerciseSchema.parse({ id: 'g', items: ['joghurt'], skill: 'reading', activity: 'cards', explanation: 'x', type: 'gender', noun: 'Joghurt', answer: 'masculine', alsoAnswer: 'neuter' })
     expect(gradeExercise(gender, { kind: 'gender', value: 'neuter' }, rules).grade).toBe('right')
     expect(gradeExercise(gender, { kind: 'gender', value: 'feminine' }, rules).grade).toBe('wrong')
+  })
+})
+
+describe('match and reading', () => {
+  const pairs = make.match('m', [['der Zug', 'il treno'], ['das Gleis', 'il binario'], ['die Verspätung', 'il ritardo']])
+  const passage = make.reading('rd', 'Anna fährt nach Köln.', [
+    { prompt: 'Wohin?', options: ['Köln', 'Bonn'], answer: 0 },
+    { prompt: 'Womit?', options: ['Bus', 'Zug'], answer: 1 },
+  ])
+  it('grades a match right only when every left word has its own right word', () => {
+    expect(gradeExercise(pairs, { kind: 'pairs', value: [0, 1, 2] }, rules).grade).toBe('right')
+    expect(gradeExercise(pairs, { kind: 'pairs', value: [1, 0, 2] }, rules).grade).toBe('wrong')
+    expect(gradeExercise(pairs, { kind: 'pairs', value: [0, 1, null] }, rules).grade).toBe('wrong')
+    expect(gradeExercise(pairs, { kind: 'index', value: 0 }, rules).grade).toBe('wrong')
+  })
+  it('grades a reading right only when every question is', () => {
+    expect(gradeExercise(passage, { kind: 'answers', value: [0, 1] }, rules).grade).toBe('right')
+    expect(gradeExercise(passage, { kind: 'answers', value: [0, 0] }, rules).grade).toBe('wrong')
+    expect(gradeExercise(passage, { kind: 'answers', value: [0, null] }, rules).grade).toBe('wrong')
+  })
+  it('shows the pairs, or the right option of each question, as the answer', () => {
+    expect(expectedAnswer(pairs)).toBe('der Zug - il treno, das Gleis - il binario, die Verspätung - il ritardo')
+    expect(expectedAnswer(passage)).toBe('Köln, Zug')
+  })
+})
+
+describe('rightIndexOf', () => {
+  it('is the right option of a pick-one exercise and null for anything else', () => {
+    expect(rightIndexOf(choice)).toBe(1)
+    expect(rightIndexOf(listening)).toBe(0)
+    expect(rightIndexOf(fill)).toBeNull()
   })
 })

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { Exercise } from '../../../shared/content-schema.js'
 import * as make from './make.js'
-import { choiceOrder } from '../choice-order.js'
-import { attemptOf, currentExercise, groupOf, isOver, MAX_ASKS, recordResult, skipCurrent, skipGroup, startSession, summarise } from '../session.js'
+import { choiceOrder, shuffledOrder } from '../choice-order.js'
+import { isShown } from '../shown.js'
+import { attemptOf, currentExercise, groupOf, isOver, MAX_ASKS, progressOf, recordResult, settleHidden, skipGroup, startSession, summarise } from '../session.js'
 
 const fill = (id: string): Exercise => make.fill(id, 'Io ___.', ['sono'])
 const listening: Exercise = make.listening('l1', 'Come stai?', ['How are you?', 'Where are you?'], 0)
@@ -116,12 +117,54 @@ describe('choiceOrder', () => {
   })
 })
 
-describe('an exercise the screen cannot ask', () => {
-  it('is skipped on its own, and the exercises around it are still asked', () => {
-    const s = startSession([fill('a'), fill('b')])
-    const step = skipCurrent(s)
-    expect(step.settled.map((x) => [x.exercise.id, x.outcome])).toEqual([['a', 'skipped']])
-    expect(currentExercise(step.session)?.id).toBe('b')
+const SILENT = { speak: false, recognise: false } as const
+const shownWith = (caps: { readonly speak: boolean; readonly recognise: boolean }) => (e: Exercise): boolean => isShown(e, caps)
+
+describe('exercises that are not shown (speech is not released)', () => {
+  it('are settled as skipped at once, and the shown ones around them are still asked', () => {
+    const s = startSession([fill('a'), speak('p1'), listening, fill('b')], [], MAX_ASKS, shownWith(SILENT))
+    const step = settleHidden(s)
+    expect(step.settled.map((x) => [x.exercise.id, x.outcome])).toEqual([['p1', 'skipped'], ['l1', 'skipped']])
+    expect(step.session.queue).toEqual(['a', 'b'])
     expect(step.session.skipped).toEqual([])
+  })
+
+  it('never block the end: a lesson of only hidden exercises is over, with nothing graded and nothing the learner skipped', () => {
+    const step = settleHidden(startSession([speak('p1'), listening], [], MAX_ASKS, shownWith(SILENT)))
+    expect(isOver(step.session)).toBe(true)
+    expect(summarise(step.session)).toMatchObject({ right: 0, wrong: 0, skipped: 0, score: null })
+  })
+
+  it('stay out of the progress count: n of m counts the shown exercises only', () => {
+    let s = settleHidden(startSession([fill('a'), speak('p1'), fill('b')], [], MAX_ASKS, shownWith(SILENT))).session
+    expect(progressOf(s)).toEqual({ done: 0, total: 2 })
+    s = recordResult(s, 'wrong').session
+    expect(progressOf(s)).toEqual({ done: 0, total: 2 })
+    s = recordResult(s, 'right').session
+    expect(progressOf(s)).toEqual({ done: 1, total: 2 })
+  })
+
+  it('count a resumed lesson from where it stood', () => {
+    const s = settleHidden(startSession([fill('a'), speak('p1'), fill('b')], ['a'], MAX_ASKS, shownWith(SILENT))).session
+    expect(progressOf(s)).toEqual({ done: 1, total: 2 })
+  })
+
+  it('are shown once the device can do them', () => {
+    const s = startSession([speak('p1'), listening], [], MAX_ASKS, shownWith({ speak: true, recognise: true }))
+    expect(settleHidden(s).settled).toEqual([])
+    expect(s.queue).toEqual(['p1', 'l1'])
+  })
+
+  it('a hidden exercise already settled by an earlier sitting is not settled again', () => {
+    const s = startSession([fill('a'), speak('p1')], ['p1'], MAX_ASKS, shownWith(SILENT))
+    expect(settleHidden(s).settled).toEqual([])
+  })
+})
+
+describe('the choice order of a match', () => {
+  it('is a permutation fixed by its seed', () => {
+    const a = shuffledOrder(5, 'x:0')
+    expect([...a].sort()).toEqual([0, 1, 2, 3, 4])
+    expect(shuffledOrder(5, 'x:0')).toEqual(a)
   })
 })

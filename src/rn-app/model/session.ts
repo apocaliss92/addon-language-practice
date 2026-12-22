@@ -24,6 +24,8 @@ export interface Session {
   readonly maxAsks: number
   /** Skipped for THIS session only: nothing here is stored beyond it. */
   readonly skipped: readonly SkillGroup[]
+  /** Ids of the exercises this device does not show: settled as skipped, never counted as a skip of the learner's. */
+  readonly hidden: readonly string[]
 }
 
 /** An exercise that left the queue for good, with how its first attempt went. */
@@ -43,8 +45,11 @@ export function groupOf(exercise: Exercise): SkillGroup | null {
   return null
 }
 
-/** `doneIds` are the exercises a part-way lesson already finished: they are not asked again. */
-export function startSession(exercises: readonly Exercise[], doneIds: readonly string[] = [], maxAsks: number = MAX_ASKS): Session {
+/**
+ * `doneIds` are the exercises a part-way lesson already finished: they are not asked again. `shown` says
+ * which exercises this device can ask; the others are settled by `settleHidden`.
+ */
+export function startSession(exercises: readonly Exercise[], doneIds: readonly string[] = [], maxAsks: number = MAX_ASKS, shown: (exercise: Exercise) => boolean = () => true): Session {
   return {
     maxAsks,
     exercises,
@@ -52,6 +57,7 @@ export function startSession(exercises: readonly Exercise[], doneIds: readonly s
     asks: {},
     first: {},
     skipped: [],
+    hidden: exercises.filter((e) => !shown(e)).map((e) => e.id),
   }
 }
 
@@ -121,15 +127,30 @@ export function skipGroup(session: Session, group: SkillGroup): Step {
   return { session: { ...session, queue, first, skipped: [...session.skipped, group] }, settled }
 }
 
-/** The current exercise cannot be asked on this screen (no player for its type yet): it is skipped, and nothing else is. */
-export function skipCurrent(session: Session): Step {
-  const exercise = currentExercise(session)
-  if (exercise === null) return { session, settled: [] }
-  const first = session.first[exercise.id] ?? 'skipped'
-  return {
-    session: { ...session, queue: session.queue.slice(1), first: { ...session.first, [exercise.id]: first } },
-    settled: [{ exercise, outcome: first }],
+/**
+ * Every exercise the device does not show leaves the queue as skipped, all at once: neither right nor wrong,
+ * out of the score, and the lesson never waits on it.
+ */
+export function settleHidden(session: Session): Step {
+  const settled: Settled[] = []
+  const first: Record<string, Outcome> = { ...session.first }
+  const queue: string[] = []
+  for (const id of session.queue) {
+    const exercise = exerciseOf(session, id)
+    if (exercise === undefined || !session.hidden.includes(id)) {
+      queue.push(id)
+      continue
+    }
+    first[id] = first[id] ?? 'skipped'
+    settled.push({ exercise, outcome: first[id] })
   }
+  return settled.length === 0 ? { session, settled } : { session: { ...session, queue, first }, settled }
+}
+
+/** How far the lesson is, over the exercises shown: the ones no longer in the queue, out of all of them. */
+export function progressOf(session: Session): { readonly done: number; readonly total: number } {
+  const shown = session.exercises.filter((e) => !session.hidden.includes(e.id))
+  return { done: shown.filter((e) => !session.queue.includes(e.id)).length, total: shown.length }
 }
 
 export interface SessionSummary {
@@ -137,6 +158,7 @@ export interface SessionSummary {
   readonly score: number | null
   readonly right: number
   readonly wrong: number
+  /** Skipped by the learner; an exercise the device did not show is not counted. */
   readonly skipped: number
   /** The first attempt of each exercise by id, for a caller that needs them one by one (placement). */
   readonly first: Readonly<Record<string, Outcome>>
@@ -146,6 +168,6 @@ export function summarise(session: Session): SessionSummary {
   const outcomes = Object.values(session.first)
   const right = outcomes.filter((o) => o === 'right').length
   const wrong = outcomes.filter((o) => o === 'wrong').length
-  const skipped = outcomes.filter((o) => o === 'skipped').length
+  const skipped = Object.entries(session.first).filter(([id, o]) => o === 'skipped' && !session.hidden.includes(id)).length
   return { score: right + wrong === 0 ? null : right / (right + wrong), right, wrong, skipped, first: session.first }
 }

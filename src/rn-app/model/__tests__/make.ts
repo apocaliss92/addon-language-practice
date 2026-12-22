@@ -10,3 +10,6 @@ export const reorder = (id: string, prompt: string, words: string[], answer: str
 export const listening = (id: string, spoken: string, options: string[], answer: number): Exercise => ({ ...BASE, id, items: [], type: 'listening', spoken, options, answer })
 export const dictation = (id: string, spoken: string, answers: string[]): Exercise => ({ ...BASE, id, items: [], type: 'dictation', spoken, answers })
 export const pronunciation = (id: string, phrase: string, meaning: string): Exercise => ({ ...BASE, id, items: [], type: 'pronunciation', phrase, meaning })
+export const match = (id: string, pairs: readonly (readonly [string, string])[]): Exercise => ({ ...BASE, id, items: [], type: 'match', pairs: pairs.map(([left, right]) => ({ left, right })) })
+export const reading = (id: string, passage: string, questions: readonly { readonly prompt: string; readonly options: string[]; readonly answer: number }[]): Exercise => ({ ...BASE, id, items: [], type: 'reading', passage, questions: questions.map((q) => ({ ...q })) })
+export const gender = (id: string, noun: string, answer: 'masculine' | 'feminine' | 'neuter' | 'common'): Exercise => ({ ...BASE, id, items: [], type: 'gender', noun, answer })

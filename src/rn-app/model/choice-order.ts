@@ -21,16 +21,10 @@ function randomFrom(seed: number): () => number {
   }
 }
 
-/**
- * The order the options of a choice are SHOWN in: indices into `options`, a permutation fixed by the
- * seed (same seed, same order; a new attempt is a new seed). The content keeps the right answer at
- * whatever index its author wrote; the learner never sees it fixed.
- */
-export function choiceOrder(exercise: Exercise, seed: string): readonly number[] {
-  const options = optionsOf(exercise)
-  if (options === null) return []
-  const order = options.map((_, i) => i)
-  const random = randomFrom(seedOf(`${exercise.id}:${seed}`))
+/** A permutation of `0..length-1` fixed by the seed: the same seed gives the same order. */
+export function shuffledOrder(length: number, seed: string): readonly number[] {
+  const order = Array.from({ length }, (_, i) => i)
+  const random = randomFrom(seedOf(seed))
   for (let i = order.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1))
     const held = order[i] ?? 0
@@ -38,4 +32,14 @@ export function choiceOrder(exercise: Exercise, seed: string): readonly number[]
     order[j] = held
   }
   return order
+}
+
+/**
+ * The order the options of a choice are SHOWN in: indices into `options`, a permutation fixed by the
+ * seed (same seed, same order; a new attempt is a new seed). The content keeps the right answer at
+ * whatever index its author wrote; the learner never sees it fixed.
+ */
+export function choiceOrder(exercise: Exercise, seed: string): readonly number[] {
+  const options = optionsOf(exercise)
+  return options === null ? [] : shuffledOrder(options.length, `${exercise.id}:${seed}`)
 }
