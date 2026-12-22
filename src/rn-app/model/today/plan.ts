@@ -1,8 +1,9 @@
 import { levelIndex, type ActivityId } from '../../../shared/content-schema.js'
 import { recogniseCard } from '../../../shared/id-maps.js'
-import { dayKey, type Progress, type ReviewMinutes } from '../../../shared/progress.js'
+import type { Progress, ReviewMinutes } from '../../../shared/progress.js'
 import { activityOf } from './activities.js'
-import { markersOf, type Marker } from './markers.js'
+import { isDueOn } from './due.js'
+import { isReviewMarker, markersOf, type Marker } from './markers.js'
 import { standingsOf } from './mistakes.js'
 import type { PoolExercise } from './pool.js'
 
@@ -66,7 +67,7 @@ function entriesOf(kind: PlanEntry['kind'], done: readonly string[], rest: reado
 
 function dueCardIds(input: PlanInput, doneCards: ReadonlySet<string>): readonly string[] {
   const due = Object.entries(input.progress.cards)
-    .filter(([id, card]) => input.cardIds.has(id) && !doneCards.has(id) && dayKey(new Date(card.due), input.zone) <= input.day)
+    .filter(([id, card]) => input.cardIds.has(id) && !doneCards.has(id) && isDueOn(card, input.day, input.zone))
     .toSorted(([ia, a], [ib, b]) => Date.parse(a.due) - Date.parse(b.due) || (ia < ib ? -1 : 1))
   return due.map(([id]) => id)
 }
@@ -77,7 +78,7 @@ function recentIdioms(progress: Progress, day: string): ReadonlySet<string> {
   for (const [past, ids] of Object.entries(progress.daily)) {
     const age = daysBetween(past, day)
     if (age < 1 || age > IDIOM_PAUSE_DAYS) continue
-    for (const marker of markersOf(ids)) if (marker.kind !== 'card') recent.add(marker.id)
+    for (const marker of markersOf(ids)) if (isReviewMarker(marker) && marker.kind !== 'card') recent.add(marker.id)
   }
   return recent
 }
@@ -85,7 +86,7 @@ function recentIdioms(progress: Progress, day: string): ReadonlySet<string> {
 function isDueItem(progress: Progress, entry: PoolExercise, day: string, zone: string): boolean {
   return entry.exercise.items.some((item) => {
     const card = progress.cards[recogniseCard(item)]
-    return card !== undefined && dayKey(new Date(card.due), zone) <= day
+    return card !== undefined && isDueOn(card, day, zone)
   })
 }
 
@@ -109,7 +110,7 @@ function allowed(input: PlanInput, entry: PoolExercise, recent: ReadonlySet<stri
  */
 export function buildPlan(input: PlanInput): Plan {
   const { progress, day } = input
-  const today = markersOf(progress.daily[day])
+  const today = markersOf(progress.daily[day]).filter(isReviewMarker)
   const target = PLAN_SIZE[input.minutes]
   const cardsOn = input.activities.includes('cards')
   const doneCards = cardsOn ? today.filter((m) => m.kind === 'card' && input.cardIds.has(m.id)).map((m) => m.id) : []
@@ -144,5 +145,5 @@ export function buildPlan(input: PlanInput): Plan {
 
 /** How one day's markers say each exercise ended. */
 export function outcomesToday(progress: Progress, day: string): ReadonlyMap<string, Marker> {
-  return new Map(markersOf(progress.daily[day]).map((m) => [m.id, m]))
+  return new Map(markersOf(progress.daily[day]).filter(isReviewMarker).map((m) => [m.id, m]))
 }

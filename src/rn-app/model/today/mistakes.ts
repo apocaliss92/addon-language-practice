@@ -1,8 +1,11 @@
 import type { Progress } from '../../../shared/progress.js'
 import { markersOf } from './markers.js'
+
+const RIGHT_KINDS = new Set(['right', 'trainedRight'])
+const WRONG_KINDS = new Set(['wrong', 'trainedWrong'])
 import { lastAnswer, type PoolExercise } from './pool.js'
 
-/** How a review last ended for one exercise, on a day before today: only right and wrong say anything. */
+/** How a review or a free training last ended for one exercise, on a day before today: only right and wrong say anything. */
 interface ReviewAnswer {
   readonly right: boolean
   readonly run: number
@@ -14,7 +17,7 @@ function reviewAnswers(progress: Progress, today: string): ReadonlyMap<string, R
   for (const day of Object.keys(progress.daily).toSorted()) {
     if (day >= today) continue
     for (const marker of markersOf(progress.daily[day])) {
-      if (marker.kind === 'right' || marker.kind === 'wrong') answers.set(marker.id, { right: marker.kind === 'right', run: marker.run })
+      if (RIGHT_KINDS.has(marker.kind) || WRONG_KINDS.has(marker.kind)) answers.set(marker.id, { right: RIGHT_KINDS.has(marker.kind), run: marker.run })
     }
   }
   return answers

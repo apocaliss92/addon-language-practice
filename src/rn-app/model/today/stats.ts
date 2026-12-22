@@ -1,6 +1,6 @@
 import type { Progress } from '../../../shared/progress.js'
 import { reviewMinutesOn } from '../../../shared/progress.js'
-import { markersOf } from './markers.js'
+import { isReviewMarker, markersOf } from './markers.js'
 import type { GroupId, Plan } from './plan.js'
 
 /** What one group of the plan shows: how many are done, and for the mistakes how many of the answered were right. */
@@ -14,7 +14,7 @@ export interface GroupStats {
 }
 
 export function groupStats(plan: Plan, progress: Progress, day: string): readonly GroupStats[] {
-  const answers = new Map(markersOf(progress.daily[day]).map((m) => [m.id, m.kind]))
+  const answers = new Map(markersOf(progress.daily[day]).filter(isReviewMarker).map((m) => [m.id, m.kind]))
   return plan.groups.map((group) => {
     const done = group.entries.filter((e) => e.done)
     const kinds = done.flatMap((e) => (e.kind === 'exercise' ? [answers.get(e.id)] : []))

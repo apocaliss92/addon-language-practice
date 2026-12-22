@@ -232,9 +232,10 @@ export function normalizeDays(days: Iterable<string>): string[] {
   return [...new Set(days)].toSorted().slice(-MAX_DAYS)
 }
 
-/** Which entry of a day survives the cap last: a wrong answer (it is the mistake the next review needs), then everything else, then skips, ungraded answers and cards (a card's due date already moved). */
+/** Which entry of a day survives the cap last: a wrong answer (it is the mistake the next review needs), then everything else, then skips, ungraded answers and cards (a card's due date already moved), and last the free training's answers (`R`/`W`: only the mistakes list reads them). */
 function keepRank(id: string): number {
   if (id.startsWith('c/')) return 4
+  if (/^[RW]\d+\//.test(id)) return 5
   const letter = /^([wrsu])\d+\//.exec(id)?.[1]
   return letter === 'w' ? 0 : letter === 's' ? 2 : letter === 'u' ? 3 : 1
 }

@@ -2,11 +2,11 @@ import type { Rating } from '../../../shared/fsrs.js'
 import { RATING } from '../../../shared/fsrs.js'
 import type { GroupId, Plan } from './plan.js'
 
-/** One turn of a review sitting: an entry of the plan not done yet, or a card asked a second time. */
+/** One turn of a sitting: an entry of the plan not done yet, or a card asked a second time. Free training has the one group 'free'. */
 export interface Turn {
   readonly kind: 'card' | 'exercise'
   readonly id: string
-  readonly group: GroupId
+  readonly group: GroupId | 'free'
   /** A card rated No comes back once, at the end of its group: this is that second turn. */
   readonly again: boolean
 }

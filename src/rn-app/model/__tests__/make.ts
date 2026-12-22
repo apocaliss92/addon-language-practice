@@ -13,3 +13,4 @@ export const pronunciation = (id: string, phrase: string, meaning: string): Exer
 export const match = (id: string, pairs: readonly (readonly [string, string])[]): Exercise => ({ ...BASE, id, items: [], type: 'match', pairs: pairs.map(([left, right]) => ({ left, right })) })
 export const reading = (id: string, passage: string, questions: readonly { readonly prompt: string; readonly options: string[]; readonly answer: number }[]): Exercise => ({ ...BASE, id, items: [], type: 'reading', passage, questions: questions.map((q) => ({ ...q })) })
 export const gender = (id: string, noun: string, answer: 'masculine' | 'feminine' | 'neuter' | 'common'): Exercise => ({ ...BASE, id, items: [], type: 'gender', noun, answer })
+export const idiomMeaning = (id: string, idiom: string, options: string[], answer: number, items: string[] = []): Exercise => ({ ...BASE, activity: 'idioms', id, items, type: 'idiom-meaning', idiom, options, answer })
