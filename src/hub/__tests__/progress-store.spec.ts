@@ -29,7 +29,7 @@ describe('ProgressStore', () => {
   it('declares its collections under the addon name', async () => {
     const door = memoryDoor()
     await new ProgressStore(door).init()
-    expect(door.declared).toEqual(['language-practice:progress', 'language-practice:reminded', 'language-practice:progress-damaged'])
+    expect(door.declared).toEqual(['language-practice:progress', 'language-practice:progress-shards', 'language-practice:reminded', 'language-practice:progress-damaged'])
   })
 
   it('returns null for a user with no progress, and what operations built for one that has', async () => {
@@ -92,6 +92,7 @@ describe('ProgressStore', () => {
       updatedAt: '2026-03-09T08:00:00.000Z',
     }
     door.rows.push({ userId: 'u1', pair: 'en-it', state: raw, reminderEnabled: false, updatedAt: 'x' })
+    await store.init() // the one-time move runs at start
     expect((await store.get('u1', 'en-it'))?.cards['w1']?.reps).toBe(1)
     await store.apply('u1', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-10'] }])
     const got = await store.get('u1', 'en-it')
@@ -107,6 +108,7 @@ describe('ProgressStore', () => {
   it('a row that cannot be read at all is kept raw and the learner starts from an empty document', async () => {
     const { door, store } = await fresh()
     door.rows.push({ userId: 'u1', pair: 'en-it', state: 'garbage', reminderEnabled: false, updatedAt: 'x' })
+    await store.init() // the one-time move runs at start
     expect(await store.get('u1', 'en-it')).toBeNull()
     await store.apply('u1', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-10'] }])
     expect(door.rows.find((r) => typeof r['fingerprint'] === 'string')?.['raw']).toBe('garbage')
@@ -117,6 +119,7 @@ describe('ProgressStore', () => {
     const { door, store } = await fresh()
     const v1 = { pair: 'en-it', level: 'A1', completed: { l1: { score: 0.7, at: '2026-03-01T08:00:00.000Z' } }, cards: {}, streak: { count: 1, lastDay: '2026-03-09' }, updatedAt: '2026-03-09T08:00:00.000Z' }
     door.rows.push({ userId: 'u1', pair: 'en-it', state: v1, reminderEnabled: false, updatedAt: 'x' })
+    await store.init() // the one-time move runs at start
     await store.apply('u1', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-10'] }])
     await store.apply('u1', 'en-it', [{ op: 'days', id: 'b', days: ['2026-03-11'] }])
     const kept = door.rows.filter((r) => typeof r['fingerprint'] === 'string')
@@ -128,6 +131,7 @@ describe('ProgressStore', () => {
     const { door, store } = await fresh()
     const newer = { ...emptyProgress('en-it', NOW), schemaVersion: 3, fresh: { shards: 2 }, appliedIds: [] }
     door.rows.push({ userId: 'u1', pair: 'en-it', state: newer, reminderEnabled: false, updatedAt: 'x' })
+    await store.init() // the one-time move runs at start
     const before = JSON.stringify(door.rows)
     await expect(store.apply('u1', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-10'] }])).rejects.toBeInstanceOf(NewerDocument)
     await expect(store.get('u1', 'en-it')).rejects.toBeInstanceOf(NewerDocument)
@@ -188,10 +192,70 @@ describe('ProgressStore', () => {
   it('deleting a user removes the progress, the reminded day and any kept raw copy', async () => {
     const { door, store } = await fresh()
     door.rows.push({ userId: 'u1', pair: 'en-it', state: 'garbage', reminderEnabled: false, updatedAt: 'x' })
+    await store.init() // the one-time move runs at start
     await store.apply('u1', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-10'] }])
     await store.apply('u2', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-10'] }])
     await store.markReminded('u1', '2026-03-10')
-    expect(await store.deleteUser('u1')).toBe(1)
-    expect(door.rows.map((r) => r['userId'])).toEqual(['u2'])
+    expect(await store.deleteUser('u1')).toBeGreaterThan(0)
+    expect(new Set(door.rows.map((r) => r['userId']))).toEqual(new Set(['u2']))
+  })
+})
+
+describe('ProgressStore: shards per person', () => {
+  const rowsOf = (door: ReturnType<typeof memoryDoor>, userId: string): Record<string, unknown>[] => door.rows.filter((r) => r['userId'] === userId && typeof r['shard'] === 'string')
+
+  it('one answer rewrites the head and one card shard, not the whole document', async () => {
+    const { door, store } = await fresh()
+    const words = Array.from({ length: 200 }, (_, i) => ({ id: `word-${i}` }))
+    const big = addWords(emptyProgress('en-it', NOW), words, NOW)
+    await store.apply('u1', 'en-it', opsFor(big))
+    const before = new Map(rowsOf(door, 'u1').map((r) => [r['shard'], r['value']]))
+    expect(before.size).toBeGreaterThan(20)
+    const review = diffOps(big, reviewWord(big, 'word-42', RATING.good, new Date('2026-03-11T08:00:00.000Z'), 'UTC'), newId)
+    await store.apply('u1', 'en-it', review)
+    const changed = rowsOf(door, 'u1').filter((r) => before.get(r['shard']) !== r['value']).map((r) => String(r['shard']))
+    expect(changed.filter((n) => n.startsWith('c'))).toHaveLength(1)
+    expect(changed.every((n) => n === 'head' || n === 'applied' || n.startsWith('c'))).toBe(true)
+  })
+
+  it('a person never reads another person\'s shard, even for the same pair', async () => {
+    const { door, store } = await fresh()
+    await store.apply('alice', 'en-it', opsFor(addWords(emptyProgress('en-it', NOW), [{ id: 'secret-word' }], NOW)))
+    await store.apply('bob', 'en-it', [{ op: 'days', id: 'b1', days: ['2026-03-10'] }])
+    const bob = await store.get('bob', 'en-it')
+    expect(Object.keys(bob?.cards ?? {})).toEqual([])
+    expect(JSON.stringify(bob)).not.toContain('secret-word')
+    expect(rowsOf(door, 'alice').length).toBeGreaterThan(0)
+    expect(await store.get('carol', 'en-it')).toBeNull()
+    await store.deleteUser('bob')
+    expect((await store.get('alice', 'en-it'))?.cards['secret-word']).toBeDefined()
+  })
+
+  it('moves an old one-row document once: shards written, then the old row removed, the raw copy of a v1 kept', async () => {
+    const door = memoryDoor()
+    const v1 = { pair: 'en-it', level: 'A1', completed: {}, cards: { w1: { due: '2026-03-02T08:00:00.000Z', stability: 2, difficulty: 5, reps: 1, lapses: 0, lastReview: '2026-03-01T08:00:00.000Z', state: 'review' } }, streak: { count: 1, lastDay: '2026-03-09' }, updatedAt: '2026-03-09T08:00:00.000Z' }
+    door.rows.push({ userId: 'u1', pair: 'en-it', state: v1, reminderEnabled: false, updatedAt: 'x' })
+    const store = new ProgressStore(door, clock)
+    await store.init()
+    expect(door.rows.some((r) => typeof r['state'] !== 'undefined')).toBe(false)
+    expect((await store.get('u1', 'en-it'))?.cards['w1']?.reps).toBe(1)
+    expect(door.rows.filter((r) => typeof r['fingerprint'] === 'string')).toHaveLength(1)
+    await store.init()
+    expect(door.rows.filter((r) => typeof r['fingerprint'] === 'string')).toHaveLength(1)
+  })
+
+  it('keeps the old row when writing the shards failed', async () => {
+    const door = memoryDoor()
+    door.rows.push({ userId: 'u1', pair: 'en-it', state: { ...emptyProgress('en-it', NOW), appliedIds: [] }, reminderEnabled: false, updatedAt: 'x' })
+    const failing = { ...door, upsert: async (collection: string, conflict: readonly string[], rows: readonly Record<string, unknown>[]) => { if (collection === 'language-practice:progress-shards') throw new Error('disk full'); return door.upsert(collection, conflict, rows) } }
+    await expect(new ProgressStore(failing, clock).init()).rejects.toThrow('disk full')
+    expect(door.rows.filter((r) => typeof r['state'] !== 'undefined')).toHaveLength(1)
+  })
+
+  it('leaves an old row written by a newer app untouched at the move', async () => {
+    const door = memoryDoor()
+    door.rows.push({ userId: 'u1', pair: 'en-it', state: { ...emptyProgress('en-it', NOW), schemaVersion: 3, appliedIds: [] }, reminderEnabled: false, updatedAt: 'x' })
+    await new ProgressStore(door, clock).init()
+    expect(door.rows.filter((r) => typeof r['state'] !== 'undefined')).toHaveLength(1)
   })
 })

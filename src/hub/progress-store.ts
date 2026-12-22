@@ -1,16 +1,25 @@
 /**
- * Per-user progress on the hub: one row per (user, language pair) in the addon's own collection
- * of the settings store. The row carries the whole progress as JSON (plus the ids of the operations
- * already applied, so a retry is applied once) and the two columns the reminder tick filters on, so
- * the tick never parses every learner's state. A row that no longer reads whole is salvaged part by
- * part and its raw copy is kept in `DAMAGED_COLLECTION` before the row is written again.
+ * Per-user progress on the hub, one row per (user, language pair, shard) in the addon's own collection of
+ * the settings store: a `head` (settings, days, review minutes), 32 card shards, 32 lesson shards (the
+ * layout of `src/shared/layout.ts`, the same function as the phone's) and `applied`, the ids of the
+ * operations already applied, so a retry is applied once. An answer rewrites the head and one shard. Every
+ * query names the user, so a person can never read another person's shard. The head row carries the one
+ * column the reminder tick filters on. A progress that no longer reads whole is salvaged part by part and
+ * its raw copy is kept in `DAMAGED_COLLECTION` before anything is written again.
+ *
+ * The earlier one-row-per-pair collection (`PROGRESS_COLLECTION`) is moved once, at `init`, and its row is
+ * removed only after the shards were written.
  */
 import type { SettingsStoreClient } from '@dominevo/types'
+import { assemble, valuesToWrite } from '../shared/layout.js'
 import { emptyProgress, type Progress } from '../shared/progress.js'
 import { applyOps, ackOf, type Ack, type ProgressOp } from '../shared/progress-ops.js'
-import { fingerprint, readProgress } from '../shared/progress-read.js'
+import { fingerprint, readProgress, type ReadProgress } from '../shared/progress-read.js'
 
+/** The earlier layout: one row per (user, pair) holding the whole document. Read and moved, never written. */
 export const PROGRESS_COLLECTION = 'language-practice:progress'
+/** One row per (user, pair, shard): `head`, `c00`..`c31`, `l00`..`l31`, `applied`. */
+export const SHARDS_COLLECTION = 'language-practice:progress-shards'
 /** One row per learner: the local day the last reminder was sent. Kept apart from the progress row so marking a day never rewrites progress a phone is saving at the same moment. */
 export const REMINDED_COLLECTION = 'language-practice:reminded'
 /** The raw copy of a progress row that could not be read whole, kept before anything is written over it. */
@@ -62,6 +71,16 @@ function asString(value: unknown): string | null {
   return typeof value === 'string' ? value : null
 }
 
+function parseIds(text: string | undefined): readonly string[] {
+  if (text === undefined) return []
+  try {
+    const ids: unknown = JSON.parse(text)
+    return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : []
+  } catch {
+    return []
+  }
+}
+
 function appliedIdsOf(state: unknown): readonly string[] {
   if (typeof state !== 'object' || state === null || !('appliedIds' in state)) return []
   const ids = state.appliedIds
@@ -79,8 +98,22 @@ function isNewer(read: ReturnType<typeof readProgress>): boolean {
   return read !== null && read.dropped.some((d) => d.part === 'newer-version')
 }
 
+/** The shard name of a stored key: `p3:<pair>:c07` is `c07`. */
+function shardKeyOf(key: string): string {
+  return key.slice(key.lastIndexOf(':') + 1)
+}
+
+const HEAD = 'head'
+const APPLIED = 'applied'
+
+interface Loaded {
+  readonly read: ReadProgress | null
+  /** The stored values of the learner, by shard name (`head`, `cNN`, `lNN`, `applied`). */
+  readonly values: ReadonlyMap<string, string>
+}
+
 export class ProgressStore {
-  /** One write at a time per (user, pair): the row is read, changed and written back. */
+  /** One write at a time per (user, pair): the shards are read, changed and written back. */
   private readonly queues = new Map<string, Promise<unknown>>()
 
   constructor(
@@ -102,6 +135,17 @@ export class ProgressStore {
       primaryKey: ['userId', 'pair'],
     })
     await this.door.declare({
+      collection: SHARDS_COLLECTION,
+      columns: [
+        { name: 'userId', type: 'TEXT', notNull: true },
+        { name: 'pair', type: 'TEXT', notNull: true },
+        { name: 'shard', type: 'TEXT', notNull: true },
+        { name: 'value', type: 'TEXT', notNull: true },
+        { name: 'reminderEnabled', type: 'BOOLEAN', notNull: true },
+      ],
+      primaryKey: ['userId', 'pair', 'shard'],
+    })
+    await this.door.declare({
       collection: REMINDED_COLLECTION,
       columns: [
         { name: 'userId', type: 'TEXT', notNull: true },
@@ -120,18 +164,78 @@ export class ProgressStore {
       ],
       primaryKey: ['userId', 'pair', 'fingerprint'],
     })
+    await this.moveOldRows()
   }
 
-  private async row(userId: string, pair: string): Promise<Record<string, unknown> | undefined> {
-    const rows = await this.door.query(PROGRESS_COLLECTION, { userId, pair })
-    return rows[0]
+  /**
+   * The one-time move: every row of the earlier one-row-per-pair collection becomes shard rows, and the old
+   * row is removed only after those writes succeeded (a failure leaves it for the next start). A row a newer
+   * app wrote is left untouched.
+   */
+  private async moveOldRows(): Promise<void> {
+    for (const row of await this.door.query(PROGRESS_COLLECTION)) {
+      const userId = asString(row['userId'])
+      const pair = asString(row['pair'])
+      if (userId === null || pair === null) continue
+      await this.serial(`${userId}\u0000${pair}`, async () => {
+        const read = readProgress(row['state'], pair, this.now())
+        if (isNewer(read)) return
+        await this.keepRawIfRepaired(userId, pair, row['state'], read)
+        if (read !== null) {
+          const applied = appliedIdsOf(row['state'])
+          await this.write(userId, pair, valuesToWrite(null, read.progress), read.progress, applied)
+        }
+        await this.door.deleteWhere(PROGRESS_COLLECTION, { userId, pair })
+      })
+    }
+  }
+
+  /** A progress the read had to repair, migrate or give up on keeps one raw copy before anything is written over it. */
+  private async keepRawIfRepaired(userId: string, pair: string, raw: unknown, read: ReadProgress | null): Promise<void> {
+    if (read !== null && read.dropped.length === 0 && read.migratedFrom === null) return
+    await this.door.upsert(DAMAGED_COLLECTION, ['userId', 'pair', 'fingerprint'], [
+      { userId, pair, fingerprint: fingerprint(raw), raw, savedAt: this.now().toISOString() },
+    ])
+    this.onDamaged(userId, pair, read === null ? 'unreadable' : read.dropped.length === 0 ? `migrated from v${read.migratedFrom}` : read.dropped.map((d) => `${d.part} (${d.count})`).join(', '))
+  }
+
+  /** Every stored value of one learner and pair; the query names the user, so no other person's shard can come back. */
+  private async load(userId: string, pair: string): Promise<Loaded> {
+    const rows = await this.door.query(SHARDS_COLLECTION, { userId, pair })
+    const values = new Map<string, string>()
+    for (const row of rows) {
+      const shard = asString(row['shard'])
+      const value = asString(row['value'])
+      if (shard !== null && value !== null) values.set(shard, value)
+    }
+    const head = values.get(HEAD)
+    if (head === undefined) {
+      // An old row a newer app wrote stays where it is (the move skipped it) and still refuses this learner's writes.
+      const [old] = await this.door.query(PROGRESS_COLLECTION, { userId, pair })
+      const oldRead = old === undefined ? null : readProgress(old['state'], pair, this.now())
+      return { read: isNewer(oldRead) ? oldRead : null, values }
+    }
+    const pick = (letter: string): string[] => [...values].filter(([name]) => name.startsWith(letter)).map(([, value]) => value)
+    return { read: assemble(pair, head, pick('c'), pick('l'), this.now()), values }
+  }
+
+  /** Writes the given stored values (a null removes the shard) and the applied ids; the head row carries the reminder column. */
+  private async write(userId: string, pair: string, writes: ReadonlyMap<string, string | null>, after: Progress, appliedIds: readonly string[]): Promise<void> {
+    const rows: Record<string, unknown>[] = []
+    const removed: string[] = []
+    for (const [key, value] of writes) {
+      const shard = shardKeyOf(key)
+      if (value === null) removed.push(shard)
+      else rows.push({ userId, pair, shard, value, reminderEnabled: shard === HEAD ? after.reminder.enabled : false })
+    }
+    rows.push({ userId, pair, shard: APPLIED, value: JSON.stringify(appliedIds), reminderEnabled: false })
+    await this.door.upsert(SHARDS_COLLECTION, ['userId', 'pair', 'shard'], rows)
+    for (const shard of removed) await this.door.deleteWhere(SHARDS_COLLECTION, { userId, pair, shard })
   }
 
   /** The progress of a learner, or null when there is none (or nothing in the row can be read). Never writes. */
   async get(userId: string, pair: string): Promise<Progress | null> {
-    const row = await this.row(userId, pair)
-    if (row === undefined) return null
-    const read = readProgress(row['state'], pair, this.now())
+    const { read } = await this.load(userId, pair)
     if (isNewer(read)) throw new NewerDocument()
     return read?.progress ?? null
   }
@@ -144,39 +248,27 @@ export class ProgressStore {
 
   /**
    * Applies a batch of operations to the learner's document and answers the revisions and settings. An
-   * operation seen before changes nothing. If the stored row was not whole, its raw copy is written to
-   * the damaged collection first; when that write fails nothing is changed.
+   * operation seen before changes nothing. Only the head and the shards the batch touched are written. If
+   * the stored shards were not whole, their raw copy goes to the damaged collection first; when that write
+   * fails nothing is changed.
    */
   apply(userId: string, pair: string, ops: readonly ProgressOp[]): Promise<Ack> {
     return this.serial(`${userId}\u0000${pair}`, async () => {
-      const row = await this.row(userId, pair)
-      const read = row === undefined ? null : readProgress(row['state'], pair, this.now())
+      const { read, values } = await this.load(userId, pair)
       if (isNewer(read)) throw new NewerDocument()
-      // A v1 row is rewritten as v2 by this write: its raw copy is kept once, like any row the read had to repair.
-      if (row !== undefined && (read === null || read.dropped.length > 0 || read.migratedFrom !== null)) {
-        const raw = row['state']
-        await this.door.upsert(DAMAGED_COLLECTION, ['userId', 'pair', 'fingerprint'], [
-          { userId, pair, fingerprint: fingerprint(raw), raw, savedAt: this.now().toISOString() },
-        ])
-        this.onDamaged(userId, pair, read === null ? 'unreadable' : read.dropped.length === 0 ? `migrated from v${read.migratedFrom}` : read.dropped.map((d) => `${d.part} (${d.count})`).join(', '))
+      if (values.has(HEAD) && (read === null || read.dropped.length > 0)) {
+        await this.keepRawIfRepaired(userId, pair, Object.fromEntries(values), read)
       }
       const base = read?.progress ?? emptyProgress(pair, this.now())
-      const result = applyOps(base, ops, row === undefined ? [] : appliedIdsOf(row['state']), this.now())
-      await this.door.upsert(PROGRESS_COLLECTION, ['userId', 'pair'], [
-        {
-          userId,
-          pair,
-          state: { ...result.progress, appliedIds: result.appliedIds },
-          reminderEnabled: result.progress.reminder.enabled,
-          updatedAt: result.progress.updatedAt,
-        },
-      ])
+      const known = parseIds(values.get(APPLIED))
+      const result = applyOps(base, ops, known, this.now())
+      await this.write(userId, pair, valuesToWrite(read?.progress ?? null, result.progress), result.progress, result.appliedIds)
       return ackOf(result.progress, result.applied)
     })
   }
 
   async reminderCandidates(): Promise<readonly ReminderCandidate[]> {
-    const rows = await this.door.query(PROGRESS_COLLECTION, { reminderEnabled: true })
+    const rows = await this.door.query(SHARDS_COLLECTION, { shard: HEAD, reminderEnabled: true })
     const days = new Map<string, string>()
     for (const r of await this.door.query(REMINDED_COLLECTION, {})) {
       const u = asString(r['userId'])
@@ -187,10 +279,9 @@ export class ProgressStore {
     for (const row of rows) {
       const userId = asString(row['userId'])
       const pair = asString(row['pair'])
-      const read = readProgress(row['state'], pair, this.now())
-      if (userId !== null && read !== null) {
-        out.push({ userId, progress: read.progress, lastReminderDay: days.get(userId) ?? null })
-      }
+      if (userId === null || pair === null) continue
+      const { read } = await this.load(userId, pair)
+      if (read !== null && !isNewer(read)) out.push({ userId, progress: read.progress, lastReminderDay: days.get(userId) ?? null })
     }
     return out
   }
@@ -200,10 +291,11 @@ export class ProgressStore {
     await this.door.upsert(REMINDED_COLLECTION, ['userId'], [{ userId, day }])
   }
 
-  /** Everything one user has here (the user is gone). Returns the number of progress rows removed. */
+  /** Everything one user has here (the user is gone). Returns the number of stored shard rows removed. */
   async deleteUser(userId: string): Promise<number> {
     await this.door.deleteWhere(REMINDED_COLLECTION, { userId })
     await this.door.deleteWhere(DAMAGED_COLLECTION, { userId })
-    return this.door.deleteWhere(PROGRESS_COLLECTION, { userId })
+    await this.door.deleteWhere(PROGRESS_COLLECTION, { userId })
+    return this.door.deleteWhere(SHARDS_COLLECTION, { userId })
   }
 }
