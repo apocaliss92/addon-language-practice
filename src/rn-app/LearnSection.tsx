@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { EmptyState, useHostBack, useKitNetwork } from '@dominevo/viewer-kit'
 import { LEVELS, type Language, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
-import { addWords, lessonScoreOf, markExercise, runComplete, setLevel, startRepeat } from '../shared/progress.js'
+import { addWords, lessonScoreOf, markExercise, setLevel, startRepeat } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
 import { ContentNotice } from './ContentNotice.js'
 import { ExercisePlayer } from './ExercisePlayer.js'
+import { lessonStart } from './model/lesson-start.js'
 import { cardsMetIn } from './model/review-words.js'
 import { recogniseCard } from '../shared/id-maps.js'
 import { levelAfterProgress } from './model/level-flow.js'
@@ -14,6 +15,7 @@ import { deviceTimeZone } from '../shared/time-zone.js'
 import { usePractice } from './practice.js'
 import { usePushedScreen } from './pushed-screen.js'
 import type { LevelTab } from './path/LevelPicker.js'
+import { LessonIntro } from './path/LessonIntro.js'
 import { PathScreen, type PathBody, type PathFilter } from './path/PathScreen.js'
 import { UnitScreen } from './path/UnitScreen.js'
 import { plural } from './plural.js'
@@ -22,6 +24,7 @@ import { useAppT } from './use-t.js'
 type View_ =
   | { readonly kind: 'list' }
   | { readonly kind: 'unit'; readonly level: Level; readonly unitId: string }
+  | { readonly kind: 'intro'; readonly lesson: Lesson; readonly doneIds: readonly string[]; readonly from: View_ }
   | { readonly kind: 'lesson'; readonly lesson: Lesson; readonly doneIds: readonly string[]; readonly from: View_ }
   | { readonly kind: 'lesson-done'; readonly lesson: Lesson; readonly from: View_ }
   | { readonly kind: 'placement'; readonly test: PlacementTest }
@@ -42,7 +45,7 @@ export function LearnSection(): React.JSX.Element {
   const [placementError, setPlacementError] = useState<string | null>(null)
   // A lesson, the placement test and their result pages are pushed screens: no section bar, and Back returns where they came from.
   const pushed = view.kind !== 'list' && view.kind !== 'unit'
-  usePushedScreen(pushed, () => setView(view.kind === 'lesson' || view.kind === 'lesson-done' ? view.from : LIST))
+  usePushedScreen(pushed, () => setView(view.kind === 'lesson' || view.kind === 'lesson-done' || view.kind === 'intro' ? view.from : LIST))
   useHostBack(() => {
     if (view.kind !== 'unit') return false
     setView(LIST)
@@ -59,16 +62,12 @@ export function LearnSection(): React.JSX.Element {
   const listed = (practice.catalog?.levels ?? []).filter((l) => l.pair === pair).toSorted((a, b) => levelOrder(a.level, b.level))
   const selected: Level = chosen ?? progress.level ?? available[0] ?? 'A1'
 
-  /** A finished lesson starts again from the first exercise; one left part-way resumes at the next. */
+  /** A lesson not begun opens at its intro; one left part-way resumes at the next exercise; a finished one starts a new run from the intro. */
   const startLesson = (lesson: Lesson, from: View_): void => {
     const ids = lesson.exercises.map((e) => e.id)
-    const record = progress.completed[lesson.id]
-    if (runComplete(record, ids)) {
-      update((p, now) => startRepeat(p, lesson.id, ids, now))
-      setView({ kind: 'lesson', lesson, doneIds: [], from })
-      return
-    }
-    setView({ kind: 'lesson', lesson, doneIds: ids.filter((id) => record?.outcomes[id] !== undefined), from })
+    const start = lessonStart(progress.completed[lesson.id], ids)
+    if (start.kind === 'repeat') update((p, now) => startRepeat(p, lesson.id, ids, now))
+    setView({ kind: start.intro ? 'intro' : 'lesson', lesson, doneIds: start.doneIds, from })
   }
 
   const startPlacement = (): void => {
@@ -105,6 +104,10 @@ export function LearnSection(): React.JSX.Element {
   }
   if (view.kind === 'placement-done') {
     return <EmptyState icon="check" title={t('learn.placedTitle', { level: view.level })} body={t('learn.placedBody')} action={{ label: t('common.continue'), onPress: () => setView(LIST) }} />
+  }
+  if (view.kind === 'intro') {
+    const intro = view
+    return <LessonIntro lesson={intro.lesson} done={intro.doneIds.length} onBack={() => setView(intro.from)} onStart={() => setView({ kind: 'lesson', lesson: intro.lesson, doneIds: intro.doneIds, from: intro.from })} />
   }
   if (view.kind === 'lesson') {
     const lesson = view.lesson

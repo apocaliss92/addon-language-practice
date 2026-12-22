@@ -6,6 +6,7 @@
 
 - The app needs viewer 0.1.203 or later (host API 22). The bottom bar now reads Lessons and Review, and Settings holds the reminder, the extra lesson, the language and the sync state that lived under More; Today and Idioms appear when they have a screen (planning#1396)
 - Lessons is a path: pick a level, see how far it is, continue where you stopped, open a unit to see its lessons. A lesson left half-way says how many exercises are done and resumes at the next one. A unit the hub lists but the app could not read is shown in its place, told apart as needing the network or damaged (planning#1396)
+- A lesson opens at its rule and examples with one button to start; a lesson left half-way goes straight back to the next exercise (planning#1396)
 - An app older than the lessons it is shown says so, reads what it can (an exercise kind it does not know is skipped, a new field is ignored) and names the levels it cannot open; renamed words keep their review progress for every language pair, however many times they were renamed (planning#1396)
 - Content format corrected before the lessons are written: strict keys, plural-only nouns, two accepted genders, the shown article (`l'acqua`), adjective degrees, reflexive and irregular present forms, a closed set of governed cases, reorder orders as tile sequences, renames that keep progress, and German answers that accept `geht's` as `gehts` (planning#1396)
 - Content for German A1, unit 1 (Conoscersi, five lessons, pilot, not yet shipped: it needs its independent review record) (planning#1396)

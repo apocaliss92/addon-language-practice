@@ -189,5 +189,8 @@ export const EN: AppCatalog = {
     'path.levelNewerBody': 'The {{level}} units are written for a newer version of the app. Update the app to open them.',
     'path.levelBrokenBody': 'The {{level}} units cannot be opened: the hub sent files this app cannot read.',
     'path.levelNotLoaded': 'The {{level}} units have not arrived from the hub yet.',
+    'intro.rule': 'Rule',
+    'intro.start': "Let's try",
+    'intro.examples': 'Examples',
   },
 }
