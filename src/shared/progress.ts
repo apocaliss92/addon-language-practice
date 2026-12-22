@@ -499,6 +499,18 @@ export function reviewWord(progress: Progress, wordId: string, rating: Rating, n
   return stamped(practised({ ...progress, cards: { ...progress.cards, [wordId]: next } }, now, zone), now)
 }
 
+/** When a card would next be due if it were rated `rating` at `now`; null for a word with no card. Nothing is stored. */
+export function dueAfter(progress: Progress, wordId: string, rating: Rating, now: Date): Date | null {
+  const stored = progress.cards[wordId]
+  return stored === undefined ? null : reviewCard(fromStored(stored), rating, now).due
+}
+
+/** Review entries were done on `day` (the ids are the daily-review markers): they are kept in `daily`, and that day counts as practised. */
+export function completeReview(progress: Progress, day: string, markers: readonly string[], now: Date): Progress {
+  const kept = completeDailyBlocks(progress, day, markers, now)
+  return progress.days.includes(day) ? kept : { ...kept, days: normalizeDays([...kept.days, day]) }
+}
+
 /** The cards to study now, most overdue first. */
 export function dueWordIds(progress: Progress, now: Date): readonly string[] {
   return Object.entries(progress.cards)
