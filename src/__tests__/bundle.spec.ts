@@ -106,10 +106,10 @@ describe('the built native app', () => {
     if (sections === null) throw new Error('the provider has no AppSections child')
     expect(sections.type).toBe('AppSections')
     const list = sections.props.sections as readonly { id: string; label: string; icon: string }[]
-    expect(list.map((s) => s.id)).toEqual(['lessons', 'today', 'review'])
+    expect(list.map((s) => s.id)).toEqual(['lessons', 'today', 'review', 'idioms'])
     expect(list.length).toBeLessThanOrEqual(4)
     expect(list.every((s) => s.icon.length > 0)).toBe(true)
-    expect(list.map((s) => s.label)).toEqual(['Lezioni', 'Oggi', 'Ripasso'])
+    expect(list.map((s) => s.label)).toEqual(['Lezioni', 'Oggi', 'Ripasso', 'Modi di dire'])
     expect(typeof (sections.props.settings as { render?: unknown }).render).toBe('function')
   })
 })

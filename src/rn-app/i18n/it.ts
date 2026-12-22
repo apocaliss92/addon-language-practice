@@ -1,4 +1,5 @@
 import type { AppCatalog } from './translate.js'
+import { REVIEW_IT } from './review-it.js'
 import { TODAY_IT } from './today-it.js'
 
 /** Le stringhe italiane dell'app. Ogni chiave esiste anche in `en.ts` (uno spec le tiene uguali). */
@@ -6,6 +7,7 @@ export const IT: AppCatalog = {
   locale: 'it',
   strings: {
     ...TODAY_IT,
+    ...REVIEW_IT,
     'app.sections.lessons': 'Lezioni',
     'app.sections.review': 'Ripasso',
     'app.sections.today': 'Oggi',
@@ -120,20 +122,6 @@ export const IT: AppCatalog = {
     'result.next': 'Prossima lezione: {{title}}',
 
     'review.title': 'Ripasso',
-    'review.noneTitle': 'Ancora niente da ripassare',
-    'review.noneBody': 'Le parole che incontri nelle lezioni compaiono qui quando è ora di ripassarle.',
-    'review.caughtUpTitle': 'Sei in pari',
-    'review.caughtUpBody': 'Nessuna parola da ripassare adesso. Torna più tardi o fai una lezione.',
-    'review.dueTitle': '{{n}} parole da ripassare',
-    'review.dueBody': 'Guarda la parola, ricorda il significato, poi dì com\'è andata. Più era difficile, prima torna.',
-    'review.start': 'Inizia il ripasso',
-    'review.show': 'Mostra la risposta',
-    'review.again': 'Di nuovo',
-    'review.hard': 'Difficile',
-    'review.good': 'Bene',
-    'review.easy': 'Facile',
-    'review.doneTitle': 'Ripasso finito',
-    'review.doneBody': '{{n}} parole ripassate.',
 
 
     'content.loadingTitle': 'Caricamento del corso',

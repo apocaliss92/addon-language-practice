@@ -2,44 +2,6 @@ import type { ReactNode } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { useKitTheme } from '@dominevo/viewer-kit'
 
-export type ButtonTone = 'primary' | 'neutral'
-
-export interface ActionButtonProps {
-  readonly label: string
-  readonly onPress: () => void
-  readonly tone?: ButtonTone
-  readonly disabled?: boolean
-  readonly testID?: string
-}
-
-/** The kit has no button: this is one, drawn from the theme tokens only. */
-export function ActionButton({ label, onPress, tone = 'primary', disabled = false, testID }: ActionButtonProps): React.JSX.Element {
-  const { colors, radius, spacing, typography } = useKitTheme()
-  const primary = tone === 'primary'
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      disabled={disabled}
-      onPress={onPress}
-      {...(testID === undefined ? {} : { testID })}
-      style={{
-        height: 48,
-        borderRadius: radius.xl,
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingHorizontal: spacing.xl,
-        backgroundColor: primary ? colors.primaryFill : colors.surface,
-        borderWidth: primary ? 0 : 1,
-        borderColor: colors.border,
-        opacity: disabled ? 0.5 : 1,
-      }}
-    >
-      <Text style={{ color: primary ? colors.primaryOn : colors.foreground, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>{label}</Text>
-    </Pressable>
-  )
-}
-
 export type OptionState = 'idle' | 'selected' | 'right' | 'wrong'
 
 export interface OptionRowProps {
@@ -110,20 +72,6 @@ export function Bar({ fraction }: BarProps): React.JSX.Element {
   return (
     <View style={{ height: 6, borderRadius: radius.pill, backgroundColor: colors.surfaceHover, overflow: 'hidden' }}>
       <View style={{ height: 6, width, borderRadius: radius.pill, backgroundColor: colors.primary }} />
-    </View>
-  )
-}
-
-export interface BadgeProps {
-  readonly label: string
-}
-
-/** The CEFR level badge: a rounded square in the primary fill. */
-export function LevelBadge({ label }: BadgeProps): React.JSX.Element {
-  const { colors, radius, typography } = useKitTheme()
-  return (
-    <View style={{ width: 52, height: 52, borderRadius: radius.xl, backgroundColor: colors.primaryFill, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ color: colors.primaryOn, fontSize: typography.size.lg + 4, fontWeight: typography.weight.bold }}>{label}</Text>
     </View>
   )
 }

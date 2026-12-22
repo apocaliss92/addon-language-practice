@@ -1,4 +1,5 @@
 import type { AppCatalog } from './translate.js'
+import { REVIEW_EN } from './review-en.js'
 import { TODAY_EN } from './today-en.js'
 
 /** The app's English strings. Every key exists in `it.ts` too (a spec keeps the two equal). */
@@ -6,6 +7,7 @@ export const EN: AppCatalog = {
   locale: 'en',
   strings: {
     ...TODAY_EN,
+    ...REVIEW_EN,
     'app.sections.lessons': 'Lessons',
     'app.sections.review': 'Review',
     'app.sections.today': 'Today',
@@ -120,20 +122,6 @@ export const EN: AppCatalog = {
     'result.next': 'Next lesson: {{title}}',
 
     'review.title': 'Review',
-    'review.noneTitle': 'Nothing to review yet',
-    'review.noneBody': 'Words you meet in lessons appear here when they are due.',
-    'review.caughtUpTitle': 'All caught up',
-    'review.caughtUpBody': 'No word is due right now. Come back later or practise a lesson.',
-    'review.dueTitle': '{{n}} words are due',
-    'review.dueBody': 'See the word, recall its meaning, then say how it went. The harder it was, the sooner it comes back.',
-    'review.start': 'Start review',
-    'review.show': 'Show answer',
-    'review.again': 'Again',
-    'review.hard': 'Hard',
-    'review.good': 'Good',
-    'review.easy': 'Easy',
-    'review.doneTitle': 'Review done',
-    'review.doneBody': '{{n}} words reviewed.',
 
 
     'content.loadingTitle': 'Loading the course',

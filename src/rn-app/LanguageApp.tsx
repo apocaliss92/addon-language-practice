@@ -3,7 +3,8 @@ import { AppSections, type KitAppSection } from '@dominevo/viewer-kit'
 import { LearnSection } from './LearnSection.js'
 import { shownSections, type SectionId } from './model/sections.js'
 import { PracticeProvider } from './practice.js'
-import { ReviewSection } from './ReviewSection.js'
+import { IdiomsSection } from './review/IdiomsSection.js'
+import { ReviewScreen } from './review/ReviewScreen.js'
 import { SettingsPanel } from './SettingsPanel.js'
 import { TodayScreen } from './today/TodayScreen.js'
 import { useAppT } from './use-t.js'
@@ -13,11 +14,12 @@ interface Screen {
   readonly render: () => ReactElement
 }
 
-/** The screens that exist. The idioms come with their own step and are added here then. */
+/** The screens that exist.  */
 const SCREENS: Readonly<Partial<Record<SectionId, Screen>>> = {
   lessons: { icon: 'book-open', render: () => <LearnSection /> },
   today: { icon: 'calendar', render: () => <TodayScreen /> },
-  review: { icon: 'repeat', render: () => <ReviewSection /> },
+  review: { icon: 'repeat', render: () => <ReviewScreen /> },
+  idioms: { icon: 'quote', render: () => <IdiomsSection /> },
 }
 
 /**
