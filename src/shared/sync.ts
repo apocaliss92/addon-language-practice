@@ -6,13 +6,22 @@
  * retry whose answer was lost sends nothing twice, and a copy that was never uploaded catches up), and
  * sends the queue in bounded batches.
  */
-import { emptyProgress, mergeProgress, type Progress } from './progress.js'
-import { MAX_OPS_PER_BATCH, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
+import { emptyProgress, mergeLessonRecords, mergeProgress, type LessonRecord, type Progress, type StoredCard } from './progress.js'
+import { MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_OPS_PER_BATCH, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
 
 export interface SyncState {
   readonly progress: Progress
   readonly outbox: readonly ProgressOp[]
+  /**
+   * The queue cannot be trusted to hold everything the hub lacks (it was dropped for its size, could not be
+   * saved, or a batch was refused): the next sync reads the hub's whole document and sends the difference,
+   * and the flag is cleared only after the hub took all of it.
+   */
+  readonly dirty?: boolean
 }
+
+/** The queue never grows past this: beyond it the queue is dropped and the next sync sends the difference instead. */
+export const MAX_OUTBOX_BYTES = 128 * 1024
 
 export interface FetchedProgress {
   /** `null` when the hub has nothing for this pair. */
@@ -39,15 +48,47 @@ export interface SyncResult {
   readonly state: SyncState
   /** What stopped the sync (offline, the hub down); the state is still the best known. */
   readonly error: unknown
+  /** Batches the hub refused as malformed in this sync: their data is not on the hub, so the state stays `dirty`. */
+  readonly rejected: number
 }
 
 export function hasPendingSettings(outbox: readonly ProgressOp[]): boolean {
   return outbox.some((op) => op.op === 'settings')
 }
 
-/** A change the learner made: applied to the local document, queued as operations. */
+/** A change the learner made: applied to the local document, queued as operations, and the queue kept small. */
 export function applyLocalChange(state: SyncState, next: Progress, newId: () => string): SyncState {
-  return { progress: next, outbox: coalesceSettings([...state.outbox, ...diffOps(state.progress, next, newId)]) }
+  const queued = coalesceOutbox([...state.outbox, ...diffOps(state.progress, next, newId)], newId)
+  if (JSON.stringify(queued).length > MAX_OUTBOX_BYTES) return { progress: next, outbox: [], dirty: true }
+  return { progress: next, outbox: queued, ...(state.dirty === true ? { dirty: true } : {}) }
+}
+
+/**
+ * The queue holds the LAST state of what changed, not every step: one entry per card (the latest card), per
+ * lesson (the records merged), the days and the daily blocks as one set, and one settings change. A year
+ * offline is then as long as the number of things touched, not of answers given.
+ */
+export function coalesceOutbox(outbox: readonly ProgressOp[], newId: () => string): readonly ProgressOp[] {
+  const cards = new Map<string, StoredCard>()
+  const lessons = new Map<string, { id: string; record: LessonRecord }>()
+  const days = new Set<string>()
+  const daily = new Map<string, Set<string>>()
+  for (const op of outbox) {
+    if (op.op === 'cards') for (const [id, card] of Object.entries(op.cards)) cards.set(id, card)
+    else if (op.op === 'lesson') {
+      const have = lessons.get(op.lessonId)
+      lessons.set(op.lessonId, { id: op.id, record: have === undefined ? op.record : mergeLessonRecords(have.record, op.record) })
+    } else if (op.op === 'days') for (const day of op.days) days.add(day)
+    else if (op.op === 'daily') daily.set(op.day, new Set([...(daily.get(op.day) ?? []), ...op.blocks]))
+  }
+  const out: ProgressOp[] = []
+  for (const [lessonId, { id, record }] of lessons) out.push({ op: 'lesson', id, lessonId, record })
+  const cardEntries = [...cards]
+  for (let i = 0; i < cardEntries.length; i += MAX_CARDS_PER_OP) out.push({ op: 'cards', id: newId(), cards: Object.fromEntries(cardEntries.slice(i, i + MAX_CARDS_PER_OP)) })
+  const dayList = [...days].toSorted()
+  for (let i = 0; i < dayList.length; i += MAX_DAYS_PER_OP) out.push({ op: 'days', id: newId(), days: dayList.slice(i, i + MAX_DAYS_PER_OP) })
+  for (const [day, blocks] of daily) out.push({ op: 'daily', id: newId(), day, blocks: [...blocks].slice(0, 50) })
+  return coalesceSettings([...out, ...outbox.filter((op) => op.op === 'settings')])
 }
 
 /**
@@ -108,10 +149,18 @@ function adoptAck(progress: Progress, ack: Ack, outbox: readonly ProgressOp[]): 
 export async function runSync(state: SyncState, port: SyncPort, newId: () => string, now: Date): Promise<SyncResult> {
   let progress = state.progress
   let outbox = state.outbox
+  let rejected = 0
   const pair = progress.pair
+  const wasDirty = state.dirty === true
+  const result = (error: unknown): SyncResult => {
+    // Only a clean, whole pass clears the flag; a refused batch is data the hub does not have.
+    const dirty = error !== null ? wasDirty : rejected > 0
+    return { state: { progress, outbox, ...(dirty ? { dirty: true } : {}) }, error, rejected }
+  }
   try {
-    const fetched = await port.fetch(pair, progress.rev)
-    if (!fetched.notModified) {
+    // A queue that cannot be trusted asks for the hub's whole document, whatever revision the phone holds.
+    const fetched = await port.fetch(pair, wasDirty ? 0 : progress.rev)
+    if (!fetched.notModified || wasDirty) {
       const remote = fetched.progress ?? emptyProgress(pair, now)
       progress = fetched.progress === null ? progress : adoptRemote(progress, remote, outbox)
       outbox = diffOps(remote, progress, newId)
@@ -125,10 +174,11 @@ export async function runSync(state: SyncState, port: SyncPort, newId: () => str
       } catch (error) {
         if (!(error instanceof OpsRejected)) throw error
         outbox = rest
+        rejected += 1
       }
     }
-    return { state: { progress, outbox }, error: null }
+    return result(null)
   } catch (error) {
-    return { state: { progress, outbox }, error }
+    return result(error)
   }
 }
