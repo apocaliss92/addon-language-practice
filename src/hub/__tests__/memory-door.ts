@@ -15,10 +15,11 @@ export function memoryDoor(): StoreDoor & { readonly rows: Row[]; readonly decla
     declare: async (declaration) => {
       declared.push(declaration.collection)
     },
-    query: async (collection, where) =>
-      rows
-        .filter((row) => own(row) === collection && Object.entries(where ?? {}).every(([key, value]) => row[key] === value))
-        .map((row) => ({ ...row })),
+    query: async (collection, where, page) => {
+      const found = rows.filter((row) => own(row) === collection && Object.entries(where ?? {}).every(([key, value]) => row[key] === value))
+      const window = page === undefined ? found : found.slice(page.offset, page.offset + page.limit)
+      return window.map((row) => ({ ...row }))
+    },
     upsert: async (collection, conflict, batch) => {
       for (const incoming of batch) {
         const at = rows.findIndex((row) => own(row) === collection && conflict.every((key) => row[key] === incoming[key]))

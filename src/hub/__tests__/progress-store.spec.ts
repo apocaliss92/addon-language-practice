@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { NewerDocument, ProgressStore } from '../progress-store.js'
+import { NewerDocument, ProgressStore, SHARDS_COLLECTION, TooManyIds, type StoreDoor } from '../progress-store.js'
 import { memoryDoor } from './memory-door.js'
 import { addWords, emptyProgress, setReminder, reviewWord, DEFAULT_REMINDER, type Progress } from '../../shared/progress.js'
 import { diffOps, type ProgressOp } from '../../shared/progress-ops.js'
@@ -257,5 +257,111 @@ describe('ProgressStore: shards per person', () => {
     door.rows.push({ userId: 'u1', pair: 'en-it', state: { ...emptyProgress('en-it', NOW), schemaVersion: 3, appliedIds: [] }, reminderEnabled: false, updatedAt: 'x' })
     await new ProgressStore(door, clock).init()
     expect(door.rows.filter((r) => typeof r['state'] !== 'undefined')).toHaveLength(1)
+  })
+})
+
+/** A door that records the order of the writes to the shard rows and can refuse the head row. */
+function watched(door: ReturnType<typeof memoryDoor>, refuseHead: { on: boolean }): { door: StoreDoor; order: string[] } {
+  const order: string[] = []
+  return {
+    order,
+    door: {
+      ...door,
+      upsert: async (collection, conflict, rows) => {
+        if (collection === SHARDS_COLLECTION) {
+          const names = rows.map((r) => String(r['shard']))
+          if (refuseHead.on && names.includes('head')) throw new Error('disk full')
+          order.push(...names)
+        }
+        return door.upsert(collection, conflict, rows)
+      },
+    },
+  }
+}
+
+describe('the hub writes the head last', () => {
+  it('shards first, then the head, then the applied ids', async () => {
+    const door = memoryDoor()
+    const seen = watched(door, { on: false })
+    const store = new ProgressStore(seen.door, clock)
+    await store.init()
+    await store.apply('u1', 'en-it', opsFor(finishLesson(addWords(emptyProgress('en-it', NOW), [{ id: 'a' }, { id: 'b' }], NOW), 'l1', 0.9, NOW, 'UTC')))
+    expect(seen.order.at(-1)).toBe('applied')
+    expect(seen.order.at(-2)).toBe('head')
+    expect(seen.order.indexOf('head')).toBeGreaterThan(0)
+  })
+
+  it('a head that cannot be written leaves the earlier document, and the same batch is applied again on retry', async () => {
+    const door = memoryDoor()
+    const refuse = { on: false }
+    const store = new ProgressStore(watched(door, refuse).door, clock)
+    await store.init()
+    await store.apply('u1', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-09'] }])
+    refuse.on = true
+    const batch: ProgressOp[] = [{ op: 'days', id: 'b', days: ['2026-03-10'] }]
+    await expect(store.apply('u1', 'en-it', batch)).rejects.toThrow('disk full')
+    expect((await store.get('u1', 'en-it'))?.days).toEqual(['2026-03-09'])
+    refuse.on = false
+    await store.apply('u1', 'en-it', batch)
+    expect((await store.get('u1', 'en-it'))?.days).toEqual(['2026-03-09', '2026-03-10'])
+  })
+
+  it('a move whose head cannot be written leaves the old row, and the next start finishes it', async () => {
+    const door = memoryDoor()
+    const v2 = addWords(emptyProgress('en-it', NOW), [{ id: 'a' }], NOW)
+    door.rows.push({ userId: 'u1', pair: 'en-it', state: { ...v2, appliedIds: [] }, reminderEnabled: false, updatedAt: 'x' })
+    const refuse = { on: true }
+    await expect(new ProgressStore(watched(door, refuse).door, clock).init()).rejects.toThrow('disk full')
+    expect(door.rows.some((r) => r['shard'] === 'head')).toBe(false)
+    expect(door.rows.some((r) => typeof r['state'] !== 'undefined')).toBe(true)
+    refuse.on = false
+    const store = new ProgressStore(watched(door, refuse).door, clock)
+    await store.init()
+    expect(Object.keys((await store.get('u1', 'en-it'))?.cards ?? {})).toEqual(['a'])
+  })
+})
+
+describe('a shard that is not whole', () => {
+  it('keeps one raw copy, then a working shard replaces it, so later batches add no copy', async () => {
+    const { door, store } = await fresh()
+    const words = Array.from({ length: 40 }, (_, i) => ({ id: `w${i}` }))
+    await store.apply('u1', 'en-it', opsFor(addWords(emptyProgress('en-it', NOW), words, NOW)))
+    const shard = door.rows.find((r) => typeof r['shard'] === 'string' && String(r['shard']).startsWith('c'))
+    expect(shard).toBeDefined()
+    if (shard === undefined) return
+    shard['value'] = 'garbage'
+    await store.apply('u1', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-10'] }])
+    await store.apply('u1', 'en-it', [{ op: 'days', id: 'b', days: ['2026-03-11'] }])
+    await store.apply('u1', 'en-it', [{ op: 'days', id: 'c', days: ['2026-03-12'] }])
+    expect(door.rows.filter((r) => typeof r['fingerprint'] === 'string')).toHaveLength(1)
+    expect(door.rows.find((r) => r['shard'] === shard['shard'])?.['value']).not.toBe('garbage')
+  })
+})
+
+describe('the move of a long old collection', () => {
+  it('moves more rows than one answer holds, past a row that has to stay', async () => {
+    const door = memoryDoor()
+    door.rows.push({ userId: 'newer', pair: 'en-it', state: { ...emptyProgress('en-it', NOW), schemaVersion: 3, appliedIds: [] }, reminderEnabled: false, updatedAt: 'x' })
+    for (let i = 0; i < 1200; i++) door.rows.push({ userId: `u${i}`, pair: 'en-it', state: { ...emptyProgress('en-it', NOW), appliedIds: [] }, reminderEnabled: false, updatedAt: 'x' })
+    // the real store caps one answer; this door answers at most 300 rows
+    const capped: StoreDoor = { ...door, query: async (collection, where, page) => door.query(collection, where, { limit: Math.min(page?.limit ?? 300, 300), offset: page?.offset ?? 0 }) }
+    await new ProgressStore(capped, clock).init()
+    expect(door.rows.filter((r) => typeof r['state'] !== 'undefined')).toHaveLength(1)
+    expect(door.rows.filter((r) => r['shard'] === 'head')).toHaveLength(1200)
+  })
+})
+
+describe('a learner past any course', () => {
+  it('is refused with the reason, and nothing is written', async () => {
+    const door = memoryDoor()
+    const store = new ProgressStore(door, clock, () => undefined, { cards: 50, lessons: 3 })
+    await store.init()
+    const tooMany = addWords(emptyProgress('en-it', NOW), Array.from({ length: 51 }, (_, i) => ({ id: `w${i}` })), NOW)
+    await expect(store.apply('u1', 'en-it', opsFor(tooMany))).rejects.toThrow(/too many cards: 51 is past 50/)
+    await expect(store.apply('u1', 'en-it', opsFor(tooMany))).rejects.toBeInstanceOf(TooManyIds)
+    let lessons = emptyProgress('en-it', NOW)
+    for (const id of ['l1', 'l2', 'l3', 'l4']) lessons = finishLesson(lessons, id, 0.9, NOW, 'UTC')
+    await expect(store.apply('u1', 'en-it', opsFor(lessons))).rejects.toThrow(/too many lessons/)
+    expect(door.rows.filter((r) => r['userId'] === 'u1')).toEqual([])
   })
 })

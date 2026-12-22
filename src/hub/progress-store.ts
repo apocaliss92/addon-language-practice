@@ -39,10 +39,27 @@ export interface StoreDeclaration {
 
 type Scalar = string | number | boolean | null
 
+/** A window of a query: the settings store caps one answer, so a long collection is read in pages. */
+export interface QueryPage {
+  readonly limit: number
+  readonly offset: number
+}
+
+/** Rows read per query while the earlier collection is moved. */
+export const MOVE_PAGE = 500
+/** Far above a full course (about 15,200 cards, 350 lessons): a document past this is refused with its reason, never half stored. */
+export const MAX_CARDS = 60_000
+export const MAX_LESSONS = 4_000
+
+export interface IdLimits {
+  readonly cards: number
+  readonly lessons: number
+}
+
 /** The narrow door the store keeps its rows behind; production adapts `ctx.api.settingsStore`, a spec is in memory. */
 export interface StoreDoor {
   declare(declaration: StoreDeclaration): Promise<void>
-  query(collection: string, where?: Readonly<Record<string, Scalar>>): Promise<readonly Record<string, unknown>[]>
+  query(collection: string, where?: Readonly<Record<string, Scalar>>, page?: QueryPage): Promise<readonly Record<string, unknown>[]>
   upsert(collection: string, conflict: readonly string[], rows: readonly Record<string, unknown>[]): Promise<void>
   deleteWhere(collection: string, where: Readonly<Record<string, Scalar>>): Promise<number>
 }
@@ -52,8 +69,8 @@ export function settingsStoreDoor(client: SettingsStoreClient): StoreDoor {
     declare: async (declaration) => {
       await client.declareCollection.mutate({ ...declaration })
     },
-    query: async (collection, where) =>
-      (await client.query.query({ collection, ...(where ? { filter: { where } } : {}) })).map((record: { readonly data: Record<string, unknown> }) => ({ ...record.data })),
+    query: async (collection, where, page) =>
+      (await client.query.query({ collection, ...(where || page ? { filter: { ...(where ? { where } : {}), ...(page ?? {}) } } : {}) })).map((record: { readonly data: Record<string, unknown> }) => ({ ...record.data })),
     upsert: async (collection, conflict, rows) => {
       await client.upsertMany.mutate({ collection, conflict: [...conflict], records: rows.map((data) => ({ data })) })
     },
@@ -94,6 +111,9 @@ export class NewerDocument extends Error {
   }
 }
 
+/** A batch would leave a learner with more cards or lessons than any course holds; the message names which. */
+export class TooManyIds extends Error {}
+
 function isNewer(read: ReturnType<typeof readProgress>): boolean {
   return read !== null && read.dropped.some((d) => d.part === 'newer-version')
 }
@@ -120,6 +140,7 @@ export class ProgressStore {
     private readonly door: StoreDoor,
     private readonly now: () => Date = () => new Date(),
     private readonly onDamaged: (userId: string, pair: string, parts: string) => void = () => undefined,
+    private readonly limits: IdLimits = { cards: MAX_CARDS, lessons: MAX_LESSONS },
   ) {}
 
   async init(): Promise<void> {
@@ -173,21 +194,32 @@ export class ProgressStore {
    * app wrote is left untouched.
    */
   private async moveOldRows(): Promise<void> {
-    for (const row of await this.door.query(PROGRESS_COLLECTION)) {
-      const userId = asString(row['userId'])
-      const pair = asString(row['pair'])
-      if (userId === null || pair === null) continue
-      await this.serial(`${userId}\u0000${pair}`, async () => {
-        const read = readProgress(row['state'], pair, this.now())
-        if (isNewer(read)) return
-        await this.keepRawIfRepaired(userId, pair, row['state'], read)
-        if (read !== null) {
-          const applied = appliedIdsOf(row['state'])
-          await this.write(userId, pair, valuesToWrite(null, read.progress), read.progress, applied)
-        }
-        await this.door.deleteWhere(PROGRESS_COLLECTION, { userId, pair })
-      })
+    // The store caps one answer, so the old collection is read in pages. A moved row is gone from it; a row
+    // left behind (a newer app's, or one that failed) stays at the front, so the next page skips that many.
+    let stuck = 0
+    for (;;) {
+      const rows = await this.door.query(PROGRESS_COLLECTION, undefined, { limit: MOVE_PAGE, offset: stuck })
+      if (rows.length === 0) return
+      for (const row of rows) if (!(await this.moveOne(row))) stuck += 1
     }
+  }
+
+  /** Moves one old row; false when it stays where it is. */
+  private async moveOne(row: Record<string, unknown>): Promise<boolean> {
+    const userId = asString(row['userId'])
+    const pair = asString(row['pair'])
+    if (userId === null || pair === null) return false
+    return this.serial(`${userId}\u0000${pair}`, async () => {
+      const read = readProgress(row['state'], pair, this.now())
+      if (isNewer(read)) return false
+      await this.keepRawIfRepaired(userId, pair, row['state'], read)
+      if (read !== null) {
+        const applied = appliedIdsOf(row['state'])
+        await this.write(userId, pair, valuesToWrite(null, read.progress), read.progress, applied)
+      }
+      await this.door.deleteWhere(PROGRESS_COLLECTION, { userId, pair })
+      return true
+    })
   }
 
   /** A progress the read had to repair, migrate or give up on keeps one raw copy before anything is written over it. */
@@ -221,15 +253,20 @@ export class ProgressStore {
 
   /** Writes the given stored values (a null removes the shard) and the applied ids; the head row carries the reminder column. */
   private async write(userId: string, pair: string, writes: ReadonlyMap<string, string | null>, after: Progress, appliedIds: readonly string[]): Promise<void> {
-    const rows: Record<string, unknown>[] = []
+    const shards: Record<string, unknown>[] = []
     const removed: string[] = []
+    let head: Record<string, unknown> | null = null
     for (const [key, value] of writes) {
       const shard = shardKeyOf(key)
       if (value === null) removed.push(shard)
-      else rows.push({ userId, pair, shard, value, reminderEnabled: shard === HEAD ? after.reminder.enabled : false })
+      else if (shard === HEAD) head = { userId, pair, shard, value, reminderEnabled: after.reminder.enabled }
+      else shards.push({ userId, pair, shard, value, reminderEnabled: false })
     }
-    rows.push({ userId, pair, shard: APPLIED, value: JSON.stringify(appliedIds), reminderEnabled: false })
-    await this.door.upsert(SHARDS_COLLECTION, ['userId', 'pair', 'shard'], rows)
+    // The head is the commit marker: it lands only after every shard did, so a failure part way leaves the
+    // earlier head over earlier shards. The applied ids come last, so a batch whose head did not land is applied again.
+    if (shards.length > 0) await this.door.upsert(SHARDS_COLLECTION, ['userId', 'pair', 'shard'], shards)
+    if (head !== null) await this.door.upsert(SHARDS_COLLECTION, ['userId', 'pair', 'shard'], [head])
+    await this.door.upsert(SHARDS_COLLECTION, ['userId', 'pair', 'shard'], [{ userId, pair, shard: APPLIED, value: JSON.stringify(appliedIds), reminderEnabled: false }])
     for (const shard of removed) await this.door.deleteWhere(SHARDS_COLLECTION, { userId, pair, shard })
   }
 
@@ -262,7 +299,19 @@ export class ProgressStore {
       const base = read?.progress ?? emptyProgress(pair, this.now())
       const known = parseIds(values.get(APPLIED))
       const result = applyOps(base, ops, known, this.now())
-      await this.write(userId, pair, valuesToWrite(read?.progress ?? null, result.progress), result.progress, result.appliedIds)
+      const cards = Object.keys(result.progress.cards).length
+      const lessons = Object.keys(result.progress.completed).length
+      if (cards > this.limits.cards) throw new TooManyIds(`too many cards: ${cards} is past ${this.limits.cards}`)
+      if (lessons > this.limits.lessons) throw new TooManyIds(`too many lessons: ${lessons} is past ${this.limits.lessons}`)
+      // Shards that were not whole are written again from what could be read, so the raw copy is kept once and the next batch finds a working shard.
+      const repair = values.has(HEAD) && read !== null && read.dropped.length > 0
+      const writes = new Map(valuesToWrite(repair ? null : (read?.progress ?? null), result.progress))
+      if (repair) {
+        // A stored shard nothing could be read from is removed (its raw copy is kept), not left to be copied again.
+        const rewritten = new Set([...writes.keys()].map(shardKeyOf))
+        for (const name of values.keys()) if (name !== HEAD && name !== APPLIED && !rewritten.has(name)) writes.set(`${pair}:${name}`, null)
+      }
+      await this.write(userId, pair, writes, result.progress, result.appliedIds)
       return ackOf(result.progress, result.applied)
     })
   }
