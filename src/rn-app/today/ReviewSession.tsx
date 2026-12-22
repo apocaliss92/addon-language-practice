@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { ScreenToolbar } from '@dominevo/viewer-kit'
+import { ScreenToolbar, logger } from '@dominevo/viewer-kit'
 import type { Rating } from '../../shared/fsrs.js'
 import type { Language } from '../../shared/content-schema.js'
 import { completeReview, reviewWord } from '../../shared/progress.js'
@@ -10,7 +10,7 @@ import { startClock, tick, minutesOf } from '../model/today/active.js'
 import { markerText } from '../model/today/markers.js'
 import { addSitting } from '../model/today/minutes.js'
 import { activityOf } from '../model/today/activities.js'
-import { afterTurn, turnsOf, type Turn } from '../model/today/run.js'
+import { firstClaim, settleTurn, turnsOf, type Turn } from '../model/today/run.js'
 import { Bar } from '../path/Bar.js'
 import { usePractice } from '../practice.js'
 import { usePushedScreen } from '../pushed-screen.js'
@@ -27,28 +27,37 @@ function whatOf(turn: Turn, today: TodayData, t: ReturnType<typeof useAppT>): st
   return exercise === undefined ? '' : t(`activities.${activityOf(exercise)}`)
 }
 
+const NAMESPACE = 'language-practice'
+
 /**
  * The review sitting. Its queue is taken once, when it starts (what is not done yet, in the plan's order); the day is
- * the one it started on; the minutes are the time the learner was active, recorded once when it ends.
+ * the one it started on, with the plan it started from (the header and the bar do not follow the clock to another
+ * day while it is open); the minutes are the time the learner was active, recorded once when it ends.
  */
 export function ReviewSession({ today, onExit }: { readonly today: TodayData; readonly onExit: () => void }): React.JSX.Element | null {
   const t = useAppT()
   const { spacing } = useTheme()
   const practice = usePractice()
   const { update, modules, pair } = practice
-  const [queue, setQueue] = useState<readonly Turn[]>(() => turnsOf(today.plan))
+  // The sitting's day, zone and plan are taken once: Today moving to another day does not change a sitting in progress.
+  const [start] = useState(() => ({ day: today.day, zone: today.zone, plan: today.plan, turns: turnsOf(today.plan) }))
+  const [queue, setQueue] = useState<readonly Turn[]>(start.turns)
   const [skipped, setSkipped] = useState<readonly SkillGroup[]>([])
   const [clock, setClock] = useState(() => startClock(Date.now()))
-  const day = useRef(today.day).current
+  const { day, zone, plan } = start
   const recorded = useRef(false)
+  const claimed = useRef(new Set<string>())
+  // The back handler may be the first one the host saw: it reads what is current through this.
+  const latest = useRef({ clock, deviceId: today.phone.deviceId })
+  latest.current = { clock, deviceId: today.phone.deviceId }
   const language: Language = modules.find((m) => `${m.from}-${m.to}` === pair)?.to ?? 'en'
   const head = queue[0]
 
   const finish = (): void => {
     if (!recorded.current) {
       recorded.current = true
-      const minutes = minutesOf(clock)
-      const deviceId = today.phone.deviceId
+      const minutes = minutesOf(latest.current.clock)
+      const deviceId = latest.current.deviceId
       if (minutes > 0 && deviceId !== null) update((p, now) => addSitting(p, day, deviceId, minutes, now))
     }
     onExit()
@@ -61,28 +70,35 @@ export function ReviewSession({ today, onExit }: { readonly today: TodayData; re
   const unresolved = head !== undefined && card === undefined && found === undefined
   const held = group !== null && skipped.includes(group)
 
+  // What happens on a turn happens once: a second tap on the same rating, Continue or Skip does nothing.
   const next = (rating: Rating | null): void => {
+    if (head === undefined || !firstClaim(claimed.current, 'next', head)) return
     setClock((c) => tick(c, Date.now()))
-    setQueue((q) => afterTurn(q, rating))
+    setQueue((q) => settleTurn(q, head, rating))
   }
-  const mark = (text: string | null): void => {
-    if (text !== null) update((p, now) => completeReview(p, day, [text], now))
+  const mark = (text: string | null, what: string): void => {
+    if (text === null) logger.warn(NAMESPACE, `the answer to ${what} was not marked in the review: its marker is too long`, { day })
+    else update((p, now) => completeReview(p, day, [text], now))
   }
   const rate = (rating: Rating): void => {
-    if (head === undefined) return
+    if (head === undefined || !firstClaim(claimed.current, 'rate', head)) return
     const text = markerText({ kind: 'card', id: head.id, run: 0 })
-    update((p, now) => completeReview(reviewWord(p, head.id, rating, now, today.zone), day, text === null ? [] : [text], now))
+    if (text === null) logger.warn(NAMESPACE, `the card ${head.id} was not marked in the review: its marker is too long`, { day })
+    update((p, now) => completeReview(reviewWord(p, head.id, rating, now, zone), day, text === null ? [] : [text], now))
     next(rating)
   }
   const outcome = (kind: Outcome): void => {
-    if (found === undefined) return
+    if (found === undefined || head === undefined || !firstClaim(claimed.current, 'outcome', head)) return
     const run = today.progress.completed[found.lessonId]?.run ?? 0
-    mark(markerText({ kind, id: found.exercise.id, run }))
+    mark(markerText({ kind, id: found.exercise.id, run }), found.exercise.id)
   }
 
   // A turn whose content is gone (or whose group the learner skipped for this review) is passed over, not asked.
   useEffect(() => {
-    if (unresolved) next(null)
+    if (unresolved) {
+      logger.warn(NAMESPACE, `the review passed over ${head.kind} ${head.id}: its content is not on this phone any more`, { day })
+      next(null)
+    }
     else if (held && found !== undefined) {
       outcome('skipped')
       next(null)
@@ -95,15 +111,18 @@ export function ReviewSession({ today, onExit }: { readonly today: TodayData; re
   }, [head === undefined])
 
   if (head === undefined) return null
-  const n = Math.min(today.plan.done + 1, today.plan.total)
+  // Turns passed over so far: the first-time turns that left the queue (a card asked again does not count twice).
+  const passed = start.turns.length - queue.filter((q) => !q.again).length
+  const done = Math.min(plan.done + passed, plan.total)
+  const n = Math.min(done + 1, plan.total)
   return (
     <View style={{ flex: 1 }}>
-      <ScreenToolbar title={t('session.title')} subtitle={t('session.progress', { n, total: today.plan.total, what: whatOf(head, today, t) })} onBack={finish} />
+      <ScreenToolbar title={t('session.title')} subtitle={t('session.progress', { n, total: plan.total, what: whatOf(head, today, t) })} onBack={finish} />
       <View style={{ paddingHorizontal: spacing.xl, paddingTop: spacing.lg }}>
-        <Bar fraction={today.plan.total === 0 ? 0 : today.plan.done / today.plan.total} />
+        <Bar fraction={plan.total === 0 ? 0 : done / plan.total} />
       </View>
       {card !== undefined ? (
-        <CardStep key={`${head.id}:${head.again}`} card={card} cardId={head.id} progress={today.progress} onRate={rate} />
+        <CardStep key={`${head.id}:${head.again}`} card={card} cardId={head.id} group={head.group} progress={today.progress} saving={saveNotice(practice)} onRate={rate} />
       ) : found !== undefined && !held ? (
         <ExerciseStep key={`${head.id}:${head.again}`} exercise={found.exercise} language={language} seed={`${day}:${head.id}`} saving={saveNotice(practice)} onOutcome={outcome} onNext={() => next(null)} onSkipGroup={(g) => setSkipped((s) => [...s, g])} />
       ) : null}

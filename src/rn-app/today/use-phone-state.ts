@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { logger, useKitStorage } from '@dominevo/viewer-kit'
 import type { ReviewMinutes } from '../../shared/progress.js'
 import { parseLength, serialiseLength, type TodayLength } from '../model/today/length.js'
@@ -22,6 +22,7 @@ export function usePhoneState(pair: string | null): PhoneState {
   const storage = useKitStorage(NAMESPACE)
   const [deviceId, setDeviceId] = useState<string | null>(null)
   const [length, setLengthState] = useState<TodayLength | null>(null)
+  const chosen = useRef(false)
   const ready = storage.ready
 
   useEffect(() => {
@@ -42,8 +43,12 @@ export function usePhoneState(pair: string | null): PhoneState {
   useEffect(() => {
     if (!ready || pair === null) return
     let alive = true
+    chosen.current = false
     storage.getItem(lengthKey(pair)).then(
-      (text) => alive && setLengthState(parseLength(text)),
+      (text) => {
+        // A length chosen before this read came back is newer than what was stored.
+        if (alive && !chosen.current) setLengthState(parseLength(text))
+      },
       (error: unknown) => logger.warn(NAMESPACE, 'could not read the length of today', { error: messageOf(error) }),
     )
     return () => {
@@ -56,6 +61,7 @@ export function usePhoneState(pair: string | null): PhoneState {
     (day: string, minutes: ReviewMinutes): void => {
       if (pair === null) return
       const next: TodayLength = { day, minutes }
+      chosen.current = true
       setLengthState(next)
       storage.setItem(lengthKey(pair), serialiseLength(next)).catch((error: unknown) => logger.warn(NAMESPACE, 'could not save the length of today', { error: messageOf(error) }))
     },

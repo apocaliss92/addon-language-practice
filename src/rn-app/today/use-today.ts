@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import type { Level } from '../../shared/content-schema.js'
 import { currentStreak, type Progress } from '../../shared/progress.js'
-import { dayKey, deviceTimeZone } from '../../shared/time-zone.js'
 import { DEVICE_CAPABILITIES } from '../capabilities.js'
 import { cardIndex, type CardView } from '../model/level-flow.js'
 import { effectiveLength, type EffectiveLength } from '../model/today/length.js'
@@ -12,6 +11,7 @@ import { groupStats, daySummary, type DaySummary, type GroupStats } from '../mod
 import { weekOf, type WeekCell } from '../model/today/week.js'
 import { continueTarget, unitRows, type ContinueTarget } from '../model/path.js'
 import { usePractice } from '../practice.js'
+import { useDay } from './use-day.js'
 import { usePhoneState, type PhoneState } from './use-phone-state.js'
 
 export interface TodayData {
@@ -39,8 +39,7 @@ export function useToday(): TodayData | null {
   const { modules, pair, progress, gapsByLevel } = usePractice()
   const phone = usePhoneState(pair)
   const now = new Date()
-  const zone = deviceTimeZone()
-  const day = dayKey(now, zone)
+  const { day, zone } = useDay()
   const mine = useMemo(() => (pair === null ? [] : modules.filter((m) => `${m.from}-${m.to}` === pair)), [modules, pair])
   const pool = useMemo(() => (pair === null ? [] : poolOf(modules, pair)), [modules, pair])
   const cards = useMemo(() => cardIndex(mine), [mine])
