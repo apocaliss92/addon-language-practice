@@ -1,9 +1,13 @@
+import { useState } from 'react'
 import { View } from 'react-native'
-import { EmptyState, KitScreenScroll, ScreenToolbar, SelectRow, Section, ToggleRow, useKitLanguage, useKitTheme } from '@dominevo/viewer-kit'
+import { EmptyState, KitScreenScroll, Row, ScreenToolbar, SelectRow, Section, ToggleRow, useKitLanguage, useKitTheme } from '@dominevo/viewer-kit'
 import { setReminder } from '../shared/progress.js'
 import { reminderTimes } from './model/stored.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { usePractice } from './practice.js'
+import { formatMegabytes, missingOf } from './model/downloads.js'
+import { DownloadsScreen } from './path/DownloadsScreen.js'
+import { usePushedScreen } from './pushed-screen.js'
 import { Note } from './ui.js'
 import { useAppT } from './use-t.js'
 
@@ -18,7 +22,14 @@ export function SettingsPanel(): React.JSX.Element {
   const t = useAppT()
   const { spacing } = useKitTheme()
   const { resolved: locale } = useKitLanguage()
-  const { ready, progress, update } = usePractice()
+  const { ready, progress, update, downloads, unitRefs } = usePractice()
+  const [showDownloads, setShowDownloads] = useState(false)
+  usePushedScreen(showDownloads, () => setShowDownloads(false))
+  if (showDownloads && downloads !== null) {
+    // The button offers the first level that still has units off the phone.
+    const level = unitRefs.find((u) => missingOf(unitRefs.filter((r) => r.entry.level === u.entry.level), downloads.kept).units.length > 0)?.entry.level ?? unitRefs[0]?.entry.level ?? ''
+    return <DownloadsScreen downloads={downloads} units={unitRefs} level={level} onBack={() => setShowDownloads(false)} />
+  }
   if (!ready) return <EmptyState icon="bell" title={t('common.loading')} />
   if (progress === null) return <EmptyState icon="bell" title={t('settings.noPairTitle')} body={t('settings.noPairBody')} />
   const reminder = progress.reminder
@@ -46,6 +57,18 @@ export function SettingsPanel(): React.JSX.Element {
             />
           ))}
         </Section>
+        {downloads === null ? null : (
+          <Section title={t('dl.title')}>
+            <Row
+              label={t('dl.row')}
+              description={t('dl.rowHint', { size: formatMegabytes(unitRefs.filter((u) => downloads.kept.has(u.hash)).reduce((sum, u) => sum + u.bytes, 0), locale) })}
+              icon="download"
+              onPress={() => setShowDownloads(true)}
+              last
+              testID="open-downloads"
+            />
+          </Section>
+        )}
         <Note>{t('settings.note')}</Note>
       </KitScreenScroll>
     </View>

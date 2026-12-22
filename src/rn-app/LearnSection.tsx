@@ -20,6 +20,7 @@ import { usePractice } from './practice.js'
 import { usePushedScreen } from './pushed-screen.js'
 import type { LevelTab } from './path/LevelPicker.js'
 import { LessonIntro } from './path/LessonIntro.js'
+import { DownloadMark } from './path/DownloadMark.js'
 import { PathScreen, type PathBody, type PathFilter } from './path/PathScreen.js'
 import { UnitScreen } from './path/UnitScreen.js'
 import { plural } from './plural.js'
@@ -72,6 +73,7 @@ export function LearnSection(): React.JSX.Element {
   const startLesson = (lesson: Lesson, from: View_): void => {
     const ids = lesson.exercises.map((e) => e.id)
     const start = lessonStart(progress.completed[lesson.id], ids)
+    practice.keepUnitOf(lesson.id)
     if (start.kind === 'repeat') update((p, now) => startRepeat(p, lesson.id, ids, now))
     setView({ kind: start.intro ? 'intro' : 'lesson', lesson, doneIds: start.doneIds, from })
   }
@@ -171,6 +173,12 @@ export function LearnSection(): React.JSX.Element {
   }
 
   const offline = network?.kind === 'offline'
+  const downloads = practice.downloads
+  const trailing = (row: ReadyUnitRow): React.JSX.Element | null => {
+    const ref = practice.unitRefs.find((u) => u.id === row.unit.id)
+    if (downloads === null || ref === undefined) return null
+    return <DownloadMark state={downloads.stateOf(ref)} onDownload={() => downloads.download([ref])} />
+  }
   const tabs: readonly LevelTab[] = listed.map((entry): LevelTab => {
     const module = mine.find((m) => m.level === entry.level)
     const unreadable = practice.unreadableLevels.find((u) => u.level === entry.level)
@@ -207,6 +215,7 @@ export function LearnSection(): React.JSX.Element {
       body={body}
       filter={filter}
       onFilter={setFilter}
+      trailing={practice.downloads === null ? undefined : trailing}
       onOpenUnit={(row) => setView({ kind: 'unit', level: selected, unitId: row.unit.id })}
       onStart={(target) => startLesson(target.lesson.lesson, LIST)}
       placement={{ label: t('path.placementRow'), note: placementError ?? (progress.level === null ? t('learn.noLevel') : null), onPress: startPlacement }}

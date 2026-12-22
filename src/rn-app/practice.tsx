@@ -7,6 +7,11 @@ import { applyIdMap, applyIdMapToOps, idMapOf } from '../shared/id-maps.js'
 import { AppNeedsUpdate, adoptRemote, applyLocalChange, runSync, withCurrentIds, type SyncPort, type SyncState } from '../shared/sync.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { useLanguageApi, type LanguageApi } from './api.js'
+import { ContentCache } from './model/content-cache.js'
+import { cachedFetchers, catalogThroughCache } from './model/cached-fetchers.js'
+import { unitRefsOf, type UnitRef } from './model/downloads.js'
+import { useDownloads, type Downloads } from './use-downloads.js'
+import { useFileStore } from './use-file-store.js'
 import { HashCache, catalogAskOf, contentStateOf, keepEqualLevels, loadIdioms, loadLevelsTolerant, type ContentProgress, type ContentState, type UnreadableLevel } from './model/level-loader.js'
 import type { UnitGap } from './model/path.js'
 import { PairWriter } from './model/pair-writer.js'
@@ -29,6 +34,12 @@ export interface Practice {
   readonly missingUnits: readonly string[]
   /** The units left out, by level id (`<pair>-<level>`), with their place in the level's list and why: damaged, or not fetched. */
   readonly gapsByLevel: Readonly<Record<string, readonly UnitGap[]>>
+  /** Units on the phone and the download queue; null where the host has no file system (nothing can be kept). */
+  readonly downloads: Downloads | null
+  /** Every unit of the active pair, with its size. */
+  readonly unitRefs: readonly UnitRef[]
+  /** The learner opened a lesson: its unit is kept on the phone as read, no request. */
+  readonly keepUnitOf: (lessonId: string) => void
   /** The levels of the active pair (`content === 'ready'`). */
   readonly modules: readonly LevelContent[]
   /** Levels of the active pair the hub lists but this app cannot read; shown, never silently missing. */
@@ -74,6 +85,10 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   const storage = useKitStorage(NAMESPACE)
   const store = useRef(storage)
   store.current = storage
+
+  const files = useFileStore(NAMESPACE)
+  const cache = useMemo(() => (files === null ? null : new ContentCache(files)), [files])
+  const fetchers = useMemo(() => (cache === null ? api.files : cachedFetchers(api.files, cache)), [api, cache])
 
   const [ready, setReady] = useState(false)
   const [catalog, setCatalog] = useState<Catalog | null>(null)
@@ -128,7 +143,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     if (!ready) return
     let alive = true
     setCatalogAsk('pending')
-    api.catalog().then(
+    catalogThroughCache(() => api.catalog(), cache).then(
       (fresh) => {
         if (!alive) return
         setCatalog(fresh)
@@ -143,7 +158,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     return () => {
       alive = false
     }
-  }, [ready, api, retry])
+  }, [ready, api, cache, retry])
 
   useEffect(() => {
     if (catalog === null || pair === null) {
@@ -164,7 +179,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     let alive = true
     // A retry keeps what is on screen: only a first load shows the spinner, so a lesson in progress is not thrown away.
     if (loadedPair.current !== pair) setLevelsAsk('pending')
-    loadLevelsTolerant(mine, api.files, indexes.current, unitFiles.current).then(({ loaded, unreadable, failed }) => {
+    loadLevelsTolerant(mine, fetchers, indexes.current, unitFiles.current).then(({ loaded, unreadable, failed }) => {
       if (!alive) return
       for (const reason of failed) logger.warn('language-practice', 'could not read a level', { error: reason })
       if (unreadable.length > 0) logger.warn('language-practice', 'some levels cannot be read by this app', { levels: unreadable.map((u) => `${u.level}:${u.reason}`).join(',') })
@@ -191,7 +206,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     return () => {
       alive = false
     }
-  }, [catalog, catalogAsk, pair, api, retry])
+  }, [catalog, catalogAsk, pair, fetchers, retry])
 
   const content = contentStateOf({ catalog: catalogAsk, levels: levelsAsk })
   const retryContent = useCallback((): void => setRetry((n) => n + 1), [])
@@ -358,11 +373,22 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     return api.placement(pair)
   }, [api, pair, catalog])
 
-  const readIdioms = useCallback((entry: CatalogLevel): Promise<IdiomDeck | null> => loadIdioms(entry, api.files, decks.current), [api])
+  const readIdioms = useCallback((entry: CatalogLevel): Promise<IdiomDeck | null> => loadIdioms(entry, fetchers, decks.current), [fetchers])
+
+  const unitRefs = useMemo(() => unitRefsOf(catalog, pair, modules, gapsByLevel), [catalog, pair, modules, gapsByLevel])
+  const downloads = useDownloads(cache, api.files, unitRefs)
+  const keepUnitOf = useCallback(
+    (lessonId: string): void => {
+      const unit = modules.flatMap((m) => m.units).find((u) => u.lessons.some((l) => l.id === lessonId))
+      const ref = unitRefs.find((r) => r.id === unit?.id)
+      if (unit !== undefined && ref !== undefined) downloads?.keep(ref, unit)
+    },
+    [modules, unitRefs, downloads],
+  )
 
   const value = useMemo<Practice>(
-    () => ({ ready, api, catalog, content, missingUnits, gapsByLevel, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, loadIdioms: readIdioms }),
-    [ready, api, catalog, content, missingUnits, gapsByLevel, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, readIdioms],
+    () => ({ ready, api, catalog, content, missingUnits, gapsByLevel, downloads, unitRefs, keepUnitOf, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, loadIdioms: readIdioms }),
+    [ready, api, catalog, content, missingUnits, gapsByLevel, downloads, unitRefs, keepUnitOf, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, readIdioms],
   )
   return <PracticeContext.Provider value={value}>{children}</PracticeContext.Provider>
 }
