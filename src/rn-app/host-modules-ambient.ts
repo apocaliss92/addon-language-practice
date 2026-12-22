@@ -1,6 +1,6 @@
 /**
  * The slice of the host's shared `react-native` module the Net tools app uses. The host provides
- * the real module at runtime (`HOST_API = 5`); these declarations only type the calls. Adding a prop
+ * the real module at runtime; these declarations only type the calls. Adding a prop
  * here is the review point for "does the host module really take it".
  */
 declare module 'react-native' {

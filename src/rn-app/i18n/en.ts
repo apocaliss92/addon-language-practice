@@ -4,9 +4,10 @@ import type { AppCatalog } from './translate.js'
 export const EN: AppCatalog = {
   locale: 'en',
   strings: {
-    'app.sections.learn': 'Learn',
+    'app.sections.lessons': 'Lessons',
     'app.sections.review': 'Review',
-    'app.sections.more': 'More',
+    'app.sections.today': 'Today',
+    'app.sections.idioms': 'Idioms',
 
     'common.loading': 'Loading',
     'common.continue': 'Continue',
@@ -122,14 +123,13 @@ export const EN: AppCatalog = {
     'content.unreadableBody': 'The hub sent lessons this app cannot read. Your progress is untouched; try again later or update the app.',
     'content.levelsHidden': 'Levels not shown because this app cannot read them: {{levels}}. Update the app.',
     'more.notSaved': 'This phone could not save your latest progress (storage is full). It is kept while the app is open and sent to the hub. Free some space on the phone.',
-    'more.title': 'More',
     'more.extraSection': 'Extra lesson with AI',
     'more.topic': 'Topic',
     'more.create': 'Create an extra lesson',
     'more.creating': 'Creating',
     'more.extraTitle': 'Extra lesson',
     'more.extraHint': 'Your hub writes a few fresh exercises for your level. It needs a language model set up on the hub.',
-    'more.extraNeedsLevel': 'Choose your level on the Learn tab first.',
+    'more.extraNeedsLevel': 'Choose your level in Lessons first.',
     'more.refused.no-model': 'The hub has no language model set up, so extra lessons are off. Set one up in the hub settings.',
     'more.refused.failed': 'The extra lesson could not be created. Try again in a moment.',
     'more.refused.unreadable': 'The model answered in a form that could not be read. Try again.',
@@ -142,7 +142,7 @@ export const EN: AppCatalog = {
     'more.syncPending': 'Your progress is saved on this phone. It reaches the hub the next time it can be reached.',
     'more.gaps': 'Not in this version: spoken sentences, listening to your pronunciation, and holding downloads for Wi-Fi.',
 
-    'settings.title': 'Reminder',
+    'settings.title': 'Settings',
     'settings.noPairTitle': 'Download a language first',
     'settings.noPairBody': 'The reminder belongs to a language you are learning.',
     'settings.reminderSection': 'Daily reminder',

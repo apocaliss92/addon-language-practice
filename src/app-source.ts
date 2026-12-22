@@ -6,8 +6,8 @@ import type { AppDeclaration } from '@dominevo/types'
 import { PLUGIN_NATIVE_ASSET, PLUGIN_WEB_ASSET } from './plugin-version.js'
 
 export const APP_ID = 'language-practice'
-/** The host API the bundle is built against: the `hostApi` its `rn-app/index.tsx` exports (`KitScreenScroll` is 13). */
-export const PLUGIN_HOST_API = 13
+/** The host API the bundle is built against: the `hostApi` its `rn-app/index.tsx` exports (22: `useKitFiles`; 21: `Button`, `Row`, `ProgressRing`, `ProgressStrip`, `SaveDiscardBar`, `OptionRow`, `useKitNetwork` and the larger text sizes). */
+export const PLUGIN_HOST_API = 22
 
 /** `version` is the build's cache key (`readPluginVersion`); `null` (not built) declares no app. */
 export function buildApp(version: string | null): readonly AppDeclaration[] {

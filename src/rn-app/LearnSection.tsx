@@ -12,6 +12,7 @@ import { levelAfterProgress } from './model/level-flow.js'
 import { percent } from './model/format.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { usePractice } from './practice.js'
+import { pairLabel } from './pair-label.js'
 import { usePushedScreen } from './pushed-screen.js'
 import { ActionButton, LevelBadge, Note } from './ui.js'
 import { useAppT } from './use-t.js'
@@ -213,10 +214,4 @@ export function LearnSection(): React.JSX.Element {
       </KitScreenScroll>
     </View>
   )
-}
-
-/** `en-it` as the sentence the person reads: "English to Italian". */
-export function pairLabel(pair: string, t: ReturnType<typeof useAppT>): string {
-  const [from = '', to = ''] = pair.split('-')
-  return t('pair.label', { from: t(`lang.${from}`), to: t(`lang.${to}`) })
 }

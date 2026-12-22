@@ -42,6 +42,12 @@ describe('app declaration', () => {
     })
   })
 
+  it('declares host API 22: the file store and the kit pieces of a shell app are not in an older viewer', () => {
+    const [app] = buildApp('1.2.3+abc')
+    expect(PLUGIN_HOST_API).toBe(22)
+    expect(app?.entry).toMatchObject({ hostApi: 22 })
+  })
+
   it('declares no app until the bundles are built', () => {
     expect(buildApp(null)).toEqual([])
     const dir = packageDirWithBundles(false)

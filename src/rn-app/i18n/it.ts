@@ -4,9 +4,10 @@ import type { AppCatalog } from './translate.js'
 export const IT: AppCatalog = {
   locale: 'it',
   strings: {
-    'app.sections.learn': 'Impara',
+    'app.sections.lessons': 'Lezioni',
     'app.sections.review': 'Ripasso',
-    'app.sections.more': 'Altro',
+    'app.sections.today': 'Oggi',
+    'app.sections.idioms': 'Modi di dire',
 
     'common.loading': 'Caricamento',
     'common.continue': 'Continua',
@@ -122,14 +123,13 @@ export const IT: AppCatalog = {
     'content.unreadableBody': "L'hub ha inviato lezioni che quest'app non sa leggere. I tuoi progressi non sono stati toccati; riprova più tardi o aggiorna l'app.",
     'content.levelsHidden': "Livelli non mostrati perché quest'app non li sa leggere: {{levels}}. Aggiorna l'app.",
     'more.notSaved': 'Il telefono non è riuscito a salvare gli ultimi progressi (memoria piena). Restano finché l\'app è aperta e vengono inviati all\'hub. Libera un po\' di spazio sul telefono.',
-    'more.title': 'Altro',
     'more.extraSection': 'Lezione extra con l\'IA',
     'more.topic': 'Argomento',
     'more.create': 'Crea una lezione extra',
     'more.creating': 'Creazione',
     'more.extraTitle': 'Lezione extra',
     'more.extraHint': 'Il tuo hub scrive alcuni esercizi nuovi per il tuo livello. Serve un modello linguistico configurato sull\'hub.',
-    'more.extraNeedsLevel': 'Scegli prima il tuo livello nella scheda Impara.',
+    'more.extraNeedsLevel': 'Scegli prima il tuo livello in Lezioni.',
     'more.refused.no-model': 'L\'hub non ha un modello linguistico configurato, quindi le lezioni extra sono spente. Configuralo nelle impostazioni dell\'hub.',
     'more.refused.failed': 'Non è stato possibile creare la lezione extra. Riprova tra poco.',
     'more.refused.unreadable': 'Il modello ha risposto in una forma illeggibile. Riprova.',
@@ -142,7 +142,7 @@ export const IT: AppCatalog = {
     'more.syncPending': 'I tuoi progressi sono salvati sul telefono. Arrivano all\'hub appena è raggiungibile.',
     'more.gaps': 'Non in questa versione: frasi lette ad alta voce, ascolto della tua pronuncia e download solo con il Wi-Fi.',
 
-    'settings.title': 'Promemoria',
+    'settings.title': 'Impostazioni',
     'settings.noPairTitle': 'Scarica prima una lingua',
     'settings.noPairBody': 'Il promemoria appartiene a una lingua che stai studiando.',
     'settings.reminderSection': 'Promemoria giornaliero',

@@ -12,7 +12,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { PLUGIN_HOST_API } from '../app-source.js'
 
 /** `HOST_API` of `viewer/src/plugins/host-registry.ts` when the kit this addon builds against was published. */
-const HOST_API = 18
+const HOST_API = 22
 
 interface Element {
   readonly type: unknown
@@ -96,7 +96,7 @@ describe('the built native app', () => {
     expect(source).not.toMatch(/react\/jsx-runtime/)
   })
 
-  it("mounts the kit's AppSections with Learn, Review and More and a settings entry, in the viewer language", () => {
+  it("mounts the kit's AppSections with the sections that have a screen and a settings entry, in the viewer language", () => {
     const { exports } = evaluate(source)
     const Root = exports.default
     if (typeof Root !== 'function') throw new Error('no root')
@@ -106,10 +106,10 @@ describe('the built native app', () => {
     if (sections === null) throw new Error('the provider has no AppSections child')
     expect(sections.type).toBe('AppSections')
     const list = sections.props.sections as readonly { id: string; label: string; icon: string }[]
-    expect(list.map((s) => s.id)).toEqual(['learn', 'review', 'more'])
+    expect(list.map((s) => s.id)).toEqual(['lessons', 'review'])
     expect(list.length).toBeLessThanOrEqual(4)
     expect(list.every((s) => s.icon.length > 0)).toBe(true)
-    expect(list.map((s) => s.label)).toEqual(['Impara', 'Ripasso', 'Altro'])
+    expect(list.map((s) => s.label)).toEqual(['Lezioni', 'Ripasso'])
     expect(typeof (sections.props.settings as { render?: unknown }).render).toBe('function')
   })
 })

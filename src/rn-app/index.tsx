@@ -6,6 +6,6 @@
  */
 import { LanguageApp } from './LanguageApp.js'
 
-/** The host API this bundle needs: `KitScreenScroll` is API 13 (`AppSections` is 4, `useKitStorage` 9). */
-export const hostApi = 13
+/** The host API this bundle needs: `useKitFiles` is API 22, the kit pieces of a shell app (`Button`, `Row`, `ProgressRing`, `useKitNetwork`, the larger text sizes) API 21; `KitScreenScroll` is 13, `useKitStorage` 9. Equal to `PLUGIN_HOST_API` (a spec holds the two together). */
+export const hostApi = 22
 export default LanguageApp

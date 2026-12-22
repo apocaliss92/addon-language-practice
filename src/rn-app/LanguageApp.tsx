@@ -1,22 +1,36 @@
+import type { ReactElement } from 'react'
 import { AppSections, type KitAppSection } from '@dominevo/viewer-kit'
 import { LearnSection } from './LearnSection.js'
-import { MoreSection } from './MoreSection.js'
+import { shownSections, type SectionId } from './model/sections.js'
 import { PracticeProvider } from './practice.js'
 import { ReviewSection } from './ReviewSection.js'
 import { SettingsPanel } from './SettingsPanel.js'
 import { useAppT } from './use-t.js'
 
-/** The app's root: three sections in the viewer's own bar (Learn, Review, More) and the Settings entry the kit appends. */
+interface Screen {
+  readonly icon: string
+  readonly render: () => ReactElement
+}
+
+/** The screens that exist. Today (the daily review) and the idioms come with their own steps and are added here then. */
+const SCREENS: Readonly<Partial<Record<SectionId, Screen>>> = {
+  lessons: { icon: 'book-open', render: () => <LearnSection /> },
+  review: { icon: 'repeat', render: () => <ReviewSection /> },
+}
+
+/**
+ * The app's root: the sections that have a screen, in the viewer's own bar, and the Settings entry the kit
+ * appends. A section with no screen is not drawn rather than drawn empty (`shownSections`).
+ */
 export function LanguageApp(): React.JSX.Element {
   const t = useAppT()
-  const sections: readonly KitAppSection[] = [
-    { id: 'learn', label: t('app.sections.learn'), icon: 'book-open', render: () => <LearnSection /> },
-    { id: 'review', label: t('app.sections.review'), icon: 'layers', render: () => <ReviewSection /> },
-    { id: 'more', label: t('app.sections.more'), icon: 'sparkles', render: () => <MoreSection /> },
-  ]
+  const sections = shownSections({ today: SCREENS.today !== undefined, idioms: SCREENS.idioms !== undefined }).flatMap((id): KitAppSection[] => {
+    const screen = SCREENS[id]
+    return screen === undefined ? [] : [{ id, label: t(`app.sections.${id}`), icon: screen.icon, render: screen.render }]
+  })
   return (
     <PracticeProvider>
-      <AppSections sections={sections} initial="learn" stateKey="language-practice" settings={{ render: () => <SettingsPanel /> }} />
+      <AppSections sections={sections} initial="lessons" stateKey="language-practice" settings={{ render: () => <SettingsPanel /> }} />
     </PracticeProvider>
   )
 }
