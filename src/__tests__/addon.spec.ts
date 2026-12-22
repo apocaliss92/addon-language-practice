@@ -95,6 +95,10 @@ describe('the phone', () => {
     const api = readFileSync(new URL('../rn-app/api.ts', import.meta.url), 'utf8')
     expect(api).toContain('loadIdMaps(pairsOfCatalog(raw)')
     expect(api).toContain('/idmap/')
+    const practice = readFileSync(new URL('../rn-app/practice.tsx', import.meta.url), 'utf8')
+    // what the phone already held moves to the new ids when the maps arrive with the catalog, and again when a sync returns
+    expect(practice).toMatch(/withCurrentIds\(current, newId\)[\s\S]{0,80}commit\(moved\)/)
+    expect(practice).toContain('adoptRemote(applyIdMap(latest.progress, map)')
     expect(readFileSync(new URL('../rn-app/practice.tsx', import.meta.url), 'utf8')).toContain('setCatalogAsk(catalogAskOf(error))')
   })
 })

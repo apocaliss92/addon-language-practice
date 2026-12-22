@@ -7,7 +7,8 @@
  */
 import { CatalogSchema, IdMapSchema, type IdMap } from './content/catalog.js'
 import { readContent } from './content/read.js'
-import { laterCard, mergeLessonRecords, runScore, type LessonRecord, type Progress, type StoredCard } from './progress.js'
+import type { ProgressOp } from './progress-ops.js'
+import { laterCard, lessonScoreOf, mergeLessonRecords, mergeOutcomes, type LessonRecord, type Progress, type StoredCard } from './progress.js'
 
 /**
  * The maps of the content in hand, by pair. Nothing is listed here by hand: a pair's map is whatever its
@@ -113,12 +114,30 @@ function oldExercisesOf(map: IdMap, newLessonId: string): readonly string[] {
  * `finished` only on a repeat. It moves as finished with its old score, and its run starts again empty,
  * because the new lesson has more exercises than the answers it could carry over.
  */
-function finishedInOldContent(record: LessonRecord, map: IdMap, newLessonId: string): LessonRecord | null {
+function finishedInOldContent(progress: Progress, record: LessonRecord, map: IdMap, newLessonId: string): LessonRecord | null {
   const old = oldExercisesOf(map, newLessonId)
   if (record.finished || old.length === 0 || !old.every((id) => record.outcomes[id] !== undefined)) return null
-  const score = runScore(record, old)
-  const best = record.best === null ? score : score === null ? record.best : Math.max(record.best, score)
-  return { ...record, best, finished: true, run: record.run + 1, outcomes: {} }
+  // The score of the whole old lesson: its earlier runs and the current one, read the way every reader reads it.
+  const best = lessonScoreOf({ ...progress, completed: { [newLessonId]: record } }, newLessonId, old)
+  const { earlier: _folded, ...rest } = record
+  return { ...rest, best, finished: true, run: record.run + 1, outcomes: {} }
+}
+
+/** The outcomes of one run under the new exercise ids; two old exercises that become one keep the stronger outcome of the two. */
+function renamedOutcomes(map: IdMap, outcomes: LessonRecord['outcomes']): LessonRecord['outcomes'] {
+  const out: Record<string, LessonRecord['outcomes'][string]> = {}
+  for (const [exerciseId, outcome] of Object.entries(outcomes)) {
+    const next = moved(map.exercises, exerciseId)
+    if (next !== null) mergeOutcomes(out, { [next]: outcome })
+  }
+  return out
+}
+
+/** A record under the new ids: the current run and every earlier run. */
+function renamedRecord(map: IdMap, record: LessonRecord): LessonRecord {
+  const earlier = (record.earlier ?? []).map((e) => ({ run: e.run, outcomes: renamedOutcomes(map, e.outcomes) }))
+  const { earlier: _old, ...rest } = record
+  return { ...rest, outcomes: renamedOutcomes(map, record.outcomes), ...(earlier.length === 0 ? {} : { earlier }) }
 }
 
 /** The card a stored card becomes: through the word map, then its item through the renames, whatever its facet. `null` when its counterpart is gone. */
@@ -137,12 +156,7 @@ export function applyIdMap(progress: Progress, map: IdMap | null): Progress {
   for (const [lessonId, record] of Object.entries(progress.completed)) {
     const id = moved(map.lessons, lessonId)
     if (id === null) continue
-    const outcomes: LessonRecord['outcomes'] = {}
-    for (const [exerciseId, outcome] of Object.entries(record.outcomes)) {
-      const next = moved(map.exercises, exerciseId)
-      if (next !== null) outcomes[next] = outcome
-    }
-    const renamed: LessonRecord = finishedInOldContent(record, map, id) ?? { ...record, outcomes }
+    const renamed: LessonRecord = finishedInOldContent(progress, record, map, id) ?? renamedRecord(map, record)
     const have = completed[id]
     completed[id] = have === undefined ? renamed : mergeLessonRecords(have, renamed)
   }
@@ -154,4 +168,30 @@ export function applyIdMap(progress: Progress, map: IdMap | null): Progress {
     cards[id] = have === undefined ? card : laterCard(have, card)
   }
   return { ...progress, completed, cards }
+}
+
+/**
+ * Queued operations under the new ids, the way `applyIdMap` moves a document: a lesson op by its lesson and
+ * every run of its record, a cards op by its cards. An op whose counterpart is gone is dropped; two that
+ * land on one id are merged by the caller's coalescing, which is order-independent.
+ */
+export function applyIdMapToOps(ops: readonly ProgressOp[], map: IdMap | null): readonly ProgressOp[] {
+  if (map === null) return ops
+  return ops.flatMap((op): ProgressOp[] => {
+    if (op.op === 'lesson') {
+      const lessonId = moved(map.lessons, op.lessonId)
+      return lessonId === null ? [] : [{ ...op, lessonId, record: renamedRecord(map, op.record) }]
+    }
+    if (op.op === 'cards') {
+      const cards: Record<string, StoredCard> = {}
+      for (const [cardId, card] of Object.entries(op.cards)) {
+        const id = cardTarget(map, cardId)
+        if (id === null) continue
+        const have = cards[id]
+        cards[id] = have === undefined ? card : laterCard(have, card)
+      }
+      return Object.keys(cards).length === 0 ? [] : [{ ...op, cards }]
+    }
+    return [op]
+  })
 }

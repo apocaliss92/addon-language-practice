@@ -3,7 +3,8 @@ import { logger, useKitStorage } from '@dominevo/viewer-kit'
 import type { Catalog, CatalogLevel, IdiomDeck, LevelContent, LevelIndex, PlacementTest, UnitFile } from '../shared/content-schema.js'
 import { setReminder, type Progress } from '../shared/progress.js'
 import type { ProgressOp } from '../shared/progress-ops.js'
-import { AppNeedsUpdate, adoptRemote, applyLocalChange, runSync, type SyncPort, type SyncState } from '../shared/sync.js'
+import { applyIdMap, applyIdMapToOps, idMapOf } from '../shared/id-maps.js'
+import { AppNeedsUpdate, adoptRemote, applyLocalChange, runSync, withCurrentIds, type SyncPort, type SyncState } from '../shared/sync.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { useLanguageApi, type LanguageApi } from './api.js'
 import { HashCache, catalogAskOf, contentStateOf, keepEqualLevels, loadIdioms, loadLevelsTolerant, type ContentProgress, type ContentState, type UnreadableLevel } from './model/level-loader.js'
@@ -255,9 +256,11 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
         if (latest === null || latest.progress.pair !== start.progress.pair) break
         const late = during.current
         during.current = []
+        // What the phone held while the sync ran is moved to the current ids too, or the old ones would come back beside the new.
+        const map = idMapOf(latest.progress.pair)
         commit({
-          progress: adoptRemote(latest.progress, result.state.progress, late),
-          outbox: [...result.state.outbox, ...late],
+          progress: adoptRemote(applyIdMap(latest.progress, map), result.state.progress, applyIdMapToOps(late, map)),
+          outbox: [...result.state.outbox, ...applyIdMapToOps(late, map)],
           ...(result.state.dirty === true ? { dirty: true } : {}),
         })
         const pending = result.error !== null || result.state.outbox.length > 0 || result.state.dirty === true
@@ -306,6 +309,14 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
       alive = false
     }
   }, [ready, pair, commit, sync, newId, writer])
+
+  // The maps arrive with the catalog, after the progress was read from the phone: what it holds moves to the new ids now, and is saved.
+  useEffect(() => {
+    const current = stateRef.current
+    if (current === null) return
+    const moved = withCurrentIds(current, newId)
+    if (moved !== current) commit(moved)
+  }, [catalog, commit, newId])
 
   const update = useCallback(
     (change: ProgressUpdate): void => {

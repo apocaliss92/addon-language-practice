@@ -6,6 +6,7 @@
  * retry whose answer was lost sends nothing twice, and a copy that was never uploaded catches up), and
  * sends the queue in bounded batches.
  */
+import { applyIdMap, applyIdMapToOps, idMapOf } from './id-maps.js'
 import { emptyProgress, mergeLessonRecords, mergeProgress, type LessonRecord, type Progress, type StoredCard } from './progress.js'
 import { MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_OPS_PER_BATCH, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
 
@@ -153,7 +154,22 @@ function adoptAck(progress: Progress, ack: Ack, outbox: readonly ProgressOp[]): 
   return ours ? { ...settled, rev: ack.rev } : settled
 }
 
-export async function runSync(state: SyncState, port: SyncPort, newId: () => string, now: Date): Promise<SyncResult> {
+/**
+ * A state written against the ids of an older content version, under the new ones: the document and the queue
+ * both. Applying it twice changes nothing (the same state comes back), so a phone may do it at every start and at every sync.
+ */
+export function withCurrentIds(state: SyncState, newId: () => string): SyncState {
+  const map = idMapOf(state.progress.pair)
+  if (map === null) return state
+  const moved = applyIdMapToOps(state.outbox, map)
+  const outbox = JSON.stringify(moved) === JSON.stringify(state.outbox) ? state.outbox : coalesceOutbox(moved, newId)
+  const applied = applyIdMap(state.progress, map)
+  const progress = JSON.stringify(applied) === JSON.stringify(state.progress) ? state.progress : applied
+  return progress === state.progress && outbox === state.outbox ? state : { ...state, progress, outbox }
+}
+
+export async function runSync(initial: SyncState, port: SyncPort, newId: () => string, now: Date): Promise<SyncResult> {
+  const state = withCurrentIds(initial, newId)
   let progress = state.progress
   let outbox = state.outbox
   const refused: RefusedOp[] = []
@@ -190,7 +206,8 @@ export async function runSync(state: SyncState, port: SyncPort, newId: () => str
     // A queue that cannot be trusted asks for the hub's whole document, whatever revision the phone holds.
     const fetched = await port.fetch(pair, wasDirty ? 0 : progress.rev)
     if (!fetched.notModified || wasDirty) {
-      const remote = fetched.progress ?? emptyProgress(pair, now)
+      // A hub that has not read the map yet may still hold the old ids: they are moved before the two documents meet.
+      const remote = fetched.progress === null ? emptyProgress(pair, now) : applyIdMap(fetched.progress, idMapOf(pair))
       progress = fetched.progress === null ? progress : adoptRemote(progress, remote, outbox)
       outbox = diffOps(remote, progress, newId)
     }

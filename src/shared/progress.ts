@@ -288,7 +288,7 @@ function maxScore(a: number | null, b: number | null): number | null {
   return Math.max(a, b)
 }
 
-function mergeOutcomes(into: Record<string, LessonOutcome>, from: Readonly<Record<string, LessonOutcome>>): void {
+export function mergeOutcomes(into: Record<string, LessonOutcome>, from: Readonly<Record<string, LessonOutcome>>): void {
   for (const [id, outcome] of Object.entries(from)) {
     const have = into[id]
     if (have === undefined || OUTCOME_RANK[outcome] > OUTCOME_RANK[have]) into[id] = outcome
