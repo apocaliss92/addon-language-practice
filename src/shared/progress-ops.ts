@@ -1,0 +1,185 @@
+/**
+ * Changes to a progress travel as small operations, never as the whole document: one lesson record, a
+ * few hundred cards, a few days, one settings change. Every operation carries an id and every kind merges
+ * with a rule that is idempotent, so a retry after a lost answer changes nothing, and the hub also
+ * remembers the ids it applied. A settings operation is the one that is counted: the hub bumps
+ * `settingsRev` once for it, in the order the operations arrive, so the phone's clock never decides.
+ */
+import { z } from 'zod'
+import { LevelSchema } from './content-schema.js'
+import {
+  ActivitiesSchema,
+  DaySchema,
+  IdSchema,
+  laterCard,
+  LessonRecordSchema,
+  mergeLessonRecords,
+  normalizeDaily,
+  normalizeDays,
+  ReminderSchema,
+  ReviewMinutesSchema,
+  StoredCardSchema,
+  type Progress,
+  type StoredCard,
+} from './progress.js'
+
+/** Bounds on one operation, so a batch of them stays far below the route's body cap. */
+export const MAX_CARDS_PER_OP = 200
+export const MAX_DAYS_PER_OP = 60
+export const MAX_OPS_PER_BATCH = 100
+/** The hub remembers this many applied operation ids per document. */
+export const APPLIED_IDS_KEPT = 300
+
+const OpIdSchema = z.string().min(1).max(64)
+
+export const ProgressOpSchema = z.discriminatedUnion('op', [
+  z.object({ op: z.literal('lesson'), id: OpIdSchema, lessonId: IdSchema, record: LessonRecordSchema }),
+  z.object({ op: z.literal('cards'), id: OpIdSchema, cards: z.record(IdSchema, StoredCardSchema).refine((c) => Object.keys(c).length <= MAX_CARDS_PER_OP, 'too many cards') }),
+  z.object({ op: z.literal('days'), id: OpIdSchema, days: z.array(DaySchema).max(MAX_DAYS_PER_OP) }),
+  z.object({ op: z.literal('daily'), id: OpIdSchema, day: DaySchema, blocks: z.array(IdSchema).max(50) }),
+  z.object({
+    op: z.literal('settings'),
+    id: OpIdSchema,
+    level: LevelSchema.nullable().optional(),
+    reminder: ReminderSchema.optional(),
+    reviewMinutes: ReviewMinutesSchema.optional(),
+    activities: ActivitiesSchema.optional(),
+  }),
+])
+export type ProgressOp = z.infer<typeof ProgressOpSchema>
+
+export const OpBatchSchema = z.object({ ops: z.array(ProgressOpSchema).max(MAX_OPS_PER_BATCH) })
+export type OpBatch = z.infer<typeof OpBatchSchema>
+
+/** What the hub answers to a batch: the revisions and the settings, never the whole document. */
+export const AckSchema = z.object({
+  rev: z.number().int().min(0),
+  /** How many operations of the batch were new to the hub (the others were retries). */
+  applied: z.number().int().min(0),
+  settings: z.object({
+    settingsRev: z.number().int().min(0),
+    level: LevelSchema.nullable(),
+    reminder: ReminderSchema,
+    reviewMinutes: ReviewMinutesSchema,
+    activities: ActivitiesSchema,
+  }),
+})
+export type Ack = z.infer<typeof AckSchema>
+
+export function ackOf(progress: Progress, applied: number): Ack {
+  return {
+    rev: progress.rev,
+    applied,
+    settings: {
+      settingsRev: progress.settingsRev,
+      level: progress.level,
+      reminder: progress.reminder,
+      reviewMinutes: progress.reviewMinutes,
+      activities: progress.activities,
+    },
+  }
+}
+
+function applyOne(progress: Progress, op: ProgressOp): Progress {
+  switch (op.op) {
+    case 'lesson': {
+      const previous = progress.completed[op.lessonId]
+      const record = previous === undefined ? op.record : mergeLessonRecords(previous, op.record)
+      return { ...progress, completed: { ...progress.completed, [op.lessonId]: record } }
+    }
+    case 'cards': {
+      const cards: Record<string, StoredCard> = { ...progress.cards }
+      for (const [id, card] of Object.entries(op.cards)) {
+        const have = cards[id]
+        cards[id] = have === undefined ? card : laterCard(have, card)
+      }
+      return { ...progress, cards }
+    }
+    case 'days':
+      return { ...progress, days: normalizeDays([...progress.days, ...op.days]) }
+    case 'daily':
+      return { ...progress, daily: normalizeDaily({ ...progress.daily, [op.day]: [...(progress.daily[op.day] ?? []), ...op.blocks] }) }
+    case 'settings':
+      return {
+        ...progress,
+        level: op.level === undefined ? progress.level : op.level,
+        reminder: op.reminder ?? progress.reminder,
+        reviewMinutes: op.reviewMinutes ?? progress.reviewMinutes,
+        activities: op.activities ?? progress.activities,
+        settingsRev: progress.settingsRev + 1,
+      }
+  }
+}
+
+export interface Applied {
+  readonly progress: Progress
+  /** The ids remembered after this batch, oldest first. */
+  readonly appliedIds: readonly string[]
+  /** How many operations were new. */
+  readonly applied: number
+}
+
+/**
+ * Applies a batch. An operation whose id is already in `appliedIds` is skipped, so a retry changes
+ * nothing. The document revision moves once per batch that applied anything.
+ */
+export function applyOps(progress: Progress, ops: readonly ProgressOp[], appliedIds: readonly string[], now: Date): Applied {
+  const seen = new Set(appliedIds)
+  let next = progress
+  let applied = 0
+  const remembered = [...appliedIds]
+  for (const op of ops) {
+    if (seen.has(op.id)) continue
+    seen.add(op.id)
+    remembered.push(op.id)
+    next = applyOne(next, op)
+    applied += 1
+  }
+  if (applied === 0) return { progress, appliedIds, applied: 0 }
+  return {
+    progress: { ...next, rev: next.rev + 1, updatedAt: now.toISOString() },
+    appliedIds: remembered.slice(-APPLIED_IDS_KEPT),
+    applied,
+  }
+}
+
+function chunks<T>(items: readonly T[], size: number): T[][] {
+  const out: T[][] = []
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size))
+  return out
+}
+
+/**
+ * The operations that take `before` to `after` (what changed locally, or what a copy has that the hub
+ * lacks). `newId` hands out the ids.
+ */
+export function diffOps(before: Progress, after: Progress, newId: () => string): ProgressOp[] {
+  const ops: ProgressOp[] = []
+  for (const [lessonId, record] of Object.entries(after.completed)) {
+    if (JSON.stringify(before.completed[lessonId]) !== JSON.stringify(record)) ops.push({ op: 'lesson', id: newId(), lessonId, record })
+  }
+  const changedCards = Object.entries(after.cards).filter(([id, card]) => JSON.stringify(before.cards[id]) !== JSON.stringify(card))
+  for (const group of chunks(changedCards, MAX_CARDS_PER_OP)) ops.push({ op: 'cards', id: newId(), cards: Object.fromEntries(group) })
+  const known = new Set(before.days)
+  for (const group of chunks(after.days.filter((day) => !known.has(day)), MAX_DAYS_PER_OP)) ops.push({ op: 'days', id: newId(), days: group })
+  for (const [day, blocks] of Object.entries(after.daily)) {
+    const have = new Set(before.daily[day] ?? [])
+    const fresh = blocks.filter((b) => !have.has(b))
+    if (fresh.length > 0) ops.push({ op: 'daily', id: newId(), day, blocks: fresh })
+  }
+  const level = JSON.stringify(before.level) !== JSON.stringify(after.level)
+  const reminder = JSON.stringify(before.reminder) !== JSON.stringify(after.reminder)
+  const reviewMinutes = before.reviewMinutes !== after.reviewMinutes
+  const activities = JSON.stringify(before.activities) !== JSON.stringify(after.activities)
+  if (level || reminder || reviewMinutes || activities) {
+    ops.push({
+      op: 'settings',
+      id: newId(),
+      ...(level ? { level: after.level } : {}),
+      ...(reminder ? { reminder: after.reminder } : {}),
+      ...(reviewMinutes ? { reviewMinutes: after.reviewMinutes } : {}),
+      ...(activities ? { activities: after.activities } : {}),
+    })
+  }
+  return ops
+}

@@ -2,9 +2,11 @@ import { createServer, type Server } from 'node:http'
 import { afterEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { languageRoutes, type RouteDeps } from '../routes.js'
-import { ProgressSchema, completeLesson, emptyProgress, type Progress } from '../../shared/progress.js'
+import { ProgressSchema, completeLesson, emptyProgress } from '../../shared/progress.js'
+import { ackOf, type ProgressOp } from '../../shared/progress-ops.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
+const ACK = ackOf(emptyProgress('en-it', NOW), 0)
 const MODULE_BYTES = Buffer.from(JSON.stringify({ id: 'en-it-a1', title: 'Italian è' }), 'utf8')
 
 let server: Server | undefined
@@ -13,15 +15,15 @@ afterEach(async () => {
   server = undefined
 })
 
-async function start(overrides: Partial<RouteDeps> = {}): Promise<{ url: string; saved: Progress[] }> {
-  const saved: Progress[] = []
+async function start(overrides: Partial<RouteDeps> = {}): Promise<{ url: string; saved: { userId: string; pair: string; ops: readonly ProgressOp[] }[] }> {
+  const saved: { userId: string; pair: string; ops: readonly ProgressOp[] }[] = []
   const deps: RouteDeps = {
     content: { read: (path) => (path === 'modules/en-it-a1.json' ? MODULE_BYTES : path === 'catalog.json' ? Buffer.from('{"modules":[]}') : null) },
     store: {
-      get: async (userId) => (userId === 'u1' ? completeLesson(emptyProgress('en-it', NOW), 'l1', 1, NOW, 0) : null),
-      save: async (_userId, progress) => {
-        saved.push(progress)
-        return progress
+      get: async (userId) => (userId === 'u1' ? completeLesson(emptyProgress('en-it', NOW), 'l1', 1, NOW, 'UTC') : null),
+      apply: async (userId, pair, ops) => {
+        saved.push({ userId, pair, ops })
+        return ACK
       },
     },
     extra: { run: async () => ({ ok: false, reason: 'no-model' }) },
@@ -35,7 +37,7 @@ async function start(overrides: Partial<RouteDeps> = {}): Promise<{ url: string;
   return { url: `http://127.0.0.1:${address.port}`, saved }
 }
 
-const ProgressAnswer = z.object({ progress: ProgressSchema.nullable() })
+const ProgressAnswer = z.object({ progress: ProgressSchema.nullable(), notModified: z.boolean() })
 
 const asUser = (id: string): Record<string, string> => ({ 'x-dominevo-user-id': id })
 
@@ -75,19 +77,46 @@ describe('progress routes', () => {
     expect(none.progress).toBeNull()
   })
 
-  it('saves a valid progress under the caller id, never a user id from the body', async () => {
+  it('answers notModified when the phone already holds the hub revision, and the document when it does not', async () => {
+    const { url } = await start()
+    const sameRev = ProgressAnswer.parse(await (await fetch(`${url}/progress?pair=en-it&rev=0`, { headers: asUser('u1') })).json())
+    expect(sameRev.notModified).toBe(false)
+    expect(sameRev.progress).not.toBeNull()
+    const known = (sameRev.progress?.rev ?? 0) + 4
+    const newer = ProgressAnswer.parse(await (await fetch(`${url}/progress?pair=en-it&rev=${known}`, { headers: asUser('u1') })).json())
+    expect(newer.notModified).toBe(false)
+  })
+
+  it('applies a batch of operations under the caller id, never a user id from the body', async () => {
     const { url, saved } = await start()
-    const body = JSON.stringify({ ...emptyProgress('en-it', NOW), userId: 'someone-else' })
-    const res = await fetch(`${url}/progress`, { method: 'PUT', headers: { ...asUser('u1'), 'content-type': 'application/json' }, body })
+    const body = JSON.stringify({ userId: 'someone-else', ops: [{ op: 'days', id: 'a', days: ['2026-03-10'] }] })
+    const res = await fetch(`${url}/progress?pair=en-it`, { method: 'POST', headers: { ...asUser('u1'), 'content-type': 'application/json' }, body })
     expect(res.status).toBe(200)
+    expect(saved).toHaveLength(1)
+    expect(saved[0]).toMatchObject({ userId: 'u1', pair: 'en-it' })
+  })
+
+  it('answers 400 to a body that is not a batch of operations, to an empty activity set, and to a bad pair', async () => {
+    const { url, saved } = await start()
+    const post = (path: string, body: string): Promise<Response> => fetch(`${url}${path}`, { method: 'POST', headers: asUser('u1'), body })
+    expect((await post('/progress?pair=en-it', '{"level":"Z9"}')).status).toBe(400)
+    expect((await post('/progress?pair=en-it', JSON.stringify({ ops: [{ op: 'settings', id: 'a', activities: [] }] }))).status).toBe(400)
+    expect((await post('/progress?pair=en-it', JSON.stringify({ ops: [{ op: 'settings', id: 'a', activities: ['cards', 'telepathy'] }] }))).status).toBe(200)
+    expect((await post('/progress?pair=zz-yy', JSON.stringify({ ops: [] }))).status).toBe(400)
+    expect((await post('/progress', JSON.stringify({ ops: [] }))).status).toBe(400)
     expect(saved).toHaveLength(1)
   })
 
-  it('answers 400 to a body that is not a progress', async () => {
+  it('keeps the body cap: a body over 512 KB is refused with 413', async () => {
     const { url, saved } = await start()
-    const res = await fetch(`${url}/progress`, { method: 'PUT', headers: asUser('u1'), body: '{"level":"Z9"}' })
-    expect(res.status).toBe(400)
+    const res = await fetch(`${url}/progress?pair=en-it`, { method: 'POST', headers: asUser('u1'), body: JSON.stringify({ ops: [], pad: 'x'.repeat(520 * 1024) }) })
+    expect(res.status).toBe(413)
     expect(saved).toHaveLength(0)
+  })
+
+  it('the old whole-document PUT is gone', async () => {
+    const { url } = await start()
+    expect((await fetch(`${url}/progress?pair=en-it`, { method: 'PUT', headers: asUser('u1'), body: '{}' })).status).toBe(404)
   })
 })
 
@@ -128,7 +157,7 @@ describe('errors and limits', () => {
         get: async () => {
           throw new Error('disk exploded at /secret/path')
         },
-        save: async (_u, p) => p,
+        apply: async () => ACK,
       },
       log: (message) => logged.push(message),
     })
@@ -139,13 +168,11 @@ describe('errors and limits', () => {
     expect(logged.join(' ')).toContain('disk exploded')
   })
 
-  it('refuses a progress whose pair is not <lang>-<lang>, on save and on read', async () => {
+  it('refuses a pair that is not <lang>-<lang>, on read and on write', async () => {
     const { url, saved } = await start()
-    const bad = { ...emptyProgress('en-it', NOW), pair: '../../x' }
-    const put = await fetch(`${url}/progress`, { method: 'PUT', headers: { ...asUser('u1'), 'content-type': 'application/json' }, body: JSON.stringify(bad) })
-    expect(put.status).toBe(400)
-    expect(saved).toEqual([])
     expect((await fetch(`${url}/progress?pair=zz-yy`, { headers: asUser('u1') })).status).toBe(400)
+    expect((await fetch(`${url}/progress?pair=..%2F..%2Fx`, { method: 'POST', headers: asUser('u1'), body: '{"ops":[]}' })).status).toBe(400)
+    expect(saved).toEqual([])
   })
 
   it('limits extra lessons per user per hour, and the window moves on', async () => {

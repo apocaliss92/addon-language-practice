@@ -62,7 +62,9 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
     }
     const apps: IAppSourceProvider = { listApps: async () => buildApp(readPluginVersion(PACKAGE_DIR)) }
 
-    const store = new ProgressStore(settingsStoreDoor(ctx.api.settingsStore))
+    const store = new ProgressStore(settingsStoreDoor(ctx.api.settingsStore), () => new Date(), (userId, pair, parts) =>
+      ctx.logger.warn(`progress of a learner has unreadable parts (${parts}); the rest is kept and the raw copy is preserved`, { meta: { userId, pair } }),
+    )
     await store.init()
 
     await ctx.dataPlane?.serve({

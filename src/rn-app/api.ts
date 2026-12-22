@@ -2,7 +2,9 @@ import { useMemo, useRef } from 'react'
 import { z } from 'zod'
 import { useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
 import { CatalogSchema, ContentModuleSchema, ExerciseSchema, PlacementTestSchema, type Catalog, type ContentModule, type Exercise, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
-import { ProgressSchema, type Progress } from '../shared/progress.js'
+import { readProgress } from '../shared/progress-read.js'
+import { AckSchema, type Ack, type ProgressOp } from '../shared/progress-ops.js'
+import { OpsRejected, type FetchedProgress } from '../shared/sync.js'
 
 /** The addon's own routes (`ctx.dataPlane.serve`, prefix `backend`), below the hub address. */
 export const BACKEND_PATH = '/addon/language-practice/backend'
@@ -15,7 +17,9 @@ export class ApiError extends Error {
   }
 }
 
-const ProgressAnswerSchema = z.object({ progress: ProgressSchema.nullable() })
+// The document is read part by part: one part this build cannot read never hides the rest.
+const ProgressAnswerSchema = z.object({ progress: z.unknown(), notModified: z.boolean() })
+const AckAnswerSchema = z.object({ ack: AckSchema })
 const ExtraAnswerSchema = z.union([
   z.object({ ok: z.literal(true), exercises: z.array(ExerciseSchema) }),
   z.object({ ok: z.literal(false), reason: z.enum(['no-model', 'failed', 'unreadable', 'empty']) }),
@@ -35,8 +39,10 @@ export interface LanguageApi {
   /** The module file as text (it is stored as it came, so it works offline) plus its parsed form. */
   module(id: string): Promise<{ readonly text: string; readonly module: ContentModule }>
   placement(id: string): Promise<{ readonly text: string; readonly test: PlacementTest }>
-  progress(pair: string): Promise<Progress | null>
-  saveProgress(progress: Progress): Promise<Progress | null>
+  /** The hub's document, or `notModified` when its revision is still `knownRev`. */
+  progress(pair: string, knownRev: number): Promise<FetchedProgress>
+  /** Sends a batch of operations. A batch the hub calls malformed throws `OpsRejected`. */
+  sendOps(pair: string, ops: readonly ProgressOp[]): Promise<Ack>
   extraLesson(input: ExtraLessonInput): Promise<ExtraLessonAnswer>
 }
 
@@ -75,9 +81,20 @@ export function useLanguageApi(): LanguageApi {
         const text = await request(`/placement/${encodeURIComponent(id)}`)
         return { text, test: PlacementTestSchema.parse(json(text)) }
       },
-      progress: async (pair) => ProgressAnswerSchema.parse(json(await request(`/progress?pair=${encodeURIComponent(pair)}`))).progress,
-      saveProgress: async (progress) =>
-        ProgressAnswerSchema.parse(json(await request('/progress', { method: 'PUT', body: JSON.stringify(progress) }))).progress,
+      progress: async (pair, knownRev) => {
+        const answer = ProgressAnswerSchema.parse(json(await request(`/progress?pair=${encodeURIComponent(pair)}&rev=${knownRev}`)))
+        if (answer.notModified) return { progress: null, notModified: true }
+        const read = answer.progress === null ? null : readProgress(answer.progress, pair, new Date())
+        return { progress: read === null ? null : read.progress, notModified: false }
+      },
+      sendOps: async (pair, ops) => {
+        try {
+          return AckAnswerSchema.parse(json(await request(`/progress?pair=${encodeURIComponent(pair)}`, { method: 'POST', body: JSON.stringify({ ops }) }))).ack
+        } catch (error) {
+          if (error instanceof ApiError && error.status === 400) throw new OpsRejected(error.message)
+          throw error
+        }
+      },
       extraLesson: async (input) => ExtraAnswerSchema.parse(json(await request('/extra-lesson', { method: 'POST', body: JSON.stringify(input) }))),
     }
   }, [])

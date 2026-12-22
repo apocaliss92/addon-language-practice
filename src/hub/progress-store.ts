@@ -1,14 +1,20 @@
 /**
  * Per-user progress on the hub: one row per (user, language pair) in the addon's own collection
- * of the settings store. The row carries the whole progress as JSON plus the two columns the
- * reminder tick filters on, so the tick never parses every learner's state.
+ * of the settings store. The row carries the whole progress as JSON (plus the ids of the operations
+ * already applied, so a retry is applied once) and the two columns the reminder tick filters on, so
+ * the tick never parses every learner's state. A row that no longer reads whole is salvaged part by
+ * part and its raw copy is kept in `DAMAGED_COLLECTION` before the row is written again.
  */
 import type { SettingsStoreClient } from '@dominevo/types'
-import { ProgressSchema, mergeProgress, type Progress } from '../shared/progress.js'
+import { emptyProgress, type Progress } from '../shared/progress.js'
+import { applyOps, ackOf, type Ack, type ProgressOp } from '../shared/progress-ops.js'
+import { fingerprint, readProgress } from '../shared/progress-read.js'
 
 export const PROGRESS_COLLECTION = 'language-practice:progress'
 /** One row per learner: the local day the last reminder was sent. Kept apart from the progress row so marking a day never rewrites progress a phone is saving at the same moment. */
 export const REMINDED_COLLECTION = 'language-practice:reminded'
+/** The raw copy of a progress row that could not be read whole, kept before anything is written over it. */
+export const DAMAGED_COLLECTION = 'language-practice:progress-damaged'
 
 export interface StoreColumn {
   readonly name: string
@@ -56,8 +62,21 @@ function asString(value: unknown): string | null {
   return typeof value === 'string' ? value : null
 }
 
+function appliedIdsOf(state: unknown): readonly string[] {
+  if (typeof state !== 'object' || state === null || !('appliedIds' in state)) return []
+  const ids = state.appliedIds
+  return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : []
+}
+
 export class ProgressStore {
-  constructor(private readonly door: StoreDoor) {}
+  /** One write at a time per (user, pair): the row is read, changed and written back. */
+  private readonly queues = new Map<string, Promise<unknown>>()
+
+  constructor(
+    private readonly door: StoreDoor,
+    private readonly now: () => Date = () => new Date(),
+    private readonly onDamaged: (userId: string, pair: string, parts: string) => void = () => undefined,
+  ) {}
 
   async init(): Promise<void> {
     await this.door.declare({
@@ -79,6 +98,17 @@ export class ProgressStore {
       ],
       primaryKey: ['userId'],
     })
+    await this.door.declare({
+      collection: DAMAGED_COLLECTION,
+      columns: [
+        { name: 'userId', type: 'TEXT', notNull: true },
+        { name: 'pair', type: 'TEXT', notNull: true },
+        { name: 'fingerprint', type: 'TEXT', notNull: true },
+        { name: 'raw', type: 'JSON', notNull: true },
+        { name: 'savedAt', type: 'TEXT', notNull: true },
+      ],
+      primaryKey: ['userId', 'pair', 'fingerprint'],
+    })
   }
 
   private async row(userId: string, pair: string): Promise<Record<string, unknown> | undefined> {
@@ -86,28 +116,48 @@ export class ProgressStore {
     return rows[0]
   }
 
+  /** The progress of a learner, or null when there is none (or nothing in the row can be read). Never writes. */
   async get(userId: string, pair: string): Promise<Progress | null> {
     const row = await this.row(userId, pair)
     if (row === undefined) return null
-    const parsed = ProgressSchema.safeParse(row['state'])
-    return parsed.success ? parsed.data : null
+    return readProgress(row['state'], pair, this.now())?.progress ?? null
   }
 
-  /** Stores the merge of the incoming progress and the stored one, and returns it. */
-  async save(userId: string, incoming: Progress): Promise<Progress> {
-    const row = await this.row(userId, incoming.pair)
-    const stored = row === undefined ? null : ProgressSchema.safeParse(row['state'])
-    const merged = stored?.success ? mergeProgress(stored.data, incoming) : incoming
-    await this.door.upsert(PROGRESS_COLLECTION, ['userId', 'pair'], [
-      {
-        userId,
-        pair: merged.pair,
-        state: merged,
-        reminderEnabled: merged.reminder.enabled,
-        updatedAt: merged.updatedAt,
-      },
-    ])
-    return merged
+  private serial<T>(key: string, work: () => Promise<T>): Promise<T> {
+    const run = (this.queues.get(key) ?? Promise.resolve()).then(work, work)
+    this.queues.set(key, run.catch(() => undefined))
+    return run
+  }
+
+  /**
+   * Applies a batch of operations to the learner's document and answers the revisions and settings. An
+   * operation seen before changes nothing. If the stored row was not whole, its raw copy is written to
+   * the damaged collection first; when that write fails nothing is changed.
+   */
+  apply(userId: string, pair: string, ops: readonly ProgressOp[]): Promise<Ack> {
+    return this.serial(`${userId}\u0000${pair}`, async () => {
+      const row = await this.row(userId, pair)
+      const read = row === undefined ? null : readProgress(row['state'], pair, this.now())
+      if (row !== undefined && (read === null || read.dropped.length > 0)) {
+        const raw = row['state']
+        await this.door.upsert(DAMAGED_COLLECTION, ['userId', 'pair', 'fingerprint'], [
+          { userId, pair, fingerprint: fingerprint(raw), raw, savedAt: this.now().toISOString() },
+        ])
+        this.onDamaged(userId, pair, read === null ? 'unreadable' : read.dropped.map((d) => `${d.part} (${d.count})`).join(', '))
+      }
+      const base = read?.progress ?? emptyProgress(pair, this.now())
+      const result = applyOps(base, ops, row === undefined ? [] : appliedIdsOf(row['state']), this.now())
+      await this.door.upsert(PROGRESS_COLLECTION, ['userId', 'pair'], [
+        {
+          userId,
+          pair,
+          state: { ...result.progress, appliedIds: result.appliedIds },
+          reminderEnabled: result.progress.reminder.enabled,
+          updatedAt: result.progress.updatedAt,
+        },
+      ])
+      return ackOf(result.progress, result.applied)
+    })
   }
 
   async reminderCandidates(): Promise<readonly ReminderCandidate[]> {
@@ -121,9 +171,10 @@ export class ProgressStore {
     const out: ReminderCandidate[] = []
     for (const row of rows) {
       const userId = asString(row['userId'])
-      const parsed = ProgressSchema.safeParse(row['state'])
-      if (userId !== null && parsed.success) {
-        out.push({ userId, progress: parsed.data, lastReminderDay: days.get(userId) ?? null })
+      const pair = asString(row['pair'])
+      const read = readProgress(row['state'], pair, this.now())
+      if (userId !== null && read !== null) {
+        out.push({ userId, progress: read.progress, lastReminderDay: days.get(userId) ?? null })
       }
     }
     return out
@@ -134,9 +185,10 @@ export class ProgressStore {
     await this.door.upsert(REMINDED_COLLECTION, ['userId'], [{ userId, day }])
   }
 
-  /** Everything one user has here (the user is gone). Returns the number of rows removed. */
+  /** Everything one user has here (the user is gone). Returns the number of progress rows removed. */
   async deleteUser(userId: string): Promise<number> {
     await this.door.deleteWhere(REMINDED_COLLECTION, { userId })
+    await this.door.deleteWhere(DAMAGED_COLLECTION, { userId })
     return this.door.deleteWhere(PROGRESS_COLLECTION, { userId })
   }
 }

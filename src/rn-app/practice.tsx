@@ -2,7 +2,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { z } from 'zod'
 import { advanceJob, JOB_QUEUED, logger, useKitStorage, type JobState } from '@dominevo/viewer-kit'
 import { CatalogSchema, ContentModuleSchema, PlacementTestSchema, type Catalog, type CatalogModule, type ContentModule, type PlacementTest } from '../shared/content-schema.js'
-import { emptyProgress, mergeProgress, ProgressSchema, setReminder, type Progress } from '../shared/progress.js'
+import { emptyProgress, setReminder, type Progress } from '../shared/progress.js'
+import { ProgressOpSchema, type ProgressOp } from '../shared/progress-ops.js'
+import { fingerprint, readProgress } from '../shared/progress-read.js'
+import { adoptRemote, applyLocalChange, runSync, type SyncPort, type SyncState } from '../shared/sync.js'
+import { deviceTimeZone } from '../shared/time-zone.js'
 import { useLanguageApi, type LanguageApi } from './api.js'
 import { activePair, parseStored } from './model/stored.js'
 
@@ -14,13 +18,11 @@ const KEY_WIFI = 'wifi-only'
 const keyModule = (id: string): string => `module:${id}`
 const keyPlacement = (pair: string): string => `placement:${pair}`
 const keyProgress = (pair: string): string => `progress:${pair}`
+const keyOutbox = (pair: string): string => `outbox:${pair}`
+/** The raw copy of a stored progress that could not be read whole, kept before anything is written over it. */
+const keyDamaged = (pair: string, raw: string): string => `progress-raw:${pair}:${fingerprint(raw)}`
 
 const IdsSchema = z.array(z.string())
-
-/** Minutes east of UTC of this phone right now. */
-export function localUtcOffsetMin(): number {
-  return -new Date().getTimezoneOffset()
-}
 
 export type ProgressUpdate = (progress: Progress, now: Date) => Progress
 
@@ -61,7 +63,7 @@ const messageOf = (error: unknown): string => (error instanceof Error ? error.me
 /**
  * The app's state: what is on the device (catalog, downloaded modules, progress per language pair) and its
  * sync with the hub. The phone is the first copy: progress is written to storage before anything is sent,
- * a send that fails leaves `syncPending` set, and the next open merges the two copies (`mergeProgress`).
+ * every change is queued as small operations (`outbox`, also on the phone) and a send that fails leaves `syncPending` set; the next sync merges the hub's copy in (`runSync`).
  * One provider above `AppSections`, so every section sees the same state.
  */
 export function PracticeProvider({ children }: { readonly children: ReactNode }): React.JSX.Element {
@@ -79,7 +81,6 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   const [wifiOnly, setWifiOnlyState] = useState(true)
   const [progress, setProgress] = useState<Progress | null>(null)
   const [syncPending, setSyncPending] = useState(false)
-  const progressRef = useRef<Progress | null>(null)
 
   const pairs = useMemo(() => [...new Set(modules.map((m) => `${m.from}-${m.to}`))], [modules])
   const pair = activePair(chosen, pairs)
@@ -132,67 +133,119 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     if (ready) void refreshCatalog()
   }, [ready, refreshCatalog])
 
-  // 2. the progress of the active pair: phone first, then merged with the hub's copy
-  const push = useCallback(
-    (next: Progress): void => {
-      api.saveProgress(next).then(
-        () => setSyncPending(false),
-        (error: unknown) => {
-          setSyncPending(true)
-          logger.warn('language-practice', 'progress kept on the phone; the hub did not take it', { error: messageOf(error) })
-        },
-      )
-    },
-    [api],
-  )
+  // 2. the progress of the active pair: phone first, then synced with the hub as small operations
+  const stateRef = useRef<SyncState | null>(null)
+  const syncing = useRef(false)
+  const syncAgain = useRef(false)
+  /** Operations of changes made while a sync was in flight; the sync's result does not contain them. */
+  const during = useRef<readonly ProgressOp[]>([])
+  const deviceId = useRef(Math.random().toString(36).slice(2, 8))
+  const counter = useRef(0)
+  const newId = useCallback((): string => {
+    counter.current += 1
+    return `${deviceId.current}${Date.now().toString(36)}${counter.current.toString(36)}`
+  }, [])
 
   const commit = useCallback(
-    (next: Progress): void => {
-      progressRef.current = next
-      setProgress(next)
-      writeKey(keyProgress(next.pair), JSON.stringify(next))
+    (next: SyncState): void => {
+      stateRef.current = next
+      setProgress(next.progress)
+      writeKey(keyProgress(next.progress.pair), JSON.stringify(next.progress))
+      writeKey(keyOutbox(next.progress.pair), JSON.stringify(next.outbox))
     },
     [writeKey],
   )
 
+  const port = useMemo<SyncPort>(() => ({ fetch: (p, rev) => api.progress(p, rev), send: (p, ops) => api.sendOps(p, ops) }), [api])
+
+  const sync = useCallback(async (): Promise<void> => {
+    if (syncing.current) {
+      syncAgain.current = true
+      return
+    }
+    syncing.current = true
+    try {
+      do {
+        syncAgain.current = false
+        const start = stateRef.current
+        if (start === null) break
+        during.current = []
+        const result = await runSync(start, port, newId, new Date())
+        const latest = stateRef.current
+        if (latest === null || latest.progress.pair !== start.progress.pair) break
+        const late = during.current
+        during.current = []
+        commit({
+          progress: adoptRemote(latest.progress, result.state.progress, late),
+          outbox: [...result.state.outbox, ...late],
+        })
+        const pending = result.error !== null || result.state.outbox.length > 0
+        setSyncPending(pending)
+        if (result.error !== null) logger.warn('language-practice', 'progress kept on the phone; the hub did not take it', { error: messageOf(result.error) })
+      } while (syncAgain.current)
+    } finally {
+      syncing.current = false
+    }
+  }, [port, newId, commit])
+
   useEffect(() => {
     if (!ready || pair === null) {
-      progressRef.current = null
+      stateRef.current = null
       setProgress(null)
       return
     }
     let alive = true
     void (async () => {
-      const local = parseStored(ProgressSchema, await store.current.getItem(keyProgress(pair))) ?? emptyProgress(pair, new Date())
-      if (!alive) return
-      commit(local)
+      const rawProgress = await store.current.getItem(keyProgress(pair))
+      let parsed: unknown = null
       try {
-        const remote = await api.progress(pair)
-        if (!alive) return
-        const merged = remote === null ? local : mergeProgress(local, remote)
-        const offset = localUtcOffsetMin()
-        const settled = merged.reminder.enabled && merged.reminder.utcOffsetMin !== offset ? setReminder(merged, { ...merged.reminder, utcOffsetMin: offset }, new Date()) : merged
-        commit(settled)
-        push(settled)
-      } catch (error: unknown) {
-        if (alive) setSyncPending(true)
-        logger.warn('language-practice', 'working from the progress on the phone', { error: messageOf(error) })
+        parsed = rawProgress === null ? null : JSON.parse(rawProgress)
+      } catch {
+        parsed = null
       }
-    })()
+      const read = rawProgress === null ? null : readProgress(parsed, pair, new Date())
+      // Anything this build could not read whole is kept as it was, then the readable part carries on.
+      if (rawProgress !== null && (read === null || read.dropped.length > 0)) {
+        writeKey(keyDamaged(pair, rawProgress), rawProgress)
+        logger.warn('language-practice', 'part of the progress on the phone was unreadable; the raw copy is kept', {})
+      }
+      const rawOutbox = await store.current.getItem(keyOutbox(pair))
+      const queued: ProgressOp[] = []
+      try {
+        const list: unknown = rawOutbox === null ? [] : JSON.parse(rawOutbox)
+        for (const entry of Array.isArray(list) ? list : []) {
+          const op = ProgressOpSchema.safeParse(entry)
+          if (op.success) queued.push(op.data)
+        }
+      } catch {
+        // An unreadable queue is rebuilt by the next sync from what the hub lacks.
+      }
+      if (!alive) return
+      const local = read === null ? emptyProgress(pair, new Date()) : read.progress
+      commit({ progress: local, outbox: queued })
+      await sync()
+      const current = stateRef.current
+      const zone = deviceTimeZone()
+      if (alive && current !== null && current.progress.reminder.enabled && current.progress.reminder.timeZone !== zone) {
+        commit(applyLocalChange(current, setReminder(current.progress, { ...current.progress.reminder, timeZone: zone }, new Date()), newId))
+        void sync()
+      }
+    })().catch((error: unknown) => logger.warn('language-practice', 'working from the progress on the phone', { error: messageOf(error) }))
     return () => {
       alive = false
     }
-  }, [ready, pair, api, commit, push])
+  }, [ready, pair, commit, sync, newId, writeKey])
 
   const update = useCallback(
     (change: ProgressUpdate): void => {
-      const current = progressRef.current
+      const current = stateRef.current
       if (current === null) return
-      const next = change(current, new Date())
+      const next = applyLocalChange(current, change(current.progress, new Date()), newId)
+      if (syncing.current) during.current = [...during.current, ...next.outbox.slice(current.outbox.length)]
       commit(next)
-      push(next)
+      void sync()
     },
-    [commit, push],
+    [commit, sync, newId],
   )
 
   const choosePair = useCallback(

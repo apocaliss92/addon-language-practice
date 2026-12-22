@@ -1,91 +1,141 @@
 import { describe, expect, it } from 'vitest'
-import { ProgressStore, type StoreDoor } from '../progress-store.js'
-import { addWords, completeLesson, emptyProgress, setReminder, reviewWord, DEFAULT_REMINDER } from '../../shared/progress.js'
+import { ProgressStore } from '../progress-store.js'
+import { memoryDoor } from './memory-door.js'
+import { addWords, completeLesson, emptyProgress, setReminder, reviewWord, DEFAULT_REMINDER, type Progress } from '../../shared/progress.js'
+import { diffOps, type ProgressOp } from '../../shared/progress-ops.js'
 import { RATING } from '../../shared/fsrs.js'
 
-type Row = Record<string, unknown>
+const NOW = new Date('2026-03-10T08:00:00.000Z')
+const clock = (): Date => NOW
 
-/** An in-memory door that honours the composite key like the real store: an upsert on the conflict columns replaces the row. */
-function memoryDoor(): StoreDoor & { readonly rows: Row[]; readonly declared: string[] } {
-  const rows: Row[] = []
-  const declared: string[] = []
-  // A row belongs to the collection it was written to; a row pushed by hand is a progress row.
-  const owner = new WeakMap<Row, string>()
-  const own = (row: Row): string => owner.get(row) ?? 'language-practice:progress'
-  return {
-    rows,
-    declared,
-    declare: async (declaration) => {
-      declared.push(declaration.collection)
-    },
-    query: async (collection, where) =>
-      rows
-        .filter((row) => own(row) === collection && Object.entries(where ?? {}).every(([key, value]) => row[key] === value))
-        .map((row) => ({ ...row })),
-    upsert: async (collection, conflict, batch) => {
-      for (const incoming of batch) {
-        const at = rows.findIndex((row) => own(row) === collection && conflict.every((key) => row[key] === incoming[key]))
-        const next = { ...incoming }
-        owner.set(next, collection)
-        if (at === -1) rows.push(next)
-        else rows[at] = next
-      }
-    },
-    deleteWhere: async (collection, where) => {
-      let removed = 0
-      for (let i = rows.length - 1; i >= 0; i--) {
-        const row = rows[i]
-        if (row !== undefined && own(row) === collection && Object.entries(where).every(([key, value]) => row[key] === value)) {
-          rows.splice(i, 1)
-          removed++
-        }
-      }
-      return removed
-    },
-  }
+let counter = 0
+const newId = (): string => `op${(counter += 1)}`
+/** The operations a device would send to take an empty hub document to `to`. */
+const opsFor = (to: Progress): ProgressOp[] => diffOps(emptyProgress(to.pair, NOW), to, newId)
+const remindOn = { ...DEFAULT_REMINDER, enabled: true }
+
+async function fresh(): Promise<{ door: ReturnType<typeof memoryDoor>; store: ProgressStore; damaged: string[] }> {
+  const door = memoryDoor()
+  const damaged: string[] = []
+  const store = new ProgressStore(door, clock, (userId, pair, parts) => damaged.push(`${userId}/${pair}: ${parts}`))
+  await store.init()
+  return { door, store, damaged }
 }
 
-const NOW = new Date('2026-03-10T08:00:00.000Z')
-
 describe('ProgressStore', () => {
-  it('declares its collection under the addon name', async () => {
+  it('declares its collections under the addon name', async () => {
     const door = memoryDoor()
     await new ProgressStore(door).init()
-    expect(door.declared).toEqual(['language-practice:progress', 'language-practice:reminded'])
+    expect(door.declared).toEqual(['language-practice:progress', 'language-practice:reminded', 'language-practice:progress-damaged'])
   })
 
-  it('returns null for a user with no progress, and what was saved for one that has', async () => {
-    const store = new ProgressStore(memoryDoor())
-    await store.init()
+  it('returns null for a user with no progress, and what operations built for one that has', async () => {
+    const { store } = await fresh()
     expect(await store.get('u1', 'en-it')).toBeNull()
-    const saved = await store.save('u1', completeLesson(emptyProgress('en-it', NOW), 'l1', 0.9, NOW, 0))
-    expect(await store.get('u1', 'en-it')).toEqual(saved)
+    await store.apply('u1', 'en-it', opsFor(completeLesson(emptyProgress('en-it', NOW), 'l1', 0.9, NOW, 'UTC')))
+    const got = await store.get('u1', 'en-it')
+    expect(got?.completed['l1']?.score).toBe(0.9)
+    expect(got?.days).toEqual(['2026-03-10'])
+    expect(got?.rev).toBe(1)
   })
 
   it('keeps each user apart', async () => {
-    const store = new ProgressStore(memoryDoor())
-    await store.init()
-    await store.save('u1', completeLesson(emptyProgress('en-it', NOW), 'l1', 0.9, NOW, 0))
+    const { store } = await fresh()
+    await store.apply('u1', 'en-it', opsFor(completeLesson(emptyProgress('en-it', NOW), 'l1', 0.9, NOW, 'UTC')))
     expect(await store.get('u2', 'en-it')).toBeNull()
   })
 
-  it('merges an incoming copy with the stored one instead of overwriting it', async () => {
-    const store = new ProgressStore(memoryDoor())
-    await store.init()
+  it('merges operations from two devices instead of overwriting', async () => {
+    const { store } = await fresh()
     const base = addWords(emptyProgress('en-it', NOW), [{ id: 'w1' }, { id: 'w2' }], NOW)
-    await store.save('u1', reviewWord(base, 'w1', RATING.good, NOW, 0))
+    await store.apply('u1', 'en-it', opsFor(reviewWord(base, 'w1', RATING.good, NOW, 'UTC')))
     // The phone was offline, never saw that review, and sends its own work later.
-    const phone = completeLesson(base, 'l9', 0.8, new Date('2026-03-11T08:00:00.000Z'), 0)
-    const merged = await store.save('u1', phone)
-    expect(merged.cards['w1']?.reps).toBe(1)
-    expect(merged.completed['l9']?.score).toBe(0.8)
+    const phone = completeLesson(emptyProgress('en-it', NOW), 'l9', 0.8, new Date('2026-03-11T08:00:00.000Z'), 'UTC')
+    await store.apply('u1', 'en-it', opsFor(phone))
+    const got = await store.get('u1', 'en-it')
+    expect(got?.cards['w1']?.reps).toBe(1)
+    expect(got?.completed['l9']?.score).toBe(0.8)
+    expect(got?.days).toEqual(['2026-03-10', '2026-03-11'])
+  })
+
+  it('applies a retried batch once: the same operations change nothing and the revisions do not move', async () => {
+    const { store } = await fresh()
+    const ops = opsFor(setReminder(completeLesson(emptyProgress('en-it', NOW), 'l1', 1, NOW, 'UTC'), remindOn, NOW))
+    const first = await store.apply('u1', 'en-it', ops)
+    const second = await store.apply('u1', 'en-it', ops)
+    expect(first.applied).toBe(ops.length)
+    expect(second.applied).toBe(0)
+    expect(second.rev).toBe(first.rev)
+    expect(second.settings.settingsRev).toBe(1)
+  })
+
+  it('counts settings changes in the order they arrive, whatever clock the phone has', async () => {
+    const { store } = await fresh()
+    const settings = (id: string, level: 'A1' | 'A2'): ProgressOp => ({ op: 'settings', id, level })
+    await store.apply('u1', 'en-it', [settings('late-phone', 'A1')])
+    const ack = await store.apply('u1', 'en-it', [settings('early-phone', 'A2')])
+    expect(ack.settings).toMatchObject({ level: 'A2', settingsRev: 2 })
+  })
+
+  it('a row with an unreadable part is salvaged and its raw copy kept, never overwritten by an empty document', async () => {
+    const { door, store, damaged } = await fresh()
+    const raw = {
+      pair: 'en-it',
+      level: 'A1',
+      completed: { l1: { score: 0.7, at: '2026-03-01T08:00:00.000Z' } },
+      cards: { w1: { due: '2026-03-02T08:00:00.000Z', stability: 2, difficulty: 5, reps: 1, lapses: 0, lastReview: '2026-03-01T08:00:00.000Z', state: 'review' }, w2: { due: 7 } },
+      streak: { count: 1, lastDay: '2026-03-09' },
+      reminder: { nonsense: true },
+      updatedAt: '2026-03-09T08:00:00.000Z',
+    }
+    door.rows.push({ userId: 'u1', pair: 'en-it', state: raw, reminderEnabled: false, updatedAt: 'x' })
+    expect((await store.get('u1', 'en-it'))?.cards['w1']?.reps).toBe(1)
+    await store.apply('u1', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-10'] }])
+    const got = await store.get('u1', 'en-it')
+    expect(got?.completed['l1']?.score).toBe(0.7)
+    expect(Object.keys(got?.cards ?? {})).toEqual(['w1'])
+    expect(got?.days).toEqual(['2026-03-09', '2026-03-10'])
+    const kept = door.rows.filter((r) => typeof r['fingerprint'] === 'string')
+    expect(kept).toHaveLength(1)
+    expect(kept[0]?.['raw']).toEqual(raw)
+    expect(damaged[0]).toContain('cards (1)')
+  })
+
+  it('a row that cannot be read at all is kept raw and the learner starts from an empty document', async () => {
+    const { door, store } = await fresh()
+    door.rows.push({ userId: 'u1', pair: 'en-it', state: 'garbage', reminderEnabled: false, updatedAt: 'x' })
+    expect(await store.get('u1', 'en-it')).toBeNull()
+    await store.apply('u1', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-10'] }])
+    expect(door.rows.find((r) => typeof r['fingerprint'] === 'string')?.['raw']).toBe('garbage')
+    expect((await store.get('u1', 'en-it'))?.days).toEqual(['2026-03-10'])
+  })
+
+  it('a whole row is not copied to the damaged collection', async () => {
+    const { door, store } = await fresh()
+    await store.apply('u1', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-10'] }])
+    await store.apply('u1', 'en-it', [{ op: 'days', id: 'b', days: ['2026-03-11'] }])
+    expect(door.rows.filter((r) => typeof r['fingerprint'] === 'string')).toHaveLength(0)
+  })
+
+  it('a 5,000-card document stays syncable: the upload is batched under the cap and one more review is a tiny request', async () => {
+    const { store } = await fresh()
+    const words = Array.from({ length: 5000 }, (_, i) => ({ id: `word-${i}` }))
+    const big = addWords(emptyProgress('en-it', NOW), words, NOW)
+    const ops = opsFor(big)
+    for (const op of ops) expect(JSON.stringify({ ops: [op] }).length).toBeLessThan(200 * 1024)
+    await store.apply('u1', 'en-it', ops)
+    const review = diffOps(big, reviewWord(big, 'word-42', RATING.good, new Date('2026-03-11T08:00:00.000Z'), 'UTC'), newId).filter((op) => op.op === 'cards')
+    expect(JSON.stringify({ ops: review }).length).toBeLessThan(2 * 1024) // the old whole-document PUT was over 600 KB here
+    await store.apply('u1', 'en-it', review)
+    const got = await store.get('u1', 'en-it')
+    expect(Object.keys(got?.cards ?? {})).toHaveLength(5000)
+    expect(got?.cards['word-42']?.reps).toBe(1)
   })
 
   it('lists only the learners with reminders on, with the last day one was sent', async () => {
-    const store = new ProgressStore(memoryDoor())
-    await store.init()
-    await store.save('on', setReminder(emptyProgress('en-it', NOW), { ...DEFAULT_REMINDER, enabled: true }, NOW))
-    await store.save('off', emptyProgress('en-it', NOW))
+    const { store } = await fresh()
+    await store.apply('on', 'en-it', [{ op: 'settings', id: 's1', reminder: remindOn }])
+    await store.apply('off', 'en-it', [{ op: 'days', id: 'd1', days: ['2026-03-10'] }])
     const before = await store.reminderCandidates()
     expect(before.map((c) => c.userId)).toEqual(['on'])
     expect(before[0]?.lastReminderDay).toBeNull()
@@ -93,54 +143,31 @@ describe('ProgressStore', () => {
     expect((await store.reminderCandidates())[0]?.lastReminderDay).toBe('2026-03-10')
   })
 
-  it('a later save keeps the day a reminder was sent, and marking a day never rewrites the progress row', async () => {
-    const door = memoryDoor()
-    const store = new ProgressStore(door)
-    await store.init()
-    await store.save('on', setReminder(emptyProgress('en-it', NOW), { ...DEFAULT_REMINDER, enabled: true }, NOW))
+  it('marking a day never rewrites the progress row, and a later change keeps the day', async () => {
+    const { door, store } = await fresh()
+    await store.apply('on', 'en-it', [{ op: 'settings', id: 's1', reminder: remindOn }])
     const progressRow = JSON.stringify(door.rows.filter((r) => r['pair'] === 'en-it'))
     await store.markReminded('on', '2026-03-10')
     expect(JSON.stringify(door.rows.filter((r) => r['pair'] === 'en-it'))).toBe(progressRow)
-    await store.save('on', completeLesson(emptyProgress('en-it', NOW), 'l1', 1, NOW, 0))
+    await store.apply('on', 'en-it', [{ op: 'days', id: 'd1', days: ['2026-03-10'] }])
     expect((await store.reminderCandidates())[0]?.lastReminderDay).toBe('2026-03-10')
   })
 
   it('one day per learner: every pair of the learner shows it', async () => {
-    const store = new ProgressStore(memoryDoor())
-    await store.init()
-    const on = { ...DEFAULT_REMINDER, enabled: true }
-    await store.save('u', setReminder(emptyProgress('en-it', NOW), on, NOW))
-    await store.save('u', setReminder(emptyProgress('de-it', NOW), on, NOW))
+    const { store } = await fresh()
+    await store.apply('u', 'en-it', [{ op: 'settings', id: 's1', reminder: remindOn }])
+    await store.apply('u', 'de-it', [{ op: 'settings', id: 's2', reminder: remindOn }])
     await store.markReminded('u', '2026-03-10')
     expect((await store.reminderCandidates()).map((c) => c.lastReminderDay)).toEqual(['2026-03-10', '2026-03-10'])
   })
 
-  it('deleting a user also forgets the day', async () => {
-    const door = memoryDoor()
-    const store = new ProgressStore(door)
-    await store.init()
-    await store.save('u', setReminder(emptyProgress('en-it', NOW), { ...DEFAULT_REMINDER, enabled: true }, NOW))
-    await store.markReminded('u', '2026-03-10')
-    await store.deleteUser('u')
-    expect(door.rows).toEqual([])
-  })
-
-  it('deletes everything a user has', async () => {
-    const door = memoryDoor()
-    const store = new ProgressStore(door)
-    await store.init()
-    await store.save('u1', emptyProgress('en-it', NOW))
-    await store.save('u1', emptyProgress('it-en', NOW))
-    await store.save('u2', emptyProgress('en-it', NOW))
-    expect(await store.deleteUser('u1')).toBe(2)
+  it('deleting a user removes the progress, the reminded day and any kept raw copy', async () => {
+    const { door, store } = await fresh()
+    door.rows.push({ userId: 'u1', pair: 'en-it', state: 'garbage', reminderEnabled: false, updatedAt: 'x' })
+    await store.apply('u1', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-10'] }])
+    await store.apply('u2', 'en-it', [{ op: 'days', id: 'a', days: ['2026-03-10'] }])
+    await store.markReminded('u1', '2026-03-10')
+    expect(await store.deleteUser('u1')).toBe(1)
     expect(door.rows.map((r) => r['userId'])).toEqual(['u2'])
-  })
-
-  it('treats a stored row that no longer parses as no progress, not as a crash', async () => {
-    const door = memoryDoor()
-    const store = new ProgressStore(door)
-    await store.init()
-    door.rows.push({ userId: 'u1', pair: 'en-it', state: { level: 'Z9' }, reminderEnabled: false, updatedAt: 'x' })
-    expect(await store.get('u1', 'en-it')).toBeNull()
   })
 })

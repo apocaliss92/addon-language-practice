@@ -8,7 +8,8 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { CALLER_USER_ID_HEADER, type DataPlaneHandler } from '@dominevo/types'
 import { z } from 'zod'
 import { LanguageSchema, LevelSchema, TopicSchema } from '../shared/content-schema.js'
-import { PairSchema, ProgressSchema, type Progress } from '../shared/progress.js'
+import { PairSchema, type Progress } from '../shared/progress.js'
+import { OpBatchSchema, type Ack, type OpBatch } from '../shared/progress-ops.js'
 import type { ExtraLessonRequest } from './extra-lesson.js'
 import type { Exercise } from '../shared/content-schema.js'
 
@@ -25,7 +26,7 @@ export interface RouteDeps {
   readonly content: ContentSource
   readonly store: {
     get(userId: string, pair: string): Promise<Progress | null>
-    save(userId: string, progress: Progress): Promise<Progress>
+    apply(userId: string, pair: string, ops: OpBatch['ops']): Promise<Ack>
   }
   readonly extra: { run(request: ExtraLessonRequest): Promise<ExtraLessonResult> }
   /** Where the detail of an unexpected failure goes; the caller only ever sees a generic body. */
@@ -116,12 +117,18 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
         if (head === 'progress' && req.method === 'GET') {
           const pair = url.searchParams.get('pair')
           if (pair === null || !PairSchema.safeParse(pair).success) return sendJson(res, 400, { error: 'pair required' })
-          return sendJson(res, 200, { progress: await deps.store.get(userId, pair) })
+          const known = Number(url.searchParams.get('rev') ?? '0')
+          const progress = await deps.store.get(userId, pair)
+          // Revision 0 is "never synced": a migrated or fresh document is always sent whole.
+          if (progress !== null && Number.isInteger(known) && known > 0 && progress.rev === known) return sendJson(res, 200, { progress: null, notModified: true })
+          return sendJson(res, 200, { progress, notModified: false })
         }
-        if (head === 'progress' && req.method === 'PUT') {
-          const parsed = ProgressSchema.safeParse(await readJson(req))
-          if (!parsed.success) return sendJson(res, 400, { error: 'invalid progress' })
-          return sendJson(res, 200, { progress: await deps.store.save(userId, parsed.data) })
+        if (head === 'progress' && req.method === 'POST') {
+          const pair = url.searchParams.get('pair')
+          if (pair === null || !PairSchema.safeParse(pair).success) return sendJson(res, 400, { error: 'pair required' })
+          const parsed = OpBatchSchema.safeParse(await readJson(req))
+          if (!parsed.success) return sendJson(res, 400, { error: 'invalid operations' })
+          return sendJson(res, 200, { ack: await deps.store.apply(userId, pair, parsed.data.ops) })
         }
         if (head === 'extra-lesson' && req.method === 'POST') {
           const parsed = ExtraRequestSchema.safeParse(await readJson(req))

@@ -4,7 +4,7 @@
  * event goes through the notification center (`language-practice/reminder`); the learner's own
  * notification rule decides where it lands.
  */
-import { shouldRemind, dayKey, dueCount, type Progress } from '../shared/progress.js'
+import { shouldRemind, dayKey, dueCount, practisedOn, type Progress } from '../shared/progress.js'
 import type { ReminderCandidate } from './progress-store.js'
 
 export interface ReminderSource {
@@ -37,12 +37,12 @@ export async function runReminderTick(
   }
   for (const [userId, candidates] of byUser) {
     const last = candidates.map((c) => c.lastReminderDay).filter((d): d is string => d !== null).sort().at(-1) ?? null
-    const practisedToday = candidates.some((c) => c.progress.streak.lastDay === dayKey(now, c.progress.reminder.utcOffsetMin))
+    const practisedToday = candidates.some((c) => practisedOn(c.progress, dayKey(now, c.progress.reminder.timeZone)))
     const due = practisedToday ? undefined : candidates.find((c) => shouldRemind(now, c.progress, last))
     if (due === undefined) continue
     try {
       sink.remind(userId, candidates.reduce((sum, c) => sum + dueCount(c.progress, now), 0), due.progress)
-      await source.markReminded(userId, dayKey(now, due.progress.reminder.utcOffsetMin))
+      await source.markReminded(userId, dayKey(now, due.progress.reminder.timeZone))
     } catch (error) {
       // Left unrecorded on purpose: the next tick retries this learner. The caller logs it.
       onError(userId, error)

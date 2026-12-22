@@ -2,7 +2,8 @@ import { View } from 'react-native'
 import { EmptyState, KitScreenScroll, ScreenToolbar, SelectRow, Section, ToggleRow, useKitLanguage, useKitTheme } from '@dominevo/viewer-kit'
 import { setReminder } from '../shared/progress.js'
 import { reminderTimes } from './model/stored.js'
-import { localUtcOffsetMin, usePractice } from './practice.js'
+import { deviceTimeZone } from '../shared/time-zone.js'
+import { usePractice } from './practice.js'
 import { Note } from './ui.js'
 import { useAppT } from './use-t.js'
 
@@ -23,7 +24,7 @@ export function SettingsPanel(): React.JSX.Element {
   const reminder = progress.reminder
 
   const change = (patch: Partial<typeof reminder>): void =>
-    update((p, now) => setReminder(p, { ...p.reminder, ...patch, utcOffsetMin: localUtcOffsetMin(), locale }, now))
+    update((p, now) => setReminder(p, { ...p.reminder, ...patch, timeZone: deviceTimeZone(), locale }, now))
 
   return (
     <View style={{ flex: 1 }}>

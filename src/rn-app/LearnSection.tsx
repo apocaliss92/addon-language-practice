@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { EmptyState, KitScreenScroll, MenuRow, ScreenToolbar, SelectRow, Section, StatTile, useKitTheme } from '@dominevo/viewer-kit'
 import { LEVELS, type ContentModule, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
-import { addWords, completeLesson, dueCount, setLevel, unitDone } from '../shared/progress.js'
+import { addWords, completeLesson, currentStreak, dueCount, setLevel, unitDone } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
 import { ExercisePlayer } from './ExercisePlayer.js'
 import { lessonScore } from './model/grade.js'
 import { levelAfterProgress } from './model/level-flow.js'
 import { percent } from './model/format.js'
-import { localUtcOffsetMin, usePractice } from './practice.js'
+import { deviceTimeZone } from '../shared/time-zone.js'
+import { usePractice } from './practice.js'
 import { usePushedScreen } from './pushed-screen.js'
 import { ActionButton, LevelBadge, Note } from './ui.js'
 import { useAppT } from './use-t.js'
@@ -81,7 +82,7 @@ export function LearnSection(): React.JSX.Element {
         onFinish={(results) => {
           const score = lessonScore(results)
           update((p, now) => {
-            const done = addWords(completeLesson(p, lesson.id, score, now, localUtcOffsetMin()), lesson.words, now)
+            const done = addWords(completeLesson(p, lesson.id, score, now, deviceTimeZone()), lesson.words, now)
             return setLevel(done, levelAfterProgress(done, mine, done.level ?? 'A1'), now)
           })
           setView({ kind: 'lesson-done', lesson, score })
@@ -120,7 +121,7 @@ export function LearnSection(): React.JSX.Element {
 
         <View style={{ flexDirection: 'row', gap: spacing.lg }}>
           <View style={{ flex: 1 }}>
-            <StatTile label={t('learn.streak')} value={progress.streak.count} unit={t('learn.days')} icon="flame" />
+            <StatTile label={t('learn.streak')} value={currentStreak(progress, new Date(), deviceTimeZone())} unit={t('learn.days')} icon="flame" />
           </View>
           <View style={{ flex: 1 }}>
             <StatTile label={t('learn.due')} value={dueCount(progress, new Date())} unit={t('learn.words')} icon="layers" />

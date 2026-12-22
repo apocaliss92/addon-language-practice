@@ -4,7 +4,8 @@ import { EmptyState, KitScreenScroll, ScreenToolbar, useKitTheme } from '@domine
 import { RATING, type Rating } from '../shared/fsrs.js'
 import { dueWordIds, reviewWord } from '../shared/progress.js'
 import { wordIndex } from './model/level-flow.js'
-import { localUtcOffsetMin, usePractice } from './practice.js'
+import { deviceTimeZone } from '../shared/time-zone.js'
+import { usePractice } from './practice.js'
 import { usePushedScreen } from './pushed-screen.js'
 import { ActionButton, Bar, Note } from './ui.js'
 import { useAppT } from './use-t.js'
@@ -52,7 +53,7 @@ export function ReviewSection(): React.JSX.Element {
   }
 
   const rate = (rating: Rating): void => {
-    update((p, now) => reviewWord(p, id, rating, now, localUtcOffsetMin()))
+    update((p, now) => reviewWord(p, id, rating, now, deviceTimeZone()))
     setPosition(position + 1)
     setRevealed(false)
   }

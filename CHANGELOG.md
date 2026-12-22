@@ -13,3 +13,7 @@
 - Progress is kept on the phone first and on the hub per person, merged when the phone reconnects (best score per lesson, latest review per word, better streak)
 - A daily reminder at a time and on the days you pick, skipped on a day you already practised, sent as a hub notification event (`language-practice/reminder`), once per learner per day across all pairs and in the app's language; extra lessons are limited to 5 an hour
 - An optional extra lesson written by the hub's language model, off with its reason when the hub has none
+
+### Changed
+
+- Progress sync no longer stops as your word list grows: the phone sends small changes instead of the whole record, they survive being offline and a retry never counts twice, two phones end up with the same progress, the streak counts the days of all your devices, the reminder follows your time zone through daylight-saving changes, and a record that cannot be fully read is kept and repaired instead of being overwritten (planning#1396)
