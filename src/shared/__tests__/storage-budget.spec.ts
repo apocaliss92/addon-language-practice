@@ -34,7 +34,9 @@ function fullCourse(): Progress {
   for (let d = 0; d < 1000; d += 1) days.push(new Date(NOW.getTime() - d * 86_400_000).toISOString().slice(0, 10))
   p = { ...p, days: days.toReversed(), reviewMinutesToday: { day: '2026-03-10', minutes: 10 } }
   for (let l = 0; l < LESSONS; l += 1) {
-    for (let e = 0; e < EXERCISES; e += 1) p = markExercise(p, `unit-${(l / 3) | 0}-lesson-${l}`, `unit-${(l / 3) | 0}-lesson-${l}-exercise-${e}`, e % 4 === 0 ? 'wrong' : 'right', NOW, 'UTC')
+    const lesson = `unit-${(l / 3) | 0}-lesson-${l}`
+    const exerciseIds = Array.from({ length: EXERCISES }, (_, e) => `${lesson}-exercise-${e}`)
+    for (const [e, id] of exerciseIds.entries()) p = markExercise(p, lesson, id, e % 4 === 0 ? 'wrong' : 'right', NOW, 'UTC', exerciseIds)
   }
   return p
 }
@@ -53,7 +55,7 @@ describe('the phone budget at the full course size', () => {
   const edited = (() => {
     let p = course
     for (let i = 0; i < 300; i += 1) p = reviewWord(p, `${slug(i * 7)}:recognise`, RATING.easy, new Date(NOW.getTime() + 86_400_000 + i * 60_000), 'UTC')
-    for (let l = 0; l < 40; l += 1) p = markExercise(p, `unit-${l}-lesson-${l * 3}`, `unit-${l}-lesson-${l * 3}-extra`, 'right', NOW, 'UTC')
+    for (let l = 0; l < 40; l += 1) p = markExercise(p, `unit-${l}-lesson-${l * 3}`, `unit-${l}-lesson-${l * 3}-extra`, 'right', NOW, 'UTC', [])
     return p
   })()
   const outbox = serialiseOutbox(pendingOps(course, edited))

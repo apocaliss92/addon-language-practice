@@ -11,8 +11,8 @@ function learner(): Progress {
   let p = emptyProgress('en-it', NOW)
   p = addWords(p, [{ id: 'mangiare:recognise' }, { id: 'casa:recognise' }, { id: 'casa:gender' }, { id: 'amico:recognise' }], NOW)
   p = reviewWord(p, 'casa:recognise', RATING.good, NOW, 'UTC')
-  p = markExercise(p, 'greetings', 'greetings-hello', 'right', NOW, 'UTC')
-  p = markExercise(p, 'ordering', 'ordering-coffee', 'wrong', NOW, 'UTC')
+  p = markExercise(p, 'greetings', 'greetings-hello', 'right', NOW, 'UTC', [])
+  p = markExercise(p, 'ordering', 'ordering-coffee', 'wrong', NOW, 'UTC', [])
   return { ...p, level: 'A2', reviewMinutesToday: { day: '2026-03-10', minutes: 7 } }
 }
 
@@ -48,7 +48,7 @@ describe('the stored layout', () => {
 
   it('one exercise rewrites the head and ONE lesson shard, nothing else', () => {
     const before = learner()
-    const after = markExercise(before, 'greetings', 'greetings-bye', 'right', LATER, 'UTC')
+    const after = markExercise(before, 'greetings', 'greetings-bye', 'right', LATER, 'UTC', [])
     const written = [...valuesToWrite(before, after).keys()].toSorted()
     expect(written).toEqual([keysOf('en-it').head, keysOf('en-it').lessons(shardOf('greetings'))].toSorted())
   })

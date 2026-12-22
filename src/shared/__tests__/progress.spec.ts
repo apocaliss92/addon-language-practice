@@ -84,7 +84,7 @@ describe('streak from the days practised', () => {
 describe('a lesson, exercise by exercise', () => {
   const ids = ['e1', 'e2', 'e3']
   const lesson = lessonOf('l1', ids)
-  const mark = (p: Progress, id: string, outcome: Parameters<typeof markExercise>[3]): Progress => markExercise(p, 'l1', id, outcome, NOW, Z)
+  const mark = (p: Progress, id: string, outcome: Parameters<typeof markExercise>[3]): Progress => markExercise(p, 'l1', id, outcome, NOW, Z, ids)
 
   it('is finished when every exercise has an outcome, and not before', () => {
     let p = mark(emptyProgress('en-it', NOW), 'e1', 'right')
@@ -225,13 +225,52 @@ describe('mergeProgress', () => {
     expect(merged.cards['w1']?.lastReview).toBe(phone.cards['w1']?.lastReview)
   })
 
-  it('keeps the best of ALL runs of all devices, whatever the merge order', () => {
+  describe('the best score of a lesson', () => {
+    const ids = ['e1', 'e2', 'e3', 'e4', 'e5']
     const rec = (run: number, best: number | null, outcomes: LessonRecord['outcomes']): LessonRecord => ({ best, at: NOW.toISOString(), finished: run > 0, run, outcomes })
-    const repeatOnA = rec(1, 0.5, { e1: 'wrong' })
-    const firstOnB = rec(0, null, { e1: 'right', e2: 'right' })
-    expect(mergeLessonRecords(repeatOnA, firstOnB).best).toBe(1)
-    expect(mergeLessonRecords(firstOnB, repeatOnA).best).toBe(1)
-    expect(mergeLessonRecords(repeatOnA, firstOnB).outcomes).toEqual({ e1: 'wrong' })
+    const all = { e1: 'right', e2: 'right', e3: 'right', e4: 'wrong', e5: 'wrong' } as const
+
+    it('is folded in when the answer that completes a run is recorded, and only then', () => {
+      let p = emptyProgress('en-it', NOW)
+      for (const id of ids.slice(0, 4)) p = markExercise(p, 'l1', id, 'right', NOW, Z, ids)
+      expect(p.completed['l1']?.best).toBeNull()
+      p = markExercise(p, 'l1', 'e5', 'wrong', NOW, Z, ids)
+      expect(p.completed['l1']?.best).toBe(0.8)
+    })
+
+    it('a partial run on a stale device never lifts it: one right answer is not 100%', () => {
+      const finishedRunOne = rec(1, 0.6, { e1: 'wrong' })
+      const stale = rec(0, null, { e1: 'right' })
+      expect(mergeLessonRecords(finishedRunOne, stale).best).toBe(0.6)
+      expect(mergeLessonRecords(stale, finishedRunOne).best).toBe(0.6)
+    })
+
+    it('a run that was completed on another device still counts, whichever side is merged first', () => {
+      const repeatOnA = rec(1, 0.5, { e1: 'wrong' })
+      const perfectOnB = rec(0, 1, { e1: 'right', e2: 'right' })
+      expect(mergeLessonRecords(repeatOnA, perfectOnB).best).toBe(1)
+      expect(mergeLessonRecords(perfectOnB, repeatOnA).best).toBe(1)
+      expect(mergeLessonRecords(repeatOnA, perfectOnB).outcomes).toEqual({ e1: 'wrong' })
+    })
+
+    it('three devices give the same record in every merge order', () => {
+      const a = rec(2, 0.6, { e1: 'right' })
+      const b = rec(1, 0.9, { e1: 'right', e2: 'wrong' })
+      const c = rec(0, null, all)
+      const d = rec(0, 0.4, { e1: 'wrong' })
+      const orders: readonly (readonly LessonRecord[])[] = [
+        [a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a],
+        [a, b, d], [d, b, a], [b, d, a], [c, d, a], [d, a, c],
+      ]
+      const fold = (list: readonly LessonRecord[]): LessonRecord => list.reduce((x, y) => mergeLessonRecords(x, y))
+      const first = fold([a, b, c])
+      for (const order of orders.slice(0, 6)) expect(fold(order)).toEqual(first)
+      expect(first.best).toBe(0.9)
+      const second = fold([a, b, d])
+      for (const order of [[a, b, d], [d, b, a], [b, d, a]]) expect(fold(order)).toEqual(second)
+      expect(fold([c, d, a])).toEqual(fold([d, a, c]))
+      expect(first.run).toBe(2)
+    })
   })
 
   it('is symmetric and keeps cards only one side has', () => {

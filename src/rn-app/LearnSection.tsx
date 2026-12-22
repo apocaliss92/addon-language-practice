@@ -106,7 +106,7 @@ export function LearnSection(): React.JSX.Element {
           // The outcome of the first attempt is all that is stored; a skipped exercise feeds nothing, and
           // only an exercise actually done brings its words to the review.
           update((p, now) => {
-            const marked = markExercise(p, lesson.id, settled.exercise.id, settled.outcome, now, deviceTimeZone())
+            const marked = markExercise(p, lesson.id, settled.exercise.id, settled.outcome, now, deviceTimeZone(), lesson.exercises.map((e) => e.id))
             return settled.outcome === 'skipped' ? marked : addWords(marked, cardsMetIn(settled.exercise), now)
           })
         }}

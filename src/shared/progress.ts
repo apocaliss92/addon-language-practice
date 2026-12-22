@@ -252,10 +252,10 @@ function maxScore(a: number | null, b: number | null): number | null {
 }
 
 /**
- * Two records of one lesson: `finished` if either is, the outcomes of the later run, and the best score over
- * ALL runs of both. A run that lost to a later run on the other device still contributes its own score, so
- * the result does not depend on which side is merged first. A partial lower run scores only what it graded,
- * so it can over-credit; a score is never taken away.
+ * Two records of one lesson: the best score, `finished` if either is, and the outcomes of the later run.
+ * `best` is only ever the maximum of the two: a score enters a record when a run is COMPLETED (the answer
+ * that completes it, or a repeat starting), never from a partial run, so it cannot depend on which side is
+ * merged first, with two devices or with three.
  */
 export function mergeLessonRecords(a: LessonRecord, b: LessonRecord): LessonRecord {
   const run = Math.max(a.run, b.run)
@@ -267,9 +267,8 @@ export function mergeLessonRecords(a: LessonRecord, b: LessonRecord): LessonReco
       if (have === undefined || OUTCOME_RANK[outcome] > OUTCOME_RANK[have]) outcomes[id] = outcome
     }
   }
-  const lowerRuns = [a, b].filter((record) => record.run !== run).map((record) => runScore(record, Object.keys(record.outcomes)))
   return {
-    best: [a.best, b.best, ...lowerRuns].reduce(maxScore, null),
+    best: maxScore(a.best, b.best),
     at: a.at >= b.at ? a.at : b.at,
     finished: a.finished || b.finished,
     run,
@@ -281,6 +280,14 @@ function withRecord(progress: Progress, lessonId: string, fresh: LessonRecord): 
   const previous = progress.completed[lessonId]
   const record = previous === undefined ? fresh : mergeLessonRecords(previous, fresh)
   return { ...progress, completed: { ...progress.completed, [lessonId]: record } }
+}
+
+/** When the current run is complete, its score joins `best` now: from then on no device needs the run's outcomes to credit it. */
+function withCompletedScore(progress: Progress, lessonId: string, exerciseIds: readonly string[]): Progress {
+  const record = progress.completed[lessonId]
+  if (record === undefined || !runComplete(record, exerciseIds)) return progress
+  const best = maxScore(record.best, runScore(record, exerciseIds))
+  return best === record.best ? progress : { ...progress, completed: { ...progress.completed, [lessonId]: { ...record, best } } }
 }
 
 /** Every exercise of the lesson has an outcome in the current run. */
@@ -324,10 +331,10 @@ export function exercisesDone(progress: Progress, lessonId: string, exerciseIds:
  * One exercise of a lesson ended with `outcome` (its first attempt). Nothing else is stored: the lesson
  * is finished when every exercise has an outcome, and its score is computed from them.
  */
-export function markExercise(progress: Progress, lessonId: string, exerciseId: string, outcome: LessonOutcome, now: Date, zone: string): Progress {
+export function markExercise(progress: Progress, lessonId: string, exerciseId: string, outcome: LessonOutcome, now: Date, zone: string, exerciseIds: readonly string[]): Progress {
   const current = progress.completed[lessonId]
   const fresh: LessonRecord = { best: null, at: now.toISOString(), finished: false, run: current?.run ?? 0, outcomes: { [exerciseId]: outcome } }
-  const merged = withRecord(progress, lessonId, fresh)
+  const merged = withCompletedScore(withRecord(progress, lessonId, fresh), lessonId, exerciseIds)
   return stamped(outcome === 'skipped' ? merged : practised(merged, now, zone), now)
 }
 

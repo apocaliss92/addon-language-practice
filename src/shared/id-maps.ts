@@ -6,7 +6,7 @@
  */
 import enIt from '../../content/en-it/id-map.json'
 import { IdMapSchema, type IdMap } from './content/catalog.js'
-import { laterCard, mergeLessonRecords, type LessonRecord, type Progress, type StoredCard } from './progress.js'
+import { laterCard, mergeLessonRecords, runScore, type LessonRecord, type Progress, type StoredCard } from './progress.js'
 
 const MAPS: Readonly<Record<string, IdMap>> = { 'en-it': IdMapSchema.parse(enIt) }
 
@@ -24,6 +24,27 @@ function moved(table: Readonly<Record<string, string | null>>, id: string, wrap:
   return to === null || to === undefined ? null : wrap(to)
 }
 
+/**
+ * The exercises a lesson had in the old content: the old ids whose new id is `<new lesson id>-<name>` (the
+ * convention every exercise id of the content follows).
+ */
+function oldExercisesOf(map: IdMap, newLessonId: string): readonly string[] {
+  return Object.entries(map.exercises).filter(([, next]) => next !== null && next.startsWith(`${newLessonId}-`)).map(([old]) => old)
+}
+
+/**
+ * A lesson of the old content whose every exercise was answered is a finished lesson: the old content set
+ * `finished` only on a repeat. It moves as finished with its old score, and its run starts again empty,
+ * because the new lesson has more exercises than the answers it could carry over.
+ */
+function finishedInOldContent(record: LessonRecord, map: IdMap, newLessonId: string): LessonRecord | null {
+  const old = oldExercisesOf(map, newLessonId)
+  if (record.finished || old.length === 0 || !old.every((id) => record.outcomes[id] !== undefined)) return null
+  const score = runScore(record, old)
+  const best = record.best === null ? score : score === null ? record.best : Math.max(record.best, score)
+  return { ...record, best, finished: true, run: record.run + 1, outcomes: {} }
+}
+
 export function applyIdMap(progress: Progress, map: IdMap | null): Progress {
   if (map === null) return progress
   const completed: Record<string, LessonRecord> = {}
@@ -35,7 +56,7 @@ export function applyIdMap(progress: Progress, map: IdMap | null): Progress {
       const next = moved(map.exercises, exerciseId)
       if (next !== null) outcomes[next] = outcome
     }
-    const renamed: LessonRecord = { ...record, outcomes }
+    const renamed: LessonRecord = finishedInOldContent(record, map, id) ?? { ...record, outcomes }
     const have = completed[id]
     completed[id] = have === undefined ? renamed : mergeLessonRecords(have, renamed)
   }

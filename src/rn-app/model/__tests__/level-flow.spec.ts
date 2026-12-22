@@ -54,7 +54,7 @@ describe('levelAfterProgress', () => {
 
   it('a level whose lessons were all skipped moves up: a skip never blocks completion', () => {
     let p = emptyProgress('en-it', NOW)
-    for (const id of ['a1-l1', 'a1-l2']) for (let i = 0; i < 10; i += 1) p = markExercise(p, id, `e-${id}-${i}`, 'skipped', NOW, 'UTC')
+    for (const id of ['a1-l1', 'a1-l2']) for (let i = 0; i < 10; i += 1) p = markExercise(p, id, `e-${id}-${i}`, 'skipped', NOW, 'UTC', [])
     expect(levelAfterProgress(p, modules, 'A1')).toBe('A2')
   })
 

@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { applyIdMap, idMapOf } from '../id-maps.js'
 import { applyOps, type ProgressOp } from '../progress-ops.js'
 import { readProgress } from '../progress-read.js'
-import { emptyProgress, type Progress, type StoredCard } from '../progress.js'
+import { UnitFileSchema } from '../content-schema.js'
+import { emptyProgress, lessonDone, lessonFinished, lessonScoreOf, type LessonRecord, type Progress, type StoredCard } from '../progress.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
 const card = (stability: number, lastReview: string | null = '2026-03-01T08:00:00.000Z'): StoredCard => ({ due: '2026-03-12T08:00:00.000Z', stability, difficulty: 5, reps: 3, lapses: 0, lastReview, state: 'review' })
@@ -57,5 +59,50 @@ describe('applyIdMap', () => {
     const { progress } = applyOps(emptyProgress('en-it', NOW), [op], [], NOW)
     expect(Object.keys(progress.completed)).toEqual(['greetings'])
     expect(progress.completed['greetings']?.outcomes).toEqual({ 'greetings-meet': 'right' })
+  })
+})
+
+describe('a lesson finished in the old content', () => {
+  const unit = UnitFileSchema.parse(JSON.parse(readFileSync(new URL('../../../content/en-it/a1/meeting-people.json', import.meta.url), 'utf8')))
+  const lesson = unit.lessons.find((l) => l.id === 'greetings')
+  const newIds = (lesson?.exercises ?? []).map((e) => e.id)
+  const OLD = ['a1-l1-e1', 'a1-l1-e2', 'a1-l1-e3', 'a1-l1-e4', 'a1-l1-e5', 'a1-l1-e6']
+  /** A record as the old content wrote it: the lesson's six exercises answered, `finished` still false (it was set only on a repeat). */
+  const v1 = (answered: readonly string[], over: Partial<LessonRecord> = {}): Progress => ({
+    ...emptyProgress('en-it', NOW),
+    completed: { 'a1-u1-l1': { best: null, at: NOW.toISOString(), finished: false, run: 0, outcomes: Object.fromEntries(answered.map((id, i) => [id, i === 5 ? 'wrong' : 'right'])), ...over } },
+  })
+
+  it('the new lesson has more exercises than the old one had', () => {
+    expect(newIds.length).toBeGreaterThan(OLD.length)
+  })
+
+  it('moves as finished, with its old score, when every old exercise was answered', () => {
+    const read = readProgress(JSON.parse(JSON.stringify(v1(OLD))), 'en-it', NOW)?.progress
+    if (read === undefined) throw new Error('unreadable')
+    expect(lessonFinished(read, 'greetings', newIds)).toBe(true)
+    expect(lessonScoreOf(read, 'greetings', newIds)).toBeCloseTo(5 / 6)
+    expect(lessonDone(read, { id: 'greetings', exercises: newIds.map((id) => ({ id })) })).toBe(true)
+  })
+
+  it('a lesson with an old exercise unanswered stays unfinished, and its answers carry over', () => {
+    const read = readProgress(JSON.parse(JSON.stringify(v1(OLD.slice(0, 5)))), 'en-it', NOW)?.progress
+    if (read === undefined) throw new Error('unreadable')
+    expect(lessonFinished(read, 'greetings', newIds)).toBe(false)
+    expect(Object.keys(read.completed['greetings']?.outcomes ?? {})).toHaveLength(5)
+  })
+
+  it('is applied once: reading the moved document again changes nothing', () => {
+    const once = readProgress(JSON.parse(JSON.stringify(v1(OLD))), 'en-it', NOW)?.progress
+    if (once === undefined) throw new Error('unreadable')
+    expect(readProgress(JSON.parse(JSON.stringify(once)), 'en-it', NOW)?.progress.completed).toEqual(once.completed)
+  })
+
+  it('also lands through an operation a phone queued before the update', () => {
+    const record = v1(OLD).completed['a1-u1-l1']
+    if (record === undefined) throw new Error('fixture')
+    const op: ProgressOp = { op: 'lesson', id: 'o9', lessonId: 'a1-u1-l1', record }
+    const { progress } = applyOps(emptyProgress('en-it', NOW), [op], [], NOW)
+    expect(lessonFinished(progress, 'greetings', newIds)).toBe(true)
   })
 })
