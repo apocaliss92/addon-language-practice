@@ -4,7 +4,7 @@
  * opening a level again asks for nothing and a changed file (a new hash) is fetched anew. Nothing here is
  * written to device storage: unit and idiom files are never key-value values.
  */
-import { levelIdOf, type CatalogLevel, type IdiomDeck, type LevelContent, type LevelIndex, type UnitFile } from '../../shared/content-schema.js'
+import { ContentUnreadableError, levelIdOf, type CatalogLevel, type IdiomDeck, type Level, type LevelContent, type LevelIndex, type UnitFile } from '../../shared/content-schema.js'
 
 /** The three requests, each of which throws on a network failure or a refusal. */
 export interface LevelFetchers {
@@ -43,7 +43,9 @@ export async function loadLevelTolerant(entry: CatalogLevel, fetch: LevelFetcher
   for (const unit of entry.units) {
     try {
       files.push(await units.through(unit.hash, () => fetch.unit(entry, unit.id)))
-    } catch {
+    } catch (error) {
+      // A file this app cannot read is not a file that is not there: it makes the level unreadable, named, never half open.
+      if (error instanceof ContentUnreadableError) throw error
       missing.push(unit.id)
     }
   }
@@ -70,6 +72,37 @@ export function keepEqualLevels(previous: readonly LevelContent[], next: readonl
   })
 }
 
+/** A level the hub listed whose files this app cannot read: named, never just absent from the list. */
+export interface UnreadableLevel {
+  readonly level: Level
+  /** `needs-newer-app`: written for a newer version of the app; `unreadable`: the files are damaged or of a shape this app does not know. */
+  readonly reason: 'needs-newer-app' | 'unreadable'
+}
+
+export interface LoadedLevels {
+  readonly loaded: readonly LoadedLevel[]
+  readonly unreadable: readonly UnreadableLevel[]
+  /** Levels that failed for any other reason (the hub could not be reached): logged by the caller. */
+  readonly failed: readonly string[]
+}
+
+/**
+ * Every level of the pair, each on its own: a level whose files cannot be read is reported in `unreadable`
+ * and the others still load; one that failed any other way is in `failed`.
+ */
+export async function loadLevelsTolerant(entries: readonly CatalogLevel[], fetch: LevelFetchers, indexes: HashCache<LevelIndex>, units: HashCache<UnitFile>): Promise<LoadedLevels> {
+  const settled = await Promise.allSettled(entries.map((entry) => loadLevelTolerant(entry, fetch, indexes, units)))
+  const loaded: LoadedLevel[] = []
+  const unreadable: UnreadableLevel[] = []
+  const failed: string[] = []
+  settled.forEach((result, i) => {
+    if (result.status === 'fulfilled') loaded.push(result.value)
+    else if (result.reason instanceof ContentUnreadableError) unreadable.push({ level: entries[i]?.level ?? 'A1', reason: result.reason.failure.reason })
+    else failed.push(result.reason instanceof Error ? result.reason.message : String(result.reason))
+  })
+  return { loaded, unreadable, failed }
+}
+
 /** The idiom deck of a level, or null when the level has none (no request is made then). */
 export async function loadIdioms(entry: CatalogLevel, fetch: LevelFetchers, decks: HashCache<IdiomDeck>): Promise<IdiomDeck | null> {
   if (entry.idioms === null) return null
@@ -78,13 +111,14 @@ export async function loadIdioms(entry: CatalogLevel, fetch: LevelFetchers, deck
 
 export type ContentProgress = {
   readonly catalog: 'pending' | 'answered' | 'failed'
-  readonly levels: 'pending' | 'loaded' | 'none' | 'failed'
+  readonly levels: 'pending' | 'loaded' | 'none' | 'blocked' | 'failed'
 }
-export type ContentState = 'loading' | 'unreachable' | 'empty' | 'ready'
+export type ContentState = 'loading' | 'unreachable' | 'empty' | 'blocked' | 'ready'
 
-/** What the screens say: still asking, the hub cannot be reached, the hub answered with nothing, or there is content. Never one in place of another. */
+/** What the screens say: still asking, the hub cannot be reached, the hub answered with nothing, there is content, or every level of it is one this app cannot read (`blocked`). Never one in place of another. */
 export function contentStateOf(progress: ContentProgress): ContentState {
   if (progress.catalog === 'failed' || progress.levels === 'failed') return 'unreachable'
   if (progress.catalog === 'pending' || progress.levels === 'pending') return 'loading'
+  if (progress.levels === 'blocked') return 'blocked'
   return progress.levels === 'none' ? 'empty' : 'ready'
 }

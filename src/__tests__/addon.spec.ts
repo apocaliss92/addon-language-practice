@@ -70,3 +70,25 @@ describe('events', () => {
     expect(LANGUAGE_PRACTICE_EVENTS.reminder.declaration.label.key).toBe('language-practice:events.reminder')
   })
 })
+
+describe('the id maps of the content', () => {
+  const source = readFileSync(new URL('../language-practice.addon.ts', import.meta.url), 'utf8')
+  it('are loaded from the served content before the progress store reads a single document', () => {
+    const loaded = source.indexOf('await loadHubIdMaps(contentSource)')
+    expect(loaded).toBeGreaterThan(-1)
+    expect(loaded).toBeLessThan(source.indexOf('await store.init()'))
+    expect(source).toContain('content: contentSource')
+  })
+
+  it('are served by the same content filter that serves the build, so the phone can ask for them', () => {
+    expect(source).toMatch(/CONTENT_PATH = [^\n]*id-map/)
+  })
+})
+
+describe('the phone', () => {
+  it('reads the id map of every pair of the catalog it just read', () => {
+    const api = readFileSync(new URL('../rn-app/api.ts', import.meta.url), 'utf8')
+    expect(api).toContain('loadIdMaps(pairsOfCatalog(raw)')
+    expect(api).toContain('/idmap/')
+  })
+})

@@ -1,8 +1,9 @@
 import { useMemo, useRef } from 'react'
 import { z } from 'zod'
-import { useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
-import { CatalogSchema, ExerciseSchema, IdiomDeckSchema, LevelIndexSchema, PlacementTestSchema, UnitFileSchema, type Catalog, type CatalogLevel, type Exercise, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
+import { logger, useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
+import { CatalogSchema, ExerciseSchema, IdiomDeckSchema, LevelIndexSchema, contentOrThrow, readContent, readPlacement, readUnit, type Catalog, type CatalogLevel, type Exercise, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
 import type { LevelFetchers } from './model/level-loader.js'
+import { loadIdMaps, pairsOfCatalog } from '../shared/id-maps.js'
 import { readProgress } from '../shared/progress-read.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { AckSchema, type Ack, type ProgressOp } from '../shared/progress-ops.js'
@@ -84,13 +85,32 @@ export function useLanguageApi(): LanguageApi {
       }
     }
     return {
-      catalog: async () => CatalogSchema.parse(json(await request('/catalog'))),
-      files: {
-        index: async (entry) => LevelIndexSchema.parse(json(await request(`/level/${levelPath(entry)}`))),
-        unit: async (entry, unitId) => UnitFileSchema.parse(json(await request(`/unit/${levelPath(entry)}/${encodeURIComponent(unitId)}`))),
-        idioms: async (entry) => IdiomDeckSchema.parse(json(await request(`/idioms/${levelPath(entry)}`))),
+      catalog: async () => {
+        const raw = json(await request('/catalog'))
+        const catalog = contentOrThrow(readContent(CatalogSchema, raw))
+        // Progress written against older ids moves through the pair's map: it is part of the content, so it is read with it.
+        const failures = await loadIdMaps(pairsOfCatalog(raw), async (path) => {
+          const [pair] = path.split('/')
+          try {
+            return await request(`/idmap/${encodeURIComponent(pair ?? '')}`)
+          } catch (error) {
+            if (error instanceof ApiError && error.status === 404) return null
+            throw error
+          }
+        })
+        for (const failure of failures) logger.warn('language-practice', `the id map of ${failure.pair} cannot be used`, { error: failure.message })
+        return catalog
       },
-      placement: async (pair) => PlacementTestSchema.parse(json(await request(`/placement/${encodeURIComponent(pair)}`))),
+      files: {
+        index: async (entry) => contentOrThrow(readContent(LevelIndexSchema, json(await request(`/level/${levelPath(entry)}`)))),
+        unit: async (entry, unitId) => {
+          const read = readUnit(json(await request(`/unit/${levelPath(entry)}/${encodeURIComponent(unitId)}`)))
+          if (read.ok) for (const part of read.skipped) logger.warn('language-practice', `unit ${unitId}: skipped a ${part.kind} this app cannot play`, { lesson: part.lessonId, exercise: part.exerciseId, type: part.type })
+          return contentOrThrow(read)
+        },
+        idioms: async (entry) => contentOrThrow(readContent(IdiomDeckSchema, json(await request(`/idioms/${levelPath(entry)}`)))),
+      },
+      placement: async (pair) => contentOrThrow(readPlacement(json(await request(`/placement/${encodeURIComponent(pair)}`)))),
       progress: async (pair, knownRev) => {
         const answer = ProgressAnswerSchema.parse(json(await requestProgress(`/progress?pair=${encodeURIComponent(pair)}&rev=${knownRev}`)))
         if (answer.notModified) return { progress: null, notModified: true }

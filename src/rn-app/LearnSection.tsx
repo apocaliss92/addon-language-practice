@@ -145,6 +145,7 @@ export function LearnSection(): React.JSX.Element {
         ) : null}
 
         {practice.needsUpdate ? <Note>{t('learn.updateBody')}</Note> : null}
+        {practice.unreadableLevels.length > 0 ? <Note>{t('content.levelsHidden', { levels: practice.unreadableLevels.map((u) => u.level).join(', ') })}</Note> : null}
 
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xl }}>
           {progress.level === null ? null : <LevelBadge label={progress.level} />}

@@ -19,7 +19,8 @@ import { buildApp } from './app-source.js'
 import { buildExtraLessonPrompt, extraLessonFailure, parseExtraLesson } from './hub/extra-lesson.js'
 import { ProgressStore, settingsStoreDoor } from './hub/progress-store.js'
 import { REMINDER_TICK_MS, runReminderTick } from './hub/reminders.js'
-import { languageRoutes, type ExtraLessonResult } from './hub/routes.js'
+import { loadHubIdMaps } from './hub/content-maps.js'
+import { languageRoutes, type ContentSource, type ExtraLessonResult } from './hub/routes.js'
 import { readPluginVersion } from './plugin-version.js'
 
 /** URL namespace of the routes: `/addon/language-practice/backend/*`. */
@@ -28,7 +29,7 @@ export const BACKEND_PREFIX = 'backend'
 /** The package root (`dist/..`). The build is ESM, where `__dirname` does not exist. */
 const PACKAGE_DIR = fileURLToPath(new URL('..', import.meta.url))
 const CONTENT_DIR = join(PACKAGE_DIR, 'dist', 'content')
-const CONTENT_PATH = /^(catalog|[a-z0-9-]+\/placement|[a-z0-9-]+\/[a-c][12]\/[a-z0-9-]+)\.json$/
+const CONTENT_PATH = /^(catalog|[a-z0-9-]+\/placement|[a-z0-9-]+\/id-map|[a-z0-9-]+\/[a-c][12]\/[a-z0-9-]+)\.json$/
 
 const ReminderPayload = z.object({ userId: z.string(), dueCount: z.number().int(), title: z.string(), body: z.string() })
 
@@ -62,25 +63,27 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
     }
     const apps: IAppSourceProvider = { listApps: async () => buildApp(readPluginVersion(PACKAGE_DIR)) }
 
+    const contentSource: ContentSource = {
+      read: (path) => {
+        if (!CONTENT_PATH.test(path)) return null
+        try {
+          return readFileSync(join(CONTENT_DIR, path))
+        } catch {
+          return null
+        }
+      },
+    }
     const store = new ProgressStore(settingsStoreDoor(ctx.api.settingsStore), () => new Date(), (userId, pair, parts) =>
       ctx.logger.warn(`progress of a learner has unreadable parts (${parts}); the rest is kept and the raw copy is preserved`, { meta: { userId, pair } }),
     )
+    for (const failure of await loadHubIdMaps(contentSource)) ctx.logger.warn(`the id map of ${failure.pair} cannot be used (${failure.message}); its progress is not moved`)
     await store.init()
 
     await ctx.dataPlane?.serve({
       prefix: BACKEND_PREFIX,
       access: 'authenticated',
       handler: languageRoutes({
-        content: {
-          read: (path) => {
-            if (!CONTENT_PATH.test(path)) return null
-            try {
-              return readFileSync(join(CONTENT_DIR, path))
-            } catch {
-              return null
-            }
-          },
-        },
+        content: contentSource,
         store,
         extra: { run: (request) => this.runExtraLesson(request) },
         log: (message) => ctx.logger.error(message),

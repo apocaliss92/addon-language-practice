@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { IdiomDeckSchema, LevelIndexSchema, UnitFileSchema, type CatalogLevel, type IdiomDeck, type LevelIndex, type UnitFile } from '../../../shared/content-schema.js'
-import { HashCache, contentStateOf, keepEqualLevels, loadIdioms, loadLevel, loadLevelTolerant, type LevelFetchers } from '../level-loader.js'
+import { ContentUnreadableError, IdiomDeckSchema, LevelIndexSchema, UnitFileSchema, type CatalogLevel, type IdiomDeck, type LevelIndex, type UnitFile } from '../../../shared/content-schema.js'
+import { HashCache, contentStateOf, keepEqualLevels, loadIdioms, loadLevel, loadLevelTolerant, loadLevelsTolerant, type LevelFetchers } from '../level-loader.js'
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../../../content/en-it/a1/${path}`, import.meta.url), 'utf8'))
 const unitA = UnitFileSchema.parse(readJson('meeting-people.json'))
@@ -147,5 +147,41 @@ describe('a retry keeps what is on screen', () => {
     const before = (await loadLevelTolerant(entry, half, indexes, units)).content
     const whole = (await loadLevelTolerant(entry, f, indexes, units)).content
     expect(keepEqualLevels([before], [whole])[0]).toBe(whole)
+  })
+})
+
+describe('levels that cannot be read', () => {
+  const second: CatalogLevel = { ...entry, level: 'A2', title: 'A2' }
+  const failing = (f: LevelFetchers, failure: ConstructorParameters<typeof ContentUnreadableError>[0]): LevelFetchers => ({
+    ...f,
+    unit: async (e, id) => {
+      if (e.level === 'A2') throw new ContentUnreadableError(failure)
+      return f.unit(e, id)
+    },
+  })
+
+  it('reports the level by name and still loads the others', async () => {
+    const { f } = fetchers()
+    const out = await loadLevelsTolerant([entry, second], failing(f, { ok: false, reason: 'needs-newer-app', found: 3 }), new HashCache(), new HashCache())
+    expect(out.loaded.map((l) => l.content.level)).toEqual(['A1'])
+    expect(out.unreadable).toEqual([{ level: 'A2', reason: 'needs-newer-app' }])
+  })
+
+  it('tells damaged files from newer ones', async () => {
+    const { f } = fetchers()
+    const out = await loadLevelsTolerant([second], failing(f, { ok: false, reason: 'unreadable', message: 'x' }), new HashCache(), new HashCache())
+    expect(out.unreadable).toEqual([{ level: 'A2', reason: 'unreadable' }])
+  })
+
+  it('a network failure is not "unreadable": the level is not named as damaged', async () => {
+    const { f } = fetchers()
+    const broken: LevelFetchers = { ...f, index: async () => { throw new Error('offline') } }
+    const out = await loadLevelsTolerant([entry], broken, new HashCache(), new HashCache())
+    expect(out.unreadable).toEqual([])
+    expect(out.failed).toEqual(['offline'])
+  })
+
+  it('has its own state when every level is one this app cannot read', () => {
+    expect(contentStateOf({ catalog: 'answered', levels: 'blocked' })).toBe('blocked')
   })
 })
