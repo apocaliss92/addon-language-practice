@@ -44,13 +44,18 @@ export function rightPairNumber(state: MatchState, right: number): number | null
   return left < 0 ? null : pairNumber(state, left)
 }
 
-/** A word longer than this does not fit a half-width column at the phone's width. */
+/** A word longer than this does not fit a half-width column at the phone's width, at the normal text size. */
 const MAX_COLUMN_WORD = 12
 
 /** The longest unbroken run of letters in a label: a German compound is one run, a phrase is many short ones. */
 const longestWord = (label: string): number => Math.max(0, ...label.split(/\s+/).map((word) => word.length))
 
-/** Whether the two columns are laid one above the other: some word is too long for a half-width column. Judged from the text alone, so no language needs a list. */
-export function isStacked(pairs: readonly { readonly left: string; readonly right: string }[]): boolean {
-  return pairs.some((pair) => longestWord(pair.left) > MAX_COLUMN_WORD || longestWord(pair.right) > MAX_COLUMN_WORD)
+/**
+ * Whether the two columns are laid one above the other: some word is too long for a half-width column. Judged from the
+ * text alone, so no language needs a list. At a larger text size fewer letters fit a column, in proportion: `textScale` is
+ * the device's text scale (1 = normal; a smaller one is not trusted, the column never gets wider than the normal one).
+ */
+export function isStacked(pairs: readonly { readonly left: string; readonly right: string }[], textScale: number = 1): boolean {
+  const fits = Math.floor(MAX_COLUMN_WORD / Math.max(1, Number.isFinite(textScale) ? textScale : 1))
+  return pairs.some((pair) => longestWord(pair.left) > fits || longestWord(pair.right) > fits)
 }

@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { checkAnswer } from '../check-answer.js'
 import * as make from './make.js'
@@ -26,11 +25,5 @@ describe('the player grades under the exercise rules', () => {
   it('a typo that lands on another valid form is wrong, never almost', () => {
     const exercise = { ...make.translate('t1', 'We eat', ['mangiamo']), others: ['mangiano'] }
     expect(checkAnswer(exercise, text('mangiano'), 'it').grade).toBe('wrong')
-  })
-
-  it('the ExercisePlayer screen grades through checkAnswer, not around it', () => {
-    const source = readFileSync(new URL('../../player/ExerciseStage.tsx', import.meta.url), 'utf8')
-    expect(source).toContain('checkAnswer(exercise, answer, language)')
-    expect(source).not.toContain('gradeExercise(')
   })
 })

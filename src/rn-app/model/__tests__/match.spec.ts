@@ -61,4 +61,16 @@ describe('a match whose words do not fit two columns', () => {
   it('stays in two columns for short words, however many words a label has', () => {
     expect(isStacked(pairsOf('der Bahnsteig', 'die Verspätung', 'le informazioni sugli orari'))).toBe(false)
   })
+
+  it('stacks sooner at a larger text size, in proportion: a word that fits at normal size does not at twice the size', () => {
+    const pairs = pairsOf('der Bahnsteig', 'die Verspätung')
+    expect(isStacked(pairs, 1)).toBe(false)
+    expect(isStacked(pairs, 1.5)).toBe(true)
+    expect(isStacked(pairsOf('das Gleis', 'der Zug'), 2)).toBe(false)
+  })
+
+  it('never lets the columns be wider than the normal size, and ignores a scale that is not a number', () => {
+    expect(isStacked(pairsOf('der Bahnsteig'), 0.5)).toBe(isStacked(pairsOf('der Bahnsteig'), 1))
+    expect(isStacked(pairsOf('der Bahnsteig'), Number.NaN)).toBe(false)
+  })
 })

@@ -1,4 +1,4 @@
-import { Pressable, Text, View } from 'react-native'
+import { Pressable, Text, View, useWindowDimensions } from 'react-native'
 import { Icon } from '@dominevo/viewer-kit'
 import { isStacked, pairNumber, rightPairNumber, tapLeft, tapRight, type MatchState } from '../model/match.js'
 import { useTheme } from '../theme.js'
@@ -52,8 +52,9 @@ function Cell({ label, number, waiting, verdict, locked, onPress }: CellProps): 
 /** Two columns: the learned-language words in their order, the meanings shuffled; a pair carries the same number on both sides. */
 export function MatchBody({ pairs, state, rightOrder, checked, onChange }: MatchBodyProps): React.JSX.Element {
   const { spacing } = useTheme()
-  // A word too long for a half-width column puts the meanings under the words: nothing is ever cut.
-  const stacked = isStacked(pairs)
+  const { fontScale } = useWindowDimensions()
+  // A word too long for a half-width column (at the learner's text size) puts the meanings under the words: nothing is ever cut.
+  const stacked = isStacked(pairs, fontScale)
   const verdictOf = (left: number): 'right' | 'wrong' | null => (checked ? (state.pairs[left] === left ? 'right' : 'wrong') : null)
   return (
     <View style={{ flexDirection: stacked ? 'column' : 'row', gap: stacked ? spacing['2xl'] : spacing.lg }}>

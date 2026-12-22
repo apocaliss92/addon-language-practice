@@ -1,19 +1,18 @@
 import { useState } from 'react'
 import { EmptyState, useHostBack, useKitNetwork } from '@dominevo/viewer-kit'
 import { LEVELS, type Language, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
-import { addWords, lessonScoreOf, markExercise, setLevel, startRepeat, type LessonRecord } from '../shared/progress.js'
+import { lessonScoreOf, setLevel, startRepeat, type LessonRecord } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
 import { ContentNotice } from './ContentNotice.js'
 import { ExercisePlayer } from './player/ExercisePlayer.js'
 import { saveNotice } from './model/save-notice.js'
 import { DEVICE_CAPABILITIES } from './capabilities.js'
 import { lessonResult, nextLesson } from './model/lesson-result.js'
-import { askableIds, shownIds } from './model/lesson-ids.js'
+import { askableIds } from './model/lesson-ids.js'
+import { settleInLesson } from './model/lesson-settle.js'
 import { LessonResult } from './player/LessonResult.js'
 import { lessonStart } from './model/lesson-start.js'
-import { cardsMetIn } from './model/review-words.js'
 import { recogniseCard } from '../shared/id-maps.js'
-import { levelAfterProgress } from './model/level-flow.js'
 import { continueTarget, levelPercent, unitRows, type ReadyUnitRow, type UnitRow } from './model/path.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { usePractice } from './practice.js'
@@ -132,15 +131,10 @@ export function LearnSection(): React.JSX.Element {
         onExit={() => setView(origin)}
         onSettled={(settled) => {
           // The outcome of the first attempt is all that is stored, as soon as it is known (a wrong one before it is asked
-          // again); a skipped exercise feeds nothing, and only an exercise actually done brings its words to the review.
-          // The run is written over the exercises this device shows.
-          update((p, now) => {
-            const marked = markExercise(p, lesson.id, settled.exercise.id, settled.outcome, now, deviceTimeZone(), shownIds(lesson.exercises, DEVICE_CAPABILITIES))
-            return settled.outcome === 'skipped' ? marked : addWords(marked, cardsMetIn(settled.exercise), now)
-          })
+          // again), and the level follows it: leaving after the last Check has finished the lesson all the same.
+          update((p, now) => settleInLesson(p, mine, lesson, settled, now, deviceTimeZone(), DEVICE_CAPABILITIES))
         }}
         onFinish={(summary) => {
-          update((p, now) => setLevel(p, levelAfterProgress(p, mine, p.level ?? 'A1'), now))
           setView({ kind: 'lesson-done', lesson, recovered: summary.recovered, from: origin })
         }}
       />
@@ -195,7 +189,9 @@ export function LearnSection(): React.JSX.Element {
     const here = (practice.gapsByLevel[module.id] ?? []).length
     // Offline, or with units left out, the picker says how many units are here; otherwise how far the level is.
     if (offline || here > 0) return { level: entry.level, caption: module.units.length === 0 ? t('path.tabNone') : plural(t, 'path.tabUnits', module.units.length), fraction: null }
-    const share = levelPercent(module, entry.units.reduce((sum, u) => sum + u.exercises, 0), progress)
+    const share = levelPercent(module, entry.units, progress)
+    // A listed unit that is not on the phone cannot be counted: say how many units are here instead of a percent.
+    if (share === null) return { level: entry.level, caption: plural(t, 'path.tabUnits', module.units.length), fraction: null }
     return { level: entry.level, caption: `${share}%`, fraction: share / 100 }
   })
 

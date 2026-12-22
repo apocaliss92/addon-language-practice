@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { emptyProgress, lessonScoreOf, markExercise, mergeProgress, mergeReviewToday, recordReviewMinutes, reviewMinutesOn, startRepeat, type Progress } from '../progress.js'
+import { emptyProgress, lessonScoreOf, markExercise, mergeLessonRecords, mergeProgress, mergeReviewToday, recordReviewMinutes, reviewMinutesOn, startRepeat, type LessonRecord, type Progress } from '../progress.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
 const IDS = ['a', 'b', 'c', 'd']
@@ -73,5 +73,48 @@ describe('the review minutes of the day', () => {
 
   it('keeps only the latest day', () => {
     expect(mergeReviewToday({ day: '2026-03-09', byDevice: { phone: 9 } }, { day: '2026-03-10', byDevice: { tablet: 2 } })).toEqual({ day: '2026-03-10', byDevice: { tablet: 2 } })
+  })
+})
+
+describe('a phone that shows fewer exercises than another, merged with it', () => {
+  const AT = NOW.toISOString()
+  const wrong3 = { a: 'wrong', b: 'wrong', c: 'wrong' } as const
+  /** The phone showing 3 of the lesson's 4 exercises: run 0 was done whole (3 of 3, all right), runs 1 and 2 were done badly, run 3 is under way. */
+  const fewer: LessonRecord = {
+    best: null,
+    at: AT,
+    finished: true,
+    run: 3,
+    size: 3,
+    outcomes: { a: 'wrong' },
+    earlier: [
+      { run: 2, outcomes: wrong3 },
+      { run: 1, outcomes: wrong3 },
+      { run: 0, outcomes: { a: 'right', b: 'right', c: 'right' } },
+    ],
+  }
+  /** The phone showing all 4, which only holds the current run (4): run 0 falls out of the window when the two meet. */
+  const more: LessonRecord = { best: null, at: AT, finished: true, run: 4, size: 4, outcomes: { a: 'right' } }
+  /** A third copy that knows nothing of run 0. */
+  const third: LessonRecord = { best: null, at: AT, finished: true, run: 4, size: 4, outcomes: { b: 'right' } }
+
+  it('keeps the score of a run it finished, when that run is pushed out of the window by the other phone', () => {
+    expect(mergeLessonRecords(fewer, more).best).toBe(1)
+    expect(mergeLessonRecords(more, fewer).best).toBe(1)
+  })
+
+  it('gives the same record whatever order three copies meet in', () => {
+    const all = [fewer, more, third]
+    const results = permutations(all).map(([x, y, z]) => {
+      if (x === undefined || y === undefined || z === undefined) throw new Error('three copies')
+      return [JSON.stringify(mergeLessonRecords(mergeLessonRecords(x, y), z)), JSON.stringify(mergeLessonRecords(x, mergeLessonRecords(y, z)))]
+    })
+    expect(new Set(results.flat()).size).toBe(1)
+    expect(mergeLessonRecords(mergeLessonRecords(fewer, more), third).best).toBe(1)
+  })
+
+  it('does not call a run whole that the phone which wrote it did not finish', () => {
+    const partial: LessonRecord = { ...fewer, earlier: [{ run: 2, outcomes: wrong3 }, { run: 1, outcomes: wrong3 }, { run: 0, outcomes: { a: 'right', b: 'right' } }] }
+    expect(mergeLessonRecords(partial, more).best).toBeNull()
   })
 })

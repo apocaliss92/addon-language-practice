@@ -36,6 +36,8 @@ export interface ExerciseStageProps {
   readonly onStore: (step: Step) => void
   /** Move on: the next exercise, or the end. */
   readonly onAdvance: (step: Step) => void
+  /** Store and move on in one go (a silent run): the move happens even if the store fails. */
+  readonly onSettle: (step: Step) => void
   readonly onSkip: (group: SkillGroup) => void
 }
 
@@ -46,7 +48,7 @@ interface Checked {
 }
 
 /** One exercise: its answer area, the Check button, the panel after it, and the skip when the exercise is one a learner may skip. Keyed by exercise and attempt, so the draft starts empty each time. */
-export function ExerciseStage({ exercise, session, language, seed, silent, saving, onStore, onAdvance, onSkip }: ExerciseStageProps): React.JSX.Element {
+export function ExerciseStage({ exercise, session, language, seed, silent, saving, onStore, onAdvance, onSettle, onSkip }: ExerciseStageProps): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(exercise))
@@ -63,8 +65,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
     const graded = checkAnswer(exercise, answer, language)
     const step = recordResult(session, graded.grade)
     if (silent) {
-      onStore(step)
-      onAdvance(step)
+      onSettle(step)
       return
     }
     setChecked({ feedback: feedbackOf(graded, exercise, step.settled.length === 0, (gender) => t(`gender.${gender}`)), step })

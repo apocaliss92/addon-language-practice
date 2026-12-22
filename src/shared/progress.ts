@@ -306,6 +306,20 @@ const sortedOutcomes = (outcomes: Readonly<Record<string, LessonOutcome>>): Reco
   Object.fromEntries(Object.entries(outcomes).toSorted(([x], [y]) => (x < y ? -1 : 1)).slice(0, MAX_LESSON_EXERCISES))
 
 /**
+ * The smallest exercise count named for each run: a record's `size` is the count of the device that wrote it, and says
+ * it for the run it holds and the runs it kept. The smallest, not the largest, so the answer does not depend on which
+ * copy came first and a device that shows fewer exercises is not held to the count of one that shows more.
+ */
+function smallestSizePerRun(records: readonly LessonRecord[]): Map<number, number> {
+  const sizes = new Map<number, number>()
+  for (const record of records) {
+    if (record.size === undefined || record.size <= 0) continue
+    for (const run of [record.run, ...(record.earlier ?? []).map((e) => e.run)]) sizes.set(run, Math.min(sizes.get(run) ?? record.size, record.size))
+  }
+  return sizes
+}
+
+/**
  * Two records of one lesson. The facts are "run N, exercise E ended so": a set that only grows (per
  * exercise the higher of `OUTCOME_RANK` wins), so the result is the same whatever order, and however many
  * times, copies meet. The current run is the highest; the runs before it (up to `MAX_EARLIER_RUNS`) are
@@ -327,11 +341,15 @@ export function mergeLessonRecords(a: LessonRecord, b: LessonRecord): LessonReco
   }
   const top = Math.max(a.run, b.run)
   const size = Math.max(a.size ?? 0, b.size ?? 0)
+  const runSizes = smallestSizePerRun([a, b])
   let best = maxScore(a.best, b.best)
   let finished = a.finished || b.finished
   const below = [...runs].filter(([run, outcomes]) => run < top && Object.keys(outcomes).length > 0).toSorted(([x], [y]) => y - x)
-  below.forEach(([, outcomes], i) => {
-    const complete = size > 0 && Object.keys(outcomes).length >= size
+  below.forEach(([run, outcomes], i) => {
+    // A run is whole when it reached the size of the device that wrote it: the smallest one named for it, so a phone that
+    // shows fewer exercises can finish a run another phone, showing more, still sees as partial.
+    const wanted = runSizes.get(run) ?? size
+    const complete = wanted > 0 && Object.keys(outcomes).length >= wanted
     if (complete) finished = true
     if (complete && i >= MAX_EARLIER_RUNS) best = maxScore(best, scoreOfOutcomes(outcomes))
   })

@@ -59,7 +59,8 @@ function lessonRows(unit: UnitFile, progress: Progress, caps: DeviceCapabilities
   const rows = unit.lessons.map((lesson) => {
     // Counted over what this device shows: an exercise it cannot do is neither done nor left.
     const ids = askableIds(progress.completed[lesson.id], lesson.exercises, caps)
-    const finished = lessonFinished(progress, lesson.id, ids)
+    // A lesson with nothing this device can do has nothing left to do here: it counts as done, never as "next" forever.
+    const finished = ids.length === 0 || lessonFinished(progress, lesson.id, ids)
     // A lesson finished as a whole may carry no per-exercise outcome: it counts in full.
     const done = finished ? ids.length : exercisesDone(progress, lesson.id, ids)
     const state: LessonState = finished ? 'done' : done > 0 ? 'in-progress' : 'open'
@@ -117,17 +118,27 @@ export function continueTarget(rows: readonly UnitRow[]): ContinueTarget | null 
   return null
 }
 
-/** Exercises done over `listedExercises`, the count the hub lists for the whole level, so a unit left out is not counted as done. 0..100. */
-export function levelPercent(module: LevelContent, listedExercises: number, progress: Progress, caps: DeviceCapabilities = DEVICE_CAPABILITIES): number {
+/** A unit the hub lists for a level, with how many exercises it holds. */
+export interface ListedUnit {
+  readonly id: string
+  readonly exercises: number
+}
+
+/**
+ * How far a level is, 0..100: the exercises done over every exercise the hub lists for it. It counts only what
+ * it can see: when a listed unit is not on the device (damaged, not fetched) the exercises of that unit are not
+ * known here and a percent would be a guess, so it answers null and the caller says how many units it holds instead.
+ */
+export function levelPercent(module: LevelContent, listedUnits: readonly ListedUnit[], progress: Progress, caps: DeviceCapabilities = DEVICE_CAPABILITIES): number | null {
+  if (listedUnits.some((listed) => !module.units.some((unit) => unit.id === listed.id))) return null
+  const lessons = module.units.flatMap((u) => u.lessons)
   // The hub's count includes the exercises this device cannot do; they are not part of its level.
-  const hidden = module.units.flatMap((u) => u.lessons).reduce((sum, lesson) => sum + lesson.exercises.filter((e) => !isShown(e, caps)).length, 0)
-  const listed = listedExercises - hidden
+  const hidden = lessons.reduce((sum, lesson) => sum + lesson.exercises.filter((e) => !isShown(e, caps)).length, 0)
+  const listed = listedUnits.reduce((sum, unit) => sum + unit.exercises, 0) - hidden
   if (listed <= 0) return 0
-  const done = module.units
-    .flatMap((u) => u.lessons)
-    .reduce((sum, lesson) => {
-      const ids = askableIds(progress.completed[lesson.id], lesson.exercises, caps)
-      return sum + (lessonFinished(progress, lesson.id, ids) ? ids.length : exercisesDone(progress, lesson.id, ids))
-    }, 0)
+  const done = lessons.reduce((sum, lesson) => {
+    const ids = askableIds(progress.completed[lesson.id], lesson.exercises, caps)
+    return sum + (lessonFinished(progress, lesson.id, ids) ? ids.length : exercisesDone(progress, lesson.id, ids))
+  }, 0)
   return Math.min(100, Math.round((done / listed) * 100))
 }

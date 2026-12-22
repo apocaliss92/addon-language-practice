@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { UnitFileSchema, type LevelContent, type UnitFile } from '../../../shared/content-schema.js'
+import { UnitFileSchema, type Exercise, type LevelContent, type UnitFile } from '../../../shared/content-schema.js'
 import { emptyProgress, markExercise } from '../../../shared/progress.js'
 import { finishLesson } from '../../../shared/__tests__/fixtures.js'
 import { continueTarget, levelPercent, unitRows, type UnitGap } from '../path.js'
@@ -86,16 +86,40 @@ describe('where Continue goes', () => {
 })
 
 describe('the percent of a level', () => {
-  it('counts exercises done over every exercise the hub lists, so a left-out unit is not hidden', () => {
-    const total = 10 + 10 + 12
+  const listed = [{ id: people.id, exercises: 20 }, { id: cafe.id, exercises: 12 }]
+
+  it('counts exercises done over every exercise the hub lists', () => {
     const p = finishLesson(fresh, people.lessons[0]?.id ?? '', 0.9, NOW, ZONE)
-    expect(levelPercent(module, 40, p, ALL)).toBe(Math.round((10 / 40) * 100))
-    expect(levelPercent(module, total, p, ALL)).toBe(Math.round((10 / total) * 100))
+    expect(levelPercent(module, listed, p, ALL)).toBe(Math.round((10 / 32) * 100))
   })
 
   it('is 0 for nothing done and never above 100', () => {
-    expect(levelPercent(module, 32, fresh, ALL)).toBe(0)
-    expect(levelPercent(module, 1, finishLesson(fresh, people.lessons[0]?.id ?? '', 1, NOW, ZONE), ALL)).toBe(100)
+    expect(levelPercent(module, listed, fresh, ALL)).toBe(0)
+    expect(levelPercent(module, [{ id: people.id, exercises: 1 }], finishLesson(fresh, people.lessons[0]?.id ?? '', 1, NOW, ZONE), ALL)).toBe(100)
+  })
+
+  it('is not a percent when a listed unit is not on the device: a guess is never drawn as a count', () => {
+    const p = finishLesson(fresh, people.lessons[0]?.id ?? '', 0.9, NOW, ZONE)
+    expect(levelPercent(module, [...listed, { id: 'not-fetched', exercises: 40 }], p, ALL)).toBeNull()
+    expect(levelPercent({ ...module, units: [people] }, listed, p, ALL)).toBeNull()
+  })
+})
+
+describe('a lesson with nothing this device can do', () => {
+  const NO_SPEECH = { speak: false, recognise: false }
+  const spokenOnly = { ...people.lessons[0]!, exercises: [{ id: 'say-it', items: [], skill: 'speaking', activity: 'speaking', explanation: 'Repeat it.', type: 'pronunciation', phrase: 'Guten Tag', meaning: 'Good day' } satisfies Exercise] }
+  const only: LevelContent = { ...module, units: [{ ...people, lessons: [spokenOnly, people.lessons[1]!] }] }
+
+  it('counts as done, so the path never waits on it as "next"', () => {
+    const first = unitRows(only, [], fresh, NO_SPEECH)[0]
+    expect(first?.kind === 'ready' && first.lessons.map((l) => l.state)).toEqual(['done', 'next'])
+    expect(first?.kind === 'ready' && first.lessons[0]).toMatchObject({ total: 0, done: 0 })
+    expect(continueTarget(unitRows(only, [], fresh, NO_SPEECH))?.lesson.lesson.id).toBe(people.lessons[1]?.id)
+  })
+
+  it('is a lesson to do again the day the device can speak', () => {
+    const first = unitRows(only, [], fresh, ALL)[0]
+    expect(first?.kind === 'ready' && first.lessons.map((l) => l.state)).toEqual(['next', 'open'])
   })
 })
 

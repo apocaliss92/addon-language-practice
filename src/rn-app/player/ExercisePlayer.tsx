@@ -5,7 +5,8 @@ import type { Exercise, Language } from '../../shared/content-schema.js'
 import type { LessonRecord } from '../../shared/progress.js'
 import { DEVICE_CAPABILITIES } from '../capabilities.js'
 import { openLesson } from '../model/lesson-open.js'
-import { MAX_ASKS, attemptOf, currentExercise, progressOf, skipGroup, summarise, type Session, type SessionSummary, type Settled, type SkillGroup, type Step } from '../model/session.js'
+import { MAX_ASKS, attemptOf, currentExercise, progressOf, summarise, type Session, type SessionSummary, type Settled, type SkillGroup, type Step } from '../model/session.js'
+import { mountFlow, settleAndAdvance, skipAndAdvance, type FlowEnds } from '../model/player-flow.js'
 import { advanceStep, storeStep } from '../model/settle-step.js'
 import type { SaveNotice } from '../model/save-notice.js'
 import { Bar } from '../path/Bar.js'
@@ -42,25 +43,18 @@ export function ExercisePlayer({ title, exercises, language, onFinish, onSettled
   const [opened] = useState(() => openLesson(exercises, record, DEVICE_CAPABILITIES, silent ? 1 : MAX_ASKS))
   const [session, setSession] = useState<Session>(opened.step.session)
 
-  const store = (step: Step): void => storeStep(step, (one) => onSettled?.(one))
-  const advance = (step: Step): void => advanceStep(step, { advance: setSession, finish: (s) => onFinish(summarise(s)) })
+  const ends: FlowEnds = { store: (one) => onSettled?.(one), advance: setSession, finish: (s) => onFinish(summarise(s)) }
+  const store = (step: Step): void => storeStep(step, ends.store)
+  const advance = (step: Step): void => advanceStep(step, ends)
   // A skip the learner made earlier in this run holds: its rest is stored now; a lesson with nothing left to ask ends at once.
   useEffect(() => {
-    try {
-      store(opened.step)
-    } finally {
-      if (opened.over) onFinish(summarise(opened.step.session))
-    }
+    mountFlow(opened, ends)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const exercise = currentExercise(session)
   const { done, total } = progressOf(session)
-  const skip = (group: SkillGroup): void => {
-    const step = skipGroup(session, group)
-    store(step)
-    advance(step)
-  }
+  const skip = (group: SkillGroup): void => skipAndAdvance(session, group, ends)
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -69,7 +63,7 @@ export function ExercisePlayer({ title, exercises, language, onFinish, onSettled
         <Bar fraction={total === 0 ? 0 : done / total} />
       </View>
       {exercise === null ? null : (
-        <ExerciseStage key={`${exercise.id}:${attemptOf(session, exercise.id)}`} exercise={exercise} session={session} language={language} seed={`${title}:${attemptOf(session, exercise.id)}`} silent={silent} saving={saving} onStore={store} onAdvance={advance} onSkip={skip} />
+        <ExerciseStage key={`${exercise.id}:${attemptOf(session, exercise.id)}`} exercise={exercise} session={session} language={language} seed={`${title}:${attemptOf(session, exercise.id)}`} silent={silent} saving={saving} onStore={store} onAdvance={advance} onSettle={(step) => settleAndAdvance(step, ends)} onSkip={skip} />
       )}
     </KeyboardAvoidingView>
   )

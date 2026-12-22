@@ -310,6 +310,8 @@ declare module 'react-native' {
   export function useWindowDimensions(): {
     readonly width: number
     readonly height: number
+    /** The text scale the person chose in the system settings (1 = normal). */
+    readonly fontScale: number
   }
 
   export interface PanResponderHandle {
