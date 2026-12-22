@@ -14,6 +14,7 @@ import { useDownloads, type Downloads } from './use-downloads.js'
 import { useFileStore } from './use-file-store.js'
 import { HashCache, catalogAskOf, contentStateOf, keepEqualLevels, loadIdioms, loadLevelsTolerant, type ContentProgress, type ContentState, type UnreadableLevel } from './model/level-loader.js'
 import type { UnitGap } from './model/path.js'
+import { hubBehind } from './model/save-notice.js'
 import { PairWriter } from './model/pair-writer.js'
 import { cleanLeftovers, leavePair, loadPair } from './model/phone-store.js'
 import { activePair } from './model/stored.js'
@@ -283,7 +284,8 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
           outbox: [...result.state.outbox, ...applyIdMapToOps(late, map)],
           ...(result.state.dirty === true ? { dirty: true } : {}),
         })
-        const pending = result.error !== null || result.state.outbox.length > 0 || result.state.dirty === true
+        // An unreachable hub with nothing queued leaves nothing at risk: only unsent answers are "not on the hub".
+        const pending = hubBehind(result.state)
         setSyncPending(pending)
         if (result.error instanceof AppNeedsUpdate) setNeedsUpdate(true)
         if (result.rejected > 0) logger.warn('language-practice', 'the hub refused some changes for good; each was dropped alone, the rest landed', { rejected: String(result.rejected), reasons: result.refused.map((r) => `${r.op.op}: ${r.reason}`).join('; ') })

@@ -8,3 +8,11 @@ export function saveNotice(state: { readonly saveFailed: boolean; readonly syncP
   if (state.saveFailed) return 'phone'
   return state.syncPending ? 'hub' : null
 }
+
+/**
+ * Whether the hub is missing something the phone holds. A failed contact alone says nothing: a cold start with no network and
+ * nothing queued has nothing to send. The queue (or a flag asking for a whole-document compare) is what decides.
+ */
+export function hubBehind(state: { readonly outbox: readonly unknown[]; readonly dirty?: boolean | undefined }): boolean {
+  return state.outbox.length > 0 || state.dirty === true
+}

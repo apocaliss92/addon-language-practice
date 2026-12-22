@@ -12,9 +12,9 @@ export function unitSubtitle(t: Translate, row: ReadyUnitRow): string {
   return `${lessons} · ${parts.join(', ')}`
 }
 
-/** The line under a lesson: done (with its score when it has one), how far it got, or the topic it is about. */
+/** The line under a lesson: done (with its score when it has one), how far it got, or how many exercises it holds. */
 export function lessonSubtitle(t: Translate, row: LessonRow): string {
   if (row.state === 'done') return row.score === null ? t('path.lessonDone') : t('path.lessonScore', { score: percent(row.score) })
   if (row.state === 'in-progress') return t('path.lessonOf', { done: row.done, total: row.total })
-  return t(`topic.${row.lesson.topic}`)
+  return plural(t, 'path.exerciseCount', row.total)
 }

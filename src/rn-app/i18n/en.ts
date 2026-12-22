@@ -175,6 +175,8 @@ export const EN: AppCatalog = {
     'path.lessonDone': 'done',
     'path.lessonScore': 'done · {{score}}',
     'path.lessonOf': '{{done}} of {{total}} exercises',
+    'path.exerciseCount.one': '{{n}} exercise',
+    'path.exerciseCount.other': '{{n}} exercises',
     'path.needsNetwork': 'Needs the network',
     'path.damaged': 'Will not open: damaged file',
     'path.unitNewer': 'Needs a newer app: update to open it',

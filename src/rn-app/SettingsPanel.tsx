@@ -6,6 +6,7 @@ import { reminderTimes } from './model/stored.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { usePractice } from './practice.js'
 import { formatMegabytes, missingOf } from './model/downloads.js'
+import { useExtraLesson } from './extra-lesson.js'
 import { DownloadsScreen } from './path/DownloadsScreen.js'
 import { usePushedScreen } from './pushed-screen.js'
 import { Note } from './ui.js'
@@ -24,7 +25,9 @@ export function SettingsPanel(): React.JSX.Element {
   const { resolved: locale } = useKitLanguage()
   const { ready, progress, update, downloads, unitRefs } = usePractice()
   const [showDownloads, setShowDownloads] = useState(false)
+  const extra = useExtraLesson()
   usePushedScreen(showDownloads, () => setShowDownloads(false))
+  if (extra.screen !== null) return extra.screen
   if (showDownloads && downloads !== null) {
     // The button offers the first level that still has units off the phone.
     const level = unitRefs.find((u) => missingOf(unitRefs.filter((r) => r.entry.level === u.entry.level), downloads.kept).units.length > 0)?.entry.level ?? unitRefs[0]?.entry.level ?? ''
@@ -57,6 +60,7 @@ export function SettingsPanel(): React.JSX.Element {
             />
           ))}
         </Section>
+        {extra.sections}
         {downloads === null ? null : (
           <Section title={t('dl.title')}>
             <Row
