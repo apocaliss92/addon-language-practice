@@ -50,7 +50,7 @@ export interface PlanInput {
 }
 
 /** A stable number for a text (FNV-1a): the order of the not-yet-asked is a sort on it, so it does not move when others leave. */
-function rankOf(seed: string, id: string): number {
+export function rankOf(seed: string, id: string): number {
   let hash = 2166136261
   for (const char of `${seed}|${id}`) hash = Math.imul(hash ^ (char.codePointAt(0) ?? 0), 16777619) >>> 0
   return hash

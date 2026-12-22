@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { EmptyState, useHostBack, useKitNetwork } from '@dominevo/viewer-kit'
-import { LEVELS, type Language, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
-import { lessonScoreOf, setLevel, startRepeat, type LessonRecord } from '../shared/progress.js'
+import { LEVELS, type Language, type Lesson, type Level, type LevelContent, type PlacementTest } from '../shared/content-schema.js'
+import { lessonScoreOf, setLevel, startRepeat, type LessonRecord, type Progress } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
 import { ContentNotice } from './ContentNotice.js'
 import { ExercisePlayer } from './player/ExercisePlayer.js'
@@ -37,20 +37,36 @@ type View_ =
 const LIST: View_ = { kind: 'list' }
 const levelOrder = (a: Level, b: Level): number => LEVELS.indexOf(a) - LEVELS.indexOf(b)
 
+export interface LearnSectionProps {
+  /** Open this lesson at once (Today's "Continue the lesson"): leaving it calls `onLeave` instead of showing the path. */
+  readonly open?: { readonly lessonId: string; readonly onLeave: () => void }
+}
+
+/** The lesson a section opens on, started as the path would start it; the path itself when it is not there. */
+function openingView(modules: readonly LevelContent[], progress: Progress | null, lessonId: string | undefined): View_ {
+  const lesson = lessonId === undefined ? undefined : modules.flatMap((m) => m.units.flatMap((u) => u.lessons)).find((l) => l.id === lessonId)
+  if (lesson === undefined || progress === null) return LIST
+  const record = progress.completed[lesson.id]
+  const start = lessonStart(record, askableIds(record, lesson.exercises, DEVICE_CAPABILITIES))
+  return start.kind === 'repeat' ? LIST : { kind: start.intro ? 'intro' : 'lesson', lesson, record, doneIds: start.doneIds, from: LIST }
+}
+
 /** Lessons: the levels and their units read from the hub, one unit at a time, and the player behind them. */
-export function LearnSection(): React.JSX.Element {
+export function LearnSection({ open }: LearnSectionProps = {}): React.JSX.Element {
   const t = useAppT()
   const practice = usePractice()
   const network = useKitNetwork()
   const { modules, pair, progress, update } = practice
-  const [view, setView] = useState<View_>(LIST)
+  const [view, setView] = useState<View_>(() => openingView(modules, progress, open?.lessonId))
+  // Back to where a view came from; the path of an opened lesson is not shown, the caller gets the screen back instead.
+  const goBack = (origin: View_): void => (origin.kind === 'list' && open !== undefined ? open.onLeave() : setView(origin))
   const [chosen, setChosen] = useState<Level | null>(null)
   const [filter, setFilter] = useState<PathFilter>('all')
   const saving = saveNotice(practice)
   const [placementError, setPlacementError] = useState<string | null>(null)
   // A lesson, the placement test and their result pages are pushed screens: no section bar, and Back returns where they came from.
   const pushed = view.kind !== 'list' && view.kind !== 'unit'
-  usePushedScreen(pushed, () => setView(view.kind === 'lesson' || view.kind === 'lesson-done' || view.kind === 'intro' ? view.from : LIST))
+  usePushedScreen(pushed, () => (view.kind === 'lesson' || view.kind === 'lesson-done' || view.kind === 'intro' ? goBack(view.from) : setView(LIST)))
   useHostBack(() => {
     if (view.kind !== 'unit') return false
     setView(LIST)
@@ -115,7 +131,7 @@ export function LearnSection(): React.JSX.Element {
   }
   if (view.kind === 'intro') {
     const intro = view
-    return <LessonIntro lesson={intro.lesson} saving={saving} done={intro.doneIds.length} onBack={() => setView(intro.from)} onStart={() => setView({ kind: 'lesson', lesson: intro.lesson, record: intro.record, doneIds: intro.doneIds, from: intro.from })} />
+    return <LessonIntro lesson={intro.lesson} saving={saving} done={intro.doneIds.length} onBack={() => goBack(intro.from)} onStart={() => setView({ kind: 'lesson', lesson: intro.lesson, record: intro.record, doneIds: intro.doneIds, from: intro.from })} />
   }
   if (view.kind === 'lesson') {
     const lesson = view.lesson
@@ -128,7 +144,7 @@ export function LearnSection(): React.JSX.Element {
         language={language}
         record={view.record}
         saving={saving}
-        onExit={() => setView(origin)}
+        onExit={() => goBack(origin)}
         onSettled={(settled) => {
           // The outcome of the first attempt is all that is stored, as soon as it is known (a wrong one before it is asked
           // again), and the level follows it: leaving after the last Check has finished the lesson all the same.
@@ -155,8 +171,8 @@ export function LearnSection(): React.JSX.Element {
         recovered={view.recovered}
         next={nextLesson(mine, done.id)}
         saving={saving}
-        onBack={() => setView(origin)}
-        onDone={() => setView(origin)}
+        onBack={() => goBack(origin)}
+        onDone={() => goBack(origin)}
         onNext={(lesson) => startLesson(lesson, origin)}
       />
     )
