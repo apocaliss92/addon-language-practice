@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { IdiomDeckSchema, LevelIndexSchema, UnitFileSchema, type CatalogLevel, type IdiomDeck, type LevelIndex, type UnitFile } from '../../../shared/content-schema.js'
-import { HashCache, contentStateOf, loadIdioms, loadLevel, type LevelFetchers } from '../level-loader.js'
+import { HashCache, contentStateOf, keepEqualLevels, loadIdioms, loadLevel, loadLevelTolerant, type LevelFetchers } from '../level-loader.js'
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../../../content/en-it/a1/${path}`, import.meta.url), 'utf8'))
 const unitA = UnitFileSchema.parse(readJson('meeting-people.json'))
@@ -92,5 +92,60 @@ describe('the three states of the content', () => {
   })
   it('is ready when the pair has levels', () => {
     expect(contentStateOf({ catalog: 'answered', levels: 'loaded' })).toBe('ready')
+  })
+})
+
+describe('one unit file that cannot be read', () => {
+  it('leaves out only that unit, names it, and opens the rest of the level', async () => {
+    const { f } = fetchers()
+    const broken: LevelFetchers = { ...f, unit: async (e, id) => (id === unitB.id ? Promise.reject(new Error('503')) : f.unit(e, id)) }
+    const { content, missing } = await loadLevelTolerant(entry, broken, new HashCache(), new HashCache())
+    expect(content.units.map((u) => u.id)).toEqual([unitA.id])
+    expect(missing).toEqual([unitB.id])
+  })
+
+  it('a retry asks for the missing unit only, and the units already read are the same objects', async () => {
+    const { f, calls } = fetchers()
+    let down = true
+    const flaky: LevelFetchers = { ...f, unit: async (e, id) => (down && id === unitB.id ? Promise.reject(new Error('503')) : f.unit(e, id)) }
+    const indexes = new HashCache<LevelIndex>()
+    const units = new HashCache<UnitFile>()
+    const first = await loadLevelTolerant(entry, flaky, indexes, units)
+    down = false
+    calls.length = 0
+    const second = await loadLevelTolerant(entry, flaky, indexes, units)
+    expect(second.missing).toEqual([])
+    expect(calls).toEqual([`unit ${unitB.id}`])
+    expect(second.content.units[0]).toBe(first.content.units[0])
+  })
+
+  it('the strict form still throws, and a failed index fails the level', async () => {
+    const { f } = fetchers()
+    const broken: LevelFetchers = { ...f, unit: async () => Promise.reject(new Error('503')) }
+    await expect(loadLevel(entry, broken, new HashCache(), new HashCache())).rejects.toThrow(/could not read the units/)
+    const noIndex: LevelFetchers = { ...f, index: async () => Promise.reject(new Error('503')) }
+    await expect(loadLevelTolerant(entry, noIndex, new HashCache(), new HashCache())).rejects.toThrow('503')
+  })
+})
+
+describe('a retry keeps what is on screen', () => {
+  it('a level that did not change stays the same object, so an exercise in progress is not rebuilt', async () => {
+    const { f } = fetchers()
+    const indexes = new HashCache<LevelIndex>()
+    const units = new HashCache<UnitFile>()
+    const before = (await loadLevelTolerant(entry, f, indexes, units)).content
+    const again = (await loadLevelTolerant(entry, f, indexes, units)).content
+    expect(again).not.toBe(before)
+    expect(keepEqualLevels([before], [again])[0]).toBe(before)
+  })
+
+  it('a level whose units grew is replaced', async () => {
+    const { f } = fetchers()
+    const half: LevelFetchers = { ...f, unit: async (e, id) => (id === unitB.id ? Promise.reject(new Error('503')) : f.unit(e, id)) }
+    const indexes = new HashCache<LevelIndex>()
+    const units = new HashCache<UnitFile>()
+    const before = (await loadLevelTolerant(entry, half, indexes, units)).content
+    const whole = (await loadLevelTolerant(entry, f, indexes, units)).content
+    expect(keepEqualLevels([before], [whole])[0]).toBe(whole)
   })
 })

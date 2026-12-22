@@ -26,11 +26,48 @@ export class HashCache<T> {
   }
 }
 
-export async function loadLevel(entry: CatalogLevel, fetch: LevelFetchers, indexes: HashCache<LevelIndex>, units: HashCache<UnitFile>): Promise<LevelContent> {
+export interface LoadedLevel {
+  readonly content: LevelContent
+  /** Units whose file could not be read now; the rest of the level is usable and a retry asks for these only. */
+  readonly missing: readonly string[]
+}
+
+/**
+ * A level from its index and its unit files. One unit file that cannot be read leaves only that unit out
+ * (named in `missing`); the index failing fails the level, because nothing can be listed without it.
+ */
+export async function loadLevelTolerant(entry: CatalogLevel, fetch: LevelFetchers, indexes: HashCache<LevelIndex>, units: HashCache<UnitFile>): Promise<LoadedLevel> {
   const index = await indexes.through(entry.index.hash, () => fetch.index(entry))
   const files: UnitFile[] = []
-  for (const unit of entry.units) files.push(await units.through(unit.hash, () => fetch.unit(entry, unit.id)))
-  return { id: levelIdOf(entry.pair, entry.level), from: entry.from, to: entry.to, level: entry.level, title: index.title, version: index.version, units: files }
+  const missing: string[] = []
+  for (const unit of entry.units) {
+    try {
+      files.push(await units.through(unit.hash, () => fetch.unit(entry, unit.id)))
+    } catch {
+      missing.push(unit.id)
+    }
+  }
+  const content: LevelContent = { id: levelIdOf(entry.pair, entry.level), from: entry.from, to: entry.to, level: entry.level, title: index.title, version: index.version, units: files }
+  return { content, missing }
+}
+
+/** Every unit must be readable (the strict form); a missing one throws. */
+export async function loadLevel(entry: CatalogLevel, fetch: LevelFetchers, indexes: HashCache<LevelIndex>, units: HashCache<UnitFile>): Promise<LevelContent> {
+  const { content, missing } = await loadLevelTolerant(entry, fetch, indexes, units)
+  if (missing.length > 0) throw new Error(`could not read the units ${missing.join(', ')} of ${content.id}`)
+  return content
+}
+
+/**
+ * After a retry the levels already on screen are kept as they are when nothing in them changed, so a screen
+ * holding an exercise in progress is not rebuilt around a new but equal object.
+ */
+export function keepEqualLevels(previous: readonly LevelContent[], next: readonly LevelContent[]): readonly LevelContent[] {
+  return next.map((level) => {
+    const before = previous.find((p) => p.id === level.id)
+    const same = before !== undefined && before.version === level.version && before.units.length === level.units.length && before.units.every((u, i) => u === level.units[i])
+    return same ? before : level
+  })
 }
 
 /** The idiom deck of a level, or null when the level has none (no request is made then). */

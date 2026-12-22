@@ -6,7 +6,7 @@ import type { ProgressOp } from '../shared/progress-ops.js'
 import { AppNeedsUpdate, adoptRemote, applyLocalChange, runSync, type SyncPort, type SyncState } from '../shared/sync.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { useLanguageApi, type LanguageApi } from './api.js'
-import { HashCache, contentStateOf, loadIdioms, loadLevel, type ContentProgress, type ContentState } from './model/level-loader.js'
+import { HashCache, contentStateOf, keepEqualLevels, loadIdioms, loadLevelTolerant, type ContentProgress, type ContentState } from './model/level-loader.js'
 import { PairWriter } from './model/pair-writer.js'
 import { cleanLeftovers, leavePair, loadPair } from './model/phone-store.js'
 import { activePair } from './model/stored.js'
@@ -23,6 +23,8 @@ export interface Practice {
   readonly catalog: Catalog | null
   /** The content of the active pair, read online: still asking, the hub cannot be reached, the hub has nothing for it, or ready. */
   readonly content: ContentState
+  /** Unit files (`<level>/<unit>`) that could not be read now; the rest of the level is open and a retry asks for these only. */
+  readonly missingUnits: readonly string[]
   /** The levels of the active pair (`content === 'ready'`). */
   readonly modules: readonly LevelContent[]
   readonly pair: string | null
@@ -72,6 +74,9 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   const [catalogAsk, setCatalogAsk] = useState<ContentProgress['catalog']>('pending')
   const [levelsAsk, setLevelsAsk] = useState<ContentProgress['levels']>('pending')
   const [modules, setModules] = useState<readonly LevelContent[]>([])
+  /** The pair whose levels are on screen; a retry for the same pair keeps them. */
+  const loadedPair = useRef<string | null>(null)
+  const [missingUnits, setMissingUnits] = useState<readonly string[]>([])
   const [retry, setRetry] = useState(0)
   const [chosen, setChosen] = useState<string | null>(null)
   const [progress, setProgress] = useState<Progress | null>(null)
@@ -134,28 +139,37 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   useEffect(() => {
     if (catalog === null || pair === null) {
       setModules([])
+      loadedPair.current = null
       setLevelsAsk(catalogAsk === 'answered' ? 'none' : 'pending')
       return
     }
     const mine = catalog.levels.filter((l) => l.pair === pair)
     if (mine.length === 0) {
       setModules([])
+      loadedPair.current = null
       setLevelsAsk('none')
       return
     }
     let alive = true
-    setLevelsAsk('pending')
-    Promise.all(mine.map((entry) => loadLevel(entry, api.files, indexes.current, unitFiles.current))).then(
-      (levels) => {
-        if (!alive) return
-        setModules(levels)
-        setLevelsAsk('loaded')
-      },
-      (error: unknown) => {
-        logger.warn('language-practice', 'could not read the levels', { error: messageOf(error) })
-        if (alive) setLevelsAsk('failed')
-      },
-    )
+    // A retry keeps what is on screen: only a first load shows the spinner, so a lesson in progress is not thrown away.
+    if (loadedPair.current !== pair) setLevelsAsk('pending')
+    Promise.allSettled(mine.map((entry) => loadLevelTolerant(entry, api.files, indexes.current, unitFiles.current))).then((settled) => {
+      if (!alive) return
+      const loaded = settled.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
+      const failed = settled.flatMap((r) => (r.status === 'rejected' ? [messageOf(r.reason)] : []))
+      for (const reason of failed) logger.warn('language-practice', 'could not read a level', { error: reason })
+      const absent = loaded.flatMap((l) => l.missing.map((unit) => `${l.content.id}/${unit}`))
+      if (absent.length > 0) logger.warn('language-practice', 'some unit files could not be read; the rest of the level is open', { units: absent.join(',') })
+      setMissingUnits(absent)
+      if (loaded.length === 0) {
+        // Nothing at all could be read: the hub is out of reach. What was loaded before stays usable.
+        if (loadedPair.current !== pair) setLevelsAsk('failed')
+        return
+      }
+      loadedPair.current = pair
+      setModules((prev) => keepEqualLevels(prev, loaded.map((l) => l.content)))
+      setLevelsAsk('loaded')
+    })
     return () => {
       alive = false
     }
@@ -314,8 +328,8 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   const readIdioms = useCallback((entry: CatalogLevel): Promise<IdiomDeck | null> => loadIdioms(entry, api.files, decks.current), [api])
 
   const value = useMemo<Practice>(
-    () => ({ ready, api, catalog, content, modules, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, loadIdioms: readIdioms }),
-    [ready, api, catalog, content, modules, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, readIdioms],
+    () => ({ ready, api, catalog, content, missingUnits, modules, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, loadIdioms: readIdioms }),
+    [ready, api, catalog, content, missingUnits, modules, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, readIdioms],
   )
   return <PracticeContext.Provider value={value}>{children}</PracticeContext.Provider>
 }

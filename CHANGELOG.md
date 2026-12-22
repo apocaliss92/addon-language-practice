@@ -13,6 +13,7 @@
 - Progress is kept on the phone first and on the hub per person, merged when the phone reconnects (best score per lesson, latest review per word, better streak)
 - A daily reminder at a time and on the days you pick, skipped on a day you already practised, sent as a hub notification event (`language-practice/reminder`), once per learner per day across all pairs and in the app's language; extra lessons are limited to 5 an hour
 - An optional extra lesson written by the hub's language model, off with its reason when the hub has none
+- Progress is safer when storage fails: a change the phone cannot save is still sent to the hub and flagged so the next sync compares everything; a repeated lesson keeps the half-done run another device may finish; review minutes add up per device; the queue of unsent changes is bounded and merged; a batch the hub refuses is kept, never counted as sent; one unit file that cannot be read no longer hides the whole level; the hub refuses a learner past any course with a clear reason
 
 ### Changed
 
