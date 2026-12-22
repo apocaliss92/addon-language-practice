@@ -4,6 +4,7 @@
  * opening a level again asks for nothing and a changed file (a new hash) is fetched anew. Nothing here is
  * written to device storage: unit and idiom files are never key-value values.
  */
+import type { UnitGap } from './path.js'
 import { ContentUnreadableError, levelIdOf, type CatalogLevel, type IdiomDeck, type Level, type LevelContent, type LevelIndex, type UnitFile } from '../../shared/content-schema.js'
 
 /** The three requests, each of which throws on a network failure or a refusal. */
@@ -30,6 +31,8 @@ export interface LoadedLevel {
   readonly content: LevelContent
   /** Units whose file could not be read now; the rest of the level is usable and a retry asks for these only. */
   readonly missing: readonly string[]
+  /** The same units with their title, place in the list and why they are out: damaged, or not fetched. */
+  readonly gaps: readonly UnitGap[]
 }
 
 /**
@@ -40,8 +43,9 @@ export async function loadLevelTolerant(entry: CatalogLevel, fetch: LevelFetcher
   const index = await indexes.through(entry.index.hash, () => fetch.index(entry))
   const files: UnitFile[] = []
   const missing: string[] = []
+  const gaps: UnitGap[] = []
   let damaged: ContentUnreadableError | null = null
-  for (const unit of entry.units) {
+  for (const [position, unit] of entry.units.entries()) {
     try {
       files.push(await units.through(unit.hash, () => fetch.unit(entry, unit.id)))
     } catch (error) {
@@ -49,12 +53,13 @@ export async function loadLevelTolerant(entry: CatalogLevel, fetch: LevelFetcher
       // A level written for a newer app is named as such, never half open. One damaged file leaves out only its unit.
       if (error instanceof ContentUnreadableError && error.failure.reason === 'needs-newer-app') throw error
       missing.push(unit.id)
+      gaps.push({ id: unit.id, title: index.units.find((u) => u.id === unit.id)?.title ?? unit.id, position, reason: error instanceof ContentUnreadableError ? 'damaged' : 'unreachable' })
     }
   }
   // Nothing readable and at least one file damaged: the level itself is unreadable, not empty.
   if (files.length === 0 && damaged !== null) throw damaged
   const content: LevelContent = { id: levelIdOf(entry.pair, entry.level), from: entry.from, to: entry.to, level: entry.level, title: index.title, version: index.version, units: files }
-  return { content, missing }
+  return { content, missing, gaps }
 }
 
 /** Every unit must be readable (the strict form); a missing one throws. */

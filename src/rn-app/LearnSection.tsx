@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Text, View } from 'react-native'
-import { EmptyState, KitScreenScroll, MenuRow, ScreenToolbar, SelectRow, Section, StatTile, useKitTheme } from '@dominevo/viewer-kit'
-import { LEVELS, type Language, type Lesson, type LevelContent, type Level, type PlacementTest } from '../shared/content-schema.js'
-import { addWords, currentStreak, dueCount, exercisesDone, lessonFinished, lessonScoreOf, markExercise, runComplete, setLevel, startRepeat, unitDone } from '../shared/progress.js'
+import { EmptyState, useHostBack, useKitNetwork } from '@dominevo/viewer-kit'
+import { LEVELS, type Language, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
+import { addWords, lessonScoreOf, markExercise, runComplete, setLevel, startRepeat } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
 import { ContentNotice } from './ContentNotice.js'
 import { ExercisePlayer } from './ExercisePlayer.js'
@@ -10,53 +9,66 @@ import { cardsMetIn } from './model/review-words.js'
 import { recogniseCard } from '../shared/id-maps.js'
 import { levelAfterProgress } from './model/level-flow.js'
 import { percent } from './model/format.js'
+import { continueTarget, levelPercent, unitRows, type ReadyUnitRow, type UnitRow } from './model/path.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { usePractice } from './practice.js'
-import { pairLabel } from './pair-label.js'
 import { usePushedScreen } from './pushed-screen.js'
-import { ActionButton, LevelBadge, Note } from './ui.js'
+import type { LevelTab } from './path/LevelPicker.js'
+import { PathScreen, type PathBody, type PathFilter } from './path/PathScreen.js'
+import { UnitScreen } from './path/UnitScreen.js'
+import { plural } from './plural.js'
 import { useAppT } from './use-t.js'
 
 type View_ =
   | { readonly kind: 'list' }
-  | { readonly kind: 'lesson'; readonly lesson: Lesson; readonly doneIds: readonly string[] }
-  | { readonly kind: 'lesson-done'; readonly lesson: Lesson }
+  | { readonly kind: 'unit'; readonly level: Level; readonly unitId: string }
+  | { readonly kind: 'lesson'; readonly lesson: Lesson; readonly doneIds: readonly string[]; readonly from: View_ }
+  | { readonly kind: 'lesson-done'; readonly lesson: Lesson; readonly from: View_ }
   | { readonly kind: 'placement'; readonly test: PlacementTest }
   | { readonly kind: 'placement-done'; readonly level: Level }
 
-const levelIndex = (level: Level): number => LEVELS.indexOf(level)
-const byLevel = (a: LevelContent, b: LevelContent): number => levelIndex(a.level) - levelIndex(b.level)
+const LIST: View_ = { kind: 'list' }
+const levelOrder = (a: Level, b: Level): number => LEVELS.indexOf(a) - LEVELS.indexOf(b)
 
-/** Learn: the level, the streak and what is due, then the units and lessons of the levels read from the hub. */
+/** Lessons: the levels and their units read from the hub, one unit at a time, and the player behind them. */
 export function LearnSection(): React.JSX.Element {
   const t = useAppT()
-  const { colors, spacing } = useKitTheme()
   const practice = usePractice()
-  const { modules, pair, pairs, progress, update } = practice
-  const [view, setView] = useState<View_>({ kind: 'list' })
+  const network = useKitNetwork()
+  const { modules, pair, progress, update } = practice
+  const [view, setView] = useState<View_>(LIST)
+  const [chosen, setChosen] = useState<Level | null>(null)
+  const [filter, setFilter] = useState<PathFilter>('all')
   const [placementError, setPlacementError] = useState<string | null>(null)
-  // A lesson, the placement test and their result pages are pushed screens: no section bar, and Back returns to the list.
-  usePushedScreen(view.kind !== 'list', () => setView({ kind: 'list' }))
+  // A lesson, the placement test and their result pages are pushed screens: no section bar, and Back returns where they came from.
+  const pushed = view.kind !== 'list' && view.kind !== 'unit'
+  usePushedScreen(pushed, () => setView(view.kind === 'lesson' || view.kind === 'lesson-done' ? view.from : LIST))
+  useHostBack(() => {
+    if (view.kind !== 'unit') return false
+    setView(LIST)
+    return true
+  })
 
-  if (!practice.ready) return <EmptyState icon="book" title={t('common.loading')} />
+  if (!practice.ready) return <EmptyState icon="book-open" title={t('common.loading')} />
   if (practice.needsUpdate && progress === null) return <EmptyState icon="download" title={t('learn.updateTitle')} body={t('learn.updateBody')} />
   if (practice.content !== 'ready') return <ContentNotice icon="book" />
-  if (modules.length === 0 || pair === null || progress === null) return <EmptyState icon="book" title={t('content.loadingTitle')} body={t('content.loadingBody')} />
-  const mine = modules.filter((m) => `${m.from}-${m.to}` === pair).toSorted(byLevel)
-  const level: Level = progress.level ?? 'A1'
+  if (modules.length === 0 || pair === null || progress === null) return <EmptyState icon="book-open" title={t('content.loadingTitle')} body={t('content.loadingBody')} />
+  const mine = modules.filter((m) => `${m.from}-${m.to}` === pair).toSorted((a, b) => levelOrder(a.level, b.level))
   const available = mine.map((m) => m.level)
   const language: Language = mine[0]?.to ?? 'en'
+  const listed = (practice.catalog?.levels ?? []).filter((l) => l.pair === pair).toSorted((a, b) => levelOrder(a.level, b.level))
+  const selected: Level = chosen ?? progress.level ?? available[0] ?? 'A1'
 
   /** A finished lesson starts again from the first exercise; one left part-way resumes at the next. */
-  const startLesson = (lesson: Lesson): void => {
+  const startLesson = (lesson: Lesson, from: View_): void => {
     const ids = lesson.exercises.map((e) => e.id)
     const record = progress.completed[lesson.id]
     if (runComplete(record, ids)) {
       update((p, now) => startRepeat(p, lesson.id, ids, now))
-      setView({ kind: 'lesson', lesson, doneIds: [] })
+      setView({ kind: 'lesson', lesson, doneIds: [], from })
       return
     }
-    setView({ kind: 'lesson', lesson, doneIds: ids.filter((id) => record?.outcomes[id] !== undefined) })
+    setView({ kind: 'lesson', lesson, doneIds: ids.filter((id) => record?.outcomes[id] !== undefined), from })
   }
 
   const startPlacement = (): void => {
@@ -74,7 +86,7 @@ export function LearnSection(): React.JSX.Element {
         exercises={view.test.items.map((item) => item.exercise)}
         silent
         language={language}
-        onExit={() => setView({ kind: 'list' })}
+        onExit={() => setView(LIST)}
         onFinish={(summary) => {
           // A skipped or ungraded exercise says nothing about the level: only right and wrong are placed on.
           const placed = placeLevel(
@@ -85,16 +97,18 @@ export function LearnSection(): React.JSX.Element {
             available,
           )
           update((p, now) => setLevel(p, placed, now))
+          setChosen(placed)
           setView({ kind: 'placement-done', level: placed })
         }}
       />
     )
   }
   if (view.kind === 'placement-done') {
-    return <EmptyState icon="check" title={t('learn.placedTitle', { level: view.level })} body={t('learn.placedBody')} action={{ label: t('common.continue'), onPress: () => setView({ kind: 'list' }) }} />
+    return <EmptyState icon="check" title={t('learn.placedTitle', { level: view.level })} body={t('learn.placedBody')} action={{ label: t('common.continue'), onPress: () => setView(LIST) }} />
   }
   if (view.kind === 'lesson') {
     const lesson = view.lesson
+    const origin = view.from
     return (
       <ExercisePlayer
         key={lesson.id}
@@ -102,7 +116,7 @@ export function LearnSection(): React.JSX.Element {
         exercises={lesson.exercises}
         language={language}
         doneIds={view.doneIds}
-        onExit={() => setView({ kind: 'list' })}
+        onExit={() => setView(origin)}
         onSettled={(settled) => {
           // The outcome of the first attempt is all that is stored; a skipped exercise feeds nothing, and
           // only an exercise actually done brings its words to the review.
@@ -113,105 +127,75 @@ export function LearnSection(): React.JSX.Element {
         }}
         onFinish={() => {
           update((p, now) => setLevel(p, levelAfterProgress(p, mine, p.level ?? 'A1'), now))
-          setView({ kind: 'lesson-done', lesson })
+          setView({ kind: 'lesson-done', lesson, from: origin })
         }}
       />
     )
   }
-  const words = (lesson: Lesson): number => lesson.items.filter((item) => progress.cards[recogniseCard(item.id)] !== undefined).length
-  // The score is computed from the whole lesson, so a lesson done in two sittings is scored on all of it; nothing graded has none.
-  const lessonResult = (lesson: Lesson): string => {
-    const score = lessonScoreOf(progress, lesson.id, lesson.exercises.map((e) => e.id))
-    return score === null ? t('learn.lessonNoScore', { words: words(lesson) }) : t('learn.lessonScore', { score: percent(score), words: words(lesson) })
-  }
   if (view.kind === 'lesson-done') {
-    return (
-      <EmptyState
-        icon="check"
-        title={t('learn.lessonDone', { title: view.lesson.title })}
-        body={lessonResult(view.lesson)}
-        action={{ label: t('common.continue'), onPress: () => setView({ kind: 'list' }) }}
-      />
-    )
+    const done = view.lesson
+    const origin = view.from
+    const words = done.items.filter((item) => progress.cards[recogniseCard(item.id)] !== undefined).length
+    // The score is computed from the whole lesson, so a lesson done in two sittings is scored on all of it; nothing graded has none.
+    const score = lessonScoreOf(progress, done.id, done.exercises.map((e) => e.id))
+    const body = score === null ? t('learn.lessonNoScore', { words }) : t('learn.lessonScore', { score: percent(score), words })
+    return <EmptyState icon="check" title={t('learn.lessonDone', { title: done.title })} body={body} action={{ label: t('common.continue'), onPress: () => setView(origin) }} />
   }
+
+  const rowsOf = (level: Level): readonly UnitRow[] | null => {
+    const module = mine.find((m) => m.level === level)
+    return module === undefined ? null : unitRows(module, practice.gapsByLevel[module.id] ?? [], progress)
+  }
+
+  if (view.kind === 'unit') {
+    const rows = rowsOf(view.level) ?? []
+    const row = rows.find((r): r is ReadyUnitRow => r.kind === 'ready' && r.unit.id === view.unitId)
+    if (row === undefined) return <EmptyState icon="book-open" title={t('content.loadingTitle')} body={t('content.loadingBody')} action={{ label: t('path.back'), onPress: () => setView(LIST) }} />
+    return <UnitScreen level={view.level} unitCount={rows.length} row={row} onBack={() => setView(LIST)} onOpenLesson={(lesson) => startLesson(lesson.lesson, view)} />
+  }
+
+  const offline = network?.kind === 'offline'
+  const tabs: readonly LevelTab[] = listed.map((entry): LevelTab => {
+    const module = mine.find((m) => m.level === entry.level)
+    const unreadable = practice.unreadableLevels.find((u) => u.level === entry.level)
+    if (unreadable !== undefined) return { level: entry.level, caption: t(unreadable.reason === 'needs-newer-app' ? 'path.tabNewer' : 'path.tabBroken'), fraction: null }
+    if (module === undefined) return { level: entry.level, caption: t('path.tabNone'), fraction: null }
+    const here = (practice.gapsByLevel[module.id] ?? []).length
+    // Offline, or with units left out, the picker says how many units are here; otherwise how far the level is.
+    if (offline || here > 0) return { level: entry.level, caption: module.units.length === 0 ? t('path.tabNone') : plural(t, 'path.tabUnits', module.units.length), fraction: null }
+    const share = levelPercent(module, entry.units.reduce((sum, u) => sum + u.exercises, 0), progress)
+    return { level: entry.level, caption: `${share}%`, fraction: share / 100 }
+  })
+
+  const selectedModule = mine.find((m) => m.level === selected)
+  const unreadable = practice.unreadableLevels.find((u) => u.level === selected)
+  const rows = rowsOf(selected)
+  const body: PathBody =
+    rows !== null && selectedModule !== undefined
+      ? { kind: 'units', rows, target: continueTarget(rows), lessonTotal: listedLessons(selectedModule.units.reduce((sum, u) => sum + u.lessons.length, 0), listed.find((l) => l.level === selected)?.units.reduce((sum, u) => sum + u.lessons, 0)) }
+      : unreadable !== undefined
+        ? { kind: 'message', title: t(unreadable.reason === 'needs-newer-app' ? 'content.newerTitle' : 'content.unreadableTitle'), body: t(unreadable.reason === 'needs-newer-app' ? 'path.levelNewerBody' : 'path.levelBrokenBody', { level: selected }) }
+        : { kind: 'message', title: t('content.loadingTitle'), body: t('path.levelNotLoaded', { level: selected }) }
 
   return (
-    <View style={{ flex: 1 }}>
-      <ScreenToolbar title={t('learn.title')} />
-      <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
-        {pairs.length > 1 ? (
-          <Section>
-            <SelectRow label={t('learn.language')} options={pairs.map((p) => ({ value: p, label: pairLabel(p, t) }))} value={pair} onChange={practice.choosePair} last />
-          </Section>
-        ) : null}
-
-        {practice.needsUpdate ? <Note>{t('learn.updateBody')}</Note> : null}
-        {practice.unreadableLevels.length > 0 ? <Note>{t('content.levelsHidden', { levels: practice.unreadableLevels.map((u) => u.level).join(', ') })}</Note> : null}
-
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xl }}>
-          {progress.level === null ? null : <LevelBadge label={progress.level} />}
-          <View style={{ flex: 1 }}>
-            <Text style={{ color: colors.foreground, fontWeight: '600' }}>{pairLabel(pair, t)}</Text>
-            <Note>{progress.level === null ? t('learn.noLevel') : t('learn.levelLine', { level: progress.level })}</Note>
-          </View>
-        </View>
-
-        <View style={{ flexDirection: 'row', gap: spacing.lg }}>
-          <View style={{ flex: 1 }}>
-            <StatTile label={t('learn.streak')} value={currentStreak(progress, new Date(), deviceTimeZone())} unit={t('learn.days')} icon="flame" />
-          </View>
-          <View style={{ flex: 1 }}>
-            <StatTile label={t('learn.due')} value={dueCount(progress, new Date())} unit={t('learn.words')} icon="layers" />
-          </View>
-        </View>
-
-        {progress.level === null ? (
-          <View style={{ gap: spacing.md }}>
-            <ActionButton label={t('learn.takePlacement')} onPress={startPlacement} />
-            <ActionButton label={t('learn.startA1')} tone="neutral" onPress={() => update((p, now) => setLevel(p, available[0] ?? 'A1', now))} />
-            {placementError === null ? null : <Note>{placementError}</Note>}
-          </View>
-        ) : (
-          <ActionButton label={t('learn.retakePlacement')} tone="neutral" onPress={startPlacement} />
-        )}
-
-        {mine.map((module) =>
-          module.units.map((unit) => {
-            const locked = levelIndex(module.level) > levelIndex(level)
-            return (
-              <Section key={unit.id} title={`${module.level} · ${unit.title}`} titleValue={unitDone(unit, progress) ? t('learn.unitDone') : undefined}>
-                {unit.lessons.map((lesson) => {
-                  const ids = lesson.exercises.map((e) => e.id)
-                  const finished = lessonFinished(progress, lesson.id, ids)
-                  const done = exercisesDone(progress, lesson.id, ids)
-                  const score = lessonScoreOf(progress, lesson.id, ids)
-                  // A lesson left half-way shows how far it got, not a check or 0%.
-                  const trailing = locked
-                    ? t('learn.locked', { level: module.level })
-                    : done > 0 && done < ids.length
-                      ? t('learn.lessonProgress', { n: done, total: ids.length })
-                      : !finished
-                        ? t(`topic.${lesson.topic}`)
-                        : score === null
-                          ? t('learn.noScore')
-                          : percent(score)
-                  return (
-                    <MenuRow
-                      key={lesson.id}
-                      label={lesson.title}
-                      icon={locked ? 'lock' : finished ? 'check' : 'book'}
-                      disabled={locked}
-                      onPress={() => startLesson(lesson)}
-                      trailing={<Text style={{ color: colors.foregroundMuted }}>{trailing}</Text>}
-                      testID={`lesson-${lesson.id}`}
-                    />
-                  )
-                })}
-              </Section>
-            )
-          }),
-        )}
-      </KitScreenScroll>
-    </View>
+    <PathScreen
+      title={t('app.sections.lessons')}
+      offline={offline}
+      tabs={tabs}
+      selected={selected}
+      onSelect={(level) => {
+        setChosen(level)
+        setFilter('all')
+      }}
+      body={body}
+      filter={filter}
+      onFilter={setFilter}
+      onOpenUnit={(row) => setView({ kind: 'unit', level: selected, unitId: row.unit.id })}
+      onStart={(target) => startLesson(target.lesson.lesson, LIST)}
+      placement={{ label: t('path.placementRow'), note: placementError ?? (progress.level === null ? t('learn.noLevel') : null), onPress: startPlacement }}
+    />
   )
 }
+
+/** The lesson count the hub lists for the level, or what was read when the hub's count is not at hand. */
+const listedLessons = (read: number, listed: number | undefined): number => Math.max(read, listed ?? 0)

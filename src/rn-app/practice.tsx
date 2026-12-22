@@ -8,6 +8,7 @@ import { AppNeedsUpdate, adoptRemote, applyLocalChange, runSync, withCurrentIds,
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { useLanguageApi, type LanguageApi } from './api.js'
 import { HashCache, catalogAskOf, contentStateOf, keepEqualLevels, loadIdioms, loadLevelsTolerant, type ContentProgress, type ContentState, type UnreadableLevel } from './model/level-loader.js'
+import type { UnitGap } from './model/path.js'
 import { PairWriter } from './model/pair-writer.js'
 import { cleanLeftovers, leavePair, loadPair } from './model/phone-store.js'
 import { activePair } from './model/stored.js'
@@ -26,6 +27,8 @@ export interface Practice {
   readonly content: ContentState
   /** Unit files (`<level>/<unit>`) that could not be read now; the rest of the level is open and a retry asks for these only. */
   readonly missingUnits: readonly string[]
+  /** The units left out, by level id (`<pair>-<level>`), with their place in the level's list and why: damaged, or not fetched. */
+  readonly gapsByLevel: Readonly<Record<string, readonly UnitGap[]>>
   /** The levels of the active pair (`content === 'ready'`). */
   readonly modules: readonly LevelContent[]
   /** Levels of the active pair the hub lists but this app cannot read; shown, never silently missing. */
@@ -80,6 +83,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   /** The pair whose levels are on screen; a retry for the same pair keeps them. */
   const loadedPair = useRef<string | null>(null)
   const [missingUnits, setMissingUnits] = useState<readonly string[]>([])
+  const [gapsByLevel, setGapsByLevel] = useState<Readonly<Record<string, readonly UnitGap[]>>>({})
   const [unreadableLevels, setUnreadableLevels] = useState<readonly UnreadableLevel[]>([])
   const [retry, setRetry] = useState(0)
   const [chosen, setChosen] = useState<string | null>(null)
@@ -167,6 +171,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
       const absent = loaded.flatMap((l) => l.missing.map((unit) => `${l.content.id}/${unit}`))
       if (absent.length > 0) logger.warn('language-practice', 'some unit files could not be read; the rest of the level is open', { units: absent.join(',') })
       setMissingUnits(absent)
+      setGapsByLevel(Object.fromEntries(loaded.filter((l) => l.gaps.length > 0).map((l) => [l.content.id, l.gaps])))
       setUnreadableLevels(unreadable)
       if (loaded.length === 0) {
         if (unreadable.length > 0 && failed.length === 0) {
@@ -356,8 +361,8 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   const readIdioms = useCallback((entry: CatalogLevel): Promise<IdiomDeck | null> => loadIdioms(entry, api.files, decks.current), [api])
 
   const value = useMemo<Practice>(
-    () => ({ ready, api, catalog, content, missingUnits, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, loadIdioms: readIdioms }),
-    [ready, api, catalog, content, missingUnits, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, readIdioms],
+    () => ({ ready, api, catalog, content, missingUnits, gapsByLevel, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, loadIdioms: readIdioms }),
+    [ready, api, catalog, content, missingUnits, gapsByLevel, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, readIdioms],
   )
   return <PracticeContext.Provider value={value}>{children}</PracticeContext.Provider>
 }

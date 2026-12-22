@@ -96,6 +96,21 @@ describe('the three states of the content', () => {
 })
 
 describe('one unit file that cannot be read', () => {
+  it('names a damaged unit and where it sits in the list', async () => {
+    const { f } = fetchers()
+    const damaged = new ContentUnreadableError({ ok: false, reason: 'unreadable', message: 'x' })
+    const broken: LevelFetchers = { ...f, unit: async (e, id) => (id === unitA.id ? Promise.reject(damaged) : f.unit(e, id)) }
+    const { gaps } = await loadLevelTolerant(entry, broken, new HashCache(), new HashCache())
+    expect(gaps).toEqual([{ id: unitA.id, title: unitA.title, position: 0, reason: 'damaged' }])
+  })
+
+  it('names a unit that could not be fetched as unreachable, not damaged', async () => {
+    const { f } = fetchers()
+    const down: LevelFetchers = { ...f, unit: async (e, id) => (id === unitB.id ? Promise.reject(new Error('503')) : f.unit(e, id)) }
+    const { gaps } = await loadLevelTolerant(entry, down, new HashCache(), new HashCache())
+    expect(gaps).toEqual([{ id: unitB.id, title: unitB.title, position: 1, reason: 'unreachable' }])
+  })
+
   it('leaves out only that unit, names it, and opens the rest of the level', async () => {
     const { f } = fetchers()
     const broken: LevelFetchers = { ...f, unit: async (e, id) => (id === unitB.id ? Promise.reject(new Error('503')) : f.unit(e, id)) }
