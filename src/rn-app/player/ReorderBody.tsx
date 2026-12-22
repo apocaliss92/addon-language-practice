@@ -15,7 +15,7 @@ export function ReorderBody({ words, built, locked, onChange }: ReorderBodyProps
   const { colors, spacing } = useTheme()
   return (
     <View style={{ gap: spacing.xl }}>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, minHeight: 56, borderBottomWidth: 1, borderBottomColor: colors.border, paddingBottom: spacing.md }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, minHeight: spacing['3xl'] + spacing['2xl'], borderBottomWidth: 1, borderBottomColor: colors.border, paddingBottom: spacing.md }}>
         {built.map((wordIndex, slot) => (
           <WordChip key={`${slot}-${wordIndex}`} label={words[wordIndex] ?? ''} disabled={locked} onPress={() => onChange(built.filter((_, s) => s !== slot))} />
         ))}

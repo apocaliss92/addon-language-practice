@@ -1,6 +1,6 @@
 import { Pressable, Text, View } from 'react-native'
 import { Icon } from '@dominevo/viewer-kit'
-import { pairNumber, rightPairNumber, tapLeft, tapRight, type MatchState } from '../model/match.js'
+import { isStacked, pairNumber, rightPairNumber, tapLeft, tapRight, type MatchState } from '../model/match.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
 
@@ -35,14 +35,14 @@ function Cell({ label, number, waiting, verdict, locked, onPress }: CellProps): 
       accessibilityState={{ selected: waiting, disabled: locked }}
       disabled={locked}
       onPress={onPress}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 56, padding: spacing.md, borderRadius: radius.xl, borderWidth: number !== null || waiting || verdict !== null ? 2 : 1, borderColor: tone, backgroundColor: colors.surface }}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: spacing['3xl'] + spacing['2xl'], padding: spacing.md, borderRadius: radius.xl, borderWidth: number !== null || waiting || verdict !== null ? 2 : 1, borderColor: tone, backgroundColor: colors.surface }}
     >
       {number === null ? null : (
         <View style={{ minWidth: typography.size.xl + spacing.md, alignItems: 'center', borderRadius: radius.pill, backgroundColor: colors.surfaceHover }}>
           <Text style={{ color: colors.foreground, fontSize: typography.size.md, fontWeight: typography.weight.bold }}>{number}</Text>
         </View>
       )}
-      <Text style={{ flexShrink: 1, flexGrow: 1, color: colors.foreground, fontSize: typography.size.md }}>{label}</Text>
+      <Text style={{ flexShrink: 1, flexGrow: 1, minWidth: 0, color: colors.foreground, fontSize: typography.size.md }}>{label}</Text>
       {verdict === 'right' ? <Icon name="check" size={typography.size.lg} color={colors.success} /> : null}
       {verdict === 'wrong' ? <Icon name="x" size={typography.size.lg} color={colors.danger} /> : null}
     </Pressable>
@@ -52,15 +52,17 @@ function Cell({ label, number, waiting, verdict, locked, onPress }: CellProps): 
 /** Two columns: the learned-language words in their order, the meanings shuffled; a pair carries the same number on both sides. */
 export function MatchBody({ pairs, state, rightOrder, checked, onChange }: MatchBodyProps): React.JSX.Element {
   const { spacing } = useTheme()
+  // A word too long for a half-width column puts the meanings under the words: nothing is ever cut.
+  const stacked = isStacked(pairs)
   const verdictOf = (left: number): 'right' | 'wrong' | null => (checked ? (state.pairs[left] === left ? 'right' : 'wrong') : null)
   return (
-    <View style={{ flexDirection: 'row', gap: spacing.lg }}>
-      <View style={{ flex: 1, gap: spacing.lg }}>
+    <View style={{ flexDirection: stacked ? 'column' : 'row', gap: stacked ? spacing['2xl'] : spacing.lg }}>
+      <View style={stacked ? { gap: spacing.lg } : { flex: 1, gap: spacing.lg }}>
         {pairs.map((pair, left) => (
           <Cell key={pair.left} label={pair.left} number={pairNumber(state, left)} waiting={state.pending === left} verdict={verdictOf(left)} locked={checked} onPress={() => onChange(tapLeft(state, left))} />
         ))}
       </View>
-      <View style={{ flex: 1, gap: spacing.lg }}>
+      <View style={stacked ? { gap: spacing.lg } : { flex: 1, gap: spacing.lg }}>
         {rightOrder.map((right) => {
           const owner = state.pairs.indexOf(right)
           return <Cell key={pairs[right]?.right} label={pairs[right]?.right ?? ''} number={rightPairNumber(state, right)} waiting={false} verdict={owner < 0 ? null : verdictOf(owner)} locked={checked} onPress={() => onChange(tapRight(state, right))} />

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Text, View } from 'react-native'
 import { Button, KitScreenScroll } from '@dominevo/viewer-kit'
 import type { Exercise, Language } from '../../shared/content-schema.js'
@@ -8,6 +8,7 @@ import { answerOf, emptyDraft, type Draft } from '../model/draft.js'
 import { feedbackOf, type Feedback } from '../model/feedback.js'
 import { optionsOf, rightIndexOf } from '../model/grade.js'
 import { groupOf, recordResult, type Session, type SkillGroup, type Step } from '../model/session.js'
+import { once } from '../model/settle-step.js'
 import type { SaveNotice } from '../model/save-notice.js'
 import { SaveNoticeLine } from '../path/SaveNoticeLine.js'
 import { Notice } from '../path/Notice.js'
@@ -31,7 +32,10 @@ export interface ExerciseStageProps {
   readonly seed: string
   readonly silent: boolean
   readonly saving: SaveNotice | null
-  readonly onSettle: (step: Step) => void
+  /** Store what the step settled; called as soon as the answer is checked. */
+  readonly onStore: (step: Step) => void
+  /** Move on: the next exercise, or the end. */
+  readonly onAdvance: (step: Step) => void
   readonly onSkip: (group: SkillGroup) => void
 }
 
@@ -42,7 +46,7 @@ interface Checked {
 }
 
 /** One exercise: its answer area, the Check button, the panel after it, and the skip when the exercise is one a learner may skip. Keyed by exercise and attempt, so the draft starts empty each time. */
-export function ExerciseStage({ exercise, session, language, seed, silent, saving, onSettle, onSkip }: ExerciseStageProps): React.JSX.Element {
+export function ExerciseStage({ exercise, session, language, seed, silent, saving, onStore, onAdvance, onSkip }: ExerciseStageProps): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(exercise))
@@ -58,9 +62,18 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
     if (answer === null || locked) return
     const graded = checkAnswer(exercise, answer, language)
     const step = recordResult(session, graded.grade)
-    if (silent) onSettle(step)
-    else setChecked({ feedback: feedbackOf(graded, exercise, step.settled.length === 0), step })
+    if (silent) {
+      onStore(step)
+      onAdvance(step)
+      return
+    }
+    setChecked({ feedback: feedbackOf(graded, exercise, step.settled.length === 0, (gender) => t(`gender.${gender}`)), step })
+    onStore(step)
   }
+  // Continue acts once: a second tap before the next exercise replaces this one does nothing.
+  const latest = useRef(onAdvance)
+  latest.current = onAdvance
+  const advance = useMemo(() => once((step: Step) => latest.current(step)), [])
 
   const waiting = exercise.type === 'match' && draft.match.pending !== null ? exercise.pairs[draft.match.pending]?.left : undefined
   const checkLabel = waiting === undefined ? t('player.check') : t('player.matchTapMeaning', { word: waiting })
@@ -101,7 +114,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
         {checked === null ? (
           <Button label={checkLabel} size="lg" disabled={answer === null} onPress={check} testID="check" />
         ) : (
-          <Button label={t('player.continue')} size="lg" kind={checked.feedback.tone === 'good' ? 'primary' : 'secondary'} onPress={() => onSettle(checked.step)} testID="continue" />
+          <Button label={t('player.continue')} size="lg" kind={checked.feedback.tone === 'good' ? 'primary' : 'secondary'} onPress={() => advance(checked.step)} testID="continue" />
         )}
         {group !== null && checked === null ? <Button label={t(`player.skip.${group}`)} kind="secondary" onPress={() => onSkip(group)} testID={`skip-${group}`} /> : null}
       </View>

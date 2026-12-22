@@ -33,7 +33,7 @@ export function TextBody({ value, locked, tall, onChange, onSubmit }: TextBodyPr
         color: colors.foreground,
         fontSize: typography.size.xl,
         padding: spacing.lg,
-        minHeight: tall ? 110 : 56,
+        minHeight: tall ? spacing['3xl'] * 3 : spacing['3xl'] + spacing['2xl'],
         textAlignVertical: tall ? 'top' : 'center',
         borderWidth: 1,
         borderColor: colors.primary,

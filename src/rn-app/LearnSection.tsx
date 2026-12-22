@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { EmptyState, useHostBack, useKitNetwork } from '@dominevo/viewer-kit'
 import { LEVELS, type Language, type Lesson, type Level, type PlacementTest } from '../shared/content-schema.js'
-import { addWords, lessonScoreOf, markExercise, setLevel, startRepeat } from '../shared/progress.js'
+import { addWords, lessonScoreOf, markExercise, setLevel, startRepeat, type LessonRecord } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'
 import { ContentNotice } from './ContentNotice.js'
 import { ExercisePlayer } from './player/ExercisePlayer.js'
 import { saveNotice } from './model/save-notice.js'
 import { DEVICE_CAPABILITIES } from './capabilities.js'
 import { lessonResult, nextLesson } from './model/lesson-result.js'
-import { isShown } from './model/shown.js'
+import { askableIds, shownIds } from './model/lesson-ids.js'
 import { LessonResult } from './player/LessonResult.js'
 import { lessonStart } from './model/lesson-start.js'
 import { cardsMetIn } from './model/review-words.js'
@@ -29,9 +29,9 @@ import { useAppT } from './use-t.js'
 type View_ =
   | { readonly kind: 'list' }
   | { readonly kind: 'unit'; readonly level: Level; readonly unitId: string }
-  | { readonly kind: 'intro'; readonly lesson: Lesson; readonly doneIds: readonly string[]; readonly from: View_ }
-  | { readonly kind: 'lesson'; readonly lesson: Lesson; readonly doneIds: readonly string[]; readonly from: View_ }
-  | { readonly kind: 'lesson-done'; readonly lesson: Lesson; readonly from: View_ }
+  | { readonly kind: 'intro'; readonly lesson: Lesson; readonly record: LessonRecord | undefined; readonly doneIds: readonly string[]; readonly from: View_ }
+  | { readonly kind: 'lesson'; readonly lesson: Lesson; readonly record: LessonRecord | undefined; readonly doneIds: readonly string[]; readonly from: View_ }
+  | { readonly kind: 'lesson-done'; readonly lesson: Lesson; /** Mistakes of this sitting answered right on a later ask. */ readonly recovered: number; readonly from: View_ }
   | { readonly kind: 'placement'; readonly test: PlacementTest }
   | { readonly kind: 'placement-done'; readonly level: Level }
 
@@ -70,11 +70,13 @@ export function LearnSection(): React.JSX.Element {
 
   /** A lesson not begun opens at its intro; one left part-way resumes at the next exercise; a finished one starts a new run from the intro. */
   const startLesson = (lesson: Lesson, from: View_): void => {
-    const ids = lesson.exercises.map((e) => e.id)
-    const start = lessonStart(progress.completed[lesson.id], ids)
+    const record = progress.completed[lesson.id]
+    // Counted over what this device shows: an exercise it cannot do is neither done nor left.
+    const ids = askableIds(record, lesson.exercises, DEVICE_CAPABILITIES)
+    const start = lessonStart(record, ids)
     practice.keepUnitOf(lesson.id)
     if (start.kind === 'repeat') update((p, now) => startRepeat(p, lesson.id, ids, now))
-    setView({ kind: start.intro ? 'intro' : 'lesson', lesson, doneIds: start.doneIds, from })
+    setView({ kind: start.intro ? 'intro' : 'lesson', lesson, record: start.kind === 'repeat' ? undefined : record, doneIds: start.doneIds, from })
   }
 
   const startPlacement = (): void => {
@@ -114,7 +116,7 @@ export function LearnSection(): React.JSX.Element {
   }
   if (view.kind === 'intro') {
     const intro = view
-    return <LessonIntro lesson={intro.lesson} saving={saving} done={intro.doneIds.length} onBack={() => setView(intro.from)} onStart={() => setView({ kind: 'lesson', lesson: intro.lesson, doneIds: intro.doneIds, from: intro.from })} />
+    return <LessonIntro lesson={intro.lesson} saving={saving} done={intro.doneIds.length} onBack={() => setView(intro.from)} onStart={() => setView({ kind: 'lesson', lesson: intro.lesson, record: intro.record, doneIds: intro.doneIds, from: intro.from })} />
   }
   if (view.kind === 'lesson') {
     const lesson = view.lesson
@@ -125,20 +127,21 @@ export function LearnSection(): React.JSX.Element {
         title={lesson.title}
         exercises={lesson.exercises}
         language={language}
-        doneIds={view.doneIds}
+        record={view.record}
         saving={saving}
         onExit={() => setView(origin)}
         onSettled={(settled) => {
-          // The outcome of the first attempt is all that is stored; a skipped exercise feeds nothing, and
-          // only an exercise actually done brings its words to the review.
+          // The outcome of the first attempt is all that is stored, as soon as it is known (a wrong one before it is asked
+          // again); a skipped exercise feeds nothing, and only an exercise actually done brings its words to the review.
+          // The run is written over the exercises this device shows.
           update((p, now) => {
-            const marked = markExercise(p, lesson.id, settled.exercise.id, settled.outcome, now, deviceTimeZone(), lesson.exercises.map((e) => e.id))
+            const marked = markExercise(p, lesson.id, settled.exercise.id, settled.outcome, now, deviceTimeZone(), shownIds(lesson.exercises, DEVICE_CAPABILITIES))
             return settled.outcome === 'skipped' ? marked : addWords(marked, cardsMetIn(settled.exercise), now)
           })
         }}
-        onFinish={() => {
+        onFinish={(summary) => {
           update((p, now) => setLevel(p, levelAfterProgress(p, mine, p.level ?? 'A1'), now))
-          setView({ kind: 'lesson-done', lesson, from: origin })
+          setView({ kind: 'lesson-done', lesson, recovered: summary.recovered, from: origin })
         }}
       />
     )
@@ -148,14 +151,14 @@ export function LearnSection(): React.JSX.Element {
     const origin = view.from
     const words = done.items.filter((item) => progress.cards[recogniseCard(item.id)] !== undefined).length
     // Counted from the whole lesson, so a lesson done in two sittings is one result; nothing graded has no score.
-    const score = lessonScoreOf(progress, done.id, done.exercises.map((e) => e.id))
+    const score = lessonScoreOf(progress, done.id, askableIds(progress.completed[done.id], done.exercises, DEVICE_CAPABILITIES))
     return (
       <LessonResult
         lesson={done}
         result={lessonResult(progress, done, DEVICE_CAPABILITIES)}
         words={words}
         score={score}
-        total={done.exercises.filter((e) => isShown(e, DEVICE_CAPABILITIES)).length}
+        recovered={view.recovered}
         next={nextLesson(mine, done.id)}
         saving={saving}
         onBack={() => setView(origin)}

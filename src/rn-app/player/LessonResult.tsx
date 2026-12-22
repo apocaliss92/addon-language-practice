@@ -1,8 +1,8 @@
 import { Text, View } from 'react-native'
-import { Button, KitScreenScroll, Row, ScreenToolbar, Section } from '@dominevo/viewer-kit'
-import type { Lesson } from '../../shared/content-schema.js'
+import { Button, EmptyState, KitScreenScroll, Row, ScreenToolbar, Section } from '@dominevo/viewer-kit'
+import type { Gender, Lesson } from '../../shared/content-schema.js'
 import { percent } from '../model/format.js'
-import { expectedAnswer } from '../model/grade.js'
+import { reviewLine } from '../model/review-line.js'
 import type { LessonResult as Result } from '../model/lesson-result.js'
 import type { SaveNotice } from '../model/save-notice.js'
 import { Bar } from '../path/Bar.js'
@@ -18,8 +18,8 @@ export interface LessonResultProps {
   readonly words: number
   /** Over the whole lesson, from the first attempts; null when nothing was graded. */
   readonly score: number | null
-  /** The shown exercises of the lesson, for the toolbar. */
-  readonly total: number
+  /** Mistakes of this sitting answered right on a later ask. */
+  readonly recovered: number
   readonly next: Lesson | null
   readonly saving: SaveNotice | null
   readonly onBack: () => void
@@ -41,12 +41,22 @@ function Stat({ value, label }: { readonly value: number; readonly label: string
  * The end of a lesson: right and wrong over the whole lesson, what to review (the right form and why), what
  * was skipped (never a mistake), and the way on to the next lesson.
  */
-export function LessonResult({ lesson, result, words, score, total, next, saving, onBack, onDone, onNext }: LessonResultProps): React.JSX.Element {
+export function LessonResult({ lesson, result, words, score, recovered, next, saving, onBack, onDone, onNext }: LessonResultProps): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
+  const genderLabel = (gender: Gender): string => t(`gender.${gender}`)
+  // A lesson of only exercises this device cannot do has nothing to count: no "0 of 0", no full bar.
+  if (result.total === 0) {
+    return (
+      <View style={{ flex: 1 }}>
+        <ScreenToolbar title={lesson.title} onBack={onBack} />
+        <EmptyState icon="mic-off" title={t('result.emptyTitle')} body={t('result.emptyBody')} action={{ label: t('result.done'), onPress: onDone }} />
+      </View>
+    )
+  }
   return (
     <View style={{ flex: 1 }}>
-      <ScreenToolbar title={lesson.title} subtitle={t('player.progress', { n: total, total })} onBack={onBack} />
+      <ScreenToolbar title={lesson.title} subtitle={t('player.progress', { n: result.total, total: result.total })} onBack={onBack} />
       <View style={{ paddingHorizontal: spacing.xl, paddingTop: spacing.lg }}>
         <Bar fraction={1} />
       </View>
@@ -64,10 +74,11 @@ export function LessonResult({ lesson, result, words, score, total, next, saving
           <Stat value={result.right} label={t('result.right')} />
           <Stat value={result.wrong} label={t('result.wrong')} />
         </View>
+        {recovered === 0 ? null : <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{plural(t, 'result.recovered', recovered)}</Text>}
         {result.review.length === 0 ? null : (
           <Section title={t('result.toReview')}>
             {result.review.map((exercise, i) => (
-              <Row key={exercise.id} label={expectedAnswer(exercise)} description={exercise.explanation} last={i === result.review.length - 1} />
+              <Row key={exercise.id} label={reviewLine(exercise, genderLabel)} description={exercise.explanation} last={i === result.review.length - 1} />
             ))}
           </Section>
         )}
