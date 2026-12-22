@@ -1,0 +1,2021 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A1",
+  "id": "kennenlernen",
+  "title": "Conoscersi",
+  "lessons": [
+    {
+      "id": "hallo-sagen",
+      "title": "Salutare e congedarsi",
+      "canDo": "So salutare e congedarmi in tedesco, di giorno, di sera e prima di dormire.",
+      "topic": "personal",
+      "grammar": "formule di saluto; i nomi si scrivono con la maiuscola",
+      "intro": {
+        "text": "Il tedesco saluta secondo il momento della giornata, come l'italiano. «Hallo» è per salutare quando si incontra qualcuno, «Tschüss» per andare via: l'italiano «ciao» fa entrambe le cose, il tedesco le separa. «Auf Wiedersehen» è l'arrivederci formale. Una cosa nuova: in tedesco ogni nome si scrive con la maiuscola, anche in mezzo alla frase (Morgen, Tag, Abend, Nacht).",
+        "examples": [
+          {
+            "text": "Hallo, Anna!",
+            "translation": "Ciao, Anna!"
+          },
+          {
+            "text": "Guten Morgen, Paul!",
+            "translation": "Buongiorno, Paul!"
+          },
+          {
+            "text": "Gute Nacht, Lena!",
+            "translation": "Buonanotte, Lena!"
+          },
+          {
+            "text": "Auf Wiedersehen!",
+            "translation": "Arrivederci!"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "interjection",
+          "id": "hallo",
+          "term": "Hallo",
+          "meaning": "ciao (per salutare)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Hallo, Anna!",
+              "translation": "Ciao, Anna!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "guten-morgen",
+          "term": "Guten Morgen",
+          "meaning": "buongiorno (la mattina)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Guten Morgen, Paul!",
+              "translation": "Buongiorno, Paul!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "guten-tag",
+          "term": "Guten Tag",
+          "meaning": "buongiorno, buon pomeriggio (di giorno)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Guten Tag, Lena!",
+              "translation": "Buongiorno, Lena!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "guten-abend",
+          "term": "Guten Abend",
+          "meaning": "buonasera",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Guten Abend, Anna!",
+              "translation": "Buonasera, Anna!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "gute-nacht",
+          "term": "Gute Nacht",
+          "meaning": "buonanotte",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Gute Nacht, Paul!",
+              "translation": "Buonanotte, Paul!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "interjection",
+          "id": "tschuess",
+          "term": "Tschüss",
+          "meaning": "ciao (andando via)",
+          "level": "A1",
+          "contrast": [
+            "ü"
+          ],
+          "examples": [
+            {
+              "text": "Tschüss, Lena!",
+              "translation": "Ciao, Lena!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "auf-wiedersehen",
+          "term": "Auf Wiedersehen",
+          "meaning": "arrivederci (formale)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Auf Wiedersehen, Anna!",
+              "translation": "Arrivederci, Anna!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hallo-sagen-hallo",
+          "type": "choice",
+          "items": [
+            "hallo",
+            "tschuess"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Hallo» si usa solo quando si incontra qualcuno. Per andare via si dice «Tschüss»: l'italiano «ciao» vale per entrambi, il tedesco no.",
+          "prompt": "Incontri un amico e vuoi salutarlo. Quale parola usi?",
+          "options": [
+            "Tschüss",
+            "Hallo",
+            "Gute Nacht"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "hallo-sagen-morgen",
+          "type": "choice",
+          "items": [
+            "guten-morgen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Morgen» significa mattina, quindi «Guten Morgen» è il saluto del mattino. «Guten Abend» è per la sera e «Gute Nacht» solo per andare a dormire.",
+          "prompt": "Sono le otto di mattina. Come saluti?",
+          "options": [
+            "Guten Abend",
+            "Gute Nacht",
+            "Guten Morgen"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "hallo-sagen-hear-abend",
+          "type": "listening",
+          "items": [
+            "guten-abend"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Abend» è la sera, quindi «Guten Abend» è «buonasera». «Buonanotte» in tedesco è un'altra espressione: «Gute Nacht».",
+          "spoken": "Guten Abend!",
+          "options": [
+            "Buonanotte!",
+            "Buonasera!",
+            "Arrivederci!"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "hallo-sagen-nacht",
+          "type": "choice",
+          "items": [
+            "gute-nacht",
+            "guten-abend"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Gute Nacht» si dice solo quando si va a dormire, come «buonanotte». «Guten Abend» si dice invece quando si incontra qualcuno la sera.",
+          "prompt": "Vai a letto e saluti la tua famiglia. Cosa dici?",
+          "options": [
+            "Gute Nacht",
+            "Guten Tag",
+            "Guten Abend"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "hallo-sagen-bye",
+          "type": "choice",
+          "items": [
+            "tschuess",
+            "hallo"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Tra amici, andando via, si dice «Tschüss». «Hallo» è solo per salutare all'arrivo e «Gute Nacht» solo prima di dormire.",
+          "prompt": "Lasci un amico dopo un caffè. Cosa gli dici?",
+          "options": [
+            "Hallo",
+            "Gute Nacht",
+            "Guten Morgen",
+            "Tschüss"
+          ],
+          "answer": 3
+        },
+        {
+          "id": "hallo-sagen-match",
+          "type": "match",
+          "items": [
+            "hallo",
+            "guten-morgen",
+            "guten-abend",
+            "gute-nacht",
+            "auf-wiedersehen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Ogni saluto ha il suo momento: «Morgen» è mattina, «Abend» è sera, «Nacht» è notte. «Auf Wiedersehen» è l'arrivederci formale.",
+          "pairs": [
+            {
+              "left": "Hallo",
+              "right": "ciao (arrivando)"
+            },
+            {
+              "left": "Guten Morgen",
+              "right": "buongiorno (mattina)"
+            },
+            {
+              "left": "Guten Abend",
+              "right": "buonasera"
+            },
+            {
+              "left": "Gute Nacht",
+              "right": "buonanotte"
+            },
+            {
+              "left": "Auf Wiedersehen",
+              "right": "arrivederci"
+            }
+          ]
+        },
+        {
+          "id": "hallo-sagen-fill-morgen",
+          "type": "fill",
+          "items": [
+            "guten-morgen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Morgen» è un nome, e in tedesco tutti i nomi si scrivono con la maiuscola, anche in mezzo alla frase. Attenzione: «morgen» minuscolo significa «domani».",
+          "prompt": "Guten ___! (mattina)",
+          "answers": [
+            "Morgen"
+          ],
+          "full": "Guten Morgen!"
+        },
+        {
+          "id": "hallo-sagen-fill-nacht",
+          "type": "fill",
+          "items": [
+            "gute-nacht"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Nacht» è un nome femminile, per questo si dice «Gute» e non «Guten» come in «Guten Morgen», che è maschile. Per ora impara l'espressione intera: il perché verrà più avanti.",
+          "prompt": "Gute ___! (notte)",
+          "answers": [
+            "Nacht"
+          ],
+          "full": "Gute Nacht!"
+        },
+        {
+          "id": "hallo-sagen-dictation",
+          "type": "dictation",
+          "items": [
+            "guten-tag"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Guten Tag» si dice per tutto il giorno. «Tag» è un nome, quindi maiuscola; il nome proprio «Anna» ha la maiuscola come in italiano.",
+          "spoken": "Guten Tag, Anna!",
+          "answers": [
+            "Guten Tag, Anna"
+          ]
+        },
+        {
+          "id": "hallo-sagen-tr-abend",
+          "type": "translate",
+          "items": [
+            "guten-abend"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Quando ci si incontra la sera si dice «Guten Abend». Scrivi «Abend» con la A maiuscola: è un nome.",
+          "prompt": "Buonasera! (sono le nove di sera)",
+          "answers": [
+            "Guten Abend"
+          ],
+          "full": "Guten Abend"
+        },
+        {
+          "id": "hallo-sagen-tr-bye",
+          "type": "translate",
+          "items": [
+            "auf-wiedersehen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Auf Wiedersehen» è l'addio formale, alla lettera «fino a rivederci», come «arrivederci». Si scrive in due parole e «Wiedersehen» ha la maiuscola.",
+          "prompt": "Arrivederci! (in modo formale)",
+          "answers": [
+            "Auf Wiedersehen"
+          ],
+          "full": "Auf Wiedersehen"
+        },
+        {
+          "id": "hallo-sagen-pron",
+          "type": "pronunciation",
+          "items": [
+            "tschuess"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "«tsch» si legge come la «c» di «cena». Poi viene la «ü»: labbra arrotondate come per dire «u», ma pronuncia una «i». Finisce con una «s» sorda, senza «e» alla fine.",
+          "phrase": "Tschüss",
+          "meaning": "ciao (andando via)"
+        }
+      ]
+    },
+    {
+      "id": "ich-heisse",
+      "title": "Dire come mi chiamo",
+      "canDo": "So dire come mi chiamo e chiedere il nome a un amico.",
+      "topic": "personal",
+      "grammar": "il verbo al secondo posto: ich heiße, du heißt",
+      "intro": {
+        "text": "In tedesco il soggetto si dice sempre: «Ich heiße Anna», mai «Heiße Anna» come in italiano si dice «Mi chiamo Anna» senza «io». Il verbo «heißen» non ha il riflessivo: non c'è il «mi». Il verbo sta al secondo posto della frase e cambia con la persona: ich heiße, du heißt. La lettera «ß» si legge come una «s» sorda doppia; senza la tastiera tedesca puoi scrivere «ss».",
+        "examples": [
+          {
+            "text": "Ich heiße Anna.",
+            "translation": "Mi chiamo Anna."
+          },
+          {
+            "text": "Wie heißt du?",
+            "translation": "Come ti chiami?"
+          },
+          {
+            "text": "Ich heiße Paul, und du?",
+            "translation": "Mi chiamo Paul, e tu?"
+          },
+          {
+            "text": "Freut mich!",
+            "translation": "Piacere!"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "ich",
+          "term": "ich",
+          "meaning": "io",
+          "level": "A1",
+          "contrast": [
+            "soggetto sempre espresso"
+          ],
+          "examples": [
+            {
+              "text": "Ich heiße Anna.",
+              "translation": "Mi chiamo Anna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "du",
+          "term": "du",
+          "meaning": "tu",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Du heißt Lena.",
+              "translation": "Ti chiami Lena."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "heissen",
+          "term": "heißen",
+          "meaning": "chiamarsi",
+          "level": "A1",
+          "separable": false,
+          "contrast": [
+            "ß/ss"
+          ],
+          "examples": [
+            {
+              "text": "Ich heiße Paul.",
+              "translation": "Mi chiamo Paul."
+            },
+            {
+              "text": "Du heißt Lena.",
+              "translation": "Ti chiami Lena."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "wie",
+          "term": "wie",
+          "meaning": "come (nelle domande)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Wie heißt Anna?",
+              "translation": "Come si chiama Anna?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "und",
+          "term": "und",
+          "meaning": "e",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich heiße Paul, und du?",
+              "translation": "Mi chiamo Paul, e tu?"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "freut-mich",
+          "term": "Freut mich",
+          "meaning": "piacere (di conoscerti)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich heiße Lena. - Freut mich!",
+              "translation": "Mi chiamo Lena. - Piacere!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "wie-heisst-du",
+          "term": "Wie heißt du?",
+          "meaning": "come ti chiami?",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Hallo! Wie heißt du?",
+              "translation": "Ciao! Come ti chiami?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ich-heisse-ask",
+          "type": "choice",
+          "items": [
+            "wie-heisst-du",
+            "wie"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Wie heißt du?» è alla lettera «come ti chiami», ma senza «ti»: il tedesco non ha il riflessivo. «Wie bist du?» chiederebbe invece com'è una persona.",
+          "prompt": "Come chiedi a un amico «Come ti chiami?»",
+          "options": [
+            "Wie bist du?",
+            "Wie heißt du?",
+            "Wie heiße ich?"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-heisse-meaning",
+          "type": "choice",
+          "items": [
+            "ich",
+            "heissen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«ich» è «io» e «heiße» è la forma di «heißen» per «ich»: «Ich heiße Lena» vuol dire «Mi chiamo Lena». In tedesco «ich» va sempre detto; in italiano di solito si omette.",
+          "prompt": "Che cosa significa «Ich heiße Lena»?",
+          "options": [
+            "Ti chiami Lena",
+            "Si chiama Lena",
+            "Mi chiamo Lena"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-heisse-hear",
+          "type": "listening",
+          "items": [
+            "wie-heisst-du"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Wie» è «come» e «heißt» viene da «heißen», chiamarsi: la domanda chiede il nome, non come stai.",
+          "spoken": "Wie heißt du?",
+          "options": [
+            "Come stai?",
+            "Dove abiti?",
+            "Come ti chiami?"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-heisse-freut",
+          "type": "choice",
+          "items": [
+            "freut-mich"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Si risponde a una presentazione con «Freut mich!», alla lettera «mi fa piacere». «Und du?» è la domanda di ritorno e «Tschüss» è un saluto di congedo.",
+          "prompt": "Ti presentano una persona nuova e vuoi dire «piacere!». Cosa dici?",
+          "options": [
+            "Freut mich!",
+            "Und du?",
+            "Tschüss!"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ich-heisse-match",
+          "type": "match",
+          "items": [
+            "ich",
+            "du",
+            "wie",
+            "und",
+            "heissen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Queste cinque parole sono la base di ogni presentazione. «ich» in mezzo alla frase ha la minuscola, a differenza dell'inglese «I».",
+          "pairs": [
+            {
+              "left": "ich",
+              "right": "io"
+            },
+            {
+              "left": "du",
+              "right": "tu"
+            },
+            {
+              "left": "wie",
+              "right": "come"
+            },
+            {
+              "left": "und",
+              "right": "e"
+            },
+            {
+              "left": "heißen",
+              "right": "chiamarsi"
+            }
+          ]
+        },
+        {
+          "id": "ich-heisse-fill-ich",
+          "type": "fill",
+          "items": [
+            "ich",
+            "heissen",
+            "hallo"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "In tedesco il soggetto non si può omettere: «Heiße Anna» è sbagliato, a differenza dell'italiano «Mi chiamo Anna». In mezzo alla frase «ich» ha la minuscola.",
+          "prompt": "Hallo, ___ heiße Anna.",
+          "answers": [
+            "ich"
+          ],
+          "full": "Hallo, ich heiße Anna."
+        },
+        {
+          "id": "ich-heisse-fill-heisse",
+          "type": "fill",
+          "items": [
+            "heissen",
+            "ich"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «ich» il verbo finisce in «-e»: ich heiße. La «ß» si legge come una «s» sorda doppia; se non hai la lettera puoi scrivere «ss».",
+          "prompt": "Ich ___ Paul. (heißen)",
+          "answers": [
+            "heiße"
+          ],
+          "full": "Ich heiße Paul."
+        },
+        {
+          "id": "ich-heisse-fill-heisst",
+          "type": "fill",
+          "items": [
+            "heissen",
+            "du"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «du» il verbo finisce in «-t»: du heißt. Il verbo resta al secondo posto: «Du» è il primo, «heißt» il secondo.",
+          "prompt": "Du ___ Lena. (heißen)",
+          "answers": [
+            "heißt"
+          ],
+          "full": "Du heißt Lena."
+        },
+        {
+          "id": "ich-heisse-order",
+          "type": "reorder",
+          "items": [
+            "ich",
+            "heissen",
+            "und",
+            "du"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il verbo sta al secondo posto: «Ich» prima, «heiße» subito dopo. Poi viene il nome e infine «und du?», la domanda di ritorno.",
+          "prompt": "Mi chiamo Paul, e tu?",
+          "words": [
+            "du",
+            "Paul",
+            "Ich",
+            "und",
+            "heiße"
+          ],
+          "answer": [
+            "Ich",
+            "heiße",
+            "Paul",
+            "und",
+            "du"
+          ]
+        },
+        {
+          "id": "ich-heisse-dictation",
+          "type": "dictation",
+          "items": [
+            "hallo",
+            "ich",
+            "heissen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Senti «ich» e «heiße»: sono due parole. Il nome proprio «Mia» ha la maiuscola; la «ß» si può scrivere anche «ss».",
+          "spoken": "Hallo, ich heiße Mia.",
+          "answers": [
+            "Hallo, ich heiße Mia"
+          ]
+        },
+        {
+          "id": "ich-heisse-tr-name",
+          "type": "translate",
+          "items": [
+            "ich",
+            "heissen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Serve «ich»: mai «Heiße Lena». E non c'è nessun «mi»: il verbo «heißen» da solo vuol già dire «chiamarsi».",
+          "prompt": "Mi chiamo Lena. (con «heißen»)",
+          "answers": [
+            "Ich heiße Lena"
+          ],
+          "full": "Ich heiße Lena."
+        },
+        {
+          "id": "ich-heisse-tr-ask",
+          "type": "translate",
+          "items": [
+            "wie",
+            "heissen",
+            "du"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "La domanda comincia con «Wie» e il verbo «heißt» viene subito dopo, al secondo posto, poi «du»: Wie - heißt - du? Anche «Wie ist dein Name?» è corretto, ma è un'altra costruzione.",
+          "prompt": "Come ti chiami?",
+          "answers": [
+            "Wie heißt du",
+            "Wie ist dein Name"
+          ],
+          "full": "Wie heißt du?"
+        },
+        {
+          "id": "ich-heisse-pron",
+          "type": "pronunciation",
+          "items": [
+            "ich",
+            "heissen"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "Il «ch» di «ich» è un soffio leggero con la lingua vicina al palato: non è né «k» né «sc». «ei» di «heiße» si legge «ai» e la «ß» è una «s» sorda.",
+          "phrase": "Ich heiße Anna.",
+          "meaning": "Mi chiamo Anna."
+        }
+      ]
+    },
+    {
+      "id": "wie-geht-es",
+      "title": "Come stai?",
+      "canDo": "So dire come sto e chiedere a un amico come sta.",
+      "topic": "personal",
+      "grammar": "sein al presente: ich bin, du bist",
+      "intro": {
+        "text": "Il verbo «sein» (essere) è irregolare: ich bin, du bist. Per «Come stai?» si dice «Wie geht's?», alla lettera «come va?», e si risponde «Mir geht's gut», alla lettera «a me va bene»: per ora impara queste frasi intere. «Ich bin gut» suona come «sono bravo», non come «sto bene». Attenzione alla «ü» di «müde»: senza i due puntini è un'altra parola.",
+        "examples": [
+          {
+            "text": "Ich bin müde.",
+            "translation": "Sono stanco."
+          },
+          {
+            "text": "Du bist super.",
+            "translation": "Sei fantastico."
+          },
+          {
+            "text": "Hallo Anna, wie geht's?",
+            "translation": "Ciao Anna, come va?"
+          },
+          {
+            "text": "Mir geht's gut, danke.",
+            "translation": "Sto bene, grazie."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "sein",
+          "term": "sein",
+          "meaning": "essere",
+          "level": "A1",
+          "separable": false,
+          "contrast": [
+            "sein irregolare"
+          ],
+          "examples": [
+            {
+              "text": "Ich bin Anna.",
+              "translation": "Sono Anna."
+            },
+            {
+              "text": "Du bist müde.",
+              "translation": "Sei stanco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gut",
+          "term": "gut",
+          "meaning": "bene; buono",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Gut, und dir?",
+              "translation": "Bene, e tu?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "schlecht",
+          "term": "schlecht",
+          "meaning": "male; cattivo",
+          "level": "A1",
+          "contrast": [
+            "ch"
+          ],
+          "examples": [
+            {
+              "text": "Mir geht's schlecht.",
+              "translation": "Sto male."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "muede",
+          "term": "müde",
+          "meaning": "stanco",
+          "level": "A1",
+          "contrast": [
+            "ü"
+          ],
+          "examples": [
+            {
+              "text": "Ich bin müde.",
+              "translation": "Sono stanco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "super",
+          "term": "super",
+          "meaning": "fantastico, benissimo",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Mir geht's super!",
+              "translation": "Sto benissimo!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "wie-gehts",
+          "term": "Wie geht's?",
+          "meaning": "come va? come stai?",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Hallo Anna, wie geht's?",
+              "translation": "Ciao Anna, come va?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "interjection",
+          "id": "danke",
+          "term": "danke",
+          "meaning": "grazie",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Danke, gut!",
+              "translation": "Grazie, bene!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "und-dir",
+          "term": "Und dir?",
+          "meaning": "e a te? (e tu?)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Mir geht's gut. Und dir?",
+              "translation": "Sto bene. E tu?"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "mir-gehts-gut",
+          "term": "Mir geht's gut",
+          "meaning": "sto bene",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Mir geht's gut, danke.",
+              "translation": "Sto bene, grazie."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "wie-geht-es-meaning",
+          "type": "choice",
+          "items": [
+            "muede",
+            "sein"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«bin» è «sono» (sein, con «ich») e «müde» è «stanco». «Mir geht's schlecht» sarebbe invece «sto male».",
+          "prompt": "Che cosa significa «Ich bin müde»?",
+          "options": [
+            "Sono stanco",
+            "Sto male",
+            "Sono bravo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "wie-geht-es-ask",
+          "type": "choice",
+          "items": [
+            "wie-gehts"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Wie geht's?» è una formula fissa, alla lettera «come va?». «Wie heißt du?» chiede il nome e «Wie bist du?» chiede com'è una persona.",
+          "prompt": "Come chiedi a un amico «Come stai?»",
+          "options": [
+            "Wie heißt du?",
+            "Wie bist du?",
+            "Wie geht's?"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "wie-geht-es-hear",
+          "type": "listening",
+          "items": [
+            "mir-gehts-gut",
+            "danke"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Mir geht's gut» vuol dire «sto bene» e «danke» vuol dire «grazie». «Gut» significa bene.",
+          "spoken": "Mir geht's gut, danke.",
+          "options": [
+            "Sono stanco, grazie.",
+            "Come stai, grazie?",
+            "Sto bene, grazie."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "wie-geht-es-match",
+          "type": "match",
+          "items": [
+            "gut",
+            "schlecht",
+            "muede",
+            "super",
+            "danke"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«gut» è bene e «super» è ancora meglio, «schlecht» è male. Con la «ü» di «müde» le labbra sono tonde come per «u», ma la lingua dice «i».",
+          "pairs": [
+            {
+              "left": "gut",
+              "right": "bene"
+            },
+            {
+              "left": "schlecht",
+              "right": "male"
+            },
+            {
+              "left": "müde",
+              "right": "stanco"
+            },
+            {
+              "left": "super",
+              "right": "benissimo"
+            },
+            {
+              "left": "danke",
+              "right": "grazie"
+            }
+          ]
+        },
+        {
+          "id": "wie-geht-es-answer",
+          "type": "choice",
+          "items": [
+            "mir-gehts-gut",
+            "gut"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Per dire come stai si usa «Mir geht's gut», alla lettera «a me va bene». «Du bist gut» parla di te, non di come sto, e «heißen» serve solo per i nomi.",
+          "prompt": "Un amico ti chiede «Wie geht's?». Stai bene. Cosa rispondi?",
+          "options": [
+            "Du bist gut.",
+            "Mir geht's gut.",
+            "Ich heiße gut."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "wie-geht-es-fill-bin",
+          "type": "fill",
+          "items": [
+            "sein",
+            "muede"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«sein» è irregolare: ich bin, du bist. Non somiglia all'infinito, va imparato così, come «sono, sei» in italiano.",
+          "prompt": "Ich ___ müde. (sein)",
+          "answers": [
+            "bin"
+          ],
+          "full": "Ich bin müde."
+        },
+        {
+          "id": "wie-geht-es-fill-bist",
+          "type": "fill",
+          "items": [
+            "sein",
+            "super",
+            "du"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «du» il verbo è «bist». Anche qui il verbo sta al secondo posto: «Du» è il primo, «bist» il secondo.",
+          "prompt": "Du ___ super. (sein)",
+          "answers": [
+            "bist"
+          ],
+          "full": "Du bist super."
+        },
+        {
+          "id": "wie-geht-es-fill-dir",
+          "type": "fill",
+          "items": [
+            "und-dir",
+            "mir-gehts-gut"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«dir» vuol dire «a te»: «Und dir?» è la domanda di ritorno, come l'italiano «e tu?». In tedesco si dice proprio «e a te?», quindi non si usa «du» qui.",
+          "prompt": "Mir geht's gut. Und ___?",
+          "answers": [
+            "dir"
+          ],
+          "full": "Mir geht's gut. Und dir?"
+        },
+        {
+          "id": "wie-geht-es-order",
+          "type": "reorder",
+          "items": [
+            "mir-gehts-gut",
+            "und-dir"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il verbo «geht's» sta al secondo posto, dopo «Mir». «Und dir?» chiude la frase, come l'italiano «e tu?».",
+          "prompt": "Sto bene, e tu?",
+          "words": [
+            "dir",
+            "geht's",
+            "gut",
+            "Mir",
+            "und"
+          ],
+          "answer": [
+            "Mir",
+            "geht's",
+            "gut",
+            "und",
+            "dir"
+          ]
+        },
+        {
+          "id": "wie-geht-es-dictation",
+          "type": "dictation",
+          "items": [
+            "wie-gehts",
+            "hallo"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Wie geht's?» è la forma breve di «Wie geht es?»: scrivere «geht's» o «geht es» è la stessa frase. Dopo «Hallo» la virgola è facoltativa.",
+          "spoken": "Hallo, wie geht's?",
+          "answers": [
+            "Hallo, wie geht's",
+            "Hallo, wie geht es",
+            "Hallo, wie gehts"
+          ]
+        },
+        {
+          "id": "wie-geht-es-tr-tired",
+          "type": "translate",
+          "items": [
+            "sein",
+            "muede",
+            "ich"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Per «io» serve «ich» e la forma di «sein» è «bin»: Ich bin müde. Se non hai la «ü» sulla tastiera scrivi «ue»: «muede». Senza i due puntini la parola è sbagliata.",
+          "prompt": "Sono stanco.",
+          "answers": [
+            "Ich bin müde"
+          ],
+          "full": "Ich bin müde."
+        },
+        {
+          "id": "wie-geht-es-tr-fine",
+          "type": "translate",
+          "items": [
+            "mir-gehts-gut",
+            "danke"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Per «sto bene» il tedesco dice «Mir geht's gut», alla lettera «a me va bene», non «Ich bin gut». Si può anche rispondere solo «Gut, danke.»",
+          "prompt": "Sto bene, grazie.",
+          "answers": [
+            "Mir geht's gut, danke",
+            "Mir geht es gut, danke",
+            "Es geht mir gut, danke",
+            "Gut, danke"
+          ],
+          "full": "Mir geht's gut, danke."
+        },
+        {
+          "id": "wie-geht-es-pron",
+          "type": "pronunciation",
+          "items": [
+            "schlecht",
+            "mir-gehts-gut"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "«sch» si legge come la «sc» di «scena». Il «ch» dopo la «e» è lo stesso soffio leggero di «ich», non una «k».",
+          "phrase": "Mir geht's schlecht.",
+          "meaning": "Sto male."
+        }
+      ]
+    },
+    {
+      "id": "du-oder-sie",
+      "title": "Tu o Lei?",
+      "canDo": "So dare del «du» o del «Sie» e chiedere il nome a un adulto che non conosco.",
+      "topic": "personal",
+      "grammar": "du e Sie; il genere si impara con il nome: der Herr, die Frau",
+      "intro": {
+        "text": "Il tedesco ha due modi di rivolgersi a una persona: «du» con amici, famiglia e coetanei, «Sie» (sempre con la S maiuscola) con sconosciuti e adulti che non conosci bene. Il «Sie» non usa la terza persona singolare come il «Lei» italiano: il verbo va al plurale (Wie heißen Sie? Sind Sie Frau Keller?). «sie» minuscolo vuol dire invece «lei» (una donna). Ogni nome tedesco ha il suo articolo: der Herr, die Frau; si impara insieme al nome.",
+        "examples": [
+          {
+            "text": "Wie heißen Sie?",
+            "translation": "Come si chiama?"
+          },
+          {
+            "text": "Sind Sie Frau Keller?",
+            "translation": "È la signora Keller?"
+          },
+          {
+            "text": "Guten Tag, Herr Braun!",
+            "translation": "Buongiorno, signor Braun!"
+          },
+          {
+            "text": "Er heißt Paul, sie heißt Lena.",
+            "translation": "Lui si chiama Paul, lei si chiama Lena."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "sie-formal",
+          "term": "Sie",
+          "meaning": "Lei (formale)",
+          "level": "A1",
+          "contrast": [
+            "du/Sie"
+          ],
+          "examples": [
+            {
+              "text": "Wie heißen Sie?",
+              "translation": "Come si chiama?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "er-he",
+          "term": "er",
+          "meaning": "lui",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Er heißt Paul.",
+              "translation": "Lui si chiama Paul."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "sie-she",
+          "term": "sie",
+          "meaning": "lei (una donna)",
+          "level": "A1",
+          "contrast": [
+            "du/Sie"
+          ],
+          "examples": [
+            {
+              "text": "Sie heißt Lena.",
+              "translation": "Lei si chiama Lena."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "herr",
+          "term": "Herr",
+          "meaning": "signore",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Herren",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Guten Tag, Herr Braun!",
+              "translation": "Buongiorno, signor Braun!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "frau",
+          "term": "Frau",
+          "meaning": "signora; donna",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Frauen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Auf Wiedersehen, Frau Keller!",
+              "translation": "Arrivederci, signora Keller!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "wie-heissen-sie",
+          "term": "Wie heißen Sie?",
+          "meaning": "come si chiama? (formale)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Guten Tag! Wie heißen Sie?",
+              "translation": "Buongiorno! Come si chiama?"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "wie-geht-es-ihnen",
+          "term": "Wie geht es Ihnen?",
+          "meaning": "come sta? (formale)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Guten Abend, Frau Keller! Wie geht es Ihnen?",
+              "translation": "Buonasera, signora Keller! Come sta?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "du-oder-sie-match",
+          "type": "match",
+          "items": [
+            "herr",
+            "frau",
+            "du",
+            "sie-formal",
+            "er-he",
+            "sie-she"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«du» è il tu, «Sie» con la maiuscola è il Lei formale. «er» è lui e «sie» minuscolo è lei: la maiuscola cambia il significato.",
+          "pairs": [
+            {
+              "left": "Herr",
+              "right": "signore"
+            },
+            {
+              "left": "Frau",
+              "right": "signora"
+            },
+            {
+              "left": "du",
+              "right": "tu"
+            },
+            {
+              "left": "Sie",
+              "right": "Lei (formale)"
+            },
+            {
+              "left": "er",
+              "right": "lui"
+            },
+            {
+              "left": "sie",
+              "right": "lei (una donna)"
+            }
+          ]
+        },
+        {
+          "id": "du-oder-sie-ask",
+          "type": "choice",
+          "items": [
+            "wie-heissen-sie",
+            "sie-formal"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con una persona che non conosci si usa «Sie», e il verbo prende la forma «heißen». «Wie heißt du?» è per gli amici; «Wie heißt Sie?» è sbagliato, perché il «Sie» non usa la terza persona singolare come il «Lei» italiano.",
+          "prompt": "Chiedi il nome a una signora che non conosci. Cosa dici?",
+          "options": [
+            "Wie heißt du?",
+            "Wie heißen Sie?",
+            "Wie heißt Sie?"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "du-oder-sie-formal",
+          "type": "choice",
+          "items": [
+            "wie-geht-es-ihnen",
+            "sie-formal"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Ihnen» è la forma di cortesia di «Sie» e si scrive con la maiuscola. «Wie geht's dir?» e «Wie geht's?» sono per gli amici.",
+          "prompt": "Quale domanda è formale?",
+          "options": [
+            "Wie geht es Ihnen?",
+            "Wie geht's dir?",
+            "Wie geht's?"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "du-oder-sie-pick",
+          "type": "choice",
+          "items": [
+            "sie-formal",
+            "herr"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con un signore sconosciuto si usa «Sie». «sind» è la forma di «sein» per «Sie»; con «du» si dice «bist». «Sind du» o «Sind er» non esistono.",
+          "prompt": "Parli con un signore sconosciuto: «Sind ___ Herr Braun?»",
+          "options": [
+            "du",
+            "er",
+            "Sie"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "du-oder-sie-gender-herr",
+          "type": "gender",
+          "items": [
+            "herr"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «der Herr»: maschile. In tedesco il genere va imparato insieme al nome e non sempre coincide con l'italiano (il sole è «die Sonne»).",
+          "noun": "Herr",
+          "answer": "masculine"
+        },
+        {
+          "id": "du-oder-sie-gender-frau",
+          "type": "gender",
+          "items": [
+            "frau"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «die Frau»: femminile, plurale «die Frauen». Si impara sempre il nome insieme al suo articolo.",
+          "noun": "Frau",
+          "answer": "feminine"
+        },
+        {
+          "id": "du-oder-sie-hear",
+          "type": "listening",
+          "items": [
+            "guten-abend",
+            "frau"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Guten Abend» è «buonasera» e «Frau» è «signora». «Keller» è il cognome: in tedesco si dice «Frau Keller» senza articolo.",
+          "spoken": "Guten Abend, Frau Keller!",
+          "options": [
+            "Buongiorno, signor Keller!",
+            "Arrivederci, signora Keller!",
+            "Buonasera, signora Keller!"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "du-oder-sie-fill-heissen",
+          "type": "fill",
+          "items": [
+            "wie-heissen-sie",
+            "sie-formal"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «Sie» il verbo ha la forma di «heißen», cioè quella del plurale. Il «Lei» italiano usa la terza persona singolare («si chiama»), il «Sie» tedesco no.",
+          "prompt": "Wie ___ Sie? (chiamarsi)",
+          "answers": [
+            "heißen"
+          ],
+          "full": "Wie heißen Sie?"
+        },
+        {
+          "id": "du-oder-sie-fill-sind",
+          "type": "fill",
+          "items": [
+            "sie-formal",
+            "frau"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "La domanda sì/no comincia dal verbo: «Sind Sie ...?». In italiano basta l'intonazione. Con «Sie» la forma di «sein» è «sind».",
+          "prompt": "___ Sie Frau Keller? (essere)",
+          "answers": [
+            "Sind"
+          ],
+          "full": "Sind Sie Frau Keller?"
+        },
+        {
+          "id": "du-oder-sie-fill-er",
+          "type": "fill",
+          "items": [
+            "er-he",
+            "heissen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«er» è lui e «sie» minuscolo è lei. Il verbo prende «-t» come con «du»: er heißt, sie heißt.",
+          "prompt": "___ heißt Paul. (lui)",
+          "answers": [
+            "Er"
+          ],
+          "full": "Er heißt Paul."
+        },
+        {
+          "id": "du-oder-sie-order",
+          "type": "reorder",
+          "items": [
+            "sie-formal",
+            "herr"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il verbo «Sind» apre la domanda sì/no; poi viene «Sie», poi «Herr Braun». In italiano la stessa domanda si fa solo con l'intonazione.",
+          "prompt": "È il signor Braun? (dai del Lei)",
+          "words": [
+            "Braun",
+            "Sind",
+            "Herr",
+            "Sie"
+          ],
+          "answer": [
+            "Sind",
+            "Sie",
+            "Herr",
+            "Braun"
+          ]
+        },
+        {
+          "id": "du-oder-sie-tr-formal",
+          "type": "translate",
+          "items": [
+            "wie-geht-es-ihnen",
+            "frau"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "La forma di cortesia è «Ihnen», con la maiuscola come «Sie». Nome e cognome: «Frau Keller», senza articolo. «Wie geht's Ihnen?» è la forma più colloquiale e va bene lo stesso.",
+          "prompt": "Come sta, signora Keller?",
+          "answers": [
+            "Wie geht es Ihnen, Frau Keller",
+            "Wie geht's Ihnen, Frau Keller",
+            "Frau Keller, wie geht es Ihnen",
+            "Frau Keller, wie geht's Ihnen"
+          ],
+          "full": "Wie geht es Ihnen, Frau Keller?"
+        },
+        {
+          "id": "du-oder-sie-pron",
+          "type": "pronunciation",
+          "items": [
+            "wie-heissen-sie",
+            "sie-formal"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "In «Sie» la «s» è sonora, come in «rosa», e «ie» si legge «i» lunga: non dire «sai». Anche «Wie» ha la «w» che suona come una «v» italiana.",
+          "phrase": "Wie heißen Sie?",
+          "meaning": "Come si chiama? (formale)"
+        }
+      ]
+    },
+    {
+      "id": "woher-wohin",
+      "title": "Da dove vieni, dove abiti?",
+      "canDo": "So dire da dove vengo e dove abito, chiedere la stessa cosa a un amico e rispondere sì o no.",
+      "topic": "personal",
+      "grammar": "domande con wo e woher; il verbo resta al secondo posto",
+      "intro": {
+        "text": "«Woher kommst du?» (da dove vieni?) e «Wo wohnst du?» (dove abiti?): il verbo resta al secondo posto anche dopo la parola interrogativa. Si risponde «Ich komme aus Italien» e «Ich wohne hier». Il verbo cambia con la persona: ich komme, du kommst; ich wohne, du wohnst. Attenzione alla pronuncia: la «w» tedesca suona come la «v» italiana, quindi «wo» si legge «vo». Poi «ja» e «nein», «bitte» (prego, per favore) e «Wie bitte?» (come? non ho capito).",
+        "examples": [
+          {
+            "text": "Woher kommst du?",
+            "translation": "Da dove vieni?"
+          },
+          {
+            "text": "Ich komme aus Italien.",
+            "translation": "Vengo dall'Italia."
+          },
+          {
+            "text": "Wo wohnst du?",
+            "translation": "Dove abiti?"
+          },
+          {
+            "text": "Ich wohne hier.",
+            "translation": "Abito qui."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "kommen",
+          "term": "kommen",
+          "meaning": "venire; provenire",
+          "level": "A1",
+          "separable": false,
+          "examples": [
+            {
+              "text": "Ich komme aus Italien.",
+              "translation": "Vengo dall'Italia."
+            },
+            {
+              "text": "Du kommst aus Berlin.",
+              "translation": "Vieni da Berlino."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "woher",
+          "term": "woher",
+          "meaning": "da dove",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Woher kommst du?",
+              "translation": "Da dove vieni?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "aus",
+          "term": "aus",
+          "meaning": "da (provenienza); di",
+          "level": "A1",
+          "governs": "dativo",
+          "examples": [
+            {
+              "text": "Anna kommt aus Deutschland.",
+              "translation": "Anna viene dalla Germania."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "wohnen",
+          "term": "wohnen",
+          "meaning": "abitare",
+          "level": "A1",
+          "separable": false,
+          "examples": [
+            {
+              "text": "Ich wohne hier.",
+              "translation": "Abito qui."
+            },
+            {
+              "text": "Wo wohnst du?",
+              "translation": "Dove abiti?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "wo",
+          "term": "wo",
+          "meaning": "dove",
+          "level": "A1",
+          "contrast": [
+            "w=v"
+          ],
+          "examples": [
+            {
+              "text": "Wo wohnt Lena?",
+              "translation": "Dove abita Lena?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "hier",
+          "term": "hier",
+          "meaning": "qui",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Anna wohnt hier.",
+              "translation": "Anna abita qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "ja",
+          "term": "ja",
+          "meaning": "sì",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ja, ich wohne hier.",
+              "translation": "Sì, abito qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "nein",
+          "term": "nein",
+          "meaning": "no",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Nein, danke!",
+              "translation": "No, grazie!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "interjection",
+          "id": "bitte",
+          "term": "bitte",
+          "meaning": "prego; per favore",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Danke! - Bitte!",
+              "translation": "Grazie! - Prego!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "wie-bitte",
+          "term": "Wie bitte?",
+          "meaning": "come? (non ho capito)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Wie bitte, Frau Keller?",
+              "translation": "Come, signora Keller?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "woher-wohin-match",
+          "type": "match",
+          "items": [
+            "kommen",
+            "woher",
+            "wohnen",
+            "wo",
+            "hier",
+            "ja"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Sono le parole per dire da dove vieni e dove abiti. La «w» di «wo», «woher» e «wohnen» si legge come una «v» italiana.",
+          "pairs": [
+            {
+              "left": "kommen",
+              "right": "venire"
+            },
+            {
+              "left": "woher",
+              "right": "da dove"
+            },
+            {
+              "left": "wohnen",
+              "right": "abitare"
+            },
+            {
+              "left": "wo",
+              "right": "dove"
+            },
+            {
+              "left": "hier",
+              "right": "qui"
+            },
+            {
+              "left": "ja",
+              "right": "sì"
+            }
+          ]
+        },
+        {
+          "id": "woher-wohin-ask",
+          "type": "choice",
+          "items": [
+            "wo",
+            "wohnen",
+            "du"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Dopo «Wo» il verbo viene subito: Wo - wohnst - du? Il verbo resta al secondo posto anche nelle domande con una parola interrogativa. «Wie wohnst du?» chiede com'è la tua casa, non dove.",
+          "prompt": "Come chiedi a un amico «Dove abiti?»",
+          "options": [
+            "Wohnst wo du?",
+            "Wo wohnst du?",
+            "Wie wohnst du?"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "woher-wohin-repeat",
+          "type": "choice",
+          "items": [
+            "wie-bitte"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Quando non hai capito, dici «Wie bitte?», alla lettera «come, per favore?». «Danke» è grazie e «Freut mich» è piacere.",
+          "prompt": "Non hai capito bene quello che ti hanno detto. Cosa dici?",
+          "options": [
+            "Danke",
+            "Freut mich",
+            "Wie bitte?"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "woher-wohin-bitte",
+          "type": "choice",
+          "items": [
+            "bitte",
+            "danke"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Quando qualcuno dice «Danke!», si risponde «Bitte!»: è il «prego» tedesco. «Nein» è no e «Hallo» è un saluto.",
+          "prompt": "Un amico ti dice «Danke!». Come rispondi?",
+          "options": [
+            "Nein",
+            "Bitte!",
+            "Hallo"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "woher-wohin-hear",
+          "type": "listening",
+          "items": [
+            "woher",
+            "kommen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Woher» vuol dire «da dove» e «kommst» viene da «kommen», venire: la domanda chiede la provenienza, non dove abiti.",
+          "spoken": "Woher kommst du?",
+          "options": [
+            "Dove abiti?",
+            "Come ti chiami?",
+            "Da dove vieni?"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "woher-wohin-fill-wo",
+          "type": "fill",
+          "items": [
+            "wo",
+            "wohnen",
+            "du"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Wo» è «dove». La «w» tedesca si legge come una «v» italiana: «wo» suona «vo». All'inizio della frase ha la maiuscola.",
+          "prompt": "___ wohnst du? (dove)",
+          "answers": [
+            "Wo"
+          ],
+          "full": "Wo wohnst du?"
+        },
+        {
+          "id": "woher-wohin-fill-komme",
+          "type": "fill",
+          "items": [
+            "kommen",
+            "aus",
+            "ich"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «ich» il verbo finisce in «-e»: ich komme. «aus» è «da» per la provenienza: aus Italien. Il nome del paese ha la maiuscola.",
+          "prompt": "Ich ___ aus Italien. (kommen)",
+          "answers": [
+            "komme"
+          ],
+          "full": "Ich komme aus Italien."
+        },
+        {
+          "id": "woher-wohin-order",
+          "type": "reorder",
+          "items": [
+            "ja",
+            "ich",
+            "wohnen",
+            "hier"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il verbo resta al secondo posto: «Ja ich wohne hier» o, se metti «hier» davanti, «Ja hier wohne ich». Le due frasi sono giuste.",
+          "prompt": "Sì, abito qui.",
+          "words": [
+            "wohne",
+            "hier",
+            "Ja",
+            "ich"
+          ],
+          "answer": [
+            "Ja",
+            "ich",
+            "wohne",
+            "hier"
+          ],
+          "orders": [
+            "Ja hier wohne ich"
+          ]
+        },
+        {
+          "id": "woher-wohin-tr-where",
+          "type": "translate",
+          "items": [
+            "wo",
+            "wohnen",
+            "du"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il verbo viene subito dopo «wo»: Wo wohnst du? Con «du» il verbo finisce in «-st». Con un adulto sconosciuto si direbbe «Wo wohnen Sie?».",
+          "prompt": "Dove abiti?",
+          "answers": [
+            "Wo wohnst du"
+          ],
+          "full": "Wo wohnst du?"
+        },
+        {
+          "id": "woher-wohin-tr-from",
+          "type": "translate",
+          "items": [
+            "kommen",
+            "aus",
+            "ich"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Serve «ich» e il verbo «komme» sta al secondo posto: Ich komme aus Italien. Anche «Aus Italien komme ich» è giusto: il verbo resta al secondo posto.",
+          "prompt": "Vengo dall'Italia.",
+          "answers": [
+            "Ich komme aus Italien",
+            "Aus Italien komme ich"
+          ],
+          "full": "Ich komme aus Italien."
+        },
+        {
+          "id": "woher-wohin-tr-no",
+          "type": "translate",
+          "items": [
+            "nein",
+            "danke"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Nein» è «no» e «danke» è «grazie». L'ordine è lo stesso dell'italiano: «No, grazie».",
+          "prompt": "No, grazie.",
+          "answers": [
+            "Nein, danke"
+          ],
+          "full": "Nein, danke."
+        },
+        {
+          "id": "woher-wohin-reading",
+          "type": "reading",
+          "items": [
+            "ich",
+            "heissen",
+            "freut-mich",
+            "kommen",
+            "woher",
+            "aus",
+            "wohnen",
+            "hier"
+          ],
+          "skill": "reading",
+          "activity": "reading",
+          "explanation": "Leggi il dialogo con calma: sono le frasi che hai imparato nelle cinque lezioni. Paul dice da dove viene e Anna dice dove abita.",
+          "passage": "Anna: Hallo! Ich heiße Anna. Und du?\nPaul: Hallo, Anna. Ich heiße Paul. Freut mich!\nAnna: Freut mich. Woher kommst du?\nPaul: Ich komme aus Italien. Und du?\nAnna: Ich komme aus Deutschland. Ich wohne hier.",
+          "questions": [
+            {
+              "prompt": "Come si chiama il ragazzo?",
+              "options": [
+                "Anna",
+                "Paul",
+                "Mia"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Da dove viene Paul?",
+              "options": [
+                "Dalla Germania",
+                "Non lo dice",
+                "Dall'Italia"
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Dove abita Anna?",
+              "options": [
+                "Qui",
+                "In Italia",
+                "Non lo dice"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "woher-wohin-dictation",
+          "type": "dictation",
+          "items": [
+            "wie-bitte",
+            "wohnen",
+            "hier",
+            "ich"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Senti due frasi: la domanda «Wie bitte?» e la risposta «Ich wohne hier.». La «w» di «wohne» suona come una «v».",
+          "spoken": "Wie bitte? Ich wohne hier.",
+          "answers": [
+            "Wie bitte? Ich wohne hier"
+          ]
+        },
+        {
+          "id": "woher-wohin-pron",
+          "type": "pronunciation",
+          "items": [
+            "wo",
+            "wohnen",
+            "du"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "La «w» tedesca è una «v» italiana: «wo» si legge «vo». La «h» di «wohnst» non si pronuncia: serve solo ad allungare la «o».",
+          "phrase": "Wo wohnst du?",
+          "meaning": "Dove abiti?"
+        }
+      ]
+    }
+  ]
+}

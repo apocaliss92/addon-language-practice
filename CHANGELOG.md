@@ -6,6 +6,7 @@
 
 - An app older than the lessons it is shown says so, reads what it can (an exercise kind it does not know is skipped, a new field is ignored) and names the levels it cannot open; renamed words keep their review progress for every language pair, however many times they were renamed (planning#1396)
 - Content format corrected before the lessons are written: strict keys, plural-only nouns, two accepted genders, the shown article (`l'acqua`), adjective degrees, reflexive and irregular present forms, a closed set of governed cases, reorder orders as tile sequences, renames that keep progress, and German answers that accept `geht's` as `gehts` (planning#1396)
+- Content for German A1, unit 1 (Conoscersi, five lessons, pilot, not yet shipped: it needs its independent review record) (planning#1396)
 - The app icon is now part of the Dominevo app family, and the screens sit in the viewer shell: the bottom bar no longer covers content, and a lesson, test or review hides it and returns to the list on Back (planning#1396)
 - First version: a native app in the viewer for learning a language. Three tabs (Learn, Review, More) and a Settings entry for the daily reminder, in English and Italian (planning#1396)
 - Lessons per language pair and level, written ahead of time and served by the hub as an index and one file per unit. The app reads the lessons from the hub while you are online. This version ships English to Italian, A1 and A2, two units each (planning#1396)
