@@ -173,6 +173,19 @@ describe('levels that cannot be read', () => {
     expect(out.unreadable).toEqual([{ level: 'A2', reason: 'unreadable' }])
   })
 
+  it('one damaged unit leaves out only that unit, one for a newer app fails the level', async () => {
+    const { f } = fetchers()
+    const with1 = (failure: ConstructorParameters<typeof ContentUnreadableError>[0]): LevelFetchers => ({
+      ...f,
+      unit: async (e, id) => (id === unitB.id ? Promise.reject(new ContentUnreadableError(failure)) : f.unit(e, id)),
+    })
+    const damaged = await loadLevelsTolerant([entry], with1({ ok: false, reason: 'unreadable', message: 'x' }), new HashCache(), new HashCache())
+    expect(damaged.unreadable).toEqual([])
+    expect(damaged.loaded.map((l) => [l.content.units.map((u) => u.id), l.missing])).toEqual([[[unitA.id], [unitB.id]]])
+    const newer = await loadLevelsTolerant([entry], with1({ ok: false, reason: 'needs-newer-app', found: 3 }), new HashCache(), new HashCache())
+    expect(newer.unreadable).toEqual([{ level: 'A1', reason: 'needs-newer-app' }])
+  })
+
   it('a network failure is not "unreadable": the level is not named as damaged', async () => {
     const { f } = fetchers()
     const broken: LevelFetchers = { ...f, index: async () => { throw new Error('offline') } }

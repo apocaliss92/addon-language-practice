@@ -33,22 +33,26 @@ export interface LoadedLevel {
 }
 
 /**
- * A level from its index and its unit files. One unit file that cannot be read leaves only that unit out
- * (named in `missing`); the index failing fails the level, because nothing can be listed without it.
+ * A level from its index and its unit files. One unit file that is damaged or cannot be fetched leaves only that unit out
+ * (named in `missing`); one written for a newer app fails the level by that name; the index failing fails the level, because nothing can be listed without it.
  */
 export async function loadLevelTolerant(entry: CatalogLevel, fetch: LevelFetchers, indexes: HashCache<LevelIndex>, units: HashCache<UnitFile>): Promise<LoadedLevel> {
   const index = await indexes.through(entry.index.hash, () => fetch.index(entry))
   const files: UnitFile[] = []
   const missing: string[] = []
+  let damaged: ContentUnreadableError | null = null
   for (const unit of entry.units) {
     try {
       files.push(await units.through(unit.hash, () => fetch.unit(entry, unit.id)))
     } catch (error) {
-      // A file this app cannot read is not a file that is not there: it makes the level unreadable, named, never half open.
-      if (error instanceof ContentUnreadableError) throw error
+      if (error instanceof ContentUnreadableError) damaged = error
+      // A level written for a newer app is named as such, never half open. One damaged file leaves out only its unit.
+      if (error instanceof ContentUnreadableError && error.failure.reason === 'needs-newer-app') throw error
       missing.push(unit.id)
     }
   }
+  // Nothing readable and at least one file damaged: the level itself is unreadable, not empty.
+  if (files.length === 0 && damaged !== null) throw damaged
   const content: LevelContent = { id: levelIdOf(entry.pair, entry.level), from: entry.from, to: entry.to, level: entry.level, title: index.title, version: index.version, units: files }
   return { content, missing }
 }
