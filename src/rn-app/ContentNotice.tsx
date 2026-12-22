@@ -13,8 +13,10 @@ export function ContentNotice({ icon }: { readonly icon: 'book' | 'layers' }): R
       return <EmptyState icon={icon} title={t('content.loadingTitle')} body={t('content.loadingBody')} />
     case 'unreachable':
       return <EmptyState icon="wifi-off" tone="danger" title={t('content.unreachableTitle')} body={t('content.unreachableBody')} action={{ label: t('common.retry'), onPress: practice.retryContent }} />
-    case 'blocked':
-      return <EmptyState icon={icon} title={t(practice.unreadableLevels.every((u) => u.reason === 'needs-newer-app') ? 'content.newerTitle' : 'content.unreadableTitle')} body={t(practice.unreadableLevels.every((u) => u.reason === 'needs-newer-app') ? 'content.newerBody' : 'content.unreadableBody')} />
+    case 'newer-app':
+      return <EmptyState icon={icon} title={t('content.newerTitle')} body={t('content.newerBody')} />
+    case 'unreadable':
+      return <EmptyState icon={icon} title={t('content.unreadableTitle')} body={t('content.unreadableBody')} />
     case 'empty':
       return <EmptyState icon={icon} title={t('content.emptyTitle')} body={t('content.emptyBody')} />
   }

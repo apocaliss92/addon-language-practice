@@ -80,6 +80,11 @@ describe('the id maps of the content', () => {
     expect(source).toContain('content: contentSource')
   })
 
+  it('say what they could not use (warn) and which pairs have none (one info line)', () => {
+    expect(source).toMatch(/maps\.failures\) ctx\.logger\.warn/)
+    expect(source).toMatch(/maps\.absent\) ctx\.logger\.info/)
+  })
+
   it('are served by the same content filter that serves the build, so the phone can ask for them', () => {
     expect(source).toMatch(/CONTENT_PATH = [^\n]*id-map/)
   })
@@ -90,5 +95,6 @@ describe('the phone', () => {
     const api = readFileSync(new URL('../rn-app/api.ts', import.meta.url), 'utf8')
     expect(api).toContain('loadIdMaps(pairsOfCatalog(raw)')
     expect(api).toContain('/idmap/')
+    expect(readFileSync(new URL('../rn-app/practice.tsx', import.meta.url), 'utf8')).toContain('setCatalogAsk(catalogAskOf(error))')
   })
 })

@@ -29,12 +29,15 @@ export function registerIdMap(pair: string, map: IdMap | null): void {
   else MAPS.set(pair, map)
 }
 
-/** The pairs the catalog lists, in order, each once. */
-export function pairsOfCatalog(raw: unknown): readonly string[] {
+/** The pairs the catalog lists, in order, each once; or why the catalog could not be read. */
+export function readCatalogPairs(raw: unknown): { readonly pairs: readonly string[]; readonly failure: string | null } {
   const read = readContent(CatalogSchema, raw)
-  if (!read.ok) return []
-  return [...new Set([...read.value.levels.map((l) => l.pair), ...read.value.placements.map((p) => p.pair)])]
+  if (!read.ok) return { pairs: [], failure: read.reason === 'needs-newer-app' ? `written for a newer app (schema ${read.found})` : read.message }
+  return { pairs: [...new Set([...read.value.levels.map((l) => l.pair), ...read.value.placements.map((p) => p.pair)])], failure: null }
 }
+
+/** The pairs the catalog lists, none when it cannot be read (use `readCatalogPairs` to know why). */
+export const pairsOfCatalog = (raw: unknown): readonly string[] => readCatalogPairs(raw).pairs
 
 /** Why one pair's map is not in use. A pair with no `id-map.json` is not a failure: it has nothing to move. */
 export interface IdMapFailure {
@@ -42,18 +45,26 @@ export interface IdMapFailure {
   readonly message: string
 }
 
+/** What `loadIdMaps` found: the maps it could not use, and the pairs that have none (normal: a pair without renames). */
+export interface IdMapLoad {
+  readonly failures: readonly IdMapFailure[]
+  readonly absent: readonly string[]
+}
+
 /**
  * Reads `<pair>/id-map.json` for each pair through `read` (a path of the built content to its text, or null
  * when there is no such file) and registers what parses. A map that cannot be read is reported and left
  * unregistered, so progress is never moved by half a map.
  */
-export async function loadIdMaps(pairs: readonly string[], read: (path: string) => Promise<string | null>): Promise<readonly IdMapFailure[]> {
+export async function loadIdMaps(pairs: readonly string[], read: (path: string) => Promise<string | null>): Promise<IdMapLoad> {
   const failures: IdMapFailure[] = []
+  const absent: string[] = []
   for (const pair of pairs) {
     try {
       const text = await read(`${pair}/id-map.json`)
       if (text === null) {
         registerIdMap(pair, null)
+        absent.push(pair)
         continue
       }
       const parsed = readContent(IdMapSchema, JSON.parse(text))
@@ -63,7 +74,7 @@ export async function loadIdMaps(pairs: readonly string[], read: (path: string) 
       failures.push({ pair, message: error instanceof Error ? error.message : 'unreadable' })
     }
   }
-  return failures
+  return { failures, absent }
 }
 
 /**

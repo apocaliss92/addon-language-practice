@@ -76,7 +76,9 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
     const store = new ProgressStore(settingsStoreDoor(ctx.api.settingsStore), () => new Date(), (userId, pair, parts) =>
       ctx.logger.warn(`progress of a learner has unreadable parts (${parts}); the rest is kept and the raw copy is preserved`, { meta: { userId, pair } }),
     )
-    for (const failure of await loadHubIdMaps(contentSource)) ctx.logger.warn(`the id map of ${failure.pair} cannot be used (${failure.message}); its progress is not moved`)
+    const maps = await loadHubIdMaps(contentSource)
+    for (const failure of maps.failures) ctx.logger.warn(`the id map of ${failure.pair} cannot be used (${failure.message}); its progress is not moved`)
+    for (const pair of maps.absent) ctx.logger.info(`${pair} has no id map: no progress to move`)
     await store.init()
 
     await ctx.dataPlane?.serve({

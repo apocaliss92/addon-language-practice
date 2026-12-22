@@ -77,9 +77,19 @@ export function checkLock(model: PairModel): Finding[] {
     if (items.has(id) || lessons.has(id) || exercises.has(id)) findings.push(error('lock-reused', file, `${id} was removed and must not be used again`, [id]))
   }
   const progressRenames = model.idMap?.map.renames ?? {}
+  /** Where a rename chain ends: `danke` to `dankee` to `dankeee` is `dankeee`; a cycle stops where it closes. */
+  const endOf = (id: string): string => {
+    const seen = new Set<string>()
+    let current = id
+    for (let next = renamed.get(current); next !== undefined && !seen.has(current); next = renamed.get(current)) {
+      seen.add(current)
+      current = next
+    }
+    return current
+  }
   for (const [from, to] of renamed) {
     if (items.has(from)) findings.push(error('lock-reused', file, `${from} was renamed to ${to} and must not be used again`, [from]))
-    if (!items.has(to)) findings.push(error('lock-rename', file, `${from} was renamed to ${to}, which does not exist`, [from, to]))
+    if (!items.has(endOf(to))) findings.push(error('lock-rename', file, `${from} was renamed to ${to}${endOf(to) === to ? '' : ` and on to ${endOf(to)}`}, which does not exist`, [from, to]))
     if (progressRenames[from] !== to) findings.push(error('rename-no-idmap', model.idMap?.file ?? `${model.pair}/id-map.json`, `${from} was renamed to ${to} in the lock, but the id map does not move progress from one to the other; use npm run content:lock -- --pair ${model.pair} --rename ${from}=${to}`, [from, to]))
   }
   return findings

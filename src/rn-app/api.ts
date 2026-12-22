@@ -89,7 +89,7 @@ export function useLanguageApi(): LanguageApi {
         const raw = json(await request('/catalog'))
         const catalog = contentOrThrow(readContent(CatalogSchema, raw))
         // Progress written against older ids moves through the pair's map: it is part of the content, so it is read with it.
-        const failures = await loadIdMaps(pairsOfCatalog(raw), async (path) => {
+        const { failures } = await loadIdMaps(pairsOfCatalog(raw), async (path) => {
           const [pair] = path.split('/')
           try {
             return await request(`/idmap/${encodeURIComponent(pair ?? '')}`)

@@ -110,15 +110,24 @@ export async function loadIdioms(entry: CatalogLevel, fetch: LevelFetchers, deck
 }
 
 export type ContentProgress = {
-  readonly catalog: 'pending' | 'answered' | 'failed'
-  readonly levels: 'pending' | 'loaded' | 'none' | 'blocked' | 'failed'
+  /** `newer-app` / `unreadable`: the hub answered, with a catalog this app cannot read. */
+  readonly catalog: 'pending' | 'answered' | 'failed' | 'newer-app' | 'unreadable'
+  /** `newer-app` / `unreadable`: every level of the pair is one this app cannot read. */
+  readonly levels: 'pending' | 'loaded' | 'none' | 'newer-app' | 'unreadable' | 'failed'
 }
-export type ContentState = 'loading' | 'unreachable' | 'empty' | 'blocked' | 'ready'
+export type ContentState = 'loading' | 'unreachable' | 'empty' | 'newer-app' | 'unreadable' | 'ready'
 
-/** What the screens say: still asking, the hub cannot be reached, the hub answered with nothing, there is content, or every level of it is one this app cannot read (`blocked`). Never one in place of another. */
+/** How a failed catalog request counts: a catalog this app cannot read (newer schema, damaged) is named so; anything else is the hub being unreachable. */
+export function catalogAskOf(error: unknown): ContentProgress['catalog'] {
+  if (!(error instanceof ContentUnreadableError)) return 'failed'
+  return error.failure.reason === 'needs-newer-app' ? 'newer-app' : 'unreadable'
+}
+
+/** What the screens say: still asking, the hub cannot be reached, the hub answered with nothing, there is content, or what is there is written for a newer app (`newer-app`) or damaged (`unreadable`). Never one in place of another. */
 export function contentStateOf(progress: ContentProgress): ContentState {
   if (progress.catalog === 'failed' || progress.levels === 'failed') return 'unreachable'
+  if (progress.catalog === 'newer-app' || progress.catalog === 'unreadable') return progress.catalog
   if (progress.catalog === 'pending' || progress.levels === 'pending') return 'loading'
-  if (progress.levels === 'blocked') return 'blocked'
+  if (progress.levels === 'newer-app' || progress.levels === 'unreadable') return progress.levels
   return progress.levels === 'none' ? 'empty' : 'ready'
 }

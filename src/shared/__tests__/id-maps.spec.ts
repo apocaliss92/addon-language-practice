@@ -25,7 +25,7 @@ const CONTENT = join(import.meta.dirname, '..', '..', '..', 'content')
 
 // The maps come from the content on disk, the way the hub loads them: nothing is registered by hand.
 beforeAll(async () => {
-  expect(await loadIdMaps(['en-it'], async (path) => readFileSync(join(CONTENT, path), 'utf8'))).toEqual([])
+  expect((await loadIdMaps(['en-it'], async (path) => readFileSync(join(CONTENT, path), 'utf8'))).failures).toEqual([])
 })
 
 describe('applyIdMap', () => {

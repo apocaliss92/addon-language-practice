@@ -118,6 +118,25 @@ describe('an exercise of a kind this app does not know', () => {
     expect(read.ok && read.skipped).toHaveLength(1)
   })
 
+  it('is not the same as damage: a missing or non-string type, or a null entry, is unreadable data with its path', () => {
+    const damage = (entry: unknown) => {
+      const unit = withFuture()
+      const lesson = lessonsOf(unit)[0]
+      if (lesson === undefined) throw new Error('lesson')
+      lesson['exercises'] = [...exercisesOf(lesson), entry]
+      return readUnit(unit)
+    }
+    const count = exercisesOf(lessonsOf(withFuture())[0]).length
+    expect(damage({ id: 'x', items: ['hund'] })).toMatchObject({ ok: false, reason: 'unreadable', message: expect.stringContaining(`lessons.0.exercises.${count}`) })
+    expect(damage({ id: 'x', type: 7 })).toMatchObject({ ok: false, reason: 'unreadable' })
+    expect(damage(null)).toMatchObject({ ok: false, reason: 'unreadable', message: expect.stringContaining(`lessons.0.exercises.${count}`) })
+    const test: Record<string, unknown> = JSON.parse(JSON.stringify(samplePlacement()))
+    const items = Array.isArray(test['items']) ? test['items'] : []
+    for (const exercise of [{ id: 'p' }, null, { id: 'p', type: 3 }]) {
+      expect(readPlacement({ ...test, items: [...items, { level: 'A1', exercise }] })).toMatchObject({ ok: false, reason: 'unreadable', message: expect.stringContaining(`items.${items.length}.exercise`) })
+    }
+  })
+
   it('does not hide a real fault in a known kind', () => {
     const unit = raw()
     const first = exercisesOf(lessonsOf(unit)[0])[0]

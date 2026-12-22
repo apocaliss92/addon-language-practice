@@ -95,29 +95,41 @@ const idOf = (value: unknown): string | null => {
   return typeof id === 'string' ? id : null
 }
 
-/** A copy of `lessons` without the exercises of an unknown type, and without a lesson left empty by that. */
-function withoutUnknownExercises(lessons: readonly unknown[], skipped: SkippedPart[]): unknown[] {
+/** What was found wrong with the data itself (not a newer kind): where, and why. */
+const damage = (path: string, why: string): ContentFailure => ({ ok: false, reason: 'unreadable', message: `${path}: ${why}` })
+
+/** The `type` of an exercise this build does not know, `null` when it is known, or the damage when there is no type to speak of. */
+function unknownKind(exercise: unknown, path: string): { readonly type: string | null; readonly damaged: ContentFailure | null } {
+  if (!isRecord(exercise)) return { type: null, damaged: damage(path, 'not an exercise') }
+  const type = exercise['type']
+  if (typeof type !== 'string') return { type: null, damaged: damage(`${path}.type`, 'missing or not a string') }
+  return { type: knownType(type) ? null : type, damaged: null }
+}
+
+/** A copy of `lessons` without the exercises of an unknown kind (a string `type` this build does not list), and without a lesson left empty by that. A missing or non-string type is damage, not a newer kind. */
+function withoutUnknownExercises(lessons: readonly unknown[], skipped: SkippedPart[]): { readonly kept: unknown[]; readonly damaged: ContentFailure | null } {
   const kept: unknown[] = []
-  for (const lesson of lessons) {
+  for (const [at, lesson] of lessons.entries()) {
     const exercises = isRecord(lesson) ? lesson['exercises'] : undefined
     if (!isRecord(lesson) || !Array.isArray(exercises)) {
       kept.push(lesson)
       continue
     }
     const lessonId = idOf(lesson)
-    const known = exercises.filter((exercise) => {
-      const type = isRecord(exercise) ? exercise['type'] : undefined
-      if (knownType(type)) return true
-      skipped.push({ kind: 'exercise', lessonId, exerciseId: idOf(exercise), type: typeof type === 'string' ? type : null })
-      return false
-    })
+    const known: unknown[] = []
+    for (const [index, exercise] of exercises.entries()) {
+      const found = unknownKind(exercise, `lessons.${at}.exercises.${index}`)
+      if (found.damaged !== null) return { kept, damaged: found.damaged }
+      if (found.type === null) known.push(exercise)
+      else skipped.push({ kind: 'exercise', lessonId, exerciseId: idOf(exercise), type: found.type })
+    }
     if (known.length === 0 && exercises.length > 0) {
       skipped.push({ kind: 'lesson', lessonId, exerciseId: null, type: null })
       continue
     }
     kept.push({ ...lesson, exercises: known })
   }
-  return kept
+  return { kept, damaged: null }
 }
 
 export function readUnit(raw: unknown): ContentRead<UnitFile> {
@@ -125,7 +137,12 @@ export function readUnit(raw: unknown): ContentRead<UnitFile> {
   if (newer !== null) return newer
   const skipped: SkippedPart[] = []
   const lessons = isRecord(raw) ? raw['lessons'] : undefined
-  const pruned = isRecord(raw) && Array.isArray(lessons) ? { ...raw, lessons: withoutUnknownExercises(lessons, skipped) } : raw
+  let pruned = raw
+  if (isRecord(raw) && Array.isArray(lessons)) {
+    const cut = withoutUnknownExercises(lessons, skipped)
+    if (cut.damaged !== null) return cut.damaged
+    pruned = { ...raw, lessons: cut.kept }
+  }
   const read = parseDroppingUnknownKeys(UnitFileSchema, pruned)
   return read.ok ? { ...read, skipped } : read
 }
@@ -137,13 +154,14 @@ export function readPlacement(raw: unknown): ContentRead<PlacementTest> {
   const items = isRecord(raw) ? raw['items'] : undefined
   let pruned = raw
   if (isRecord(raw) && Array.isArray(items)) {
-    const kept = items.filter((entry) => {
+    const kept: unknown[] = []
+    for (const [at, entry] of items.entries()) {
       const exercise = isRecord(entry) ? entry['exercise'] : undefined
-      const type = isRecord(exercise) ? exercise['type'] : undefined
-      if (knownType(type)) return true
-      skipped.push({ kind: 'exercise', lessonId: null, exerciseId: idOf(exercise), type: typeof type === 'string' ? type : null })
-      return false
-    })
+      const found = unknownKind(exercise, `items.${at}.exercise`)
+      if (found.damaged !== null) return found.damaged
+      if (found.type === null) kept.push(entry)
+      else skipped.push({ kind: 'exercise', lessonId: null, exerciseId: idOf(exercise), type: found.type })
+    }
     pruned = { ...raw, items: kept }
   }
   const read = parseDroppingUnknownKeys(PlacementTestSchema, pruned)

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ContentUnreadableError, IdiomDeckSchema, LevelIndexSchema, UnitFileSchema, type CatalogLevel, type IdiomDeck, type LevelIndex, type UnitFile } from '../../../shared/content-schema.js'
-import { HashCache, contentStateOf, keepEqualLevels, loadIdioms, loadLevel, loadLevelTolerant, loadLevelsTolerant, type LevelFetchers } from '../level-loader.js'
+import { CatalogSchema, ContentUnreadableError, contentOrThrow, readContent, IdiomDeckSchema, LevelIndexSchema, UnitFileSchema, type CatalogLevel, type IdiomDeck, type LevelIndex, type UnitFile } from '../../../shared/content-schema.js'
+import { HashCache, catalogAskOf, contentStateOf, keepEqualLevels, loadIdioms, loadLevel, loadLevelTolerant, loadLevelsTolerant, type LevelFetchers } from '../level-loader.js'
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../../../content/en-it/a1/${path}`, import.meta.url), 'utf8'))
 const unitA = UnitFileSchema.parse(readJson('meeting-people.json'))
@@ -182,6 +182,15 @@ describe('levels that cannot be read', () => {
   })
 
   it('has its own state when every level is one this app cannot read', () => {
-    expect(contentStateOf({ catalog: 'answered', levels: 'blocked' })).toBe('blocked')
+    expect(contentStateOf({ catalog: 'answered', levels: 'newer-app' })).toBe('newer-app')
+    expect(contentStateOf({ catalog: 'answered', levels: 'unreadable' })).toBe('unreadable')
+    // the catalog request itself: schema 3 and a damaged one are named, a network error is not
+    expect(catalogAskOf(new TypeError('network'))).toBe('failed')
+    expect(catalogAskOf((() => { try { contentOrThrow(readContent(CatalogSchema, { schemaVersion: 3, levels: [], placements: [] })) } catch (e) { return e } return null })())).toBe('newer-app')
+    expect(catalogAskOf((() => { try { contentOrThrow(readContent(CatalogSchema, { schemaVersion: 2, levels: 'x' })) } catch (e) { return e } return null })())).toBe('unreadable')
+    // a catalog of a newer schema is a newer app, never "unreachable"
+    expect(contentStateOf({ catalog: 'newer-app', levels: 'pending' })).toBe('newer-app')
+    expect(contentStateOf({ catalog: 'unreadable', levels: 'pending' })).toBe('unreadable')
+    expect(contentStateOf({ catalog: 'failed', levels: 'pending' })).toBe('unreachable')
   })
 })

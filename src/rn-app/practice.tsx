@@ -6,7 +6,7 @@ import type { ProgressOp } from '../shared/progress-ops.js'
 import { AppNeedsUpdate, adoptRemote, applyLocalChange, runSync, type SyncPort, type SyncState } from '../shared/sync.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { useLanguageApi, type LanguageApi } from './api.js'
-import { HashCache, contentStateOf, keepEqualLevels, loadIdioms, loadLevelsTolerant, type ContentProgress, type ContentState, type UnreadableLevel } from './model/level-loader.js'
+import { HashCache, catalogAskOf, contentStateOf, keepEqualLevels, loadIdioms, loadLevelsTolerant, type ContentProgress, type ContentState, type UnreadableLevel } from './model/level-loader.js'
 import { PairWriter } from './model/pair-writer.js'
 import { cleanLeftovers, leavePair, loadPair } from './model/phone-store.js'
 import { activePair } from './model/stored.js'
@@ -131,7 +131,8 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
       },
       (error: unknown) => {
         logger.warn('language-practice', 'could not read the catalog', { error: messageOf(error) })
-        if (alive) setCatalogAsk('failed')
+        if (!alive) return
+        setCatalogAsk(catalogAskOf(error))
       },
     )
     return () => {
@@ -170,7 +171,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
         if (unreadable.length > 0 && failed.length === 0) {
           loadedPair.current = null
           setModules([])
-          setLevelsAsk('blocked')
+          setLevelsAsk(unreadable.every((u) => u.reason === 'needs-newer-app') ? 'newer-app' : 'unreadable')
           return
         }
         // Nothing at all could be read: the hub is out of reach. What was loaded before stays usable.

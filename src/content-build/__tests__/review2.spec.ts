@@ -47,6 +47,17 @@ describe('a rename in the lock', () => {
     expect(codes(out.findings)).toContain('lock-rename')
   })
 
+  it('may be renamed again: the end of the chain must exist, not each hop', () => {
+    const lock = sampleLock()
+    const { katze: _gone, ...items } = lock.items
+    const chained = { ...lock, items: { ...items, katzzze: { term: 'Katzzze' } }, renamed: [{ from: 'katze', to: 'katzze' }, { from: 'katzze', to: 'katzzze' }] }
+    const out = build({ unit: respelled('katze', 'katzzze', 'Katzzze'), lock: chained, idMap: idMap({ katze: 'katzze', katzze: 'katzzze' }) })
+    expect(codes(out.findings)).not.toContain('lock-rename')
+    // a chain that ends nowhere is still refused
+    const broken = build({ unit: respelled('katze', 'katzzze', 'Katzzze'), lock: { ...chained, renamed: [{ from: 'katze', to: 'katzze' }, { from: 'katzze', to: 'nowhere' }] }, idMap: idMap({ katze: 'katzze', katzze: 'nowhere' }) })
+    expect(codes(broken.findings)).toContain('lock-rename')
+  })
+
   it('never lets the old id come back: lock-reused', () => {
     const lock = { ...sampleLock(), renamed: [{ from: 'katze', to: 'hund' }] }
     const out = build({ lock, idMap: idMap({ katze: 'hund' }) })

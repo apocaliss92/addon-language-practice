@@ -28,20 +28,29 @@ afterEach(() => registerIdMap(PAIR, null))
 describe('the hub loads the maps from its built content', () => {
   it('registers the map of a pair that is not en-it, and the stored cards of a rename move', async () => {
     expect(Object.keys(reread()?.cards ?? {}).toSorted()).toEqual(['hund-alt:gender', 'hund-alt:recognise'])
-    expect(await loadHubIdMaps(builtSource(RENAMES))).toEqual([])
+    expect(await loadHubIdMaps(builtSource(RENAMES))).toEqual({ failures: [], absent: [] })
     expect(idMapOf(PAIR)?.renames).toEqual({ 'hund-alt': 'hund' })
     expect(Object.keys(reread()?.cards ?? {}).toSorted()).toEqual(['hund:gender', 'hund:recognise'])
   })
 
   it('has nothing to register for a pair without a map', async () => {
-    expect(await loadHubIdMaps(builtSource(undefined))).toEqual([])
+    expect(await loadHubIdMaps(builtSource(undefined))).toEqual({ failures: [], absent: [PAIR] })
     expect(idMapOf(PAIR)).toBeNull()
+  })
+
+  it('reports a catalog it cannot use: missing, not JSON, or failing its schema', async () => {
+    const good = builtSource(undefined)
+    const withCatalog = (text: string | null): ContentSource => ({ read: (path) => (path === 'catalog.json' ? (text === null ? null : Buffer.from(text, 'utf8')) : good.read(path)) })
+    for (const text of [null, 'not json', '{"schemaVersion":2,"levels":"nope"}', '{"schemaVersion":3,"levels":[],"placements":[]}']) {
+      const loaded = await loadHubIdMaps(withCatalog(text))
+      expect(loaded.failures.map((f) => f.pair)).toEqual(['catalog'])
+    }
   })
 
   it('reports a map it cannot read and leaves the pair unmoved', async () => {
     const good = builtSource(undefined)
     const damaged: ContentSource = { read: (path) => (path === `${PAIR}/id-map.json` ? Buffer.from('{"schemaVersion":2,"pair":"it-de","words":"nope"}', 'utf8') : good.read(path)) }
-    const failures = await loadHubIdMaps(damaged)
+    const { failures } = await loadHubIdMaps(damaged)
     expect(failures.map((f) => f.pair)).toEqual([PAIR])
     expect(idMapOf(PAIR)).toBeNull()
   })
@@ -69,7 +78,7 @@ describe('the phone loads them from the hub, over the route', () => {
 
     const catalog: unknown = await (await fetch(`${base}/catalog`)).json()
     expect(pairsOfCatalog(catalog)).toEqual([PAIR])
-    const failures = await loadIdMaps(pairsOfCatalog(catalog), async (path) => {
+    const { failures } = await loadIdMaps(pairsOfCatalog(catalog), async (path) => {
       const [pair] = path.split('/')
       const response = await fetch(`${base}/idmap/${pair}`)
       return response.status === 404 ? null : response.text()
