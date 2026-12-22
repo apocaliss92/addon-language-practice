@@ -4,9 +4,9 @@ import { addWords, emptyProgress, reviewWord, type Progress } from '../../../sha
 import { ackOf, diffOps } from '../../../shared/progress-ops.js'
 import { serialiseState } from '../../../shared/local-state.js'
 import { RATING } from '../../../shared/fsrs.js'
-import { applyLocalChange, type SyncPort, type SyncState } from '../../../shared/sync.js'
+import { applyLocalChange, OpsRejected, type SyncPort, type SyncState } from '../../../shared/sync.js'
 import { finishLesson } from '../../../shared/__tests__/fixtures.js'
-import { cleanLeftovers, legacyKeysOf, leavePair, loadPair, migrateLegacy, persistPair, type KeyValues } from '../phone-store.js'
+import { cleanLeftovers, cleanOrphans, legacyKeysOf, leavePair, loadPair, migrateLegacy, persistPair, type KeyValues } from '../phone-store.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
 let counter = 0
@@ -46,10 +46,10 @@ describe('the phone layout', () => {
   it('writes the outbox first, then only the shards that changed, then the head', async () => {
     const store = fake()
     const first = stateOf(words(100))
-    expect(await persistPair(store, null, first)).toEqual([])
+    expect((await persistPair(store, null, first)).failed).toEqual([])
     store.log.length = 0
     const next = applyLocalChange(first, reviewWord(first.progress, 'word-7', RATING.good, new Date('2026-03-11T08:00:00.000Z'), 'UTC'), newId)
-    expect(await persistPair(store, first, next)).toEqual([])
+    expect((await persistPair(store, first, next)).failed).toEqual([])
     expect(store.log[0]).toBe(`set ${keysOf('en-it').outbox}`)
     expect(store.log.at(-1)).toBe(`set ${keysOf('en-it').head}`)
     expect(store.log.filter((l) => l.includes(':c'))).toHaveLength(1)
@@ -70,7 +70,7 @@ describe('the phone layout', () => {
     const store = fake()
     const state = stateOf(words(40))
     store.failWhen = (key) => key.includes(':c')
-    const failed = await persistPair(store, null, state)
+    const { failed } = await persistPair(store, null, state)
     expect(failed.length).toBeGreaterThan(0)
     expect(failed.every((k) => k.includes(':c'))).toBe(true)
     // the queue is on the phone, so the answer still reaches the hub on the next sync
@@ -178,5 +178,135 @@ describe('what the earlier build left behind', () => {
     const store = fake({ pair: 'en-it' })
     await cleanLeftovers(store)
     expect([...store.data.keys()]).toEqual(['pair'])
+  })
+})
+
+describe('a save that fails half way', () => {
+  const edited = (): { first: SyncState; next: SyncState } => {
+    const first = stateOf(words(100))
+    const next = applyLocalChange(first, reviewWord(first.progress, 'word-7', RATING.good, new Date('2026-03-11T08:00:00.000Z'), 'UTC'), newId)
+    return { first, next }
+  }
+
+  it('a queue that cannot be written raises the dirty flag and the shards and head still land', async () => {
+    const store = fake()
+    const { first, next } = edited()
+    await persistPair(store, null, first)
+    store.failWhen = (key) => key === keysOf('en-it').outbox
+    const result = await persistPair(store, first, next)
+    expect(result.failed).toEqual([keysOf('en-it').outbox])
+    expect(result.dirty).toBe(true)
+    expect(store.data.has(keysOf('en-it').dirty)).toBe(true)
+    store.failWhen = () => false
+    const loaded = await loadPair(store, 'en-it', NOW, 'UTC', newId)
+    expect(loaded.state.dirty).toBe(true)
+    expect(loaded.state.progress.cards['word-7']?.reps).toBe(1)
+  })
+
+  it('stops when neither the queue nor the flag can be written, and writes nothing else', async () => {
+    const store = fake()
+    const { first, next } = edited()
+    await persistPair(store, null, first)
+    store.log.length = 0
+    store.failWhen = (key) => key === keysOf('en-it').outbox || key === keysOf('en-it').dirty
+    const result = await persistPair(store, first, next)
+    expect(result.dirty).toBe(false)
+    expect(store.log).toEqual([])
+  })
+
+  it('a failed shard never lets the head through', async () => {
+    const store = fake()
+    const { first, next } = edited()
+    await persistPair(store, null, first)
+    store.log.length = 0
+    store.failWhen = (key) => key.includes(':c')
+    const result = await persistPair(store, first, next)
+    expect(result.failed.length).toBeGreaterThan(0)
+    expect(store.log).not.toContain(`set ${keysOf('en-it').head}`)
+  })
+
+  it('the flag is removed once a later save wrote everything and the state is clean', async () => {
+    const store = fake()
+    const { first, next } = edited()
+    await persistPair(store, null, first)
+    store.failWhen = (key) => key === keysOf('en-it').outbox
+    await persistPair(store, first, next)
+    store.failWhen = () => false
+    const result = await persistPair(store, null, next)
+    expect(result.dirty).toBe(false)
+    expect(store.data.has(keysOf('en-it').dirty)).toBe(false)
+  })
+
+  it('migration with a failing shard never writes the head, so the old key is still the one read', async () => {
+    const store = fake({ 'state:en-it': serialiseState(stateOf(finishLesson(words(30), 'l1', 0.8, NOW, 'UTC'))) })
+    const loaded = await loadPair(store, 'en-it', NOW, 'UTC', newId)
+    store.failWhen = (key) => key.includes(':l') || key.includes(':c')
+    expect(await migrateLegacy(store, 'en-it', loaded, () => undefined)).toBe(false)
+    expect(store.data.has(keysOf('en-it').head)).toBe(false)
+    store.failWhen = () => false
+    const again = await loadPair(store, 'en-it', NOW, 'UTC', newId)
+    expect(again.migrate).toBe(true)
+    expect(Object.keys(again.state.progress.cards)).toHaveLength(30)
+  })
+})
+
+describe('leaving a pair with a dubious queue', () => {
+  const base = async (store: Fake): Promise<void> => {
+    await persistPair(store, null, stateOf(words(20)))
+    store.log.length = 0
+  }
+  const ok = (send: SyncPort['send']): SyncPort => ({ fetch: async () => ({ progress: null, notModified: false }), send })
+
+  it('keeps the pair when the hub refused a batch, and the data stays', async () => {
+    const store = fake()
+    await base(store)
+    const refusing = ok(async () => { throw new OpsRejected('malformed') })
+    expect(await leavePair(store, 'en-it', refusing, newId, NOW, 'UTC')).toBe(false)
+    expect(store.data.has(keysOf('en-it').head)).toBe(true)
+    expect(store.log.filter((l) => l.startsWith('remove'))).toEqual([])
+  })
+
+  it('a dirty flag with an empty queue still sends what the hub lacks before the pair leaves', async () => {
+    const store = fake()
+    await persistPair(store, null, { ...stateOf(words(20)), outbox: [] })
+    store.data.set(keysOf('en-it').dirty, '1')
+    let sent = 0
+    const taking = ok(async (_pair, ops) => { sent += ops.length; return ackOf(emptyProgress('en-it', NOW), ops.length) })
+    expect(await leavePair(store, 'en-it', taking, newId, NOW, 'UTC')).toBe(true)
+    expect(sent).toBeGreaterThan(0)
+  })
+
+  it('an older hub without the operations route: nothing is deleted, no throw', async () => {
+    const store = fake()
+    await base(store)
+    const old = ok(async () => { throw new Error('/progress/ops answered 404') })
+    expect(await leavePair(store, 'en-it', old, newId, NOW, 'UTC')).toBe(false)
+    expect(store.log.filter((l) => l.startsWith('remove'))).toEqual([])
+    expect(Object.keys((await loadPair(store, 'en-it', NOW, 'UTC', newId)).state.progress.cards)).toHaveLength(20)
+  })
+})
+
+describe('keys left behind by a crash between the head and the removal', () => {
+  const left = async (): Promise<Fake> => {
+    const store = fake({ 'state:en-it': 'x', 'progress:en-it': 'y', 'outbox:en-it': 'z' })
+    await persistPair(store, null, stateOf(words(10)))
+    return store
+  }
+
+  it('removes the earlier layout keys when the head is valid', async () => {
+    const store = await left()
+    const loaded = await loadPair(store, 'en-it', NOW, 'UTC', newId)
+    expect(loaded.headValid).toBe(true)
+    await cleanOrphans(store, 'en-it', loaded)
+    for (const key of legacyKeysOf('en-it')) expect(store.data.has(key)).toBe(false)
+  })
+
+  it('keeps them when the head cannot be read, because they are then the only copy', async () => {
+    const store = fake({ 'state:en-it': serialiseState(stateOf(words(10))) })
+    store.data.set(keysOf('en-it').head, '{not json')
+    const loaded = await loadPair(store, 'en-it', NOW, 'UTC', newId)
+    expect(loaded.headValid).toBe(false)
+    await cleanOrphans(store, 'en-it', loaded)
+    expect(store.data.has('state:en-it')).toBe(true)
   })
 })

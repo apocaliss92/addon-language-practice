@@ -15,6 +15,8 @@ import { FALLBACK_ZONE } from './time-zone.js'
 export interface PairKeys {
   readonly head: string
   readonly outbox: string
+  /** Present while the queue cannot be trusted to hold everything the hub lacks (see `SyncState.dirty`). */
+  readonly dirty: string
   readonly cards: (shard: number) => string
   readonly lessons: (shard: number) => string
   /** Every key a pair can have (heads, outbox and all shards), for removing a pair. */
@@ -26,7 +28,7 @@ export function keysOf(pair: string): PairKeys {
   const cards = (shard: number): string => `${base}:c${shardName(shard)}`
   const lessons = (shard: number): string => `${base}:l${shardName(shard)}`
   const shards = Array.from({ length: SHARD_COUNT }, (_, i) => i)
-  return { head: `${base}:head`, outbox: `${base}:outbox`, cards, lessons, all: () => [`${base}:head`, `${base}:outbox`, ...shards.map(cards), ...shards.map(lessons)] }
+  return { head: `${base}:head`, outbox: `${base}:outbox`, dirty: `${base}:dirty`, cards, lessons, all: () => [`${base}:head`, `${base}:outbox`, `${base}:dirty`, ...shards.map(cards), ...shards.map(lessons)] }
 }
 
 const OUTCOME_CODE: Readonly<Record<LessonOutcome, string>> = { right: 'r', wrong: 'w', ungraded: 'u', skipped: 's' }

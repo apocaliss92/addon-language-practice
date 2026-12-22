@@ -32,6 +32,8 @@ export const rawKeyOf = (pair: string, raw: string): string => `progress-raw:${p
 export interface LoadedPair extends LoadedState {
   /** The pair was read from the previous layout: it has to be written in the new one (`migrateLegacy`). */
   readonly migrate: boolean
+  /** The pair was read from a head that parsed: the earlier layout's keys, if any are left, are orphans. */
+  readonly headValid: boolean
 }
 
 const range = Array.from({ length: SHARD_COUNT }, (_, i) => i)
@@ -57,7 +59,7 @@ function parseJson(text: string | null): unknown {
 export async function loadPair(store: KeyValues, pair: string, now: Date, zone: string, newId: () => string): Promise<LoadedPair> {
   const keys = keysOf(pair)
   const head = await store.getItem(keys.head)
-  if (head === null) {
+  const fromLegacy = async (): Promise<LoadedPair> => {
     const loaded = loadState(
       pair,
       { state: await store.getItem(`state:${pair}`), legacyProgress: await store.getItem(`progress:${pair}`), legacyOutbox: await store.getItem(`outbox:${pair}`) },
@@ -65,45 +67,71 @@ export async function loadPair(store: KeyValues, pair: string, now: Date, zone: 
       zone,
       newId,
     )
-    return { ...loaded, migrate: !loaded.fresh && !loaded.newerVersion }
+    return { ...loaded, migrate: !loaded.fresh && !loaded.newerVersion, headValid: false }
   }
+  if (head === null) return fromLegacy()
   const cards = await readAll(store, range.map(keys.cards))
   const lessons = await readAll(store, range.map(keys.lessons))
   const outboxText = await store.getItem(keys.outbox)
+  const dirty = (await store.getItem(keys.dirty)) !== null
   const read = assemble(pair, head, [...cards.values()], [...lessons.values()], now, zone)
-  const queue = outboxText === null ? { ops: [], readable: true } : readOutbox(parseJson(outboxText))
   if (read === null) {
-    return { state: { progress: { ...emptyProgress(pair, now), rev: 0 }, outbox: queue.ops }, keepRaw: head, newerVersion: false, fresh: false, migrate: false }
+    // A head that cannot be read is not a commit marker: when the earlier layout's keys are still there they are the copy to move.
+    const legacy = await fromLegacy()
+    if (!legacy.fresh) return legacy
+    return { state: { progress: { ...emptyProgress(pair, now), rev: 0 }, outbox: [], dirty: true }, keepRaw: head, newerVersion: false, fresh: false, migrate: false, headValid: false }
   }
+  const queue = outboxText === null ? { ops: [], readable: true } : readOutbox(parseJson(outboxText))
   const newerVersion = read.dropped.some((d) => d.part === 'newer-version')
   const keepRaw = read.dropped.length > 0 ? JSON.stringify(Object.fromEntries([[keys.head, head], ...cards, ...lessons])) : null
   const rev = queue.readable ? read.progress.rev : 0
-  return { state: { progress: { ...read.progress, rev }, outbox: queue.ops }, keepRaw, newerVersion, fresh: false, migrate: false }
+  // A queue that cannot be read whole means the next sync compares the whole document with the hub's.
+  const untrusted = dirty || !queue.readable
+  return { state: { progress: { ...read.progress, rev }, outbox: queue.ops, ...(untrusted ? { dirty: true } : {}) }, keepRaw, newerVersion, fresh: false, migrate: false, headValid: true }
+}
+
+export interface Persisted {
+  /** The keys that could not be written; empty means the phone holds what was asked. */
+  readonly failed: readonly string[]
+  /** The phone holds the "queue cannot be trusted" flag (also when only this save had to raise it). */
+  readonly dirty: boolean
 }
 
 /**
- * Saves a change from `before` to `after` (everything when `before` is null). Returns the keys that could
- * not be written; an empty list means the phone holds `after`.
+ * Saves a change from `before` to `after` (everything when `before` is null), in this order: the queue,
+ * then the shards, then the head. The head is the commit marker, so it is written only after every shard
+ * landed: a failed shard stops the save before it. A queue that could not be written raises a small
+ * `dirty` flag first (the next sync then compares the whole document with the hub's); when even that
+ * cannot be written the save stops, and the caller still sends the change from memory.
  */
-export async function persistPair(store: KeyValues, before: SyncState | null, after: SyncState): Promise<readonly string[]> {
+export async function persistPair(store: KeyValues, before: SyncState | null, after: SyncState): Promise<Persisted> {
   const keys = keysOf(after.progress.pair)
   const writes = valuesToWrite(before?.progress ?? null, after.progress)
   const head = writes.get(keys.head)
   writes.delete(keys.head)
-  const ordered: [string, string | null][] = []
-  if (before === null || before.outbox !== after.outbox) ordered.push([keys.outbox, serialiseOutbox(after.outbox)])
-  ordered.push(...writes)
-  if (head !== undefined) ordered.push([keys.head, head])
   const failed: string[] = []
-  for (const [key, value] of ordered) {
+  let onDisk = before?.dirty === true
+  const put = async (key: string, value: string | null): Promise<boolean> => {
     try {
       if (value === null) await store.removeItem(key)
       else await store.setItem(key, value)
+      return true
     } catch {
       failed.push(key)
+      return false
     }
   }
-  return failed
+  let mustFlag = after.dirty === true
+  if ((before === null || before.outbox !== after.outbox) && !(await put(keys.outbox, serialiseOutbox(after.outbox)))) mustFlag = true
+  if (mustFlag && !onDisk) {
+    if (!(await put(keys.dirty, '1'))) return { failed, dirty: false }
+    onDisk = true
+  }
+  for (const [key, value] of writes) if (!(await put(key, value))) return { failed, dirty: onDisk }
+  if (head !== undefined && !(await put(keys.head, head))) return { failed, dirty: onDisk }
+  // A first save (nothing known about the phone) clears a flag left by an earlier one; a later one only when it set the flag.
+  if (!mustFlag && (onDisk || before === null) && (await put(keys.dirty, null))) onDisk = false
+  return { failed, dirty: onDisk }
 }
 
 /**
@@ -120,7 +148,7 @@ export async function migrateLegacy(store: KeyValues, pair: string, loaded: Load
       return false
     }
   }
-  const failed = await persistPair(store, null, loaded.state)
+  const { failed } = await persistPair(store, null, loaded.state)
   if (failed.length > 0) {
     report(`could not write ${failed.length} keys of ${pair}; the old keys stay`)
     return false
@@ -144,10 +172,30 @@ export async function leavePair(store: KeyValues, pair: string, port: SyncPort, 
   const loaded = await loadPair(store, pair, now, zone, newId)
   if (loaded.fresh || loaded.newerVersion) return false
   const result = await runSync(loaded.state, port, newId, now)
-  const failed = loaded.migrate ? [] : await persistPair(store, loaded.state, result.state)
-  if (result.error !== null || result.state.outbox.length > 0 || failed.length > 0) return false
+  // A batch the hub refused is data the hub does not have: the pair stays, whatever the queue looks like now.
+  if (result.error !== null || result.rejected > 0 || result.state.dirty === true || result.state.outbox.length > 0) return false
+  if (!loaded.migrate) {
+    const saved = await persistPair(store, loaded.state, result.state)
+    if (saved.failed.length > 0 || saved.dirty) return false
+  }
   for (const key of [...keysOf(pair).all(), ...legacyKeysOf(pair)]) await store.removeItem(key)
   return true
+}
+
+/**
+ * Removes the earlier layout's keys of a pair whose new head is valid: a crash between writing the head
+ * and removing them leaves them behind, and nothing reads them any more. Never runs without a valid head,
+ * because then they are the only copy.
+ */
+export async function cleanOrphans(store: KeyValues, pair: string, loaded: LoadedPair): Promise<void> {
+  if (!loaded.headValid) return
+  for (const key of legacyKeysOf(pair)) {
+    try {
+      await store.removeItem(key)
+    } catch {
+      // kept for the next start
+    }
+  }
 }
 
 /**

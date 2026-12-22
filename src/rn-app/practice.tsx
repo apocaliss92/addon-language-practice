@@ -7,7 +7,8 @@ import { AppNeedsUpdate, adoptRemote, applyLocalChange, runSync, type SyncPort, 
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { useLanguageApi, type LanguageApi } from './api.js'
 import { HashCache, contentStateOf, loadIdioms, loadLevel, type ContentProgress, type ContentState } from './model/level-loader.js'
-import { cleanLeftovers, leavePair, loadPair, migrateLegacy, persistPair, rawKeyOf } from './model/phone-store.js'
+import { PairWriter } from './model/pair-writer.js'
+import { cleanLeftovers, leavePair, loadPair } from './model/phone-store.js'
 import { activePair } from './model/stored.js'
 
 const NAMESPACE = 'language-practice'
@@ -166,9 +167,6 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   // 3. the progress of the active pair: phone first, then synced with the hub as small operations
   const stateRef = useRef<SyncState | null>(null)
   /** What the phone holds for the active pair, as far as it is known; null before the first read and after a failed move. */
-  const saved = useRef<SyncState | null>(null)
-  /** Saves run one after another: a save writes the difference from the last one that succeeded. */
-  const writes = useRef<Promise<unknown>>(Promise.resolve())
   const syncing = useRef(false)
   const syncAgain = useRef(false)
   /** Operations of changes made while a sync was in flight; the sync's result does not contain them. */
@@ -180,15 +178,23 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     return `${deviceId.current}${Date.now().toString(36)}${counter.current.toString(36)}`
   }, [])
 
-  const save = useCallback((next: SyncState): void => {
-    writes.current = writes.current.then(async () => {
-      const failed = await persistPair(store.current, saved.current, next)
-      if (failed.length === 0) saved.current = next
-      // On a failure `saved` stays where it was, so the next save writes this change's shards again.
-      setSaveFailed(failed.length > 0)
-      if (failed.length > 0) logger.warn('language-practice', 'the phone could not save the progress; it is kept in memory and sent to the hub', { keys: failed.join(',') })
-    })
-  }, [])
+  const writer = useMemo(
+    () =>
+      new PairWriter(
+        () => store.current,
+        { warn: (message, fields) => logger.warn('language-practice', message, fields) },
+        (landed, failed, next) => {
+          setSaveFailed(!landed)
+          if (landed) return
+          // The queue on the phone cannot be trusted now: the next sync compares the whole document with the hub's.
+          const latest = stateRef.current
+          if (latest !== null && latest.dirty !== true && latest.progress.pair === next.progress.pair) stateRef.current = { ...latest, dirty: true }
+          logger.warn('language-practice', 'the phone could not save the progress; it is kept in memory and sent to the hub', { keys: failed.join(',') })
+        },
+      ),
+    [],
+  )
+  const save = useCallback((next: SyncState): void => writer.save(next), [writer])
 
   const commit = useCallback(
     (next: SyncState): void => {
@@ -221,10 +227,12 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
         commit({
           progress: adoptRemote(latest.progress, result.state.progress, late),
           outbox: [...result.state.outbox, ...late],
+          ...(result.state.dirty === true ? { dirty: true } : {}),
         })
-        const pending = result.error !== null || result.state.outbox.length > 0
+        const pending = result.error !== null || result.state.outbox.length > 0 || result.state.dirty === true
         setSyncPending(pending)
         if (result.error instanceof AppNeedsUpdate) setNeedsUpdate(true)
+        if (result.rejected > 0) logger.warn('language-practice', 'the hub refused some changes; they stay on the phone and the whole document is compared next time', { rejected: String(result.rejected) })
         if (result.error !== null) logger.warn('language-practice', 'progress kept on the phone; the hub did not take it', { error: messageOf(result.error) })
       } while (syncAgain.current)
     } finally {
@@ -235,7 +243,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   useEffect(() => {
     if (!ready || pair === null) {
       stateRef.current = null
-      saved.current = null
+      writer.forget()
       setProgress(null)
       return
     }
@@ -247,25 +255,14 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
       // A document from a newer app is not ours to rewrite: it stays on the phone exactly as it is.
       if (loaded.newerVersion) {
         stateRef.current = null
-        saved.current = null
+        writer.forget()
         setProgress(null)
         return
       }
       stateRef.current = loaded.state
       setProgress(loaded.state.progress)
-      if (loaded.migrate) {
-        // Every new key is written, the raw copy included, before one old key goes; a failure keeps them all.
-        const moved = await migrateLegacy(store.current, pair, loaded, (message) => logger.warn('language-practice', message, {}))
-        saved.current = moved ? loaded.state : null
-      } else {
-        saved.current = loaded.state
-        if (loaded.keepRaw !== null) {
-          // Anything this build could not read whole is kept as it was, and awaited like any other write.
-          const raw = loaded.keepRaw
-          await store.current.setItem(rawKeyOf(pair, raw), raw).catch((error: unknown) => logger.warn('language-practice', 'could not keep the raw copy of the progress', { error: messageOf(error) }))
-          logger.warn('language-practice', 'the progress on the phone was not in this build\'s shape; the raw copy is kept', {})
-        }
-      }
+      // The move and the raw copy are writes like any other: they run in the chain, before the first save of a change.
+      await writer.setUp(pair, loaded)
       await sync()
       const current = stateRef.current
       const zone = deviceTimeZone()
@@ -277,7 +274,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     return () => {
       alive = false
     }
-  }, [ready, pair, commit, sync, newId])
+  }, [ready, pair, commit, sync, newId, writer])
 
   const update = useCallback(
     (change: ProgressUpdate): void => {
@@ -298,7 +295,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
       writeKey(KEY_PAIR, next)
       if (previous === null || previous === next) return
       // The hub is the authority: the old pair leaves the phone only once the hub has taken every change of it.
-      writes.current = writes.current.then(() =>
+      writer.run(() =>
         leavePair(store.current, previous, port, newId, new Date(), deviceTimeZone()).then(
           (removed) => logger.info('language-practice', removed ? `${previous} is on the hub only now` : `${previous} stays on the phone until the hub has taken it`, {}),
           (error: unknown) => logger.warn('language-practice', `could not leave ${previous}`, { error: messageOf(error) }),
