@@ -25,3 +25,19 @@ export function afterTurn(queue: readonly Turn[], rating: Rating | null): readon
   const at = lastOfGroup + 1
   return [...rest.slice(0, at), { ...head, again: true }, ...rest.slice(at)]
 }
+
+/** The queue after `turn` was settled: unchanged when `turn` is no longer the first (a double tap settles it twice, and must not drop the next one). */
+export function settleTurn(queue: readonly Turn[], turn: Turn, rating: Rating | null): readonly Turn[] {
+  const [head] = queue
+  return head !== undefined && sameTurn(head, turn) ? afterTurn(queue, rating) : queue
+}
+
+const sameTurn = (a: Turn, b: Turn): boolean => a.id === b.id && a.again === b.again
+
+/** True the first time `what` is claimed for this turn, false after: a double tap rates, stores or skips once. */
+export function firstClaim(claimed: Set<string>, what: string, turn: Turn): boolean {
+  const key = `${what}:${turn.id}:${turn.again ? 'again' : 'first'}`
+  if (claimed.has(key)) return false
+  claimed.add(key)
+  return true
+}

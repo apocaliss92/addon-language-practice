@@ -232,10 +232,38 @@ export function normalizeDays(days: Iterable<string>): string[] {
   return [...new Set(days)].toSorted().slice(-MAX_DAYS)
 }
 
+/** Which entry of a day survives the cap last: a wrong answer (it is the mistake the next review needs), then everything else, then skips, ungraded answers and cards (a card's due date already moved). */
+function keepRank(id: string): number {
+  if (id.startsWith('c/')) return 4
+  const letter = /^([wrsu])\d+\//.exec(id)?.[1]
+  return letter === 'w' ? 0 : letter === 's' ? 2 : letter === 'u' ? 3 : 1
+}
+
+type CutObserver = (day: string, cut: readonly string[]) => void
+const cutObservers = new Set<CutObserver>()
+
+/** Be told when the cap removed entries of a day, so a cut is never silent. Returns the function that stops listening. */
+export function observeDailyCuts(observer: CutObserver): () => void {
+  cutObservers.add(observer)
+  return () => {
+    cutObservers.delete(observer)
+  }
+}
+
+/** The ids of one day, de-duplicated and cut to the cap: what goes first is ranked (`keepRank`), then by text, so two phones cut the same ids. Sorted as stored. */
+function capDay(day: string, ids: readonly string[]): string[] {
+  const unique = [...new Set(ids)]
+  if (unique.length <= MAX_DAILY_BLOCKS) return unique.toSorted()
+  const ranked = unique.toSorted((a, b) => keepRank(a) - keepRank(b) || (a < b ? -1 : a > b ? 1 : 0))
+  const cut = ranked.slice(MAX_DAILY_BLOCKS)
+  for (const observer of cutObservers) observer(day, cut)
+  return ranked.slice(0, MAX_DAILY_BLOCKS).toSorted()
+}
+
 export function normalizeDaily(daily: Readonly<Record<string, readonly string[]>>): Progress['daily'] {
   const keep = Object.keys(daily).toSorted().slice(-MAX_DAILY_DAYS)
   const out: Record<string, string[]> = {}
-  for (const day of keep) out[day] = [...new Set(daily[day] ?? [])].toSorted().slice(0, MAX_DAILY_BLOCKS)
+  for (const day of keep) out[day] = capDay(day, daily[day] ?? [])
   return out
 }
 

@@ -38,3 +38,11 @@ export function once<A>(act: (arg: A) => void): (arg: A) => void {
     act(arg)
   }
 }
+
+/**
+ * Continue as the stage wires it: the first press runs the handler that is current at that moment (the screen re-renders
+ * with new handlers), and any later press does nothing.
+ */
+export function continueOnce<A>(current: () => (arg: A) => void): (arg: A) => void {
+  return once((arg: A) => current()(arg))
+}

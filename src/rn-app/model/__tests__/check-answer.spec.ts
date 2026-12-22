@@ -27,3 +27,18 @@ describe('the player grades under the exercise rules', () => {
     expect(checkAnswer(exercise, text('mangiano'), 'it').grade).toBe('wrong')
   })
 })
+
+describe('the check step the player runs', () => {
+  it('grades through the exercise rules and records that grade in the session', async () => {
+    const { checkStep } = await import('../check-answer.js')
+    const { startSession } = await import('../session.js')
+    const exercise = { ...make.fill('f9', 'Das ist das ___ (Maß).', ['Maße']), distinct: ['Masse'] }
+    const session = startSession([exercise])
+    const wrong = checkStep(exercise, session, text('Masse'), 'de')
+    expect(wrong.graded.grade).toBe('wrong')
+    expect(wrong.step.settled.length + wrong.step.waiting.length).toBe(1)
+    const right = checkStep(exercise, session, text('Maße'), 'de')
+    expect(right.graded.grade).toBe('right')
+    expect(right.step.settled.map((s) => s.outcome)).toEqual(['right'])
+  })
+})

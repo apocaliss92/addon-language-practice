@@ -2,13 +2,13 @@ import { useMemo, useRef, useState } from 'react'
 import { Text, View } from 'react-native'
 import { Button, KitScreenScroll } from '@dominevo/viewer-kit'
 import type { Exercise, Language } from '../../shared/content-schema.js'
-import { checkAnswer } from '../model/check-answer.js'
+import { checkStep } from '../model/check-answer.js'
 import { choiceOrder, shuffledOrder } from '../model/choice-order.js'
 import { answerOf, emptyDraft, type Draft } from '../model/draft.js'
 import { feedbackOf, type Feedback } from '../model/feedback.js'
 import { optionsOf, rightIndexOf } from '../model/grade.js'
-import { groupOf, recordResult, type Session, type SkillGroup, type Step } from '../model/session.js'
-import { once } from '../model/settle-step.js'
+import { groupOf, type Session, type SkillGroup, type Step } from '../model/session.js'
+import { continueOnce } from '../model/settle-step.js'
 import type { SaveNotice } from '../model/save-notice.js'
 import { SaveNoticeLine } from '../path/SaveNoticeLine.js'
 import { Notice } from '../path/Notice.js'
@@ -62,8 +62,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
 
   const check = (): void => {
     if (answer === null || locked) return
-    const graded = checkAnswer(exercise, answer, language)
-    const step = recordResult(session, graded.grade)
+    const { graded, step } = checkStep(exercise, session, answer, language)
     if (silent) {
       onSettle(step)
       return
@@ -74,7 +73,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
   // Continue acts once: a second tap before the next exercise replaces this one does nothing.
   const latest = useRef(onAdvance)
   latest.current = onAdvance
-  const advance = useMemo(() => once((step: Step) => latest.current(step)), [])
+  const advance = useMemo(() => continueOnce((): ((step: Step) => void) => latest.current), [])
 
   const waiting = exercise.type === 'match' && draft.match.pending !== null ? exercise.pairs[draft.match.pending]?.left : undefined
   const checkLabel = waiting === undefined ? t('player.check') : t('player.matchTapMeaning', { word: waiting })

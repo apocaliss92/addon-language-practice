@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as make from './make.js'
-import { advanceStep, once, storeStep } from '../settle-step.js'
+import { advanceStep, continueOnce, once, storeStep } from '../settle-step.js'
 import { recordResult, startSession } from '../session.js'
 
 const fill = (id: string) => make.fill(id, 'Io ___.', ['sono'])
@@ -46,5 +46,19 @@ describe('Continue', () => {
     press('step')
     press('step')
     expect(act).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('Continue as the stage wires it', () => {
+  it('runs the handler that is current when it is pressed, once, however many times it is pressed', () => {
+    const first = vi.fn()
+    const second = vi.fn()
+    let current = first
+    const press = continueOnce<number>(() => current)
+    current = second
+    press(1)
+    press(2)
+    expect(first).not.toHaveBeenCalled()
+    expect(second.mock.calls).toEqual([[1]])
   })
 })

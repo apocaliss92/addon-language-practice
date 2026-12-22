@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { logger, useKitStorage } from '@dominevo/viewer-kit'
 import type { Catalog, CatalogLevel, IdiomDeck, LevelContent, LevelIndex, PlacementTest, UnitFile } from '../shared/content-schema.js'
-import { setReminder, type Progress } from '../shared/progress.js'
+import { MAX_DAILY_BLOCKS, observeDailyCuts, setReminder, type Progress } from '../shared/progress.js'
 import type { ProgressOp } from '../shared/progress-ops.js'
 import { applyIdMap, applyIdMapToOps, idMapOf } from '../shared/id-maps.js'
 import { AppNeedsUpdate, adoptRemote, applyLocalChange, runSync, withCurrentIds, type SyncPort, type SyncState } from '../shared/sync.js'
@@ -339,6 +339,15 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     const moved = withCurrentIds(current, newId)
     if (moved !== current) commit(moved)
   }, [catalog, commit, newId])
+
+  // A day of the review keeps at most 50 entries: what the cap removes is said, never dropped silently.
+  useEffect(
+    () =>
+      observeDailyCuts((day, cut) => {
+        logger.warn('language-practice', `the daily review of ${day} kept ${MAX_DAILY_BLOCKS} entries and cut ${cut.length}`, { day, cut: cut.length, wrong: cut.filter((id) => /^w\d+\//.test(id)).length })
+      }),
+    [],
+  )
 
   const update = useCallback(
     (change: ProgressUpdate): void => {

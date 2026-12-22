@@ -4,7 +4,7 @@ import { recordReviewMinutes } from '../../../../shared/progress.js'
 import { LONGEST_GAP_MS, minutesOf, startClock, tick } from '../active.js'
 import { addSitting, minutesOnThisPhone } from '../minutes.js'
 import { buildPlan } from '../plan.js'
-import { afterTurn, turnsOf, type Turn } from '../run.js'
+import { afterTurn, firstClaim, settleTurn, turnsOf, type Turn } from '../run.js'
 import { weekOf } from '../week.js'
 import { ALL, DAY, NOON, ZONE, answered, cardIdsOf, done, poolOfSize, withCards } from './world.js'
 
@@ -72,5 +72,35 @@ describe('the week row', () => {
 
   it('puts a Sunday at the end of its own week', () => {
     expect(weekOf({ days: [] }, '2030-03-10')[6]?.today).toBe(true)
+  })
+})
+
+describe('a turn is settled once', () => {
+  const queue = [turn('due', 'c1', 'card'), turn('due', 'c2', 'card'), turn('rest', 'e1')]
+
+  it('a second settle of the same turn (a double tap) drops nothing', () => {
+    const first = queue[0]
+    if (first === undefined) throw new Error('no turn')
+    const once = settleTurn(queue, first, RATING.good)
+    expect(once.map((t) => t.id)).toEqual(['c2', 'e1'])
+    expect(settleTurn(once, first, RATING.good).map((t) => t.id)).toEqual(['c2', 'e1'])
+  })
+
+  it('a card rated No twice in a row by a double tap is put back once', () => {
+    const first = queue[0]
+    if (first === undefined) throw new Error('no turn')
+    const once = settleTurn(queue, first, RATING.again)
+    expect(settleTurn(once, first, RATING.again).map((t) => `${t.id}${t.again ? '*' : ''}`)).toEqual(['c2', 'c1*', 'e1'])
+  })
+
+  it('claims what happens on a turn once: the rating, the outcome', () => {
+    const claimed = new Set<string>()
+    const first = queue[0]
+    if (first === undefined) throw new Error('no turn')
+    expect(firstClaim(claimed, 'rate', first)).toBe(true)
+    expect(firstClaim(claimed, 'rate', first)).toBe(false)
+    expect(firstClaim(claimed, 'outcome', first)).toBe(true)
+    // the same card asked a second time is another turn
+    expect(firstClaim(claimed, 'rate', { ...first, again: true })).toBe(true)
   })
 })
