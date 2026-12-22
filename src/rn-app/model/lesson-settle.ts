@@ -13,7 +13,7 @@ import type { Settled } from './session.js'
  * exercise and leaves before Continue has finished the lesson all the same.
  */
 export function settleInLesson(progress: Progress, levels: readonly LevelContent[], lesson: Lesson, settled: Settled, now: Date, zone: string, caps: DeviceCapabilities = DEVICE_CAPABILITIES): Progress {
-  const marked = markExercise(progress, lesson.id, settled.exercise.id, settled.outcome, now, zone, shownIds(lesson.exercises, caps))
+  const marked = markExercise(progress, lesson.id, settled.exercise.id, settled.outcome, now, zone, shownIds(lesson.exercises, caps), settled.shown ?? null)
   const next = settled.outcome === 'skipped' ? marked : addWords(marked, cardsMetIn(settled.exercise), now)
   const current = next.level ?? 'A1'
   const level = levelAfterProgress(next, levels, current, caps)

@@ -29,18 +29,36 @@ export function genderColour(profile: LanguageProfile, gender: Gender): GenderCo
   }
 }
 
+/** The outline a gender's box is drawn with, besides its colour: a colour alone is not a sign a colour-blind learner can read. */
+export type GenderShape = 'square' | 'round' | 'tab'
+
+/** The shape follows the same class as the colour: masculine and common are square, feminine round, neuter a tab (round on one side, square on the other). `null` where there is no colour either. */
+export function genderShape(profile: LanguageProfile, gender: Gender): GenderShape | null {
+  switch (genderColour(profile, gender)) {
+    case 'categoryA':
+      return 'square'
+    case 'categoryB':
+      return 'round'
+    case 'categoryC':
+      return 'tab'
+    case null:
+      return null
+  }
+}
+
 export interface GenderBadge {
   readonly gender: Gender
   /** The article to write before the noun, or `null`: show the gender label instead. */
   readonly article: string | null
   readonly colour: GenderColour | null
+  readonly shape: GenderShape | null
 }
 
 /** How a noun's gender is shown, or `null` when the language has no genders or does not list this one. */
 export function genderBadge(profile: LanguageProfile, gender: Gender | undefined): GenderBadge | null {
   const entry = profile.genders.find((g) => g.gender === gender)
   if (gender === undefined || entry === undefined) return null
-  return { gender, article: entry.article, colour: genderColour(profile, gender) }
+  return { gender, article: entry.article, colour: genderColour(profile, gender), shape: genderShape(profile, gender) }
 }
 
 /**

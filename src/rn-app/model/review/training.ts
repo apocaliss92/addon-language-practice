@@ -1,11 +1,11 @@
 import { RATING, type Rating } from '../../../shared/fsrs.js'
 import type { ActivityId } from '../../../shared/content-schema.js'
-import { completeReview, reviewWord, type LessonOutcome, type Progress } from '../../../shared/progress.js'
+import { completeReview, reviewWord, type Progress } from '../../../shared/progress.js'
 import type { DeviceCapabilities } from '../../capabilities.js'
 import { activityOf, activityStates, type UnavailableReason } from '../today/activities.js'
 import { isDueOn } from '../today/due.js'
 import { intervalOf, intervalsOf, type CardIntervals } from '../today/intervals.js'
-import { markerText, type MarkerKind } from '../today/markers.js'
+import { markerText } from '../today/markers.js'
 import { standingsOf } from '../today/mistakes.js'
 import { rankOf } from '../today/plan.js'
 import type { PoolExercise } from '../today/pool.js'
@@ -84,11 +84,3 @@ export function modeStates(caps: DeviceCapabilities): readonly ModeState[] {
   const reason = (id: ActivityId): UnavailableReason | null => states.find((s) => s.id === id)?.reason ?? null
   return [{ id: 'cards', reason: null }, { id: 'listening', reason: reason('listening') }, { id: 'writing', reason: reason('writing') }, { id: 'speaking', reason: reason('speaking') }]
 }
-
-/** How an answer given in free training is kept: right and wrong only, a skipped or an ungraded answer says nothing about the learner. */
-export function trainedOutcome(outcome: LessonOutcome): MarkerKind | null {
-  return outcome === 'right' ? 'trainedRight' : outcome === 'wrong' ? 'trainedWrong' : null
-}
-
-/** The run a trained answer is written at: the lesson's current one, so a later lesson run outranks it as it outranks a review. */
-export const trainedRun = (progress: Progress, lessonId: string): number => progress.completed[lessonId]?.run ?? 0

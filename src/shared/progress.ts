@@ -12,6 +12,7 @@
 import { z } from 'zod'
 import { newCard, reviewCard, type CardState, type FsrsCard, type Rating } from './fsrs.js'
 import { ACTIVITIES, LanguageSchema, LevelSchema, type ActivityId } from './content-schema.js'
+import { answerEntry, capMistakes, effectiveMistake, mergeMistakes, MistakesSchema } from './mistakes.js'
 import { dayKey, FALLBACK_ZONE, isTimeZone, localTime } from './time-zone.js'
 
 export { dayKey } from './time-zone.js'
@@ -188,6 +189,8 @@ export const ProgressSchema = z.object({
   days: z.array(DaySchema).max(MAX_DAYS),
   /** Per local day, the ids of the blocks of the daily review that were completed. */
   daily: z.record(DaySchema, z.array(IdSchema).max(MAX_DAILY_BLOCKS)),
+  /** Per exercise id, the last wrong answer and the right answers since (see `mistakes.ts`). Absent in documents an older app wrote. */
+  mistakes: MistakesSchema.default({}),
   reminder: ReminderSchema,
   /** How long the daily review is. Lessons are not timed. */
   reviewMinutes: ReviewMinutesSchema,
@@ -217,6 +220,7 @@ export function emptyProgress(pair: string, now: Date): Progress {
     cards: {},
     days: [],
     daily: {},
+    mistakes: {},
     reminder: DEFAULT_REMINDER,
     reviewMinutes: DEFAULT_REVIEW_MINUTES,
     reviewMinutesToday: null,
@@ -232,10 +236,9 @@ export function normalizeDays(days: Iterable<string>): string[] {
   return [...new Set(days)].toSorted().slice(-MAX_DAYS)
 }
 
-/** Which entry of a day survives the cap last: a wrong answer (it is the mistake the next review needs), then everything else, then skips, ungraded answers and cards (a card's due date already moved), and last the free training's answers (`R`/`W`: only the mistakes list reads them). */
+/** Which entry of a day survives the cap last: a wrong answer, then everything else, then skips, ungraded answers and cards (a card's due date already moved). The mistakes list does not depend on it: it has its own value. */
 function keepRank(id: string): number {
   if (id.startsWith('c/')) return 4
-  if (/^[RW]\d+\//.test(id)) return 5
   const letter = /^([wrsu])\d+\//.exec(id)?.[1]
   return letter === 'w' ? 0 : letter === 's' ? 2 : letter === 'u' ? 3 : 1
 }
@@ -445,11 +448,28 @@ export function exercisesDone(progress: Progress, lessonId: string, exerciseIds:
  * One exercise of a lesson ended with `outcome` (its first attempt). Nothing else is stored: the lesson
  * is finished when every exercise has an outcome, and its score is computed from them.
  */
-export function markExercise(progress: Progress, lessonId: string, exerciseId: string, outcome: LessonOutcome, now: Date, zone: string, exerciseIds: readonly string[]): Progress {
+export function markExercise(progress: Progress, lessonId: string, exerciseId: string, outcome: LessonOutcome, now: Date, zone: string, exerciseIds: readonly string[], shown: string | null = null): Progress {
+  return markRecord(recordAnswer(progress, exerciseId, outcome, shown, now, zone), lessonId, exerciseId, outcome, now, zone, exerciseIds)
+}
+
+function markRecord(progress: Progress, lessonId: string, exerciseId: string, outcome: LessonOutcome, now: Date, zone: string, exerciseIds: readonly string[]): Progress {
   const current = progress.completed[lessonId]
   const fresh: LessonRecord = { best: null, at: now.toISOString(), finished: false, run: current?.run ?? 0, outcomes: { [exerciseId]: outcome }, ...(exerciseIds.length > 0 ? { size: exerciseIds.length } : {}) }
   const merged = withRecord(progress, lessonId, fresh)
   return stamped(outcome === 'skipped' ? merged : practised(merged, now, zone), now)
+}
+
+/**
+ * A graded answer (a lesson, Oggi or Ripasso) reaches the mistakes list here and nowhere else. `shown` is the
+ * wrong answer as the learner saw it, when it is text worth showing again. Ungraded and skipped answers change nothing.
+ * Call it BEFORE the answer is written to the lesson record, so an older answer is still readable as the state it replaces.
+ */
+export function recordAnswer(progress: Progress, exerciseId: string, outcome: LessonOutcome, shown: string | null, now: Date, zone: string): Progress {
+  if (outcome !== 'right' && outcome !== 'wrong') return progress
+  if (exerciseId.length > MAX_ID_LENGTH) return progress
+  const entry = answerEntry(effectiveMistake(progress, exerciseId, null), outcome, shown, now, dayKey(now, zone))
+  if (entry === null) return progress
+  return stamped(practised({ ...progress, mistakes: capMistakes({ ...progress.mistakes, [exerciseId]: entry }) }, now, zone), now)
 }
 
 /**
@@ -616,6 +636,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     cards,
     days: normalizeDays([...a.days, ...b.days]),
     daily: normalizeDaily(daily),
+    mistakes: mergeMistakes(a.mistakes, b.mistakes),
     reminder: settings.reminder,
     reviewMinutes: settings.reviewMinutes,
     reviewMinutesToday: mergeReviewToday(a.reviewMinutesToday, b.reviewMinutesToday),

@@ -10,7 +10,7 @@ export interface ExerciseStepProps {
   readonly seed: string
   readonly saving: SaveNotice | null
   /** The answer was checked (or the exercise skipped): its outcome, as soon as it is known, so leaving after it loses nothing. */
-  readonly onOutcome: (outcome: Outcome) => void
+  readonly onOutcome: (outcome: Outcome, shown: string | null) => void
   /** The learner pressed Continue, or skipped: on to the next turn. */
   readonly onNext: () => void
   readonly onSkipGroup: (group: SkillGroup) => void
@@ -24,7 +24,7 @@ export function ExerciseStep({ exercise, language, seed, saving, onOutcome, onNe
   const session = useMemo(() => startSession([exercise], [], 1), [exercise])
   const store = (step: Step): void => {
     const first = step.settled[0]
-    if (first !== undefined) onOutcome(first.outcome)
+    if (first !== undefined) onOutcome(first.outcome, first.shown ?? null)
   }
   const storeAndNext = (step: Step): void => {
     store(step)

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { View } from 'react-native'
-import { Button, EmptyState, Icon, KitScreenScroll, Row, ScreenToolbar } from '@dominevo/viewer-kit'
+import { Button, EmptyState, KitScreenScroll, ScreenToolbar } from '@dominevo/viewer-kit'
 import { DEVICE_CAPABILITIES } from '../capabilities.js'
 import { estimateMinutes, mistakeTurns, mistakesOf, unitTitles } from '../model/review/errors.js'
 import type { Turn } from '../model/today/run.js'
@@ -12,6 +12,7 @@ import { useTheme } from '../theme.js'
 import type { TodayData } from '../today/use-today.js'
 import { useAppT } from '../use-t.js'
 import { ListGroup } from './ListGroup.js'
+import { MistakeLine } from './MistakeLine.js'
 
 export interface ErrorsScreenProps {
   readonly today: TodayData
@@ -22,7 +23,7 @@ export interface ErrorsScreenProps {
 /** The learner's mistakes, by unit: the right form to remember and why. Training them is one button. */
 export function ErrorsScreen({ today, onBack, onTrain }: ErrorsScreenProps): React.JSX.Element {
   const t = useAppT()
-  const { colors, spacing } = useTheme()
+  const { spacing } = useTheme()
   const { modules } = usePractice()
   usePushedScreen(true, onBack)
   const mistakes = useMemo(() => mistakesOf(today.progress, today.pool, unitTitles(modules), today.day, DEVICE_CAPABILITIES, (g) => t(`gender.${g}`)), [today.progress, today.pool, today.day, modules, t])
@@ -38,7 +39,7 @@ export function ErrorsScreen({ today, onBack, onTrain }: ErrorsScreenProps): Rea
           {mistakes.groups.map((group) => (
             <ListGroup key={group.title} title={group.title} count={plural(t, 'errors.count', group.rows.length)} testID="errors-group">
               {group.rows.map((row, i) => (
-                <Row key={row.id} label={row.line} description={row.explanation} last={i === group.rows.length - 1} leading={<Icon name="check" size={20} color={colors.primary} />} testID={`mistake-${row.id}`} />
+                <MistakeLine key={row.id} line={row.line} explanation={row.explanation} wrong={row.wrong} last={i === group.rows.length - 1} testID={`mistake-${row.id}`} />
               ))}
             </ListGroup>
           ))}

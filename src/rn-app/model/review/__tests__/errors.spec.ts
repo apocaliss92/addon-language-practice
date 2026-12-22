@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { choice, listening } from '../../__tests__/make.js'
 import { estimateMinutes, mistakeTurns, mistakesOf, unitTitles } from '../errors.js'
-import { markExercise } from '../../../../shared/progress.js'
+import { markExercise, recordAnswer } from '../../../../shared/progress.js'
 import { DAY, answered, done, extraExercise } from '../../today/__tests__/world.js'
 import type { PoolExercise } from '../../today/pool.js'
 
@@ -30,9 +30,9 @@ describe('the mistakes of the learner', () => {
   })
 
   it('a mistake answered right today is already off the list, by the same rule the review uses', () => {
-    const fixed = done(progress, DAY, [{ kind: 'trainedRight', id: 'c-1', run: 0 }])
+    const fixed = recordAnswer(recordAnswer(progress, 'c-1', 'right', null, new Date('2030-03-10T10:00:00Z'), 'UTC'), 'c-1', 'right', null, new Date('2030-03-10T10:01:00Z'), 'UTC')
     expect(mistakesOf(fixed, pool, units, DAY, CAN, label).rows).toEqual([])
-    const fixedInReview = done(progress, DAY, [{ kind: 'right', id: 'c-1', run: 0 }])
+    const fixedInReview = done({ ...progress, mistakes: {} }, DAY, [{ kind: 'right', id: 'c-1', run: 0 }])
     expect(mistakesOf(fixedInReview, pool, units, DAY, CAN, label).rows).toEqual([])
   })
 

@@ -1,13 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { logger } from '@dominevo/viewer-kit'
 import type { Idiom, Level } from '../../shared/content-schema.js'
-import { deckStateOf, type DeckResult, type DeckState, type LevelDeck } from '../model/review/idiom-list.js'
+import { answersOfScope, deckStateOf, readDeck, type DeckAnswer, type DeckState, type LevelDeck } from '../model/review/idiom-list.js'
 import { usePractice } from '../practice.js'
-
-interface Answer {
-  readonly result: DeckResult
-  readonly idioms: readonly Idiom[]
-}
 
 export interface IdiomDecks {
   readonly state: DeckState
@@ -24,24 +19,24 @@ export function useIdiomDecks(pair: string): IdiomDecks {
   const load = useRef(loadIdioms)
   load.current = loadIdioms
   const key = entries.map((e) => e.level).join(',')
-  const [answers, setAnswers] = useState<Readonly<Record<string, Answer>>>({})
   const [attempt, setAttempt] = useState(0)
+  // Every answer carries the pair, levels and try it was asked for: one that belongs to another is not read, so a pair change never shows the old pair's idioms.
+  const scope = `${pair}|${key}|${attempt}`
+  const [stored, setStored] = useState<{ readonly scope: string; readonly byLevel: Readonly<Record<string, DeckAnswer>> }>({ scope, byLevel: {} })
+  const answers = answersOfScope(stored, scope)
   useEffect(() => {
     let alive = true
-    setAnswers({})
+    setStored({ scope, byLevel: {} })
     for (const entry of entries) {
-      load.current(entry).then(
-        (deck) => alive && setAnswers((a) => ({ ...a, [entry.level]: deck === null ? { result: 'none', idioms: [] } : { result: 'deck', idioms: deck.idioms } })),
-        (error: unknown) => {
-          logger.warn('language-practice', `the idioms of ${entry.level} could not be read`, { error: error instanceof Error ? error.message : String(error) })
-          if (alive) setAnswers((a) => ({ ...a, [entry.level]: { result: 'failed', idioms: [] } }))
-        },
-      )
+      void readDeck(load.current, entry).then(({ answer, error }) => {
+        if (error !== null) logger.warn('language-practice', `the idioms of ${entry.level} could not be read`, { error })
+        if (alive) setStored((s) => (s.scope === scope ? { scope, byLevel: { ...s.byLevel, [entry.level]: answer } } : s))
+      })
     }
     return () => {
       alive = false
     }
-  }, [key, pair, attempt]) // the levels, not the catalog object: a new object of the same levels must not read the decks again
+  }, [scope]) // eslint-disable-line react-hooks/exhaustive-deps -- the levels, not the catalog object: a new object of the same levels must not read the decks again
   const levels: readonly LevelDeck[] = entries.map((e) => ({ level: e.level, result: answers[e.level]?.result ?? 'pending' }))
   const state: DeckState = catalog === null ? 'loading' : deckStateOf(levels)
   const idioms = entries.flatMap((e) => answers[e.level]?.idioms ?? [])

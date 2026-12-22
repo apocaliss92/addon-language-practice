@@ -8,6 +8,7 @@
 import { z } from 'zod'
 import { LevelSchema } from './content-schema.js'
 import { applyIdMap, idMapOf } from './id-maps.js'
+import { capMistakes, mergeMistake, MistakeSchema, type Mistake } from './mistakes.js'
 import { dayKey } from './time-zone.js'
 import {
   ActivitiesSchema,
@@ -28,6 +29,7 @@ import {
 /** Bounds on one operation, so a batch of them stays far below the route's body cap. */
 export const MAX_CARDS_PER_OP = 200
 export const MAX_DAYS_PER_OP = 60
+export const MAX_MISTAKES_PER_OP = 50
 export const MAX_OPS_PER_BATCH = 100
 /** The hub remembers this many applied operation ids per document. */
 export const APPLIED_IDS_KEPT = 300
@@ -39,6 +41,7 @@ export const ProgressOpSchema = z.discriminatedUnion('op', [
   z.object({ op: z.literal('cards'), id: OpIdSchema, cards: z.record(IdSchema, StoredCardSchema).refine((c) => Object.keys(c).length <= MAX_CARDS_PER_OP, 'too many cards') }),
   z.object({ op: z.literal('days'), id: OpIdSchema, days: z.array(DaySchema).max(MAX_DAYS_PER_OP) }),
   z.object({ op: z.literal('daily'), id: OpIdSchema, day: DaySchema, blocks: z.array(IdSchema).max(50) }),
+  z.object({ op: z.literal('mistakes'), id: OpIdSchema, entries: z.record(IdSchema, MistakeSchema).refine((e) => Object.keys(e).length <= MAX_MISTAKES_PER_OP, 'too many mistakes') }),
   z.object({
     op: z.literal('settings'),
     id: OpIdSchema,
@@ -103,6 +106,14 @@ function applyOne(progress: Progress, op: ProgressOp): Progress {
       return { ...progress, days: normalizeDays([...progress.days, ...op.days]) }
     case 'daily':
       return { ...progress, daily: normalizeDaily({ ...progress.daily, [op.day]: [...(progress.daily[op.day] ?? []), ...op.blocks] }) }
+    case 'mistakes': {
+      const entries: Record<string, Mistake> = { ...progress.mistakes }
+      for (const [id, entry] of Object.entries(op.entries)) {
+        const have = entries[id]
+        entries[id] = have === undefined ? entry : mergeMistake(have, entry)
+      }
+      return { ...progress, mistakes: capMistakes(entries) }
+    }
     case 'settings':
       return {
         ...progress,
@@ -156,6 +167,13 @@ export function clampOp(op: ProgressOp, now: Date): ProgressOp | null {
     }
     case 'daily':
       return op.day > latestDay ? null : op
+    case 'mistakes': {
+      const entries: Record<string, Mistake> = {}
+      for (const [id, entry] of Object.entries(op.entries)) {
+        entries[id] = entry.day > latestDay || entry.last > latestDay ? { ...entry, day: dayKey(now, 'UTC'), last: dayKey(now, 'UTC') } : entry
+      }
+      return { ...op, entries }
+    }
     case 'lesson':
       return op.record.at > now.toISOString() ? { ...op, record: { ...op.record, at: now.toISOString() } } : op
     case 'settings':
@@ -215,6 +233,8 @@ export function diffOps(before: Progress, after: Progress, newId: () => string):
     const fresh = blocks.filter((b) => !have.has(b))
     if (fresh.length > 0) ops.push({ op: 'daily', id: newId(), day, blocks: fresh })
   }
+  const changedMistakes = Object.entries(after.mistakes).filter(([id, entry]) => JSON.stringify(before.mistakes[id]) !== JSON.stringify(entry))
+  for (const group of chunks(changedMistakes, MAX_MISTAKES_PER_OP)) ops.push({ op: 'mistakes', id: newId(), entries: Object.fromEntries(group) })
   const level = JSON.stringify(before.level) !== JSON.stringify(after.level)
   const reminder = JSON.stringify(before.reminder) !== JSON.stringify(after.reminder)
   const reviewMinutes = before.reviewMinutes !== after.reviewMinutes

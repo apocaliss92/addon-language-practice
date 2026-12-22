@@ -80,6 +80,29 @@ export function gradeExercise(exercise: Exercise, answer: Answer, rules: TextRul
   }
 }
 
+/**
+ * The answer as the learner gave it, when it is text worth showing again beside the right one: the option picked,
+ * the text typed, the words in their order. A match, a reading, a gender and a pronunciation have none (several
+ * small choices or a label, not a line), and show only the right answer.
+ */
+export function shownAnswer(exercise: Exercise, answer: Answer): string | null {
+  switch (exercise.type) {
+    case 'choice':
+    case 'listening':
+    case 'idiom-meaning':
+      return answer.kind === 'index' && answer.value !== null ? (exercise.options[answer.value] ?? null) : null
+    case 'fill':
+    case 'translate':
+    case 'dictation':
+    case 'idiom-complete':
+      return answer.kind === 'text' && answer.value.trim() !== '' ? answer.value.trim() : null
+    case 'reorder':
+      return answer.kind === 'words' && answer.value.length > 0 ? answer.value.join(' ') : null
+    default:
+      return null
+  }
+}
+
 /** Right, or right with a remark about the spelling. */
 export function isRight(grade: Grade): boolean {
   return grade === 'right' || grade === 'right-note'

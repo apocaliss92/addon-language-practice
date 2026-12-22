@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { markExercise, startRepeat } from '../../../../shared/progress.js'
 import { standingsOf } from '../mistakes.js'
 import { buildPlan } from '../plan.js'
-import { ALL, DAY, NOON, ZONE, answered, done, poolOfSize } from './world.js'
+import { ALL, DAY, NOON, ZONE, answered as answeredInWorld, done, poolOfSize } from './world.js'
+
+/** What an older app left: lesson answers and markers, and no mistakes list. */
+const answered = (outcomes: Parameters<typeof answeredInWorld>[0]): ReturnType<typeof answeredInWorld> => ({ ...answeredInWorld(outcomes), mistakes: {} })
 
 const pool = poolOfSize(4)
 const mistakeOf = (progress: Parameters<typeof standingsOf>[0], id: string, day = DAY): boolean | undefined => standingsOf(progress, pool, day).get(id)?.mistake
@@ -40,7 +43,7 @@ describe('what a mistake is, and how long it is remembered', () => {
     progress = done(progress, '2030-03-05', [{ kind: 'right', id: 'ex-01', run: 0 }])
     progress = startRepeat(progress, 'lesson-1', ['ex-01', 'ex-02'], NOON)
     progress = markExercise(progress, 'lesson-1', 'ex-01', 'wrong', NOON, ZONE, ['ex-01', 'ex-02'])
-    expect(mistakeOf(progress, 'ex-01')).toBe(true)
+    expect(mistakeOf(progress, 'ex-01', '2030-03-11')).toBe(true)
   })
 
   it('reads the earlier runs when the current one has not reached the exercise yet', () => {

@@ -20,7 +20,7 @@ describe('the stored layout', () => {
   it('splits into a head, card shards and lesson shards, and assembles to the same progress', () => {
     const p = learner()
     const layout = layoutOf(p)
-    const back = assemble('en-it', layout.head, [...layout.cards.values()], [...layout.lessons.values()], NOW)
+    const back = assemble('en-it', layout.head, [...layout.cards.values()], [...layout.lessons.values()], NOW, 'UTC', layout.mistakes)
     expect(back?.dropped).toEqual([])
     expect(back?.progress).toEqual(p)
   })
@@ -70,7 +70,7 @@ describe('the stored layout', () => {
     const p = learner()
     const writes = valuesToWrite(null, p)
     expect(writes.get(keysOf('en-it').head)).toBe(layoutOf(p).head)
-    expect(writes.size).toBe(1 + layoutOf(p).cards.size + layoutOf(p).lessons.size)
+    expect(writes.size).toBe(1 + (layoutOf(p).mistakes === null ? 0 : 1) + layoutOf(p).cards.size + layoutOf(p).lessons.size)
   })
 
   it('a shard that cannot be read is reported, and the rest still reads', () => {

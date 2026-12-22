@@ -5,7 +5,7 @@ import { recogniseCard } from '../../../../shared/id-maps.js'
 import { markersOf } from '../../today/markers.js'
 import { buildPlan } from '../../today/plan.js'
 import { ALL, DAY, NOON, ZONE, answered, cardIdsOf, exerciseNamed, extraExercise, fill, listening, poolOfSize, withCards } from '../../today/__tests__/world.js'
-import { cardTurns, exerciseTurns, modeStates, ratingIntervals, trainCard, trainedOutcome } from '../training.js'
+import { cardTurns, exerciseTurns, modeStates, ratingIntervals, trainCard } from '../training.js'
 
 const NOW = NOON
 const YESTERDAY = new Date('2030-03-09T08:00:00Z')
@@ -102,14 +102,5 @@ describe('the modes', () => {
   })
   it('a phone that can do both lists no reason', () => {
     expect(modeStates({ speak: true, recognise: true }).every((s) => s.reason === null)).toBe(true)
-  })
-})
-
-describe('what a trained outcome is stored as', () => {
-  it('right and wrong only: a skipped or an ungraded answer says nothing about the learner', () => {
-    expect(trainedOutcome('right')).toBe('trainedRight')
-    expect(trainedOutcome('wrong')).toBe('trainedWrong')
-    expect(trainedOutcome('skipped')).toBeNull()
-    expect(trainedOutcome('ungraded')).toBeNull()
   })
 })

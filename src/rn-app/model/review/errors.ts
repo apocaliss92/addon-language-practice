@@ -10,12 +10,13 @@ import type { Turn } from '../today/run.js'
 import type { RowGroup } from './paging.js'
 import { nextDay } from './training.js'
 
-/** One mistake: the right form to remember and why. The wrong answer is not stored, so it is not shown. */
+/** One mistake: the right form to remember and why, and the wrong answer that was given when it was stored ('' for the types where there is none worth showing: a match, a gender, a reading). */
 export interface MistakeRow {
   readonly id: string
   readonly lessonId: string
   readonly line: string
   readonly explanation: string
+  readonly wrong: string
   readonly exercise: Exercise
 }
 
@@ -36,7 +37,7 @@ export function mistakesOf(progress: Progress, pool: readonly PoolExercise[], un
   const cannot = new Set(activityStates(caps).filter((s) => s.reason !== null).map((s) => s.id))
   const wrong = pool.filter((p) => standings.get(p.exercise.id)?.mistake === true)
   const runnable = wrong.filter((p) => !cannot.has(activityOf(p.exercise)))
-  const rows = runnable.map((p): MistakeRow => ({ id: p.exercise.id, lessonId: p.lessonId, line: reviewLine(p.exercise, genderLabel), explanation: p.exercise.explanation, exercise: p.exercise }))
+  const rows = runnable.map((p): MistakeRow => ({ id: p.exercise.id, lessonId: p.lessonId, line: reviewLine(p.exercise, genderLabel), explanation: p.exercise.explanation, wrong: standings.get(p.exercise.id)?.wrong ?? '', exercise: p.exercise }))
   const titles = [...new Set(rows.map((r) => unitOf.get(r.lessonId) ?? ''))]
   const groups = titles.map((title): RowGroup<MistakeRow> => ({ title, rows: rows.filter((r) => (unitOf.get(r.lessonId) ?? '') === title) }))
   return { groups, rows, blocked: wrong.length - runnable.length }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { genderBadge, genderColour, profileOf } from '../index.js'
+import { genderBadge, genderColour, genderShape, profileOf } from '../index.js'
 import { judgeText } from '../../answer-check.js'
 
 describe('language profiles', () => {
@@ -15,6 +15,15 @@ describe('language profiles', () => {
     expect(genderColour(profileOf('de'), 'neuter')).toBe('categoryC')
     expect(genderColour(profileOf('en'), 'masculine')).toBeNull()
     expect(genderBadge(profileOf('de'), 'masculine')?.article).toBe('der')
+  })
+
+  it('gives each gender class a shape as well as a colour, so the colour is never the only sign', () => {
+    const shapes = (['masculine', 'feminine', 'neuter'] as const).map((g) => genderShape(profileOf('de'), g))
+    expect(shapes).toEqual(['square', 'round', 'tab'])
+    expect(new Set(shapes).size).toBe(3)
+    expect(genderShape(profileOf('nl'), 'common')).toBe('square')
+    expect(genderShape(profileOf('en'), 'masculine')).toBeNull()
+    expect(genderBadge(profileOf('de'), 'feminine')?.shape).toBe('round')
   })
 
   it('requires the plural for German and Dutch nouns and verb fields from the profile level', () => {

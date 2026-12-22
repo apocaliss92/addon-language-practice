@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import { ScreenToolbar, logger } from '@dominevo/viewer-kit'
 import type { Rating } from '../../shared/fsrs.js'
 import type { Language } from '../../shared/content-schema.js'
-import { completeReview, reviewWord } from '../../shared/progress.js'
+import { completeReview, recordAnswer, reviewWord } from '../../shared/progress.js'
 import { groupOf, type Outcome } from '../model/session.js'
 import { saveNotice } from '../model/save-notice.js'
 import { startClock, tick, minutesOf } from '../model/today/active.js'
@@ -63,15 +63,14 @@ export function ReviewSession({ today, onExit }: { readonly today: TodayData; re
   usePushedScreen(true, finish)
 
   const poolEntry = (turn: Turn): TodayData['pool'][number] | undefined => (turn.kind === 'exercise' ? today.pool.find((p) => p.exercise.id === turn.id) : undefined)
-  const mark = (text: string | null, what: string): void => {
-    if (text === null) logger.warn(NAMESPACE, `the answer to ${what} was not marked in the review: its marker is too long`, { day })
-    else update((p, now) => completeReview(p, day, [text], now))
-  }
-  const outcomeOf = (turn: Turn, kind: Outcome): void => {
+  /** One answer: the mistakes list takes it (graded ones only), and the day's marker counts it for the plan. */
+  const outcomeOf = (turn: Turn, kind: Outcome, shown: string | null): void => {
     const found = poolEntry(turn)
     if (found === undefined) return
     const run = today.progress.completed[found.lessonId]?.run ?? 0
-    mark(markerText({ kind, id: found.exercise.id, run }), found.exercise.id)
+    const text = markerText({ kind, id: found.exercise.id, run })
+    if (text === null) logger.warn(NAMESPACE, `the answer to ${found.exercise.id} was not marked in the review: its marker is too long`, { day })
+    update((p, now) => completeReview(recordAnswer(p, found.exercise.id, kind, shown, now, zone), day, text === null ? [] : [text], now))
   }
   const queue = useTurnQueue(start.turns, {
     who: 'the review',
@@ -81,7 +80,7 @@ export function ReviewSession({ today, onExit }: { readonly today: TodayData; re
       const found = poolEntry(turn)
       return found === undefined ? null : groupOf(found.exercise)
     },
-    onHeld: (turn) => outcomeOf(turn, 'skipped'),
+    onHeld: (turn) => outcomeOf(turn, 'skipped', null),
     onSettled: () => setClock((c) => tick(c, Date.now())),
   })
   const { head } = queue
@@ -95,9 +94,9 @@ export function ReviewSession({ today, onExit }: { readonly today: TodayData; re
     update((p, now) => completeReview(reviewWord(p, head.id, rating, now, zone), day, text === null ? [] : [text], now))
     queue.next(rating)
   }
-  const outcome = (kind: Outcome): void => {
+  const outcome = (kind: Outcome, shown: string | null): void => {
     if (head === undefined || !queue.claim('outcome')) return
-    outcomeOf(head, kind)
+    outcomeOf(head, kind, shown)
   }
 
   useEffect(() => {

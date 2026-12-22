@@ -63,6 +63,7 @@ describe('the phone budget at the full course size', () => {
   const values = new Map<string, string>([[keysOf('en-it').head, layout.head], [keysOf('en-it').outbox, outbox], ['catalog', catalog], ['placement:en-it', placement]])
   for (const [shard, text] of layout.cards) values.set(keysOf('en-it').cards(shard), text)
   for (const [shard, text] of layout.lessons) values.set(keysOf('en-it').lessons(shard), text)
+  if (layout.mistakes !== null) values.set(keysOf('en-it').mistakes, layout.mistakes)
 
   it('has the size the plan names', () => {
     expect(Object.keys(course.cards).length).toBeGreaterThan(14_000)

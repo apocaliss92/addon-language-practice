@@ -8,7 +8,8 @@
  */
 import { applyIdMap, applyIdMapToOps, idMapOf } from './id-maps.js'
 import { emptyProgress, mergeLessonRecords, mergeProgress, type LessonRecord, type Progress, type StoredCard } from './progress.js'
-import { MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_OPS_PER_BATCH, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
+import { mergeMistake, type Mistake } from './mistakes.js'
+import { MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_MISTAKES_PER_OP, MAX_OPS_PER_BATCH, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
 
 export interface SyncState {
   readonly progress: Progress
@@ -81,13 +82,19 @@ export function coalesceOutbox(outbox: readonly ProgressOp[], newId: () => strin
   const lessons = new Map<string, { id: string; record: LessonRecord }>()
   const days = new Set<string>()
   const daily = new Map<string, Set<string>>()
+  const mistakes = new Map<string, Mistake>()
   for (const op of outbox) {
     if (op.op === 'cards') for (const [id, card] of Object.entries(op.cards)) cards.set(id, card)
     else if (op.op === 'lesson') {
       const have = lessons.get(op.lessonId)
       lessons.set(op.lessonId, { id: op.id, record: have === undefined ? op.record : mergeLessonRecords(have.record, op.record) })
     } else if (op.op === 'days') for (const day of op.days) days.add(day)
-    else if (op.op === 'daily') daily.set(op.day, new Set([...(daily.get(op.day) ?? []), ...op.blocks]))
+    else if (op.op === 'mistakes') {
+      for (const [id, entry] of Object.entries(op.entries)) {
+        const have = mistakes.get(id)
+        mistakes.set(id, have === undefined ? entry : mergeMistake(have, entry))
+      }
+    } else if (op.op === 'daily') daily.set(op.day, new Set([...(daily.get(op.day) ?? []), ...op.blocks]))
   }
   const out: ProgressOp[] = []
   for (const [lessonId, { id, record }] of lessons) out.push({ op: 'lesson', id, lessonId, record })
@@ -96,6 +103,8 @@ export function coalesceOutbox(outbox: readonly ProgressOp[], newId: () => strin
   const dayList = [...days].toSorted()
   for (let i = 0; i < dayList.length; i += MAX_DAYS_PER_OP) out.push({ op: 'days', id: newId(), days: dayList.slice(i, i + MAX_DAYS_PER_OP) })
   for (const [day, blocks] of daily) out.push({ op: 'daily', id: newId(), day, blocks: [...blocks].slice(0, 50) })
+  const mistakeEntries = [...mistakes]
+  for (let i = 0; i < mistakeEntries.length; i += MAX_MISTAKES_PER_OP) out.push({ op: 'mistakes', id: newId(), entries: Object.fromEntries(mistakeEntries.slice(i, i + MAX_MISTAKES_PER_OP)) })
   return coalesceSettings([...out, ...outbox.filter((op) => op.op === 'settings')])
 }
 

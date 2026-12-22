@@ -3,7 +3,7 @@ import { recogniseCard } from '../../../shared/id-maps.js'
 import type { Progress, ReviewMinutes } from '../../../shared/progress.js'
 import { activityOf } from './activities.js'
 import { isDueOn } from './due.js'
-import { isReviewMarker, markersOf, type Marker } from './markers.js'
+import { markersOf, type Marker } from './markers.js'
 import { standingsOf } from './mistakes.js'
 import type { PoolExercise } from './pool.js'
 
@@ -78,7 +78,7 @@ function recentIdioms(progress: Progress, day: string): ReadonlySet<string> {
   for (const [past, ids] of Object.entries(progress.daily)) {
     const age = daysBetween(past, day)
     if (age < 1 || age > IDIOM_PAUSE_DAYS) continue
-    for (const marker of markersOf(ids)) if (isReviewMarker(marker) && marker.kind !== 'card') recent.add(marker.id)
+    for (const marker of markersOf(ids)) if (marker.kind !== 'card') recent.add(marker.id)
   }
   return recent
 }
@@ -110,7 +110,7 @@ function allowed(input: PlanInput, entry: PoolExercise, recent: ReadonlySet<stri
  */
 export function buildPlan(input: PlanInput): Plan {
   const { progress, day } = input
-  const today = markersOf(progress.daily[day]).filter(isReviewMarker)
+  const today = markersOf(progress.daily[day])
   const target = PLAN_SIZE[input.minutes]
   const cardsOn = input.activities.includes('cards')
   const doneCards = cardsOn ? today.filter((m) => m.kind === 'card' && input.cardIds.has(m.id)).map((m) => m.id) : []
@@ -145,5 +145,5 @@ export function buildPlan(input: PlanInput): Plan {
 
 /** How one day's markers say each exercise ended. */
 export function outcomesToday(progress: Progress, day: string): ReadonlyMap<string, Marker> {
-  return new Map(markersOf(progress.daily[day]).filter(isReviewMarker).map((m) => [m.id, m]))
+  return new Map(markersOf(progress.daily[day]).map((m) => [m.id, m]))
 }

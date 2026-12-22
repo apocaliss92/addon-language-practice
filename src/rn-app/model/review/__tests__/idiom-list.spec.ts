@@ -4,7 +4,7 @@ import { recogniseCard } from '../../../../shared/id-maps.js'
 import { addWords, emptyProgress } from '../../../../shared/progress.js'
 import { choice, idiomMeaning } from '../../__tests__/make.js'
 import { extraExercise } from '../../today/__tests__/world.js'
-import { deckStateOf, practiceTurns, type LevelDeck, filterIdioms, idiomLevels, idiomRows, practiceFor } from '../idiom-list.js'
+import { answersOfScope, deckStateOf, practiceTurns, readDeck, type LevelDeck, filterIdioms, idiomLevels, idiomRows, practiceFor } from '../idiom-list.js'
 
 const NOW = new Date('2030-03-01T10:00:00Z')
 const idiom = (id: string, term: string, meaning: string, level: Idiom['level'], theme: string): Idiom => ({ id, kind: 'idiom', term, meaning, level, literal: 'l', equivalence: 'none', register: 'neutral', usage: 'u', examples: [{ text: 'a', translation: 'b' }, { text: 'c', translation: 'd' }], theme })
@@ -76,5 +76,33 @@ describe('what the screen knows about the decks', () => {
   it('is empty when the levels have no deck, which is not a failure', () => {
     expect(deckStateOf([{ level: 'A1', result: 'none' }])).toBe('empty')
     expect(deckStateOf([])).toBe('empty')
+  })
+})
+
+describe('reading one level`s deck', () => {
+  it('a loader that throws before it returns a promise is a failed deck, with the reason', async () => {
+    const read = await readDeck((_entry: string) => {
+      throw new Error('disk gone')
+    }, 'A1')
+    expect(read.answer).toEqual({ result: 'failed', idioms: [] })
+    expect(read.error).toBe('disk gone')
+  })
+
+  it('a rejected promise is the same failed deck, a missing deck is none, a deck is its idioms', async () => {
+    expect((await readDeck(() => Promise.reject(new Error('offline')), 'A1')).answer.result).toBe('failed')
+    expect((await readDeck(() => Promise.resolve(null), 'A1')).answer.result).toBe('none')
+    const read = await readDeck(() => Promise.resolve({ schemaVersion: 2 as const, pair: 'de-it', level: 'A1' as const, idioms: [idiom('a', 'A', 'a', 'A1', 't')] }), 'A1')
+    expect(read.answer.result).toBe('deck')
+    expect(read.error).toBeNull()
+  })
+})
+
+describe('the answers of a pair that was left', () => {
+  const stored = { scope: 'de-it|A1|0', byLevel: { A1: { result: 'deck' as const, idioms: [idiom('a', 'A', 'a', 'A1', 't')] } } }
+
+  it('are not read for even one frame once the pair, the levels or the try changed', () => {
+    expect(answersOfScope(stored, 'de-it|A1|0')['A1']?.result).toBe('deck')
+    expect(answersOfScope(stored, 'en-it|A1|0')).toEqual({})
+    expect(answersOfScope(stored, 'de-it|A1|1')).toEqual({})
   })
 })

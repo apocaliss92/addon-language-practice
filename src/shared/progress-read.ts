@@ -7,6 +7,7 @@
 import type { z } from 'zod'
 import { LevelSchema } from './content-schema.js'
 import { applyIdMap, idMapOf } from './id-maps.js'
+import { capMistakes, MistakeSchema } from './mistakes.js'
 import {
   ACTIVITIES,
   DaySchema,
@@ -183,6 +184,7 @@ export function readProgress(raw: unknown, fallbackPair: string | null, now: Dat
     cards: readMap(source['cards'], StoredCardSchema, 'cards', dropped),
     days: normalizeDays(readDays(source['days'], dropped)),
     daily: normalizeDaily(readDaily(source['daily'], dropped)),
+    mistakes: capMistakes(readMap(source['mistakes'], MistakeSchema, 'mistakes', dropped)),
     reminder: readOr(ReminderSchema, source['reminder'], DEFAULT_REMINDER, 'reminder', dropped),
     reviewMinutes: readOr(ReviewMinutesSchema, source['reviewMinutes'], DEFAULT_REVIEW_MINUTES, 'reviewMinutes', dropped),
     reviewMinutesToday: readOr(ReviewTodaySchema, source['reviewMinutesToday'] ?? null, null, 'reviewMinutesToday', dropped),

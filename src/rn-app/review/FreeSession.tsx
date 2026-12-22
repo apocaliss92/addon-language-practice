@@ -1,14 +1,13 @@
 import { useState } from 'react'
 import { View } from 'react-native'
-import { EmptyState, ScreenToolbar, logger } from '@dominevo/viewer-kit'
+import { EmptyState, ScreenToolbar } from '@dominevo/viewer-kit'
 import type { Rating } from '../../shared/fsrs.js'
 import type { Language } from '../../shared/content-schema.js'
-import { completeReview } from '../../shared/progress.js'
+import { recordAnswer } from '../../shared/progress.js'
 import { groupOf, type Outcome } from '../model/session.js'
 import { saveNotice } from '../model/save-notice.js'
-import { markerText } from '../model/today/markers.js'
 import type { Turn } from '../model/today/run.js'
-import { ratingIntervals, trainCard, trainedOutcome, trainedRun } from '../model/review/training.js'
+import { ratingIntervals, trainCard } from '../model/review/training.js'
 import { usePractice } from '../practice.js'
 import { usePushedScreen } from '../pushed-screen.js'
 import { plural } from '../plural.js'
@@ -18,7 +17,6 @@ import { ExerciseStep } from '../today/ExerciseStep.js'
 import { useTurnQueue } from '../today/use-turn-queue.js'
 import type { TodayData } from '../today/use-today.js'
 
-const NAMESPACE = 'language-practice'
 
 export interface FreeSessionProps {
   readonly today: TodayData
@@ -64,14 +62,10 @@ export function FreeSession({ today, title, turns, onExit }: FreeSessionProps): 
     update((p, now) => trainCard(p, head.id, rating, now, zone, day))
     queue.next(rating)
   }
-  const outcome = (kind: Outcome): void => {
+  const outcome = (kind: Outcome, shown: string | null): void => {
     const found = head === undefined ? undefined : poolEntry(head)
     if (found === undefined || !queue.claim('outcome')) return
-    const marker = trainedOutcome(kind)
-    if (marker === null) return
-    const text = markerText({ kind: marker, id: found.exercise.id, run: trainedRun(today.progress, found.lessonId) })
-    if (text === null) logger.warn(NAMESPACE, `the answer to ${found.exercise.id} was not kept in free training: its marker is too long`, { day })
-    else update((p, now) => completeReview(p, day, [text], now))
+    update((p, now) => recordAnswer(p, found.exercise.id, kind, shown, now, zone))
   }
 
   if (head === undefined) {

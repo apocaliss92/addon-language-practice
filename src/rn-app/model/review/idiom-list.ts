@@ -72,3 +72,24 @@ export function deckStateOf(levels: readonly LevelDeck[]): DeckState {
 }
 
 export type { IdiomDeck }
+
+/** What one level's deck answered: its idioms, none, or that it could not be read. */
+export interface DeckAnswer {
+  readonly result: DeckResult
+  readonly idioms: readonly Idiom[]
+}
+
+/** The deck of one level, whatever way the loader fails: a rejected promise and a function that throws before it returns one are the same `failed` answer, with the reason for the log. */
+export async function readDeck<E>(load: (entry: E) => Promise<IdiomDeck | null>, entry: E): Promise<{ readonly answer: DeckAnswer; readonly error: string | null }> {
+  try {
+    const deck = await load(entry)
+    return { answer: deck === null ? { result: 'none', idioms: [] } : { result: 'deck', idioms: deck.idioms }, error: null }
+  } catch (error: unknown) {
+    return { answer: { result: 'failed', idioms: [] }, error: error instanceof Error ? error.message : String(error) }
+  }
+}
+
+/** The answers that belong to the decks being asked for now: what an earlier pair (or an earlier try) answered is not shown for even one frame. */
+export function answersOfScope(stored: { readonly scope: string; readonly byLevel: Readonly<Record<string, DeckAnswer>> }, scope: string): Readonly<Record<string, DeckAnswer>> {
+  return stored.scope === scope ? stored.byLevel : {}
+}

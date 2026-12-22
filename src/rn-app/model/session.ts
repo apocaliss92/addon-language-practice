@@ -20,6 +20,8 @@ export interface Session {
   readonly asks: Readonly<Record<string, number>>
   /** The first attempt of every exercise that was asked or skipped. */
   readonly first: Readonly<Record<string, Outcome>>
+  /** The wrong answer of a first attempt, as the learner gave it, for the exercises where it is text worth showing again. */
+  readonly shown: Readonly<Record<string, string>>
   /** How many times one exercise may be asked: 1 where nothing is taught (placement). */
   readonly maxAsks: number
   /** Skipped for THIS session only: nothing here is stored beyond it. */
@@ -34,6 +36,8 @@ export interface Session {
 export interface Settled {
   readonly exercise: Exercise
   readonly outcome: Outcome
+  /** The wrong first answer as given, null when there is none worth showing. */
+  readonly shown?: string | null
 }
 
 export interface Step {
@@ -60,6 +64,7 @@ export function startSession(exercises: readonly Exercise[], doneIds: readonly s
     queue: exercises.map((e) => e.id).filter((id) => !doneIds.includes(id)),
     asks: {},
     first: {},
+    shown: {},
     skipped: [],
     recovered: [],
     hidden: exercises.filter((e) => !shown(e)).map((e) => e.id),
@@ -93,7 +98,7 @@ function outcomeOfGrade(grade: Grade): Outcome {
  * The current exercise was answered. Right (or ungraded) settles it. A wrong one goes to the end of
  * the queue and is asked again, until it is right or has been asked `maxAsks` times.
  */
-export function recordResult(session: Session, grade: Grade): Step {
+export function recordResult(session: Session, grade: Grade, answer: string | null = null): Step {
   const exercise = currentExercise(session)
   if (exercise === null) return { session, settled: [], waiting: [] }
   const asked = (session.asks[exercise.id] ?? 0) + 1
@@ -105,9 +110,10 @@ export function recordResult(session: Session, grade: Grade): Step {
     queue: again ? [...rest, exercise.id] : rest,
     asks: { ...session.asks, [exercise.id]: asked },
     first: { ...session.first, [exercise.id]: first },
+    shown: session.first[exercise.id] === undefined && first === 'wrong' && answer !== null ? { ...session.shown, [exercise.id]: answer } : session.shown,
     recovered: first === 'wrong' && isRight(grade) ? [...session.recovered, exercise.id] : session.recovered,
   }
-  const entry: Settled = { exercise, outcome: first }
+  const entry: Settled = { exercise, outcome: first, shown: next.shown[exercise.id] ?? null }
   return { session: next, settled: again ? [] : [entry], waiting: again && first === 'wrong' ? [entry] : [] }
 }
 
@@ -129,7 +135,7 @@ export function skipGroup(session: Session, group: SkillGroup): Step {
     }
     const outcome = first[id] ?? 'skipped'
     first[id] = outcome
-    settled.push({ exercise, outcome })
+    settled.push({ exercise, outcome, shown: session.shown[id] ?? null })
   }
   return { session: { ...session, queue, first, skipped: [...session.skipped, group] }, settled, waiting: [] }
 }
