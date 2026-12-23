@@ -77,10 +77,17 @@ export function germanTextOf(e: Exercise): readonly string[] {
   }
 }
 
+const REFLEXIVE: ReadonlySet<string> = new Set(['sich', 'mich', 'mir', 'dich', 'dir', 'uns', 'euch'])
+
 function occurs(item: Item, words: ReadonlySet<string>): boolean {
   const verb = item.kind === 'word' && item.pos === 'verb'
   const parts = (term: string): readonly string[] => wordsIn(term).map(foldWord)
-  if (item.kind === 'phrase') return parts(item.term).every((p) => [...words].some((w) => formMatches(w, p, false)))
+  if (item.kind === 'phrase') {
+    // a phrase cited with "sich" is conjugated in a sentence: the pronoun follows the person (ich mache mir Sorgen) and the last word is its verb
+    const cited = parts(item.term)
+    const reflexive = cited[0] === 'sich'
+    return cited.every((p, k) => [...words].some((w) => (reflexive && k === 0 ? REFLEXIVE.has(w) : formMatches(w, p, reflexive && k === cited.length - 1))))
+  }
   return formsOf(item).some((form) => parts(form).every((p) => [...words].some((w) => formMatches(w, p, verb))))
 }
 

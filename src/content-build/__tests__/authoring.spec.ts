@@ -98,6 +98,19 @@ describe('item-not-in-exercise: the items an exercise names occur in its text', 
     expect(findingsOf(withPreterite(of('aufzustehen')))).not.toContain('item-not-in-exercise')
     expect(findingsOf(withPreterite(of('aufstzuehen')))).toContain('item-not-in-exercise')
   })
+
+  it('knows a reflexive phrase when it is conjugated: the pronoun follows the person, the verb its subject', () => {
+    /** The sample, with the phrase "sich Sorgen machen" among the items of its lesson. */
+    const withPhrase = (unit: UnitFile): UnitFile => ({
+      ...unit,
+      lessons: unit.lessons.map((l) => ({ ...l, items: [...l.items, { kind: 'phrase', id: 'sich-sorgen-machen', term: 'sich Sorgen machen', meaning: 'preoccuparsi', level: 'A1', examples: [{ text: 'Ich mache mir Sorgen.', translation: 'Sono preoccupato.' }, { text: 'Mach dir keine Sorgen!', translation: 'Non preoccuparti!' }] }] })),
+    })
+    const of = (text: string): UnitFile => withPhrase(plus({ ...base, id: 'hund-und-katze-sorgen', items: ['hund', 'sich-sorgen-machen'], type: 'translate', prompt: 'Frase sul cane.', answers: [text], full: `${text}.` }))
+    expect(findingsOf(of('Ich mache mir Sorgen um den Hund'))).not.toContain('item-not-in-exercise')
+    expect(findingsOf(of('Der Hund muss sich keine Sorgen machen'))).not.toContain('item-not-in-exercise')
+    expect(findingsOf(of('Der Hund macht mir Freude'))).toContain('item-not-in-exercise')
+    expect(findingsOf(of('Der Hund macht viele Sorgen'))).toContain('item-not-in-exercise')
+  })
 })
 
 describe('reorder-tile-punctuation: a tile carries no final punctuation', () => {
