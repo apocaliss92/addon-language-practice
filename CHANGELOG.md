@@ -2,11 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- Typed answers show their letters under the field, in lessons and in the review: the exact letters of the word, mixed, each tile dimmed once written (from the tiles or from the keyboard, which stays usable) and given back when deleted, with a delete button in the field; an answer of two words has a space key, and a whole sentence shows only the letters the keyboard hides (ä ö ü ß for German, the accented vowels for Italian). The tiles lock with the field after the check, and in the review the Check button stays above the keyboard (planning#1519).
+
 ## [0.3.0] - 2026-12-23
 
 ### Added
 
-- Typed answers show their letters under the field, in lessons and in the review: the exact letters of the word, mixed, each tile dimmed once written (from the tiles or from the keyboard, which stays usable) and given back when deleted, with a delete button in the field; an answer of two words has a space key, and a whole sentence shows only the letters the keyboard hides (ä ö ü ß for German, the accented vowels for Italian). The tiles lock with the field after the check, and in the review the Check button stays above the keyboard (planning#1519).
 - 90 German A2 idioms for Italian speakers and eight A2 questions in the placement test, both with an independent second read; not checked by a native speaker (planning#1396).
 - German A2 units 25 and 26: independent second read by another language model, 68 texts corrected (wrong options that were correct German in another reading such as «der hat einen neuen Drucker» and «wenig Leute», missing correct answers and word orders, half-true rules about «-ung», «-e» and zu + infinitive, invented wrong options, a word and a construction not taught yet, an illogical sentence, was für ein and a date now recycled in the lesson about doch), nouns, verbs and adjectives compared with German Wiktionary, not checked by a native speaker (planning#1396).
 - German A2 units 25 and 26 for Italian speakers (batch 7, first version): Tecnica e vita quotidiana (relative clauses with das, die, den, einer and keiner, man, nouns in -ung) and Vivere insieme (was für ein, alle and einige with adjective endings, sondern, doch, wishes and decisions); 10 lessons, 13 exercises each, and 9 new points on the grammar spine.
