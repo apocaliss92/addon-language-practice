@@ -2,11 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+
+- Dictionary, hub half: search in either language of the pair (exact, accent-forgiving, inflected forms, prefix) and a word page that merge our own words with a free dictionary pack built from WikDict (CC BY-SA 4.0, credited on the sources route), the German-Italian false friends, and a dictionary word can be stored in review; the packs are installed apart from the package and without them our own words still answer (planning#1514).
+- A dictionary word can be taken out of review (hub and shared half; the button comes with the app half): the removal is kept as a marker so another phone cannot bring the word back, a slow clock cannot undo it, the limit of 400 counts only the words in review, and adding the word again continues the history of its card (planning#1514).
+
 ## [0.3.0] - 2026-12-23
 
 ### Added
 
-- Dictionary, hub half: search in either language of the pair (exact, accent-forgiving, inflected forms, prefix) and a word page that merge our own words with a free dictionary pack built from WikDict (CC BY-SA 4.0, credited on the sources route), the German-Italian false friends, and a dictionary word can be stored in review; the packs are installed apart from the package and without them our own words still answer (planning#1514).
 - 90 German A2 idioms for Italian speakers and eight A2 questions in the placement test, both with an independent second read; not checked by a native speaker (planning#1396).
 - German A2 units 25 and 26: independent second read by another language model, 68 texts corrected (wrong options that were correct German in another reading such as «der hat einen neuen Drucker» and «wenig Leute», missing correct answers and word orders, half-true rules about «-ung», «-e» and zu + infinitive, invented wrong options, a word and a construction not taught yet, an illogical sentence, was für ein and a date now recycled in the lesson about doch), nouns, verbs and adjectives compared with German Wiktionary, not checked by a native speaker (planning#1396).
 - German A2 units 25 and 26 for Italian speakers (batch 7, first version): Tecnica e vita quotidiana (relative clauses with das, die, den, einer and keiner, man, nouns in -ung) and Vivere insieme (was für ein, alle and einige with adjective endings, sondern, doch, wishes and decisions); 10 lessons, 13 exercises each, and 9 new points on the grammar spine.

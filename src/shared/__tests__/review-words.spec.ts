@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_REVIEW_WORDS, capWords, type StoredWord } from '../dictionary/review-words.js'
+import { MAX_REVIEW_WORDS, capWords, liveWords, type StoredWord } from '../dictionary/review-words.js'
 import { RATING } from '../fsrs.js'
 import { assemble, headOf, keysOf, layoutOf, valuesToWrite } from '../layout.js'
 import { addDictionaryWord, addWords, emptyProgress, mergeProgress, reviewWord, type Progress } from '../progress.js'
@@ -125,7 +125,7 @@ describe('a dictionary word between the phone and the hub', () => {
     const a = added(added(before(), 'wd.de.fahren.v.1', FAHREN, NOW), 'wd.de.fahrt.n.1', FAHRT, NOW)
     const b = added(before(), 'wd.de.fahren.v.1', { ...FAHREN, meaning: 'guidare' }, LATER)
     expect(mergeProgress(a, b).words).toEqual(mergeProgress(b, a).words)
-    expect(mergeProgress(a, b).words['wd.de.fahren.v.1']?.meaning).toBe('guidare')
+    expect(liveWords(mergeProgress(a, b).words)['wd.de.fahren.v.1']?.meaning).toBe('guidare')
     expect(Object.keys(mergeProgress(a, b).words)).toHaveLength(2)
   })
 

@@ -14,7 +14,7 @@ import { newCard, reviewCard, type CardState, type FsrsCard, type Rating } from 
 import { ACTIVITIES, LanguageSchema, LevelSchema, type ActivityId } from './content-schema.js'
 import { answerEntry, capMistakes, effectiveMistake, mergeMistakes, MistakesSchema } from './mistakes.js'
 import { isDictionaryId } from './dictionary/ids.js'
-import { MAX_REVIEW_WORDS, mergeWords, ReviewWordsSchema, wordCardOf, type ReviewWord } from './dictionary/review-words.js'
+import { MAX_REVIEW_WORDS, changedAt, isLiveWord, mergeWords, ReviewWordsSchema, wordCardOf, wordOfCard, type ReviewWord } from './dictionary/review-words.js'
 import { dayKey, FALLBACK_ZONE, isTimeZone, localTime } from './time-zone.js'
 
 export { dayKey } from './time-zone.js'
@@ -548,17 +548,38 @@ export function addWords(progress: Progress, words: readonly { readonly id: stri
 
 export type AddWordResult = { readonly ok: true; readonly progress: Progress } | { readonly ok: false; readonly reason: 'not-a-dictionary-word' | 'full' }
 
+/** Whether the dictionary word `id` is in review as `term`. The term is part of the identity: an id that names another word in a later pack is not "already in review". */
+export function isWordInReview(progress: Progress, id: string, term: string): boolean {
+  const have = progress.words[id]
+  return have !== undefined && isLiveWord(have) && have.term === term
+}
+
 /**
  * Puts a dictionary word in review: what its card shows is kept under the word's dictionary id, and the
- * word gets a card due now. A word already there is left as it is, with its card and history.
+ * word gets a card due now. A word already there is left as it is, with its card and history. A word that
+ * was taken out comes back with the card it had; the bound counts the words in review, not the markers of
+ * the removed ones.
  */
 export function addDictionaryWord(progress: Progress, id: string, word: ReviewWord, now: Date): AddWordResult {
   if (!isDictionaryId(id)) return { ok: false, reason: 'not-a-dictionary-word' }
-  if (progress.words[id] !== undefined) return { ok: true, progress }
-  if (Object.keys(progress.words).length >= MAX_REVIEW_WORDS) return { ok: false, reason: 'full' }
-  const withWord = { ...progress, words: { ...progress.words, [id]: { ...word, at: now.toISOString() } } }
+  const have = progress.words[id]
+  if (have !== undefined && isLiveWord(have) && have.term === word.term) return { ok: true, progress }
+  const live = Object.values(progress.words).filter(isLiveWord).length - (have !== undefined && isLiveWord(have) ? 1 : 0)
+  if (live >= MAX_REVIEW_WORDS) return { ok: false, reason: 'full' }
+  const withWord = { ...progress, words: { ...progress.words, [id]: { ...word, at: changedAt(have, now) } } }
   const withCard = addWords(withWord, [{ id: wordCardOf(id) }], now)
   return { ok: true, progress: stamped(withCard, now) }
+}
+
+/**
+ * Takes a dictionary word out of review: a marker takes its place, dated after the word it replaces, so
+ * no copy that still holds the word brings it back. The card is kept and hidden (`dueWordIds`). A word
+ * that is not in review is left alone.
+ */
+export function removeDictionaryWord(progress: Progress, id: string, now: Date): Progress {
+  const have = progress.words[id]
+  if (have === undefined || !isLiveWord(have)) return progress
+  return stamped({ ...progress, words: { ...progress.words, [id]: { removed: true, at: changedAt(have, now) } } }, now)
 }
 
 export function reviewWord(progress: Progress, wordId: string, rating: Rating, now: Date, zone: string): Progress {
@@ -580,10 +601,18 @@ export function completeReview(progress: Progress, day: string, markers: readonl
   return progress.days.includes(day) ? kept : { ...kept, days: normalizeDays([...kept.days, day]) }
 }
 
-/** The cards to study now, most overdue first. */
+/** Whether a card can be shown: a card of a dictionary word needs its word in review (not removed, not cut from the list). */
+export function isCardShown(progress: Progress, cardId: string): boolean {
+  const wordId = wordOfCard(cardId)
+  if (wordId === null) return true
+  const word = progress.words[wordId]
+  return word !== undefined && isLiveWord(word)
+}
+
+/** The cards to study now, most overdue first. A card of a dictionary word that is out of review is not offered. */
 export function dueWordIds(progress: Progress, now: Date): readonly string[] {
   return Object.entries(progress.cards)
-    .filter(([, card]) => Date.parse(card.due) <= now.getTime())
+    .filter(([id, card]) => Date.parse(card.due) <= now.getTime() && isCardShown(progress, id))
     .toSorted(([, a], [, b]) => Date.parse(a.due) - Date.parse(b.due))
     .map(([id]) => id)
 }
