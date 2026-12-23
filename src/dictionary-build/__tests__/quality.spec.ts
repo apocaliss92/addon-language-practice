@@ -62,9 +62,10 @@ describe('a translation in a third language', () => {
 })
 
 describe('the reviewed list', () => {
-  it('a listed translation is left out; a sense and an entry left empty go with it', () => {
+  it('a listed translation is left out, and what the line gives instead is written in its place as it is', () => {
     const { entries, report } = german()
-    expect(one(entries, K.seekuh).senses[0]?.translations).toEqual(['lamantino'])
+    // What a person wrote in its place is not judged by the rule about words of a third language (`sirenio` is not in the fixture's Italian).
+    expect(one(entries, K.seekuh).senses[0]?.translations).toEqual(['sirenio', 'lamantino'])
     expect(report.dropped.reviewed).toBe(2)
   })
 

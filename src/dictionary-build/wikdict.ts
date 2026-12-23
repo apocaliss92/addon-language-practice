@@ -335,6 +335,8 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
   }
   /** The translations of one sense without the reviewed errors and without the words judged foreign. */
   const cleaned = (head: string, translations: readonly string[]): readonly string[] => {
+    /** What a reviewed line wrote in place of a translation: a person chose it, no rule judges it. */
+    const byHand = new Set<string>()
     const allowed = [
       ...new Set(
         translations.flatMap((translation) => {
@@ -342,6 +344,7 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
           if (instead === null) return [translation]
           dropped.reviewed += 1
           if (instead.length === 0) bare.add(head)
+          for (const written of instead) byHand.add(written)
           return instead
         }),
       ),
@@ -350,7 +353,7 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
     const single = allowed.filter((translation) => ONE_WORD.test(translation))
     if (!single.some(targetKnows)) return allowed
     return allowed.filter((translation) => {
-      const foreign = ONE_WORD.test(translation) && !targetKnows(translation)
+      const foreign = ONE_WORD.test(translation) && !byHand.has(translation) && !targetKnows(translation)
       if (foreign) dropped.foreign += 1
       return !foreign
     })

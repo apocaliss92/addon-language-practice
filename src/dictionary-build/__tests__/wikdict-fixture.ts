@@ -167,7 +167,7 @@ export const ITALIAN_KNOWN: readonly EntryRow[] = [
 export const REVIEWED_FIXTURE = {
   schemaVersion: 1 as const,
   deny: [
-    { lang: 'de' as const, word: 'Seekuh', target: 'it' as const, translation: 'sirena', why: 'a siren is not a sea cow' },
+    { lang: 'de' as const, word: 'Seekuh', target: 'it' as const, translation: 'sirena', instead: ['sirenio'], why: 'a siren is not a sea cow' },
     { lang: 'de' as const, word: 'Regalboden', target: 'it' as const, translation: 'tablet', instead: ['ripiano'], why: 'a shelf board is not a tablet' },
     { lang: 'it' as const, word: 'cazzo', why: 'vulgar; the source gives no gloss' },
     { lang: 'it' as const, word: 'troia', why: 'vulgar; the source gives no gloss' },
