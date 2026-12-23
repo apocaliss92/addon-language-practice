@@ -52,8 +52,9 @@ function formsOf(item: Item): readonly string[] {
     // and its preterite in one word at the end of a subordinate clause: "zog ein" is "einzog" after als
     const [stem, prefix] = (item.preterite ?? '').split(' ')
     if (item.separable === true && stem !== undefined && prefix !== undefined) forms.push(prefix + stem)
-    // and its infinitive with zu between the prefix and the base: "aufzustehen"
-    if (item.separable === true) for (let k = 2; k + 4 <= item.term.length; k += 1) forms.push(`${item.term.slice(0, k)}zu${item.term.slice(k)}`)
+    // and its infinitive with zu between the prefix and the base: "aufzustehen". The stored preterite names the prefix; without one every cut is tried
+    const cuts = prefix !== undefined && item.term.startsWith(prefix) ? [prefix.length] : Array.from({ length: Math.max(0, item.term.length - 5) }, (_, i) => i + 2)
+    if (item.separable === true) forms.push(...cuts.map((k) => `${item.term.slice(0, k)}zu${item.term.slice(k)}`))
   }
   if (item.kind === 'word' && item.pos === 'adjective') forms.push(...[item.comparative, item.superlative].filter((f): f is string => f !== undefined))
   return forms

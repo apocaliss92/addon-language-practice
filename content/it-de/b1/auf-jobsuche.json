@@ -4,6 +4,12 @@
   "level": "B1",
   "id": "auf-jobsuche",
   "title": "Cercare lavoro",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns, verbs and adjectives compared with German Wiktionary, doubtful usages and idioms with Duden and DWDS; not checked by a native speaker",
+    "fixed": 11,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "zeit-etwas-zu-aendern",
@@ -487,7 +493,7 @@
           "items": [
             "aufhoeren"
           ],
-          "explanation": "«smettere di» + infinito è «aufhören, ... zu ...»: l'italiano ha «di», il tedesco solo «zu». «würde gern» = lo farei volentieri. «aufgeben» invece vuole un nome: «die Stelle aufgeben».",
+          "explanation": "«smettere di» + infinito è «aufhören, ... zu ...»: l'italiano ha «di», il tedesco solo «zu». «würde gern» = lo farei volentieri. «aufgeben» nel senso di lasciare vuole invece un nome: «die Stelle aufgeben».",
           "prompt": "Smetterei volentieri di lavorare nel fine settimana.",
           "answers": [
             "Ich würde gern aufhören, am Wochenende zu arbeiten.",
@@ -561,7 +567,17 @@
           ],
           "id": "zeit-etwas-zu-aendern-r-plant",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Sich",
+              "selbstständig",
+              "zu",
+              "machen",
+              "plant",
+              "sie"
+            ]
+          ]
         },
         {
           "type": "reorder",
@@ -630,6 +646,16 @@
               "zu",
               "sprechen",
               "versuchen"
+            ],
+            [
+              "Ich",
+              "werde",
+              "mit",
+              "dem",
+              "Chef",
+              "versuchen",
+              "zu",
+              "sprechen"
             ]
           ],
           "id": "zeit-etwas-zu-aendern-r-werde",
@@ -1141,11 +1167,12 @@
             "bewerber",
             "geeignet"
           ],
-          "explanation": "«geeignet für» + accusativo: «für diese Stelle». L'italiano dice «adatto a», ma il tedesco non usa il dativo da solo né «zu».",
+          "explanation": "«geeignet für» + accusativo: «für diese Stelle». L'italiano dice «adatto a»; il tedesco con un posto o un compito dice «für».",
           "prompt": "Il candidato è adatto a questo posto.",
           "answers": [
             "Der Bewerber ist für diese Stelle geeignet.",
-            "Der Bewerber ist geeignet für diese Stelle."
+            "Der Bewerber ist geeignet für diese Stelle.",
+            "Der Bewerber ist für diesen Arbeitsplatz geeignet."
           ],
           "full": "Der Bewerber ist für diese Stelle geeignet.",
           "id": "um-eine-stelle-zu-finden-t-geeignet",
@@ -2016,10 +2043,10 @@
       "title": "Anche se ero nervoso",
       "canDo": "So raccontare un colloquio di lavoro andato bene nonostante le difficoltà.",
       "topic": "work",
-      "grammar": "«obwohl» = anche se, benché, sebbene. Introduce un fatto vero che però non impedisce quello che dice la frase principale. È una congiunzione subordinante: il verbo coniugato va in fondo. «Obwohl ich nervös war, lief das Gespräch gut». Se la frase con «obwohl» sta al primo posto, la principale comincia con il verbo: «..., lief das Gespräch gut». L'italiano dopo «benché» e «sebbene» vuole il congiuntivo; il tedesco usa sempre l'indicativo: «obwohl er krank ist», mai «obwohl er krank sei». Conosci già «trotzdem» (lo stesso, nonostante ciò): dice la stessa cosa dall'altra parte. «obwohl» apre la frase dell'ostacolo e manda il verbo in fondo; «trotzdem» apre la frase del risultato ed è seguito subito dal verbo: «Ich war nervös. Trotzdem lief das Gespräch gut». Se ne usa uno solo: l'italiano «benché ..., tuttavia ...» non si traduce con «obwohl ..., trotzdem ...». E «obwohl» non è «wenn»: «wenn» pone una condizione, «obwohl» parla di un fatto.",
+      "grammar": "«obwohl» = anche se, benché, sebbene. Introduce un fatto vero che però non impedisce quello che dice la frase principale. È una congiunzione subordinante: il verbo coniugato va in fondo. «Obwohl ich nervös war, lief das Gespräch gut». Se la frase con «obwohl» sta al primo posto, la principale comincia con il verbo: «..., lief das Gespräch gut». L'italiano dopo «benché» e «sebbene» vuole il congiuntivo; il tedesco usa sempre l'indicativo: «obwohl er krank ist», mai «obwohl er krank sei». Conosci già «trotzdem» (lo stesso, nonostante ciò): dice la stessa cosa dall'altra parte. «obwohl» apre la frase dell'ostacolo e manda il verbo in fondo; «trotzdem» apre la frase del risultato ed è seguito subito dal verbo: «Ich war nervös. Trotzdem lief das Gespräch gut». Ne basta uno: «Obwohl ..., trotzdem war ...» è sbagliato, perché dopo la frase con «obwohl» viene subito il verbo. E «obwohl» non è «wenn»: «wenn» pone una condizione, «obwohl» parla di un fatto.",
       "grammarTag": "conjunction-obwohl",
       "intro": {
-        "text": "«obwohl» + frase con il verbo in fondo e all'indicativo: «Obwohl ich nervös war, ...». «trotzdem» sta nell'altra frase, con il verbo subito dopo. Mai tutti e due insieme.",
+        "text": "«obwohl» + frase con il verbo in fondo e all'indicativo: «Obwohl ich nervös war, ...». «trotzdem» sta nell'altra frase, con il verbo subito dopo. Ne basta uno dei due.",
         "examples": [
           {
             "text": "Obwohl ich nervös war, lief das Gespräch gut.",
@@ -2359,7 +2386,7 @@
             "vorstellungsgespraech",
             "erfolg"
           ],
-          "explanation": "Dopo «obwohl» il verbo va in fondo («nervös war»); la principale che segue comincia con il verbo («war das ...»). E niente «trotzdem» insieme a «obwohl».",
+          "explanation": "Dopo «obwohl» il verbo va in fondo («nervös war»); la principale che segue comincia con il verbo («war das ...»). «trotzdem» non può stare tra la frase con «obwohl» e il verbo: ne basta uno dei due.",
           "prompt": "Anche se ero nervoso, il colloquio di lavoro è stato un successo.",
           "optionsIn": "learned",
           "options": [
@@ -2525,7 +2552,7 @@
             "staerke",
             "schwaeche"
           ],
-          "explanation": "È la domanda classica del colloquio. «die Stärke» viene da «stark», «die Schwäche» da «schwach»: tutte e due con l'Umlaut. La forma di cortesia: «Ihre», maiuscolo.",
+          "explanation": "È la domanda classica del colloquio: «Quali sono» è «Was sind», non «Welche sind». «die Stärke» viene da «stark», «die Schwäche» da «schwach»: tutte e due con l'Umlaut. La forma di cortesia: «Ihre», maiuscolo.",
           "prompt": "Quali sono i Suoi punti di forza e i Suoi punti deboli?",
           "answers": [
             "Was sind Ihre Stärken und Schwächen?",
@@ -2805,7 +2832,7 @@
           "pos": "noun",
           "id": "rente",
           "term": "Rente",
-          "meaning": "pensione di chi ha smesso di lavorare; non è la rendita (in Rente gehen: andare in pensione)",
+          "meaning": "pensione di chi ha smesso di lavorare (in Rente gehen: andare in pensione); più di rado rendita",
           "level": "B1",
           "gender": "feminine",
           "plural": "Renten",
@@ -3083,7 +3110,7 @@
           "items": [
             "rente"
           ],
-          "explanation": "«in Rente sein» = essere in pensione, senza articolo. «die Rente» non è la rendita e non c'entra con l'affitto («die Miete»). Una situazione che dura: «seit» e il presente.",
+          "explanation": "«in Rente sein» = essere in pensione, senza articolo. «die Rente» è prima di tutto la pensione e non c'entra con l'affitto («die Miete»). Una situazione che dura: «seit» e il presente.",
           "prompt": "Mio padre è in pensione da due anni.",
           "optionsIn": "learned",
           "options": [
@@ -3418,7 +3445,7 @@
             "fortbildung"
           ],
           "explanation": "Nel testo ci sono le quattro strutture dell'unità: «um ... zu» (stesso soggetto), «damit» (due soggetti), «obwohl» (un ostacolo) e «seitdem» con il presente, perché Paolo lavora ancora lì.",
-          "passage": "Zwanzig Jahre lang war Paolo Kellner. Dann entschloss er sich, die Branche ganz zu wechseln. Abends machte er eine Fortbildung, um in einem Reisebüro arbeiten zu können. Danach schickte er drei Bewerbungen. Die erste Firma antwortete nie. Die zweite schickte eine Absage, obwohl er alle Anforderungen erfüllte. Paolo war enttäuscht, aber er gab nicht auf. Die dritte Firma lud ihn zu einem Vorstellungsgespräch ein. Er bereitete sich gut vor, damit die Chefin einen guten Eindruck von ihm bekam. Zwei Tage später kam die Zusage. Seitdem Paolo im Reisebüro arbeitet, steht er jeden Morgen gern auf. Seine Probezeit dauert, bis der Sommer beginnt. Er hat keine Angst: Reisen verkaufen ist leichter als Teller tragen.",
+          "passage": "Zwanzig Jahre lang war Paolo Kellner. Dann entschloss er sich, die Branche ganz zu wechseln. Abends machte er eine Fortbildung, um in einem Reisebüro arbeiten zu können. Danach schickte er drei Bewerbungen. Die erste Firma antwortete nie. Die zweite schickte eine Absage, obwohl er alle Anforderungen erfüllte. Paolo war enttäuscht, aber er gab nicht auf. Die dritte Firma lud ihn zu einem Vorstellungsgespräch ein. Er bereitete sich gut vor, damit die Chefin einen guten Eindruck von ihm bekam. Zwei Tage nach dem Gespräch kam die Zusage. Seitdem Paolo im Reisebüro arbeitet, steht er jeden Morgen gern auf. Seine Probezeit dauert, bis der Sommer beginnt. Er hat keine Angst: Reisen verkaufen ist leichter als Teller tragen.",
           "questions": [
             {
               "prompt": "A che scopo Paolo fece un corso di aggiornamento?",

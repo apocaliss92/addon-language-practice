@@ -88,6 +88,16 @@ describe('item-not-in-exercise: the items an exercise names occur in its text', 
     const other = plus({ ...base, id: 'hund-und-katze-zu', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'Il cane prova ad ascoltare.', answers: ['Der Hund versucht zuzuhören'], full: 'Der Hund versucht zuzuhören.' })
     expect(findingsOf(other)).toContain('item-not-in-exercise')
   })
+
+  it('takes zu only after the prefix once the preterite of the verb names it', () => {
+    const withPreterite = (unit: UnitFile): UnitFile => ({
+      ...unit,
+      lessons: unit.lessons.map((l) => ({ ...l, items: l.items.map((i) => (i.kind === 'word' && i.pos === 'verb' && i.id === 'aufstehen' ? { ...i, preterite: 'stand auf' } : i)) })),
+    })
+    const of = (word: string): UnitFile => plus({ ...base, id: 'hund-und-katze-zu', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'Il cane prova ad alzarsi.', answers: [`Der Hund versucht ${word}`], full: `Der Hund versucht ${word}.` })
+    expect(findingsOf(withPreterite(of('aufzustehen')))).not.toContain('item-not-in-exercise')
+    expect(findingsOf(withPreterite(of('aufstzuehen')))).toContain('item-not-in-exercise')
+  })
 })
 
 describe('reorder-tile-punctuation: a tile carries no final punctuation', () => {

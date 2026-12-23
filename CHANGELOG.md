@@ -6,12 +6,14 @@
 
 - German B1 unit 27 for Italian speakers (batch 1, first version): Un nuovo inizio (a written story in the preterite, the strong verbs by vowel group, the pluperfect, nachdem, bevor and während); 5 lessons of 15 items, 65 exercises with a reading passage, 10 idioms and 5 new points on the grammar spine. No second read yet and not checked by a native speaker: the unit carries no review record, so the content build refuses to ship it until the second read is recorded (planning#1396).
 - German B1 unit 28 for Italian speakers (batch 2, first version): Cercare lavoro (verbs and nouns followed by «zu» + infinitive, «um ... zu», «damit», «obwohl», «seitdem» and «bis»); 5 lessons of 15 items, 66 exercises with a reading passage, 9 idioms, 5 new grammar points. Not reviewed yet (planning#1396).
+- German B1 unit 28: independent second read by another language model, 11 texts corrected in the unit and 2 in its idioms («obwohl» and «trotzdem» are no longer said never to meet: only «Obwohl ..., trotzdem war ...» is wrong; «Rente» is no longer said not to be a rendita; «geeignet» no longer said never to take «zu»; the origin of «jemandem auf den Zahn fühlen» follows Duden; correct word orders and «Arbeitsplatz» that were refused; the reading says what the answer came two days after), doubtful usages compared with Duden, DWDS and German Wiktionary, not checked by a native speaker. The unit now carries its review record (planning#1396).
 - German B1 unit 27: independent second read by another language model, 5 texts corrected in the unit and 1 in its idioms (a gender rule given for «-ion» where only «-tion» holds, correct answers and word orders that were refused: «alleine», «denselben», «danach», «zurück nach Hause»; «von null» no longer called wrong), adjectives compared with German Wiktionary, not checked by a native speaker. The unit now carries its review record (planning#1396).
 
 ### Fixed
 
 - German B1 unit 27: the word-order exercise on «während» refused a correct sentence, «Während ich abends arbeitete, lernte ich Deutsch». Its sentence is now «Während die Kinder spielten, lernte ich Deutsch», which can be built with one meaning only (planning#1396).
 - The content check knows the infinitive of a separable verb with «zu» inside it («aufzugeben», «einzustellen»): an exercise that practises it is no longer refused as not showing its item (planning#1396).
+- The content check takes «zu» only after the prefix of a separable verb once its stored preterite names the prefix: «aufzustehen» shows the verb, a misplaced «aufstzuehen» no longer does (planning#1396).
 - The content check knows the preterite of a separable verb written in one word at the end of a subordinate clause («als ich einzog»): an exercise that practises it is no longer refused as not showing its item (planning#1396).
 
 ### Changed
