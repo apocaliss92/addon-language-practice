@@ -19,6 +19,24 @@ export interface GenderEntry {
 export const VERB_FIELDS = ['separable', 'auxiliary', 'participle', 'preterite'] as const
 export type VerbField = (typeof VERB_FIELDS)[number]
 
+/**
+ * How a language writes the reflexive pronoun of a verb lemma. `attach` is idempotent: a lemma that already
+ * carries the pronoun comes back unchanged. `detach` gives the lemma without it.
+ */
+export interface ReflexiveRule {
+  readonly attach: (lemma: string) => string
+  readonly detach: (lemma: string) => string
+}
+
+/** A pronoun written before the lemma, as its own word (German sich, Dutch zich). */
+export function pronounBefore(pronoun: string): ReflexiveRule {
+  const prefix = `${pronoun} `
+  return {
+    attach: (lemma) => (lemma.startsWith(prefix) ? lemma : `${prefix}${lemma}`),
+    detach: (lemma) => (lemma.startsWith(prefix) ? lemma.slice(prefix.length) : lemma),
+  }
+}
+
 export interface LanguageProfile {
   readonly language: Language
   /** The genders of the language in the order they are listed; empty when nouns have none. */
@@ -39,6 +57,8 @@ export interface LanguageProfile {
   readonly articleForms: ReadonlySet<string>
   /** The article written before a noun of this gender and spelling (Italian: il, lo, l', la); `null` when there is none. */
   readonly articleFor: (term: string, gender: Gender) => string | null
+  /** How a reflexive verb is written with its pronoun; `null` when the language has none to write (English). */
+  readonly reflexive: ReflexiveRule | null
   /** The cases a word can govern here, a closed set; empty when the language has none to teach. */
   readonly cases: readonly Case[]
   /** The persons of a verb's present, in order; the keys `present` may carry. */

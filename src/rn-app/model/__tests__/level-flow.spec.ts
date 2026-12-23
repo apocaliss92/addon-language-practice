@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { emptyProgress, markExercise } from '../../../shared/progress.js'
 import type { LevelContent } from '../../../shared/content-schema.js'
 import * as make from './make.js'
-import { levelAfterProgress, cardIndex, termShown } from '../level-flow.js'
+import { levelAfterProgress, cardIndex, labelTerm, termShown } from '../level-flow.js'
 import { finishLesson } from '../../../shared/__tests__/fixtures.js'
 
 /** The content below is spoken exercises: counted as a device that can speak would. */
@@ -87,5 +87,18 @@ describe('termShown', () => {
     expect(termShown(noun, 'en')).toBe('caffè')
     expect(termShown({ ...noun, id: 'acqua', term: 'acqua', gender: 'feminine' as const }, 'it')).toBe("l'acqua")
     expect(termShown({ ...noun, pos: 'adjective' as const }, 'it')).toBe('caffè')
+  })
+})
+
+describe('a reflexive verb on a card', () => {
+  const verb = { kind: 'word' as const, pos: 'verb' as const, id: 'aergern', term: 'ärgern', meaning: 'irritarsi', level: 'A2' as const, reflexive: true, examples: [{ text: 'x', translation: 'y' }] }
+  const noun = { kind: 'word' as const, pos: 'noun' as const, id: 'hund', term: 'Hund', meaning: 'cane', level: 'A1' as const, gender: 'masculine' as const, plural: 'Hunde', examples: [{ text: 'x', translation: 'y' }] }
+  it('reads with its pronoun in the term and in the label', () => {
+    expect(termShown(verb, 'de')).toBe('sich ärgern')
+    expect(labelTerm(verb, 'de')).toBe('sich ärgern')
+  })
+  it('a noun with an article is labelled by its bare term, the gender box carries the article', () => {
+    expect(labelTerm(noun, 'de')).toBe('Hund')
+    expect(labelTerm(noun, 'en')).toBe('Hund')
   })
 })

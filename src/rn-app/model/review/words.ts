@@ -2,6 +2,7 @@ import type { Language, LessonItem, LevelContent } from '../../../shared/content
 import { recogniseCard } from '../../../shared/id-maps.js'
 import { profileOf, stripAccents } from '../../../shared/languages/index.js'
 import type { Progress } from '../../../shared/progress.js'
+import { labelTerm } from '../level-flow.js'
 import { strengthOf, type Strength } from './strength.js'
 
 /** A word of the downloaded content, with the unit it is taught in. */
@@ -69,7 +70,7 @@ export function verbForms(item: LessonItem): string | null {
   return item.auxiliary === undefined ? item.participle : `${item.participle} (${item.auxiliary})`
 }
 
-const searchable = (row: WordRow): string => stripAccents([row.item.term, pluralShown(row.item, row.language) ?? '', row.item.meaning].join(' '))
+const searchable = (row: WordRow): string => stripAccents([row.item.term, labelTerm(row.item, row.language), pluralShown(row.item, row.language) ?? '', row.item.meaning].join(' '))
 
 /** The rows of a filter whose word, plural or meaning holds every word typed (case and accents ignored). */
 export function filterWords(rows: readonly WordRow[], filter: WordFilter, query: string): readonly WordRow[] {

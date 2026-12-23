@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { View } from 'react-native'
 import { Button, EmptyState, FilterChips, KitScreenScroll, Row, ScreenToolbar, SearchField } from '@dominevo/viewer-kit'
 import { articleOf, profileOf } from '../../shared/languages/index.js'
+import { labelTerm } from '../model/level-flow.js'
 import { pageOf, type RowGroup } from '../model/review/paging.js'
 import { filterWords, pluralShown, verbForms, wordCatalog, wordCounts, wordRows, type WordFilter, type WordRow } from '../model/review/words.js'
 import { plural } from '../plural.js'
@@ -63,7 +64,7 @@ export function WordsScreen({ onBack }: { readonly onBack: () => void }): React.
                 {group.rows.map((row, i) => {
                   const noun = row.item.kind === 'word' && row.item.pos === 'noun' ? row.item : null
                   const article = noun === null ? null : articleOf(profileOf(row.language), noun)
-                  return <Row key={row.id} label={row.item.term} description={describe(row)} last={i === group.rows.length - 1} leading={article === null ? undefined : <GenderBox small article={article} gender={noun?.gender} language={row.language} />} right={<StrengthMark strength={row.strength} />} testID={`word-${row.id}`} />
+                  return <Row key={row.id} label={labelTerm(row.item, row.language)} description={describe(row)} last={i === group.rows.length - 1} leading={article === null ? undefined : <GenderBox small article={article} gender={noun?.gender} language={row.language} />} right={<StrengthMark strength={row.strength} />} testID={`word-${row.id}`} />
                 })}
               </ListGroup>
             ))

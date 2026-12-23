@@ -102,4 +102,6 @@ export const TODAY_IT: Readonly<Record<string, string>> = {
   'today.unavailableBody': 'Le attività che hai scelto non sono disponibili su questo telefono, quindi non c’è nulla da ripassare. Scegli altre attività.',
   'today.unavailableAction': 'Cambia attività',
   'card.plural': 'plurale: {{form}}',
+  'card.governs': '{{preposition}} + {{case}}',
+  'card.governsCase': '+ {{case}}',
 }

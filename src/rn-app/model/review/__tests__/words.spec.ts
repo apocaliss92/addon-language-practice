@@ -48,3 +48,16 @@ describe('the words of the learner', () => {
     expect(filterWords(rows, 'all', '   ').map((r) => r.id)).toHaveLength(3)
   })
 })
+
+describe('searching a reflexive verb', () => {
+  const reflexive: LessonItem = { id: 'aergern', kind: 'word', pos: 'verb', term: 'ärgern', meaning: 'irritarsi', level: 'A2', reflexive: true, examples: [{ text: 'x', translation: 'y' }] }
+  const rows = (() => {
+    const modules: LevelContent[] = [{ ...content, units: [unit('u3', 'Salute', [reflexive])] }]
+    const p = addWords(emptyProgress('it-de', NOW), [{ id: recogniseCard('aergern') }], NOW)
+    return wordRows(wordCatalog(modules), p)
+  })()
+  it('finds it by the pronoun as it is written on the card, and by the bare lemma', () => {
+    expect(filterWords(rows, 'all', 'sich ärgern').map((r) => r.id)).toEqual(['aergern'])
+    expect(filterWords(rows, 'all', 'argern').map((r) => r.id)).toEqual(['aergern'])
+  })
+})

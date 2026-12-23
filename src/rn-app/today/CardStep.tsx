@@ -3,7 +3,8 @@ import { Pressable, Text, View } from 'react-native'
 import { Button, Icon, KitScreenScroll } from '@dominevo/viewer-kit'
 import { RATING, type Rating } from '../../shared/fsrs.js'
 import { articleOf, profileOf } from '../../shared/languages/index.js'
-import { termShown, type CardView } from '../model/level-flow.js'
+import { labelTerm, type CardView } from '../model/level-flow.js'
+import { governsOf } from '../model/governs.js'
 import type { CardIntervals, Interval } from '../model/today/intervals.js'
 import type { GroupId } from '../model/today/plan.js'
 import type { SaveNotice } from '../model/save-notice.js'
@@ -45,7 +46,9 @@ export function CardStep({ card, group, intervals, saving, onRate, onStop }: Car
   const article = noun === null ? null : articleOf(profileOf(language), noun)
   const gender = noun?.gender === undefined || noun.pluralOnly === true ? undefined : noun.gender
   const plural = typeof noun?.plural === 'string' ? `${profileOf(language).pluralArticle ?? ''} ${noun.plural}`.trim() : null
-  const word = article === null ? termShown(item, language) : item.term
+  const word = labelTerm(item, language)
+  const governs = governsOf(item)
+  const governsLine = governs === null ? null : t(governs.preposition === null ? 'card.governsCase' : 'card.governs', { preposition: governs.preposition ?? '', case: t(`case.${governs.case}`) })
   return (
     <View style={{ flex: 1 }}>
       <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl, flexGrow: 1 }}>
@@ -67,6 +70,7 @@ export function CardStep({ card, group, intervals, saving, onRate, onStop }: Car
               )}
               <Text style={{ color: colors.foreground, fontSize: typography.size.xxxl, fontWeight: typography.weight.bold }}>{word}</Text>
               {plural === null ? null : <Text testID="card-plural" style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{t('card.plural', { form: plural })}</Text>}
+              {governsLine === null ? null : <Text testID="card-governs" style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{governsLine}</Text>}
               {example === undefined ? null : (
                 <View style={{ gap: spacing.sm, paddingTop: spacing.lg }}>
                   <Text style={{ color: colors.foreground, fontSize: typography.size.xl }}>{example.text}</Text>

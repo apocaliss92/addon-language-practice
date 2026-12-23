@@ -1,6 +1,6 @@
 import type { Gender } from '../content/item.js'
-import type { LanguageProfile } from './profile.js'
-import { DEFAULT_MAX_WORDS, dropApostrophes, plainArticle, stripAccents } from './profile.js'
+import type { LanguageProfile, ReflexiveRule } from './profile.js'
+import { DEFAULT_MAX_WORDS, dropApostrophes, plainArticle, pronounBefore, stripAccents } from './profile.js'
 
 const NONE = new Set<string>()
 const NO_FORMS: ReadonlySet<string> = NONE
@@ -23,6 +23,7 @@ export const GERMAN: LanguageProfile = {
   pluralArticle: 'die',
   articleForms: new Set(['der', 'die', 'das']),
   articleFor: plainArticle(GERMAN_GENDERS),
+  reflexive: pronounBefore('sich'),
   cases: ['accusative', 'dative', 'genitive'],
   persons: ['ich', 'du', 'er', 'wir', 'ihr', 'sie'],
   nounsNeedPlural: true,
@@ -52,6 +53,12 @@ function italianArticle(term: string, gender: Gender): string | null {
   return LO_START.test(word) ? 'lo' : 'il'
 }
 
+/** Italian attaches `si` to the infinitive: lavare > lavarsi, porre > porsi. */
+const ITALIAN_REFLEXIVE: ReflexiveRule = {
+  attach: (lemma) => (lemma.endsWith('si') ? lemma : lemma.endsWith('rre') ? `${lemma.slice(0, -3)}rsi` : lemma.endsWith('e') ? `${lemma.slice(0, -1)}si` : `${lemma}si`),
+  detach: (lemma) => (lemma.endsWith('rsi') ? `${lemma.slice(0, -3)}re` : lemma.endsWith('si') ? lemma.slice(0, -2) : lemma),
+}
+
 const ITALIAN_GENDERS: LanguageProfile['genders'] = [
   { gender: 'masculine', article: 'il' },
   { gender: 'feminine', article: 'la' },
@@ -63,6 +70,7 @@ export const ITALIAN: LanguageProfile = {
   pluralArticle: null,
   articleForms: new Set(['il', 'lo', "l'", 'la', 'i', 'gli', 'le']),
   articleFor: italianArticle,
+  reflexive: ITALIAN_REFLEXIVE,
   cases: [],
   persons: ['io', 'tu', 'lui', 'noi', 'voi', 'loro'],
   nounsNeedPlural: true,
@@ -82,6 +90,7 @@ export const ENGLISH: LanguageProfile = {
   pluralArticle: null,
   articleForms: NO_FORMS,
   articleFor: () => null,
+  reflexive: null,
   cases: [],
   persons: ['I', 'you', 'he', 'we', 'they'],
   nounsNeedPlural: true,
@@ -106,6 +115,7 @@ export const DUTCH: LanguageProfile = {
   pluralArticle: 'de',
   articleForms: new Set(['de', 'het']),
   articleFor: plainArticle(DUTCH_GENDERS),
+  reflexive: pronounBefore('zich'),
   cases: [],
   persons: ['ik', 'jij', 'hij', 'wij', 'jullie', 'zij'],
   nounsNeedPlural: true,

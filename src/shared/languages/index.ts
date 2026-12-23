@@ -75,11 +75,32 @@ export function articleOf(profile: LanguageProfile, noun: Noun): string | null {
 /** An article and its noun as written: `der Hund`, `l'acqua` (an apostrophe takes no space). */
 export const withArticle = (article: string, term: string): string => (article.endsWith("'") ? `${article}${term}` : `${article} ${term}`)
 
-/** The word as it is written on a card and in a list: a noun with its article. */
+/** A reflexive verb's lemma as the language writes it, or the term as it is. */
+function withReflexive(profile: LanguageProfile, item: Item): string {
+  const reflexive = item.kind === 'word' && item.pos === 'verb' && item.reflexive === true
+  return reflexive && profile.reflexive !== null ? profile.reflexive.attach(item.term) : item.term
+}
+
+/** The word as it is written on a card and in a list: a noun with its article, a reflexive verb with its pronoun. */
 export function shownTerm(profile: LanguageProfile, item: Item): string {
-  if (item.kind !== 'word' || item.pos !== 'noun') return item.term
+  if (item.kind !== 'word' || item.pos !== 'noun') return withReflexive(profile, item)
   const article = articleOf(profile, item)
   return article === null ? item.term : withArticle(article, item.term)
+}
+
+/**
+ * The spellings accepted when a question asks for the word itself, the one shown first: a reflexive verb is
+ * right with and without its pronoun. An exercise whose answers are written in the content does not use this.
+ */
+export function acceptedTerms(profile: LanguageProfile, item: Item): readonly string[] {
+  const shown = withReflexive(profile, item)
+  const bare = item.kind === 'word' && item.pos === 'verb' && item.reflexive === true && profile.reflexive !== null ? profile.reflexive.detach(item.term) : item.term
+  return shown === bare ? [shown] : [shown, bare]
+}
+
+/** What the phone speaks for the word: its `speech` when the author wrote one, else the term with its reflexive pronoun. */
+export function spokenTerm(profile: LanguageProfile, item: Item): string {
+  return item.speech ?? withReflexive(profile, item)
 }
 
 /** The kinds of review card an item can have (a card is `<item>:<facet>`). */
