@@ -1,0 +1,2332 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A1",
+  "id": "mein-tag",
+  "title": "La mia giornata",
+  "lessons": [
+    {
+      "id": "wie-spaet-ist-es",
+      "title": "Che ore sono?",
+      "canDo": "So chiedere e dire che ore sono.",
+      "topic": "public",
+      "grammar": "«halb», «Viertel», «vor» e «nach» con l'ora",
+      "grammarTag": "clock-time",
+      "intro": {
+        "text": "Per chiedere l'ora si dice «Wie spät ist es?» e si risponde «Es ist ... Uhr»: Es ist acht Uhr. Dopo il numero «Uhr» non cambia; l'una è «ein Uhr». Per i quarti: «Viertel nach acht» (le otto e un quarto) e «Viertel vor neun» (le nove meno un quarto). Per i minuti: «zehn nach acht» (le otto e dieci), «zehn vor neun» (le nove meno dieci): «nach» è «dopo», «vor» è «prima». Attenzione a «halb»: «halb acht» sono le sette e mezza, non le otto e mezza, perché «halb» guarda all'ora che sta per arrivare.",
+        "examples": [
+          {
+            "text": "Wie spät ist es?",
+            "translation": "Che ore sono?"
+          },
+          {
+            "text": "Es ist acht Uhr.",
+            "translation": "Sono le otto."
+          },
+          {
+            "text": "Es ist Viertel nach acht.",
+            "translation": "Sono le otto e un quarto."
+          },
+          {
+            "text": "Es ist halb acht.",
+            "translation": "Sono le sette e mezza."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "wie-spaet-ist-es",
+          "term": "Wie spät ist es?",
+          "meaning": "Che ore sono?",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Wie spät ist es jetzt?",
+              "translation": "Che ore sono adesso?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "other",
+          "id": "halb",
+          "term": "halb",
+          "meaning": "mezzo (con l'ora: mezz'ora prima dell'ora nominata)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Es ist halb sieben.",
+              "translation": "Sono le sei e mezza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "viertel",
+          "term": "Viertel",
+          "meaning": "quarto",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Viertel",
+          "examples": [
+            {
+              "text": "Es ist Viertel vor zehn.",
+              "translation": "Sono le dieci meno un quarto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "vor",
+          "term": "vor",
+          "meaning": "prima di; (con l'ora) meno",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Es ist zehn vor neun.",
+              "translation": "Sono le nove meno dieci."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "nach",
+          "term": "nach",
+          "meaning": "dopo; (con l'ora) e",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Es ist fünf nach drei.",
+              "translation": "Sono le tre e cinque."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "minute",
+          "term": "Minute",
+          "meaning": "minuto",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Minuten",
+          "examples": [
+            {
+              "text": "Es ist eine Minute vor acht.",
+              "translation": "Manca un minuto alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stunde",
+          "term": "Stunde",
+          "meaning": "ora (come durata: 60 minuti)",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Stunden",
+          "examples": [
+            {
+              "text": "Ich lerne eine Stunde Deutsch.",
+              "translation": "Studio tedesco per un'ora."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sekunde",
+          "term": "Sekunde",
+          "meaning": "secondo",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Sekunden",
+          "examples": [
+            {
+              "text": "Eine Sekunde, bitte!",
+              "translation": "Un secondo, per favore!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "spaet",
+          "term": "spät",
+          "meaning": "tardi",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Es ist spät, und ich bin müde.",
+              "translation": "È tardi e sono stanco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "frueh",
+          "term": "früh",
+          "meaning": "presto",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Du bist früh!",
+              "translation": "Sei in anticipo!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "kurz",
+          "term": "kurz",
+          "meaning": "breve, corto",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Kurs ist kurz.",
+              "translation": "Il corso è breve."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "puenktlich",
+          "term": "pünktlich",
+          "meaning": "puntuale",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Anna ist pünktlich.",
+              "translation": "Anna è puntuale."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "wie-spaet-ist-es-halb-zehn",
+          "items": [
+            "halb"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«halb zehn» sono le nove e mezza: «halb» dice che manca mezz'ora alle dieci.",
+          "type": "choice",
+          "prompt": "«Es ist halb zehn»: che ora è?",
+          "options": [
+            "Le dieci e mezza.",
+            "Le nove e mezza.",
+            "Le nove e un quarto."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "wie-spaet-ist-es-viertel-vor",
+          "items": [
+            "viertel",
+            "vor"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«vor» è «prima di»: «Viertel vor neun» è un quarto prima delle nove, cioè le otto e tre quarti. «Viertel nach acht» sono invece le otto e un quarto.",
+          "type": "choice",
+          "prompt": "Come si dice «le nove meno un quarto»?",
+          "options": [
+            "Viertel nach acht",
+            "halb neun",
+            "Viertel vor neun"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "wie-spaet-ist-es-frueh",
+          "items": [
+            "frueh"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«früh» è «presto» e «spät» è «tardi». «kurz» si dice di una durata o di una lunghezza: breve.",
+          "type": "choice",
+          "prompt": "Sono le cinque del mattino. Quale frase è giusta?",
+          "options": [
+            "Es ist früh.",
+            "Es ist spät.",
+            "Es ist kurz."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "wie-spaet-ist-es-spaet",
+          "items": [
+            "wie-spaet-ist-es",
+            "spaet"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Per chiedere l'ora si dice «Wie spät ist es?», letteralmente «quanto tardi è?».",
+          "type": "fill",
+          "prompt": "Wie ___ ist es? (tardi)",
+          "answers": [
+            "spät"
+          ],
+          "full": "Wie spät ist es?"
+        },
+        {
+          "id": "wie-spaet-ist-es-nach",
+          "items": [
+            "nach"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«nach» è «dopo»: «zehn nach vier» sono le quattro e dieci. Per «meno» si usa «vor».",
+          "type": "fill",
+          "prompt": "Es ist zehn ___ vier. (le quattro e dieci)",
+          "answers": [
+            "nach"
+          ],
+          "full": "Es ist zehn nach vier."
+        },
+        {
+          "id": "wie-spaet-ist-es-kurz",
+          "items": [
+            "kurz"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«kurz» vuol dire breve, corto: un corso che dura poco.",
+          "type": "fill",
+          "prompt": "Der Kurs ist ___. (breve)",
+          "answers": [
+            "kurz"
+          ],
+          "full": "Der Kurs ist kurz."
+        },
+        {
+          "id": "wie-spaet-ist-es-halb-acht",
+          "items": [
+            "halb"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Le sette e mezza si dicono «halb acht»: «halb» guarda all'ora che sta per arrivare. «halb sieben» sarebbero le sei e mezza.",
+          "type": "translate",
+          "prompt": "Sono le sette e mezza.",
+          "answers": [
+            "Es ist halb acht",
+            "Halb acht"
+          ],
+          "full": "Es ist halb acht."
+        },
+        {
+          "id": "wie-spaet-ist-es-wie-spaet",
+          "items": [
+            "wie-spaet-ist-es"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "La forma da imparare è «Wie spät ist es?». Si sente anche «Wie viel Uhr ist es?», ed è giusto.",
+          "type": "translate",
+          "prompt": "Che ore sono?",
+          "answers": [
+            "Wie spät ist es",
+            "Wie spät ist es jetzt",
+            "Wie viel Uhr ist es",
+            "Wieviel Uhr ist es"
+          ],
+          "full": "Wie spät ist es?"
+        },
+        {
+          "id": "wie-spaet-ist-es-hear-viertel",
+          "items": [
+            "viertel",
+            "vor"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Viertel vor acht» è un quarto prima delle otto: le otto meno un quarto, cioè le sette e quarantacinque.",
+          "type": "listening",
+          "spoken": "Es ist Viertel vor acht.",
+          "options": [
+            "Sono le otto meno un quarto.",
+            "Sono le otto e un quarto.",
+            "Sono le sette e mezza."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "wie-spaet-ist-es-hear-nach",
+          "items": [
+            "nach"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«zehn nach elf»: dieci minuti dopo le undici, quindi le undici e dieci.",
+          "type": "listening",
+          "spoken": "Es ist zehn nach elf.",
+          "options": [
+            "Sono le undici meno dieci.",
+            "Sono le undici e dieci.",
+            "Sono le dieci e dieci."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "wie-spaet-ist-es-dict-puenktlich",
+          "items": [
+            "puenktlich"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«pünktlich» si scrive con «ü» e «ch» finale. Anna è un nome proprio, quindi ha la maiuscola.",
+          "type": "dictation",
+          "spoken": "Anna ist pünktlich.",
+          "answers": [
+            "Anna ist pünktlich"
+          ]
+        },
+        {
+          "id": "wie-spaet-ist-es-pron-puenktlich",
+          "items": [
+            "puenktlich"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "Per la «ü» parti da una «i» e arrotonda le labbra come per dire «u». Il «ch» dopo la «i» è leggero, come in «ich».",
+          "type": "pronunciation",
+          "phrase": "pünktlich",
+          "meaning": "puntuale"
+        },
+        {
+          "id": "wie-spaet-ist-es-match-zeit",
+          "items": [
+            "minute",
+            "stunde",
+            "sekunde",
+            "viertel",
+            "halb"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«die Stunde» è l'ora come durata, sessanta minuti. L'ora dell'orologio si dice invece con «Uhr»: «acht Uhr».",
+          "type": "match",
+          "pairs": [
+            {
+              "left": "Minute",
+              "right": "minuto"
+            },
+            {
+              "left": "Stunde",
+              "right": "ora (60 minuti)"
+            },
+            {
+              "left": "Sekunde",
+              "right": "secondo"
+            },
+            {
+              "left": "Viertel",
+              "right": "quarto"
+            },
+            {
+              "left": "halb",
+              "right": "mezzo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ich-stehe-auf",
+      "title": "Mi alzo presto",
+      "canDo": "So raccontare che cosa faccio in casa e fuori durante il giorno.",
+      "topic": "personal",
+      "grammar": "i verbi separabili: il prefisso va in fondo alla frase",
+      "grammarTag": "separable-verbs",
+      "intro": {
+        "text": "Alcuni verbi hanno un prefisso che si stacca: «aufstehen» (alzarsi) diventa «Ich stehe auf». Il verbo coniugato va al secondo posto e il prefisso va in fondo alla frase: Ich stehe früh auf. Ich kaufe heute ein. All'infinito il verbo resta intero: Ich möchte früh aufstehen. Anche «nicht» sta prima del prefisso: Ich sehe heute nicht fern. L'accento cade sul prefisso: AUFstehen, EINkaufen. Con «anrufen» la persona che chiami è all'accusativo: Ich rufe einen Freund an.",
+        "examples": [
+          {
+            "text": "Ich stehe früh auf.",
+            "translation": "Mi alzo presto."
+          },
+          {
+            "text": "Ich kaufe heute ein.",
+            "translation": "Oggi faccio la spesa."
+          },
+          {
+            "text": "Ich rufe einen Freund an.",
+            "translation": "Chiamo un amico."
+          },
+          {
+            "text": "Ich möchte früh aufstehen.",
+            "translation": "Vorrei alzarmi presto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aufstehen",
+          "term": "aufstehen",
+          "meaning": "alzarsi (dal letto)",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "aufgestanden",
+          "preterite": "stand auf",
+          "examples": [
+            {
+              "text": "Ich stehe heute früh auf.",
+              "translation": "Oggi mi alzo presto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aufwachen",
+          "term": "aufwachen",
+          "meaning": "svegliarsi",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "aufgewacht",
+          "preterite": "wachte auf",
+          "examples": [
+            {
+              "text": "Ich wache früh auf.",
+              "translation": "Mi sveglio presto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aufhoeren",
+          "term": "aufhören",
+          "meaning": "smettere, finire",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "aufgehört",
+          "preterite": "hörte auf",
+          "examples": [
+            {
+              "text": "Ich höre jetzt auf.",
+              "translation": "Adesso smetto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aufraeumen",
+          "term": "aufräumen",
+          "meaning": "riordinare",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "aufgeräumt",
+          "preterite": "räumte auf",
+          "examples": [
+            {
+              "text": "Ich räume heute auf.",
+              "translation": "Oggi riordino."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "anrufen",
+          "term": "anrufen",
+          "meaning": "telefonare a, chiamare",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angerufen",
+          "preterite": "rief an",
+          "examples": [
+            {
+              "text": "Ich rufe einen Freund an.",
+              "translation": "Chiamo un amico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einkaufen",
+          "term": "einkaufen",
+          "meaning": "fare la spesa, fare acquisti",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingekauft",
+          "preterite": "kaufte ein",
+          "examples": [
+            {
+              "text": "Du kaufst heute ein.",
+              "translation": "Oggi fai la spesa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "fernsehen",
+          "term": "fernsehen",
+          "meaning": "guardare la televisione",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ferngesehen",
+          "preterite": "sah fern",
+          "present": {
+            "du": "siehst",
+            "er": "sieht"
+          },
+          "examples": [
+            {
+              "text": "Ich sehe heute nicht fern.",
+              "translation": "Oggi non guardo la televisione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ausgehen",
+          "term": "ausgehen",
+          "meaning": "uscire (per divertirsi)",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "ausgegangen",
+          "preterite": "ging aus",
+          "examples": [
+            {
+              "text": "Wir gehen heute aus.",
+              "translation": "Oggi usciamo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "dann",
+          "term": "dann",
+          "meaning": "poi, dopo",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich esse und sehe dann fern.",
+              "translation": "Mangio e poi guardo la televisione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "immer",
+          "term": "immer",
+          "meaning": "sempre",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Anna ist immer pünktlich.",
+              "translation": "Anna è sempre puntuale."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ich-stehe-auf-prefix-end",
+          "items": [
+            "aufstehen",
+            "frueh"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Il verbo coniugato è al secondo posto e il prefisso «auf» va in fondo alla frase.",
+          "type": "choice",
+          "prompt": "Come dici «Mi alzo presto»?",
+          "options": [
+            "Ich aufstehe früh.",
+            "Ich stehe auf früh.",
+            "Ich stehe früh auf."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-stehe-auf-anrufen",
+          "items": [
+            "anrufen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«anrufen» si separa: «rufe» è al secondo posto e «an» chiude la frase. La persona che chiami sta all'accusativo: «einen Freund».",
+          "type": "choice",
+          "prompt": "Come si dice «Chiamo un amico»?",
+          "options": [
+            "Ich rufe einen Freund an.",
+            "Ich rufe an einen Freund.",
+            "Ich anrufe einen Freund."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ich-stehe-auf-ausgehen",
+          "items": [
+            "ausgehen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«ausgehen» è uscire, per esempio con gli amici. «aufstehen» è alzarsi e «aufhören» è smettere.",
+          "type": "choice",
+          "prompt": "Quale verbo vuol dire «uscire per divertirsi»?",
+          "options": [
+            "aufstehen",
+            "ausgehen",
+            "aufhören"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-stehe-auf-einkaufen",
+          "items": [
+            "einkaufen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "In «einkaufen» il prefisso «ein» si stacca e va in fondo alla frase.",
+          "type": "fill",
+          "prompt": "Ich kaufe heute ___. (faccio la spesa)",
+          "answers": [
+            "ein"
+          ],
+          "full": "Ich kaufe heute ein."
+        },
+        {
+          "id": "ich-stehe-auf-aufhoeren",
+          "items": [
+            "aufhoeren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«aufhören» si separa: «höre» è la forma di «ich» e «auf» chiude la frase.",
+          "type": "fill",
+          "prompt": "Ich ___ jetzt auf. (smetto)",
+          "answers": [
+            "höre"
+          ],
+          "full": "Ich höre jetzt auf."
+        },
+        {
+          "id": "ich-stehe-auf-dann",
+          "items": [
+            "dann",
+            "fernsehen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«dann» sta dopo il verbo e vuol dire «poi».",
+          "type": "fill",
+          "prompt": "Ich esse und sehe ___ fern. (poi)",
+          "answers": [
+            "dann"
+          ],
+          "full": "Ich esse und sehe dann fern."
+        },
+        {
+          "id": "ich-stehe-auf-fernsehen",
+          "items": [
+            "fernsehen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«nicht» sta prima del prefisso, che resta in fondo alla frase: «Ich sehe heute nicht fern».",
+          "type": "translate",
+          "prompt": "Oggi non guardo la televisione.",
+          "answers": [
+            "Ich sehe heute nicht fern",
+            "Heute sehe ich nicht fern"
+          ],
+          "full": "Ich sehe heute nicht fern."
+        },
+        {
+          "id": "ich-stehe-auf-aufwachen",
+          "items": [
+            "aufwachen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«aufwachen» è svegliarsi; «aufstehen» è alzarsi dal letto. Il prefisso «auf» va in fondo alla frase.",
+          "type": "translate",
+          "prompt": "Mi sveglio presto.",
+          "answers": [
+            "Ich wache früh auf",
+            "Früh wache ich auf"
+          ],
+          "full": "Ich wache früh auf."
+        },
+        {
+          "id": "ich-stehe-auf-aufraeumen",
+          "items": [
+            "aufraeumen",
+            "heute"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«räume» è al secondo posto e «auf» chiude la frase. Se cominci con «Heute», il verbo resta secondo: «Heute räume ich auf».",
+          "type": "reorder",
+          "prompt": "Oggi riordino.",
+          "words": [
+            "auf",
+            "räume",
+            "Ich",
+            "heute"
+          ],
+          "answer": [
+            "Ich",
+            "räume",
+            "heute",
+            "auf"
+          ],
+          "orders": [
+            [
+              "Heute",
+              "räume",
+              "ich",
+              "auf"
+            ]
+          ]
+        },
+        {
+          "id": "ich-stehe-auf-hear-immer",
+          "items": [
+            "aufstehen",
+            "immer"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«immer» è «sempre», «früh» è «presto» e «aufstehen» è alzarsi.",
+          "type": "listening",
+          "spoken": "Ich stehe immer früh auf.",
+          "options": [
+            "Faccio sempre la spesa presto.",
+            "Mi alzo sempre presto.",
+            "Mi alzo sempre tardi."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-stehe-auf-hear-einkaufen",
+          "items": [
+            "einkaufen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«einkaufen» è fare la spesa: il prefisso «ein» sta in fondo alla frase.",
+          "type": "listening",
+          "spoken": "Wir kaufen heute ein.",
+          "options": [
+            "Oggi facciamo la spesa.",
+            "Oggi riordiniamo.",
+            "Oggi guardiamo la televisione."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ich-stehe-auf-dict-ausgehen",
+          "items": [
+            "ausgehen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«gehen» è al secondo posto e «aus» in fondo alla frase: «ausgehen» è uscire.",
+          "type": "dictation",
+          "spoken": "Wir gehen heute aus.",
+          "answers": [
+            "Wir gehen heute aus"
+          ]
+        },
+        {
+          "id": "ich-stehe-auf-pron-aufstehen",
+          "items": [
+            "aufstehen"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "L'accento cade sul prefisso: AUFstehen. La «st» all'inizio di «stehen» si legge «scht».",
+          "type": "pronunciation",
+          "phrase": "aufstehen",
+          "meaning": "alzarsi"
+        }
+      ]
+    },
+    {
+      "id": "am-montag",
+      "title": "Da lunedì a domenica",
+      "canDo": "So dire in che giorno e a che ora faccio una cosa.",
+      "topic": "personal",
+      "grammar": "«am» con i giorni, «um» con le ore",
+      "grammarTag": "time-prepositions",
+      "intro": {
+        "text": "Per dire in che giorno succede una cosa si usa «am»: am Montag (lunedì), am Sonntag (domenica), am Wochenende (nel fine settimana). Per dire a che ora si usa «um»: um acht Uhr (alle otto), um halb neun (alle otto e mezza). I giorni sono maschili, «der Montag», ma dopo «am» l'articolo non si scrive. Si chiede «Wann?», quando. La frase può cominciare con il giorno: «Am Montag arbeite ich». Il verbo resta al secondo posto e il soggetto viene dopo; ci torniamo tra poco.",
+        "examples": [
+          {
+            "text": "Am Montag arbeite ich.",
+            "translation": "Il lunedì lavoro."
+          },
+          {
+            "text": "Der Kurs ist um acht Uhr.",
+            "translation": "Il corso è alle otto."
+          },
+          {
+            "text": "Wann kommst du?",
+            "translation": "Quando vieni?"
+          },
+          {
+            "text": "Ich komme am Freitag.",
+            "translation": "Vengo venerdì."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "montag",
+          "term": "Montag",
+          "meaning": "lunedì",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Montage",
+          "examples": [
+            {
+              "text": "Am Montag arbeite ich.",
+              "translation": "Il lunedì lavoro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "dienstag",
+          "term": "Dienstag",
+          "meaning": "martedì",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Dienstage",
+          "examples": [
+            {
+              "text": "Am Dienstag habe ich einen Kurs.",
+              "translation": "Il martedì ho un corso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mittwoch",
+          "term": "Mittwoch",
+          "meaning": "mercoledì",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Mittwoche",
+          "examples": [
+            {
+              "text": "Am Mittwoch koche ich Suppe.",
+              "translation": "Il mercoledì cucino la zuppa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "donnerstag",
+          "term": "Donnerstag",
+          "meaning": "giovedì",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Donnerstage",
+          "examples": [
+            {
+              "text": "Am Donnerstag kaufe ich ein.",
+              "translation": "Il giovedì faccio la spesa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "freitag",
+          "term": "Freitag",
+          "meaning": "venerdì",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Freitage",
+          "examples": [
+            {
+              "text": "Am Freitag lerne ich Deutsch.",
+              "translation": "Il venerdì studio tedesco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "samstag",
+          "term": "Samstag",
+          "meaning": "sabato",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Samstage",
+          "examples": [
+            {
+              "text": "Am Samstag habe ich Zeit.",
+              "translation": "Il sabato ho tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sonntag",
+          "term": "Sonntag",
+          "meaning": "domenica",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Sonntage",
+          "examples": [
+            {
+              "text": "Am Sonntag stehe ich spät auf.",
+              "translation": "La domenica mi alzo tardi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "woche",
+          "term": "Woche",
+          "meaning": "settimana",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Wochen",
+          "examples": [
+            {
+              "text": "Ich habe eine Woche Zeit.",
+              "translation": "Ho una settimana di tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wochenende",
+          "term": "Wochenende",
+          "meaning": "fine settimana",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Wochenenden",
+          "examples": [
+            {
+              "text": "Am Wochenende koche ich gern.",
+              "translation": "Nel fine settimana cucino volentieri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "am",
+          "term": "am",
+          "meaning": "il, di (con un giorno o una parte del giorno)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich komme am Freitag.",
+              "translation": "Vengo venerdì."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "um",
+          "term": "um",
+          "meaning": "alle (con l'ora)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Kurs ist um acht Uhr.",
+              "translation": "Il corso è alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "wann",
+          "term": "wann",
+          "meaning": "quando",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Wann kommst du?",
+              "translation": "Quando vieni?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "am-montag-donnerstag",
+          "items": [
+            "am",
+            "donnerstag",
+            "einkaufen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con un giorno si usa «am»: «am Donnerstag». «um» è per le ore. Il prefisso «ein» resta in fondo alla frase.",
+          "type": "choice",
+          "prompt": "Come si dice «Il giovedì faccio la spesa»?",
+          "options": [
+            "Ich kaufe am Donnerstag ein.",
+            "Ich kaufe um Donnerstag ein.",
+            "Ich kaufe ein am Donnerstag."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "am-montag-wann",
+          "items": [
+            "wann"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Wann» chiede il tempo: quando. «was» è «che cosa» e «wo» è «dove».",
+          "type": "choice",
+          "prompt": "Come chiedi a un amico quando viene?",
+          "options": [
+            "Was kommst du?",
+            "Wo kommst du?",
+            "Wann kommst du?"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "am-montag-samstag",
+          "items": [
+            "samstag"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Dopo il venerdì, «Freitag», viene il sabato: «Samstag». «Sonntag» è la domenica.",
+          "type": "choice",
+          "prompt": "Quale giorno viene subito dopo il venerdì?",
+          "options": [
+            "Donnerstag",
+            "Samstag",
+            "Sonntag"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "am-montag-am",
+          "items": [
+            "am",
+            "freitag"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Per un giorno della settimana si usa «am»: «am Freitag».",
+          "type": "fill",
+          "prompt": "Ich komme ___ Freitag. (venerdì)",
+          "answers": [
+            "am"
+          ],
+          "full": "Ich komme am Freitag."
+        },
+        {
+          "id": "am-montag-um",
+          "items": [
+            "um"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Per un'ora si usa «um»: «um acht Uhr», alle otto.",
+          "type": "fill",
+          "prompt": "Der Kurs ist ___ acht Uhr. (alle)",
+          "answers": [
+            "um"
+          ],
+          "full": "Der Kurs ist um acht Uhr."
+        },
+        {
+          "id": "am-montag-sonntag",
+          "items": [
+            "sonntag"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Sonntag» è la domenica e si scrive con la maiuscola, come tutti i nomi.",
+          "type": "fill",
+          "prompt": "Am ___ habe ich Zeit. (domenica)",
+          "answers": [
+            "Sonntag"
+          ],
+          "full": "Am Sonntag habe ich Zeit."
+        },
+        {
+          "id": "am-montag-woche",
+          "items": [
+            "woche"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Woche» è la settimana: femminile, perciò «eine Woche».",
+          "type": "fill",
+          "prompt": "Ich habe eine ___ Zeit. (una settimana)",
+          "answers": [
+            "Woche"
+          ],
+          "full": "Ich habe eine Woche Zeit."
+        },
+        {
+          "id": "am-montag-montag",
+          "items": [
+            "montag",
+            "am"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con un giorno si usa «am»: «am Montag». Se cominci con «Am Montag», il verbo resta secondo: «arbeite ich». Si dice anche «montags», che vale per ogni lunedì.",
+          "type": "translate",
+          "prompt": "Il lunedì lavoro.",
+          "answers": [
+            "Ich arbeite am Montag",
+            "Am Montag arbeite ich",
+            "Ich arbeite montags",
+            "Montags arbeite ich"
+          ],
+          "full": "Ich arbeite am Montag."
+        },
+        {
+          "id": "am-montag-wann-kommst-du",
+          "items": [
+            "wann"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Wann» è «quando» e sta all'inizio della domanda; il verbo è al secondo posto.",
+          "type": "translate",
+          "prompt": "Quando vieni?",
+          "answers": [
+            "Wann kommst du"
+          ],
+          "full": "Wann kommst du?"
+        },
+        {
+          "id": "am-montag-mittwoch",
+          "items": [
+            "mittwoch",
+            "am"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il verbo «koche» è al secondo posto. Se la frase comincia con «Am Mittwoch», il soggetto «ich» viene dopo il verbo; si può anche dire «Ich koche am Mittwoch».",
+          "type": "reorder",
+          "prompt": "Il mercoledì cucino.",
+          "words": [
+            "koche",
+            "Mittwoch",
+            "Am",
+            "ich"
+          ],
+          "answer": [
+            "Am",
+            "Mittwoch",
+            "koche",
+            "ich"
+          ],
+          "orders": [
+            [
+              "Ich",
+              "koche",
+              "am",
+              "Mittwoch"
+            ]
+          ]
+        },
+        {
+          "id": "am-montag-hear-kurs",
+          "items": [
+            "montag",
+            "um"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«am Montag» è il lunedì e «um neun Uhr» sono le nove.",
+          "type": "listening",
+          "spoken": "Der Kurs ist am Montag um neun Uhr.",
+          "options": [
+            "Il corso è il lunedì alle nove.",
+            "Il corso è il martedì alle nove.",
+            "Il corso è il lunedì alle otto."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "am-montag-dict-wochenende",
+          "items": [
+            "wochenende",
+            "am"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«das Wochenende» è neutro. Dopo «Am Wochenende» il verbo «habe» resta al secondo posto.",
+          "type": "dictation",
+          "spoken": "Am Wochenende habe ich Zeit.",
+          "answers": [
+            "Am Wochenende habe ich Zeit"
+          ]
+        },
+        {
+          "id": "am-montag-match-tage",
+          "items": [
+            "dienstag",
+            "donnerstag",
+            "mittwoch",
+            "freitag",
+            "montag",
+            "samstag"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "I giorni sono tutti maschili: der Montag, der Dienstag. Si scrivono con la maiuscola e si usano con «am».",
+          "type": "match",
+          "pairs": [
+            {
+              "left": "Dienstag",
+              "right": "martedì"
+            },
+            {
+              "left": "Donnerstag",
+              "right": "giovedì"
+            },
+            {
+              "left": "Mittwoch",
+              "right": "mercoledì"
+            },
+            {
+              "left": "Freitag",
+              "right": "venerdì"
+            },
+            {
+              "left": "Montag",
+              "right": "lunedì"
+            },
+            {
+              "left": "Samstag",
+              "right": "sabato"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zuerst-und-danach",
+      "title": "Prima, dopo, domani",
+      "canDo": "So raccontare la giornata in ordine, dalla mattina alla notte.",
+      "topic": "personal",
+      "grammar": "tempo all'inizio: il verbo resta al secondo posto",
+      "grammarTag": "inversion-after-time",
+      "intro": {
+        "text": "Se una frase comincia con un'indicazione di tempo, il verbo resta al secondo posto e il soggetto passa dopo: Heute koche ich. Morgen kaufe ich ein. In italiano si dice anche «Domani io cucino»; in tedesco «Morgen ich koche» non esiste. Lo stesso vale per «zuerst» (prima) e «danach» (dopo). Le parti del giorno si usano con «am»: am Morgen, am Mittag, am Abend. «Heute Abend» è stasera. Attenzione: «der Morgen» con la maiuscola è la mattina, «morgen» con la minuscola è domani; «der Tag» è il giorno.",
+        "examples": [
+          {
+            "text": "Heute lerne ich Deutsch.",
+            "translation": "Oggi studio tedesco."
+          },
+          {
+            "text": "Zuerst koche ich, danach esse ich.",
+            "translation": "Prima cucino, poi mangio."
+          },
+          {
+            "text": "Am Abend sehe ich fern.",
+            "translation": "La sera guardo la televisione."
+          },
+          {
+            "text": "Morgen kaufe ich ein.",
+            "translation": "Domani faccio la spesa."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "morgen",
+          "term": "Morgen",
+          "meaning": "mattina",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Morgen",
+          "examples": [
+            {
+              "text": "Am Morgen koche ich Kaffee.",
+              "translation": "La mattina preparo il caffè."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vormittag",
+          "term": "Vormittag",
+          "meaning": "tarda mattinata (fino a mezzogiorno)",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Vormittage",
+          "examples": [
+            {
+              "text": "Am Vormittag habe ich einen Kurs.",
+              "translation": "In mattinata ho un corso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mittag",
+          "term": "Mittag",
+          "meaning": "mezzogiorno",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Mittage",
+          "examples": [
+            {
+              "text": "Am Mittag esse ich Suppe.",
+              "translation": "A mezzogiorno mangio la zuppa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nachmittag",
+          "term": "Nachmittag",
+          "meaning": "pomeriggio",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Nachmittage",
+          "examples": [
+            {
+              "text": "Am Nachmittag lerne ich.",
+              "translation": "Nel pomeriggio studio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abend",
+          "term": "Abend",
+          "meaning": "sera",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Abende",
+          "examples": [
+            {
+              "text": "Am Abend sehe ich fern.",
+              "translation": "La sera guardo la televisione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nacht",
+          "term": "Nacht",
+          "meaning": "notte",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Nächte",
+          "examples": [
+            {
+              "text": "Die Nacht ist kurz.",
+              "translation": "La notte è breve."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tag",
+          "term": "Tag",
+          "meaning": "giorno, giornata",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Tage",
+          "examples": [
+            {
+              "text": "Der Tag ist schön.",
+              "translation": "La giornata è bella."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "morgen-tomorrow",
+          "term": "morgen",
+          "meaning": "domani",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Morgen habe ich Zeit.",
+              "translation": "Domani ho tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "uebermorgen",
+          "term": "übermorgen",
+          "meaning": "dopodomani",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Übermorgen koche ich Suppe.",
+              "translation": "Dopodomani cucino la zuppa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "zuerst",
+          "term": "zuerst",
+          "meaning": "prima, per prima cosa",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Zuerst koche ich Kaffee.",
+              "translation": "Prima preparo il caffè."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "danach",
+          "term": "danach",
+          "meaning": "dopo, poi",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Danach sehe ich fern.",
+              "translation": "Dopo guardo la televisione."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "zuerst-und-danach-morgen-order",
+          "items": [
+            "morgen-tomorrow"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Se la frase comincia con «Morgen», il verbo resta al secondo posto e il soggetto viene dopo: «Morgen koche ich». In italiano si può dire «Domani io cucino», in tedesco no.",
+          "type": "choice",
+          "prompt": "Domani cucino. Quale frase è giusta?",
+          "options": [
+            "Morgen ich koche.",
+            "Ich morgen koche.",
+            "Morgen koche ich."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "zuerst-und-danach-morgen-meaning",
+          "items": [
+            "morgen-tomorrow"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con la minuscola «morgen» è «domani»; con la maiuscola «der Morgen» è la mattina.",
+          "type": "choice",
+          "prompt": "Che cosa significa «morgen» con la minuscola in «Ich koche morgen Suppe»?",
+          "options": [
+            "la mattina",
+            "domani",
+            "dopodomani"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "zuerst-und-danach-nach-nachmittag",
+          "items": [
+            "nachmittag",
+            "abend"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Dopo il pomeriggio viene la sera: «der Abend». «der Mittag» è mezzogiorno e viene prima.",
+          "type": "choice",
+          "prompt": "Quale parte del giorno viene subito dopo «der Nachmittag»?",
+          "options": [
+            "der Abend",
+            "der Mittag",
+            "der Vormittag"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "zuerst-und-danach-zuerst",
+          "items": [
+            "zuerst",
+            "danach"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«zuerst» è «prima, per prima cosa». Il verbo «koche» resta al secondo posto.",
+          "type": "fill",
+          "prompt": "___ koche ich, danach esse ich. (prima)",
+          "answers": [
+            "Zuerst"
+          ],
+          "full": "Zuerst koche ich, danach esse ich."
+        },
+        {
+          "id": "zuerst-und-danach-danach",
+          "items": [
+            "danach",
+            "fernsehen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«danach» e «dann» vogliono dire «dopo». Dopo di loro il verbo resta secondo: «danach sehe ich».",
+          "type": "fill",
+          "prompt": "Zuerst esse ich, ___ sehe ich fern. (dopo)",
+          "answers": [
+            "danach",
+            "dann",
+            "nachher"
+          ],
+          "full": "Zuerst esse ich, danach sehe ich fern."
+        },
+        {
+          "id": "zuerst-und-danach-morgen-noun",
+          "items": [
+            "morgen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Morgen» è la mattina e si scrive con la maiuscola.",
+          "type": "fill",
+          "prompt": "Am ___ koche ich Kaffee. (la mattina)",
+          "answers": [
+            "Morgen"
+          ],
+          "full": "Am Morgen koche ich Kaffee."
+        },
+        {
+          "id": "zuerst-und-danach-tag",
+          "items": [
+            "tag"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Tag» è il giorno, la giornata, e ha la maiuscola.",
+          "type": "fill",
+          "prompt": "Der ___ ist schön. (giorno)",
+          "answers": [
+            "Tag"
+          ],
+          "full": "Der Tag ist schön."
+        },
+        {
+          "id": "zuerst-und-danach-danach-fernsehen",
+          "items": [
+            "danach",
+            "fernsehen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Se la frase comincia con «Danach», il verbo «sehe» è secondo e «ich» viene dopo. Il prefisso «fern» resta in fondo.",
+          "type": "translate",
+          "prompt": "Dopo guardo la televisione.",
+          "answers": [
+            "Danach sehe ich fern",
+            "Dann sehe ich fern",
+            "Nachher sehe ich fern",
+            "Ich sehe danach fern",
+            "Ich sehe dann fern",
+            "Ich sehe nachher fern"
+          ],
+          "full": "Danach sehe ich fern."
+        },
+        {
+          "id": "zuerst-und-danach-uebermorgen",
+          "items": [
+            "uebermorgen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«übermorgen» è dopodomani. Dopo di lui il verbo resta al secondo posto: «Übermorgen habe ich Zeit».",
+          "type": "translate",
+          "prompt": "Dopodomani ho tempo.",
+          "answers": [
+            "Übermorgen habe ich Zeit",
+            "Ich habe übermorgen Zeit"
+          ],
+          "full": "Übermorgen habe ich Zeit."
+        },
+        {
+          "id": "zuerst-und-danach-heute-abend",
+          "items": [
+            "abend",
+            "heute"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Heute Abend» sta al primo posto e il verbo «koche» è subito dopo. Si può anche cominciare con il soggetto: «Ich koche heute Abend».",
+          "type": "reorder",
+          "prompt": "Stasera cucino.",
+          "words": [
+            "koche",
+            "Abend",
+            "ich",
+            "Heute"
+          ],
+          "answer": [
+            "Heute",
+            "Abend",
+            "koche",
+            "ich"
+          ],
+          "orders": [
+            [
+              "Ich",
+              "koche",
+              "heute",
+              "Abend"
+            ]
+          ]
+        },
+        {
+          "id": "zuerst-und-danach-hear-zuerst",
+          "items": [
+            "zuerst",
+            "danach"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«zuerst» è «prima» e «danach» è «poi»: prima si cucina, poi si mangia.",
+          "type": "listening",
+          "spoken": "Zuerst koche ich, danach esse ich.",
+          "options": [
+            "Prima mangio, poi cucino.",
+            "Prima cucino, poi mangio.",
+            "Prima cucino, poi guardo la televisione."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "zuerst-und-danach-dict-nacht",
+          "items": [
+            "nacht"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«die Nacht» è femminile. Il plurale ha la dieresi: «die Nächte».",
+          "type": "dictation",
+          "spoken": "Die Nacht ist kurz.",
+          "answers": [
+            "Die Nacht ist kurz"
+          ]
+        },
+        {
+          "id": "zuerst-und-danach-match-tageszeiten",
+          "items": [
+            "morgen",
+            "vormittag",
+            "mittag",
+            "nachmittag",
+            "abend",
+            "nacht"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Le parti del giorno si usano con «am»: am Morgen, am Mittag, am Abend. «Vormittag» è la parte della mattina prima di mezzogiorno.",
+          "type": "match",
+          "pairs": [
+            {
+              "left": "Morgen",
+              "right": "mattina"
+            },
+            {
+              "left": "Vormittag",
+              "right": "tarda mattinata"
+            },
+            {
+              "left": "Mittag",
+              "right": "mezzogiorno"
+            },
+            {
+              "left": "Nachmittag",
+              "right": "pomeriggio"
+            },
+            {
+              "left": "Abend",
+              "right": "sera"
+            },
+            {
+              "left": "Nacht",
+              "right": "notte"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "er-schlaeft-lange",
+      "title": "Dormire, andare, cominciare",
+      "canDo": "So dire quando dormo, quando vado al lavoro e con che frequenza.",
+      "topic": "personal",
+      "grammar": "verbi con «a» → «ä» con du e er",
+      "grammarTag": "stem-change-a-ae",
+      "intro": {
+        "text": "Alcuni verbi cambiano la «a» in «ä» con «du» e «er»: schlafen → du schläfst, er schläft; fahren → du fährst, er fährt; waschen → du wäschst, er wäscht; anfangen → du fängst an, er fängt an. «laufen» cambia «au» in «äu»: du läufst, er läuft. Con «ich», «wir», «ihr» e «sie» (loro) la vocale resta: ich schlafe, wir fahren. «gehen» non cambia. Per andare con un mezzo si dice «fahren» (Er fährt Auto), «gehen» è andare a piedi o andare via. «oft», «manchmal», «nie» e «lange» stanno di solito dopo il verbo: Ich schlafe oft lange. Il suono «ä» è un «e» aperto, come in «bello».",
+        "examples": [
+          {
+            "text": "Er schläft lange.",
+            "translation": "Lui dorme a lungo."
+          },
+          {
+            "text": "Du fährst Auto.",
+            "translation": "Guidi."
+          },
+          {
+            "text": "Er wäscht das Auto.",
+            "translation": "Lava la macchina."
+          },
+          {
+            "text": "Die Arbeit fängt um acht Uhr an.",
+            "translation": "Il lavoro comincia alle otto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schlafen",
+          "term": "schlafen",
+          "meaning": "dormire",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschlafen",
+          "preterite": "schlief",
+          "present": {
+            "du": "schläfst",
+            "er": "schläft"
+          },
+          "examples": [
+            {
+              "text": "Das Baby schläft jetzt.",
+              "translation": "Il bambino dorme adesso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "fahren",
+          "term": "fahren",
+          "meaning": "andare con un mezzo; guidare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gefahren",
+          "preterite": "fuhr",
+          "present": {
+            "du": "fährst",
+            "er": "fährt"
+          },
+          "examples": [
+            {
+              "text": "Mein Vater fährt Auto.",
+              "translation": "Mio padre guida."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gehen",
+          "term": "gehen",
+          "meaning": "andare (a piedi); andare via",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gegangen",
+          "preterite": "ging",
+          "examples": [
+            {
+              "text": "Wir gehen um acht Uhr.",
+              "translation": "Andiamo via alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "laufen",
+          "term": "laufen",
+          "meaning": "correre; camminare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gelaufen",
+          "preterite": "lief",
+          "present": {
+            "du": "läufst",
+            "er": "läuft"
+          },
+          "examples": [
+            {
+              "text": "Er läuft oft.",
+              "translation": "Lui corre spesso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "waschen",
+          "term": "waschen",
+          "meaning": "lavare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gewaschen",
+          "preterite": "wusch",
+          "present": {
+            "du": "wäschst",
+            "er": "wäscht"
+          },
+          "examples": [
+            {
+              "text": "Er wäscht das Auto.",
+              "translation": "Lava la macchina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "anfangen",
+          "term": "anfangen",
+          "meaning": "cominciare, iniziare",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angefangen",
+          "preterite": "fing an",
+          "present": {
+            "du": "fängst",
+            "er": "fängt"
+          },
+          "examples": [
+            {
+              "text": "Ich fange heute an.",
+              "translation": "Oggi comincio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "arbeit",
+          "term": "Arbeit",
+          "meaning": "lavoro",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Arbeiten",
+          "examples": [
+            {
+              "text": "Die Arbeit fängt um acht Uhr an.",
+              "translation": "Il lavoro comincia alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "buero",
+          "term": "Büro",
+          "meaning": "ufficio",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Büros",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Mein Büro ist klein.",
+              "translation": "Il mio ufficio è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bett",
+          "term": "Bett",
+          "meaning": "letto",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Betten",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Mein Bett ist groß.",
+              "translation": "Il mio letto è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "oft",
+          "term": "oft",
+          "meaning": "spesso",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Wir gehen oft aus.",
+              "translation": "Usciamo spesso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "manchmal",
+          "term": "manchmal",
+          "meaning": "a volte",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Manchmal koche ich Suppe.",
+              "translation": "A volte cucino la zuppa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "nie",
+          "term": "nie",
+          "meaning": "mai",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich esse nie Fleisch.",
+              "translation": "Non mangio mai carne."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "lange",
+          "term": "lange",
+          "meaning": "a lungo",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich schlafe am Sonntag lange.",
+              "translation": "La domenica dormo a lungo."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "er-schlaeft-lange-nie-fahren",
+          "items": [
+            "fahren",
+            "nie"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «er» la «a» di «fahren» diventa «ä»: «fährt». Il verbo sta al secondo posto, subito dopo il soggetto.",
+          "type": "choice",
+          "prompt": "Come si dice «Mio padre non guida mai»?",
+          "options": [
+            "Mein Vater fahrt nie Auto.",
+            "Mein Vater nie fährt Auto.",
+            "Mein Vater fährt nie Auto."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "er-schlaeft-lange-fahren-gehen",
+          "items": [
+            "fahren"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Per andare con un mezzo (auto, autobus, treno) si dice «fahren». «gehen» è andare a piedi o andare via.",
+          "type": "choice",
+          "prompt": "Quale verbo usi per «andare con un mezzo», per esempio in macchina?",
+          "options": [
+            "gehen",
+            "fahren",
+            "schlafen"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "er-schlaeft-lange-schlaeft",
+          "items": [
+            "schlafen",
+            "nie",
+            "lange"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «er» la «a» di «schlafen» diventa «ä»: «er schläft». Con «ich» resta «a»: «ich schlafe».",
+          "type": "fill",
+          "prompt": "Er ___ nie lange. (dorme)",
+          "answers": [
+            "schläft"
+          ],
+          "full": "Er schläft nie lange."
+        },
+        {
+          "id": "er-schlaeft-lange-waescht",
+          "items": [
+            "waschen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«waschen» cambia la «a» in «ä» con «du» e «er»: «du wäschst», «er wäscht».",
+          "type": "fill",
+          "prompt": "Er ___ das Auto. (lava)",
+          "answers": [
+            "wäscht"
+          ],
+          "full": "Er wäscht das Auto."
+        },
+        {
+          "id": "er-schlaeft-lange-laeuft",
+          "items": [
+            "laufen",
+            "oft"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "In «laufen» «au» diventa «äu» con «du» e «er»: «du läufst», «er läuft».",
+          "type": "fill",
+          "prompt": "Er ___ oft. (corre)",
+          "answers": [
+            "läuft"
+          ],
+          "full": "Er läuft oft."
+        },
+        {
+          "id": "er-schlaeft-lange-arbeit",
+          "items": [
+            "arbeit",
+            "anfangen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Arbeit» è il lavoro come compito o orario. «fängt ... an» è «anfangen» separato.",
+          "type": "fill",
+          "prompt": "Die ___ fängt um acht Uhr an. (il lavoro)",
+          "answers": [
+            "Arbeit"
+          ],
+          "full": "Die Arbeit fängt um acht Uhr an."
+        },
+        {
+          "id": "er-schlaeft-lange-anfangen",
+          "items": [
+            "anfangen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «möchte» il verbo «anfangen» resta intero e va in fondo alla frase.",
+          "type": "translate",
+          "prompt": "Vorrei cominciare alle otto.",
+          "answers": [
+            "Ich möchte um acht Uhr anfangen",
+            "Ich möchte um acht anfangen",
+            "Um acht Uhr möchte ich anfangen",
+            "Um acht möchte ich anfangen"
+          ],
+          "full": "Ich möchte um acht Uhr anfangen."
+        },
+        {
+          "id": "er-schlaeft-lange-manchmal",
+          "items": [
+            "manchmal",
+            "lange"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«manchmal» è «a volte». Se è al primo posto, il verbo resta secondo: «Manchmal schlafe ich».",
+          "type": "translate",
+          "prompt": "A volte dormo a lungo.",
+          "answers": [
+            "Manchmal schlafe ich lange",
+            "Ich schlafe manchmal lange"
+          ],
+          "full": "Manchmal schlafe ich lange."
+        },
+        {
+          "id": "er-schlaeft-lange-anna-faehrt",
+          "items": [
+            "fahren",
+            "oft"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il verbo «fährt» è al secondo posto e «oft» lo segue. Si può anche cominciare con «Oft»: «Oft fährt Anna Auto».",
+          "type": "reorder",
+          "prompt": "Anna guida spesso.",
+          "words": [
+            "fährt",
+            "Anna",
+            "Auto",
+            "oft"
+          ],
+          "answer": [
+            "Anna",
+            "fährt",
+            "oft",
+            "Auto"
+          ],
+          "orders": [
+            [
+              "Oft",
+              "fährt",
+              "Anna",
+              "Auto"
+            ]
+          ]
+        },
+        {
+          "id": "er-schlaeft-lange-hear-gehen",
+          "items": [
+            "gehen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«gehen» è andare, qui andare via. «um acht Uhr» sono le otto.",
+          "type": "listening",
+          "spoken": "Wir gehen um acht Uhr.",
+          "options": [
+            "Alle otto andiamo via.",
+            "Alle otto arriviamo.",
+            "Alle otto dormiamo."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "er-schlaeft-lange-gender-buero",
+          "items": [
+            "buero"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «das Büro»: neutro. In italiano «ufficio» è maschile: il genere tedesco non segue quello italiano.",
+          "type": "gender",
+          "noun": "Büro",
+          "answer": "neuter"
+        },
+        {
+          "id": "er-schlaeft-lange-dict-bett",
+          "items": [
+            "bett"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«das Bett» è neutro, quindi «mein Bett». «groß» si scrive con la «ß».",
+          "type": "dictation",
+          "spoken": "Mein Bett ist sehr groß.",
+          "answers": [
+            "Mein Bett ist sehr groß"
+          ]
+        },
+        {
+          "id": "er-schlaeft-lange-reading",
+          "items": [
+            "aufstehen",
+            "fahren",
+            "arbeit",
+            "anfangen",
+            "fernsehen",
+            "manchmal",
+            "schlafen"
+          ],
+          "skill": "reading",
+          "activity": "reading",
+          "explanation": "Leggi con calma: ci sono solo parole che conosci. Paul si alza alle sei, alle sette va in macchina, alle otto comincia a lavorare e la sera guarda a volte la televisione.",
+          "type": "reading",
+          "passage": "Das ist Paul. Er steht um sechs Uhr auf und kocht Kaffee. Um sieben Uhr fährt er Auto. Die Arbeit fängt um acht Uhr an. Am Abend sieht er manchmal fern. Um zehn Uhr schläft er.",
+          "questions": [
+            {
+              "prompt": "A che ora si alza Paul?",
+              "options": [
+                "Alle sei.",
+                "Alle sette.",
+                "Alle otto."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa fa Paul alle sette?",
+              "options": [
+                "Prepara il caffè.",
+                "Guida la macchina.",
+                "Guarda la televisione."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Quando comincia il lavoro di Paul?",
+              "options": [
+                "Alle sette.",
+                "Alle otto.",
+                "Alle dieci."
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

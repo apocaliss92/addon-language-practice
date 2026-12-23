@@ -1,0 +1,2401 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A1",
+  "id": "freizeit",
+  "title": "Tempo libero",
+  "lessons": [
+    {
+      "id": "ich-kann-schwimmen",
+      "title": "So nuotare",
+      "canDo": "So dire che cosa so fare e che cosa non so fare.",
+      "topic": "personal",
+      "grammar": "«können» più l'infinito",
+      "grammarTag": "modal-koennen",
+      "intro": {
+        "text": "«können» vuol dire potere, ma anche saper fare. È irregolare: ich kann, du kannst, er kann, wir können, ihr könnt, sie können. Con «ich» e «er» non c'è desinenza. L'altro verbo resta all'infinito e va in fondo alla frase: Ich kann schwimmen. Kannst du Gitarre spielen? «spielen» vuol dire giocare e anche suonare. «gern» dice che una cosa ti piace: Ich spiele gern Fußball.",
+        "examples": [
+          {
+            "text": "Ich kann schwimmen.",
+            "translation": "So nuotare."
+          },
+          {
+            "text": "Kannst du tanzen?",
+            "translation": "Sai ballare?"
+          },
+          {
+            "text": "Er kann Gitarre spielen.",
+            "translation": "Sa suonare la chitarra."
+          },
+          {
+            "text": "Wir können gut singen.",
+            "translation": "Sappiamo cantare bene."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "koennen",
+          "term": "können",
+          "meaning": "potere, sapere (fare qualcosa)",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gekonnt",
+          "preterite": "konnte",
+          "present": {
+            "ich": "kann",
+            "du": "kannst",
+            "er": "kann",
+            "wir": "können",
+            "ihr": "könnt",
+            "sie": "können"
+          },
+          "examples": [
+            {
+              "text": "Ich kann schwimmen.",
+              "translation": "So nuotare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schwimmen",
+          "term": "schwimmen",
+          "meaning": "nuotare",
+          "level": "A1",
+          "separable": false,
+          "participle": "geschwommen",
+          "preterite": "schwamm",
+          "examples": [
+            {
+              "text": "Mein Bruder kann gut schwimmen.",
+              "translation": "Mio fratello sa nuotare bene."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "tanzen",
+          "term": "tanzen",
+          "meaning": "ballare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "getanzt",
+          "preterite": "tanzte",
+          "examples": [
+            {
+              "text": "Kannst du tanzen?",
+              "translation": "Sai ballare?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "singen",
+          "term": "singen",
+          "meaning": "cantare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gesungen",
+          "preterite": "sang",
+          "examples": [
+            {
+              "text": "Anna kann gut singen.",
+              "translation": "Anna sa cantare bene."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "spielen",
+          "term": "spielen",
+          "meaning": "giocare; suonare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gespielt",
+          "preterite": "spielte",
+          "examples": [
+            {
+              "text": "Wir spielen heute Fußball.",
+              "translation": "Oggi giochiamo a calcio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "wandern",
+          "term": "wandern",
+          "meaning": "fare escursioni",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gewandert",
+          "preterite": "wanderte",
+          "examples": [
+            {
+              "text": "Wir wandern am Sonntag.",
+              "translation": "La domenica facciamo escursioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "klavier",
+          "term": "Klavier",
+          "meaning": "pianoforte",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Klaviere",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich kann ein bisschen Klavier spielen.",
+              "translation": "So suonare un po' il pianoforte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gitarre",
+          "term": "Gitarre",
+          "meaning": "chitarra",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Gitarren",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Max kann Gitarre spielen.",
+              "translation": "Max sa suonare la chitarra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fussball",
+          "term": "Fußball",
+          "meaning": "calcio (sport); pallone",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Fußbälle",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Mein Bruder spielt gern Fußball.",
+              "translation": "Mio fratello gioca volentieri a calcio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sprache",
+          "term": "Sprache",
+          "meaning": "lingua",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Sprachen",
+          "examples": [
+            {
+              "text": "Ich spreche zwei Sprachen.",
+              "translation": "Parlo due lingue."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "ein-bisschen",
+          "term": "ein bisschen",
+          "meaning": "un po'",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich spreche ein bisschen Deutsch.",
+              "translation": "Parlo un po' di tedesco."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ich-kann-schwimmen-kann",
+          "items": [
+            "koennen",
+            "schwimmen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «ich» «können» fa «kann» (senza -st). L'altro verbo resta all'infinito, in fondo alla frase.",
+          "type": "choice",
+          "prompt": "Come si dice «So nuotare»?",
+          "options": [
+            "Ich weiß schwimmen.",
+            "Ich kannst schwimmen.",
+            "Ich kann schwimmen."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-kann-schwimmen-er-kann",
+          "items": [
+            "koennen",
+            "tanzen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «er» si dice «kann», come con «ich». «können» è la forma di «wir» e «sie» (loro).",
+          "type": "choice",
+          "prompt": "Quale frase è giusta?",
+          "options": [
+            "Er kann gut tanzen.",
+            "Er können gut tanzen.",
+            "Er kannt gut tanzen."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ich-kann-schwimmen-spielen",
+          "items": [
+            "spielen",
+            "klavier"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«spielen» vuol dire giocare, e anche suonare uno strumento.",
+          "type": "choice",
+          "prompt": "Che cosa significa «Ich spiele Klavier»?",
+          "options": [
+            "Suono il pianoforte.",
+            "Compro un pianoforte.",
+            "Ho un pianoforte."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ich-kann-schwimmen-kann-singen",
+          "items": [
+            "koennen",
+            "singen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «sie» (lei) singolare «können» fa «kann». L'altro verbo è all'infinito: «singen».",
+          "type": "fill",
+          "prompt": "Anna ___ gut singen. (sa)",
+          "answers": [
+            "kann"
+          ],
+          "full": "Anna kann gut singen."
+        },
+        {
+          "id": "ich-kann-schwimmen-kannst-gitarre",
+          "items": [
+            "koennen",
+            "gitarre"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «du» «können» fa «kannst». «spielen» resta all'infinito in fondo alla frase.",
+          "type": "fill",
+          "prompt": "Du ___ Gitarre spielen. (sai)",
+          "answers": [
+            "kannst"
+          ],
+          "full": "Du kannst Gitarre spielen."
+        },
+        {
+          "id": "ich-kann-schwimmen-bisschen",
+          "items": [
+            "ein-bisschen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«ein bisschen» è «un po'» e vuole la «ss» e il «ch».",
+          "type": "fill",
+          "prompt": "Ich spreche ein ___ Deutsch. (po')",
+          "answers": [
+            "bisschen"
+          ],
+          "full": "Ich spreche ein bisschen Deutsch."
+        },
+        {
+          "id": "ich-kann-schwimmen-fussball",
+          "items": [
+            "spielen",
+            "fussball"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il calcio si dice «Fußball» e si dice «spielen». «gern» sta dopo il verbo. Va bene anche «gerne».",
+          "type": "translate",
+          "prompt": "Mio fratello gioca volentieri a calcio.",
+          "answers": [
+            "Mein Bruder spielt gern Fußball",
+            "Mein Bruder spielt gerne Fußball"
+          ],
+          "full": "Mein Bruder spielt gern Fußball."
+        },
+        {
+          "id": "ich-kann-schwimmen-kannst-tanzen",
+          "items": [
+            "koennen",
+            "tanzen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "In una domanda senza parola interrogativa il verbo viene per primo: «Kannst du ...?».",
+          "type": "translate",
+          "prompt": "Sai ballare?",
+          "answers": [
+            "Kannst du tanzen"
+          ],
+          "full": "Kannst du tanzen?"
+        },
+        {
+          "id": "ich-kann-schwimmen-zwei-sprachen",
+          "items": [
+            "sprache"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Sprache» è la lingua, e il plurale è «die Sprachen». Con «ich» il verbo è «spreche».",
+          "type": "translate",
+          "prompt": "Parlo due lingue.",
+          "answers": [
+            "Ich spreche zwei Sprachen"
+          ],
+          "full": "Ich spreche zwei Sprachen."
+        },
+        {
+          "id": "ich-kann-schwimmen-klavier",
+          "items": [
+            "koennen",
+            "klavier"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "La domanda comincia con il verbo «Kannst». L'infinito «spielen» chiude la frase.",
+          "type": "reorder",
+          "prompt": "Sai suonare il pianoforte?",
+          "words": [
+            "du",
+            "Kannst",
+            "spielen",
+            "Klavier"
+          ],
+          "answer": [
+            "Kannst",
+            "du",
+            "Klavier",
+            "spielen"
+          ]
+        },
+        {
+          "id": "ich-kann-schwimmen-hear-bisschen",
+          "items": [
+            "ein-bisschen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«ein bisschen» vuol dire un po'.",
+          "type": "listening",
+          "spoken": "Ich spreche ein bisschen Deutsch.",
+          "options": [
+            "Parlo molto tedesco.",
+            "Parlo un po' di tedesco.",
+            "Non parlo tedesco."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-kann-schwimmen-dict-gitarre",
+          "items": [
+            "koennen",
+            "gitarre"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«kann» e «spielen» fanno da cornice alla frase: il verbo coniugato è secondo, l'infinito in fondo.",
+          "type": "dictation",
+          "spoken": "Ich kann ein bisschen Gitarre spielen.",
+          "answers": [
+            "Ich kann ein bisschen Gitarre spielen"
+          ]
+        },
+        {
+          "id": "ich-kann-schwimmen-pron-wandern",
+          "items": [
+            "wandern"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "La «w» tedesca è come la «v» italiana. In «Sonntag» la «s» iniziale è sonora, come in «rosa».",
+          "type": "pronunciation",
+          "phrase": "Wir wandern am Sonntag.",
+          "meaning": "La domenica facciamo escursioni."
+        }
+      ]
+    },
+    {
+      "id": "ins-kino",
+      "title": "Voglio andare al cinema",
+      "canDo": "So dire che cosa voglio fare nel tempo libero.",
+      "topic": "personal",
+      "grammar": "«wollen» più l'infinito",
+      "grammarTag": "modal-wollen",
+      "intro": {
+        "text": "«wollen» vuol dire volere: ich will, du willst, er will, wir wollen, ihr wollt, sie wollen. È più diretto di «möchten», che è più gentile. Come con «können», l'altro verbo va all'infinito in fondo alla frase: Ich will einen Film sehen. «ins Kino gehen» è andare al cinema: per ora imparalo come un blocco intero. «besuchen» vuol dire visitare un museo, ma anche andare a trovare una persona.",
+        "examples": [
+          {
+            "text": "Ich will ins Kino gehen.",
+            "translation": "Voglio andare al cinema."
+          },
+          {
+            "text": "Du willst einen Film sehen.",
+            "translation": "Vuoi vedere un film."
+          },
+          {
+            "text": "Wir wollen Musik hören.",
+            "translation": "Vogliamo ascoltare musica."
+          },
+          {
+            "text": "Ich möchte das Museum besuchen.",
+            "translation": "Vorrei visitare il museo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "wollen",
+          "term": "wollen",
+          "meaning": "volere",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gewollt",
+          "preterite": "wollte",
+          "present": {
+            "ich": "will",
+            "du": "willst",
+            "er": "will",
+            "wir": "wollen",
+            "ihr": "wollt",
+            "sie": "wollen"
+          },
+          "examples": [
+            {
+              "text": "Ich will heute Sport machen.",
+              "translation": "Oggi voglio fare sport."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kino",
+          "term": "Kino",
+          "meaning": "cinema",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Kinos",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Kino ist groß.",
+              "translation": "Il cinema è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "film",
+          "term": "Film",
+          "meaning": "film",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Filme",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Film ist sehr gut.",
+              "translation": "Il film è molto bello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "theater",
+          "term": "Theater",
+          "meaning": "teatro",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Theater",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Theater ist groß.",
+              "translation": "Il teatro è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "konzert",
+          "term": "Konzert",
+          "meaning": "concerto",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Konzerte",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Konzert ist am Samstag.",
+              "translation": "Il concerto è sabato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "museum",
+          "term": "Museum",
+          "meaning": "museo",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Museen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Museum ist interessant.",
+              "translation": "Il museo è interessante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "musik",
+          "term": "Musik",
+          "meaning": "musica",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich höre gern Musik.",
+              "translation": "Ascolto volentieri musica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sport",
+          "term": "Sport",
+          "meaning": "sport",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Er macht oft Sport.",
+              "translation": "Fa spesso sport."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "hoeren",
+          "term": "hören",
+          "meaning": "ascoltare; sentire",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gehört",
+          "preterite": "hörte",
+          "examples": [
+            {
+              "text": "Wir hören Musik.",
+              "translation": "Ascoltiamo musica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "besuchen",
+          "term": "besuchen",
+          "meaning": "visitare; andare a trovare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "besucht",
+          "preterite": "besuchte",
+          "examples": [
+            {
+              "text": "Ich besuche am Sonntag meine Mutter.",
+              "translation": "La domenica vado a trovare mia madre."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "interessant",
+          "term": "interessant",
+          "meaning": "interessante",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Buch ist interessant.",
+              "translation": "Il libro è interessante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "langweilig",
+          "term": "langweilig",
+          "meaning": "noioso",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Film ist langweilig.",
+              "translation": "Il film è noioso."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ins-kino-film-sehen",
+          "items": [
+            "wollen",
+            "film"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «ich» «wollen» fa «will». «sehen» è all'infinito in fondo; «Film» è maschile e oggetto: «einen Film».",
+          "type": "choice",
+          "prompt": "Come dici «Voglio vedere un film»?",
+          "options": [
+            "Ich willst einen Film sehen.",
+            "Ich will sehen einen Film.",
+            "Ich will einen Film sehen."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ins-kino-langweilig",
+          "items": [
+            "langweilig"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«langweilig» è noioso, e «interessant» il suo contrario: interessante.",
+          "type": "choice",
+          "prompt": "Che cosa significa «langweilig»?",
+          "options": [
+            "interessante",
+            "noioso",
+            "lungo"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ins-kino-willst-frage",
+          "items": [
+            "wollen",
+            "musik"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «du» «wollen» fa «willst». Nella domanda il verbo è per primo e «hören» chiude la frase.",
+          "type": "choice",
+          "prompt": "Chiedi a un amico: «Vuoi ascoltare musica?»",
+          "options": [
+            "Will du Musik hören?",
+            "Willst du Musik hören?",
+            "Wollt du Musik hören?"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ins-kino-will",
+          "items": [
+            "wollen",
+            "kino"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«wollen» è più diretto di «möchten». Qui vanno bene tutti e due: «will» e «möchte».",
+          "type": "fill",
+          "prompt": "Ich ___ ins Kino gehen. (voglio)",
+          "answers": [
+            "will",
+            "möchte"
+          ],
+          "full": "Ich will ins Kino gehen."
+        },
+        {
+          "id": "ins-kino-willst",
+          "items": [
+            "wollen",
+            "sport"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «du» «wollen» fa «willst». Va bene anche «möchtest».",
+          "type": "fill",
+          "prompt": "Du ___ Sport machen. (vuoi)",
+          "answers": [
+            "willst",
+            "möchtest"
+          ],
+          "full": "Du willst Sport machen."
+        },
+        {
+          "id": "ins-kino-theater",
+          "items": [
+            "theater",
+            "besuchen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Theater» è neutro. «besuchen» è all'infinito in fondo alla frase.",
+          "type": "fill",
+          "prompt": "Wir wollen das ___ besuchen. (teatro)",
+          "answers": [
+            "Theater"
+          ],
+          "full": "Wir wollen das Theater besuchen."
+        },
+        {
+          "id": "ins-kino-ins-kino",
+          "items": [
+            "wollen",
+            "kino"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«ins Kino gehen» si impara come un blocco. «wollen» è diretto; «möchte» è più gentile. Vanno bene tutti e due.",
+          "type": "translate",
+          "prompt": "Voglio andare al cinema.",
+          "answers": [
+            "Ich will ins Kino gehen",
+            "Ich möchte ins Kino gehen",
+            "Ich will ins Kino",
+            "Ich möchte ins Kino"
+          ],
+          "full": "Ich will ins Kino gehen."
+        },
+        {
+          "id": "ins-kino-besuchen",
+          "items": [
+            "besuchen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«besuchen» vuol dire anche andare a trovare qualcuno. Con «wollen» o «möchten» il verbo va all'infinito in fondo.",
+          "type": "translate",
+          "prompt": "Andiamo a trovare Anna.",
+          "answers": [
+            "Wir besuchen Anna",
+            "Wir wollen Anna besuchen",
+            "Wir möchten Anna besuchen"
+          ],
+          "full": "Wir besuchen Anna."
+        },
+        {
+          "id": "ins-kino-museum",
+          "items": [
+            "museum",
+            "interessant"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Museum» è neutro; il plurale è «die Museen».",
+          "type": "translate",
+          "prompt": "Il museo è interessante.",
+          "answers": [
+            "Das Museum ist interessant"
+          ],
+          "full": "Das Museum ist interessant."
+        },
+        {
+          "id": "ins-kino-samstag-musik",
+          "items": [
+            "wollen",
+            "musik",
+            "hoeren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«will» è al secondo posto e l'infinito «hören» chiude la frase. Puoi anche cominciare con il soggetto: «Ich will am Samstag Musik hören».",
+          "type": "reorder",
+          "prompt": "Sabato voglio ascoltare musica.",
+          "words": [
+            "will",
+            "hören",
+            "Samstag",
+            "Musik",
+            "ich",
+            "Am"
+          ],
+          "answer": [
+            "Am",
+            "Samstag",
+            "will",
+            "ich",
+            "Musik",
+            "hören"
+          ],
+          "orders": [
+            [
+              "Ich",
+              "will",
+              "am",
+              "Samstag",
+              "Musik",
+              "hören"
+            ]
+          ]
+        },
+        {
+          "id": "ins-kino-hear-konzert",
+          "items": [
+            "konzert",
+            "wollen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Konzert» è il concerto, «Kino» il cinema, «Theater» il teatro.",
+          "type": "listening",
+          "spoken": "Wir wollen am Samstag ins Konzert gehen.",
+          "options": [
+            "Sabato vogliamo andare al cinema.",
+            "Sabato vogliamo andare al concerto.",
+            "Sabato vogliamo andare a teatro."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ins-kino-hear-interessant",
+          "items": [
+            "film",
+            "interessant",
+            "konzert",
+            "langweilig"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«interessant» è interessante, «langweilig» è noioso. «aber» è «ma».",
+          "type": "listening",
+          "spoken": "Der Film ist interessant, aber das Konzert ist langweilig.",
+          "options": [
+            "Il film è interessante, ma il concerto è noioso.",
+            "Il film è noioso, ma il concerto è interessante.",
+            "Il film e il concerto sono interessanti."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ins-kino-dict-film",
+          "items": [
+            "wollen",
+            "film"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«will» è secondo e «sehen» chiude la frase. «heute Abend» è stasera.",
+          "type": "dictation",
+          "spoken": "Ich will heute Abend einen Film sehen.",
+          "answers": [
+            "Ich will heute Abend einen Film sehen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ich-muss-lernen",
+      "title": "Devo studiare",
+      "canDo": "So dire che cosa devo fare e che cosa non sono obbligato a fare.",
+      "topic": "personal",
+      "grammar": "«müssen» più l'infinito",
+      "grammarTag": "modal-muessen",
+      "intro": {
+        "text": "«müssen» vuol dire dovere: ich muss, du musst, er muss, wir müssen, ihr müsst, sie müssen. Con «ich» e «er» la dieresi sparisce. L'altro verbo va all'infinito in fondo alla frase: Ich muss lernen. Attenzione a «nicht müssen»: Du musst nicht kommen vuol dire che non è necessario, non che è vietato. La «ü» si dice con le labbra arrotondate, come per una «u», ma con la lingua di una «i».",
+        "examples": [
+          {
+            "text": "Ich muss lernen.",
+            "translation": "Devo studiare."
+          },
+          {
+            "text": "Du musst nicht kommen.",
+            "translation": "Non devi venire (non è necessario)."
+          },
+          {
+            "text": "Wir müssen das Zimmer putzen.",
+            "translation": "Dobbiamo pulire la stanza."
+          },
+          {
+            "text": "Leider muss ich arbeiten.",
+            "translation": "Purtroppo devo lavorare."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "muessen",
+          "term": "müssen",
+          "meaning": "dovere",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gemusst",
+          "preterite": "musste",
+          "present": {
+            "ich": "muss",
+            "du": "musst",
+            "er": "muss",
+            "wir": "müssen",
+            "ihr": "müsst",
+            "sie": "müssen"
+          },
+          "examples": [
+            {
+              "text": "Ich muss heute lernen.",
+              "translation": "Oggi devo studiare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "leider",
+          "term": "leider",
+          "meaning": "purtroppo",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich habe leider keine Zeit.",
+              "translation": "Purtroppo non ho tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "noch",
+          "term": "noch",
+          "meaning": "ancora",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich muss noch lernen.",
+              "translation": "Devo ancora studiare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hausaufgabe",
+          "term": "Hausaufgabe",
+          "meaning": "compito (a casa)",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Hausaufgaben",
+          "examples": [
+            {
+              "text": "Ich habe viele Hausaufgaben.",
+              "translation": "Ho molti compiti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "pruefung",
+          "term": "Prüfung",
+          "meaning": "esame",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Prüfungen",
+          "examples": [
+            {
+              "text": "Die Prüfung ist am Montag.",
+              "translation": "L'esame è lunedì."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "putzen",
+          "term": "putzen",
+          "meaning": "pulire",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geputzt",
+          "preterite": "putzte",
+          "examples": [
+            {
+              "text": "Ich putze das Zimmer.",
+              "translation": "Pulisco la stanza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zimmer",
+          "term": "Zimmer",
+          "meaning": "stanza, camera",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Zimmer",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Mein Zimmer ist klein.",
+              "translation": "La mia camera è piccola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geschirr",
+          "term": "Geschirr",
+          "meaning": "stoviglie, piatti",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich spüle das Geschirr.",
+              "translation": "Lavo i piatti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "waesche",
+          "term": "Wäsche",
+          "meaning": "bucato, biancheria",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich muss die Wäsche waschen.",
+              "translation": "Devo fare il bucato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "spuelen",
+          "term": "spülen",
+          "meaning": "lavare (le stoviglie), sciacquare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gespült",
+          "preterite": "spülte",
+          "examples": [
+            {
+              "text": "Ich spüle das Geschirr.",
+              "translation": "Lavo i piatti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "fertig",
+          "term": "fertig",
+          "meaning": "pronto, finito",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich bin fertig.",
+              "translation": "Ho finito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "schnell",
+          "term": "schnell",
+          "meaning": "veloce",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Anna ist schnell.",
+              "translation": "Anna è veloce."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ich-muss-lernen-nicht-muessen",
+          "items": [
+            "muessen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«nicht müssen» vuol dire che non è necessario. Per dire che è vietato si usa un altro verbo, che vedremo.",
+          "type": "choice",
+          "prompt": "Che cosa significa «Du musst nicht kommen»?",
+          "options": [
+            "Non devi venire: non è necessario.",
+            "Non puoi venire.",
+            "Non vuoi venire."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ich-muss-lernen-fertig",
+          "items": [
+            "fertig"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«fertig» è finito, pronto. «schnell» è veloce, e «leider» è purtroppo.",
+          "type": "choice",
+          "prompt": "Hai finito di studiare. Che cosa dici?",
+          "options": [
+            "Ich bin schnell.",
+            "Ich bin leider.",
+            "Ich bin fertig."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-muss-lernen-muss-form",
+          "items": [
+            "muessen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «ich» «müssen» fa «muss», senza la dieresi. «lernen» resta all'infinito.",
+          "type": "choice",
+          "prompt": "Come dici «Devo studiare»?",
+          "options": [
+            "Ich musst lernen.",
+            "Ich muss lernen.",
+            "Ich müssen lernen."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-muss-lernen-muss",
+          "items": [
+            "muessen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «ich» «müssen» fa «muss». Perde la dieresi.",
+          "type": "fill",
+          "prompt": "Ich ___ noch lernen. (devo)",
+          "answers": [
+            "muss"
+          ],
+          "full": "Ich muss noch lernen."
+        },
+        {
+          "id": "ich-muss-lernen-putzen",
+          "items": [
+            "putzen",
+            "zimmer"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "L'infinito «putzen» chiude la frase.",
+          "type": "fill",
+          "prompt": "Wir müssen das Zimmer ___. (pulire)",
+          "answers": [
+            "putzen"
+          ],
+          "full": "Wir müssen das Zimmer putzen."
+        },
+        {
+          "id": "ich-muss-lernen-geschirr",
+          "items": [
+            "geschirr",
+            "spuelen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«spülen» è sciacquare e lavare le stoviglie. Anche «waschen» va bene.",
+          "type": "fill",
+          "prompt": "Du musst das Geschirr ___. (lavare)",
+          "answers": [
+            "spülen",
+            "waschen"
+          ],
+          "full": "Du musst das Geschirr spülen."
+        },
+        {
+          "id": "ich-muss-lernen-leider",
+          "items": [
+            "leider"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«leider» è purtroppo. Se è all'inizio, il verbo «habe» resta secondo.",
+          "type": "fill",
+          "prompt": "___ habe ich keine Zeit. (purtroppo)",
+          "answers": [
+            "Leider"
+          ],
+          "full": "Leider habe ich keine Zeit."
+        },
+        {
+          "id": "ich-muss-lernen-noch-lernen",
+          "items": [
+            "muessen",
+            "noch"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«noch» è ancora. «müssen» è secondo e «lernen» è all'infinito in fondo.",
+          "type": "translate",
+          "prompt": "Devo ancora studiare.",
+          "answers": [
+            "Ich muss noch lernen"
+          ],
+          "full": "Ich muss noch lernen."
+        },
+        {
+          "id": "ich-muss-lernen-hausaufgaben",
+          "items": [
+            "hausaufgabe",
+            "leider"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Hausaufgabe» di solito si usa al plurale: «die Hausaufgaben». Con «leider» all'inizio il verbo resta secondo.",
+          "type": "translate",
+          "prompt": "Purtroppo ho molti compiti.",
+          "answers": [
+            "Leider habe ich viele Hausaufgaben",
+            "Ich habe leider viele Hausaufgaben"
+          ],
+          "full": "Leider habe ich viele Hausaufgaben."
+        },
+        {
+          "id": "ich-muss-lernen-waesche",
+          "items": [
+            "muessen",
+            "waesche",
+            "waschen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«muss» è al secondo posto e l'infinito «waschen» chiude la frase. Puoi anche cominciare con «Ich» e mettere «heute» dopo il verbo.",
+          "type": "reorder",
+          "prompt": "Oggi devo fare il bucato.",
+          "words": [
+            "muss",
+            "die",
+            "Wäsche",
+            "waschen",
+            "Heute",
+            "ich"
+          ],
+          "answer": [
+            "Heute",
+            "muss",
+            "ich",
+            "die",
+            "Wäsche",
+            "waschen"
+          ],
+          "orders": [
+            [
+              "Ich",
+              "muss",
+              "heute",
+              "die",
+              "Wäsche",
+              "waschen"
+            ],
+            [
+              "Ich",
+              "muss",
+              "die",
+              "Wäsche",
+              "heute",
+              "waschen"
+            ]
+          ]
+        },
+        {
+          "id": "ich-muss-lernen-hear-leider",
+          "items": [
+            "muessen",
+            "leider",
+            "noch"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«leider» è purtroppo, «noch» è ancora, «muss» è devo.",
+          "type": "listening",
+          "spoken": "Ich muss leider noch lernen.",
+          "options": [
+            "Purtroppo non devo studiare.",
+            "Posso ancora studiare.",
+            "Purtroppo devo ancora studiare."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-muss-lernen-hear-pruefung",
+          "items": [
+            "pruefung",
+            "montag"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Prüfung» è esame e «am Montag» è lunedì.",
+          "type": "listening",
+          "spoken": "Die Prüfung ist am Montag.",
+          "options": [
+            "L'esame è venerdì.",
+            "L'esame è lunedì.",
+            "L'esame è martedì."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-muss-lernen-dict-fertig",
+          "items": [
+            "fertig",
+            "schnell"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«schnell fertig» vuol dire che ha finito in fretta.",
+          "type": "dictation",
+          "spoken": "Anna ist schnell fertig.",
+          "answers": [
+            "Anna ist schnell fertig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "darf-ich",
+      "title": "Posso? Non posso",
+      "canDo": "So chiedere un permesso e capire un divieto.",
+      "topic": "public",
+      "grammar": "«dürfen» più l'infinito",
+      "grammarTag": "modal-duerfen",
+      "intro": {
+        "text": "«dürfen» vuol dire avere il permesso: ich darf, du darfst, er darf, wir dürfen, ihr dürft, sie dürfen. Si usa per chiedere un permesso: Darf ich hier parken? e per i divieti: Du darfst hier nicht rauchen. Attenzione: «nicht dürfen» è vietato, «nicht müssen» è non necessario. Un divieto per tutti si dice con «man»: «man darf nicht» (non si può). Sui cartelli trovi «verboten» (vietato) e «erlaubt» (permesso).",
+        "examples": [
+          {
+            "text": "Darf ich hier parken?",
+            "translation": "Posso parcheggiare qui?"
+          },
+          {
+            "text": "Du darfst hier nicht rauchen.",
+            "translation": "Qui non puoi fumare."
+          },
+          {
+            "text": "Fotografieren ist verboten.",
+            "translation": "Fotografare è vietato."
+          },
+          {
+            "text": "Hier darfst du nicht parken.",
+            "translation": "Qui non puoi parcheggiare."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "duerfen",
+          "term": "dürfen",
+          "meaning": "potere, avere il permesso",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gedurft",
+          "preterite": "durfte",
+          "present": {
+            "ich": "darf",
+            "du": "darfst",
+            "er": "darf",
+            "wir": "dürfen",
+            "ihr": "dürft",
+            "sie": "dürfen"
+          },
+          "examples": [
+            {
+              "text": "Darf ich hier telefonieren?",
+              "translation": "Posso telefonare qui?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "verboten",
+          "term": "verboten",
+          "meaning": "vietato",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Parken ist hier verboten.",
+              "translation": "Qui è vietato parcheggiare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "erlaubt",
+          "term": "erlaubt",
+          "meaning": "permesso",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Rauchen ist nicht erlaubt.",
+              "translation": "Fumare non è permesso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "rauchen",
+          "term": "rauchen",
+          "meaning": "fumare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geraucht",
+          "preterite": "rauchte",
+          "examples": [
+            {
+              "text": "Du darfst hier nicht rauchen.",
+              "translation": "Qui non puoi fumare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "parken",
+          "term": "parken",
+          "meaning": "parcheggiare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geparkt",
+          "preterite": "parkte",
+          "examples": [
+            {
+              "text": "Darf ich hier parken?",
+              "translation": "Posso parcheggiare qui?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "warten",
+          "term": "warten",
+          "meaning": "aspettare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gewartet",
+          "preterite": "wartete",
+          "examples": [
+            {
+              "text": "Du musst hier warten.",
+              "translation": "Devi aspettare qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "telefonieren",
+          "term": "telefonieren",
+          "meaning": "telefonare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "telefoniert",
+          "preterite": "telefonierte",
+          "examples": [
+            {
+              "text": "Ich muss kurz telefonieren.",
+              "translation": "Devo telefonare un attimo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "fotografieren",
+          "term": "fotografieren",
+          "meaning": "fotografare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "fotografiert",
+          "preterite": "fotografierte",
+          "examples": [
+            {
+              "text": "Darf ich hier fotografieren?",
+              "translation": "Posso fotografare qui?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "oeffnen",
+          "term": "öffnen",
+          "meaning": "aprire",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geöffnet",
+          "preterite": "öffnete",
+          "examples": [
+            {
+              "text": "Darf ich das Fenster öffnen?",
+              "translation": "Posso aprire la finestra?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schliessen",
+          "term": "schließen",
+          "meaning": "chiudere",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschlossen",
+          "preterite": "schloss",
+          "examples": [
+            {
+              "text": "Du darfst die Tür schließen.",
+              "translation": "Puoi chiudere la porta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "laut",
+          "term": "laut",
+          "meaning": "forte; rumoroso",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Die Musik ist sehr laut.",
+              "translation": "La musica è molto forte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "leise",
+          "term": "leise",
+          "meaning": "piano; silenzioso",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Wir müssen hier leise sein.",
+              "translation": "Qui dobbiamo stare in silenzio."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "darf-ich-rauchen",
+          "items": [
+            "duerfen",
+            "rauchen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«nicht dürfen» vuol dire che è vietato. È diverso da «nicht müssen», che vuol dire non è necessario.",
+          "type": "choice",
+          "prompt": "Che cosa significa «Du darfst hier nicht rauchen»?",
+          "options": [
+            "Non vuoi fumare qui.",
+            "Qui non devi fumare per forza.",
+            "Qui ti è vietato fumare."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "darf-ich-fenster",
+          "items": [
+            "duerfen",
+            "oeffnen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Darf ich ...?» chiede il permesso. «Muss ich ...?» chiede se è obbligatorio. Con «ich» si dice «darf».",
+          "type": "choice",
+          "prompt": "Come chiedi il permesso di aprire la finestra?",
+          "options": [
+            "Muss ich das Fenster öffnen?",
+            "Darf ich das Fenster öffnen?",
+            "Dürfen ich das Fenster öffnen?"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "darf-ich-darf",
+          "items": [
+            "duerfen",
+            "telefonieren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Darf ich ...?» chiede il permesso, ed è la forma più comune. Va bene anche «Kann ich ...?».",
+          "type": "fill",
+          "prompt": "___ ich hier telefonieren? (posso)",
+          "answers": [
+            "Darf",
+            "Kann"
+          ],
+          "full": "Darf ich hier telefonieren?"
+        },
+        {
+          "id": "darf-ich-darfst",
+          "items": [
+            "duerfen",
+            "rauchen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «du» «dürfen» fa «darfst». «nicht» sta prima dell'infinito.",
+          "type": "fill",
+          "prompt": "Du ___ hier nicht rauchen. (puoi)",
+          "answers": [
+            "darfst"
+          ],
+          "full": "Du darfst hier nicht rauchen."
+        },
+        {
+          "id": "darf-ich-verboten",
+          "items": [
+            "verboten",
+            "parken"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«verboten» vuol dire vietato. Il contrario è «erlaubt».",
+          "type": "fill",
+          "prompt": "Parken ist hier ___. (vietato)",
+          "answers": [
+            "verboten"
+          ],
+          "full": "Parken ist hier verboten."
+        },
+        {
+          "id": "darf-ich-erlaubt",
+          "items": [
+            "erlaubt",
+            "fotografieren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«erlaubt» è permesso. Con «nicht» diventa vietato.",
+          "type": "fill",
+          "prompt": "Fotografieren ist hier nicht ___. (permesso)",
+          "answers": [
+            "erlaubt"
+          ],
+          "full": "Fotografieren ist hier nicht erlaubt."
+        },
+        {
+          "id": "darf-ich-parken",
+          "items": [
+            "duerfen",
+            "parken"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Darf ich ...?» chiede il permesso. Va bene anche «Kann ich ...?».",
+          "type": "translate",
+          "prompt": "Posso parcheggiare qui?",
+          "answers": [
+            "Darf ich hier parken",
+            "Kann ich hier parken"
+          ],
+          "full": "Darf ich hier parken?"
+        },
+        {
+          "id": "darf-ich-fotografieren",
+          "items": [
+            "duerfen",
+            "fotografieren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«nicht dürfen» vuol dire che è vietato. «man darf» è la forma impersonale: si dice per un divieto generale.",
+          "type": "translate",
+          "prompt": "Qui non puoi fotografare.",
+          "answers": [
+            "Du darfst hier nicht fotografieren",
+            "Hier darfst du nicht fotografieren",
+            "Hier darf man nicht fotografieren",
+            "Man darf hier nicht fotografieren"
+          ],
+          "full": "Du darfst hier nicht fotografieren."
+        },
+        {
+          "id": "darf-ich-rauchen-order",
+          "items": [
+            "duerfen",
+            "rauchen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«darf» è al secondo posto e «rauchen» chiude la frase. «nicht» sta prima dell'infinito. Puoi anche cominciare con «Ich».",
+          "type": "reorder",
+          "prompt": "Qui non posso fumare.",
+          "words": [
+            "darf",
+            "nicht",
+            "Hier",
+            "rauchen",
+            "ich"
+          ],
+          "answer": [
+            "Hier",
+            "darf",
+            "ich",
+            "nicht",
+            "rauchen"
+          ],
+          "orders": [
+            [
+              "Ich",
+              "darf",
+              "hier",
+              "nicht",
+              "rauchen"
+            ]
+          ]
+        },
+        {
+          "id": "darf-ich-hear-parken",
+          "items": [
+            "duerfen",
+            "parken"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«darfst du nicht» vuol dire che è vietato.",
+          "type": "listening",
+          "spoken": "Hier darfst du nicht parken.",
+          "options": [
+            "Qui è vietato parcheggiare.",
+            "Qui bisogna parcheggiare.",
+            "Qui è permesso parcheggiare."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "darf-ich-hear-laut",
+          "items": [
+            "laut"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«laut» è forte, «leise» è piano.",
+          "type": "listening",
+          "spoken": "Die Musik ist sehr laut.",
+          "options": [
+            "La musica è molto bella.",
+            "La musica è molto forte.",
+            "La musica è molto piano."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "darf-ich-dict-leise",
+          "items": [
+            "muessen",
+            "leise"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«leise» è piano, silenzioso. «müssen» è secondo e «sein» chiude la frase.",
+          "type": "dictation",
+          "spoken": "Wir müssen hier leise sein.",
+          "answers": [
+            "Wir müssen hier leise sein"
+          ]
+        },
+        {
+          "id": "darf-ich-match-verben",
+          "items": [
+            "parken",
+            "warten",
+            "oeffnen",
+            "schliessen",
+            "rauchen",
+            "fotografieren"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«warten» è aspettare; non vuol dire «guardare». «öffnen» e «schließen» sono contrari.",
+          "type": "match",
+          "pairs": [
+            {
+              "left": "parken",
+              "right": "parcheggiare"
+            },
+            {
+              "left": "warten",
+              "right": "aspettare"
+            },
+            {
+              "left": "öffnen",
+              "right": "aprire"
+            },
+            {
+              "left": "schließen",
+              "right": "chiudere"
+            },
+            {
+              "left": "rauchen",
+              "right": "fumare"
+            },
+            {
+              "left": "fotografieren",
+              "right": "fotografare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kommst-du-mit",
+      "title": "Vieni anche tu?",
+      "canDo": "So invitare, accettare e rifiutare con gentilezza.",
+      "topic": "personal",
+      "grammar": "«denn», «aber», «und», «oder»: dopo di loro l'ordine resta normale",
+      "grammarTag": "coordinating-conjunctions",
+      "intro": {
+        "text": "«und», «aber», «oder» e «denn» uniscono due frasi senza cambiare l'ordine: dopo di loro il soggetto viene prima del verbo, come sempre. Ich komme nicht, denn ich muss lernen. «denn» vuol dire perché (quando dai una ragione), «aber» ma, «oder» o. «einladen» (invitare) e «mitkommen» (venire con) sono separabili: Ich lade Freunde ein. Kommst du mit? Per rifiutare con gentilezza: Tut mir leid. Per augurare: Viel Spaß!",
+        "examples": [
+          {
+            "text": "Ich komme nicht, denn ich muss lernen.",
+            "translation": "Non vengo, perché devo studiare."
+          },
+          {
+            "text": "Kommst du mit?",
+            "translation": "Vieni anche tu?"
+          },
+          {
+            "text": "Ich habe Zeit, aber keine Lust.",
+            "translation": "Ho tempo, ma non voglia."
+          },
+          {
+            "text": "Viel Spaß!",
+            "translation": "Buon divertimento!"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einladen",
+          "term": "einladen",
+          "meaning": "invitare",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingeladen",
+          "preterite": "lud ein",
+          "present": {
+            "du": "lädst",
+            "er": "lädt"
+          },
+          "examples": [
+            {
+              "text": "Ich lade Freunde ein.",
+              "translation": "Invito degli amici."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "mitkommen",
+          "term": "mitkommen",
+          "meaning": "venire con",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "mitgekommen",
+          "preterite": "kam mit",
+          "examples": [
+            {
+              "text": "Kommst du mit?",
+              "translation": "Vieni anche tu?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "treffen",
+          "term": "treffen",
+          "meaning": "incontrare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "getroffen",
+          "preterite": "traf",
+          "present": {
+            "du": "triffst",
+            "er": "trifft"
+          },
+          "examples": [
+            {
+              "text": "Ich treffe am Samstag Anna.",
+              "translation": "Sabato incontro Anna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einladung",
+          "term": "Einladung",
+          "meaning": "invito",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Einladungen",
+          "examples": [
+            {
+              "text": "Die Einladung ist nett.",
+              "translation": "L'invito è gentile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "party",
+          "term": "Party",
+          "meaning": "festa",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Partys",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Party ist am Samstag.",
+              "translation": "La festa è sabato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lust",
+          "term": "Lust",
+          "meaning": "voglia",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe keine Lust.",
+              "translation": "Non ho voglia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "spass",
+          "term": "Spaß",
+          "meaning": "divertimento",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Das Konzert macht Spaß.",
+              "translation": "Il concerto è divertente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "denn",
+          "term": "denn",
+          "meaning": "perché, poiché",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich komme nicht, denn ich muss lernen.",
+              "translation": "Non vengo, perché devo studiare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "vielleicht",
+          "term": "vielleicht",
+          "meaning": "forse",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Vielleicht komme ich mit.",
+              "translation": "Forse vengo anch'io."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "natuerlich",
+          "term": "natürlich",
+          "meaning": "naturalmente, certo",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Natürlich komme ich mit!",
+              "translation": "Certo che vengo!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "viel-spass",
+          "term": "Viel Spaß!",
+          "meaning": "Buon divertimento!",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Viel Spaß!",
+              "translation": "Buon divertimento!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "tut-mir-leid",
+          "term": "Tut mir leid.",
+          "meaning": "Mi dispiace.",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Tut mir leid, ich habe keine Zeit.",
+              "translation": "Mi dispiace, non ho tempo."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "kommst-du-mit-denn",
+          "items": [
+            "denn",
+            "muessen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Dopo «denn» l'ordine è quello normale: soggetto e poi verbo. «muss» è secondo e «lernen» chiude la frase.",
+          "type": "choice",
+          "prompt": "Quale frase è giusta? «Non vengo, perché devo studiare.»",
+          "options": [
+            "Ich komme nicht, denn ich muss lernen.",
+            "Ich komme nicht, denn muss ich lernen.",
+            "Ich komme nicht, denn ich lernen muss."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "kommst-du-mit-tut-mir-leid",
+          "items": [
+            "tut-mir-leid"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Tut mir leid» vuol dire mi dispiace. «Viel Spaß!» si dice a chi va a divertirsi.",
+          "type": "choice",
+          "prompt": "Rifiuti un invito con gentilezza. Che cosa dici?",
+          "options": [
+            "Tut mir leid, ich habe keine Zeit.",
+            "Viel Spaß, ich habe keine Zeit.",
+            "Natürlich, ich habe keine Zeit."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "kommst-du-mit-mit",
+          "items": [
+            "mitkommen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«mitkommen» è venire con: il prefisso «mit» va in fondo alla frase.",
+          "type": "fill",
+          "prompt": "Kommst du ___? (anche tu)",
+          "answers": [
+            "mit"
+          ],
+          "full": "Kommst du mit?"
+        },
+        {
+          "id": "kommst-du-mit-lust",
+          "items": [
+            "lust"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Lust» è la voglia. «keine» perché «Lust» è femminile.",
+          "type": "fill",
+          "prompt": "Ich habe keine ___. (voglia)",
+          "answers": [
+            "Lust"
+          ],
+          "full": "Ich habe keine Lust."
+        },
+        {
+          "id": "kommst-du-mit-einladung",
+          "items": [
+            "einladung"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Einladung» è l'invito, «einladen» è invitare.",
+          "type": "fill",
+          "prompt": "Die ___ ist nett. (invito)",
+          "answers": [
+            "Einladung"
+          ],
+          "full": "Die Einladung ist nett."
+        },
+        {
+          "id": "kommst-du-mit-treffe-anna",
+          "items": [
+            "treffen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«am Samstag» è sabato. Se la frase comincia con «Am Samstag», il verbo «treffe» è secondo e «ich» viene dopo.",
+          "type": "translate",
+          "prompt": "Sabato incontro Anna.",
+          "answers": [
+            "Am Samstag treffe ich Anna",
+            "Ich treffe am Samstag Anna",
+            "Ich treffe Anna am Samstag"
+          ],
+          "full": "Am Samstag treffe ich Anna."
+        },
+        {
+          "id": "kommst-du-mit-freunde-einladen",
+          "items": [
+            "einladen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«einladen» si separa: «lade» è secondo e «ein» chiude la frase.",
+          "type": "translate",
+          "prompt": "Invito degli amici.",
+          "answers": [
+            "Ich lade Freunde ein",
+            "Ich lade meine Freunde ein"
+          ],
+          "full": "Ich lade Freunde ein."
+        },
+        {
+          "id": "kommst-du-mit-vielleicht",
+          "items": [
+            "vielleicht",
+            "mitkommen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«vielleicht» è forse. Se è all'inizio, il verbo resta secondo: «Vielleicht komme ich mit».",
+          "type": "translate",
+          "prompt": "Forse vengo anch'io.",
+          "answers": [
+            "Vielleicht komme ich mit",
+            "Ich komme vielleicht mit"
+          ],
+          "full": "Vielleicht komme ich mit."
+        },
+        {
+          "id": "kommst-du-mit-denn-lernen",
+          "items": [
+            "denn",
+            "muessen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«denn» lascia l'ordine invariato: «ich muss lernen». Il verbo «muss» resta secondo nella seconda parte.",
+          "type": "reorder",
+          "prompt": "Non vengo, perché devo studiare.",
+          "words": [
+            "Ich",
+            "komme",
+            "nicht",
+            "denn",
+            "ich",
+            "muss",
+            "lernen"
+          ],
+          "answer": [
+            "Ich",
+            "komme",
+            "nicht",
+            "denn",
+            "ich",
+            "muss",
+            "lernen"
+          ]
+        },
+        {
+          "id": "kommst-du-mit-hear-natuerlich",
+          "items": [
+            "natuerlich",
+            "mitkommen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«natürlich» è naturalmente, certo. «mitkommen» è venire con.",
+          "type": "listening",
+          "spoken": "Natürlich komme ich mit!",
+          "options": [
+            "Certo che vengo!",
+            "Forse vengo.",
+            "Non vengo."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "kommst-du-mit-dict-tut-mir-leid",
+          "items": [
+            "tut-mir-leid"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Tut mir leid» si scrive separato. Dopo la virgola la frase ha il suo ordine normale.",
+          "type": "dictation",
+          "spoken": "Tut mir leid, ich habe keine Zeit.",
+          "answers": [
+            "Tut mir leid, ich habe keine Zeit",
+            "Tut mir leid ich habe keine Zeit"
+          ]
+        },
+        {
+          "id": "kommst-du-mit-pron-spass",
+          "items": [
+            "viel-spass",
+            "spass"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "«Sp» all'inizio di una parola si legge «shp». La «ß» è una «s» sorda, come in «sasso».",
+          "type": "pronunciation",
+          "phrase": "Viel Spaß!",
+          "meaning": "Buon divertimento!"
+        },
+        {
+          "id": "kommst-du-mit-reading",
+          "items": [
+            "party",
+            "denn",
+            "spass",
+            "viel-spass",
+            "gitarre"
+          ],
+          "skill": "reading",
+          "activity": "reading",
+          "explanation": "Leggi con calma: ci sono solo parole che conosci. La festa è sabato, Paul deve studiare e Max suona la chitarra.",
+          "type": "reading",
+          "passage": "Anna macht am Samstag eine Party. Sie lädt Freunde ein. Paul kommt nicht mit, denn er muss lernen. Max kann gut Gitarre spielen. Er kommt gern. Viel Spaß!",
+          "questions": [
+            {
+              "prompt": "Quando è la festa?",
+              "options": [
+                "Sabato",
+                "Domenica",
+                "Lunedì"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Perché Paul non viene?",
+              "options": [
+                "Non ha tempo",
+                "Deve studiare",
+                "Non ha voglia"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Che cosa sa fare bene Max?",
+              "options": [
+                "Ballare",
+                "Cantare",
+                "Suonare la chitarra"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
