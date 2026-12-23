@@ -65,14 +65,34 @@ describe('the reviewed list', () => {
   it('a listed translation is left out; a sense and an entry left empty go with it', () => {
     const { entries, report } = german()
     expect(one(entries, K.seekuh).senses[0]?.translations).toEqual(['lamantino'])
-    expect(byHead(entries, 'Regalboden')).toEqual([])
     expect(report.dropped.reviewed).toBe(2)
+  })
+
+  it('a headword whose only translation is listed keeps the reviewed one written beside the line', () => {
+    const { entries, report } = german()
+    expect(byHead(entries, 'Regalboden').map((entry) => entry.senses.map((sense) => sense.translations))).toEqual([[['ripiano']]])
+    expect(report.emptied).toEqual([])
+    const rows = [[null, null, null, 'andare', 'begeben', 16, 1.02], [null, null, null, 'bello', 'Beau', 16, 1.0]] as const
+    const italian = readWikdict({ bilingual: bilingual(rows), mono: null, head: 'it', target: 'de', reviewed: reviewedFor(REVIEWED_FIXTURE, 'it', 'de') })
+    expect(italian.entries.map((entry) => [entry.head, entry.senses[0]?.translations])).toEqual([['andare', ['gehen']]])
+    // A line with nothing to put in its place leaves the word out, and the build is told: it refuses.
+    expect(italian.report.emptied).toEqual(['bello'])
+    const bare = { schemaVersion: 1 as const, deny: [{ lang: 'de' as const, word: 'Regalboden', target: 'it' as const, translation: 'tablet', why: 'no replacement written' }] }
+    const emptied = german({ reviewed: reviewedFor(bare, 'de', 'it') })
+    expect(byHead(emptied.entries, 'Regalboden')).toEqual([])
+    expect(emptied.report.emptied).toEqual(['Regalboden'])
+  })
+
+  it('a listed word is the word as written: the city keeps its capital and its place', () => {
+    const rows = [[null, null, null, 'troia', 'Sau', 12, 0.3], [null, null, null, 'Troia', 'Troja', 12, 0.3], [null, null, null, 'cavallo di Troia', 'Trojanisches Pferd', 12, 0.2], [null, null, null, 'figlio di troia', 'Hurensohn', 12, 0.1]] as const
+    const kept = readWikdict({ bilingual: bilingual(rows), mono: null, head: 'it', target: 'de', reviewed: reviewedFor(REVIEWED_FIXTURE, 'it', 'de') })
+    expect(kept.entries.map((entry) => entry.head).toSorted()).toEqual(['Troia', 'cavallo di Troia'])
   })
 
   it('without the list the same build keeps them', () => {
     const { entries } = german({ reviewed: undefined })
     expect(one(entries, K.seekuh).senses[0]?.translations).toEqual(['sirena', 'lamantino'])
-    expect(byHead(entries, 'Regalboden')).toHaveLength(1)
+    expect(byHead(entries, 'Regalboden')[0]?.senses[0]?.translations).toEqual(['tablet'])
   })
 
   it('a listed headword is left out of every pack of its language, also when the source has no gloss for it', () => {
@@ -85,7 +105,7 @@ describe('the reviewed list', () => {
   })
 
   it('a line of another pack does not apply', () => {
-    expect(reviewedFor(REVIEWED_FIXTURE, 'de', 'en').translation('Seekuh', 'sirena')).toBe(false)
+    expect(reviewedFor(REVIEWED_FIXTURE, 'de', 'en').translation('Seekuh', 'sirena')).toBeNull()
     expect(reviewedFor(REVIEWED_FIXTURE, 'en', 'it').word('cazzo')).toBe(false)
   })
 
@@ -94,6 +114,7 @@ describe('the reviewed list', () => {
     expect(file.deny.length).toBeGreaterThan(0)
     expect(new Set(file.deny.map((line) => `${line.lang} ${line.word} ${line.target ?? ''} ${line.translation ?? ''}`)).size).toBe(file.deny.length)
     expect(ReviewedFileSchema.safeParse({ schemaVersion: 1, deny: [{ lang: 'de', word: 'x', translation: 'y', why: 'z' }] }).success).toBe(false)
+    expect(ReviewedFileSchema.safeParse({ schemaVersion: 1, deny: [{ lang: 'de', word: 'x', instead: ['y'], why: 'z' }] }).success).toBe(false)
   })
 })
 

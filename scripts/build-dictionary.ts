@@ -66,6 +66,7 @@ for (const name of names) {
   bilingual.close()
   mono?.close()
   targetMono?.close()
+  if (report.emptied.length > 0) fail(`${name}: the reviewed list leaves ${report.emptied.join(', ')} with no translation; write the right one in \`instead\` on that line`)
   const stamp = writePack(join(out, packFile(head, target)), entries, { head, target, sourceDate: date })
   stamps.push(stamp)
   const dropped = DROP_RULES.map((rule) => `${rule} ${report.dropped[rule]}`).join(', ')

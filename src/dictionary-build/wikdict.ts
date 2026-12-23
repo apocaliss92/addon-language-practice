@@ -93,6 +93,8 @@ export interface BuildReport {
   readonly archaicSenses: number
   /** Words without an entry in the source that took a part of speech from the file of their language. */
   readonly posRecovered: number
+  /** Headwords a reviewed line left with no translation and nothing in its place: the line needs `instead`, and the build stops. */
+  readonly emptied: readonly string[]
 }
 
 export interface WikdictInput {
@@ -317,6 +319,9 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
   const rows = readRows(input.bilingual)
   const dropped: Record<DropRule, number> = { vulgar: 0, affix: 0, 'name-only': 0, headword: 0, duplicate: 0, foreign: 0, reviewed: 0 }
   const reviewed = input.reviewed ?? NOTHING_REVIEWED
+  /** The headwords a reviewed line took a translation from and put nothing in its place. */
+  const bare = new Set<string>()
+  const emptied = new Set<string>()
   const archaic = ARCHAIC[language]
   const targetHas = input.targetMono?.prepare('SELECT 1 FROM entry WHERE written_rep = ? LIMIT 1') ?? null
   const knownCache = new Map<string, boolean>()
@@ -330,11 +335,17 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
   }
   /** The translations of one sense without the reviewed errors and without the words judged foreign. */
   const cleaned = (head: string, translations: readonly string[]): readonly string[] => {
-    const allowed = translations.filter((translation) => {
-      const denied = reviewed.translation(head, translation)
-      if (denied) dropped.reviewed += 1
-      return !denied
-    })
+    const allowed = [
+      ...new Set(
+        translations.flatMap((translation) => {
+          const instead = reviewed.translation(head, translation)
+          if (instead === null) return [translation]
+          dropped.reviewed += 1
+          if (instead.length === 0) bare.add(head)
+          return instead
+        }),
+      ),
+    ]
     if (targetHas === null) return allowed
     const single = allowed.filter((translation) => ONE_WORD.test(translation))
     if (!single.some(targetKnows)) return allowed
@@ -405,7 +416,10 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
       if (nameOnly) dropped['name-only'] += 1
       return !nameOnly
     })
-    if (kept.length === 0) continue
+    if (kept.length === 0) {
+      if (bare.has(head)) emptied.add(head)
+      continue
+    }
     if (vulgar !== undefined && kept.every((row) => row.sense !== null && vulgar.test(row.sense))) {
       dropped.vulgar += 1
       continue
@@ -446,7 +460,9 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
       continue
     }
     const known = said.get(head)
-    const fresh = cleaned(head, [...new Set(group.flatMap((row) => row.translations))]).filter((translation) => {
+    const clean = cleaned(head, [...new Set(group.flatMap((row) => row.translations))])
+    if (clean.length === 0 && bare.has(head) && known === undefined) emptied.add(head)
+    const fresh = clean.filter((translation) => {
       const repeat = known?.has(translation) === true
       if (repeat) dropped.duplicate += 1
       return !repeat
@@ -474,6 +490,7 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
       keyCollisions,
       archaicSenses: sorted.reduce((sum, entry) => sum + entry.senses.filter((sense) => sense.archaic === true).length, 0),
       posRecovered,
+      emptied: [...emptied].toSorted(),
     },
   }
 }
