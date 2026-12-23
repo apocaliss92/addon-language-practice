@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
 ### Added
 
 - 90 German A2 idioms for Italian speakers and eight A2 questions in the placement test, both with an independent second read; not checked by a native speaker (planning#1396).
