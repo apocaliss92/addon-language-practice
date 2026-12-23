@@ -6,7 +6,7 @@ import { addDictionaryWord, addWords, emptyProgress, removeDictionaryWord, type 
 import { applyLocalChange, runSync, type SyncPort, type SyncState } from '../sync.js'
 
 const PAIR = 'it-de'
-const ID = 'wd.de.fahren.v.k3x9ab2'
+const ID = 'wd.de.fahren.k3x9ab2'
 const FAHREN: ReviewWord = { term: 'fahren', meaning: 'andare (con un mezzo)', pos: 'verb' }
 const T = new Date('2026-03-10T08:00:00.000Z')
 const HOUR = 3_600_000

@@ -56,17 +56,25 @@ describe('the id of a dictionary word', () => {
     const met = readWikdict({ bilingual: bilingual(NEW), mono: null, head: 'de', target: 'it', markOf: (name) => (name.startsWith('deu/Band__') ? 'same000' : entryMark(name)) })
     expect(plain.report.keyCollisions).toBe(0)
     expect(met.report.keyCollisions).toBe(2)
-    expect(met.entries.filter((entry) => entry.head === 'Band').map((entry) => entry.key)).toEqual(['wd.de.band.n.same000'])
+    expect(met.entries.filter((entry) => entry.head === 'Band').map((entry) => entry.key)).toEqual(['wd.de.band.same000'])
     const others = (entries: readonly PackEntry[]): string[] => entries.filter((entry) => entry.head !== 'Band').map((entry) => entry.key)
     expect(others(met.entries)).toEqual(others(plain.entries))
   })
 
   it('does not fold the entry number of the source: entry 102 and entry 2 are two words', () => {
     const ids = idsOf(read(NEW))
-    expect(ids.get('Band|noun|gruppo')).toBe(wikdictKey('de', 'Band', 'noun', entryMark('deu/Band__Substantiv__102')))
-    expect(ids.get('Band|noun|nastro')).toBe(wikdictKey('de', 'Band', 'noun', entryMark('deu/Band__Substantiv__2')))
+    expect(ids.get('Band|noun|gruppo')).toBe(wikdictKey('de', 'Band', entryMark('deu/Band__Substantiv__102')))
+    expect(ids.get('Band|noun|nastro')).toBe(wikdictKey('de', 'Band', entryMark('deu/Band__Substantiv__2')))
     expect(entryMark('deu/Band__Substantiv__2')).toMatch(/^[a-z0-9]{7}$/)
     expect(entryMark('deu/Band__Substantiv__2')).toBe(entryMark('deu/Band__Substantiv__2'.normalize('NFD')))
+  })
+
+  it('does not carry the part of speech we read for the entry: naming a class otherwise later renames no id', () => {
+    const entries = read(OLD)
+    for (const entry of entries) expect(entry.key.split('.')).toHaveLength(4)
+    // A pronoun and a noun: neither id says which.
+    expect(entries.find((entry) => entry.head === 'der')?.key).toBe(`wd.de.der.${entryMark('deu/der__Relativpronomen__1')}`)
+    expect(entries.find((entry) => entry.head === 'Masse')?.key).toBe(`wd.de.masse.${entryMark('deu/Masse__Substantiv__1')}`)
   })
 
   it('is a dictionary id, and fits a card id with its facet', () => {

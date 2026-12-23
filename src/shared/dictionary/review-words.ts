@@ -153,7 +153,7 @@ export function boundWords<Card>(words: ReviewWords, cards: Readonly<Record<stri
 /** The card a dictionary word starts with. */
 export const wordCardOf = (id: string): string => `${id}:recognise`
 
-/** The dictionary word a card belongs to (`wd.de.fahren.v.1:recognise`), or null for a card of one of our items. */
+/** The dictionary word a card belongs to (`wd.de.fahren.0000001:recognise`), or null for a card of one of our items. */
 export function wordOfCard(cardId: string): string | null {
   const cut = cardId.lastIndexOf(':')
   const id = cut === -1 ? cardId : cardId.slice(0, cut)

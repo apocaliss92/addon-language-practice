@@ -392,12 +392,12 @@ describe('a learner past any course', () => {
 describe('ProgressStore and dictionary words in review', () => {
   it('keeps a dictionary word and its card across a reload, in a stored value of its own', async () => {
     const { door, store } = await fresh()
-    const added = addDictionaryWord(addWords(emptyProgress('it-de', NOW), [{ id: 'hund:recognise' }], NOW), 'wd.de.fahren.v.1', { term: 'fahren', meaning: 'andare, guidare', pos: 'verb' }, NOW)
+    const added = addDictionaryWord(addWords(emptyProgress('it-de', NOW), [{ id: 'hund:recognise' }], NOW), 'wd.de.fahren.0000001', { term: 'fahren', meaning: 'andare, guidare', pos: 'verb' }, NOW)
     if (!added.ok) throw new Error(added.reason)
     await store.apply('u1', 'it-de', opsFor(added.progress))
     const read = await store.get('u1', 'it-de')
     expect(read?.words).toEqual(added.progress.words)
-    expect(Object.keys(read?.cards ?? {}).toSorted()).toEqual(['hund:recognise', 'wd.de.fahren.v.1:recognise'])
+    expect(Object.keys(read?.cards ?? {}).toSorted()).toEqual(['hund:recognise', 'wd.de.fahren.0000001:recognise'])
     const shards = (await door.query(SHARDS_COLLECTION, { userId: 'u1', pair: 'it-de' })).map((row) => String(row['shard']))
     expect(shards).toContain('w')
   })

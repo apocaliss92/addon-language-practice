@@ -12,7 +12,7 @@ const T0 = new Date('2026-03-10T08:00:00.000Z')
 const T1 = new Date('2026-03-10T09:00:00.000Z')
 const T2 = new Date('2026-03-10T10:00:00.000Z')
 const T3 = new Date('2026-03-10T11:00:00.000Z')
-const ID = 'wd.de.fahren.v.1'
+const ID = 'wd.de.fahren.0000001'
 const CARD = `${ID}:recognise`
 const FAHREN = { term: 'fahren', meaning: 'andare, guidare', pos: 'verb' } as const
 
@@ -128,48 +128,48 @@ describe('the bound of the list', () => {
   const live = (i: number): StoredWord => ({ term: 'Wort', meaning: 'parola', at: new Date(T0.getTime() + i * 1000).toISOString() })
   const full = (): Progress => {
     let p = base()
-    for (let i = 0; i < MAX_REVIEW_WORDS; i += 1) p = added(p, `wd.de.wort${i}.n.1`, { term: 'Wort', meaning: 'parola' }, T0)
+    for (let i = 0; i < MAX_REVIEW_WORDS; i += 1) p = added(p, `wd.de.wort${i}.0000001`, { term: 'Wort', meaning: 'parola' }, T0)
     return p
   }
 
   it('counts the words in review, not the markers: a full list has room again after a removal', () => {
     const p = full()
     expect(addDictionaryWord(p, ID, FAHREN, T1)).toEqual({ ok: false, reason: 'full' })
-    const freed = removeDictionaryWord(p, 'wd.de.wort7.n.1', T1)
+    const freed = removeDictionaryWord(p, 'wd.de.wort7.0000001', T1)
     const again = addDictionaryWord(freed, ID, FAHREN, T2)
     expect(again.ok).toBe(true)
     expect(Object.keys(liveWords(again.ok ? again.progress.words : {}))).toHaveLength(MAX_REVIEW_WORDS)
     // A word already in review is still "added" on a full list.
-    expect(addDictionaryWord(p, 'wd.de.wort7.n.1', { term: 'Wort', meaning: 'parola' }, T1)).toEqual({ ok: true, progress: p })
+    expect(addDictionaryWord(p, 'wd.de.wort7.0000001', { term: 'Wort', meaning: 'parola' }, T1)).toEqual({ ok: true, progress: p })
   })
 
   it('keeps the newest words and the newest markers, each under its own bound, the same on every copy', () => {
     const words: Record<string, StoredWord> = {}
-    for (let i = 0; i < MAX_REVIEW_WORDS + 2; i += 1) words[`wd.de.wort${i}.n.1`] = live(i)
-    for (let i = 0; i < MAX_REMOVED_WORDS + 3; i += 1) words[`wd.de.weg${i}.n.1`] = { removed: true, at: new Date(T0.getTime() + i * 1000).toISOString() }
+    for (let i = 0; i < MAX_REVIEW_WORDS + 2; i += 1) words[`wd.de.wort${i}.0000001`] = live(i)
+    for (let i = 0; i < MAX_REMOVED_WORDS + 3; i += 1) words[`wd.de.weg${i}.0000001`] = { removed: true, at: new Date(T0.getTime() + i * 1000).toISOString() }
     const cut = capWords(words)
     const kept = Object.values(cut)
     expect(kept.filter(isLiveWord)).toHaveLength(MAX_REVIEW_WORDS)
     expect(kept.filter((word) => !isLiveWord(word))).toHaveLength(MAX_REMOVED_WORDS)
-    expect(cut).not.toHaveProperty('wd.de.wort1.n.1')
-    expect(cut).toHaveProperty('wd.de.wort2.n.1')
-    expect(cut).not.toHaveProperty('wd.de.weg2.n.1')
-    expect(cut).toHaveProperty('wd.de.weg3.n.1')
+    expect(cut).not.toHaveProperty('wd.de.wort1.0000001')
+    expect(cut).toHaveProperty('wd.de.wort2.0000001')
+    expect(cut).not.toHaveProperty('wd.de.weg2.0000001')
+    expect(cut).toHaveProperty('wd.de.weg3.0000001')
     expect(capWords(Object.fromEntries(Object.entries(words).toReversed()))).toEqual(cut)
   })
 
   it('a full list of the longest words and every marker stays under the size one stored value may have', () => {
     const words: Record<string, StoredWord> = {}
-    const id = (i: number, tail: string): string => `wd.de.${'w'.repeat(56)}${String(i).padStart(4, '0')}.adj.${tail}`
-    for (let i = 0; i < MAX_REVIEW_WORDS; i += 1) words[id(i, 'zzzzzzzz')] = { term: 'ß'.repeat(80), meaning: 'è'.repeat(120), pos: 'interjection', gender: 'masculine', at: T0.toISOString() }
-    for (let i = 0; i < MAX_REMOVED_WORDS; i += 1) words[id(i, 'yyyyyyyy')] = { removed: true, at: T0.toISOString() }
+    const id = (i: number, tail: string): string => `wd.de.${'w'.repeat(56)}${String(i).padStart(4, '0')}.${tail}`
+    for (let i = 0; i < MAX_REVIEW_WORDS; i += 1) words[id(i, 'zzzzzzz')] = { term: 'ß'.repeat(80), meaning: 'è'.repeat(120), pos: 'interjection', gender: 'masculine', at: T0.toISOString() }
+    for (let i = 0; i < MAX_REMOVED_WORDS; i += 1) words[id(i, 'yyyyyyy')] = { removed: true, at: T0.toISOString() }
     expect(Object.keys(capWords(words))).toHaveLength(MAX_REVIEW_WORDS + MAX_REMOVED_WORDS)
     const text = layoutOf({ ...base(), words }).words ?? ''
     expect(Buffer.byteLength(text, 'utf8')).toBeLessThanOrEqual(MAX_VALUE_BYTES)
   })
 
   describe('the markers have their bound where the removal is made, and the card of a cut marker goes', () => {
-    const idOf = (i: number): string => `wd.de.weg${i}.n.1`
+    const idOf = (i: number): string => `wd.de.weg${i}.0000001`
     const at = (i: number): Date => new Date(T0.getTime() + i * 60_000)
     /** `count` words added and taken out one after the other on one phone, never synced. */
     const removedOnOnePhone = (count: number): Progress => {
@@ -205,10 +205,10 @@ describe('the bound of the list', () => {
 
     it('the card of a word in review that the bound cut stays: another copy may still hold the word', () => {
       const words: Record<string, StoredWord> = {}
-      for (let i = 0; i < MAX_REVIEW_WORDS + 1; i += 1) words[`wd.de.wort${i}.n.1`] = live(i)
-      const cards = { 'wd.de.wort0.n.1:recognise': 1, 'wd.de.wort1.n.1:recognise': 2 }
+      for (let i = 0; i < MAX_REVIEW_WORDS + 1; i += 1) words[`wd.de.wort${i}.0000001`] = live(i)
+      const cards = { 'wd.de.wort0.0000001:recognise': 1, 'wd.de.wort1.0000001:recognise': 2 }
       const bounded = boundWords(words, cards)
-      expect(bounded.words).not.toHaveProperty('wd.de.wort0.n.1')
+      expect(bounded.words).not.toHaveProperty('wd.de.wort0.0000001')
       expect(bounded.cards).toEqual(cards)
     })
 

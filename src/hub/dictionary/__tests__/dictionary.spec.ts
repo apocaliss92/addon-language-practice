@@ -269,7 +269,7 @@ describe('the page of a word', () => {
     expect(old.word.senses).toEqual([{ gloss: 'veraltet: Geschenk', translations: ['regalo'], archaic: true }])
     expect(old.word).toMatchObject({ reviewKeys: [], reviewWord: null })
     expect(dict.word({ pair: 'it-de', id: K.gift })).toMatchObject({ found: true, word: { reviewWord: { meaning: 'veleno, tossico' } } })
-    expect(dict.word({ pair: 'it-de', id: idOf('de', 'Gabe', 'noun', 'deu/Gabe__Substantiv__1') })).toMatchObject({ found: true, word: { reviewWord: { meaning: 'dono' } } })
+    expect(dict.word({ pair: 'it-de', id: idOf('de', 'Gabe', 'deu/Gabe__Substantiv__1') })).toMatchObject({ found: true, word: { reviewWord: { meaning: 'dono' } } })
   })
 
   it('an article or a pronoun has no gender and no list of the idioms it happens to be in', () => {
@@ -285,14 +285,14 @@ describe('the page of a word', () => {
 
   it('warns about a false friend on both words', () => {
     const { dict } = dictionary()
-    expect(dict.word({ pair: 'it-de', id: idOf('de', 'kalt', 'adjective', 'deu/kalt__Adjektiv__1') })).toMatchObject({ found: true, word: { falseFriend: { id: 'kalt-caldo', means: 'freddo' } } })
-    expect(dict.word({ pair: 'it-de', id: idOf('it', 'caldo', 'adjective', 'ita/caldo__agg__1') })).toMatchObject({ found: true, word: { falseFriend: { id: 'kalt-caldo', said: 'warm, heiß' } } })
+    expect(dict.word({ pair: 'it-de', id: idOf('de', 'kalt', 'deu/kalt__Adjektiv__1') })).toMatchObject({ found: true, word: { falseFriend: { id: 'kalt-caldo', means: 'freddo' } } })
+    expect(dict.word({ pair: 'it-de', id: idOf('it', 'caldo', 'ita/caldo__agg__1') })).toMatchObject({ found: true, word: { falseFriend: { id: 'kalt-caldo', said: 'warm, heiß' } } })
     expect(dict.word({ pair: 'it-de', id: K.fahrt })).toMatchObject({ found: true, word: { falseFriend: null } })
   })
 
   it('a word in neither source is not found; without the pack the reply says so', () => {
-    expect(dictionary().dict.word({ pair: 'it-de', id: 'wd.de.nirgendwo.n.1' })).toEqual({ found: false, full: true, pack: 'ready' })
+    expect(dictionary().dict.word({ pair: 'it-de', id: 'wd.de.nirgendwo.0000001' })).toEqual({ found: false, full: true, pack: 'ready' })
     expect(dictionary(false).dict.word({ pair: 'it-de', id: K.fahrt })).toEqual({ found: false, full: false, pack: 'absent' })
-    expect(dictionary().dict.word({ pair: 'it-de', id: 'wd.en.dog.n.1' })).toEqual({ found: false, full: true, pack: 'ready' })
+    expect(dictionary().dict.word({ pair: 'it-de', id: 'wd.en.dog.0000001' })).toEqual({ found: false, full: true, pack: 'ready' })
   })
 })

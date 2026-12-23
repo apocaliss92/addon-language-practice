@@ -55,7 +55,7 @@ describe('reading WikDict into pack entries', () => {
     const keys = entries.map((entry) => entry.key)
     // A vulgar-only entry, an affix, a name translated only by itself (as an entry and as a sense).
     expect(keys.filter((key) => /scheiss|heit|allier/.test(key))).toEqual([])
-    expect(keys).not.toContain(idOf('de', 'Hund', 'noun', 'deu/Hund__Substantiv__3'))
+    expect(keys).not.toContain(idOf('de', 'Hund', 'deu/Hund__Substantiv__3'))
     expect(entries.filter((entry) => entry.head === 'Hund').map((entry) => entry.key).toSorted()).toEqual([K.hund, K.hundBare].toSorted())
     expect(keys).toContain(K.deutschland)
     expect(report.dropped).toEqual({ vulgar: 1, affix: 1, 'name-only': 2, headword: 0, duplicate: 1, foreign: 0, reviewed: 0 })

@@ -78,7 +78,7 @@ describe('dictionary routes', () => {
     expect(ours).toMatchObject({ found: true, word: { source: 'own', level: 'A1' } })
     const theirs = WordReplySchema.parse(await (await fetch(`${url}/dictionary/word?pair=it-de&id=${K.fahren}`)).json())
     expect(theirs).toMatchObject({ found: true, word: { source: 'wikdict', head: 'fahren' } })
-    const none = await fetch(`${url}/dictionary/word?pair=it-de&id=wd.de.nirgendwo.n.1`)
+    const none = await fetch(`${url}/dictionary/word?pair=it-de&id=wd.de.nirgendwo.0000001`)
     expect(none.status).toBe(200)
     expect(WordReplySchema.parse(await none.json())).toEqual({ found: false, full: true, pack: 'ready' })
     expect((await fetch(`${url}/dictionary/word?pair=it-de&id=${encodeURIComponent("x' OR 1=1")}`)).status).toBe(400)

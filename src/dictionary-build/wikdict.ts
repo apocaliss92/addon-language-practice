@@ -364,8 +364,8 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
   const taken = new Set<string>()
   let keyCollisions = 0
   /** The key of an entry, or null when another entry already has it (counted, never moved: a moved key would depend on the other entries). */
-  const keyFor = (head: string, pos: DictPos, sourceName: string): string | null => {
-    const key = wikdictKey(language, head, pos, markOf(sourceName))
+  const keyFor = (head: string, sourceName: string): string | null => {
+    const key = wikdictKey(language, head, markOf(sourceName))
     if (taken.has(key)) {
       keyCollisions += 1
       return null
@@ -424,7 +424,7 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
       dropped.vulgar += 1
       continue
     }
-    const key = keyFor(head, pos, lexentry)
+    const key = keyFor(head, lexentry)
     if (key === null) continue
     const forms = monoForms === null ? [] : singleForms(monoForms.all(lexentry), head, language)
     const fold = foldWord(head)
@@ -468,7 +468,7 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
       return !repeat
     })
     if (fresh.length === 0) continue
-    const key = keyFor(head, 'other', `${language}//${head}`)
+    const key = keyFor(head, `${language}//${head}`)
     if (key === null) continue
     const named = [...new Set((headPos?.all(head) ?? []).map((row) => posOf(str(row['pos']))).filter((pos): pos is Exclude<DictPos, 'other'> => pos !== 'affix' && pos !== 'other'))]
     const pos = named.length === 1 ? (named[0] ?? 'other') : 'other'

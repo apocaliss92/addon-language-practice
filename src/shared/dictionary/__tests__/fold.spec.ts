@@ -47,22 +47,29 @@ describe('a word but for what a keyboard makes hard', () => {
 })
 
 describe('the id of a dictionary word', () => {
-  it('names the language, the lemma, the part of speech and the mark of the entry', () => {
-    expect(wikdictKey('de', 'Hund', 'noun', 'k3x9ab2')).toBe('wd.de.hund.n.k3x9ab2')
-    expect(wikdictKey('de', 'schön', 'adjective', '0000001')).toBe('wd.de.schoen.adj.0000001')
-    expect(wikdictKey('it', 'caldo', 'other', 'zzzzzzz')).toBe('wd.it.caldo.x.zzzzzzz')
+  it('names the language, the lemma and the mark of the entry, and nothing we decide: no part of speech', () => {
+    expect(wikdictKey('de', 'Hund', 'k3x9ab2')).toBe('wd.de.hund.k3x9ab2')
+    expect(wikdictKey('de', 'schön', '0000001')).toBe('wd.de.schoen.0000001')
+    expect(wikdictKey('it', 'caldo', 'zzzzzzz')).toBe('wd.it.caldo.zzzzzzz')
+  })
+
+  it('an id of the shape used before the first release, with a part of speech, is not a dictionary id', () => {
+    expect(isDictionaryId('wd.de.fahren.v.1')).toBe(false)
+    expect(isDictionaryId('wd.de.hund.n.k3x9ab2')).toBe(false)
+    expect(isDictionaryId('wd.de.hund.k3x9ab2')).toBe(true)
   })
 
   it('can never be the id of a content item, and fits a card id with its facet', () => {
-    const id = wikdictKey('de', 'Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamtengesellschaft', 'noun', 'zzzzzzz')
+    const id = wikdictKey('de', 'Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamtengesellschaft', 'zzzzzzz')
     expect(id.startsWith(DICTIONARY_ID_PREFIX)).toBe(true)
     expect(ContentIdSchema.safeParse(id).success).toBe(false)
     expect(IdSchema.safeParse(`${id}:idiom-meaning`).success).toBe(true)
     expect(cardItemOf(`${id}:recognise`)).toBe(id)
     expect(isDictionaryId(id)).toBe(true)
     expect(isDictionaryId('hund')).toBe(false)
-    expect(isDictionaryId('wd.de..n.1')).toBe(false)
-    expect(isDictionaryId('wd.de.hund.n.123456789')).toBe(false)
-    expect(isDictionaryId('wd.de.hund.n.K3')).toBe(false)
+    expect(isDictionaryId('wd.de..k3x9ab2')).toBe(false)
+    expect(isDictionaryId('wd.de.hund.12345678')).toBe(false)
+    expect(isDictionaryId('wd.de.hund.123456')).toBe(false)
+    expect(isDictionaryId('wd.de.hund.K3X9AB2')).toBe(false)
   })
 })
