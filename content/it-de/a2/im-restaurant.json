@@ -4,6 +4,12 @@
   "level": "A2",
   "id": "im-restaurant",
   "title": "Al ristorante",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 37,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "schmeckt-es-euch",
@@ -76,7 +82,7 @@
           "examples": [
             {
               "text": "Die Nudeln schmecken ihnen gut.",
-              "translation": "Le tagliatelle piacciono a loro."
+              "translation": "La pasta piace a loro."
             },
             {
               "text": "Ich zeige ihnen das Restaurant.",
@@ -128,7 +134,9 @@
               "text": "Der Apfel ist sehr sauer.",
               "translation": "La mela è molto acida."
             }
-          ]
+          ],
+          "comparative": "saurer",
+          "superlative": "am sauersten"
         },
         {
           "kind": "word",
@@ -158,7 +166,9 @@
               "text": "Danke, wir sind satt.",
               "translation": "Grazie, siamo sazi."
             }
-          ]
+          ],
+          "comparative": "satter",
+          "superlative": "am sattesten"
         },
         {
           "kind": "word",
@@ -473,12 +483,13 @@
           "type": "dictation",
           "items": [
             "euch-dative",
+            "gefallen",
             "restaurant"
           ],
-          "explanation": "«euch» è il dativo di «ihr»: «a voi». «im» è «in dem».",
-          "spoken": "Schmeckt es euch im Restaurant?",
+          "explanation": "«euch» è il dativo di «ihr»: «a voi». «gefallen» vale per un posto o una cosa, «schmecken» solo per cibi e bevande. «im» è «in dem».",
+          "spoken": "Gefällt es euch im Restaurant?",
           "answers": [
-            "Schmeckt es euch im Restaurant?"
+            "Gefällt es euch im Restaurant?"
           ],
           "id": "schmeckt-es-euch-d-euch",
           "skill": "listening",
@@ -491,7 +502,7 @@
       "title": "Vorrei il menu",
       "canDo": "So prenotare un tavolo e ordinare in modo gentile.",
       "topic": "public",
-      "grammar": "Per ordinare con gentilezza si dice «Ich hätte gern ...» (vorrei ...). «hätte» è una forma di «haben»: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten, Sie hätten. Dopo «gern» viene l'accusativo: «Ich hätte gern einen Salat». «Ich will ...» è troppo diretto; va bene anche «Ich möchte ...». Per chiedere un tavolo: «Hätten Sie einen Tisch für zwei?». Attenzione: «hatte» (senza dieresi) è il passato, «hätte» è la forma gentile.",
+      "grammar": "Per ordinare con gentilezza si dice «Ich hätte gern ...» (vorrei ...). «hätte» è una forma di «haben»: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten, Sie hätten. La cosa che chiedi è all'accusativo: «Ich hätte gern einen Salat». «Ich will ...» è troppo diretto; va bene anche «Ich möchte ...». Per chiedere un tavolo: «Hätten Sie einen Tisch für zwei?». Attenzione: «hatte» (senza dieresi) è il passato, «hätte» è la forma gentile.",
       "grammarTag": "konjunktiv-haette",
       "intro": {
         "text": "«Ich hätte gern ...» = vorrei ... È la formula gentile per ordinare. Dopo viene l'accusativo.",
@@ -755,7 +766,7 @@
             "vorspeise",
             "salat"
           ],
-          "explanation": "«Vorspeise» è l'antipasto («vor» = prima), «Hauptspeise» il piatto principale, «Nachtisch» il dessert, «Getränk» la bevanda. «der Salat» è maschile: «einen Salat».",
+          "explanation": "«Vorspeise» è l'antipasto («vor» = prima), «Hauptspeise» il piatto principale, «Nachtisch» il dessert, «Getränk» la bevanda. «als» davanti a un nome, senza articolo, qui vuol dire «come». «der Salat» è maschile: «einen Salat».",
           "prompt": "Come antipasto prendo un'insalata.",
           "options": [
             "Als Vorspeise nehme ich einen Salat.",
@@ -774,10 +785,11 @@
             "reservieren",
             "tisch"
           ],
-          "explanation": "Con «möchte» l'infinito va in fondo alla frase: «reservieren».",
+          "explanation": "Con «möchte» l'infinito va in fondo alla frase: «reservieren». Si dice anche «einen Tisch bestellen».",
           "prompt": "Ich möchte einen Tisch für heute Abend ___. (prenotare)",
           "answers": [
-            "reservieren"
+            "reservieren",
+            "bestellen"
           ],
           "full": "Ich möchte einen Tisch für heute Abend reservieren.",
           "id": "ich-haette-gern-f-reservieren",
@@ -790,10 +802,11 @@
             "hauptspeise",
             "schnitzel"
           ],
-          "explanation": "«die Hauptspeise» è il piatto principale. Si scrive con la maiuscola, come ogni nome.",
+          "explanation": "«die Hauptspeise» è il piatto principale; si dice anche «das Hauptgericht». Si scrive con la maiuscola, come ogni nome.",
           "prompt": "Als ___ nehme ich das Schnitzel. (piatto principale)",
           "answers": [
-            "Hauptspeise"
+            "Hauptspeise",
+            "Hauptgericht"
           ],
           "full": "Als Hauptspeise nehme ich das Schnitzel.",
           "id": "ich-haette-gern-f-hauptspeise",
@@ -839,10 +852,17 @@
             "schnitzel",
             "pommes"
           ],
-          "explanation": "«Pommes» è solo plurale e non vuole l'articolo. «das Schnitzel» è neutro.",
+          "explanation": "«Pommes» è solo plurale e qui si usa senza articolo. Va bene anche «gerne». «das Schnitzel» è neutro.",
           "prompt": "Vorrei la cotoletta con le patatine fritte. (con «hätte»)",
           "answers": [
-            "Ich hätte gern das Schnitzel mit Pommes."
+            "Ich hätte gern das Schnitzel mit Pommes.",
+            "Ich hätte gerne das Schnitzel mit Pommes.",
+            "Ich hätte gern das Schnitzel mit den Pommes.",
+            "Ich hätte gerne das Schnitzel mit den Pommes.",
+            "Das Schnitzel mit Pommes hätte ich gern.",
+            "Das Schnitzel mit Pommes hätte ich gerne.",
+            "Ich hätte gern das Schnitzel mit Pommes frites.",
+            "Ich hätte gerne das Schnitzel mit Pommes frites."
           ],
           "full": "Ich hätte gern das Schnitzel mit Pommes.",
           "id": "ich-haette-gern-t-schnitzel",
@@ -1020,7 +1040,7 @@
           "plural": "Messer",
           "examples": [
             {
-              "text": "Das Messer ist neben dem Teller.",
+              "text": "Das Messer liegt neben dem Teller.",
               "translation": "Il coltello è accanto al piatto."
             }
           ]
@@ -1224,13 +1244,13 @@
             "messer",
             "tisch"
           ],
-          "explanation": "«das Messer» è neutro. «auf dem Tisch»: dove sta? Dativo, e «der Tisch» è maschile: «dem Tisch». «die Messer» è il plurale.",
+          "explanation": "«das Messer» è neutro; sta in orizzontale, quindi «liegt». «auf dem Tisch»: dove sta? Dativo, e «der Tisch» è maschile: «dem Tisch». «die Messer» è il plurale.",
           "prompt": "Il coltello è sul tavolo.",
           "options": [
-            "Der Messer ist auf dem Tisch.",
-            "Das Messer ist auf der Tisch.",
-            "Das Messer ist auf dem Tisch.",
-            "Die Messer ist auf dem Tisch."
+            "Der Messer liegt auf dem Tisch.",
+            "Das Messer liegt auf der Tisch.",
+            "Das Messer liegt auf dem Tisch.",
+            "Die Messer liegt auf dem Tisch."
           ],
           "answer": 2,
           "id": "koennten-sie-uns-helfen-c-messer",
@@ -1294,7 +1314,8 @@
           "prompt": "Mi manca un coltello.",
           "answers": [
             "Mir fehlt ein Messer.",
-            "Ein Messer fehlt mir."
+            "Ein Messer fehlt mir.",
+            "Es fehlt mir ein Messer."
           ],
           "full": "Mir fehlt ein Messer.",
           "id": "koennten-sie-uns-helfen-t-messer",
@@ -1311,7 +1332,8 @@
           "prompt": "Diamo due euro di mancia alla cameriera.",
           "answers": [
             "Wir geben der Kellnerin zwei Euro Trinkgeld.",
-            "Wir geben der Kellnerin zwei Euro als Trinkgeld."
+            "Wir geben der Kellnerin zwei Euro als Trinkgeld.",
+            "Der Kellnerin geben wir zwei Euro Trinkgeld."
           ],
           "full": "Wir geben der Kellnerin zwei Euro Trinkgeld.",
           "id": "koennten-sie-uns-helfen-t-trinkgeld",
@@ -1401,7 +1423,7 @@
             "oel",
             "koennen"
           ],
-          "explanation": "«das Öl» è neutro. «Öl» si può scrivere anche «Oel». «uns» è il dativo, «bringen» va in fondo.",
+          "explanation": "«das Öl» è neutro. Se non hai la «Ö» sulla tastiera, scrivi «Oel». «uns» è il dativo, «bringen» va in fondo.",
           "spoken": "Könnten Sie uns bitte Öl für den Salat bringen?",
           "answers": [
             "Könnten Sie uns bitte Öl für den Salat bringen?"
@@ -1476,8 +1498,8 @@
               "translation": "Il cameriere arriva tra poco."
             },
             {
-              "text": "Die beiden Hemden sind gleich.",
-              "translation": "Le due camicie sono uguali."
+              "text": "Unsere Jacken sind gleich.",
+              "translation": "Le nostre giacche sono uguali."
             }
           ]
         },
@@ -1638,11 +1660,11 @@
             "butter",
             "bringen"
           ],
-          "explanation": "Con un nome, il pronome di persona va prima: «dir die Butter». «Butter» è femminile («il burro» in italiano è maschile): accusativo «die Butter».",
+          "explanation": "La persona è al dativo («dir», non «dich») e, come pronome, va prima del nome: «dir die Butter». «Butter» è femminile («il burro» in italiano è maschile): accusativo «die Butter».",
           "prompt": "Ti porto il burro.",
           "options": [
             "Ich bringe dir die Butter.",
-            "Ich bringe die Butter dir.",
+            "Ich bringe dich die Butter.",
             "Ich bringe dir der Butter.",
             "Ich bringe dir das Butter."
           ],
@@ -1706,15 +1728,15 @@
         {
           "type": "fill",
           "items": [
-            "pilz",
+            "salat",
             "gleich"
           ],
-          "explanation": "«der Pilz» è maschile: il pronome in accusativo è «ihn». Poi viene la persona: «Ihnen».",
-          "prompt": "Der Pilz? Wir bringen ___ Ihnen gleich. (il fungo: der Pilz)",
+          "explanation": "«der Salat» è maschile (in italiano «l'insalata» è femminile): il pronome all'accusativo è «ihn». Poi viene la persona: «Ihnen».",
+          "prompt": "Der Salat? Wir bringen ___ Ihnen gleich. (l'insalata: der Salat)",
           "answers": [
             "ihn"
           ],
-          "full": "Der Pilz? Wir bringen ihn Ihnen gleich.",
+          "full": "Der Salat? Wir bringen ihn Ihnen gleich.",
           "id": "ich-bringe-es-ihnen-f-ihn",
           "skill": "writing",
           "activity": "writing"
@@ -1725,7 +1747,7 @@
             "leihen"
           ],
           "explanation": "«das Buch» è neutro («il libro» in italiano è maschile): il pronome è «es». Due pronomi: prima «es» (accusativo), poi «dir» (dativo).",
-          "prompt": "Te lo presto. (il libro)",
+          "prompt": "Te lo presto. (il libro: das Buch)",
           "answers": [
             "Ich leihe es dir."
           ],
@@ -1746,7 +1768,9 @@
             "In der Suppe sind Zwiebeln und Pilze.",
             "In der Suppe gibt es Zwiebeln und Pilze.",
             "Es gibt Zwiebeln und Pilze in der Suppe.",
-            "Zwiebeln und Pilze sind in der Suppe."
+            "Zwiebeln und Pilze sind in der Suppe.",
+            "Es gibt in der Suppe Zwiebeln und Pilze.",
+            "Es sind Zwiebeln und Pilze in der Suppe."
           ],
           "full": "In der Suppe sind Zwiebeln und Pilze.",
           "id": "ich-bringe-es-ihnen-t-zwiebel",
@@ -1759,13 +1783,17 @@
             "sosse",
             "sahne"
           ],
-          "explanation": "«die Soße» e «die Sahne» sono femminili. «Sahne» non ha plurale e «viel» non cambia.",
-          "prompt": "La salsa ha molta panna.",
+          "explanation": "«die Soße» è femminile: «in der Soße» (dove? dativo). «Sahne» non ha plurale e «viel» non cambia.",
+          "prompt": "Nella salsa c'è molta panna.",
           "answers": [
-            "Die Soße hat viel Sahne.",
-            "In der Soße ist viel Sahne."
+            "In der Soße ist viel Sahne.",
+            "In der Soße gibt es viel Sahne.",
+            "Es gibt viel Sahne in der Soße.",
+            "Es ist viel Sahne in der Soße.",
+            "Viel Sahne ist in der Soße.",
+            "Die Soße hat viel Sahne."
           ],
-          "full": "Die Soße hat viel Sahne.",
+          "full": "In der Soße ist viel Sahne.",
           "id": "ich-bringe-es-ihnen-t-sahne",
           "skill": "writing",
           "activity": "writing"
@@ -1776,7 +1804,7 @@
             "sofort"
           ],
           "explanation": "«das Gericht» è neutro: «es». Due pronomi: prima la cosa («es»), poi la persona («Ihnen»). Se cominci con «Sofort», il verbo resta secondo.",
-          "prompt": "Lo porto a Lei subito. (il piatto: das Gericht)",
+          "prompt": "Glielo porto subito. (a Lei; il piatto: das Gericht)",
           "words": [
             "sofort",
             "Ich",
@@ -1865,7 +1893,7 @@
       "title": "Mi piacerebbe cucinare",
       "canDo": "So dire che cosa mi piacerebbe cucinare e come si prepara.",
       "topic": "personal",
-      "grammar": "«würde» + infinito: l'infinito va in fondo alla frase. «würde» è una forma di «werden»: ich würde, du würdest, er würde, wir würden, ihr würdet, sie/Sie würden. «Ich würde gern kochen» = mi piacerebbe cucinare; «gern» resta vicino al verbo coniugato. L'infinito non vuole «zu». Per chiedere con gentilezza: «Würden Sie mir bitte das Salz geben?». Per le ricette si usa «man»: «Man schält die Kartoffeln».",
+      "grammar": "«würde» + infinito: l'infinito va in fondo alla frase. «würde» è una forma di «werden»: ich würde, du würdest, er würde, wir würden, ihr würdet, sie/Sie würden. «Ich würde gern kochen» = mi piacerebbe cucinare; «gern» sta prima dell'infinito, di solito subito dopo «würde» o dopo il soggetto. Per chiedere una cosa resta «Ich hätte gern ...», non «Ich würde gern ... haben». L'infinito non vuole «zu». Per chiedere con gentilezza: «Würden Sie mir bitte das Salz geben?». Per le ricette si usa «man»: «Man schält die Kartoffeln».",
       "grammarTag": "konjunktiv-wuerde",
       "intro": {
         "text": "«würde» + infinito in fondo: «Ich würde gern kochen». Nelle ricette: «man» + verbo.",
@@ -1960,7 +1988,7 @@
           "pos": "verb",
           "id": "braten",
           "term": "braten",
-          "meaning": "friggere, arrostire",
+          "meaning": "cuocere in padella, arrostire, friggere",
           "level": "A2",
           "separable": false,
           "auxiliary": "hat",
@@ -2118,8 +2146,8 @@
             "pfanne",
             "fleisch"
           ],
-          "explanation": "«die Pfanne» è la padella, «der Topf» la pentola, «der Ofen» il forno. «in der Pfanne»: dove si trova il fleisch? Dativo, non «in die».",
-          "prompt": "Si frigge la carne nella padella.",
+          "explanation": "«braten» è cuocere con olio o burro. «die Pfanne» è la padella, «der Topf» la pentola, «der Ofen» il forno. «in der Pfanne»: dove si cuoce la carne? Dativo, non «in die».",
+          "prompt": "Si cuoce la carne in padella.",
           "options": [
             "Man brät das Fleisch im Topf.",
             "Man brät das Fleisch im Ofen.",
@@ -2137,7 +2165,7 @@
             "kochen"
           ],
           "explanation": "«du würdest» + infinito in fondo: «würdest ... gern kochen». «gern» sta dopo il soggetto.",
-          "prompt": "Was ___ du gern kochen? (ti piacerebbe)",
+          "prompt": "Was ___ du gern kochen? (ti piacerebbe; con «würde»)",
           "answers": [
             "würdest"
           ],
@@ -2188,7 +2216,9 @@
           "prompt": "Si mescola la farina con le uova.",
           "answers": [
             "Man mischt das Mehl mit den Eiern.",
-            "Man mischt das Mehl mit Eiern."
+            "Man mischt das Mehl mit Eiern.",
+            "Man mischt Mehl mit Eiern.",
+            "Das Mehl mischt man mit den Eiern."
           ],
           "full": "Man mischt das Mehl mit den Eiern.",
           "id": "ich-wuerde-gern-kochen-t-mischen",
@@ -2204,7 +2234,8 @@
           "explanation": "«rühren» è rimestare. «im Topf» = «in dem Topf»: dove? Dativo.",
           "prompt": "Si rimescola la zuppa nella pentola.",
           "answers": [
-            "Man rührt die Suppe im Topf."
+            "Man rührt die Suppe im Topf.",
+            "Im Topf rührt man die Suppe."
           ],
           "full": "Man rührt die Suppe im Topf.",
           "id": "ich-wuerde-gern-kochen-t-ruehren",
@@ -2218,11 +2249,18 @@
             "essen"
           ],
           "explanation": "«würde» + infinito: «essen» va in fondo. Se cominci con «Morgen», il verbo resta secondo: «Morgen würde ich ...». «mit euch»: dativo.",
-          "prompt": "Domani mi piacerebbe mangiare con voi al ristorante.",
+          "prompt": "Domani mi piacerebbe mangiare con voi al ristorante. (con «würde»)",
           "answers": [
             "Morgen würde ich gern mit euch im Restaurant essen.",
             "Ich würde morgen gern mit euch im Restaurant essen.",
-            "Ich würde gern morgen mit euch im Restaurant essen."
+            "Ich würde gern morgen mit euch im Restaurant essen.",
+            "Morgen würde ich gern im Restaurant mit euch essen.",
+            "Ich würde morgen gern im Restaurant mit euch essen.",
+            "Morgen würde ich gerne mit euch im Restaurant essen.",
+            "Ich würde morgen gerne mit euch im Restaurant essen.",
+            "Ich würde gerne morgen mit euch im Restaurant essen.",
+            "Morgen würde ich gerne im Restaurant mit euch essen.",
+            "Ich würde morgen gerne im Restaurant mit euch essen."
           ],
           "full": "Morgen würde ich gern mit euch im Restaurant essen.",
           "id": "ich-wuerde-gern-kochen-t-restaurant",
@@ -2292,7 +2330,7 @@
             "lieblingsessen",
             "fleisch"
           ],
-          "explanation": "«das Lieblingsessen» è il piatto preferito, in una parola sola. «Gemüse» si scrive con la dieresi (o «ue»).",
+          "explanation": "«das Lieblingsessen» è il piatto preferito, in una parola sola. «Gemüse» si scrive con la dieresi (senza tastiera tedesca: «ue»).",
           "spoken": "Mein Lieblingsessen ist Fleisch mit Gemüse.",
           "answers": [
             "Mein Lieblingsessen ist Fleisch mit Gemüse."
@@ -2306,7 +2344,7 @@
           "items": [
             "geschmack"
           ],
-          "explanation": "È «der Geschmack», maschile. Il plurale («die Geschmäcker») è raro e scherzoso: non serve impararlo ora.",
+          "explanation": "È «der Geschmack», maschile. Il plurale («die Geschmäcker») si usa poco, spesso per scherzo: non serve impararlo ora.",
           "noun": "Geschmack",
           "answer": "masculine",
           "id": "ich-wuerde-gern-kochen-g-geschmack",
@@ -2329,7 +2367,7 @@
             "uns-dative"
           ],
           "explanation": "Leggi con calma. «uns» è il dativo di «wir»: «hat uns ... empfohlen», «hat uns geschmeckt». «Wir hätten gern die Rechnung» è la formula gentile per chiedere il conto.",
-          "passage": "Gestern waren wir im Restaurant in der Stadt. Die Speisekarte war nicht lang. Als Vorspeise hat uns der Kellner eine Suppe empfohlen. Sie hat uns sehr gut geschmeckt. Ich habe das Schnitzel mit Pommes bestellt. Es war lecker, aber wir haben lange gewartet. Der Kellner war freundlich, aber alles hat sehr lange gedauert. Dann haben wir gesagt: Wir hätten gern die Rechnung. Wir sind satt und müde nach Hause gegangen.",
+          "passage": "Gestern waren wir in einem Restaurant in der Stadt. Die Speisekarte war nicht lang. Als Vorspeise hat uns der Kellner eine Suppe empfohlen. Sie hat uns sehr gut geschmeckt. Ich habe das Schnitzel mit Pommes bestellt. Es war lecker, aber wir haben lange gewartet. Der Kellner war freundlich, aber alles hat sehr lange gedauert. Dann haben wir gesagt: „Wir hätten gern die Rechnung.“ Wir sind satt und müde nach Hause gegangen.",
           "questions": [
             {
               "prompt": "Che cosa ha consigliato il cameriere come antipasto?",

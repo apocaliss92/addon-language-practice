@@ -4,13 +4,19 @@
   "level": "A2",
   "id": "mode-und-geschmack",
   "title": "Moda e gusti",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 30,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "die-rote-jacke",
       "title": "La giacca rossa",
       "canDo": "So indicare un vestito preciso: quello rosso, quello nuovo.",
       "topic": "public",
-      "grammar": "Quando l'aggettivo sta davanti al nome prende una desinenza. Dopo l'articolo determinativo («der, die, das») e dopo «dieser» è quasi sempre «-e»: «die rote Jacke», «der blaue Schal», «das neue Hemd». Vale al nominativo di tutti e tre i generi, e anche all'accusativo di femminile e neutro («Ich kaufe die grüne Bluse»). Al plurale la desinenza è «-en»: «die roten Stiefel». Dopo «sein» invece l'aggettivo non cambia: «Die Jacke ist rot».",
+      "grammar": "Quando l'aggettivo sta davanti al nome prende una desinenza. Dopo l'articolo determinativo («der, die, das») e dopo «dieser» la desinenza al singolare è «-e»: «die rote Jacke», «der blaue Schal», «das neue Hemd». Vale al nominativo di tutti e tre i generi, e anche all'accusativo di femminile e neutro («Ich kaufe die grüne Bluse»). Al plurale la desinenza è «-en»: «die roten Stiefel». Dopo «sein» invece l'aggettivo non cambia: «Die Jacke ist rot».",
       "grammarTag": "adjective-endings-definite",
       "intro": {
         "text": "Dopo der / die / das: aggettivo con «-e» (singolare) o «-en» (plurale). Dopo «sein» nessuna desinenza.",
@@ -41,8 +47,8 @@
           "plural": "Blusen",
           "examples": [
             {
-              "text": "Die Bluse ist aus Baumwolle.",
-              "translation": "La camicetta è di cotone."
+              "text": "Die Bluse ist weiß.",
+              "translation": "La camicetta è bianca."
             }
           ]
         },
@@ -202,7 +208,9 @@
               "text": "Das Kleid ist sehr elegant.",
               "translation": "Il vestito è molto elegante."
             }
-          ]
+          ],
+          "comparative": "eleganter",
+          "superlative": "am elegantesten"
         },
         {
           "kind": "word",
@@ -216,7 +224,9 @@
               "text": "Der Hut ist altmodisch.",
               "translation": "Il cappello è fuori moda."
             }
-          ]
+          ],
+          "comparative": "altmodischer",
+          "superlative": "am altmodischsten"
         }
       ],
       "exercises": [
@@ -416,7 +426,17 @@
           ],
           "id": "die-rote-jacke-r-hut",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Sehr",
+              "elegant",
+              "ist",
+              "der",
+              "graue",
+              "Hut"
+            ]
+          ]
         },
         {
           "type": "listening",
@@ -633,7 +653,9 @@
               "text": "Ist das Gold echt?",
               "translation": "L'oro è vero?"
             }
-          ]
+          ],
+          "comparative": "echter",
+          "superlative": "am echtesten"
         }
       ],
       "exercises": [
@@ -714,14 +736,14 @@
           "type": "fill",
           "items": [
             "echt",
-            "kette"
+            "ueberraschung"
           ],
-          "explanation": "«die Kette» è femminile: dopo «eine» l'aggettivo prende «-e».",
-          "prompt": "Das ist eine ___ Kette. (echt)",
+          "explanation": "«die Überraschung» è femminile: dopo «eine» l'aggettivo prende «-e». Una vera sorpresa!",
+          "prompt": "Das ist eine ___ Überraschung! (echt)",
           "answers": [
             "echte"
           ],
-          "full": "Das ist eine echte Kette.",
+          "full": "Das ist eine echte Überraschung!",
           "id": "ein-neuer-mantel-f-echt",
           "skill": "writing",
           "activity": "writing"
@@ -783,7 +805,8 @@
           "explanation": "«aus Silber» = d'argento. Il materiale non vuole l'articolo.",
           "prompt": "La collana è d'argento.",
           "answers": [
-            "Die Kette ist aus Silber."
+            "Die Kette ist aus Silber.",
+            "Die Halskette ist aus Silber."
           ],
           "full": "Die Kette ist aus Silber.",
           "id": "ein-neuer-mantel-t-silber",
@@ -798,7 +821,8 @@
           "explanation": "«Schmuck» ha solo il singolare e vuol dire gioielli in generale. Non vuole l'articolo.",
           "prompt": "Lei porta volentieri gioielli.",
           "answers": [
-            "Sie trägt gern Schmuck."
+            "Sie trägt gern Schmuck.",
+            "Sie trägt gerne Schmuck."
           ],
           "full": "Sie trägt gern Schmuck.",
           "id": "ein-neuer-mantel-t-schmuck",
@@ -843,15 +867,15 @@
         {
           "type": "reorder",
           "items": [
-            "echt",
+            "schoen",
             "ring",
             "gold"
           ],
-          "explanation": "«der Ring» è maschile: dopo «ein» l'aggettivo prende «-er»: «ein echter Ring». «aus Gold» = d'oro.",
-          "prompt": "Questo è un anello d'oro vero.",
+          "explanation": "«der Ring» è maschile: dopo «ein» l'aggettivo prende «-er»: «ein schöner Ring». «aus Gold» = d'oro.",
+          "prompt": "Questo è un bell'anello d'oro.",
           "words": [
             "Gold",
-            "echter",
+            "schöner",
             "ist",
             "Das",
             "aus",
@@ -862,7 +886,7 @@
             "Das",
             "ist",
             "ein",
-            "echter",
+            "schöner",
             "Ring",
             "aus",
             "Gold"
@@ -1021,7 +1045,7 @@
           "pos": "verb",
           "id": "aussuchen",
           "term": "aussuchen",
-          "meaning": "scegliere, cercare con cura",
+          "meaning": "scegliere (tra più cose)",
           "level": "A2",
           "separable": true,
           "auxiliary": "hat",
@@ -1203,7 +1227,8 @@
           "explanation": "«zurückgeben» è separabile, ma con «kann» resta intero e va in fondo. «der Pullover» è maschile e oggetto: «den Pullover».",
           "prompt": "Posso restituire il maglione?",
           "answers": [
-            "Kann ich den Pullover zurückgeben?"
+            "Kann ich den Pullover zurückgeben?",
+            "Darf ich den Pullover zurückgeben?"
           ],
           "full": "Kann ich den Pullover zurückgeben?",
           "id": "ich-suche-einen-warmen-pullover-t-zurueckgeben",
@@ -1220,7 +1245,9 @@
           "explanation": "«aussuchen» è separabile: «sucht ... aus», con «aus» in fondo. «die Kundin» è femminile.",
           "prompt": "La cliente sceglie una giacca.",
           "answers": [
-            "Die Kundin sucht eine Jacke aus."
+            "Die Kundin sucht eine Jacke aus.",
+            "Die Kundin sucht sich eine Jacke aus.",
+            "Die Kundin wählt eine Jacke."
           ],
           "full": "Die Kundin sucht eine Jacke aus.",
           "id": "ich-suche-einen-warmen-pullover-t-aussuchen",
@@ -1313,7 +1340,7 @@
           "items": [
             "abteilung"
           ],
-          "explanation": "È «die Abteilung», femminile: le parole in «-ung» sono sempre femminili. Il plurale è «die Abteilungen».",
+          "explanation": "È «die Abteilung», femminile: le parole formate con «-ung» sono sempre femminili. Il plurale è «die Abteilungen».",
           "noun": "Abteilung",
           "answer": "feminine",
           "id": "ich-suche-einen-warmen-pullover-g-abteilung",
@@ -1423,7 +1450,9 @@
               "text": "Meine Schwester ist blond.",
               "translation": "Mia sorella è bionda."
             }
-          ]
+          ],
+          "comparative": "blonder",
+          "superlative": "am blondesten"
         },
         {
           "kind": "word",
@@ -1437,14 +1466,16 @@
               "text": "Ihre Haare sind glatt.",
               "translation": "I suoi capelli sono lisci."
             }
-          ]
+          ],
+          "comparative": "glatter",
+          "superlative": "am glattesten"
         },
         {
           "kind": "word",
           "pos": "verb",
           "id": "aussehen",
           "term": "aussehen",
-          "meaning": "avere l'aspetto, sembrare",
+          "meaning": "avere un aspetto, sembrare",
           "level": "A2",
           "separable": true,
           "auxiliary": "hat",
@@ -1495,7 +1526,9 @@
               "text": "Mein Bruder ist schüchtern.",
               "translation": "Mio fratello è timido."
             }
-          ]
+          ],
+          "comparative": "schüchterner",
+          "superlative": "am schüchternsten"
         },
         {
           "kind": "word",
@@ -1596,11 +1629,11 @@
             "lang"
           ],
           "explanation": "Senza articolo, al dativo plurale l'aggettivo prende «-en»: «mit langen Haaren».",
-          "prompt": "Ich kenne ein Mädchen mit ___ Haaren. (lang)",
+          "prompt": "Das ist ein Mädchen mit ___ Haaren. (lang)",
           "answers": [
             "langen"
           ],
-          "full": "Ich kenne ein Mädchen mit langen Haaren.",
+          "full": "Das ist ein Mädchen mit langen Haaren.",
           "id": "mit-langen-haaren-f-haaren",
           "skill": "writing",
           "activity": "writing"
@@ -1648,7 +1681,9 @@
           "explanation": "«das Mädchen» è neutro. Dopo «mit den» l'aggettivo prende «-en» e il nome prende «-n»: «den blonden Haaren». Dopo «ist» «schüchtern» non cambia.",
           "prompt": "La ragazza con i capelli biondi è timida.",
           "answers": [
-            "Das Mädchen mit den blonden Haaren ist schüchtern."
+            "Das Mädchen mit den blonden Haaren ist schüchtern.",
+            "Das Mädchen mit blonden Haaren ist schüchtern.",
+            "Das Mädchen mit dem blonden Haar ist schüchtern."
           ],
           "full": "Das Mädchen mit den blonden Haaren ist schüchtern.",
           "id": "mit-langen-haaren-t-maedchen",
@@ -1695,7 +1730,16 @@
           ],
           "id": "mit-langen-haaren-r-gesicht",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Ein",
+              "freundliches",
+              "Gesicht",
+              "hat",
+              "sie"
+            ]
+          ]
         },
         {
           "type": "reorder",
@@ -1729,7 +1773,20 @@
           ],
           "id": "mit-langen-haaren-r-mund",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Sehr",
+              "schüchtern",
+              "ist",
+              "der",
+              "Mann",
+              "mit",
+              "dem",
+              "kleinen",
+              "Mund"
+            ]
+          ]
         },
         {
           "type": "listening",
@@ -1770,7 +1827,7 @@
       "title": "Cose belle, cose usate",
       "canDo": "So parlare di oggetti e materiali senza articolo.",
       "topic": "public",
-      "grammar": "Quando davanti al nome non c'è nessun articolo, l'aggettivo mostra da solo il genere e prende le desinenze dell'articolo: maschile «-er» («guter Kaffee» come soggetto), femminile «-e» («frische Milch»), neutro «-es» («frisches Brot»), plurale «-e» («schöne Sachen»). Unica differenza: il maschile all'accusativo ha «-en»: «Ich trinke gern heißen Tee». È così che si parla di cose in generale e di materiali: «gebrauchte Sachen», «Mäntel aus Wolle».",
+      "grammar": "Quando davanti al nome non c'è nessun articolo, l'aggettivo mostra da solo il genere e prende le desinenze dell'articolo: maschile «-er» («guter Kaffee» come soggetto), femminile «-e» («frische Milch»), neutro «-es» («frisches Brot»), plurale «-e» («schöne Sachen»). Il maschile cambia all'accusativo, come «der» → «den»: l'aggettivo prende «-en», «Ich trinke gern heißen Tee». È così che si parla di cose in generale e di materiali: «gebrauchte Sachen», «echtes Leder».",
       "grammarTag": "adjective-endings-no-article",
       "intro": {
         "text": "Senza articolo l'aggettivo ha le desinenze dell'articolo: -er / -e / -es, plurale -e. Maschile accusativo: -en.",
@@ -1962,7 +2019,9 @@
               "text": "Das ist ein persönliches Geschenk.",
               "translation": "È un regalo personale."
             }
-          ]
+          ],
+          "comparative": "persönlicher",
+          "superlative": "am persönlichsten"
         },
         {
           "kind": "word",
@@ -2093,7 +2152,8 @@
           "explanation": "«der Gutschein» è maschile e oggetto: «einen Gutschein». «das Restaurant» è neutro.",
           "prompt": "Ho un buono per il ristorante.",
           "answers": [
-            "Ich habe einen Gutschein für das Restaurant."
+            "Ich habe einen Gutschein für das Restaurant.",
+            "Ich habe einen Gutschein fürs Restaurant."
           ],
           "full": "Ich habe einen Gutschein für das Restaurant.",
           "id": "schoene-sachen-t-gutschein",
@@ -2103,14 +2163,17 @@
         {
           "type": "translate",
           "items": [
-            "marke"
+            "marke",
+            "waehlen"
           ],
-          "explanation": "«die Marke» è femminile, quindi «welche Marke». «das» sta per la cosa di cui si parla.",
-          "prompt": "Che marca è?",
+          "explanation": "«die Marke» è femminile: «welche Marke», uguale al nominativo e all'accusativo. «wählen» è regolare; va bene anche «aussuchen», separabile.",
+          "prompt": "Che marca scegli?",
           "answers": [
-            "Welche Marke ist das?"
+            "Welche Marke wählst du?",
+            "Welche Marke suchst du aus?",
+            "Welche Marke suchst du dir aus?"
           ],
-          "full": "Welche Marke ist das?",
+          "full": "Welche Marke wählst du?",
           "id": "schoene-sachen-t-marke",
           "skill": "writing",
           "activity": "writing"
@@ -2125,7 +2188,8 @@
           "explanation": "Plurale senza articolo e accusativo: l'aggettivo prende «-e»: «gebrauchte Sachen».",
           "prompt": "Cerco cose usate.",
           "answers": [
-            "Ich suche gebrauchte Sachen."
+            "Ich suche gebrauchte Sachen.",
+            "Ich suche gebrauchte Dinge."
           ],
           "full": "Ich suche gebrauchte Sachen.",
           "id": "schoene-sachen-t-gebraucht",
@@ -2155,7 +2219,16 @@
           ],
           "id": "schoene-sachen-r-stil",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Mein",
+              "Stil",
+              "ist",
+              "das",
+              "nicht"
+            ]
+          ]
         },
         {
           "type": "gender",
@@ -2226,7 +2299,7 @@
             "qualitaet"
           ],
           "explanation": "Gli annunci usano molti aggettivi senza articolo: «gebrauchte Sachen», «Schwarze Stiefel», «ein warmer Mantel» (con «ein»). «Gutscheine nehme ich nicht»: l'oggetto sta all'inizio per metterlo in evidenza.",
-          "passage": "Ich ziehe um und verkaufe gebrauchte Sachen. Ein warmer Mantel aus Wolle kostet 40 Euro. Schwarze Stiefel aus Leder kosten 25 Euro, sie sind elegant. Das Leder ist echt. Eine Kette aus Silber kostet 15 Euro. Ich habe auch verschiedene Mützen und ein weiches Hemd. Alles ist günstig, und die Qualität ist gut. Du kannst persönlich kommen und selbst wählen. Gutscheine nehme ich nicht.",
+          "passage": "Ich ziehe um und verkaufe gebrauchte Sachen. Ein warmer Mantel aus Wolle kostet 40 Euro. Schwarze Stiefel aus Leder kosten 25 Euro, sie sind elegant. Das Leder ist echt. Eine Kette aus Silber kostet 15 Euro. Ich habe auch verschiedene Mützen und ein weiches Hemd. Alles ist günstig, und die Qualität ist gut. Du kannst persönlich vorbeikommen und selbst wählen. Gutscheine nehme ich nicht.",
           "questions": [
             {
               "prompt": "Perché la persona vende le sue cose?",
