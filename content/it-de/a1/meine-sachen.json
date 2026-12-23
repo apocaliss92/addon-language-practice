@@ -343,17 +343,18 @@
           "items": [
             "was",
             "das",
-            "sein"
+            "sein",
+            "herr"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Was ist das?» chiede il nome di un oggetto. «Was» è che cosa e «das» è questo.",
+          "explanation": "«Was ist das?» chiede il nome di un oggetto. «Was» è che cosa e «das» è questo; «Herr Keller» è la persona a cui lo chiedi.",
           "type": "listening",
-          "spoken": "Was ist das?",
+          "spoken": "Was ist das, Herr Keller?",
           "options": [
-            "Dov'è?",
-            "Che cos'è?",
-            "Chi è?"
+            "Dov'è, signor Keller?",
+            "Che cos'è, signor Keller?",
+            "Chi è, signor Keller?"
           ],
           "answer": 1
         },
@@ -403,17 +404,18 @@
           "id": "was-ist-das-fill-lampe",
           "items": [
             "lampe",
-            "das"
+            "das",
+            "frau"
           ],
           "skill": "writing",
           "activity": "writing",
           "explanation": "«Lampe» è femminile e vuole «die». Con «der» o «das» la frase sarebbe sbagliata.",
           "type": "fill",
-          "prompt": "Das ist ___ Lampe. (la)",
+          "prompt": "Frau Keller, das ist ___ Lampe. (la)",
           "answers": [
             "die"
           ],
-          "full": "Das ist die Lampe.",
+          "full": "Frau Keller, das ist die Lampe.",
           "others": [
             "der",
             "das"
@@ -860,6 +862,7 @@
         {
           "id": "ein-stift-eine-tasche-hear-pen",
           "items": [
+            "was",
             "ein",
             "stift"
           ],
@@ -867,11 +870,11 @@
           "activity": "listening",
           "explanation": "«Stift» è la penna o la matita. È maschile: «ein Stift», con «ein» e non «eine».",
           "type": "listening",
-          "spoken": "Das ist ein Stift.",
+          "spoken": "Was ist das? Das ist ein Stift.",
           "options": [
-            "È un quaderno.",
-            "È un orologio.",
-            "È una penna."
+            "Che cos'è? È un quaderno.",
+            "Che cos'è? È un orologio.",
+            "Che cos'è? È una penna."
           ],
           "answer": 2
         },
@@ -921,17 +924,17 @@
           "id": "ein-stift-eine-tasche-fill-handy",
           "items": [
             "ein",
-            "handy"
+            "buch"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«Handy» è neutro e prende «ein». Con una parola neutra e una maschile si usa lo stesso «ein».",
+          "explanation": "«Buch» è neutro e prende «ein». Con una parola neutra e una maschile si usa lo stesso «ein».",
           "type": "fill",
-          "prompt": "Das ist ___ Handy. (un)",
+          "prompt": "Das ist ___ Buch. (un)",
           "answers": [
             "ein"
           ],
-          "full": "Das ist ein Handy.",
+          "full": "Das ist ein Buch.",
           "others": [
             "eine"
           ]
@@ -1019,16 +1022,16 @@
           "id": "ein-stift-eine-tasche-dict-ask",
           "items": [
             "wie-heisst-das-auf-deutsch",
-            "schluessel",
+            "tisch",
             "ein"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "La domanda «Wie heißt das auf Deutsch?» serve per chiedere una parola. La risposta ha «ein Schlüssel», maschile.",
+          "explanation": "La domanda «Wie heißt das auf Deutsch?» serve per chiedere una parola. La risposta ha «ein Tisch», maschile.",
           "type": "dictation",
-          "spoken": "Wie heißt das auf Deutsch? Das ist ein Schlüssel.",
+          "spoken": "Wie heißt das auf Deutsch? Das ist ein Tisch.",
           "answers": [
-            "Wie heißt das auf Deutsch? Das ist ein Schlüssel"
+            "Wie heißt das auf Deutsch? Das ist ein Tisch"
           ]
         }
       ]
@@ -1299,7 +1302,7 @@
           "options": [
             "Ich bin eine Frage.",
             "Ich habe eine Frage.",
-            "Ich habe ein Frage."
+            "Ich habe eine Fragen."
           ],
           "answer": 1
         },
@@ -1333,7 +1336,7 @@
           "type": "listening",
           "spoken": "Heute habe ich Glück.",
           "options": [
-            "Oggi ho fame.",
+            "Oggi ho molta fame.",
             "Oggi ho tempo.",
             "Oggi ho fortuna."
           ],
@@ -1840,17 +1843,17 @@
           "id": "nicht-und-kein-fill-nicht",
           "items": [
             "nicht",
-            "gut"
+            "alt"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Per negare un aggettivo si usa «nicht»: «nicht gut». «kein» si usa solo davanti a un nome.",
+          "explanation": "Per negare un aggettivo si usa «nicht»: «nicht alt». «kein» si usa solo davanti a un nome.",
           "type": "fill",
-          "prompt": "Das ist ___ gut. (non)",
+          "prompt": "Der Rucksack ist ___ alt. (non)",
           "answers": [
             "nicht"
           ],
-          "full": "Das ist nicht gut.",
+          "full": "Der Rucksack ist nicht alt.",
           "others": [
             "kein"
           ]
@@ -2323,19 +2326,17 @@
         {
           "id": "zwei-hunde-tr-dogs",
           "items": [
-            "hund",
-            "haben",
-            "zwei"
+            "stuhl"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Dopo il numero si usa il plurale: «zwei Hunde», senza articolo. «haben» è il verbo giusto.",
+          "explanation": "Il plurale di «der Stuhl» è «die Stühle», con la «ü».",
           "type": "translate",
-          "prompt": "Ho due cani.",
+          "prompt": "Ho due sedie.",
           "answers": [
-            "Ich habe zwei Hunde"
+            "Ich habe zwei Stühle"
           ],
-          "full": "Ich habe zwei Hunde."
+          "full": "Ich habe zwei Stühle."
         },
         {
           "id": "zwei-hunde-tr-child-balls",
@@ -2386,16 +2387,17 @@
           "id": "zwei-hunde-dict-photos",
           "items": [
             "foto",
-            "viele",
-            "haben"
+            "tasche",
+            "tisch",
+            "kein"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Il plurale di «Foto» è «Fotos», con «-s». Lo fanno molte parole di origine straniera, come «Handy».",
+          "explanation": "I plurali sono «Fotos», «Taschen» e «Tische». Davanti a un plurale la negazione è «keine».",
           "type": "dictation",
-          "spoken": "Ich habe viele Fotos.",
+          "spoken": "Ich habe zwei Fotos und zwei Taschen, aber keine Tische.",
           "answers": [
-            "Ich habe viele Fotos"
+            "Ich habe zwei Fotos und zwei Taschen, aber keine Tische"
           ]
         },
         {

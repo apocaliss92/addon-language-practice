@@ -441,17 +441,18 @@
         {
           "id": "meine-wohnung-dict-schlafzimmer",
           "items": [
-            "wohnung",
+            "es-gibt",
             "schlafzimmer",
             "kueche"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«das Schlafzimmer» è neutro (ein), «die Küche» è femminile (eine). I nomi hanno sempre la maiuscola.",
+          "explanation": "«es gibt» introduce ciò che c'è. «das Schlafzimmer» è neutro (ein), «die Küche» è femminile (eine). I nomi hanno sempre la maiuscola.",
           "type": "dictation",
-          "spoken": "Die Wohnung hat ein Schlafzimmer und eine Küche.",
+          "spoken": "Das Haus ist groß. Es gibt ein Schlafzimmer und eine Küche.",
           "answers": [
-            "Die Wohnung hat ein Schlafzimmer und eine Küche"
+            "Das Haus ist groß. Es gibt ein Schlafzimmer und eine Küche",
+            "Das Haus ist gross. Es gibt ein Schlafzimmer und eine Küche"
           ]
         },
         {
@@ -1921,15 +1922,16 @@
         {
           "id": "der-schreibtisch-dict-kleiderschrank",
           "items": [
-            "kleiderschrank"
+            "kleiderschrank",
+            "kinderzimmer"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Una parola sola, scritta senza spazi: «Kleiderschrank». «groß» ha la «ß»; si accetta anche «gross».",
+          "explanation": "«Kleiderschrank» è una parola sola, scritta senza spazi; «Schrank» da solo è l'armadio. «groß» ha la «ß»; si accetta anche «gross».",
           "type": "dictation",
-          "spoken": "Der Kleiderschrank ist sehr groß.",
+          "spoken": "Der Kleiderschrank ist sehr groß, der Schrank im Kinderzimmer ist klein.",
           "answers": [
-            "Der Kleiderschrank ist sehr groß"
+            "Der Kleiderschrank ist sehr groß, der Schrank im Kinderzimmer ist klein"
           ]
         },
         {
@@ -2352,17 +2354,16 @@
         {
           "id": "ich-finde-ihn-schoen-dict-moebel",
           "items": [
-            "moebel",
-            "modern",
+            "ihn",
             "finden"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«die Möbel» è un plurale, scritto con «ö». Dopo «finden» l'aggettivo non cambia: «modern».",
+          "explanation": "«den Teppich» è maschile, e il pronome che lo riprende è «ihn». Dopo «finden» l'aggettivo non cambia: «schön».",
           "type": "dictation",
-          "spoken": "Wir finden die Möbel modern.",
+          "spoken": "Ich möchte den Teppich kaufen, ich finde ihn schön.",
           "answers": [
-            "Wir finden die Möbel modern"
+            "Ich möchte den Teppich kaufen, ich finde ihn schön"
           ]
         },
         {

@@ -432,13 +432,13 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Wasser» è l'acqua e si dice senza articolo. «brauchen» significa avere bisogno.",
+          "explanation": "«Durst haben» significa avere sete. «Wasser» è l'acqua e si dice senza articolo.",
           "type": "listening",
-          "spoken": "Ich brauche Wasser.",
+          "spoken": "Ich habe Durst. Ich brauche Wasser.",
           "options": [
-            "Ho bisogno di latte.",
-            "Ho bisogno di caffè.",
-            "Ho bisogno di acqua."
+            "Ho sete. Ho bisogno di latte.",
+            "Ho fame. Ho bisogno di acqua.",
+            "Ho sete. Ho bisogno di acqua."
           ],
           "answer": 2
         },
@@ -969,16 +969,15 @@
         {
           "id": "was-isst-du-dict-spricht-liest",
           "items": [
-            "sprechen",
-            "lesen"
+            "essen"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«spricht» e «liest» sono forme di «er»: la «e» cambia in «i» e in «ie».",
+          "explanation": "«Hunger haben» significa avere fame. Dopo «isst» l'oggetto maschile «Apfel» prende «einen».",
           "type": "dictation",
-          "spoken": "Er spricht Deutsch und liest viele Bücher.",
+          "spoken": "Du hast Hunger. Du isst einen Apfel und Käse.",
           "answers": [
-            "Er spricht Deutsch und liest viele Bücher"
+            "Du hast Hunger. Du isst einen Apfel und Käse"
           ]
         },
         {
@@ -1003,8 +1002,8 @@
           "activity": "speaking",
           "explanation": "In «liest» la vocale è lunga («ie» si legge come una «i» tirata); in «isst» è breve e secca. Una vocale lunga o breve può cambiare la parola.",
           "type": "pronunciation",
-          "phrase": "Er liest und sie isst.",
-          "meaning": "Lui legge e lei mangia."
+          "phrase": "Er liest ein Buch und sie isst.",
+          "meaning": "Lui legge un libro e lei mangia."
         }
       ]
     },
@@ -1919,17 +1918,17 @@
         {
           "id": "ein-kilo-aepfel-dict-dose",
           "items": [
-            "dose",
-            "kosten",
-            "euro"
+            "moechten",
+            "flasche",
+            "wasser"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Dopo «drei» «Euro» non cambia. «Dose» è femminile.",
+          "explanation": "«ich möchte» è un modo gentile per chiedere. «Flasche» è femminile: «eine Flasche».",
           "type": "dictation",
-          "spoken": "Die Dose kostet drei Euro.",
+          "spoken": "Ich möchte eine Flasche Wasser, bitte.",
           "answers": [
-            "Die Dose kostet drei Euro"
+            "Ich möchte eine Flasche Wasser, bitte"
           ]
         },
         {
@@ -2322,31 +2321,31 @@
           "activity": "writing",
           "explanation": "«gern» sta dopo il verbo. Si dice «Nudeln» per la pasta; qui senza articolo.",
           "type": "translate",
-          "prompt": "Mi piace cucinare la pasta.",
+          "prompt": "Mi piace cucinare verdura e pasta.",
           "answers": [
-            "Ich koche gern Nudeln",
-            "Ich koche gerne Nudeln"
+            "Ich koche gern Gemüse und Nudeln",
+            "Ich koche gerne Gemüse und Nudeln"
           ],
-          "full": "Ich koche gern Nudeln."
+          "full": "Ich koche gern Gemüse und Nudeln."
         },
         {
           "id": "ich-esse-gern-suppe-suppe-lecker",
           "items": [
-            "suppe",
-            "lecker"
+            "lecker",
+            "schmecken"
           ],
           "skill": "writing",
           "activity": "writing",
           "explanation": "Qui vanno bene tutte queste frasi. «schmecken» dice che il piatto ha un buon sapore; «ist lecker» o «ist gut» lo dice direttamente.",
           "type": "translate",
-          "prompt": "La zuppa è buona.",
+          "prompt": "La carne è buona.",
           "answers": [
-            "Die Suppe ist lecker",
-            "Die Suppe schmeckt lecker",
-            "Die Suppe schmeckt gut",
-            "Die Suppe ist gut"
+            "Das Fleisch ist lecker",
+            "Das Fleisch schmeckt lecker",
+            "Das Fleisch schmeckt gut",
+            "Das Fleisch ist gut"
           ],
-          "full": "Die Suppe ist lecker."
+          "full": "Das Fleisch ist lecker."
         },
         {
           "id": "ich-esse-gern-suppe-pizza-lieber",
@@ -2420,11 +2419,11 @@
           "activity": "listening",
           "explanation": "«Abendessen» è la cena, «Mittagessen» è il pranzo e «Frühstück» è la colazione.",
           "type": "listening",
-          "spoken": "Das Abendessen schmeckt heute sehr gut.",
+          "spoken": "Das Abendessen schmeckt heute auch sehr gut.",
           "options": [
-            "La cena oggi è molto buona.",
-            "Il pranzo oggi è molto buono.",
-            "La colazione oggi è molto buona."
+            "Anche la cena oggi è molto buona.",
+            "Anche il pranzo oggi è molto buono.",
+            "Anche la colazione oggi è molto buona."
           ],
           "answer": 0
         },
@@ -2438,9 +2437,9 @@
           "activity": "listening",
           "explanation": "«Frühstück» è la colazione ed è neutro: «das Frühstück».",
           "type": "dictation",
-          "spoken": "Das Frühstück ist sehr lecker.",
+          "spoken": "Ich lese gern, und das Frühstück ist lecker.",
           "answers": [
-            "Das Frühstück ist sehr lecker"
+            "Ich lese gern, und das Frühstück ist lecker"
           ]
         },
         {

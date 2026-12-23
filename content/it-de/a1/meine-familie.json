@@ -1262,17 +1262,18 @@
           "items": [
             "lustig",
             "sehr",
-            "bruder"
+            "bruder",
+            "klein"
           ],
           "skill": "listening",
           "activity": "listening",
           "explanation": "«lustig» è divertente. «ruhig» è tranquillo e «jung» è giovane.",
           "type": "listening",
-          "spoken": "Mein Bruder ist sehr lustig.",
+          "spoken": "Mein Bruder ist klein, aber sehr lustig.",
           "options": [
-            "Mio fratello è molto tranquillo.",
-            "Mio fratello è molto giovane.",
-            "Mio fratello è molto divertente."
+            "Mio fratello è piccolo, ma molto tranquillo.",
+            "Mio fratello è piccolo, ma molto giovane.",
+            "Mio fratello è piccolo, ma molto divertente."
           ],
           "answer": 2
         },
@@ -1336,17 +1337,18 @@
         {
           "id": "wie-ist-sie-dick-buch",
           "items": [
-            "dick"
+            "dick",
+            "gross"
           ],
           "skill": "writing",
           "activity": "writing",
           "explanation": "Per un libro «dick» significa spesso. Detto di una persona suona poco gentile, quindi qui lo usiamo solo per le cose.",
           "type": "fill",
-          "prompt": "Das Buch ist ___. (spesso)",
+          "prompt": "Das Buch ist groß und ___. (spesso)",
           "answers": [
             "dick"
           ],
-          "full": "Das Buch ist dick.",
+          "full": "Das Buch ist groß und dick.",
           "others": [
             "dicke"
           ]
@@ -1415,15 +1417,17 @@
           "id": "wie-ist-sie-dict-jung-lustig",
           "items": [
             "jung",
-            "lustig"
+            "lustig",
+            "alt",
+            "onkel"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Dopo «sind» gli aggettivi non cambiano anche se «Kinder» è plurale.",
+          "explanation": "Dopo «ist» gli aggettivi non cambiano. «nicht» nega «alt».",
           "type": "dictation",
-          "spoken": "Die Kinder sind jung und lustig.",
+          "spoken": "Der Onkel ist nicht alt, er ist jung und lustig.",
           "answers": [
-            "Die Kinder sind jung und lustig"
+            "Der Onkel ist nicht alt, er ist jung und lustig"
           ]
         },
         {
@@ -1737,18 +1741,17 @@
         {
           "id": "annas-bruder-bruder-ledig",
           "items": [
-            "ledig",
-            "bruder"
+            "ledig"
           ],
           "skill": "writing",
           "activity": "writing",
           "explanation": "«ledig» è celibe o nubile, cioè non sposato. «verheiratet» è sposato.",
           "type": "fill",
-          "prompt": "Annas Bruder ist ___. (celibe)",
+          "prompt": "Annas Freund ist ___. (celibe)",
           "answers": [
             "ledig"
           ],
-          "full": "Annas Bruder ist ledig.",
+          "full": "Annas Freund ist ledig.",
           "others": [
             "verheiratet"
           ]
@@ -1835,18 +1838,17 @@
           "id": "annas-bruder-hear-baby",
           "items": [
             "nachbar",
-            "baby",
-            "haben"
+            "baby"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Baby» è il neonato. «Pauls Nachbar» è il vicino di Paul.",
+          "explanation": "«Frau» qui è la moglie: «seine Frau» è sua moglie. «Baby» è il neonato.",
           "type": "listening",
-          "spoken": "Pauls Nachbar hat ein Baby.",
+          "spoken": "Pauls Nachbar und seine Frau haben ein Baby.",
           "options": [
-            "Il vicino di Paul ha un neonato.",
-            "Il vicino di Paul ha un cane.",
-            "Il vicino di Paul ha due figli."
+            "Il vicino di Paul e sua moglie hanno un neonato.",
+            "Il vicino di Paul e sua moglie hanno un cane.",
+            "Il vicino di Paul e sua moglie hanno due figli."
           ],
           "answer": 0
         },
@@ -1871,9 +1873,9 @@
           "activity": "listening",
           "explanation": "«Mensch» è la persona e il plurale è «Menschen».",
           "type": "dictation",
-          "spoken": "Die Menschen hier sind sehr freundlich.",
+          "spoken": "Der Mann hat eine Tochter. Die Menschen hier sind sehr freundlich.",
           "answers": [
-            "Die Menschen hier sind sehr freundlich"
+            "Der Mann hat eine Tochter. Die Menschen hier sind sehr freundlich"
           ]
         }
       ]
@@ -2299,16 +2301,16 @@
         {
           "id": "unsere-tiere-dict-kuh",
           "items": [
-            "kuh",
-            "unser"
+            "suess",
+            "name"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Kuh» è femminile, quindi «unsere». Il plurale è «Kühe».",
+          "explanation": "«Name» è maschile: «der Name». «süß» è carino.",
           "type": "dictation",
-          "spoken": "Unsere Kuh ist nicht klein.",
+          "spoken": "Der Name von Annas Katze ist süß.",
           "answers": [
-            "Unsere Kuh ist nicht klein"
+            "Der Name von Annas Katze ist süß"
           ]
         },
         {

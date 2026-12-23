@@ -436,15 +436,15 @@
           "id": "ich-kann-schwimmen-dict-gitarre",
           "items": [
             "koennen",
-            "gitarre"
+            "schwimmen"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«kann» e «spielen» fanno da cornice alla frase: il verbo coniugato è secondo, l'infinito in fondo.",
+          "explanation": "«kann» è secondo e l'infinito («kochen», «schwimmen») chiude la frase.",
           "type": "dictation",
-          "spoken": "Ich kann ein bisschen Gitarre spielen.",
+          "spoken": "Anna kann sehr gut kochen, aber sie kann nicht schwimmen.",
           "answers": [
-            "Ich kann ein bisschen Gitarre spielen"
+            "Anna kann sehr gut kochen, aber sie kann nicht schwimmen"
           ]
         },
         {
@@ -942,16 +942,16 @@
         {
           "id": "ins-kino-dict-film",
           "items": [
-            "wollen",
+            "kino",
             "film"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«will» è secondo e «sehen» chiude la frase. «heute Abend» è stasera.",
+          "explanation": "«gern» dice che ti piace farlo. «ins Kino gehen» è andare al cinema; «heute Abend» è stasera.",
           "type": "dictation",
-          "spoken": "Ich will heute Abend einen Film sehen.",
+          "spoken": "Ich gehe heute Abend gern ins Kino und sehe einen Film.",
           "answers": [
-            "Ich will heute Abend einen Film sehen"
+            "Ich gehe heute Abend gern ins Kino und sehe einen Film"
           ]
         }
       ]
@@ -1433,15 +1433,17 @@
           "id": "ich-muss-lernen-dict-fertig",
           "items": [
             "fertig",
+            "zimmer",
+            "muessen",
             "schnell"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«schnell fertig» vuol dire che ha finito in fretta.",
+          "explanation": "«schnell» vuol dire in fretta. «aufräumen» vuol dire riordinare e sta in fondo, dopo «muss». «fertig» vuol dire finito.",
           "type": "dictation",
-          "spoken": "Anna ist schnell fertig.",
+          "spoken": "Ich muss das Zimmer schnell aufräumen, dann bin ich fertig.",
           "answers": [
-            "Anna ist schnell fertig"
+            "Ich muss das Zimmer schnell aufräumen, dann bin ich fertig"
           ]
         }
       ]
@@ -1742,17 +1744,17 @@
           "id": "darf-ich-darfst",
           "items": [
             "duerfen",
-            "warten"
+            "oeffnen"
           ],
           "skill": "writing",
           "activity": "writing",
           "explanation": "Con «du» «dürfen» fa «darfst». «nicht» sta prima dell'infinito.",
           "type": "fill",
-          "prompt": "Du ___ hier nicht warten. (non è permesso)",
+          "prompt": "Du ___ die Tür nicht öffnen. (non è permesso)",
           "answers": [
             "darfst"
           ],
-          "full": "Du darfst hier nicht warten."
+          "full": "Du darfst die Tür nicht öffnen."
         },
         {
           "id": "darf-ich-verboten",
@@ -1904,9 +1906,9 @@
           "activity": "listening",
           "explanation": "«leise» è piano, silenzioso. «müssen» è secondo e «sein» chiude la frase.",
           "type": "dictation",
-          "spoken": "Wir müssen hier leise sein.",
+          "spoken": "Das Museum ist interessant, aber wir müssen hier leise sein.",
           "answers": [
-            "Wir müssen hier leise sein"
+            "Das Museum ist interessant, aber wir müssen hier leise sein"
           ]
         },
         {
@@ -2220,13 +2222,17 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«mitkommen» è venire insieme a qualcuno: il prefisso «mit» va in fondo alla frase.",
+          "explanation": "«oder» vuol dire «o»: offre due possibilità. «denn» dà una ragione e «aber» vuol dire «ma».",
           "type": "fill",
-          "prompt": "Ich komme gern ___. (vengo volentieri con voi)",
+          "prompt": "Kommst du am Samstag ___ am Sonntag? (o)",
           "answers": [
-            "mit"
+            "oder"
           ],
-          "full": "Ich komme gern mit."
+          "full": "Kommst du am Samstag oder am Sonntag?",
+          "others": [
+            "denn",
+            "aber"
+          ]
         },
         {
           "id": "kommst-du-mit-lust",
@@ -2250,7 +2256,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«die Einladung» è l'invito, «einladen» è invitare.",
+          "explanation": "«die Einladung» è l'invito ed è femminile.",
           "type": "fill",
           "prompt": "Die ___ ist nett. (invito)",
           "answers": [
@@ -2261,21 +2267,21 @@
         {
           "id": "kommst-du-mit-treffe-anna",
           "items": [
-            "treffen"
+            "treffen",
+            "und"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«am Samstag» è sabato. Se la frase comincia con «Am Samstag», il verbo «treffe» è secondo e «ich» viene dopo.",
+          "explanation": "«und» unisce due frasi e non conta come primo posto: dopo «und» viene il soggetto («wir») e poi il verbo («gehen»). «am Samstag» è sabato.",
           "type": "translate",
-          "prompt": "Sabato incontro Anna.",
+          "prompt": "Sabato incontro Anna e poi andiamo al cinema.",
           "answers": [
-            "Am Samstag treffe ich Anna",
-            "Ich treffe am Samstag Anna",
-            "Ich treffe Anna am Samstag",
-            "Am Samstag treffe ich mich mit Anna",
-            "Ich treffe mich am Samstag mit Anna"
+            "Am Samstag treffe ich Anna, und wir gehen ins Kino",
+            "Am Samstag treffe ich Anna und wir gehen ins Kino",
+            "Ich treffe am Samstag Anna, und wir gehen ins Kino",
+            "Ich treffe Anna am Samstag, und wir gehen ins Kino"
           ],
-          "full": "Am Samstag treffe ich Anna."
+          "full": "Am Samstag treffe ich Anna, und wir gehen ins Kino."
         },
         {
           "id": "kommst-du-mit-freunde-einladen",
@@ -2368,16 +2374,17 @@
         {
           "id": "kommst-du-mit-dict-tut-mir-leid",
           "items": [
-            "tut-mir-leid"
+            "aber",
+            "wollen"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Tut mir leid» si scrive separato. Dopo la virgola la frase ha il suo ordine normale.",
+          "explanation": "«aber» unisce due frasi e non conta come primo posto. Qui segue «leider» (purtroppo), quindi il verbo «habe» viene prima di «ich».",
           "type": "dictation",
-          "spoken": "Tut mir leid, ich habe keine Zeit.",
+          "spoken": "Ich will kommen, aber leider habe ich keine Zeit.",
           "answers": [
-            "Tut mir leid, ich habe keine Zeit",
-            "Tut mir leid ich habe keine Zeit"
+            "Ich will kommen, aber leider habe ich keine Zeit",
+            "Ich will kommen aber leider habe ich keine Zeit"
           ]
         },
         {

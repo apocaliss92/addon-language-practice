@@ -276,13 +276,13 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«die Kleidung» è femminile e di solito si usa al singolare, anche se in italiano diciamo «i vestiti».",
+          "explanation": "«die Kleidung» è femminile e di solito si usa al singolare, anche se in italiano diciamo «i vestiti». «der Kleiderschrank» è l'armadio.",
           "type": "choice",
           "prompt": "Quale frase sui vestiti è giusta?",
           "options": [
-            "Die Kleidungen sind neu.",
-            "Das Kleidung ist neu.",
-            "Die Kleidung ist neu."
+            "Die Kleidungen sind im Kleiderschrank.",
+            "Das Kleidung ist im Kleiderschrank.",
+            "Die Kleidung ist im Kleiderschrank."
           ],
           "answer": 2
         },
@@ -298,7 +298,7 @@
           "prompt": "Che cosa vuol dire «Ich ziehe den Mantel an»?",
           "options": [
             "Mi metto il cappotto.",
-            "Compro un cappotto.",
+            "Compro un cappotto nuovo.",
             "Cerco il cappotto."
           ],
           "answer": 0
@@ -448,7 +448,7 @@
           "spoken": "Paul trägt ein Hemd und eine Hose.",
           "options": [
             "Paul porta una giacca e dei pantaloni.",
-            "Paul compra una camicia e una gonna.",
+            "Paul compra una camicia e una gonna nuova.",
             "Paul porta una camicia e dei pantaloni."
           ],
           "answer": 2
@@ -457,15 +457,16 @@
           "id": "was-traegst-du-dict-rock",
           "items": [
             "t-shirt",
-            "rock"
+            "rock",
+            "tragen"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«aber» unisce due frasi: «das T-Shirt» è neutro e «der Rock» è maschile.",
+          "explanation": "«der Rock» è maschile, e per riprenderlo dopo il verbo si usa «ihn». «das T-Shirt» è neutro.",
           "type": "dictation",
-          "spoken": "Das T-Shirt ist neu, aber der Rock ist alt.",
+          "spoken": "Der Rock ist alt, ich trage ihn nicht, aber das T-Shirt ist neu.",
           "answers": [
-            "Das T-Shirt ist neu, aber der Rock ist alt"
+            "Der Rock ist alt, ich trage ihn nicht, aber das T-Shirt ist neu"
           ]
         },
         {
@@ -877,14 +878,14 @@
           "id": "welche-farbe-pron-gruen",
           "items": [
             "gruen",
-            "grau"
+            "welcher"
           ],
           "skill": "speaking",
           "activity": "speaking",
-          "explanation": "Per «ü» di «grün» arrotonda le labbra come per «u» e di' «i». «grau» fa «au» come in «auto».",
+          "explanation": "Per «ü» di «grün» arrotonda le labbra come per «u» e di' «i». «welcher» vuol dire quale e qui è maschile, come «der Pullover».",
           "type": "pronunciation",
-          "phrase": "Das Kleid ist grün und grau.",
-          "meaning": "Il vestito è verde e grigio."
+          "phrase": "Welcher Pullover ist grün?",
+          "meaning": "Quale maglione è verde?"
         },
         {
           "id": "welche-farbe-match-farben",
@@ -1398,11 +1399,11 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«lang» dice la lunghezza di un capo. Per il tempo si usa «lange».",
+          "explanation": "«lang» e «kurz» dicono la lunghezza di un capo; «eng» è stretto. Per il tempo si usa «lange».",
           "type": "dictation",
-          "spoken": "Die Hose ist lang und eng.",
+          "spoken": "Die Hose ist lang und eng, aber die Jacke ist kurz und schön.",
           "answers": [
-            "Die Hose ist lang und eng"
+            "Die Hose ist lang und eng, aber die Jacke ist kurz und schön"
           ]
         }
       ]
@@ -1706,13 +1707,13 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «können» l'infinito va in fondo: «umtauschen».",
+          "explanation": "Con «möchte» l'infinito va in fondo: «umtauschen». «das Hemd» è neutro, quindi «dieses Hemd».",
           "type": "fill",
-          "prompt": "Kann ich das Hemd ___? (cambiare un acquisto)",
+          "prompt": "Ich möchte dieses Hemd ___. (cambiare un acquisto)",
           "answers": [
             "umtauschen"
           ],
-          "full": "Kann ich das Hemd umtauschen?"
+          "full": "Ich möchte dieses Hemd umtauschen."
         },
         {
           "id": "im-geschaeft-kasse",
@@ -1837,16 +1838,17 @@
         {
           "id": "im-geschaeft-dict-karte",
           "items": [
-            "karte",
-            "bar"
+            "angebot",
+            "kosten",
+            "welcher"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Alla cassa si chiede così come si paga. «mit» vuole il dativo, qui «Karte» è femminile senza articolo.",
+          "explanation": "«welcher» chiede quale e prende la forma del nome: «der Pullover» è maschile, quindi «welcher». «kostet» è la forma di «er».",
           "type": "dictation",
-          "spoken": "Bar oder mit Karte?",
+          "spoken": "Welcher Pullover ist im Angebot, und was kostet er?",
           "answers": [
-            "Bar oder mit Karte"
+            "Welcher Pullover ist im Angebot, und was kostet er"
           ]
         },
         {
@@ -2233,14 +2235,14 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Il nome proprio non cambia al dativo. «der Brief» è maschile: «einen Brief». Si dice anche «einen Brief an Anna».",
+          "explanation": "«ihr» (di lei) si declina come «mein»: al dativo maschile fa «ihrem Vater». «der Brief» è maschile: «einen Brief». Si dice anche «einen Brief an ihren Vater».",
           "type": "translate",
-          "prompt": "Paul manda una lettera ad Anna.",
+          "prompt": "Anna manda una lettera a suo padre.",
           "answers": [
-            "Paul schickt Anna einen Brief",
-            "Paul schickt einen Brief an Anna"
+            "Anna schickt ihrem Vater einen Brief",
+            "Anna schickt einen Brief an ihren Vater"
           ],
-          "full": "Paul schickt Anna einen Brief."
+          "full": "Anna schickt ihrem Vater einen Brief."
         },
         {
           "id": "ein-geschenk-bruder",
@@ -2330,11 +2332,11 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Con «zum Geburtstag» in prima posizione il verbo resta secondo. «Schokolade» qui non ha articolo.",
+          "explanation": "Con «zum Geburtstag» in prima posizione il verbo resta secondo. «der Freund» è maschile e al dativo diventa «meinem Freund». «Schokolade» qui non ha articolo.",
           "type": "dictation",
-          "spoken": "Zum Geburtstag schenke ich Anna Schokolade.",
+          "spoken": "Zum Geburtstag schenke ich meinem Freund Schokolade.",
           "answers": [
-            "Zum Geburtstag schenke ich Anna Schokolade"
+            "Zum Geburtstag schenke ich meinem Freund Schokolade"
           ]
         },
         {

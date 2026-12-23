@@ -392,16 +392,14 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«die Füße» è plurale: il verbo fa «tun». «ihm» è a lui.",
+          "explanation": "«die Füße» è plurale: il verbo fa «tun». «ihm» è a lui. «zu Fuß» vuol dire a piedi.",
           "type": "translate",
-          "prompt": "Gli fanno male i piedi.",
+          "prompt": "Gli fanno male i piedi: non va a piedi.",
           "answers": [
-            "Ihm tun die Füße weh",
-            "Die Füße tun ihm weh",
-            "Seine Füße tun weh",
-            "Seine Füße tun ihm weh"
+            "Ihm tun die Füße weh, er geht nicht zu Fuß",
+            "Die Füße tun ihm weh, er geht nicht zu Fuß"
           ],
-          "full": "Ihm tun die Füße weh."
+          "full": "Ihm tun die Füße weh, er geht nicht zu Fuß."
         },
         {
           "id": "mein-kopf-tut-weh-kopf-order",
@@ -446,13 +444,13 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«der Rücken» è la schiena. «sehr» vuol dire molto.",
+          "explanation": "«leider» vuol dire purtroppo. «der Rücken» è la schiena e «sehr» vuol dire molto.",
           "type": "listening",
-          "spoken": "Mein Rücken tut sehr weh.",
+          "spoken": "Leider tut mein Rücken sehr weh.",
           "options": [
-            "Mi fa male il braccio.",
-            "Mi fa molto male la schiena.",
-            "Mi fa molto male la testa."
+            "Purtroppo mi fa male il braccio.",
+            "Purtroppo mi fa molto male la schiena.",
+            "Purtroppo mi fa molto male la testa."
           ],
           "answer": 1
         },
@@ -2300,17 +2298,19 @@
         {
           "id": "einen-termin-machen-dict-termin",
           "items": [
-            "termin",
             "von",
-            "bis"
+            "bis",
+            "wann",
+            "koennen"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Intervallo con «von ... bis». Il numero e «Uhr» non cambiano.",
+          "explanation": "«Wann» chiede quando. «können» è secondo e «kommen» chiude la domanda. «von zehn bis elf Uhr» vuol dire dalle dieci alle undici.",
           "type": "dictation",
-          "spoken": "Der Termin ist von zehn bis elf Uhr.",
+          "spoken": "Wann können Sie kommen? Von zehn bis elf Uhr.",
           "answers": [
-            "Der Termin ist von zehn bis elf Uhr"
+            "Wann können Sie kommen? Von zehn bis elf Uhr",
+            "Wann können Sie kommen Von zehn bis elf Uhr"
           ]
         },
         {

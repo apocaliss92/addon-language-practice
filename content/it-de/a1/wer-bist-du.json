@@ -1372,18 +1372,18 @@
           "id": "lernst-du-deutsch-fill-oder",
           "items": [
             "oder",
-            "italien",
-            "oesterreich"
+            "wohnen",
+            "italien"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«oder» vuol dire «o» e serve a scegliere fra due possibilità, come in «Deutsch oder Englisch».",
+          "explanation": "«oder» vuol dire «o» e serve a scegliere fra due possibilità, come in «hier oder in Italien».",
           "type": "fill",
-          "prompt": "Kommst du aus Italien ___ aus Österreich? (o)",
+          "prompt": "Wohnst du hier ___ in Italien? (o)",
           "answers": [
             "oder"
           ],
-          "full": "Kommst du aus Italien oder aus Österreich?"
+          "full": "Wohnst du hier oder in Italien?"
         },
         {
           "id": "lernst-du-deutsch-tr-ask",
@@ -1453,19 +1453,18 @@
         {
           "id": "lernst-du-deutsch-dict-answer",
           "items": [
-            "lernen",
-            "deutsch",
+            "woher",
             "kommen",
             "italien",
             "ich"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Sono due frasi: «Ich lerne Deutsch» (imparo il tedesco) e «Ich komme aus Italien» (vengo dall'Italia). In tutte e due il verbo è al secondo posto.",
+          "explanation": "Sono due frasi: «Woher kommst du?» (da dove vieni?) e «Ich komme aus Italien» (vengo dall'Italia). In tutte e due il verbo è al secondo posto.",
           "type": "dictation",
-          "spoken": "Ich lerne Deutsch. Ich komme aus Italien.",
+          "spoken": "Woher kommst du? Ich komme aus Italien.",
           "answers": [
-            "Ich lerne Deutsch. Ich komme aus Italien"
+            "Woher kommst du? Ich komme aus Italien"
           ]
         }
       ]
@@ -1830,17 +1829,18 @@
           "id": "was-machst-du-hear-seller",
           "items": [
             "verkaeuferin",
-            "sein"
+            "sein",
+            "frau"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Verkäuferin» è una commessa, con la «-in» finale della forma femminile. Si dice «Ich bin Verkäuferin», senza «eine».",
+          "explanation": "«Verkäuferin» è una commessa, con la «-in» finale della forma femminile. Si dice «Frau Keller ist Verkäuferin», senza «eine».",
           "type": "listening",
-          "spoken": "Ich bin Verkäuferin.",
+          "spoken": "Frau Keller ist Verkäuferin.",
           "options": [
-            "Sono insegnante.",
-            "Sono studentessa.",
-            "Sono commessa."
+            "La signora Keller è insegnante.",
+            "La signora Keller è studentessa.",
+            "La signora Keller è commessa."
           ],
           "answer": 2
         },
@@ -2288,18 +2288,17 @@
           "id": "wir-und-ihr-which-they",
           "items": [
             "sie-they",
-            "studieren",
-            "zusammen"
+            "kommen"
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "Con «sie» al plurale (loro) il verbo finisce in «-en»: sie studieren. «Sie studiert» vuol dire lei studia (una persona).",
+          "explanation": "Con «sie» al plurale (loro) il verbo finisce in «-en»: sie kommen. «Sie kommt» vuol dire lei viene (una persona).",
           "type": "choice",
-          "prompt": "Anna e Paul (loro, due persone): come dici «Loro studiano insieme all'università»?",
+          "prompt": "Anna e Paul (loro, due persone): come dici «Loro vengono dall'Italia»?",
           "options": [
-            "Sie studiert zusammen.",
-            "Sie studierst zusammen.",
-            "Sie studieren zusammen."
+            "Sie kommt aus Italien.",
+            "Sie kommst aus Italien.",
+            "Sie kommen aus Italien."
           ],
           "answer": 2
         },
@@ -2364,20 +2363,20 @@
           "id": "wir-und-ihr-fill-ihr",
           "items": [
             "ihr",
-            "wohnen"
+            "machen"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «ihr» (voi) il verbo finisce in «-t»: ihr wohnt. Con «wir» finirebbe in «-en».",
+          "explanation": "Con «ihr» (voi) il verbo finisce in «-t»: ihr macht. Con «wir» finirebbe in «-en».",
           "type": "fill",
-          "prompt": "Ihr ___ hier. (wohnen)",
+          "prompt": "Was ___ ihr jetzt? (fate)",
           "answers": [
-            "wohnt"
+            "macht"
           ],
-          "full": "Ihr wohnt hier.",
+          "full": "Was macht ihr jetzt?",
           "others": [
-            "wohnen",
-            "wohne"
+            "machen",
+            "machst"
           ]
         },
         {
@@ -2728,7 +2727,7 @@
           "prompt": "In un modulo, dove scrivi «Keller»?",
           "options": [
             "Vorname",
-            "Wohnort",
+            "Geburtsdatum",
             "Nachname"
           ],
           "answer": 2
@@ -2847,7 +2846,7 @@
           "options": [
             "Come? Scriva qui, per favore.",
             "Come? Faccia lo spelling, per favore.",
-            "Come? Ripeta il numero, per favore."
+            "Come? Ripeta il numero di telefono, per favore."
           ],
           "answer": 1
         },
@@ -2956,14 +2955,15 @@
         {
           "id": "ein-formular-pron-spell",
           "items": [
-            "buchstabieren"
+            "buchstabieren",
+            "heissen"
           ],
           "skill": "speaking",
           "activity": "speaking",
           "explanation": "Le lettere hanno nomi propri: A «a», N «en». La «ie» di «buchstabieren» è una «i» lunga e la «ch» è dura, come in «Bach».",
           "type": "pronunciation",
-          "phrase": "Ich buchstabiere: A, N, N, A.",
-          "meaning": "Faccio lo spelling: A, N, N, A."
+          "phrase": "Ich heiße Anna. Ich buchstabiere: A, N, N, A.",
+          "meaning": "Mi chiamo Anna. Faccio lo spelling: A, N, N, A."
         }
       ]
     }

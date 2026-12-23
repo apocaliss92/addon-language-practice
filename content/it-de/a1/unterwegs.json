@@ -443,14 +443,13 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Per andare da una persona si usa «zu». Un nome come Anna non ha articolo: «zu Anna». Per un luogo con l'articolo si usa «zum» o «zur».",
+          "explanation": "Per andare da una persona si usa «zu»; un nome come Anna non ha articolo: «zu Anna». Il mezzo si dice con «mit dem»: «mit dem Auto».",
           "type": "translate",
-          "prompt": "Vado da Anna.",
+          "prompt": "Vado da Anna in macchina.",
           "answers": [
-            "Ich gehe zu Anna",
-            "Ich fahre zu Anna"
+            "Ich fahre mit dem Auto zu Anna"
           ],
-          "full": "Ich gehe zu Anna."
+          "full": "Ich fahre mit dem Auto zu Anna."
         },
         {
           "id": "mit-dem-bus-hear-strassenbahn",
@@ -926,18 +925,17 @@
           "id": "in-die-stadt-hear-baeckerei",
           "items": [
             "baeckerei",
-            "in",
-            "gehen"
+            "in"
           ],
           "skill": "listening",
           "activity": "listening",
           "explanation": "«geht in die Bäckerei» è un movimento (wohin?): Anna va in panetteria. Se fosse già dentro, si direbbe «ist in der Bäckerei».",
           "type": "listening",
-          "spoken": "Anna geht in die Bäckerei.",
+          "spoken": "Anna geht in die Bäckerei und kauft Brot.",
           "options": [
-            "Anna va in panetteria.",
-            "Anna è in panetteria.",
-            "Anna va in farmacia."
+            "Anna va in panetteria e compra il pane.",
+            "Anna è in panetteria e compra il pane.",
+            "Anna va in farmacia e compra il pane."
           ],
           "answer": 0
         },
@@ -1219,7 +1217,7 @@
           "type": "choice",
           "prompt": "Il passante dice: «Gehen Sie geradeaus.» Che cosa devi fare?",
           "options": [
-            "Girare a sinistra",
+            "Girare subito a sinistra",
             "Andare sempre dritto",
             "Girare a destra"
           ],
@@ -1256,7 +1254,7 @@
           "prompt": "Quale frase vuol dire «Giri a destra»?",
           "options": [
             "Biegen Sie links ab.",
-            "Gehen Sie geradeaus.",
+            "Gehen Sie immer geradeaus.",
             "Biegen Sie rechts ab."
           ],
           "answer": 2
@@ -1429,16 +1427,18 @@
         {
           "id": "nach-dem-weg-fragen-dict-weg",
           "items": [
+            "geradeaus",
             "weg",
             "weit"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«zum» è «zu dem»: «der Bahnhof» è maschile. «weit» vuol dire lontano, «nicht weit» non lontano.",
+          "explanation": "«Gehen Sie» è la forma di cortesia dell'imperativo. «die Straße» è la strada, con la «ß». «nicht weit» vuol dire non lontano.",
           "type": "dictation",
-          "spoken": "Der Weg zum Bahnhof ist nicht weit.",
+          "spoken": "Gehen Sie die Straße geradeaus, der Weg ist nicht weit.",
           "answers": [
-            "Der Weg zum Bahnhof ist nicht weit"
+            "Gehen Sie die Straße geradeaus, der Weg ist nicht weit",
+            "Gehen Sie die Strasse geradeaus, der Weg ist nicht weit"
           ]
         },
         {
@@ -1884,13 +1884,13 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«nach Hause» dice dove vai: andiamo a casa. Per «siamo a casa» si direbbe «zu Hause». «morgen» è domani.",
+          "explanation": "«Wohin» chiede dove si va. «nach Hause» dice dove vai: andiamo a casa. Per «siamo a casa» si direbbe «zu Hause». «morgen» è domani.",
           "type": "listening",
-          "spoken": "Wir fahren morgen nach Hause.",
+          "spoken": "Wohin fahrt ihr morgen? Wir fahren nach Hause.",
           "options": [
-            "Domani siamo a casa.",
-            "Domani andiamo a casa.",
-            "Oggi andiamo a casa."
+            "Dove siete domani? Siamo a casa.",
+            "Dove andate domani? Andiamo a casa.",
+            "Dove andate oggi? Andiamo a casa."
           ],
           "answer": 1
         },
@@ -2345,34 +2345,32 @@
           "id": "welcher-bus-hear-touristen",
           "items": [
             "tourist",
-            "haltestelle",
-            "suchen"
+            "haltestelle"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Touristen» è il plurale, «suchen» vuol dire cercare. «Der Tourist sucht» sarebbe il singolare.",
+          "explanation": "«Touristen» è il plurale. «möchten» è un modo gentile per dire che si vuole qualcosa; «aussteigen» vuol dire scendere.",
           "type": "listening",
-          "spoken": "Die Touristen suchen die Haltestelle.",
+          "spoken": "Die Touristen möchten an der Haltestelle aussteigen.",
           "options": [
-            "I turisti trovano la fermata.",
-            "Il turista cerca la fermata.",
+            "I turisti vogliono scendere alla fermata.",
+            "I turisti vogliono salire alla fermata.",
             "I turisti cercano la fermata."
           ],
-          "answer": 2
+          "answer": 0
         },
         {
           "id": "welcher-bus-dict-rathaus",
           "items": [
-            "rathaus",
-            "turm"
+            "haltestelle"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Il soggetto è doppio («das Rathaus» e «der Turm»), quindi il verbo è al plurale: «sind».",
+          "explanation": "«links» è a sinistra e «die Ampel» è il semaforo. «an der Ampel» vuol dire al semaforo.",
           "type": "dictation",
-          "spoken": "Das Rathaus und der Turm sind sehr alt.",
+          "spoken": "Die Haltestelle ist links, an der Ampel.",
           "answers": [
-            "Das Rathaus und der Turm sind sehr alt"
+            "Die Haltestelle ist links, an der Ampel"
           ]
         },
         {
@@ -2651,17 +2649,18 @@
         {
           "id": "im-buero-kollegin",
           "items": [
-            "kollegin"
+            "kollegin",
+            "jeden-tag"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "La donna è «die Kollegin», con «-in». L'uomo è «der Kollege».",
+          "explanation": "L'ordine è tempo, modo, luogo: «jeden Tag» (tempo), «mit dem Bus» (modo), «ins Büro» (luogo). La donna è «die Kollegin».",
           "type": "fill",
-          "prompt": "Meine ___ heißt Anna. (la collega)",
+          "prompt": "Meine Kollegin fährt jeden Tag ___ dem Bus ins Büro. (con)",
           "answers": [
-            "Kollegin"
+            "mit"
           ],
-          "full": "Meine Kollegin heißt Anna."
+          "full": "Meine Kollegin fährt jeden Tag mit dem Bus ins Büro."
         },
         {
           "id": "im-buero-strassenbahn",
@@ -2734,13 +2733,14 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«anrufen» è separabile: «ruft» al secondo posto e «an» in fondo. «der Chef» all'accusativo diventa «den Chef».",
+          "explanation": "Con «möchte» il verbo all'infinito va in fondo: «anrufen». «der Chef» all'accusativo diventa «den Chef».",
           "type": "translate",
-          "prompt": "La mia collega chiama il capo.",
+          "prompt": "La mia collega vuole chiamare il capo.",
           "answers": [
-            "Meine Kollegin ruft den Chef an"
+            "Meine Kollegin möchte den Chef anrufen",
+            "Meine Kollegin will den Chef anrufen"
           ],
-          "full": "Meine Kollegin ruft den Chef an."
+          "full": "Meine Kollegin möchte den Chef anrufen."
         },
         {
           "id": "im-buero-pause",
@@ -2783,32 +2783,34 @@
           "id": "im-buero-hear-chefin",
           "items": [
             "chefin",
-            "besprechung"
+            "jeden-tag"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«die Chefin» è il capo quando è una donna. Il capo uomo è «der Chef». «Besprechung» è la riunione.",
+          "explanation": "«die Chefin» è il capo quando è una donna. L'ordine è tempo, modo, luogo: «jeden Tag», «mit dem Bus», «ins Büro».",
           "type": "listening",
-          "spoken": "Die Chefin hat eine Besprechung.",
+          "spoken": "Die Chefin fährt jeden Tag mit dem Bus ins Büro.",
           "options": [
-            "Il capo ha una riunione.",
-            "La capo ha una riunione.",
-            "La capo ha una pausa."
+            "Il capo va in ufficio ogni giorno in autobus.",
+            "La direttrice va in ufficio ogni giorno in autobus.",
+            "La direttrice va in ufficio ogni giorno in tram."
           ],
           "answer": 1
         },
         {
           "id": "im-buero-dict-kollegen",
           "items": [
-            "kollege"
+            "kollege",
+            "mittag"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Kollegen» è il plurale di «der Kollege». Il soggetto è plurale, quindi il verbo è «sind».",
+          "explanation": "«Kollegen» è il plurale di «der Kollege», quindi «schreiben». «E-Mail» è femminile e si scrive con il trattino. «am Mittag» è a mezzogiorno.",
           "type": "dictation",
-          "spoken": "Meine Kollegen sind sehr nett.",
+          "spoken": "Meine Kollegen schreiben am Mittag eine E-Mail.",
           "answers": [
-            "Meine Kollegen sind sehr nett"
+            "Meine Kollegen schreiben am Mittag eine E-Mail",
+            "Meine Kollegen schreiben am Mittag eine Email"
           ]
         },
         {

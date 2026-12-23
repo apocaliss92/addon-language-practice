@@ -293,11 +293,11 @@
           "activity": "writing",
           "explanation": "«nach» è «dopo»: «zehn nach vier» sono le quattro e dieci. Per «meno» si usa «vor».",
           "type": "fill",
-          "prompt": "Es ist zehn ___ vier. (le quattro e dieci)",
+          "prompt": "Es ist zwanzig ___ vier. (le quattro e venti)",
           "answers": [
             "nach"
           ],
-          "full": "Es ist zehn nach vier."
+          "full": "Es ist zwanzig nach vier."
         },
         {
           "id": "wie-spaet-ist-es-kurz",
@@ -375,13 +375,13 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«zehn nach elf»: dieci minuti dopo le undici, quindi le undici e dieci.",
+          "explanation": "«zwanzig nach elf»: venti minuti dopo le undici, quindi le undici e venti.",
           "type": "listening",
-          "spoken": "Es ist zehn nach elf.",
+          "spoken": "Es ist zwanzig nach elf.",
           "options": [
-            "Sono le undici meno dieci.",
-            "Sono le undici e dieci.",
-            "Sono le dieci e dieci."
+            "Sono le undici meno venti.",
+            "Sono le undici e venti.",
+            "Sono le dieci e venti."
           ],
           "answer": 1
         },
@@ -394,9 +394,9 @@
           "activity": "listening",
           "explanation": "«pünktlich» si scrive con «ü» e «ch» finale. Anna è un nome proprio, quindi ha la maiuscola.",
           "type": "dictation",
-          "spoken": "Anna ist pünktlich.",
+          "spoken": "Es ist zwölf Uhr, und Anna ist pünktlich.",
           "answers": [
-            "Anna ist pünktlich"
+            "Es ist zwölf Uhr, und Anna ist pünktlich"
           ]
         },
         {
@@ -748,11 +748,11 @@
           "activity": "writing",
           "explanation": "«dann» sta dopo il verbo e vuol dire «poi».",
           "type": "fill",
-          "prompt": "Ich esse und sehe ___ fern. (poi)",
+          "prompt": "Ich koche und sehe ___ fern. (poi)",
           "answers": [
             "dann"
           ],
-          "full": "Ich esse und sehe dann fern."
+          "full": "Ich koche und sehe dann fern."
         },
         {
           "id": "ich-stehe-auf-fernsehen",
@@ -862,9 +862,9 @@
           "activity": "listening",
           "explanation": "«gehen» è al secondo posto e «aus» in fondo alla frase: «ausgehen» è uscire.",
           "type": "dictation",
-          "spoken": "Wir gehen heute aus.",
+          "spoken": "Wir gehen heute spät aus.",
           "answers": [
-            "Wir gehen heute aus"
+            "Wir gehen heute spät aus"
           ]
         },
         {
@@ -1306,9 +1306,9 @@
           "activity": "listening",
           "explanation": "«das Wochenende» è neutro. Dopo «Am Wochenende» il verbo «habe» resta al secondo posto.",
           "type": "dictation",
-          "spoken": "Am Wochenende habe ich Zeit.",
+          "spoken": "Am Wochenende möchte ich einkaufen.",
           "answers": [
-            "Am Wochenende habe ich Zeit"
+            "Am Wochenende möchte ich einkaufen"
           ]
         },
         {
@@ -1680,16 +1680,16 @@
           "activity": "writing",
           "explanation": "Se la frase comincia con «Danach», il verbo «sehe» è secondo e «ich» viene dopo. Il prefisso «fern» resta in fondo.",
           "type": "translate",
-          "prompt": "Dopo guardo la televisione.",
+          "prompt": "Dopo voglio guardare la televisione.",
           "answers": [
-            "Danach sehe ich fern",
-            "Dann sehe ich fern",
-            "Nachher sehe ich fern",
-            "Ich sehe danach fern",
-            "Ich sehe dann fern",
-            "Ich sehe nachher fern"
+            "Danach möchte ich fernsehen",
+            "Dann möchte ich fernsehen",
+            "Nachher möchte ich fernsehen",
+            "Ich möchte danach fernsehen",
+            "Ich möchte dann fernsehen",
+            "Ich möchte nachher fernsehen"
           ],
-          "full": "Danach sehe ich fern."
+          "full": "Danach möchte ich fernsehen."
         },
         {
           "id": "zuerst-und-danach-uebermorgen",
@@ -1766,9 +1766,9 @@
           "activity": "listening",
           "explanation": "«die Nacht» è femminile. Il plurale ha l'umlaut: «die Nächte».",
           "type": "dictation",
-          "spoken": "Die Nacht ist kurz.",
+          "spoken": "Die Nacht ist kurz. Ich möchte nicht aufstehen.",
           "answers": [
-            "Die Nacht ist kurz"
+            "Die Nacht ist kurz. Ich möchte nicht aufstehen"
           ]
         },
         {
@@ -2125,11 +2125,11 @@
           "activity": "writing",
           "explanation": "Con «er» la «a» di «schlafen» diventa «ä»: «er schläft». Con «ich» resta «a»: «ich schlafe».",
           "type": "fill",
-          "prompt": "Er ___ nie lange. (dorme)",
+          "prompt": "Er ___ in der Nacht nie lange. (dorme)",
           "answers": [
             "schläft"
           ],
-          "full": "Er schläft nie lange."
+          "full": "Er schläft in der Nacht nie lange."
         },
         {
           "id": "er-schlaeft-lange-waescht",
@@ -2225,26 +2225,29 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Il verbo «fährt» è al secondo posto e «oft» lo segue. Si può anche cominciare con «Oft»: «Oft fährt Anna Auto».",
+          "explanation": "Il verbo «fährt» è sempre al secondo posto: con «Morgen» (domani) all'inizio viene prima del soggetto. «morgen» con la minuscola vuol dire domani.",
           "type": "reorder",
-          "prompt": "Anna guida spesso.",
+          "prompt": "Domani Anna guida spesso.",
           "words": [
             "fährt",
             "Anna",
             "Auto",
-            "oft"
+            "oft",
+            "Morgen"
           ],
           "answer": [
-            "Anna",
+            "Morgen",
             "fährt",
+            "Anna",
             "oft",
             "Auto"
           ],
           "orders": [
             [
-              "Oft",
-              "fährt",
               "Anna",
+              "fährt",
+              "morgen",
+              "oft",
               "Auto"
             ]
           ]
@@ -2281,15 +2284,17 @@
         {
           "id": "er-schlaeft-lange-dict-bett",
           "items": [
-            "bett"
+            "bett",
+            "schlafen",
+            "lange"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«das Bett» è neutro, quindi «mein Bett». «groß» si scrive con la «ß».",
+          "explanation": "«das Bett» è neutro, quindi «mein Bett». «immer» vuol dire sempre. «groß» si scrive con la «ß».",
           "type": "dictation",
-          "spoken": "Mein Bett ist sehr groß.",
+          "spoken": "Mein Bett ist sehr groß, und ich schlafe immer lange.",
           "answers": [
-            "Mein Bett ist sehr groß"
+            "Mein Bett ist sehr groß, und ich schlafe immer lange"
           ]
         },
         {

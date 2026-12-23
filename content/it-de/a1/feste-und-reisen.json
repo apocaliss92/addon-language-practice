@@ -462,26 +462,26 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "I mesi si scrivono con la maiuscola: «Januar», «August». «zu Hause» si scrive anche «zuhause».",
           "type": "dictation",
           "spoken": "Im Januar und im August bin ich zu Hause.",
           "answers": [
             "Im Januar und im August bin ich zu Hause",
             "Im Januar und im August bin ich zuhause"
-          ]
+          ],
+          "explanation": "I mesi si scrivono con la maiuscola: «Januar», «August». «zu Hause» si scrive anche «zuhause»."
         },
         {
           "id": "im-januar-pron-september",
           "items": [
-            "september",
-            "zeit"
+            "jahr",
+            "januar"
           ],
           "skill": "speaking",
           "activity": "speaking",
-          "explanation": "La «z» di «Zeit» si legge «ts», come in «pizza», e «ei» si legge «ai».",
+          "explanation": "In «Jahr» la «J» si legge come una «i». In «beginnt» la «g» è dura, come in «gatto».",
           "type": "pronunciation",
-          "phrase": "Im September habe ich Zeit.",
-          "meaning": "A settembre ho tempo."
+          "phrase": "Das Jahr beginnt im Januar.",
+          "meaning": "L'anno comincia a gennaio."
         }
       ]
     },
@@ -895,16 +895,16 @@
         {
           "id": "der-dritte-mai-dict-fest",
           "items": [
-            "fest",
-            "siebte"
+            "siebte",
+            "geschenk"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«das Fest» è neutro. Dopo «am» l'ordinale prende -n: «siebten».",
+          "explanation": "«die Party» è femminile e «das Geschenk» è neutro. «am siebten Mai» è il sette maggio.",
           "type": "dictation",
-          "spoken": "Das Fest ist am siebten Mai.",
+          "spoken": "Die Party ist am siebten Mai, das Geschenk ist neu.",
           "answers": [
-            "Das Fest ist am siebten Mai"
+            "Die Party ist am siebten Mai, das Geschenk ist neu"
           ]
         },
         {
@@ -1714,17 +1714,17 @@
         {
           "id": "ich-war-am-meer-waren",
           "items": [
-            "strand"
+            "see"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «wir» il passato di «sein» è «waren». «der Strand» è maschile: «am Strand».",
+          "explanation": "Con «wir» il passato di «sein» è «waren». «der See» è il lago: «an einem See».",
           "type": "fill",
-          "prompt": "Wir ___ am Strand. (eravamo)",
+          "prompt": "Wir ___ an einem See. (eravamo)",
           "answers": [
             "waren"
           ],
-          "full": "Wir waren am Strand."
+          "full": "Wir waren an einem See."
         },
         {
           "id": "ich-war-am-meer-hatte",
@@ -1837,15 +1837,16 @@
           "id": "ich-war-am-meer-dict-urlaub",
           "items": [
             "urlaub",
-            "letzte-woche"
+            "letzte-woche",
+            "toll"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«hatte» è il passato di «haben». «der Urlaub» è maschile; «letzte Woche» vuol dire la settimana scorsa.",
+          "explanation": "«hatte» è il passato di «haben». «der Urlaub» è maschile; «letzte Woche» vuol dire la settimana scorsa. «das Wetter» è il tempo.",
           "type": "dictation",
-          "spoken": "Ich hatte letzte Woche Urlaub.",
+          "spoken": "Ich hatte letzte Woche Urlaub, das Wetter war toll.",
           "answers": [
-            "Ich hatte letzte Woche Urlaub"
+            "Ich hatte letzte Woche Urlaub, das Wetter war toll"
           ]
         },
         {
@@ -2322,20 +2323,19 @@
         {
           "id": "ich-habe-gepackt-hear-ferien",
           "items": [
-            "ferien",
-            "lachen"
+            "ferien"
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«gelacht» viene da «lachen» (ridere). «Ferien» c'è solo al plurale.",
+          "explanation": "«gespielt» viene da «spielen» (giocare). «Ferien» c'è solo al plurale.",
           "type": "listening",
-          "spoken": "Wir haben in den Ferien viel gelacht.",
+          "spoken": "Wir haben in den Ferien viel gespielt.",
           "options": [
             "Durante le vacanze abbiamo dormito molto.",
             "Durante le vacanze abbiamo riso molto.",
             "Durante le vacanze abbiamo giocato molto."
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "id": "ich-habe-gepackt-dict-alles",
