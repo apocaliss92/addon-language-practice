@@ -1047,6 +1047,48 @@
         "seit-present",
         "conjunction-bevor-waehrend"
       ]
+    },
+    {
+      "tag": "genitive-articles",
+      "label": "Il genitivo: des, der, eines",
+      "dependsOn": [
+        "name-genitive-s",
+        "possessive-mein-dein",
+        "definite-article-gender"
+      ]
+    },
+    {
+      "tag": "genitive-or-von",
+      "label": "des Vaters o vom Vater?",
+      "dependsOn": [
+        "genitive-articles",
+        "dative-prepositions-bei-von"
+      ]
+    },
+    {
+      "tag": "n-declension",
+      "label": "Herr, Herrn: la declinazione in -n",
+      "dependsOn": [
+        "weak-nouns",
+        "genitive-articles"
+      ]
+    },
+    {
+      "tag": "adjective-endings-genitive",
+      "label": "des neuen, einer neuen",
+      "dependsOn": [
+        "adjective-endings-dative",
+        "genitive-articles"
+      ]
+    },
+    {
+      "tag": "genitive-prepositions",
+      "label": "wegen, trotz, während, statt",
+      "dependsOn": [
+        "adjective-endings-genitive",
+        "conjunction-obwohl",
+        "conjunction-bevor-waehrend"
+      ]
     }
   ]
 }

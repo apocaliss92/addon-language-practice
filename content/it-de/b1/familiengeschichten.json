@@ -1,0 +1,3333 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B1",
+  "id": "familiengeschichten",
+  "title": "Storie di famiglia",
+  "lessons": [
+    {
+      "id": "das-haus-meines-grossvaters",
+      "title": "La casa di mio nonno",
+      "canDo": "So dire a chi appartiene una cosa con il genitivo.",
+      "topic": "personal",
+      "grammar": "Il genitivo è il quarto caso: risponde a «wessen?» (di chi?) e dice a chi appartiene una cosa o una persona. L'italiano usa «di», il tedesco scritto cambia l'articolo. Maschile e neutro: «des», «eines», e anche il nome prende «-s»: «das Haus des Vaters», «die Tür eines Autos». I nomi di una sillaba prendono spesso «-es» («des Mannes», «des Kindes»), e quelli in «-s», «-ß», «-z» sempre: «des Hauses», «des Besitzes». Femminile e plurale: «der», «einer», e il nome non cambia: «das Auto der Mutter», «die Eltern der Kinder». Mai «der Mutters». I possessivi e «kein» seguono lo stesso schema: «meines Vaters», «meiner Schwester», «ihrer Eltern». L'ordine è quello dell'italiano: prima la cosa, poi il possessore. Solo con i nomi propri il possessore sta davanti, come sai già: «Annas Haus». Nel parlato si sente molto «von» + dativo: lo vedi nella prossima lezione.",
+      "grammarTag": "genitive-articles",
+      "intro": {
+        "text": "Genitivo = «di chi?». Maschile e neutro: «des», «eines», «meines» + nome in «-s» o «-es». Femminile e plurale: «der», «einer», «meiner», nome senza desinenza.",
+        "examples": [
+          {
+            "text": "Das ist das Haus meines Großvaters.",
+            "translation": "Questa è la casa di mio nonno."
+          },
+          {
+            "text": "Die Tür des Autos ist kaputt.",
+            "translation": "La portiera dell'auto è rotta."
+          },
+          {
+            "text": "Wo ist das Zimmer deiner Schwester?",
+            "translation": "Dov'è la camera di tua sorella?"
+          },
+          {
+            "text": "Die Eltern der Kinder warten vor der Schule.",
+            "translation": "I genitori dei bambini aspettano davanti alla scuola."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "wessen",
+          "term": "wessen",
+          "meaning": "di chi (domanda sul possessore)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Wessen Schlüssel ist das?",
+              "translation": "Di chi è questa chiave?"
+            },
+            {
+              "text": "Ich weiß nicht, wessen Idee das war.",
+              "translation": "Non so di chi sia stata l'idea."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verwandtschaft",
+          "term": "Verwandtschaft",
+          "meaning": "parentela; i parenti (tutti insieme)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Zur Hochzeit kam die ganze Verwandtschaft.",
+              "translation": "Al matrimonio vennero tutti i parenti."
+            },
+            {
+              "text": "Ein Teil der Verwandtschaft lebt in Italien.",
+              "translation": "Una parte dei parenti vive in Italia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "neffe",
+          "term": "Neffe",
+          "meaning": "nipote maschio di zio o zia (il nipote dei nonni è «der Enkel»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Neffen",
+          "examples": [
+            {
+              "text": "Mein Neffe ist der Sohn meiner Schwester.",
+              "translation": "Mio nipote è il figlio di mia sorella."
+            },
+            {
+              "text": "Am Sonntag besuchte sie ihren Neffen.",
+              "translation": "La domenica andò a trovare suo nipote."
+            }
+          ],
+          "genitive": "Neffen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nichte",
+          "term": "Nichte",
+          "meaning": "nipote femmina di zio o zia",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Nichten",
+          "examples": [
+            {
+              "text": "Meine Nichte ist die Tochter meines Bruders.",
+              "translation": "Mia nipote è la figlia di mio fratello."
+            },
+            {
+              "text": "Die Tante schenkte ihrer Nichte ein Fahrrad.",
+              "translation": "La zia regalò una bicicletta a sua nipote."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schwager",
+          "term": "Schwager",
+          "meaning": "cognato",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Schwäger",
+          "examples": [
+            {
+              "text": "Mein Schwager ist der Mann meiner Schwester.",
+              "translation": "Mio cognato è il marito di mia sorella."
+            },
+            {
+              "text": "Mit seinem Schwager verstand er sich immer gut.",
+              "translation": "Con suo cognato andò sempre d'accordo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tod",
+          "term": "Tod",
+          "meaning": "morte",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Nach dem Tod des Großvaters verkaufte die Familie das Haus.",
+              "translation": "Dopo la morte del nonno la famiglia vendette la casa."
+            },
+            {
+              "text": "Der Tod ihrer Mutter war schwer für sie.",
+              "translation": "La morte di sua madre fu dura per lei."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schwiegereltern",
+          "term": "Schwiegereltern",
+          "meaning": "suoceri",
+          "level": "B1",
+          "pluralOnly": true,
+          "examples": [
+            {
+              "text": "Meine Schwiegereltern sind die Eltern meines Mannes.",
+              "translation": "I miei suoceri sono i genitori di mio marito."
+            },
+            {
+              "text": "Am Wochenende besuchten wir die Schwiegereltern.",
+              "translation": "Nel fine settimana andammo a trovare i suoceri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "teil",
+          "term": "Teil",
+          "meaning": "parte («das Teil» è invece il pezzo, il componente)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Teile",
+          "examples": [
+            {
+              "text": "Ein Teil des Gartens gehört dem Nachbarn.",
+              "translation": "Una parte del giardino appartiene al vicino."
+            },
+            {
+              "text": "Den größten Teil des Jahres lebt er in Rom.",
+              "translation": "Per la maggior parte dell'anno vive a Roma."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "generation",
+          "term": "Generation",
+          "meaning": "generazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Generationen",
+          "examples": [
+            {
+              "text": "In diesem Haus wohnen drei Generationen.",
+              "translation": "In questa casa abitano tre generazioni."
+            },
+            {
+              "text": "Die Generation meiner Großeltern hatte nicht viel Geld.",
+              "translation": "La generazione dei miei nonni non aveva molti soldi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erbe",
+          "term": "Erbe",
+          "meaning": "eredità",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Das Erbe des Onkels war ein altes Haus.",
+              "translation": "L'eredità dello zio era una vecchia casa."
+            },
+            {
+              "text": "Die Geschwister stritten lange um das Erbe.",
+              "translation": "I fratelli litigarono a lungo per l'eredità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erben",
+          "term": "erben",
+          "meaning": "ereditare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geerbt",
+          "preterite": "erbte",
+          "examples": [
+            {
+              "text": "Wer erbt das Haus der Großmutter?",
+              "translation": "Chi eredita la casa della nonna?"
+            },
+            {
+              "text": "Sie erbte das Grundstück ihres Vaters.",
+              "translation": "Ereditò il terreno di suo padre."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "grundstueck",
+          "term": "Grundstück",
+          "meaning": "terreno (da costruire o con una casa sopra)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Grundstücke",
+          "examples": [
+            {
+              "text": "Das Grundstück ist groß, aber das Haus ist klein.",
+              "translation": "Il terreno è grande, ma la casa è piccola."
+            },
+            {
+              "text": "Am Ende des Grundstücks stand ein alter Baum.",
+              "translation": "In fondo al terreno c'era un vecchio albero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "besitz",
+          "term": "Besitz",
+          "meaning": "proprietà, possesso; i beni",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Das Haus ist seit hundert Jahren im Besitz der Familie.",
+              "translation": "La casa è proprietà della famiglia da cent'anni."
+            },
+            {
+              "text": "Der ganze Besitz des Onkels ging an seine Tochter.",
+              "translation": "Tutti i beni dello zio andarono a sua figlia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "besitzen",
+          "term": "besitzen",
+          "meaning": "possedere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "besessen",
+          "preterite": "besaß",
+          "examples": [
+            {
+              "text": "Meine Tante besitzt zwei Wohnungen.",
+              "translation": "Mia zia possiede due appartamenti."
+            },
+            {
+              "text": "Die Familie besaß früher viel Land.",
+              "translation": "Una volta la famiglia possedeva molta terra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "eigentuemer",
+          "term": "Eigentümer",
+          "meaning": "proprietario",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Eigentümer",
+          "examples": [
+            {
+              "text": "Wer ist der Eigentümer des Autos?",
+              "translation": "Chi è il proprietario dell'auto?"
+            },
+            {
+              "text": "Der Eigentümer der Wohnung lebte im Ausland.",
+              "translation": "Il proprietario dell'appartamento viveva all'estero."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "grundstueck",
+            "grossvater"
+          ],
+          "explanation": "Genitivo maschile: «meines» e in più «-s» sul nome, «Großvaters». Dopo «von» ci vorrebbe il dativo («von meinem Großvater»); il dativo da solo non basta.",
+          "prompt": "Questo è il terreno di mio nonno.",
+          "optionsIn": "learned",
+          "options": [
+            "Das ist das Grundstück von mein Großvater.",
+            "Das ist das Grundstück meines Großvater.",
+            "Das ist das Grundstück meines Großvaters.",
+            "Das ist das Grundstück meinem Großvater."
+          ],
+          "answer": 2,
+          "id": "das-haus-meines-grossvaters-c-meines",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "wessen"
+          ],
+          "explanation": "«wessen» sta subito davanti al nome, senza articolo: «Wessen Auto ...?». Con il verbo «gehören» la domanda è un'altra: «Wem gehört das Auto?».",
+          "prompt": "Di chi è quest'auto?",
+          "optionsIn": "learned",
+          "options": [
+            "Wessen Auto ist das?",
+            "Von wem Auto ist das?",
+            "Wem Auto ist das?",
+            "Wessen das Auto ist?"
+          ],
+          "answer": 0,
+          "id": "das-haus-meines-grossvaters-c-wessen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "neffe"
+          ],
+          "explanation": "«nipote» in tedesco sono parole diverse: «der Neffe» e «die Nichte» per gli zii, «der Enkel» per i nonni. «der Schwager» è il cognato.",
+          "prompt": "Il figlio di mia sorella è mio nipote.",
+          "optionsIn": "learned",
+          "options": [
+            "Der Sohn meiner Schwester ist mein Enkel.",
+            "Der Sohn meiner Schwester ist meine Nichte.",
+            "Der Sohn meiner Schwester ist mein Schwager.",
+            "Der Sohn meiner Schwester ist mein Neffe."
+          ],
+          "answer": 3,
+          "id": "das-haus-meines-grossvaters-c-neffe",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "erbe",
+            "onkel"
+          ],
+          "explanation": "«der Onkel» è maschile: al genitivo «des Onkels», con «-s» anche sul nome. «das Erbe» è l'eredità.",
+          "prompt": "Die Geschwister stritten um das Erbe ___ Onkels. (dello)",
+          "answers": [
+            "des"
+          ],
+          "full": "Die Geschwister stritten um das Erbe des Onkels.",
+          "id": "das-haus-meines-grossvaters-f-des",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "dem",
+            "den",
+            "der",
+            "vom"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "grundstueck"
+          ],
+          "explanation": "Dopo «des» il nome neutro prende «-s» oppure «-es»: «des Grundstücks» e «des Grundstückes» sono giusti tutti e due.",
+          "prompt": "Am Ende des ___ steht ein alter Baum. (il terreno)",
+          "answers": [
+            "Grundstücks",
+            "Grundstückes"
+          ],
+          "full": "Am Ende des Grundstücks steht ein alter Baum.",
+          "id": "das-haus-meines-grossvaters-f-grundstuecks",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Grundstück",
+            "Grundstücke",
+            "Grundstücken"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schwiegereltern",
+            "frau"
+          ],
+          "explanation": "«die Frau» è femminile: al genitivo «meiner Frau», e il nome resta com'è. «meines» va con i nomi maschili e neutri.",
+          "prompt": "Meine Schwiegereltern sind die Eltern ___ Frau. (di mia)",
+          "answers": [
+            "meiner"
+          ],
+          "full": "Meine Schwiegereltern sind die Eltern meiner Frau.",
+          "id": "das-haus-meines-grossvaters-f-meiner",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "meine",
+            "meines",
+            "meinem"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "besitzen",
+            "teil",
+            "grundstueck",
+            "tante"
+          ],
+          "explanation": "«der Teil» è maschile: all'accusativo «einen Teil». Il terreno è il possessore: «des Grundstücks». Nel parlato anche «vom Grundstück».",
+          "prompt": "Mia zia possiede una parte del terreno.",
+          "answers": [
+            "Meine Tante besitzt einen Teil des Grundstücks.",
+            "Meine Tante besitzt einen Teil des Grundstückes.",
+            "Meine Tante besitzt einen Teil vom Grundstück.",
+            "Meine Tante besitzt einen Teil von dem Grundstück."
+          ],
+          "full": "Meine Tante besitzt einen Teil des Grundstücks.",
+          "id": "das-haus-meines-grossvaters-t-teil",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "erben",
+            "schwiegereltern",
+            "haus"
+          ],
+          "explanation": "Genitivo plurale: «der Schwiegereltern», senza desinenza sul nome. Con «von» serve il dativo plurale: «von den Schwiegereltern».",
+          "prompt": "Chi eredita la casa dei suoceri?",
+          "answers": [
+            "Wer erbt das Haus der Schwiegereltern?",
+            "Wer erbt das Haus von den Schwiegereltern?"
+          ],
+          "full": "Wer erbt das Haus der Schwiegereltern?",
+          "id": "das-haus-meines-grossvaters-t-schwiegereltern",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "eigentuemer",
+            "schwager",
+            "grundstueck"
+          ],
+          "explanation": "Due genitivi: «des Grundstücks» (neutro) e «meines Vaters» (maschile), ciascuno subito dopo il nome a cui si riferisce.",
+          "prompt": "Il proprietario del terreno è il cognato di mio padre.",
+          "words": [
+            "Schwager",
+            "Der",
+            "Grundstücks",
+            "Eigentümer",
+            "des",
+            "Vaters",
+            "der",
+            "ist",
+            "meines"
+          ],
+          "answer": [
+            "Der",
+            "Eigentümer",
+            "des",
+            "Grundstücks",
+            "ist",
+            "der",
+            "Schwager",
+            "meines",
+            "Vaters"
+          ],
+          "orders": [
+            [
+              "Der",
+              "Schwager",
+              "meines",
+              "Vaters",
+              "ist",
+              "der",
+              "Eigentümer",
+              "des",
+              "Grundstücks"
+            ]
+          ],
+          "id": "das-haus-meines-grossvaters-r-eigentuemer",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "tod",
+            "erben",
+            "onkel"
+          ],
+          "explanation": "«nach» vuole il dativo («dem Tod»); il possessore segue al genitivo: «ihres Onkels». Il gruppo iniziale occupa il primo posto, quindi subito il verbo «hat».",
+          "prompt": "Dopo la morte di suo zio ha ereditato tutto.",
+          "words": [
+            "dem",
+            "Tod",
+            "sie",
+            "alles",
+            "geerbt",
+            "hat",
+            "Nach",
+            "Onkels",
+            "ihres"
+          ],
+          "answer": [
+            "Nach",
+            "dem",
+            "Tod",
+            "ihres",
+            "Onkels",
+            "hat",
+            "sie",
+            "alles",
+            "geerbt"
+          ],
+          "orders": [
+            [
+              "Sie",
+              "hat",
+              "nach",
+              "dem",
+              "Tod",
+              "ihres",
+              "Onkels",
+              "alles",
+              "geerbt"
+            ],
+            [
+              "Sie",
+              "hat",
+              "alles",
+              "nach",
+              "dem",
+              "Tod",
+              "ihres",
+              "Onkels",
+              "geerbt"
+            ],
+            [
+              "Alles",
+              "hat",
+              "sie",
+              "nach",
+              "dem",
+              "Tod",
+              "ihres",
+              "Onkels",
+              "geerbt"
+            ]
+          ],
+          "id": "das-haus-meines-grossvaters-r-tod",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "verwandtschaft",
+            "nichte"
+          ],
+          "explanation": "«die Verwandtschaft» è un singolare che indica tutti i parenti: il verbo resta al singolare, «kam». «meines Mannes» e «unserer Nichte» sono genitivi.",
+          "spoken": "Die ganze Verwandtschaft meines Mannes kam zur Hochzeit unserer Nichte.",
+          "options": [
+            "Tutti i parenti di mia moglie vennero al matrimonio di nostro nipote.",
+            "Tutti i parenti di mio marito vennero al matrimonio di nostra nipote.",
+            "I genitori di mio marito vennero al matrimonio di nostra figlia.",
+            "Solo una parte dei parenti di mio marito venne al matrimonio di nostra nipote."
+          ],
+          "answer": 1,
+          "id": "das-haus-meines-grossvaters-h-verwandtschaft",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "generation"
+          ],
+          "explanation": "È «die Generation»: i nomi in «-tion» sono sempre femminili, e al genitivo non cambiano: «der Generation».",
+          "noun": "Generation",
+          "answer": "feminine",
+          "id": "das-haus-meines-grossvaters-g-generation",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "besitz",
+            "generation"
+          ],
+          "explanation": "«im Besitz der Familie» = di proprietà della famiglia. «die Familie» è femminile: al genitivo «der Familie», senza «-s».",
+          "spoken": "Das Haus ist seit drei Generationen im Besitz der Familie.",
+          "answers": [
+            "Das Haus ist seit drei Generationen im Besitz der Familie."
+          ],
+          "id": "das-haus-meines-grossvaters-d-besitz",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "der-bruder-von-anna",
+      "title": "Il fratello di Anna",
+      "canDo": "So scegliere fra genitivo e von quando parlo di parenti e di cose.",
+      "topic": "personal",
+      "grammar": "Per dire «di» il tedesco ha due strade. Il genitivo è la forma dello scritto e del parlato curato: «das Auto meines Bruders». Nel parlato di tutti i giorni si sente molto «von» + dativo: «das Auto von meinem Bruder». Attenzione al caso: dopo «von» sempre il dativo, mai «von mein Bruder». In tre situazioni «von» è la scelta normale anche nello scritto. Primo: il nome non ha articolo, quindi niente può mostrare il genitivo: «die Mutter von drei Kindern», «der Preis von Kaffee». Secondo: con i pronomi: «ein Freund von mir», «einer von uns». Terzo: con i nomi propri vanno bene tutte e due le forme, «Annas Bruder» e «der Bruder von Anna»; se il nome finisce in «-s», «-x» o «-z» si scrive un apostrofo («Hans' Bruder») oppure si usa «von Hans». «uno dei miei fratelli» si dice «einer meiner Brüder» oppure «einer von meinen Brüdern».",
+      "grammarTag": "genitive-or-von",
+      "intro": {
+        "text": "Scritto: genitivo, «das Auto meines Bruders». Parlato: «von» + dativo, «von meinem Bruder». Senza articolo e con i pronomi sempre «von»: «die Mutter von drei Kindern», «ein Freund von mir».",
+        "examples": [
+          {
+            "text": "Das Auto meines Bruders ist neu.",
+            "translation": "L'auto di mio fratello è nuova."
+          },
+          {
+            "text": "Das Auto von meinem Bruder ist neu.",
+            "translation": "L'auto di mio fratello è nuova."
+          },
+          {
+            "text": "Sie ist die Mutter von drei Kindern.",
+            "translation": "È la madre di tre figli."
+          },
+          {
+            "text": "Annas Bruder ist ein Freund von mir.",
+            "translation": "Il fratello di Anna è un mio amico."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ehe",
+          "term": "Ehe",
+          "meaning": "matrimonio (la vita da sposati; la festa è «die Hochzeit»)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Ehen",
+          "examples": [
+            {
+              "text": "Die Ehe meiner Eltern dauerte vierzig Jahre.",
+              "translation": "Il matrimonio dei miei genitori durò quarant'anni."
+            },
+            {
+              "text": "Aus der ersten Ehe hat er zwei Kinder.",
+              "translation": "Dal primo matrimonio ha due figli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ehemann",
+          "term": "Ehemann",
+          "meaning": "marito",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Ehemänner",
+          "examples": [
+            {
+              "text": "Ihr Ehemann arbeitet im Ausland.",
+              "translation": "Suo marito lavora all'estero."
+            },
+            {
+              "text": "Sie stellte uns ihren Ehemann vor.",
+              "translation": "Ci presentò suo marito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ehefrau",
+          "term": "Ehefrau",
+          "meaning": "moglie",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Ehefrauen",
+          "examples": [
+            {
+              "text": "Die Ehefrau des Chefs ist Ärztin.",
+              "translation": "La moglie del capo è medico."
+            },
+            {
+              "text": "Er kochte jeden Abend für seine Ehefrau.",
+              "translation": "Cucinava ogni sera per sua moglie."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "scheidung",
+          "term": "Scheidung",
+          "meaning": "divorzio",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Scheidungen",
+          "examples": [
+            {
+              "text": "Nach der Scheidung zog er in eine kleine Wohnung.",
+              "translation": "Dopo il divorzio andò a vivere in un piccolo appartamento."
+            },
+            {
+              "text": "Die Scheidung der Eltern war schwer für die Kinder.",
+              "translation": "Il divorzio dei genitori fu duro per i figli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "trennung",
+          "term": "Trennung",
+          "meaning": "separazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Trennungen",
+          "examples": [
+            {
+              "text": "Die Trennung von seiner Freundin machte ihn traurig.",
+              "translation": "La separazione dalla sua ragazza lo rese triste."
+            },
+            {
+              "text": "Nach der Trennung blieben die Kinder bei der Mutter.",
+              "translation": "Dopo la separazione i figli rimasero con la madre."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verhaeltnis",
+          "term": "Verhältnis",
+          "meaning": "rapporto (fra persone)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Verhältnisse",
+          "examples": [
+            {
+              "text": "Ich habe ein gutes Verhältnis zu meiner Schwester.",
+              "translation": "Ho un buon rapporto con mia sorella."
+            },
+            {
+              "text": "Das Verhältnis der Geschwister war nie einfach.",
+              "translation": "Il rapporto tra i fratelli non fu mai facile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "beziehung",
+          "term": "Beziehung",
+          "meaning": "relazione (di coppia); rapporto",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Beziehungen",
+          "examples": [
+            {
+              "text": "Sie sind seit drei Jahren in einer Beziehung.",
+              "translation": "Stanno insieme da tre anni."
+            },
+            {
+              "text": "Die Beziehung zu seinem Vater wurde besser.",
+              "translation": "Il rapporto con suo padre migliorò."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erziehung",
+          "term": "Erziehung",
+          "meaning": "educazione (dei figli)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Erziehung von Kindern ist nicht leicht.",
+              "translation": "Educare i figli non è facile."
+            },
+            {
+              "text": "Bei der Erziehung der Tochter half die Großmutter.",
+              "translation": "Nell'educazione della figlia aiutò la nonna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erziehen",
+          "term": "erziehen",
+          "meaning": "educare, crescere (i figli)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erzogen",
+          "preterite": "erzog",
+          "examples": [
+            {
+              "text": "Sie erzieht ihre zwei Söhne allein.",
+              "translation": "Cresce i suoi due figli da sola."
+            },
+            {
+              "text": "Die Großeltern erzogen den Jungen.",
+              "translation": "Furono i nonni a crescere il ragazzo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "alleinerziehend",
+          "term": "alleinerziehend",
+          "meaning": "che cresce i figli da solo, genitore single",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Meine Schwester ist alleinerziehend.",
+              "translation": "Mia sorella cresce i figli da sola."
+            },
+            {
+              "text": "Eine alleinerziehende Mutter hat nicht viel Zeit für sich.",
+              "translation": "Una madre single non ha molto tempo per sé."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "schwanger",
+          "term": "schwanger",
+          "meaning": "incinta",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Meine Frau ist schwanger.",
+              "translation": "Mia moglie è incinta."
+            },
+            {
+              "text": "Als sie schwanger war, schlief sie viel.",
+              "translation": "Quando era incinta dormiva molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schwangerschaft",
+          "term": "Schwangerschaft",
+          "meaning": "gravidanza",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Schwangerschaften",
+          "examples": [
+            {
+              "text": "Eine Schwangerschaft dauert neun Monate.",
+              "translation": "Una gravidanza dura nove mesi."
+            },
+            {
+              "text": "In der Schwangerschaft arbeitete sie weiter.",
+              "translation": "In gravidanza continuò a lavorare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zwilling",
+          "term": "Zwilling",
+          "meaning": "gemello",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Zwillinge",
+          "examples": [
+            {
+              "text": "Meine Brüder sind Zwillinge.",
+              "translation": "I miei fratelli sono gemelli."
+            },
+            {
+              "text": "Die Mutter von Zwillingen braucht viel Geduld.",
+              "translation": "La madre di due gemelli ha bisogno di molta pazienza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "verwandt",
+          "term": "verwandt",
+          "meaning": "parente, imparentato (mit + dat.: con)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Bist du mit Anna verwandt?",
+              "translation": "Sei parente di Anna?"
+            },
+            {
+              "text": "Wir sind nicht verwandt, wir haben nur den gleichen Namen.",
+              "translation": "Non siamo parenti, abbiamo solo lo stesso cognome."
+            }
+          ],
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          }
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "getrennt",
+          "term": "getrennt",
+          "meaning": "separato",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Meine Eltern leben getrennt.",
+              "translation": "I miei genitori vivono separati."
+            },
+            {
+              "text": "Sie sind getrennt, aber noch nicht geschieden.",
+              "translation": "Sono separati, ma non ancora divorziati."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "zwilling"
+          ],
+          "explanation": "Senza articolo il genitivo non si vede, quindi «von» + dativo. Al dativo plurale il nome prende «-n»: «von Zwillingen». «Zwillinge» da solo vuol già dire due.",
+          "prompt": "È la madre di due gemelli.",
+          "optionsIn": "learned",
+          "options": [
+            "Sie ist die Mutter Zwillinge.",
+            "Sie ist die Mutter von Zwillingen.",
+            "Sie ist die Mutter von Zwillinge.",
+            "Sie ist die Mutter vom Zwillingen."
+          ],
+          "answer": 1,
+          "id": "der-bruder-von-anna-c-zwillingen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ehemann"
+          ],
+          "explanation": "Con un nome proprio: «Annas Ehemann», con «-s» e senza articolo davanti. Va bene anche «der Ehemann von Anna».",
+          "prompt": "Questo è il marito di Anna.",
+          "optionsIn": "learned",
+          "options": [
+            "Das ist der Ehemann Anna.",
+            "Das ist der Annas Ehemann.",
+            "Das ist des Annas Ehemann.",
+            "Das ist Annas Ehemann."
+          ],
+          "answer": 3,
+          "id": "der-bruder-von-anna-c-annas",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ehe"
+          ],
+          "explanation": "«die Ehe» è la vita da sposati, «die Hochzeit» il giorno della festa. «die Scheidung» è il divorzio, «die Schwangerschaft» la gravidanza.",
+          "prompt": "Il loro matrimonio è durato vent'anni.",
+          "optionsIn": "learned",
+          "options": [
+            "Ihre Ehe hat zwanzig Jahre gedauert.",
+            "Ihre Hochzeit hat zwanzig Jahre gedauert.",
+            "Ihre Scheidung hat zwanzig Jahre gedauert.",
+            "Ihre Schwangerschaft hat zwanzig Jahre gedauert."
+          ],
+          "answer": 0,
+          "id": "der-bruder-von-anna-c-ehe",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "erziehung"
+          ],
+          "explanation": "Genitivo plurale: «der Kinder», senza desinenza sul nome. Con «von» sarebbe «von den Kindern», con il dativo.",
+          "prompt": "Die Erziehung ___ Kinder kostet viel Geduld. (dei: genitivo)",
+          "answers": [
+            "der"
+          ],
+          "full": "Die Erziehung der Kinder kostet viel Geduld.",
+          "id": "der-bruder-von-anna-f-der",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "den",
+            "des",
+            "die",
+            "von"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ehefrau",
+            "kollege"
+          ],
+          "explanation": "Dopo «von» sempre il dativo: «von einem Kollegen». Il genitivo sarebbe «eines Kollegen», senza «von».",
+          "prompt": "Sie ist die Ehefrau von ___ Kollegen. (un)",
+          "answers": [
+            "einem"
+          ],
+          "full": "Sie ist die Ehefrau von einem Kollegen.",
+          "id": "der-bruder-von-anna-f-einem",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ein",
+            "einen",
+            "eines",
+            "einer"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verwandt"
+          ],
+          "explanation": "«verwandt mit» + dativo: «mit dem Chef». L'italiano dice «parente di», il tedesco «con».",
+          "prompt": "Ich bin ___ dem Chef nicht verwandt. (con)",
+          "answers": [
+            "mit"
+          ],
+          "full": "Ich bin mit dem Chef nicht verwandt.",
+          "id": "der-bruder-von-anna-f-mit",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "von",
+            "zu",
+            "bei"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "erziehen",
+            "schwester"
+          ],
+          "explanation": "«crescere i figli» è «erziehen»; «wachsen» vuol dire solo diventare più grande. Chi lo fa da solo è «alleinerziehend».",
+          "prompt": "Mia sorella cresce i suoi figli da sola.",
+          "answers": [
+            "Meine Schwester erzieht ihre Kinder allein.",
+            "Meine Schwester erzieht ihre Kinder alleine."
+          ],
+          "full": "Meine Schwester erzieht ihre Kinder allein.",
+          "id": "der-bruder-von-anna-t-erzieht",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verhaeltnis",
+            "beziehung",
+            "schwiegereltern"
+          ],
+          "explanation": "«rapporto con» è «das Verhältnis zu» + dativo, oppure «die Beziehung zu». «zu» è la preposizione più usata; si sente anche «mit».",
+          "prompt": "Il rapporto con i miei suoceri è buono.",
+          "answers": [
+            "Das Verhältnis zu meinen Schwiegereltern ist gut.",
+            "Die Beziehung zu meinen Schwiegereltern ist gut.",
+            "Das Verhältnis mit meinen Schwiegereltern ist gut.",
+            "Die Beziehung mit meinen Schwiegereltern ist gut.",
+            "Mein Verhältnis zu meinen Schwiegereltern ist gut.",
+            "Meine Beziehung zu meinen Schwiegereltern ist gut."
+          ],
+          "full": "Das Verhältnis zu meinen Schwiegereltern ist gut.",
+          "id": "der-bruder-von-anna-t-verhaeltnis",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "getrennt",
+            "ehefrau",
+            "bruder"
+          ],
+          "explanation": "Con il nome proprio: «Annas Bruder» oppure «der Bruder von Anna». «getrennt von» + dativo: «von seiner Ehefrau».",
+          "prompt": "Il fratello di Anna vive separato da sua moglie.",
+          "answers": [
+            "Annas Bruder lebt getrennt von seiner Ehefrau.",
+            "Annas Bruder lebt von seiner Ehefrau getrennt.",
+            "Der Bruder von Anna lebt getrennt von seiner Ehefrau.",
+            "Der Bruder von Anna lebt von seiner Ehefrau getrennt.",
+            "Annas Bruder lebt getrennt von seiner Frau.",
+            "Annas Bruder lebt von seiner Frau getrennt.",
+            "Der Bruder von Anna lebt getrennt von seiner Frau.",
+            "Der Bruder von Anna lebt von seiner Frau getrennt."
+          ],
+          "full": "Annas Bruder lebt getrennt von seiner Ehefrau.",
+          "id": "der-bruder-von-anna-t-getrennt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "schwanger",
+            "schwester"
+          ],
+          "explanation": "«una delle mie sorelle» = «eine meiner Schwestern», con il genitivo plurale. Nel parlato anche «eine von meinen Schwestern».",
+          "prompt": "Una delle mie sorelle è incinta da maggio.",
+          "words": [
+            "meiner",
+            "Mai",
+            "Schwestern",
+            "schwanger",
+            "ist",
+            "Eine",
+            "seit"
+          ],
+          "answer": [
+            "Eine",
+            "meiner",
+            "Schwestern",
+            "ist",
+            "seit",
+            "Mai",
+            "schwanger"
+          ],
+          "orders": [
+            [
+              "Seit",
+              "Mai",
+              "ist",
+              "eine",
+              "meiner",
+              "Schwestern",
+              "schwanger"
+            ]
+          ],
+          "id": "der-bruder-von-anna-r-schwanger",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "trennung",
+            "eltern"
+          ],
+          "explanation": "«ihrer Eltern» è genitivo plurale e sta subito dopo «Trennung». Tutto il gruppo occupa il primo posto, poi viene il verbo.",
+          "prompt": "Dopo la separazione dei suoi genitori abitò da noi.",
+          "words": [
+            "ihrer",
+            "sie",
+            "Eltern",
+            "Nach",
+            "uns",
+            "der",
+            "Trennung",
+            "wohnte",
+            "bei"
+          ],
+          "answer": [
+            "Nach",
+            "der",
+            "Trennung",
+            "ihrer",
+            "Eltern",
+            "wohnte",
+            "sie",
+            "bei",
+            "uns"
+          ],
+          "orders": [
+            [
+              "Sie",
+              "wohnte",
+              "nach",
+              "der",
+              "Trennung",
+              "ihrer",
+              "Eltern",
+              "bei",
+              "uns"
+            ],
+            [
+              "Bei",
+              "uns",
+              "wohnte",
+              "sie",
+              "nach",
+              "der",
+              "Trennung",
+              "ihrer",
+              "Eltern"
+            ],
+            [
+              "Sie",
+              "wohnte",
+              "bei",
+              "uns",
+              "nach",
+              "der",
+              "Trennung",
+              "ihrer",
+              "Eltern"
+            ]
+          ],
+          "id": "der-bruder-von-anna-r-trennung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "alleinerziehend",
+            "beziehung",
+            "scheidung"
+          ],
+          "explanation": "«alleinerziehend» = «allein» + «erziehend»: chi cresce i figli senza l'altro genitore. «die Beziehung» qui è la relazione di coppia.",
+          "spoken": "Seit der Scheidung ist meine Schwester alleinerziehend, aber jetzt hat sie eine neue Beziehung.",
+          "options": [
+            "Dal divorzio mia sorella vive da sola, e non vuole una nuova relazione.",
+            "Dopo la separazione mia sorella è tornata dai genitori con i figli.",
+            "Dal divorzio mia sorella cresce i figli da sola, ma adesso ha una nuova relazione.",
+            "Mia sorella cresce i figli da sola, ma è ancora sposata."
+          ],
+          "answer": 2,
+          "id": "der-bruder-von-anna-h-alleinerziehend",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "schwangerschaft"
+          ],
+          "explanation": "È «die Schwangerschaft»: i nomi in «-schaft» sono sempre femminili, come «die Verwandtschaft» e «die Gewerkschaft».",
+          "noun": "Schwangerschaft",
+          "answer": "feminine",
+          "id": "der-bruder-von-anna-g-schwangerschaft",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "der-name-des-nachbarn",
+      "title": "Il nome del vicino",
+      "canDo": "So usare bene nomi come Herr, Name, Nachbar e Kunde in tutti i casi.",
+      "topic": "public",
+      "grammar": "Alcuni nomi maschili prendono «-n» o «-en» in tutti i casi tranne il nominativo singolare: è la declinazione in «-n». «der Kollege», ma «den Kollegen», «dem Kollegen», «des Kollegen». Al genitivo non c'è «-s»: «des Kollegen», mai «des Kolleges». Li riconosci così. Primo: nomi maschili in «-e» che indicano persone o animali: «der Kollege», «der Kunde», «der Junge», «der Neffe», «der Franzose», «der Löwe». Le cose in «-e» restano fuori: «der Käse», «des Käses». Secondo: parole di origine straniera con l'accento sull'ultima sillaba, in «-ist», «-ent», «-ant», «-at», «-graf», «-ekt»: «der Polizist», «der Student», «der Lieferant», «der Soldat», «der Fotograf», «der Architekt». Terzo, un piccolo gruppo da imparare a memoria: «der Mensch», «der Nachbar», «der Bauer», «der Bär» e «der Herr», che fa «Herrn» al singolare e «Herren» al plurale. Tre nomi hanno in più una «-s» al genitivo: «der Name, des Namens», «der Gedanke, des Gedankens», e l'unico neutro, «das Herz»: «das Herz», «dem Herzen», «des Herzens».",
+      "grammarTag": "n-declension",
+      "intro": {
+        "text": "Declinazione in «-n»: «der Kollege», ma «den, dem, des Kollegen». Maschili in «-e» (persone, animali), in «-ist», «-ent», «-ant», «-at», «-graf», e «Herr», «Mensch», «Nachbar», «Bauer», «Bär».",
+        "examples": [
+          {
+            "text": "Kennst du den Namen des Nachbarn?",
+            "translation": "Conosci il nome del vicino?"
+          },
+          {
+            "text": "Ich habe Herrn Rossi einen Brief geschrieben.",
+            "translation": "Ho scritto una lettera al signor Rossi."
+          },
+          {
+            "text": "Das ist das Auto eines Kollegen.",
+            "translation": "Questa è l'auto di un collega."
+          },
+          {
+            "text": "Niemand kennt diesen Menschen.",
+            "translation": "Nessuno conosce questa persona."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bauer",
+          "term": "Bauer",
+          "meaning": "contadino, agricoltore",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Bauern",
+          "examples": [
+            {
+              "text": "Der Bauer steht jeden Tag um fünf Uhr auf.",
+              "translation": "Il contadino si alza ogni giorno alle cinque."
+            },
+            {
+              "text": "Wir kaufen die Eier bei einem Bauern im Dorf.",
+              "translation": "Compriamo le uova da un contadino del paese."
+            }
+          ],
+          "genitive": "Bauern"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "soldat",
+          "term": "Soldat",
+          "meaning": "soldato",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Soldaten",
+          "examples": [
+            {
+              "text": "Mein Großvater war Soldat.",
+              "translation": "Mio nonno era soldato."
+            },
+            {
+              "text": "Die Mutter schrieb dem Soldaten oft einen Brief.",
+              "translation": "La madre scriveva spesso una lettera al soldato."
+            }
+          ],
+          "genitive": "Soldaten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "polizist",
+          "term": "Polizist",
+          "meaning": "poliziotto, agente di polizia",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Polizisten",
+          "examples": [
+            {
+              "text": "Der Polizist zeigte uns den Weg.",
+              "translation": "Il poliziotto ci indicò la strada."
+            },
+            {
+              "text": "Sie fragte einen Polizisten nach dem Weg.",
+              "translation": "Chiese la strada a un poliziotto."
+            }
+          ],
+          "genitive": "Polizisten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "praesident",
+          "term": "Präsident",
+          "meaning": "presidente",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Präsidenten",
+          "examples": [
+            {
+              "text": "Der Präsident besuchte unsere Stadt.",
+              "translation": "Il presidente visitò la nostra città."
+            },
+            {
+              "text": "Die Frau des Präsidenten kam auch.",
+              "translation": "Venne anche la moglie del presidente."
+            }
+          ],
+          "genitive": "Präsidenten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fotograf",
+          "term": "Fotograf",
+          "meaning": "fotografo",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Fotografen",
+          "examples": [
+            {
+              "text": "Der Fotograf macht Fotos von der Hochzeit.",
+              "translation": "Il fotografo fa le foto del matrimonio."
+            },
+            {
+              "text": "Wir haben den Fotografen schon bezahlt.",
+              "translation": "Abbiamo già pagato il fotografo."
+            }
+          ],
+          "genitive": "Fotografen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "architekt",
+          "term": "Architekt",
+          "meaning": "architetto",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Architekten",
+          "examples": [
+            {
+              "text": "Ein Architekt plant das neue Haus.",
+              "translation": "Un architetto progetta la nuova casa."
+            },
+            {
+              "text": "Das Büro des Architekten liegt neben dem Bahnhof.",
+              "translation": "Lo studio dell'architetto si trova accanto alla stazione."
+            }
+          ],
+          "genitive": "Architekten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "franzose",
+          "term": "Franzose",
+          "meaning": "francese (uomo)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Franzosen",
+          "examples": [
+            {
+              "text": "Ihr Ehemann ist Franzose.",
+              "translation": "Suo marito è francese."
+            },
+            {
+              "text": "Im Urlaub habe ich einen Franzosen kennengelernt.",
+              "translation": "In vacanza ho conosciuto un francese."
+            }
+          ],
+          "genitive": "Franzosen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "pole",
+          "term": "Pole",
+          "meaning": "polacco (uomo)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Polen",
+          "examples": [
+            {
+              "text": "Mein Schwager ist Pole.",
+              "translation": "Mio cognato è polacco."
+            },
+            {
+              "text": "Sie arbeitet mit einem Polen zusammen.",
+              "translation": "Lavora insieme a un polacco."
+            }
+          ],
+          "genitive": "Polen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gedanke",
+          "term": "Gedanke",
+          "meaning": "pensiero, idea",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Gedanken",
+          "examples": [
+            {
+              "text": "Das ist ein schöner Gedanke.",
+              "translation": "È un bel pensiero."
+            },
+            {
+              "text": "Der Gedanke an die Prüfung machte ihm Angst.",
+              "translation": "Il pensiero dell'esame gli faceva paura."
+            }
+          ],
+          "genitive": "Gedankens"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "herz",
+          "term": "Herz",
+          "meaning": "cuore",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Herzen",
+          "examples": [
+            {
+              "text": "Sie hat ein gutes Herz.",
+              "translation": "Ha un cuore buono."
+            },
+            {
+              "text": "Mein Vater hat Probleme mit dem Herzen.",
+              "translation": "Mio padre ha problemi di cuore."
+            }
+          ],
+          "genitive": "Herzens"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "loewe",
+          "term": "Löwe",
+          "meaning": "leone",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Löwen",
+          "examples": [
+            {
+              "text": "Der Löwe schläft fast den ganzen Tag.",
+              "translation": "Il leone dorme quasi tutto il giorno."
+            },
+            {
+              "text": "Im Zoo sahen die Kinder einen Löwen.",
+              "translation": "Allo zoo i bambini videro un leone."
+            }
+          ],
+          "genitive": "Löwen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "baer",
+          "term": "Bär",
+          "meaning": "orso",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Bären",
+          "examples": [
+            {
+              "text": "Der Bär ist ein starkes Tier.",
+              "translation": "L'orso è un animale forte."
+            },
+            {
+              "text": "Hast du den Bären im Zoo gesehen?",
+              "translation": "Hai visto l'orso allo zoo?"
+            }
+          ],
+          "genitive": "Bären"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hase",
+          "term": "Hase",
+          "meaning": "lepre",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Hasen",
+          "examples": [
+            {
+              "text": "Der Hase läuft sehr schnell.",
+              "translation": "La lepre corre molto veloce."
+            },
+            {
+              "text": "Die Kinder suchten den Hasen im Garten.",
+              "translation": "I bambini cercarono la lepre in giardino."
+            }
+          ],
+          "genitive": "Hasen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lieferant",
+          "term": "Lieferant",
+          "meaning": "fornitore; chi consegna la merce",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Lieferanten",
+          "examples": [
+            {
+              "text": "Der Lieferant kommt jeden Montag.",
+              "translation": "Il fornitore viene ogni lunedì."
+            },
+            {
+              "text": "Wir warten seit zwei Stunden auf den Lieferanten.",
+              "translation": "Aspettiamo il fornitore da due ore."
+            }
+          ],
+          "genitive": "Lieferanten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kandidat",
+          "term": "Kandidat",
+          "meaning": "candidato",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Kandidaten",
+          "examples": [
+            {
+              "text": "Der Kandidat stellte sich vor.",
+              "translation": "Il candidato si presentò."
+            },
+            {
+              "text": "Welchen Kandidaten wählst du?",
+              "translation": "Quale candidato voti?"
+            }
+          ],
+          "genitive": "Kandidaten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "fotograf",
+            "name"
+          ],
+          "explanation": "Due nomi in «-n»: «den Namen» (accusativo) e «des Fotografen» (genitivo). Questi nomi al genitivo non prendono «-s».",
+          "prompt": "Conosci il nome del fotografo?",
+          "optionsIn": "learned",
+          "options": [
+            "Kennst du den Name des Fotografen?",
+            "Kennst du den Namen des Fotografs?",
+            "Kennst du den Namen des Fotograf?",
+            "Kennst du den Namen des Fotografen?"
+          ],
+          "answer": 3,
+          "id": "der-name-des-nachbarn-c-fotografen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "polizist",
+            "franzose",
+            "name"
+          ],
+          "explanation": "Al nominativo niente desinenza: «der Polizist». Negli altri casi «-n» o «-en»: «den Franzosen» (accusativo), «nach seinem Namen» (dativo).",
+          "prompt": "Il poliziotto chiede il nome al francese.",
+          "optionsIn": "learned",
+          "options": [
+            "Der Polizist fragt den Franzose nach seinem Name.",
+            "Der Polizist fragt den Franzosen nach seinem Namen.",
+            "Der Polizisten fragt den Franzosen nach seinem Namen.",
+            "Der Polizist fragt den Franzosen nach seinem Name."
+          ],
+          "answer": 1,
+          "id": "der-name-des-nachbarn-c-polizist",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "praesident",
+            "soldat"
+          ],
+          "explanation": "«mit» vuole il dativo: «einem», e il nome in «-at» prende «-en»: «mit einem Soldaten». Il soggetto resta «der Präsident».",
+          "prompt": "Il presidente parla con un soldato.",
+          "optionsIn": "learned",
+          "options": [
+            "Der Präsidenten spricht mit einem Soldaten.",
+            "Der Präsident spricht mit einem Soldat.",
+            "Der Präsident spricht mit einem Soldaten.",
+            "Der Präsident spricht mit einen Soldaten."
+          ],
+          "answer": 2,
+          "id": "der-name-des-nachbarn-c-soldaten",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "architekt"
+          ],
+          "explanation": "I nomi in «-ekt» seguono la declinazione in «-n»: «des Architekten», senza «-s».",
+          "prompt": "Das ist das Büro des ___. (l'architetto)",
+          "answers": [
+            "Architekten"
+          ],
+          "full": "Das ist das Büro des Architekten.",
+          "id": "der-name-des-nachbarn-f-architekten",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Architekt",
+            "Architekts",
+            "Architektes"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "loewe",
+            "baer"
+          ],
+          "explanation": "«der Löwe» è un maschile in «-e» che indica un animale: all'accusativo «einen Löwen». Anche «der Bär» fa «einen Bären».",
+          "prompt": "Im Zoo haben wir einen ___ und einen Bären gesehen. (il leone)",
+          "answers": [
+            "Löwen"
+          ],
+          "full": "Im Zoo haben wir einen Löwen und einen Bären gesehen.",
+          "id": "der-name-des-nachbarn-f-loewen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Löwe",
+            "Löwes",
+            "Löw"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "herz"
+          ],
+          "explanation": "«das Herz» è l'unico neutro del gruppo: all'accusativo resta «das Herz», ma al dativo fa «dem Herzen» e al genitivo «des Herzens».",
+          "prompt": "Er ist ein Mann mit einem großen ___. (il cuore)",
+          "answers": [
+            "Herzen"
+          ],
+          "full": "Er ist ein Mann mit einem großen Herzen.",
+          "id": "der-name-des-nachbarn-f-herzen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Herz",
+            "Herzes",
+            "Herzens"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "lieferant",
+            "bauer"
+          ],
+          "explanation": "«der Lieferant» è soggetto, quindi senza desinenza. «der Bauer» al genitivo fa «des Bauern»; nel parlato «vom Bauern», sempre con «-n».",
+          "prompt": "Il fornitore porta la verdura del contadino.",
+          "answers": [
+            "Der Lieferant bringt das Gemüse des Bauern.",
+            "Der Lieferant bringt das Gemüse des Bauers.",
+            "Der Lieferant bringt das Gemüse vom Bauern.",
+            "Der Lieferant bringt das Gemüse von dem Bauern."
+          ],
+          "full": "Der Lieferant bringt das Gemüse des Bauern.",
+          "id": "der-name-des-nachbarn-t-lieferant",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gedanke"
+          ],
+          "explanation": "«der Gedanke» prende «-n» come «der Name»: «diesen Gedanken». Al genitivo ha in più una «-s»: «des Gedankens».",
+          "prompt": "Non posso dimenticare questo pensiero.",
+          "answers": [
+            "Ich kann diesen Gedanken nicht vergessen."
+          ],
+          "full": "Ich kann diesen Gedanken nicht vergessen.",
+          "id": "der-name-des-nachbarn-t-gedanken",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "pole",
+            "schwester"
+          ],
+          "explanation": "«der Pole» è un maschile in «-e» che indica una persona: all'accusativo «einen Polen». «Polen» è anche il nome del paese, la Polonia.",
+          "prompt": "Mia sorella ha sposato un polacco.",
+          "words": [
+            "hat",
+            "geheiratet",
+            "Schwester",
+            "einen",
+            "Meine",
+            "Polen"
+          ],
+          "answer": [
+            "Meine",
+            "Schwester",
+            "hat",
+            "einen",
+            "Polen",
+            "geheiratet"
+          ],
+          "orders": [
+            [
+              "Einen",
+              "Polen",
+              "hat",
+              "meine",
+              "Schwester",
+              "geheiratet"
+            ]
+          ],
+          "id": "der-name-des-nachbarn-r-polen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "kandidat"
+          ],
+          "explanation": "«fare una domanda a qualcuno» è «jemandem eine Frage stellen»: la persona al dativo, «dem Kandidaten», con «-en».",
+          "prompt": "Tutti hanno fatto domande al candidato.",
+          "words": [
+            "dem",
+            "Alle",
+            "haben",
+            "gestellt",
+            "Fragen",
+            "Kandidaten"
+          ],
+          "answer": [
+            "Alle",
+            "haben",
+            "dem",
+            "Kandidaten",
+            "Fragen",
+            "gestellt"
+          ],
+          "orders": [
+            [
+              "Dem",
+              "Kandidaten",
+              "haben",
+              "alle",
+              "Fragen",
+              "gestellt"
+            ],
+            [
+              "Fragen",
+              "haben",
+              "alle",
+              "dem",
+              "Kandidaten",
+              "gestellt"
+            ]
+          ],
+          "id": "der-name-des-nachbarn-r-kandidaten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "hase",
+            "baer"
+          ],
+          "explanation": "Il soggetto è al nominativo, senza desinenza: «der Hase». Dopo «vor» c'è il dativo, con «-en»: «vor dem Bären».",
+          "spoken": "Der Hase hatte keine Angst vor dem Bären.",
+          "options": [
+            "La lepre non aveva paura dell'orso.",
+            "L'orso non aveva paura della lepre.",
+            "La lepre aveva paura del leone.",
+            "Il leone non aveva paura dell'orso."
+          ],
+          "answer": 0,
+          "id": "der-name-des-nachbarn-h-hase",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "bauer",
+            "fotograf"
+          ],
+          "explanation": "«der Bauer» è soggetto e resta senza desinenza; «dem Fotografen» è dativo e prende «-en».",
+          "spoken": "Der Bauer zeigte dem Fotografen seinen Hof.",
+          "answers": [
+            "Der Bauer zeigte dem Fotografen seinen Hof."
+          ],
+          "id": "der-name-des-nachbarn-d-bauer",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "architekt",
+            "fotograf"
+          ],
+          "explanation": "L'accento cade sull'ultima sillaba: Archi-TEKT, Foto-GRAF, e ci resta quando si aggiunge «-en». In «Architekt» il «ch» è il suono dolce di «ich».",
+          "phrase": "der Architekt und der Fotograf",
+          "meaning": "l'architetto e il fotografo",
+          "id": "der-name-des-nachbarn-p-architekt",
+          "skill": "speaking",
+          "activity": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "am-ende-des-langen-tages",
+      "title": "Alla fine di una lunga giornata",
+      "canDo": "So descrivere una lite e una riconciliazione in famiglia, con gli aggettivi al genitivo.",
+      "topic": "personal",
+      "grammar": "Al genitivo l'aggettivo che sta fra un articolo e il nome finisce sempre in «-en»: è la regola più semplice di tutta la tabella. Maschile e neutro: «des langen Tages», «eines alten Hauses», «meines kleinen Bruders». Femminile: «der alten Frau», «einer guten Freundin», «meiner kleinen Schwester». Plurale: «der jungen Leute», «meiner alten Freunde». Il segno del genitivo sta sull'articolo e, al maschile e al neutro, sul nome: l'aggettivo non lo ripete. Per questo «des langes Tages» è sbagliato: la «-s» c'è già due volte. Dopo «-en» il nome maschile o neutro conserva la sua «-s» o «-es»: «des langen Tages». Con i nomi della declinazione in «-n» tutto finisce in «-n»: «des neuen Kollegen». Così la tabella degli aggettivi è completa: dopo un articolo, al dativo e al genitivo, sempre «-en».",
+      "grammarTag": "adjective-endings-genitive",
+      "intro": {
+        "text": "Fra articolo e nome, al genitivo l'aggettivo finisce sempre in «-en»: «des langen Tages», «einer alten Frau», «der jungen Leute». Mai «des langes Tages».",
+        "examples": [
+          {
+            "text": "Am Ende des langen Tages waren alle müde.",
+            "translation": "Alla fine della lunga giornata erano tutti stanchi."
+          },
+          {
+            "text": "Das ist das Auto eines alten Freundes.",
+            "translation": "Questa è l'auto di un vecchio amico."
+          },
+          {
+            "text": "Die Wohnung meiner kleinen Schwester ist schön.",
+            "translation": "L'appartamento della mia sorellina è bello."
+          },
+          {
+            "text": "Die Sorgen der jungen Eltern sind groß.",
+            "translation": "Le preoccupazioni dei giovani genitori sono grandi."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "streit",
+          "term": "Streit",
+          "meaning": "lite, litigio",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Streit der zwei Brüder dauerte viele Jahre.",
+              "translation": "La lite dei due fratelli durò molti anni."
+            },
+            {
+              "text": "Nach dem Streit sprachen sie eine Woche nicht mehr.",
+              "translation": "Dopo la lite non si parlarono più per una settimana."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "konflikt",
+          "term": "Konflikt",
+          "meaning": "conflitto",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Konflikte",
+          "examples": [
+            {
+              "text": "In vielen Familien gibt es Konflikte.",
+              "translation": "In molte famiglie ci sono conflitti."
+            },
+            {
+              "text": "Der Konflikt zwischen Vater und Sohn wurde immer schlimmer.",
+              "translation": "Il conflitto tra padre e figlio diventò sempre più grave."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "versoehnung",
+          "term": "Versöhnung",
+          "meaning": "riconciliazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Versöhnungen",
+          "examples": [
+            {
+              "text": "Nach der Versöhnung feierten alle zusammen.",
+              "translation": "Dopo la riconciliazione festeggiarono tutti insieme."
+            },
+            {
+              "text": "Die Versöhnung der alten Freunde machte alle glücklich.",
+              "translation": "La riconciliazione dei vecchi amici rese tutti felici."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "versoehnen",
+          "term": "versöhnen",
+          "meaning": "sich versöhnen (mit + dat.): riconciliarsi, fare pace (con)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "versöhnt",
+          "preterite": "versöhnte",
+          "reflexive": true,
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          },
+          "examples": [
+            {
+              "text": "Hast du dich mit deinem Bruder versöhnt?",
+              "translation": "Hai fatto pace con tuo fratello?"
+            },
+            {
+              "text": "Am Ende des langen Abends versöhnten sie sich.",
+              "translation": "Alla fine della lunga serata fecero pace."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verzeihen",
+          "term": "verzeihen",
+          "meaning": "perdonare (+ dat.: a qualcuno)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verziehen",
+          "preterite": "verzieh",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Kannst du mir verzeihen?",
+              "translation": "Puoi perdonarmi?"
+            },
+            {
+              "text": "Sie verzieh ihrem Mann den Fehler.",
+              "translation": "Perdonò l'errore a suo marito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entschuldigen",
+          "term": "entschuldigen",
+          "meaning": "sich entschuldigen (bei + dat., für + acc.): scusarsi (con qualcuno, di qualcosa)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "entschuldigt",
+          "preterite": "entschuldigte",
+          "reflexive": true,
+          "governs": {
+            "case": "dative",
+            "preposition": "bei"
+          },
+          "examples": [
+            {
+              "text": "Ich möchte mich bei dir entschuldigen.",
+              "translation": "Vorrei scusarmi con te."
+            },
+            {
+              "text": "Er entschuldigte sich für seinen Fehler.",
+              "translation": "Si scusò del suo errore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sorge",
+          "term": "Sorge",
+          "meaning": "preoccupazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Sorgen",
+          "examples": [
+            {
+              "text": "Seine größte Sorge war die Gesundheit des alten Vaters.",
+              "translation": "La sua preoccupazione più grande era la salute del vecchio padre."
+            },
+            {
+              "text": "Mit ihren Sorgen ging sie immer zu ihrer Tante.",
+              "translation": "Con le sue preoccupazioni andava sempre da sua zia."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "sich-sorgen-machen",
+          "term": "sich Sorgen machen",
+          "meaning": "preoccuparsi (um + acc.: per)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich mache mir Sorgen um meine Mutter.",
+              "translation": "Sono preoccupato per mia madre."
+            },
+            {
+              "text": "Mach dir keine Sorgen, alles wird gut!",
+              "translation": "Non preoccuparti, andrà tutto bene!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vorwurf",
+          "term": "Vorwurf",
+          "meaning": "rimprovero, accusa",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Vorwürfe",
+          "examples": [
+            {
+              "text": "Das ist kein Vorwurf, nur eine Frage.",
+              "translation": "Non è un rimprovero, solo una domanda."
+            },
+            {
+              "text": "Er machte seiner Schwester schwere Vorwürfe.",
+              "translation": "Fece pesanti rimproveri a sua sorella."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vorwerfen",
+          "term": "vorwerfen",
+          "meaning": "rimproverare, rinfacciare (+ dat.: a qualcuno)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "vorgeworfen",
+          "preterite": "warf vor",
+          "present": {
+            "du": "wirfst vor",
+            "er": "wirft vor"
+          },
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Was wirfst du mir vor?",
+              "translation": "Che cosa mi rimproveri?"
+            },
+            {
+              "text": "Sie warf ihm vor, nie zu Hause zu sein.",
+              "translation": "Gli rimproverò di non essere mai a casa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "schlimm",
+          "term": "schlimm",
+          "meaning": "grave, brutto (di una situazione)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Streit war schlimm, aber jetzt ist alles wieder gut.",
+              "translation": "La lite è stata brutta, ma adesso va di nuovo tutto bene."
+            },
+            {
+              "text": "Es ist nicht so schlimm, wie du denkst.",
+              "translation": "Non è così grave come pensi."
+            }
+          ],
+          "comparative": "schlimmer",
+          "superlative": "am schlimmsten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ruecksicht",
+          "term": "Rücksicht",
+          "meaning": "riguardo, considerazione (Rücksicht nehmen auf + acc.: avere riguardo per)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Nimm bitte Rücksicht auf deine kleine Schwester!",
+              "translation": "Abbi riguardo per la tua sorellina, per favore!"
+            },
+            {
+              "text": "Die Kinder nahmen keine Rücksicht auf die Großmutter.",
+              "translation": "I bambini non avevano nessun riguardo per la nonna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gegenseitig",
+          "term": "gegenseitig",
+          "meaning": "reciproco; a vicenda",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Wir helfen uns gegenseitig.",
+              "translation": "Ci aiutiamo a vicenda."
+            },
+            {
+              "text": "In einer Familie braucht man gegenseitige Hilfe.",
+              "translation": "In una famiglia serve l'aiuto reciproco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "eifersuechtig",
+          "term": "eifersüchtig",
+          "meaning": "geloso (auf + acc.: di)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Junge ist eifersüchtig auf seinen kleinen Bruder.",
+              "translation": "Il bambino è geloso del suo fratellino."
+            },
+            {
+              "text": "Sei nicht so eifersüchtig!",
+              "translation": "Non essere così geloso!"
+            }
+          ],
+          "comparative": "eifersüchtiger",
+          "superlative": "am eifersüchtigsten",
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          }
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "grosszuegig",
+          "term": "großzügig",
+          "meaning": "generoso",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Meine Tante ist sehr großzügig.",
+              "translation": "Mia zia è molto generosa."
+            },
+            {
+              "text": "Das war ein großzügiges Geschenk.",
+              "translation": "È stato un regalo generoso."
+            }
+          ],
+          "comparative": "großzügiger",
+          "superlative": "am großzügigsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "streit",
+            "lang"
+          ],
+          "explanation": "Al genitivo l'aggettivo finisce in «-en»: «des langen Streits». La «-s» sta sull'articolo e sul nome, non sull'aggettivo.",
+          "prompt": "Alla fine della lunga lite erano tutti stanchi.",
+          "optionsIn": "learned",
+          "options": [
+            "Am Ende des langes Streits waren alle müde.",
+            "Am Ende des lange Streits waren alle müde.",
+            "Am Ende des langen Streits waren alle müde.",
+            "Am Ende des langen Streit waren alle müde."
+          ],
+          "answer": 2,
+          "id": "am-ende-des-langen-tages-c-langen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "grosszuegig",
+            "tante"
+          ],
+          "explanation": "Genitivo femminile: «einer» e l'aggettivo in «-en», «einer großzügigen Tante». Il nome femminile non cambia.",
+          "prompt": "È il regalo di una zia generosa.",
+          "optionsIn": "learned",
+          "options": [
+            "Das ist das Geschenk einer großzügigen Tante.",
+            "Das ist das Geschenk einer großzügige Tante.",
+            "Das ist das Geschenk einer großzügiger Tante.",
+            "Das ist das Geschenk eine großzügigen Tante."
+          ],
+          "answer": 0,
+          "id": "am-ende-des-langen-tages-c-grosszuegigen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "verzeihen",
+            "bruder"
+          ],
+          "explanation": "«verzeihen» vuole il dativo della persona, come «helfen»: «deinem Bruder». L'infinito va in fondo dopo il verbo modale.",
+          "prompt": "Riesci a perdonare tuo fratello?",
+          "optionsIn": "learned",
+          "options": [
+            "Kannst du deinen Bruder verzeihen?",
+            "Kannst du dein Bruder verzeihen?",
+            "Kannst du verzeihen deinem Bruder?",
+            "Kannst du deinem Bruder verzeihen?"
+          ],
+          "answer": 3,
+          "id": "am-ende-des-langen-tages-c-verzeihen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "sorge",
+            "jung"
+          ],
+          "explanation": "Genitivo femminile: «der jungen Mutter». Dopo l'articolo, al genitivo, l'aggettivo finisce sempre in «-en».",
+          "prompt": "Die Sorgen der ___ Mutter waren groß. (giovane)",
+          "answers": [
+            "jungen"
+          ],
+          "full": "Die Sorgen der jungen Mutter waren groß.",
+          "id": "am-ende-des-langen-tages-f-jungen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "junge",
+            "junger",
+            "junges",
+            "jung"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "vorwurf",
+            "entschuldigen"
+          ],
+          "explanation": "«des letzten Abends»: aggettivo in «-en», poi il nome con la sua «-s». «sich entschuldigen für» + accusativo: «für die Vorwürfe».",
+          "prompt": "Er entschuldigte sich für die Vorwürfe des ___ Abends. (scorso)",
+          "answers": [
+            "letzten"
+          ],
+          "full": "Er entschuldigte sich für die Vorwürfe des letzten Abends.",
+          "id": "am-ende-des-langen-tages-f-letzten",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "letzte",
+            "letztes",
+            "letzter",
+            "letztem"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "eifersuechtig"
+          ],
+          "explanation": "«eifersüchtig auf» + accusativo: «auf meinen neuen Freund», come «böse auf» e «stolz auf». L'italiano dice «geloso di».",
+          "prompt": "Meine Schwester ist eifersüchtig ___ meinen neuen Freund. (di)",
+          "answers": [
+            "auf"
+          ],
+          "full": "Meine Schwester ist eifersüchtig auf meinen neuen Freund.",
+          "id": "am-ende-des-langen-tages-f-auf",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "von",
+            "für",
+            "an",
+            "mit"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "sich-sorgen-machen",
+            "alt",
+            "vater"
+          ],
+          "explanation": "«sich Sorgen machen um» + accusativo: «um die Gesundheit». Il pronome è al dativo: «mir». Poi il genitivo con l'aggettivo in «-en»: «meines alten Vaters».",
+          "prompt": "Mi preoccupo per la salute di mio padre anziano.",
+          "answers": [
+            "Ich mache mir Sorgen um die Gesundheit meines alten Vaters.",
+            "Ich mache mir um die Gesundheit meines alten Vaters Sorgen."
+          ],
+          "full": "Ich mache mir Sorgen um die Gesundheit meines alten Vaters.",
+          "id": "am-ende-des-langen-tages-t-sorgen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gegenseitig",
+            "familie"
+          ],
+          "explanation": "«a vicenda» è «gegenseitig», insieme al pronome riflessivo: «wir helfen uns gegenseitig».",
+          "prompt": "In famiglia ci aiutiamo a vicenda.",
+          "answers": [
+            "In der Familie helfen wir uns gegenseitig.",
+            "Wir helfen uns in der Familie gegenseitig."
+          ],
+          "full": "In der Familie helfen wir uns gegenseitig.",
+          "id": "am-ende-des-langen-tages-t-gegenseitig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "versoehnen",
+            "schwester"
+          ],
+          "explanation": "«fare pace con» è «sich versöhnen mit» + dativo: «mit deiner Schwester». Il participio non ha «ge-»: «versöhnt».",
+          "prompt": "Hai fatto pace con tua sorella?",
+          "answers": [
+            "Hast du dich mit deiner Schwester versöhnt?"
+          ],
+          "full": "Hast du dich mit deiner Schwester versöhnt?",
+          "id": "am-ende-des-langen-tages-t-versoehnt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "schlimm",
+            "konflikt",
+            "versoehnung"
+          ],
+          "explanation": "«des schlimmen Konflikts»: articolo con «-s», aggettivo in «-en», nome con «-s». «am Ende stehen» = esserci alla fine.",
+          "prompt": "Alla fine del brutto conflitto ci fu una riconciliazione.",
+          "words": [
+            "schlimmen",
+            "eine",
+            "Am",
+            "Ende",
+            "stand",
+            "des",
+            "Konflikts",
+            "Versöhnung"
+          ],
+          "answer": [
+            "Am",
+            "Ende",
+            "des",
+            "schlimmen",
+            "Konflikts",
+            "stand",
+            "eine",
+            "Versöhnung"
+          ],
+          "orders": [
+            [
+              "Eine",
+              "Versöhnung",
+              "stand",
+              "am",
+              "Ende",
+              "des",
+              "schlimmen",
+              "Konflikts"
+            ]
+          ],
+          "id": "am-ende-des-langen-tages-r-konflikt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "vorwerfen",
+            "ruecksicht"
+          ],
+          "explanation": "Frase completa: «Er wirft ihr vor, keine Rücksicht zu nehmen.» «vorwerfen» è separabile e vuole il dativo della persona («ihr»); poi «zu» + infinito.",
+          "prompt": "Le rimprovera di non avere nessun riguardo.",
+          "words": [
+            "wirft",
+            "Er",
+            "ihr",
+            "Rücksicht",
+            "vor",
+            "keine",
+            "zu",
+            "nehmen"
+          ],
+          "answer": [
+            "Er",
+            "wirft",
+            "ihr",
+            "vor",
+            "keine",
+            "Rücksicht",
+            "zu",
+            "nehmen"
+          ],
+          "orders": [
+            [
+              "Ihr",
+              "wirft",
+              "er",
+              "vor",
+              "keine",
+              "Rücksicht",
+              "zu",
+              "nehmen"
+            ]
+          ],
+          "id": "am-ende-des-langen-tages-r-ruecksicht",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "sich-sorgen-machen",
+            "streit",
+            "schlimm"
+          ],
+          "explanation": "«sich Sorgen machen»: all'imperativo «Mach dir keine Sorgen». «schlimm» si dice di una situazione grave o brutta.",
+          "spoken": "Mach dir keine Sorgen: Der Streit mit dem Nachbarn war nicht so schlimm.",
+          "options": [
+            "Non arrabbiarti: la lite con il vicino è stata molto grave.",
+            "Non preoccuparti: la lite con il vicino non è stata così grave.",
+            "Non preoccuparti: ho già fatto pace con il vicino.",
+            "Sono preoccupato: la lite con il vicino diventa sempre più grave."
+          ],
+          "answer": 1,
+          "id": "am-ende-des-langen-tages-h-schlimm",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "entschuldigen"
+          ],
+          "explanation": "«seines kleinen Bruders»: possessivo con «-es», aggettivo in «-en», nome con «-s». «sich entschuldigen für» + accusativo.",
+          "spoken": "Er entschuldigte sich für den Fehler seines kleinen Bruders.",
+          "answers": [
+            "Er entschuldigte sich für den Fehler seines kleinen Bruders."
+          ],
+          "id": "am-ende-des-langen-tages-d-fehler",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "wegen-der-arbeit",
+      "title": "Per via del lavoro",
+      "canDo": "So spiegare perché la famiglia vive lontana, con wegen, trotz e während.",
+      "topic": "personal",
+      "grammar": "Quattro preposizioni vogliono il genitivo: «wegen» (a causa di, per via di), «trotz» (nonostante), «während» (durante) e «statt» (invece di). «wegen der Arbeit», «trotz des Regens», «während des Essens», «statt eines Briefes». Con un aggettivo usi tutto quello che hai imparato in questa unità: «wegen des schlechten Wetters». Attenzione: dopo una preposizione viene un nome, non una frase. Per una frase intera servono le congiunzioni che conosci, con il verbo in fondo: «wegen des Regens» ma «weil es regnet»; «trotz des Regens» ma «obwohl es regnet». «während» lo hai imparato come congiunzione («mentre» + frase): qui è una preposizione e vuol dire «durante»: «während der Elternzeit». Nel parlato dopo «wegen» e «trotz» si sente spesso il dativo («wegen dem Wetter»): lo capirai, ma quando scrivi usa il genitivo.",
+      "grammarTag": "genitive-prepositions",
+      "intro": {
+        "text": "«wegen», «trotz», «während», «statt» + genitivo: «wegen der Arbeit», «trotz des Regens». Davanti a una frase servono «weil», «obwohl», «während» con il verbo in fondo.",
+        "examples": [
+          {
+            "text": "Wegen der Arbeit wohnt mein Bruder in Berlin.",
+            "translation": "Per via del lavoro mio fratello abita a Berlino."
+          },
+          {
+            "text": "Trotz des Regens gingen wir in den Park.",
+            "translation": "Nonostante la pioggia andammo al parco."
+          },
+          {
+            "text": "Während des Essens sprach niemand.",
+            "translation": "Durante il pranzo nessuno parlò."
+          },
+          {
+            "text": "Statt eines Briefes schickte er nur eine Nachricht.",
+            "translation": "Invece di una lettera mandò solo un messaggio."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "wegen",
+          "term": "wegen",
+          "meaning": "a causa di, per via di (+ genitivo)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Wegen des schlechten Wetters blieben wir zu Hause.",
+              "translation": "A causa del brutto tempo restammo a casa."
+            },
+            {
+              "text": "Sie zog wegen ihres Mannes nach Italien.",
+              "translation": "Si trasferì in Italia per via di suo marito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "trotz",
+          "term": "trotz",
+          "meaning": "nonostante, malgrado (+ genitivo)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Trotz ihres Alters lebt meine Großmutter allein.",
+              "translation": "Nonostante l'età mia nonna vive da sola."
+            },
+            {
+              "text": "Trotz des Streits kamen alle zum Geburtstag.",
+              "translation": "Nonostante la lite vennero tutti al compleanno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "statt",
+          "term": "statt",
+          "meaning": "invece di, al posto di (+ genitivo)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Statt eines Geschenks schickte er Geld.",
+              "translation": "Invece di un regalo mandò dei soldi."
+            },
+            {
+              "text": "Nimm doch den Bus statt des Autos!",
+              "translation": "Prendi l'autobus invece della macchina!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "pflege",
+          "term": "Pflege",
+          "meaning": "assistenza, cura (di malati e anziani)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Pflege der kranken Mutter kostet viel Zeit.",
+              "translation": "L'assistenza alla madre malata richiede molto tempo."
+            },
+            {
+              "text": "Für die Pflege des Vaters kommt jeden Tag jemand ins Haus.",
+              "translation": "Per l'assistenza al padre ogni giorno viene qualcuno a casa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "pflegen",
+          "term": "pflegen",
+          "meaning": "assistere, curare (una persona malata o anziana); tenere bene (un giardino)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gepflegt",
+          "preterite": "pflegte",
+          "examples": [
+            {
+              "text": "Sie pflegt ihren kranken Vater zu Hause.",
+              "translation": "Assiste a casa suo padre malato."
+            },
+            {
+              "text": "Zwei Jahre lang pflegte er seine Frau.",
+              "translation": "Per due anni assistette sua moglie."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "altenheim",
+          "term": "Altenheim",
+          "meaning": "casa di riposo",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Altenheime",
+          "examples": [
+            {
+              "text": "Meine Großmutter wohnt in einem Altenheim.",
+              "translation": "Mia nonna vive in una casa di riposo."
+            },
+            {
+              "text": "Das Altenheim liegt neben einem schönen Park.",
+              "translation": "La casa di riposo si trova accanto a un bel parco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hausfrau",
+          "term": "Hausfrau",
+          "meaning": "casalinga",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Hausfrauen",
+          "examples": [
+            {
+              "text": "Meine Mutter war Hausfrau.",
+              "translation": "Mia madre faceva la casalinga."
+            },
+            {
+              "text": "Als Hausfrau hatte sie immer viel Arbeit.",
+              "translation": "Come casalinga aveva sempre molto da fare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "naehe",
+          "term": "Nähe",
+          "meaning": "vicinanza (in der Nähe: vicino, nei dintorni)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Meine Eltern wohnen in der Nähe.",
+              "translation": "I miei genitori abitano qui vicino."
+            },
+            {
+              "text": "Wir suchen eine Wohnung in der Nähe der Schule.",
+              "translation": "Cerchiamo un appartamento vicino alla scuola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "betreuung",
+          "term": "Betreuung",
+          "meaning": "assistenza, custodia (di bambini o anziani)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Betreuung der Kinder ist teuer.",
+              "translation": "La custodia dei bambini è cara."
+            },
+            {
+              "text": "Wer bezahlt die Betreuung des Großvaters?",
+              "translation": "Chi paga l'assistenza al nonno?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "betreuen",
+          "term": "betreuen",
+          "meaning": "accudire, seguire, assistere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "betreut",
+          "preterite": "betreute",
+          "examples": [
+            {
+              "text": "Die Großeltern betreuen die Kinder am Nachmittag.",
+              "translation": "I nonni accudiscono i bambini il pomeriggio."
+            },
+            {
+              "text": "Eine Nachbarin betreute den alten Mann.",
+              "translation": "Una vicina assisteva l'anziano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verantwortung",
+          "term": "Verantwortung",
+          "meaning": "responsabilità",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Eltern haben eine große Verantwortung.",
+              "translation": "I genitori hanno una grande responsabilità."
+            },
+            {
+              "text": "Sie trug die Verantwortung für drei kleine Kinder.",
+              "translation": "Aveva la responsabilità di tre bambini piccoli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "pflicht",
+          "term": "Pflicht",
+          "meaning": "dovere, obbligo",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Pflichten",
+          "examples": [
+            {
+              "text": "Es ist meine Pflicht, meinen Eltern zu helfen.",
+              "translation": "È mio dovere aiutare i miei genitori."
+            },
+            {
+              "text": "Jeden Tag erfüllte er seine Pflichten.",
+              "translation": "Ogni giorno faceva il suo dovere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "elternzeit",
+          "term": "Elternzeit",
+          "meaning": "congedo parentale",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Mein Mann nimmt drei Monate Elternzeit.",
+              "translation": "Mio marito prende tre mesi di congedo parentale."
+            },
+            {
+              "text": "Während der Elternzeit bleibt sie bei dem Baby.",
+              "translation": "Durante il congedo parentale resta con il bambino."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "verantwortlich",
+          "term": "verantwortlich",
+          "meaning": "responsabile (für + acc.: di)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Wer ist für die Kinder verantwortlich?",
+              "translation": "Chi è responsabile dei bambini?"
+            },
+            {
+              "text": "Sie fühlte sich für ihren kleinen Bruder verantwortlich.",
+              "translation": "Si sentiva responsabile del suo fratellino."
+            }
+          ],
+          "comparative": "verantwortlicher",
+          "superlative": "am verantwortlichsten",
+          "governs": {
+            "case": "accusative",
+            "preposition": "für"
+          }
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "abhaengig",
+          "term": "abhängig",
+          "meaning": "dipendente (von + dat.: da)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich möchte nicht von meinen Eltern abhängig sein.",
+              "translation": "Non vorrei dipendere dai miei genitori."
+            },
+            {
+              "text": "Nach dem Unfall war er von der Hilfe seiner Kinder abhängig.",
+              "translation": "Dopo l'incidente dipendeva dall'aiuto dei suoi figli."
+            }
+          ],
+          "comparative": "abhängiger",
+          "superlative": "am abhängigsten",
+          "governs": {
+            "case": "dative",
+            "preposition": "von"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "wegen",
+            "arbeit"
+          ],
+          "explanation": "Davanti a un nome serve la preposizione «wegen» con il genitivo: «wegen der Arbeit». «weil» apre una frase intera: «weil er in Berlin arbeitet».",
+          "prompt": "Abita a Berlino per via del lavoro.",
+          "optionsIn": "learned",
+          "options": [
+            "Er wohnt weil der Arbeit in Berlin.",
+            "Er wohnt wegen der Arbeit in Berlin.",
+            "Er wohnt wegen die Arbeit in Berlin.",
+            "Er wohnt wegen er arbeitet in Berlin."
+          ],
+          "answer": 1,
+          "id": "wegen-der-arbeit-c-wegen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "trotz"
+          ],
+          "explanation": "«trotz» + genitivo: «trotz ihres Alters». «obwohl» vuole una frase («obwohl sie alt ist»). Dopo il primo gruppo viene subito il verbo: «lebt».",
+          "prompt": "Nonostante l'età, mia nonna vive da sola.",
+          "optionsIn": "learned",
+          "options": [
+            "Obwohl ihres Alters lebt meine Großmutter allein.",
+            "Trotz ihres Alters meine Großmutter lebt allein.",
+            "Trotz ihr Alter lebt meine Großmutter allein.",
+            "Trotz ihres Alters lebt meine Großmutter allein."
+          ],
+          "answer": 3,
+          "id": "wegen-der-arbeit-c-trotz",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "waehrend",
+            "elternzeit",
+            "betreuen"
+          ],
+          "explanation": "Davanti a un nome al genitivo «während» è una preposizione: «durante». Davanti a una frase con il verbo in fondo è la congiunzione «mentre».",
+          "prompt": "«Während der Elternzeit betreut er das Baby.» Che cosa vuol dire qui «während»?",
+          "optionsIn": "known",
+          "options": [
+            "durante",
+            "mentre",
+            "a causa di",
+            "invece di"
+          ],
+          "answer": 0,
+          "id": "wegen-der-arbeit-c-waehrend",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wegen",
+            "pflege"
+          ],
+          "explanation": "«wegen» vuole il genitivo, e «die Pflege» è femminile: «wegen der Pflege». Segue un secondo genitivo: «ihrer Mutter».",
+          "prompt": "Wegen ___ Pflege ihrer Mutter arbeitet sie nur am Vormittag. (della)",
+          "answers": [
+            "der"
+          ],
+          "full": "Wegen der Pflege ihrer Mutter arbeitet sie nur am Vormittag.",
+          "id": "wegen-der-arbeit-f-der",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "die",
+            "dem",
+            "des",
+            "den"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "statt",
+            "altenheim",
+            "betreuung"
+          ],
+          "explanation": "«statt» + genitivo: «das Altenheim» è neutro, quindi «eines Altenheims», con «-s» anche sul nome.",
+          "prompt": "Statt ___ Altenheims wählte die Familie eine Betreuung zu Hause. (di un)",
+          "answers": [
+            "eines"
+          ],
+          "full": "Statt eines Altenheims wählte die Familie eine Betreuung zu Hause.",
+          "id": "wegen-der-arbeit-f-eines",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ein",
+            "einem",
+            "einer",
+            "einen"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verantwortlich"
+          ],
+          "explanation": "«verantwortlich für» + accusativo: «für die Kinder». L'italiano dice «responsabile di»; anche «die Verantwortung für».",
+          "prompt": "Wer ist ___ die Kinder verantwortlich? (di)",
+          "answers": [
+            "für"
+          ],
+          "full": "Wer ist für die Kinder verantwortlich?",
+          "id": "wegen-der-arbeit-f-fuer",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "von",
+            "über",
+            "um",
+            "auf"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "trotz"
+          ],
+          "explanation": "«trotz» + genitivo: «trotz des Regens». Con una frase si direbbe «obwohl es regnet». Nel parlato si sente anche il dativo, «trotz dem Regen».",
+          "prompt": "Nonostante la pioggia i bambini giocano in giardino.",
+          "answers": [
+            "Trotz des Regens spielen die Kinder im Garten.",
+            "Die Kinder spielen trotz des Regens im Garten.",
+            "Trotz dem Regen spielen die Kinder im Garten.",
+            "Die Kinder spielen trotz dem Regen im Garten.",
+            "Obwohl es regnet, spielen die Kinder im Garten.",
+            "Die Kinder spielen im Garten, obwohl es regnet."
+          ],
+          "full": "Trotz des Regens spielen die Kinder im Garten.",
+          "id": "wegen-der-arbeit-t-regen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "abhaengig"
+          ],
+          "explanation": "«dipendere da» è «abhängig sein von» + dativo: «von meinen Kindern», con la «-n» del dativo plurale.",
+          "prompt": "Non voglio dipendere dai miei figli.",
+          "answers": [
+            "Ich will nicht von meinen Kindern abhängig sein.",
+            "Ich will von meinen Kindern nicht abhängig sein.",
+            "Ich möchte nicht von meinen Kindern abhängig sein.",
+            "Ich möchte von meinen Kindern nicht abhängig sein."
+          ],
+          "full": "Ich will nicht von meinen Kindern abhängig sein.",
+          "id": "wegen-der-arbeit-t-abhaengig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "hausfrau",
+            "pflegen",
+            "grosseltern"
+          ],
+          "explanation": "Con le professioni niente articolo: «Sie war Hausfrau». «pflegen» si dice di chi assiste una persona malata o anziana; va bene anche «betreuen».",
+          "prompt": "Mia madre faceva la casalinga e assisteva i nonni.",
+          "answers": [
+            "Meine Mutter war Hausfrau und pflegte die Großeltern.",
+            "Meine Mutter war Hausfrau und hat die Großeltern gepflegt.",
+            "Meine Mutter war Hausfrau und betreute die Großeltern.",
+            "Meine Mutter war Hausfrau und hat die Großeltern betreut."
+          ],
+          "full": "Meine Mutter war Hausfrau und pflegte die Großeltern.",
+          "id": "wegen-der-arbeit-t-hausfrau",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "elternzeit",
+            "naehe"
+          ],
+          "explanation": "«während der Elternzeit» = durante il congedo. «in der Nähe» vuole anche lui un genitivo: «in der Nähe ihrer Eltern».",
+          "prompt": "Durante il congedo parentale abita vicino ai suoi genitori.",
+          "words": [
+            "Elternzeit",
+            "der",
+            "Während",
+            "der",
+            "in",
+            "sie",
+            "wohnt",
+            "Eltern",
+            "ihrer",
+            "Nähe"
+          ],
+          "answer": [
+            "Während",
+            "der",
+            "Elternzeit",
+            "wohnt",
+            "sie",
+            "in",
+            "der",
+            "Nähe",
+            "ihrer",
+            "Eltern"
+          ],
+          "orders": [
+            [
+              "Sie",
+              "wohnt",
+              "während",
+              "der",
+              "Elternzeit",
+              "in",
+              "der",
+              "Nähe",
+              "ihrer",
+              "Eltern"
+            ],
+            [
+              "In",
+              "der",
+              "Nähe",
+              "ihrer",
+              "Eltern",
+              "wohnt",
+              "sie",
+              "während",
+              "der",
+              "Elternzeit"
+            ]
+          ],
+          "id": "wegen-der-arbeit-r-elternzeit",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "verantwortung",
+            "wegen"
+          ],
+          "explanation": "«wegen der großen Verantwortung»: genitivo femminile, con l'aggettivo in «-en». Il gruppo sta al primo posto, quindi segue il verbo «schläft».",
+          "prompt": "Per via della grande responsabilità dorme male.",
+          "words": [
+            "schlecht",
+            "großen",
+            "Verantwortung",
+            "der",
+            "er",
+            "schläft",
+            "Wegen"
+          ],
+          "answer": [
+            "Wegen",
+            "der",
+            "großen",
+            "Verantwortung",
+            "schläft",
+            "er",
+            "schlecht"
+          ],
+          "orders": [
+            [
+              "Er",
+              "schläft",
+              "wegen",
+              "der",
+              "großen",
+              "Verantwortung",
+              "schlecht"
+            ],
+            [
+              "Schlecht",
+              "schläft",
+              "er",
+              "wegen",
+              "der",
+              "großen",
+              "Verantwortung"
+            ]
+          ],
+          "id": "wegen-der-arbeit-r-verantwortung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "pflicht",
+            "kuemmern",
+            "krank"
+          ],
+          "explanation": "«Es ist meine Pflicht, ... zu ...» = è mio dovere + infinito. «sich kümmern um» + accusativo: «um meine kranken Eltern».",
+          "spoken": "Es ist meine Pflicht, mich um meine kranken Eltern zu kümmern.",
+          "options": [
+            "È mio dovere pagare la casa di riposo dei miei genitori.",
+            "Non ho tempo di occuparmi dei miei genitori malati.",
+            "È mio dovere occuparmi dei miei genitori malati.",
+            "È un piacere occuparmi dei miei nonni malati."
+          ],
+          "answer": 2,
+          "id": "wegen-der-arbeit-h-pflicht",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "naehe"
+          ],
+          "explanation": "È «die Nähe», da «nah» (vicino). I nomi in «-e» formati da un aggettivo sono femminili: «die Stärke», «die Schwäche», «die Höhe».",
+          "noun": "Nähe",
+          "answer": "feminine",
+          "id": "wegen-der-arbeit-g-naehe",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "wegen",
+            "trotz",
+            "erben",
+            "erbe",
+            "teil",
+            "streit",
+            "architekt",
+            "nachbar",
+            "pflegen"
+          ],
+          "explanation": "Qui «nipoti» è «Enkel», perché sono i nipoti della nonna. Nel testo trovi il genitivo senza aggettivo («der Großmutter»), con l'aggettivo («des langen Streits»), «wegen», «trotz» e due nomi in «-n»: «einem Architekten», «des Nachbarn».",
+          "passage": "Nach dem Tod der Großmutter erbten ihre drei Enkel das alte Haus am See. Es war seit vier Generationen im Besitz der Familie. Marta wollte es behalten: Sie hatte jeden Sommer ihrer Kindheit im Garten der Großmutter verbracht. Ihr Bruder Paolo wollte seinen Teil wegen seiner hohen Miete in der Stadt verkaufen. Luca lebte wegen der Arbeit im Ausland und hatte keine Meinung. Der Streit der Geschwister dauerte ein Jahr. Trotz des langen Streits trafen sie sich im Frühling im Haus. Sie zeigten einem Architekten das Dach. Dann machte der Sohn des Nachbarn einen Vorschlag. Er wollte das Haus mieten und den Garten pflegen. So behielten die drei das Erbe ihrer Großmutter, und Paolo bekam jeden Monat Geld.",
+          "questions": [
+            {
+              "prompt": "Perché Paolo voleva vendere la sua parte?",
+              "options": [
+                "Perché viveva all'estero per lavoro.",
+                "Perché in città pagava un affitto alto.",
+                "Perché la casa non gli era mai piaciuta."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Che cosa fecero i tre nipoti in primavera?",
+              "options": [
+                "Si incontrarono nella casa, nonostante la lite.",
+                "Vendettero la casa al figlio del vicino.",
+                "Andarono insieme all'estero da Luca."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Come finì la storia?",
+              "options": [
+                "Marta comprò le parti dei suoi fratelli.",
+                "Un architetto comprò la casa e rifece il tetto.",
+                "I nipoti tennero la casa e la diedero in affitto."
+              ],
+              "answer": 2
+            }
+          ],
+          "id": "wegen-der-arbeit-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
