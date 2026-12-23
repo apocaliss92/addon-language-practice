@@ -7,7 +7,7 @@
   "review": {
     "date": "2026-12-23",
     "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
-    "fixed": 38,
+    "fixed": 46,
     "dropped": 4
   },
   "lessons": [
@@ -1434,12 +1434,11 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Gehen Sie» è la forma di cortesia dell'imperativo. «die Straße» è la strada, con la «ß». «nicht weit» vuol dire non lontano.",
+          "explanation": "«Gehen Sie» è la forma di cortesia dell'imperativo. «geradeaus» si scrive in una parola sola. «nicht weit» vuol dire non lontano.",
           "type": "dictation",
-          "spoken": "Gehen Sie die Straße geradeaus, der Weg ist nicht weit.",
+          "spoken": "Gehen Sie bitte geradeaus, der Weg ist nicht weit.",
           "answers": [
-            "Gehen Sie die Straße geradeaus, der Weg ist nicht weit",
-            "Gehen Sie die Strasse geradeaus, der Weg ist nicht weit"
+            "Gehen Sie bitte geradeaus, der Weg ist nicht weit"
           ]
         },
         {
@@ -1626,7 +1625,7 @@
           "illustrable": true,
           "examples": [
             {
-              "text": "Der Zug fährt auf Gleis drei ab.",
+              "text": "Der Zug fährt von Gleis drei ab.",
               "translation": "Il treno parte dal binario tre."
             }
           ]
@@ -1751,13 +1750,13 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«das Gleis» è il binario. «abfahren» è separabile: «ab» va in fondo.",
+          "explanation": "«das Gleis» è il binario: il treno parte «von Gleis drei», dal binario tre. «abfahren» è separabile: «ab» va in fondo.",
           "type": "fill",
-          "prompt": "Der Zug fährt auf ___ drei ab. (binario)",
+          "prompt": "Der Zug fährt von ___ drei ab. (binario)",
           "answers": [
             "Gleis"
           ],
-          "full": "Der Zug fährt auf Gleis drei ab."
+          "full": "Der Zug fährt von Gleis drei ab."
         },
         {
           "id": "am-bahnhof-fahrkarte",
@@ -2354,8 +2353,8 @@
           "type": "listening",
           "spoken": "Die Touristen möchten an der Haltestelle aussteigen.",
           "options": [
-            "I turisti vogliono scendere alla fermata.",
-            "I turisti vogliono salire alla fermata.",
+            "I turisti vorrebbero scendere alla fermata.",
+            "I turisti vorrebbero salire alla fermata.",
             "I turisti cercano la fermata."
           ],
           "answer": 0
@@ -2452,7 +2451,7 @@
           "pos": "noun",
           "id": "chefin",
           "term": "Chefin",
-          "meaning": "capo (donna)",
+          "meaning": "capo (donna), direttrice",
           "level": "A1",
           "gender": "feminine",
           "plural": "Chefinnen",
@@ -2460,7 +2459,7 @@
           "examples": [
             {
               "text": "Die Chefin ist heute im Büro.",
-              "translation": "La capo oggi è in ufficio."
+              "translation": "La direttrice oggi è in ufficio."
             }
           ]
         },
@@ -2736,10 +2735,13 @@
           "activity": "writing",
           "explanation": "Con «möchte» il verbo all'infinito va in fondo: «anrufen». «der Chef» all'accusativo diventa «den Chef».",
           "type": "translate",
-          "prompt": "La mia collega vuole chiamare il capo.",
+          "prompt": "La mia collega vorrebbe chiamare il capo.",
           "answers": [
             "Meine Kollegin möchte den Chef anrufen",
-            "Meine Kollegin will den Chef anrufen"
+            "Meine Kollegin würde gern den Chef anrufen",
+            "Meine Kollegin würde den Chef gern anrufen",
+            "Meine Kollegin würde gerne den Chef anrufen",
+            "Meine Kollegin würde den Chef gerne anrufen"
           ],
           "full": "Meine Kollegin möchte den Chef anrufen."
         },
@@ -2788,13 +2790,13 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«die Chefin» è il capo quando è una donna. L'ordine è tempo, modo, luogo: «jeden Tag», «mit dem Bus», «ins Büro».",
+          "explanation": "«die Chefin» è il capo quando è una donna: la direttrice. L'ordine è tempo, modo, luogo: «jeden Tag», «zu Fuß», «ins Büro».",
           "type": "listening",
-          "spoken": "Die Chefin fährt jeden Tag mit dem Bus ins Büro.",
+          "spoken": "Die Chefin geht jeden Tag zu Fuß ins Büro.",
           "options": [
-            "Il capo va in ufficio ogni giorno in autobus.",
-            "La capo va in ufficio ogni giorno in autobus.",
-            "La capo va in ufficio ogni giorno in tram."
+            "Il capo va in ufficio ogni giorno a piedi.",
+            "La direttrice va in ufficio ogni giorno a piedi.",
+            "La direttrice va in ufficio ogni giorno in tram."
           ],
           "answer": 1
         },
@@ -2864,7 +2866,7 @@
               "prompt": "Chi chiama Paul?",
               "options": [
                 "Il capo (un uomo)",
-                "La capo (una donna)",
+                "La direttrice (una donna)",
                 "Una collega"
               ],
               "answer": 1

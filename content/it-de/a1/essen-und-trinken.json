@@ -7,7 +7,7 @@
   "review": {
     "date": "2026-12-23",
     "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
-    "fixed": 21,
+    "fixed": 28,
     "dropped": 0
   },
   "lessons": [
@@ -1015,7 +1015,7 @@
       "grammar": "«möchte» e l'infinito in fondo alla frase",
       "grammarTag": "moechten-bracket",
       "intro": {
-        "text": "«möchten» (vorrei) è la forma gentile per chiedere qualcosa: ich möchte, du möchtest, er möchte, wir möchten, Sie möchten. Se aggiungi un altro verbo, va in fondo alla frase all'infinito: Ich möchte einen Kaffee trinken. La frase fa come una cornice: «möchte» al secondo posto, l'infinito alla fine. Senza secondo verbo basta il nome: Ich möchte einen Kaffee, bitte. «mit» (con) e «ohne» (senza) qui li usiamo con le sostanze, senza articolo: mit Milch, ohne Zucker. Dopo «mit» l'articolo cambia, ma lo vedrai più avanti.",
+        "text": "«möchten» (vorrei) è la forma gentile per chiedere qualcosa: ich möchte, du möchtest, er möchte, wir möchten, Sie möchten. Se aggiungi un altro verbo, va in fondo alla frase all'infinito: Ich möchte einen Kaffee trinken. La frase fa come una cornice: «möchte» al secondo posto, l'infinito alla fine. Senza secondo verbo basta il nome: Ich möchte einen Kaffee, bitte. «mit» (con) e «ohne» (senza) qui li usiamo con le sostanze, senza articolo: mit Milch, ohne Zucker. Dopo «mit» l'articolo cambia, ma lo vedrai più avanti. Al bar si ordina «ein Stück Kuchen», una fetta di torta: «einen Kuchen» è la torta intera.",
         "examples": [
           {
             "text": "Ich möchte einen Kaffee, bitte.",
@@ -1088,8 +1088,8 @@
           "illustrable": true,
           "examples": [
             {
-              "text": "Ich möchte einen Kuchen.",
-              "translation": "Vorrei una torta."
+              "text": "Der Kuchen ist sehr gut.",
+              "translation": "La torta è molto buona."
             }
           ]
         },
@@ -1378,20 +1378,22 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «möchte» c'è una cornice: «möchte» è al secondo posto e «essen» chiude la frase.",
+          "explanation": "Con «möchte» c'è una cornice: «möchte» è al secondo posto e «essen» chiude la frase. «ein Stück Kuchen» è una fetta di torta, senza una parola per «di».",
           "type": "reorder",
-          "prompt": "Vorrei mangiare una torta.",
+          "prompt": "Vorrei mangiare una fetta di torta.",
           "words": [
             "Kuchen",
             "möchte",
+            "Stück",
             "essen",
-            "einen",
+            "ein",
             "Ich"
           ],
           "answer": [
             "Ich",
             "möchte",
-            "einen",
+            "ein",
+            "Stück",
             "Kuchen",
             "essen"
           ]
@@ -1421,13 +1423,13 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Möchten Sie» è la forma di cortesia: «Desidera?». «Kuchen» è la torta.",
+          "explanation": "«Möchten Sie» è la forma di cortesia: «Desidera?». «ein Stück Kuchen» è una fetta di torta.",
           "type": "listening",
-          "spoken": "Möchten Sie einen Kuchen?",
+          "spoken": "Möchten Sie ein Stück Kuchen?",
           "options": [
             "Desidera un gelato?",
             "Desidera un tè?",
-            "Desidera una torta?"
+            "Desidera una fetta di torta?"
           ],
           "answer": 2
         },
@@ -1561,7 +1563,7 @@
           "pos": "noun",
           "id": "dose",
           "term": "Dose",
-          "meaning": "lattina, scatoletta",
+          "meaning": "barattolo di latta, scatoletta; lattina (di una bevanda)",
           "level": "A1",
           "gender": "feminine",
           "plural": "Dosen",
@@ -1569,7 +1571,7 @@
           "examples": [
             {
               "text": "Ich kaufe eine Dose Tomaten.",
-              "translation": "Compro una lattina di pomodori."
+              "translation": "Compro un barattolo di pomodori."
             }
           ]
         },
@@ -1787,7 +1789,7 @@
           "activity": "writing",
           "explanation": "«Dose» è femminile: «eine Dose». «Tomaten» segue senza preposizione.",
           "type": "fill",
-          "prompt": "Eine ___ Tomaten, bitte. (lattina)",
+          "prompt": "Eine ___ Tomaten, bitte. (barattolo di latta)",
           "answers": [
             "Dose"
           ],
@@ -1958,7 +1960,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "Sono misure, confezioni e due verdure che trovi al mercato. «Dose» è una lattina o una scatoletta, non una «dose».",
+          "explanation": "Sono misure, confezioni e due verdure che trovi al mercato. «Dose» è un barattolo di latta o una lattina, non una «dose».",
           "type": "match",
           "pairs": [
             {
@@ -1975,7 +1977,7 @@
             },
             {
               "left": "Dose",
-              "right": "lattina"
+              "right": "barattolo di latta"
             },
             {
               "left": "Kartoffel",

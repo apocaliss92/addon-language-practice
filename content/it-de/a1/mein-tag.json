@@ -7,7 +7,7 @@
   "review": {
     "date": "2026-12-23",
     "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
-    "fixed": 18,
+    "fixed": 20,
     "dropped": 0
   },
   "lessons": [
@@ -2123,13 +2123,13 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «er» la «a» di «schlafen» diventa «ä»: «er schläft». Con «ich» resta «a»: «ich schlafe».",
+          "explanation": "Con «er», e quindi con «mein Bruder», la «a» di «schlafen» diventa «ä»: «er schläft». Con «ich» resta «a»: «ich schlafe».",
           "type": "fill",
-          "prompt": "Er ___ in der Nacht nie lange. (dorme)",
+          "prompt": "Mein Bruder ___ nie lange. (dorme)",
           "answers": [
             "schläft"
           ],
-          "full": "Er schläft in der Nacht nie lange."
+          "full": "Mein Bruder schläft nie lange."
         },
         {
           "id": "er-schlaeft-lange-waescht",
@@ -2320,7 +2320,10 @@
           "id": "er-schlaeft-lange-reading",
           "items": [
             "aufstehen",
+            "gehen",
+            "buero",
             "fahren",
+            "nie",
             "arbeit",
             "anfangen",
             "fernsehen",
@@ -2329,9 +2332,9 @@
           ],
           "skill": "reading",
           "activity": "reading",
-          "explanation": "Leggi con calma: ci sono solo parole che conosci. Paul si alza alle sei, alle sette va in macchina, alle otto comincia a lavorare e la sera guarda a volte la televisione.",
+          "explanation": "Leggi con calma: di nuovo c'è solo «ins Büro», in ufficio. Paul si alza alle sei, alle sette va in ufficio a piedi, alle otto comincia a lavorare e la sera guarda a volte la televisione.",
           "type": "reading",
-          "passage": "Das ist Paul. Er steht um sechs Uhr auf und kocht Kaffee. Um sieben Uhr fährt er Auto. Die Arbeit fängt um acht Uhr an. Am Abend sieht er manchmal fern. Um zehn Uhr schläft er.",
+          "passage": "Das ist Paul. Er steht um sechs Uhr auf und kocht Kaffee. Um sieben Uhr geht er ins Büro. Er fährt nie Auto. Die Arbeit fängt um acht Uhr an. Am Abend sieht er manchmal fern. Um zehn Uhr schläft er.",
           "questions": [
             {
               "prompt": "A che ora si alza Paul?",
@@ -2346,7 +2349,7 @@
               "prompt": "Che cosa fa Paul alle sette?",
               "options": [
                 "Prepara il caffè.",
-                "Guida la macchina.",
+                "Va in ufficio.",
                 "Guarda la televisione."
               ],
               "answer": 1
