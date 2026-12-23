@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { KitScreenScroll, ScreenToolbar, Section } from '@dominevo/viewer-kit'
 import { Button, Row } from '../kit.js'
 import type { Language } from '../../shared/content-schema.js'
-import { mistakesOf, unitTitles } from '../model/review/errors.js'
+import { mistakesOf } from '../model/review/errors.js'
 import { idiomRows } from '../model/review/idiom-list.js'
 import { cardTurns, exerciseTurns, modeStates, type TrainingMode } from '../model/review/training.js'
 import { wordCatalog, wordCounts, wordRows } from '../model/review/words.js'
@@ -38,7 +38,7 @@ export function ReviewHome({ today, onSession, onWords, onErrors, onIdioms }: Re
   const mine = modules.filter((m) => `${m.from}-${m.to}` === pair)
   const language: Language = mine[0]?.to ?? 'en'
   const counts = wordCounts(wordRows(wordCatalog(mine), today.progress))
-  const mistakes = mistakesOf(today.progress, today.pool, unitTitles(mine), today.day, today.voice, (g) => t(`gender.${g}`)).rows.length
+  const mistakes = mistakesOf(today.progress, today.pool, today.day, today.voice, (g) => t(`gender.${g}`)).rows.length
   const learning = decks.state === 'ready' || decks.state === 'partial' ? idiomRows(decks.idioms, progress ?? today.progress).filter((r) => r.status !== 'new').length : null
   const start = (): void => {
     const turns = mode === 'cards' ? cardTurns(today.progress, new Set(today.cards.keys()), today.day, today.zone) : exerciseTurns(mode, today.pool, today.progress, today.day, today.pair)

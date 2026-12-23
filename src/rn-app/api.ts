@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { z } from 'zod'
 import { logger, useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
-import { CatalogSchema, ExerciseSchema, IdiomDeckSchema, LevelIndexSchema, contentOrThrow, readContent, readPlacement, readUnit, type Catalog, type CatalogLevel, type Exercise, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
+import { CatalogSchema, ExerciseSchema, GrammarSpineSchema, IdiomDeckSchema, LevelIndexSchema, contentOrThrow, readContent, readPlacement, readUnit, type Catalog, type CatalogLevel, type Exercise, type GrammarSpine, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
 import type { LevelFetchers } from './model/level-loader.js'
 import { loadIdMaps, pairsOfCatalog } from '../shared/id-maps.js'
 import { readProgress } from '../shared/progress-read.js'
@@ -42,6 +42,8 @@ export interface LanguageApi {
   /** The three content requests, each by the name the catalog lists; `loadLevel` and `loadIdioms` (model/level-loader) cache them by hash. */
   readonly files: LevelFetchers
   placement(pair: string): Promise<PlacementTest>
+  /** The grammar spine of a pair (the labels of its grammar points). Only for a pair the catalog lists one for: the hub answers 404 otherwise. */
+  grammar(pair: string): Promise<GrammarSpine>
   /** The hub's document, or `notModified` when its revision is still `knownRev`. */
   progress(pair: string, knownRev: number): Promise<FetchedProgress>
   /** Sends a batch of operations. A batch the hub calls malformed throws `OpsRejected`. */
@@ -111,6 +113,7 @@ export function useLanguageApi(): LanguageApi {
         idioms: async (entry) => contentOrThrow(readContent(IdiomDeckSchema, json(await request(`/idioms/${levelPath(entry)}`)))),
       },
       placement: async (pair) => contentOrThrow(readPlacement(json(await request(`/placement/${encodeURIComponent(pair)}`)))),
+      grammar: async (pair) => contentOrThrow(readContent(GrammarSpineSchema, json(await request(`/grammar/${encodeURIComponent(pair)}`)))),
       progress: async (pair, knownRev) => {
         const answer = ProgressAnswerSchema.parse(json(await requestProgress(`/progress?pair=${encodeURIComponent(pair)}&rev=${knownRev}`)))
         if (answer.notModified) return { progress: null, notModified: true }

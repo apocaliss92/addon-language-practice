@@ -4,6 +4,8 @@
 
 ### Added
 
+- I miei errori are grouped by topic, in two sections: Grammar (the grammar point of the exercise, else of its lesson, labelled from the pair's grammar spine) and Words (articles, matching words, how a word is written). Topics with the most mistakes come first and show the latest mistake under their name; a topic opens with the rule of its lesson and each mistake with what you answered, the right form and why, and trains only that topic; the top button trains all. A mistake still leaves after two right answers in a row, and one with no topic is listed under «Other mistakes» (planning#1396).
+- A pronunciation try that is padded or turned around is never complete: an extra negation the sentence lacks («ich bin nicht müde» for «ich bin müde», the negation words are in each language's profile) or clearly more words than the sentence is offered again or accepted, never marked wrong; repeated words and hesitations are still tolerated (planning#1396).
 - German A2 units 21 and 22: independent second read by another language model, 92 texts corrected (missing correct answers such as «eine Information» and «das Paket von Anna», two answers accepted that did not match the prompt, unnatural sentences, invented wrong options, half-true rules about «-ion», «-o» and «wiegen», the weak noun and zu + infinitive now typed), nouns, verbs and adjectives compared with German Wiktionary, not checked by a native speaker (planning#1396).
 - German A2 units 21 and 22 for Italian speakers (batch 5, first version): Studio e lavoro (verbs with prepositions and the accusative or dative, da- and wo-compounds, weak nouns) and Uffici e servizi (wissen and kennen, indirect questions with wo, wann, wie and ob, bei, gegenüber and von, zu + infinitive), 10 lessons, 13 exercises each, 2 readings, level 0.1.0; 10 points added to the grammar spine; not checked by a native speaker (planning#1396).
 - German A2 units 19 and 20: independent second read by another language model, 91 texts corrected (missing correct answers and word orders, a wrong geography sentence about Switzerland, a sentence about a hurt finger that needed another construction, half-true rules about «teurer» and «-esten», hints that allowed a second answer, untaught words in the two readings), nouns, verbs and adjectives compared with German Wiktionary, not checked by a native speaker (planning#1396).
@@ -49,6 +51,10 @@
 - A daily reminder at a time and on the days you pick, skipped on a day you already practised, sent as a hub notification event (`language-practice/reminder`), once per learner per day across all pairs and in the app's language; extra lessons are limited to 5 an hour
 - An optional extra lesson written by the hub's language model, off with its reason when the hub has none
 - Progress is safer when storage fails: a change the phone cannot save is still sent to the hub and flagged so the next sync compares everything; a repeated lesson keeps the half-done run another device may finish; review minutes add up per device; the queue of unsent changes is bounded and merged; a batch the hub refuses is kept, never counted as sent; one unit file that cannot be read no longer hides the whole level; the hub refuses a learner past any course with a clear reason
+
+### Fixed
+
+- A speech recognition that outlived its exercise (skip, back) could answer the next one: leaving now cancels the microphone and drops the result. The phone's voice calls keep one identity (a sentence being read is no longer cut when the voice status changes), do nothing once the app is gone, and the extra lesson waits for the phone's answer like the other lessons; the «not understood» mark uses an icon the viewer has (planning#1396).
 
 ### Changed
 

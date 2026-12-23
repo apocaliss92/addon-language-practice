@@ -9,6 +9,8 @@ export interface Standing {
   readonly mistake: boolean
   /** The last wrong answer as the learner gave it; '' when none is stored. */
   readonly wrong: string
+  /** When the last wrong answer was given (ISO); '' when there is none. */
+  readonly at: string
 }
 
 /** The ids with a review answer (right or wrong) on a day before `today`: they were met even when no lesson answered them. */
@@ -35,7 +37,7 @@ export function standingsOf(progress: Progress, pool: readonly PoolExercise[], t
     const entry: Mistake | null = progress.mistakes[exercise.id] ?? legacy.get(exercise.id) ?? null
     const lesson = lastAnswer(progress.completed[lessonId], exercise.id)
     const lessonSeen = lesson !== null && lesson.outcome !== 'skipped'
-    standings.set(exercise.id, { seen: lessonSeen || met.has(exercise.id) || progress.mistakes[exercise.id] !== undefined, mistake: entry !== null && effectiveStanding(entry, today), wrong: entry?.wrong ?? '' })
+    standings.set(exercise.id, { seen: lessonSeen || met.has(exercise.id) || progress.mistakes[exercise.id] !== undefined, mistake: entry !== null && effectiveStanding(entry, today), wrong: entry?.wrong ?? '', at: entry?.at ?? '' })
   }
   return standings
 }
