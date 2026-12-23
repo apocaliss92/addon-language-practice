@@ -34,6 +34,8 @@ export const CatalogSchema = z.strictObject({
   generatedAt: z.string(),
   levels: z.array(CatalogLevelSchema),
   placements: z.array(FileStampSchema.extend({ pair: PairIdSchema })),
+  /** The grammar spine of each pair that has one (`<pair>/grammar.json`). */
+  grammars: z.array(FileStampSchema.extend({ pair: PairIdSchema })).default([]),
 })
 export type Catalog = z.infer<typeof CatalogSchema>
 

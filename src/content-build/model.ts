@@ -8,6 +8,7 @@ import { LEVELS, PairIdSchema, levelIndex, splitPair, type Language, type Level 
 import type { Exercise } from '../shared/content/exercise.js'
 import type { Item } from '../shared/content/item.js'
 import { IdiomDeckSchema, LevelSourceSchema, PlacementTestSchema, UnitFileSchema, type IdiomDeck, type Lesson, type LevelSource, type PlacementTest, type UnitFile } from '../shared/content/lesson.js'
+import { GrammarSpineSchema, type GrammarSpine } from '../shared/content/grammar.js'
 import { IdsLockSchema, IdMapSchema, type IdMap, type IdsLock } from '../shared/content/catalog.js'
 import { error, type Finding } from './findings.js'
 import type { PairTree, SourceFile } from './tree.js'
@@ -27,6 +28,8 @@ export interface PairModel {
   readonly lock: { readonly file: string; readonly lock: IdsLock } | null
   readonly idMap: { readonly file: string; readonly map: IdMap } | null
   readonly placement: { readonly file: string; readonly test: PlacementTest } | null
+  /** The grammar spine, when the pair has one: every lesson then carries a tag of it. */
+  readonly grammar: { readonly file: string; readonly spine: GrammarSpine } | null
   readonly levels: readonly LevelModel[]
   /** A `ids.lock.json` file exists (it may have failed its schema, which is reported once, on its own). */
   readonly lockPresent: boolean
@@ -116,6 +119,7 @@ export function modelOf(tree: PairTree, findings: Finding[]): PairModel | null {
   const lock = tree.lock === null ? null : parseFile(IdsLockSchema, tree.lock, findings)
   const map = tree.idMap === null ? null : parseFile(IdMapSchema, tree.idMap, findings)
   const placement = tree.placement === null ? null : parseFile(PlacementTestSchema, tree.placement, findings)
+  const grammar = tree.grammar === undefined || tree.grammar === null ? null : parseFile(GrammarSpineSchema, tree.grammar, findings)
   const levels: LevelModel[] = []
   const failedUnits = new Set<string>()
   let incomplete = false
@@ -148,9 +152,10 @@ export function modelOf(tree: PairTree, findings: Finding[]): PairModel | null {
     lock: lock === null || tree.lock === null ? null : { file: tree.lock.file, lock },
     idMap: map === null || tree.idMap === null ? null : { file: tree.idMap.file, map },
     placement: placement === null || tree.placement === null ? null : { file: tree.placement.file, test: placement },
+    grammar: grammar === null || tree.grammar === undefined || tree.grammar === null ? null : { file: tree.grammar.file, spine: grammar },
     levels,
     lockPresent: tree.lock !== null,
-    incomplete: incomplete || (tree.placement !== null && placement === null),
+    incomplete: incomplete || (tree.placement !== null && placement === null) || (tree.grammar !== undefined && tree.grammar !== null && grammar === null),
     failedUnits,
   }
 }

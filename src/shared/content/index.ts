@@ -1,6 +1,7 @@
 export * from './catalog.js'
 export * from './common.js'
 export * from './exercise.js'
+export * from './grammar.js'
 export * from './item.js'
 export * from './lesson.js'
 export * from './id-format.js'

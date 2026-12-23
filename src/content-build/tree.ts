@@ -18,6 +18,8 @@ export interface PairTree {
   readonly lock: SourceFile | null
   readonly idMap: SourceFile | null
   readonly placement: SourceFile | null
+  /** The pair's grammar spine; absent for a pair that has none (its lessons then need no tag). */
+  readonly grammar?: SourceFile | null
   readonly levels: readonly LevelTree[]
 }
 

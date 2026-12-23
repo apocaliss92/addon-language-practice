@@ -51,7 +51,7 @@ describe('the units of a pair', () => {
     pair, from: 'en', to: 'it', level, title: level, version: '1', index: { bytes: 1, hash: '0000000000000001' },
     units: [{ id: `${level}-one`, bytes: 600_000, hash: `${level}aaaaaaaaaaaaaa`, lessons: 1, exercises: 1, items: 1 }], idioms: null,
   })
-  const catalog: Catalog = { schemaVersion: 2, generatedAt: 'x', levels: [entry('A1', 'en-it'), entry('A2', 'en-it'), entry('A1', 'de-it')], placements: [] }
+  const catalog: Catalog = { schemaVersion: 2, generatedAt: 'x', levels: [entry('A1', 'en-it'), entry('A2', 'en-it'), entry('A1', 'de-it')], placements: [], grammars: [] }
   const unit = UnitFileSchema.parse(JSON.parse(readFileSync(new URL('../../../../content/en-it/a1/meeting-people.json', import.meta.url), 'utf8')))
   const read: LevelContent = { id: levelIdOf('en-it', 'A1'), from: 'en', to: 'it', level: 'A1', title: 'A1', version: '1', units: [{ ...unit, id: 'A1-one', title: 'Meeting people' }] }
 

@@ -6,6 +6,7 @@
 import { z } from 'zod'
 import { ActivitySchema, ContentIdSchema, SkillSchema, text } from './common.js'
 import { stripAccents } from '../languages/profile.js'
+import { GrammarTagSchema } from './grammar.js'
 import { GenderSchema } from './item.js'
 
 export const BLANK = '___'
@@ -24,6 +25,8 @@ const common = {
   strictAccents: z.boolean().optional(),
   /** Spellings that fold to an accepted answer but are another word (Masse for Maße): wrong. */
   distinct: z.array(text).optional(),
+  /** The grammar point this exercise recycles, when it is not its lesson's own (a tag of the pair's spine). */
+  grammarTag: GrammarTagSchema.optional(),
   /** What the phone speaks when it differs from the visible text. */
   speech: text.optional(),
 }

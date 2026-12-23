@@ -17,6 +17,7 @@ edited on a node. (The optional "extra lesson" in the app is a different thing: 
 | `content/<pair>/<level>/<unit>.json` | One unit: its lessons, each with its items and exercises. The file name is the unit id. |
 | `content/<pair>/<level>/idioms.json` | The level's idiom deck (optional). |
 | `content/<pair>/placement.json` | The placement test of the pair (items of `{ level, exercise }`). |
+| `content/<pair>/grammar.json` | The grammar spine of the pair (optional): the ordered grammar points, each with a `tag`, its Italian-side `label` and the tags it `dependsOn`. Content, not code; the syllabus it comes from is in `docs/syllabus/`. |
 | `content/<pair>/ids.lock.json` | Every id ever published. Written ONLY by `npm run content:lock -- <pair>`. |
 | `content/<pair>/id-map.json` | Only when ids changed: old id to new id (`null` = dropped) for progress already stored. |
 | `src/shared/content/*.ts` | **The schema (source of truth)**, split by concern. Read it before writing. |
@@ -52,7 +53,7 @@ edited on a node. (The optional "extra lesson" in the app is a different thing: 
   `register`, `examples` (>= 1), optional `speech`, `contrast`, `governs`.
 - **Idiom:** `literal`, `equivalent`, `equivalence` (`same-image|different-image|none`), `register` (required),
   `usage`, `examples` (>= 2), `theme`. `none` means no equivalent.
-- **Lesson:** FIXED. `canDo` (what the learner can do afterwards), `topic`, `grammar`, `intro` (text and 2-4
+- **Lesson:** FIXED. `canDo` (what the learner can do afterwards), `topic`, `grammar` (free text for the learner), `grammarTag` (the stable tag of the point, from the spine), `intro` (text and 2-4
   examples), `items`, `exercises` (10 to 14, at least 4 types). No length choice, no parts.
 - **Exercise** (`type`): `choice`, `fill`, `translate`, `reorder`, `listening` (hear and pick), `dictation`
   (hear and type), `pronunciation`, `match`, `gender`, `idiom-meaning`, `idiom-complete`, `reading`. Every one
@@ -65,7 +66,7 @@ edited on a node. (The optional "extra lesson" in the app is a different thing: 
   may add `orders`: other accepted orders as TILE SEQUENCES (`[["Der","Hund"],...]`), each the same tiles as
   `words`; a second order may differ in the capital of its first word. A `gender` exercise has `answer` and,
   for a noun with `alsoGender`, `alsoAnswer`. The answer checker drops an apostrophe with no space in German
-  (`geht's` = `gehts`, also `’`) and keeps it as a space in English and Italian. `match` and `reading` are in the format; the app skips them until it has a screen.
+  (`geht's` = `gehts`, also `’`) and keeps it as a space in English and Italian. `grammarTag` is optional on an exercise too: use it only for one that recycles a point other than its lesson's own. `match` and `reading` are in the format and the lesson player has a body for each (`src/rn-app/player/`); neither has been tested on a phone yet, so a lesson still counts its 4 types and 10 exercises without them.
 - **Reading is tolerant, writing is strict - from this one definition.** The build refuses an unknown key;
   the phone (`src/shared/content/read.ts`) reads `schemaVersion` first (a newer one is "this needs a newer
   app"), ignores unknown keys, skips an exercise whose `type` it does not know (the lesson is read, and can be
@@ -76,6 +77,7 @@ edited on a node. (The optional "extra lesson" in the app is a different thing: 
 - **The id map is content.** `content/<pair>/id-map.json` is served by the hub (`/idmap/<pair>`) and loaded by
   the hub at start and by the phone with the catalog, for every pair: nothing lists pairs in code. A chain of
   renames (`hund`, `hunde`, `hundee`) is followed to its end in one application.
+- **Grammar tags: reading is tolerant, writing is strict.** A lesson or exercise may carry any tag the phone has never heard of and still opens. For a pair that has `grammar.json`, the validator requires a tag on every lesson, refuses a tag the spine does not list, refuses a lesson whose tag depends on a point no earlier lesson introduced, and refuses a spine that lists a tag twice or depends on a tag not listed before it. The built level index carries the tag in every lesson header; `catalog.json` lists the spine file in `grammars`, and the hub serves it at `grammar/<pair>`.
 - **Unit:** an optional `review` record (`date`, `checker`, `fixed`, `dropped`): the second pass. A pair listed
   in `REVIEW_REQUIRED` (`src/content-build/validate.ts`, today `it-de`) does not ship a unit without it.
 
@@ -83,7 +85,7 @@ edited on a node. (The optional "extra lesson" in the app is a different thing: 
 
 1. **Pick the target** and read the neighbouring level of the same pair, so you continue rather than restart.
    `npm run validate:content` shows what exists.
-2. **Syllabus first, in a scratch note (not committed):** the lessons of the unit, each lesson's `canDo`,
+2. **Syllabus first** (committed under `docs/syllabus/` for a whole level; a scratch note for a single unit): the lessons of the unit, each lesson's `canDo`,
    grammar point and 6-12 items. Use the CEFR Companion Volume and language profiles only to decide WHAT to
    cover; **never copy their text**. Only CC-licensed data (for example Tatoeba, CC-BY) may be reused, with
    attribution in the CHANGELOG line.
@@ -148,7 +150,9 @@ capitalised whole word; countries, cities and nationalities are allowed); `stric
 effect; near-duplicate prompts or example sentences; a separable verb with no example
 that shows it separated.
 
-Not checked yet: grammar tags against the syllabus spine, and cross-checks against an open lexicon.
+Grammar tags are checked against the spine (`grammar-tag-missing`, `grammar-tag-unknown`, `grammar-tag-order`, `grammar-spine-duplicate`, `grammar-spine-order`).
+
+Not checked yet: that a tag is recycled by the lessons the syllabus names, and cross-checks against an open lexicon.
 
 ## 6. Size
 

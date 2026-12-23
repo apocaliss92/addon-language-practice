@@ -123,7 +123,7 @@ describe('the course behind the phone copy', () => {
 })
 
 describe('the catalog behind the phone copy', () => {
-  const catalog: Catalog = { schemaVersion: 2, generatedAt: '2026-01-01T00:00:00Z', levels: [entry], placements: [] }
+  const catalog: Catalog = { schemaVersion: 2, generatedAt: '2026-01-01T00:00:00Z', levels: [entry], placements: [], grammars: [] }
   it('keeps the catalog it reads and answers from it when the hub cannot be reached', async () => {
     const cache = new ContentCache(memoryStore())
     expect(await catalogThroughCache(async () => catalog, cache)).toEqual(catalog)
@@ -138,7 +138,7 @@ describe('the catalog behind the phone copy', () => {
 })
 
 describe('pruning what the catalog no longer lists', () => {
-  const catalog: Catalog = { schemaVersion: 2, generatedAt: '2026-01-01T00:00:00Z', levels: [entry, { ...entry, pair: 'de-it', index: { bytes: 1, hash: '0000000000000002' }, units: [{ id: 'u2', bytes: 1, hash: 'bbbbbbbbbbbbbbbb', lessons: 1, exercises: 1, items: 1 }] }], placements: [] }
+  const catalog: Catalog = { schemaVersion: 2, generatedAt: '2026-01-01T00:00:00Z', levels: [entry, { ...entry, pair: 'de-it', index: { bytes: 1, hash: '0000000000000002' }, units: [{ id: 'u2', bytes: 1, hash: 'bbbbbbbbbbbbbbbb', lessons: 1, exercises: 1, items: 1 }] }], placements: [], grammars: [] }
   async function seeded(): Promise<{ store: ReturnType<typeof memoryStore>; cache: ContentCache }> {
     const store = memoryStore()
     const cache = new ContentCache(store)

@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "points": [
+    {
+      "tag": "noun-capitals",
+      "label": "I nomi con la maiuscola",
+      "dependsOn": []
+    },
+    {
+      "tag": "verb-second",
+      "label": "Il verbo al secondo posto",
+      "dependsOn": []
+    },
+    {
+      "tag": "sein-present",
+      "label": "sein al presente",
+      "dependsOn": [
+        "verb-second"
+      ]
+    },
+    {
+      "tag": "du-sie-register",
+      "label": "du e Sie",
+      "dependsOn": [
+        "sein-present"
+      ]
+    },
+    {
+      "tag": "w-questions",
+      "label": "Domande con wo, woher, wie, was",
+      "dependsOn": [
+        "verb-second"
+      ]
+    },
+    {
+      "tag": "cardinal-numbers",
+      "label": "I numeri",
+      "dependsOn": []
+    },
+    {
+      "tag": "numbers-units-first",
+      "label": "einundzwanzig: prima le unità",
+      "dependsOn": [
+        "cardinal-numbers",
+        "sein-present"
+      ]
+    },
+    {
+      "tag": "yes-no-questions",
+      "label": "Domande sì/no",
+      "dependsOn": [
+        "verb-second"
+      ]
+    },
+    {
+      "tag": "profession-no-article",
+      "label": "Professione senza articolo",
+      "dependsOn": [
+        "sein-present"
+      ]
+    },
+    {
+      "tag": "present-endings",
+      "label": "Il presente, tutte le persone",
+      "dependsOn": [
+        "verb-second"
+      ]
+    },
+    {
+      "tag": "alphabet-spelling",
+      "label": "Lettere, ä ö ü ß",
+      "dependsOn": []
+    },
+    {
+      "tag": "definite-article-gender",
+      "label": "der, die, das",
+      "dependsOn": [
+        "noun-capitals"
+      ]
+    },
+    {
+      "tag": "indefinite-article",
+      "label": "ein, eine",
+      "dependsOn": [
+        "definite-article-gender"
+      ]
+    },
+    {
+      "tag": "haben-present",
+      "label": "haben al presente",
+      "dependsOn": [
+        "present-endings"
+      ]
+    },
+    {
+      "tag": "negation-nicht-kein",
+      "label": "nicht e kein",
+      "dependsOn": [
+        "indefinite-article",
+        "haben-present"
+      ]
+    },
+    {
+      "tag": "noun-plurals",
+      "label": "Il plurale",
+      "dependsOn": [
+        "definite-article-gender"
+      ]
+    },
+    {
+      "tag": "possessive-mein-dein",
+      "label": "mein, dein",
+      "dependsOn": [
+        "indefinite-article"
+      ]
+    },
+    {
+      "tag": "possessive-sein-ihr",
+      "label": "sein, ihr, Ihr",
+      "dependsOn": [
+        "possessive-mein-dein"
+      ]
+    },
+    {
+      "tag": "adjective-after-sein",
+      "label": "Aggettivo dopo sein",
+      "dependsOn": [
+        "sein-present"
+      ]
+    },
+    {
+      "tag": "name-genitive-s",
+      "label": "Annas Bruder",
+      "dependsOn": [
+        "possessive-mein-dein"
+      ]
+    },
+    {
+      "tag": "possessive-unser-euer",
+      "label": "unser, euer",
+      "dependsOn": [
+        "possessive-sein-ihr",
+        "noun-plurals"
+      ]
+    },
+    {
+      "tag": "accusative-masculine",
+      "label": "den, einen, keinen, meinen",
+      "dependsOn": [
+        "definite-article-gender",
+        "indefinite-article",
+        "negation-nicht-kein",
+        "possessive-mein-dein"
+      ]
+    },
+    {
+      "tag": "stem-change-e-i",
+      "label": "du isst, er liest",
+      "dependsOn": [
+        "present-endings"
+      ]
+    },
+    {
+      "tag": "moechten-bracket",
+      "label": "ich möchte ... trinken",
+      "dependsOn": [
+        "accusative-masculine"
+      ]
+    },
+    {
+      "tag": "quantity-no-preposition",
+      "label": "ein Kilo Äpfel",
+      "dependsOn": [
+        "noun-plurals"
+      ]
+    },
+    {
+      "tag": "gern-lieber",
+      "label": "gern e lieber",
+      "dependsOn": [
+        "verb-second"
+      ]
+    },
+    {
+      "tag": "clock-time",
+      "label": "Che ore sono",
+      "dependsOn": [
+        "cardinal-numbers"
+      ]
+    },
+    {
+      "tag": "separable-verbs",
+      "label": "Verbi separabili",
+      "dependsOn": [
+        "verb-second"
+      ]
+    },
+    {
+      "tag": "time-prepositions",
+      "label": "am, um, von ... bis",
+      "dependsOn": [
+        "clock-time"
+      ]
+    },
+    {
+      "tag": "inversion-after-time",
+      "label": "Heute lerne ich",
+      "dependsOn": [
+        "verb-second",
+        "time-prepositions"
+      ]
+    },
+    {
+      "tag": "stem-change-a-ae",
+      "label": "er schläft, er fährt",
+      "dependsOn": [
+        "stem-change-e-i"
+      ]
+    },
+    {
+      "tag": "modal-koennen",
+      "label": "können",
+      "dependsOn": [
+        "moechten-bracket"
+      ]
+    },
+    {
+      "tag": "modal-wollen",
+      "label": "wollen",
+      "dependsOn": [
+        "modal-koennen"
+      ]
+    },
+    {
+      "tag": "modal-muessen",
+      "label": "müssen",
+      "dependsOn": [
+        "modal-koennen",
+        "negation-nicht-kein"
+      ]
+    },
+    {
+      "tag": "modal-duerfen",
+      "label": "dürfen",
+      "dependsOn": [
+        "modal-muessen"
+      ]
+    },
+    {
+      "tag": "coordinating-conjunctions",
+      "label": "und, aber, oder, denn",
+      "dependsOn": [
+        "verb-second"
+      ]
+    },
+    {
+      "tag": "es-gibt",
+      "label": "es gibt",
+      "dependsOn": [
+        "accusative-masculine"
+      ]
+    },
+    {
+      "tag": "dative-in-location",
+      "label": "in + dativo (wo?)",
+      "dependsOn": [
+        "definite-article-gender"
+      ]
+    },
+    {
+      "tag": "two-way-prepositions-wo",
+      "label": "auf, unter, neben ... (wo?)",
+      "dependsOn": [
+        "dative-in-location"
+      ]
+    },
+    {
+      "tag": "compound-nouns",
+      "label": "Parole composte",
+      "dependsOn": [
+        "definite-article-gender"
+      ]
+    },
+    {
+      "tag": "accusative-pronouns",
+      "label": "mich, dich, ihn, uns, euch",
+      "dependsOn": [
+        "accusative-masculine"
+      ]
+    },
+    {
+      "tag": "dative-prepositions",
+      "label": "mit, zu, aus + dativo",
+      "dependsOn": [
+        "dative-in-location"
+      ]
+    },
+    {
+      "tag": "two-way-prepositions-wohin",
+      "label": "in + accusativo (wohin?)",
+      "dependsOn": [
+        "two-way-prepositions-wo",
+        "accusative-masculine"
+      ]
+    },
+    {
+      "tag": "imperative-sie",
+      "label": "Gehen Sie!",
+      "dependsOn": [
+        "du-sie-register",
+        "yes-no-questions"
+      ]
+    },
+    {
+      "tag": "nach-zu-in-destinations",
+      "label": "nach, zu, in",
+      "dependsOn": [
+        "dative-prepositions",
+        "two-way-prepositions-wohin"
+      ]
+    },
+    {
+      "tag": "question-welcher",
+      "label": "welcher, welche, welches",
+      "dependsOn": [
+        "accusative-masculine"
+      ]
+    },
+    {
+      "tag": "time-manner-place",
+      "label": "Quando, come, dove",
+      "dependsOn": [
+        "inversion-after-time",
+        "dative-prepositions"
+      ]
+    },
+    {
+      "tag": "dative-pronouns",
+      "label": "mir, dir, ihm, Ihnen",
+      "dependsOn": [
+        "dative-prepositions",
+        "accusative-pronouns"
+      ]
+    },
+    {
+      "tag": "demonstrative-dieser",
+      "label": "dieser, diese, dieses",
+      "dependsOn": [
+        "question-welcher"
+      ]
+    },
+    {
+      "tag": "dative-indirect-object",
+      "label": "meiner Mutter, meinem Freund",
+      "dependsOn": [
+        "dative-pronouns",
+        "possessive-sein-ihr",
+        "accusative-masculine"
+      ]
+    },
+    {
+      "tag": "seit-present",
+      "label": "seit + presente",
+      "dependsOn": [
+        "dative-prepositions"
+      ]
+    },
+    {
+      "tag": "imperative-du-ihr",
+      "label": "Trink! Nimm! Kommt!",
+      "dependsOn": [
+        "imperative-sie",
+        "stem-change-e-i"
+      ]
+    },
+    {
+      "tag": "modal-sollen",
+      "label": "sollen",
+      "dependsOn": [
+        "modal-muessen"
+      ]
+    },
+    {
+      "tag": "time-preposition-im",
+      "label": "im Januar, im Sommer",
+      "dependsOn": [
+        "time-prepositions",
+        "dative-in-location"
+      ]
+    },
+    {
+      "tag": "ordinals-dates",
+      "label": "am dritten Mai",
+      "dependsOn": [
+        "time-preposition-im",
+        "cardinal-numbers"
+      ]
+    },
+    {
+      "tag": "impersonal-es",
+      "label": "es regnet, es ist kalt",
+      "dependsOn": [
+        "sein-present"
+      ]
+    },
+    {
+      "tag": "preterite-war-hatte",
+      "label": "war, hatte",
+      "dependsOn": [
+        "sein-present",
+        "haben-present"
+      ]
+    },
+    {
+      "tag": "perfect-haben",
+      "label": "ich habe gekauft",
+      "dependsOn": [
+        "haben-present",
+        "preterite-war-hatte"
+      ]
+    },
+    {
+      "tag": "perfect-sein",
+      "label": "ich bin gefahren",
+      "dependsOn": [
+        "perfect-haben",
+        "sein-present"
+      ]
+    }
+  ]
+}

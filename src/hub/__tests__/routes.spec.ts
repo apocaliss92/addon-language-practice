@@ -48,6 +48,7 @@ const FILES: Readonly<Record<string, string>> = {
   'en-it/a1/meeting-people.json': '{"title":"Meeting people è"}',
   'en-it/a1/idioms.json': '{"idioms":[]}',
   'en-it/placement.json': '{"items":[]}',
+  'en-it/grammar.json': '{"points":[]}',
 }
 
 describe('content routes', () => {
@@ -59,6 +60,7 @@ describe('content routes', () => {
       ['unit/en-it/a1/meeting-people', 'en-it/a1/meeting-people.json'],
       ['idioms/en-it/a1', 'en-it/a1/idioms.json'],
       ['placement/en-it', 'en-it/placement.json'],
+      ['grammar/en-it', 'en-it/grammar.json'],
     ] as const) {
       const res = await fetch(`${url}/${route}`)
       const expected = Buffer.from(FILES[path] ?? '', 'utf8')

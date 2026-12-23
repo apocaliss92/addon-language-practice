@@ -2,6 +2,7 @@
 import { error, type Finding } from './findings.js'
 import { checkExercises } from './checks/exercises.js'
 import { checkIdFormats, checkIdMap, checkIds, checkLock } from './checks/ids.js'
+import { checkGrammar } from './checks/grammar.js'
 import { checkItems } from './checks/items.js'
 import { checkTextRules } from './checks/text-rules.js'
 import type { PairModel } from './model.js'
@@ -20,6 +21,7 @@ function checkReview(model: PairModel): Finding[] {
 const filesOf = (tree: PairTree): readonly SourceFile[] => [
   ...tree.levels.flatMap((l) => [l.index, ...l.units, ...(l.idioms === null ? [] : [l.idioms])]),
   ...(tree.placement === null ? [] : [tree.placement]),
+  ...(tree.grammar === undefined || tree.grammar === null ? [] : [tree.grammar]),
 ]
 
 export function validatePair(model: PairModel, tree: PairTree): Finding[] {
@@ -28,6 +30,7 @@ export function validatePair(model: PairModel, tree: PairTree): Finding[] {
     ...checkIdFormats(model),
     ...checkLock(model),
     ...checkIdMap(model),
+    ...checkGrammar(model),
     ...checkItems(model),
     ...checkExercises(model),
     ...checkReview(model),

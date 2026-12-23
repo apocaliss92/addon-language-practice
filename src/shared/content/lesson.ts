@@ -5,6 +5,7 @@
 import { z } from 'zod'
 import { CONTENT_SCHEMA_VERSION, ContentIdSchema, ExampleSchema, LevelSchema, PairIdSchema, LanguageSchema, SourceSchema, TopicSchema, text } from './common.js'
 import { ExerciseSchema } from './exercise.js'
+import { GrammarTagSchema } from './grammar.js'
 import { IdiomSchema, LessonItemSchema } from './item.js'
 
 export const LESSON_MIN_EXERCISES = 10
@@ -21,6 +22,8 @@ export const LessonSchema = z.strictObject({
   topic: TopicSchema,
   /** The grammar point, a tag in the known language. */
   grammar: text,
+  /** The stable tag of the grammar point, from the pair's spine (`content/<pair>/grammar.json`). Optional to read, required to write when the pair has a spine. */
+  grammarTag: GrammarTagSchema.optional(),
   intro: z.strictObject({ text, examples: z.array(ExampleSchema).min(2).max(4) }),
   items: z.array(LessonItemSchema),
   /** The size and the mix of a lesson are authoring rules (`lessonShapeProblems`), not part of the format: a phone that skips an exercise it cannot play still reads the lesson. */
@@ -82,6 +85,7 @@ export const LessonHeaderSchema = z.strictObject({
   canDo: text,
   topic: TopicSchema,
   grammar: text,
+  grammarTag: GrammarTagSchema.optional(),
   exercises: z.number().int().min(0),
   items: z.number().int().min(0),
 })

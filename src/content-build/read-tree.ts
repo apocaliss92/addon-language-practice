@@ -34,7 +34,7 @@ export function readTree(root: string): ContentTree {
         })
       levels.push({ level, index, units, idioms: source(root, `${pair}/${level}/idioms.json`) })
     }
-    pairs.push({ pair, lock: source(root, `${pair}/ids.lock.json`), idMap: source(root, `${pair}/id-map.json`), placement: source(root, `${pair}/placement.json`), levels })
+    pairs.push({ pair, lock: source(root, `${pair}/ids.lock.json`), idMap: source(root, `${pair}/id-map.json`), placement: source(root, `${pair}/placement.json`), grammar: source(root, `${pair}/grammar.json`), levels })
   }
   return { pairs }
 }

@@ -59,7 +59,7 @@ function builtLevel(pair: PairModel, level: LevelModel, files: OutputFile[]): Ca
     const content = JSON.stringify(unit)
     stamps.set(unit.id, stampOf(content))
     files.push({ path: `${dirOf(pair.pair, level.level)}/${unit.id}.json`, content })
-    const lessonHeaders = unit.lessons.map((l) => ({ id: l.id, title: l.title, canDo: l.canDo, topic: l.topic, grammar: l.grammar, exercises: l.exercises.length, items: l.items.length }))
+    const lessonHeaders = unit.lessons.map((l) => ({ id: l.id, title: l.title, canDo: l.canDo, topic: l.topic, grammar: l.grammar, ...(l.grammarTag === undefined ? {} : { grammarTag: l.grammarTag }), exercises: l.exercises.length, items: l.items.length }))
     headers.set(unit.id, lessonHeaders)
     counts.set(unit.id, {
       lessons: unit.lessons.length,
@@ -102,6 +102,7 @@ export function buildContent(tree: ContentTree, now: Date): BuiltContent {
   const files: OutputFile[] = []
   const levels: CatalogLevel[] = []
   const placements: Catalog['placements'] = []
+  const grammars: Catalog['grammars'] = []
   const models: PairModel[] = []
   const seen = new Set<string>()
 
@@ -121,11 +122,16 @@ export function buildContent(tree: ContentTree, now: Date): BuiltContent {
       files.push({ path: `${model.pair}/placement.json`, content })
       placements.push({ pair: model.pair, ...stampOf(content) })
     }
+    if (model.grammar !== null) {
+      const content = JSON.stringify(model.grammar.spine)
+      files.push({ path: `${model.pair}/grammar.json`, content })
+      grammars.push({ pair: model.pair, ...stampOf(content) })
+    }
     if (model.idMap !== null) files.push({ path: `${model.pair}/id-map.json`, content: JSON.stringify(model.idMap.map) })
   }
 
   levels.sort((a, b) => a.pair.localeCompare(b.pair) || levelIndex(a.level) - levelIndex(b.level))
-  const catalog = CatalogSchema.parse({ schemaVersion: CONTENT_SCHEMA_VERSION, generatedAt: now.toISOString(), levels, placements })
+  const catalog = CatalogSchema.parse({ schemaVersion: CONTENT_SCHEMA_VERSION, generatedAt: now.toISOString(), levels, placements, grammars })
   files.push({ path: 'catalog.json', content: JSON.stringify(catalog) })
   findings.push(...sizeFindings(catalog))
   return { catalog, files, findings, models, failed: hasErrors(findings) }
