@@ -4,6 +4,12 @@
   "level": "A1",
   "id": "meine-familie",
   "title": "La mia famiglia",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 30,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "mutter-und-vater",
@@ -13,7 +19,7 @@
       "grammar": "«mein» e «dein» davanti al nome",
       "grammarTag": "possessive-mein-dein",
       "intro": {
-        "text": "«mein» (mio) e «dein» (tuo) stanno davanti al nome, al posto dell'articolo: mein Vater, dein Bruder. Con i nomi femminili e con il plurale prendono una «-e»: meine Mutter, deine Schwester, meine Eltern. Con i nomi neutri restano «mein» e «dein»: mein Kind. Qui li vedi come soggetto della frase; in altri casi le desinenze cambiano, e lo vedrai più avanti. «Eltern» (genitori) e «Geschwister» (fratelli e sorelle) esistono solo al plurale. Nella parola «Tochter» il «ch» dopo la «o» è un suono rauco, diverso dal «ich».",
+        "text": "«mein» (mio) e «dein» (tuo) stanno davanti al nome, al posto dell'articolo: mein Vater, dein Bruder. Con i nomi femminili e con il plurale prendono una «-e»: meine Mutter, deine Schwester, meine Eltern. Con i nomi neutri restano «mein» e «dein»: mein Kind. Un maschile che fa da oggetto cambia desinenza: lo vedrai più avanti. «Eltern» (genitori) e «Geschwister» (fratelli e sorelle) esistono solo al plurale. Nella parola «Tochter» il «ch» dopo la «o» è un suono rauco, diverso da quello di «ich».",
         "examples": [
           {
             "text": "Das ist mein Vater.",
@@ -233,8 +239,7 @@
           "id": "mutter-und-vater-dein-vater",
           "items": [
             "dein",
-            "vater",
-            "mein"
+            "vater"
           ],
           "skill": "reading",
           "activity": "cards",
@@ -258,7 +263,7 @@
           "activity": "writing",
           "explanation": "«Schwester» è femminile, quindi «meine»: con i nomi femminili e con i plurali si aggiunge «-e».",
           "type": "fill",
-          "prompt": "Das ist ___ Schwester. (la mia)",
+          "prompt": "Das ist ___ Schwester. (mia)",
           "answers": [
             "meine"
           ],
@@ -277,7 +282,7 @@
           "activity": "writing",
           "explanation": "«Bruder» è maschile e qui «dein» resta senza desinenza. «deine» serve davanti a un nome femminile o plurale.",
           "type": "fill",
-          "prompt": "Wie heißt ___ Bruder? (il tuo)",
+          "prompt": "Wie heißt ___ Bruder? (tuo)",
           "answers": [
             "dein"
           ],
@@ -310,11 +315,12 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«Geschwister» comprende fratelli e sorelle insieme ed esiste solo al plurale. Si può anche nominare i due gruppi: «Brüder und Schwestern».",
+          "explanation": "«Geschwister» comprende fratelli e sorelle insieme ed esiste solo al plurale. Si può anche nominare i due gruppi: «Brüder oder Schwestern».",
           "type": "translate",
-          "prompt": "Hai fratelli e sorelle?",
+          "prompt": "Hai fratelli o sorelle?",
           "answers": [
             "Hast du Geschwister",
+            "Hast du Brüder oder Schwestern",
             "Hast du Brüder und Schwestern"
           ],
           "full": "Hast du Geschwister?"
@@ -368,7 +374,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«der Sohn» è maschile, come «der Vater» e «der Bruder». Qui i nomi di persona seguono in genere il sesso, ma il genere si impara con il nome.",
+          "explanation": "«der Sohn» è maschile, come «der Vater» e «der Bruder». Con i parenti il genere segue di solito il sesso della persona, ma impara sempre il nome con l'articolo.",
           "type": "gender",
           "noun": "Sohn",
           "answer": "masculine"
@@ -488,7 +494,7 @@
       "grammar": "«sein», «ihr», «Ihr» davanti al nome",
       "grammarTag": "possessive-sein-ihr",
       "intro": {
-        "text": "Come «mein», anche «sein» (suo, di lui) e «ihr» (suo, di lei) prendono una «-e» con i nomi femminili e con il plurale: sein Vater, seine Mutter; ihr Vater, ihre Mutter. Il possessore decide la parola (sein o ihr), il nome decide la desinenza. Con la maiuscola, «Ihr» è il «Suo» di cortesia e va con «Sie». Non confonderlo con «ihr» che significa «voi». Qui i nomi sono soggetti; con il maschile in altri casi la desinenza cambia. Il «-er» finale, come in «Großvater», suona come una «a» breve.",
+        "text": "Come «mein», anche «sein» (suo, di lui) e «ihr» (suo, di lei) prendono una «-e» con i nomi femminili e con il plurale: sein Vater, seine Mutter; ihr Vater, ihre Mutter. Il possessore decide la parola (sein o ihr), il nome decide la desinenza. «ihr» vuol dire anche «loro», di più persone: Anna und Paul und ihr Hund. Con la maiuscola, «Ihr» è il «Suo» di cortesia e va con «Sie». Non confonderlo con «ihr» che significa «voi». Il «-er» finale, come in «Großvater», suona come una «a» breve.",
         "examples": [
           {
             "text": "Das ist Paul und das ist sein Hund.",
@@ -690,8 +696,8 @@
           "illustrable": true,
           "examples": [
             {
-              "text": "Pauls Cousine ist Studentin.",
-              "translation": "La cugina di Paul è studentessa."
+              "text": "Seine Cousine ist Studentin.",
+              "translation": "Sua cugina (di lui) è studentessa."
             }
           ]
         },
@@ -708,7 +714,7 @@
           "examples": [
             {
               "text": "Das ist ihr Enkel.",
-              "translation": "Questo è suo nipote."
+              "translation": "Questo è suo nipote (di lei)."
             }
           ]
         }
@@ -718,8 +724,7 @@
           "id": "sein-und-ihr-owner-katze",
           "items": [
             "ihr-possessive",
-            "katze",
-            "sein-possessive"
+            "katze"
           ],
           "skill": "reading",
           "activity": "cards",
@@ -781,13 +786,16 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con la maiuscola «Ihr» è il «Suo» di cortesia e va con «Sie». «der Name» è maschile.",
+          "explanation": "In tedesco qui si chiede con «wie», non con «was». Con la maiuscola «Ihr» è il «Suo» di cortesia e va con «Sie»; con la minuscola «ihr Name» è il nome di lei o di loro.",
           "type": "translate",
-          "prompt": "Qual è il Suo nome? (si dà del Lei)",
+          "prompt": "Qual è il Suo nome? (si dà del Lei; usa il possessivo)",
           "answers": [
             "Wie ist Ihr Name"
           ],
-          "full": "Wie ist Ihr Name."
+          "full": "Wie ist Ihr Name?",
+          "distinct": [
+            "Wie ist ihr Name"
+          ]
         },
         {
           "id": "sein-und-ihr-ihre-grossmutter",
@@ -814,7 +822,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«Großeltern» è plurale, quindi «seine» e il verbo «wohnen». Il verbo è al secondo posto.",
+          "explanation": "«Großeltern» è plurale, quindi «seine» e il verbo «wohnen». Il verbo è al secondo posto, anche se apri la frase con «hier».",
           "type": "reorder",
           "prompt": "I nonni di lui abitano qui.",
           "words": [
@@ -828,6 +836,14 @@
             "Großeltern",
             "wohnen",
             "hier"
+          ],
+          "orders": [
+            [
+              "Hier",
+              "wohnen",
+              "seine",
+              "Großeltern"
+            ]
           ]
         },
         {
@@ -953,8 +969,7 @@
         {
           "id": "sein-und-ihr-enkel-onkel",
           "items": [
-            "enkel",
-            "onkel"
+            "enkel"
           ],
           "skill": "reading",
           "activity": "cards",
@@ -967,6 +982,24 @@
             "der Cousin"
           ],
           "answer": 0
+        },
+        {
+          "id": "sein-und-ihr-their-hund",
+          "items": [
+            "ihr-possessive",
+            "hund"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "I proprietari sono due, Anna e Paul: «loro» si dice «ihr», come «suo (di lei)». «sein» è solo di lui e «dein» è «tuo».",
+          "type": "choice",
+          "prompt": "Das sind Anna und Paul und das ist ___ Hund. Quale parola significa «il loro»?",
+          "options": [
+            "sein",
+            "ihr",
+            "dein"
+          ],
+          "answer": 1
         }
       ]
     },
@@ -978,7 +1011,7 @@
       "grammar": "l'aggettivo dopo «sein» non cambia",
       "grammarTag": "adjective-after-sein",
       "intro": {
-        "text": "Dopo «sein» l'aggettivo non cambia: «Anna ist nett», «Anna und Paul sind nett», «Die Katze ist schön». Questo vale qui per maschile, femminile e plurale. L'aggettivo davanti al nome invece prende una desinenza, ma lo vedrai più avanti. «sehr» (molto) sta davanti all'aggettivo: sehr nett. Fai attenzione a «schön» (bello) con il suono «ö»: «schon» con la «o» è un'altra parola e significa «già».",
+        "text": "Dopo «sein» l'aggettivo non cambia: «Anna ist nett», «Anna und Paul sind nett», «Die Katze ist schön». Vale per il maschile, il femminile, il neutro e il plurale. L'aggettivo davanti al nome invece prende una desinenza, ma lo vedrai più avanti. «sehr» (molto) sta davanti all'aggettivo: sehr nett. Fai attenzione a «schön» (bello) con il suono «ö»: «schon» con la «o» è un'altra parola e significa «già».",
         "examples": [
           {
             "text": "Anna ist sehr nett.",
@@ -1165,8 +1198,8 @@
           "level": "A1",
           "examples": [
             {
-              "text": "Die Katze ist sehr süß.",
-              "translation": "Il gatto è molto carino."
+              "text": "Das Haus ist sehr schön.",
+              "translation": "La casa è molto bella."
             }
           ]
         }
@@ -1193,9 +1226,7 @@
         {
           "id": "wie-ist-sie-pick-jung",
           "items": [
-            "jung",
-            "lustig",
-            "ruhig"
+            "jung"
           ],
           "skill": "reading",
           "activity": "cards",
@@ -1218,7 +1249,7 @@
           "activity": "cards",
           "explanation": "«schön» ha il suono «ö» e significa bello. «schon» con la «o» è un'altra parola e significa «già». «schlank» è snello.",
           "type": "choice",
-          "prompt": "Quale parola significa «bello»? Fai attenzione al suono «ö».",
+          "prompt": "Quale parola significa «bello»?",
           "options": [
             "schön",
             "schon",
@@ -1309,7 +1340,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Per un libro «dick» significa spesso. Detto di una persona suona poco gentile, quindi qui lo si usa solo per le cose.",
+          "explanation": "Per un libro «dick» significa spesso. Detto di una persona suona poco gentile, quindi qui lo usiamo solo per le cose.",
           "type": "fill",
           "prompt": "Das Buch ist ___. (spesso)",
           "answers": [
@@ -1402,7 +1433,7 @@
           ],
           "skill": "speaking",
           "activity": "speaking",
-          "explanation": "Per la «ö» metti la bocca come per dire «o» e prova a dire «e». In «Töchter» e «schön» il suono è lo stesso.",
+          "explanation": "Per la «ö» metti la bocca come per dire «o» e prova a dire «e». In «schön» il suono è lungo e chiuso, in «Töchter» è breve e più aperto.",
           "type": "pronunciation",
           "phrase": "Ihre Töchter sind schön.",
           "meaning": "Le sue figlie (di lei) sono belle."
@@ -1588,8 +1619,8 @@
           "illustrable": true,
           "examples": [
             {
-              "text": "Das Baby ist süß.",
-              "translation": "Il neonato è carino."
+              "text": "Das Baby ist sehr klein.",
+              "translation": "Il neonato è molto piccolo."
             }
           ]
         },
@@ -1605,8 +1636,8 @@
           "illustrable": false,
           "examples": [
             {
-              "text": "Der Mensch ist nett.",
-              "translation": "La persona è gentile."
+              "text": "Viele Menschen wohnen hier.",
+              "translation": "Molte persone abitano qui."
             }
           ]
         }
@@ -1633,17 +1664,17 @@
           "id": "annas-bruder-wer-ist-das",
           "items": [
             "wer",
-            "bruder"
+            "nachbar"
           ],
           "skill": "writing",
           "activity": "writing",
           "explanation": "Con «wer» si chiede di una persona; «was» chiede di una cosa.",
           "type": "fill",
-          "prompt": "___ ist das? Das ist Annas Bruder. (chi)",
+          "prompt": "___ ist das? Das ist mein Nachbar. (chi)",
           "answers": [
             "Wer"
           ],
-          "full": "Wer ist das? Das ist Annas Bruder.",
+          "full": "Wer ist das? Das ist mein Nachbar.",
           "others": [
             "Was",
             "Wo"
@@ -1656,7 +1687,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "Con un nome proprio si aggiunge «-s» e lo si mette davanti: «Pauls Hund». Qui non servono articolo né «di».",
+          "explanation": "Con un nome proprio si aggiunge «-s» e lo si mette davanti: «Pauls Hund». Non servono né l'articolo né una parola per «di».",
           "type": "choice",
           "prompt": "Come si dice «il cane di Paul»?",
           "options": [
@@ -1711,7 +1742,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«ledig» è celibe o nubile, senza partner sposato.",
+          "explanation": "«ledig» è celibe o nubile, cioè non sposato. «verheiratet» è sposato.",
           "type": "fill",
           "prompt": "Annas Bruder ist ___. (celibe)",
           "answers": [
@@ -1730,11 +1761,12 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«Pauls Schwester»: il nome con «-s» davanti, senza articolo. «verheiratet» non cambia.",
+          "explanation": "«Pauls Schwester»: il nome con «-s» davanti, senza articolo. È giusto anche «die Schwester von Paul». «verheiratet» non cambia.",
           "type": "translate",
           "prompt": "La sorella di Paul è sposata.",
           "answers": [
-            "Pauls Schwester ist verheiratet"
+            "Pauls Schwester ist verheiratet",
+            "Die Schwester von Paul ist verheiratet"
           ],
           "full": "Pauls Schwester ist verheiratet."
         },
@@ -1854,7 +1886,7 @@
       "grammar": "«unser» e «euer» davanti al nome",
       "grammarTag": "possessive-unser-euer",
       "intro": {
-        "text": "«unser» (nostro) e «euer» (vostro) seguono lo stesso schema di «mein»: unser Hund, unsere Katze, unsere Tiere. Con «euer» la «e» interna cade quando si aggiunge una desinenza: euer Hund, ma eure Katze e eure Tiere (non «euere»). Qui i nomi sono soggetti; in altri casi le desinenze cambiano e lo vedrai più avanti. Dopo «ist» l'aggettivo non cambia: «Die Maus ist süß».",
+        "text": "«unser» (nostro) e «euer» (vostro) seguono lo stesso schema di «mein»: unser Hund, unsere Katze, unsere Tiere. Con «euer» la «e» interna cade quando si aggiunge una desinenza: euer Hund, ma eure Katze e eure Tiere (esiste anche «euere», ma è raro). Con «lieben» il nome è l'oggetto: femminile, neutro e plurale restano uguali, il maschile cambia e lo vedrai più avanti. Dopo «ist» l'aggettivo non cambia: «Die Maus ist süß».",
         "examples": [
           {
             "text": "Unser Hund ist klein.",
@@ -2073,13 +2105,13 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«Tiere» è plurale, quindi «eure». Quando si aggiunge la desinenza, la «e» interna di «euer» cade: non «euere».",
+          "explanation": "«Tiere» è plurale, quindi «eure». Quando si aggiunge la desinenza, la «e» interna di «euer» di solito cade.",
           "type": "choice",
           "prompt": "Das sind ___ Tiere. (i vostri) Quale forma?",
           "options": [
             "euer",
             "eure",
-            "euere"
+            "eurer"
           ],
           "answer": 1
         },
@@ -2131,7 +2163,7 @@
           "activity": "writing",
           "explanation": "«süß» significa dolce e anche carino, per un animale o un bambino. Dopo «ist» non cambia.",
           "type": "fill",
-          "prompt": "Die Kuh ist sehr ___. (carina)",
+          "prompt": "Die Kuh ist sehr ___. (dolce, carina)",
           "answers": [
             "süß"
           ],
@@ -2185,7 +2217,8 @@
           "type": "translate",
           "prompt": "Amate i vostri animali?",
           "answers": [
-            "Liebt ihr eure Tiere"
+            "Liebt ihr eure Tiere",
+            "Liebt ihr euere Tiere"
           ],
           "full": "Liebt ihr eure Tiere?"
         },
@@ -2292,7 +2325,7 @@
           "activity": "reading",
           "explanation": "Leggi con calma: ci sono solo parole che conosci. Il fratello di Anna è Jan e ha un cavallo; Anna ha due gatti.",
           "type": "reading",
-          "passage": "Das ist Anna. Sie ist Studentin und sehr nett. Annas Bruder heißt Jan. Er ist jung und sportlich. Ihre Eltern wohnen hier. Annas Familie hat viele Tiere. Anna hat zwei Katzen. Sie sind süß. Jan liebt sein Pferd. Es ist groß und ruhig.",
+          "passage": "Das ist Anna. Sie ist Studentin und sehr nett. Annas Bruder heißt Jan. Er ist jung und sportlich. Die Eltern wohnen hier. Annas Familie hat viele Tiere. Anna hat zwei Katzen. Ihre Katzen sind süß. Jan liebt sein Pferd. Es ist groß und ruhig.",
           "questions": [
             {
               "prompt": "Come si chiama il fratello di Anna?",

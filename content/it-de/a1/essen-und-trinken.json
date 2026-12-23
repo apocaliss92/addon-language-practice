@@ -4,6 +4,12 @@
   "level": "A1",
   "id": "essen-und-trinken",
   "title": "Mangiare e bere",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 19,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "ich-trinke-einen-tee",
@@ -13,7 +19,7 @@
       "grammar": "il maschile come oggetto: den, einen, keinen, meinen",
       "grammarTag": "accusative-masculine",
       "intro": {
-        "text": "Il nome che si beve, si compra o serve è l'oggetto del verbo. Se è maschile, l'articolo cambia: der → den, ein → einen, kein → keinen, mein → meinen. Ich trinke einen Tee; ich kaufe den Käse. Il femminile, il neutro e il plurale non cambiano: eine Milch, ein Brot, keine Äpfel. Il soggetto resta uguale: «Der Kaffee ist gut». Le sostanze come «Wasser» e «Milch» si dicono spesso senza articolo: «Ich trinke Wasser». Il suono «pf» di «Apfel» si pronuncia in un colpo solo.",
+        "text": "La cosa che bevi, compri o ti serve è l'oggetto del verbo. Se è maschile, l'articolo cambia: der → den, ein → einen, kein → keinen, mein → meinen. Ich trinke einen Tee; ich kaufe den Käse. Il femminile, il neutro e il plurale non cambiano: eine Flasche, ein Brot, keine Äpfel. Il soggetto resta uguale: «Der Kaffee ist gut». Le sostanze come «Wasser» e «Milch» si dicono spesso senza articolo: «Ich trinke Wasser». Il suono «pf» di «Apfel» si pronuncia in un colpo solo.",
         "examples": [
           {
             "text": "Ich trinke einen Tee.",
@@ -310,15 +316,16 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«Milch» è femminile e qui «eine» non cambia. Solo il maschile prende la «-n».",
+          "explanation": "«Milch» è femminile e anche come oggetto resta «keine». Solo il maschile prende la «-n»: «keinen Saft».",
           "type": "fill",
-          "prompt": "Ich brauche ___ Milch. (una)",
+          "prompt": "Ich brauche ___ Milch. (non ho bisogno di latte)",
           "answers": [
-            "eine"
+            "keine"
           ],
-          "full": "Ich brauche eine Milch.",
+          "full": "Ich brauche keine Milch.",
           "others": [
-            "einen"
+            "keinen",
+            "kein"
           ]
         },
         {
@@ -331,7 +338,7 @@
           "activity": "writing",
           "explanation": "«kein» segue lo schema di «ein»: con il maschile come oggetto diventa «keinen».",
           "type": "fill",
-          "prompt": "Ich trinke ___ Saft. (nessun)",
+          "prompt": "Ich trinke ___ Saft. (non bevo succo)",
           "answers": [
             "keinen"
           ],
@@ -474,6 +481,27 @@
           "type": "pronunciation",
           "phrase": "Ein Apfel und ein Pferd.",
           "meaning": "Una mela e un cavallo."
+        },
+        {
+          "id": "ich-trinke-einen-tee-meinen-schluessel",
+          "items": [
+            "brauchen",
+            "schluessel",
+            "mein"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Schlüssel» è maschile e qui è l'oggetto di «brauche»: «mein» diventa «meinen», come «ein» diventa «einen».",
+          "type": "fill",
+          "prompt": "Ich brauche ___ Schlüssel. (la mia chiave)",
+          "answers": [
+            "meinen"
+          ],
+          "full": "Ich brauche meinen Schlüssel.",
+          "others": [
+            "mein",
+            "meine"
+          ]
         }
       ]
     },
@@ -485,7 +513,7 @@
       "grammar": "verbi con «e» → «i» o «ie» con du e er",
       "grammarTag": "stem-change-e-i",
       "intro": {
-        "text": "Alcuni verbi cambiano la vocale con «du» e «er»: essen → du isst, er isst; nehmen → du nimmst, er nimmt; sprechen → du sprichst, er spricht; lesen → du liest, er liest; sehen → du siehst, er sieht. Con «ich», «wir» e «sie» (loro) la vocale resta: ich esse, wir essen. Non tutti i verbi lo fanno: «trinken» resta regolare, du trinkst. Si impara il verbo con le sue forme. Ricorda che il maschile oggetto prende «den» o «einen». Attenzione alla vocale: in «liest» è lunga, in «isst» è breve.",
+        "text": "Alcuni verbi cambiano la vocale con «du» e con «er», «sie» (lei), «es»: essen → du isst, er isst; nehmen → du nimmst, er nimmt; sprechen → du sprichst, er spricht; lesen → du liest, er liest; sehen → du siehst, er sieht. Con «ich», «wir», «ihr» e «sie» (loro) la vocale resta: ich esse, ihr esst. Non tutti i verbi lo fanno: «trinken» resta regolare, du trinkst. Si impara il verbo con le sue forme. Ricorda che il maschile oggetto prende «den» o «einen». Attenzione alla vocale: in «liest» è lunga, in «isst» è breve.",
         "examples": [
           {
             "text": "Du isst Obst.",
@@ -876,7 +904,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Dopo «isst» non ci sono articoli: «isst vegetarisch» significa che mangia vegetariano. «isst» è la forma di «sie» (lei).",
+          "explanation": "«vegetarisch» dice come mangia: sta dopo il verbo e non prende desinenza. «isst» è la forma di «sie» (lei).",
           "type": "translate",
           "prompt": "Mia sorella mangia vegetariano.",
           "answers": [
@@ -960,7 +988,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«der Salat» è maschile (in italiano «l'insalata» è femminile). Qui lo vedi come oggetto: «den Salat».",
+          "explanation": "«der Salat» è maschile (in italiano «l'insalata» è femminile). Come oggetto diventa «den Salat» o «einen Salat».",
           "type": "gender",
           "noun": "Salat",
           "answer": "masculine"
@@ -983,12 +1011,12 @@
     {
       "id": "im-cafe",
       "title": "Al bar",
-      "canDo": "So ordinare qualcosa al bar con gentilezza.",
-      "topic": "personal",
+      "canDo": "So ordinare al bar in modo gentile e chiedere il conto.",
+      "topic": "public",
       "grammar": "«möchte» e l'infinito in fondo alla frase",
       "grammarTag": "moechten-bracket",
       "intro": {
-        "text": "«möchten» (vorrei) è la forma gentile per chiedere qualcosa: ich möchte, du möchtest, er möchte, wir möchten, Sie möchten. Se aggiungi un altro verbo, va in fondo alla frase all'infinito: Ich möchte einen Kaffee trinken. La frase fa come una cornice: «möchte» al secondo posto, l'infinito alla fine. Senza secondo verbo basta il nome: Ich möchte einen Kaffee, bitte. «mit» (con) e «ohne» (senza) qui li usiamo con le sostanze, senza articolo: mit Milch, ohne Zucker. Con l'articolo il nome dopo «mit» cambia, ma lo vedrai più avanti.",
+        "text": "«möchten» (vorrei) è la forma gentile per chiedere qualcosa: ich möchte, du möchtest, er möchte, wir möchten, Sie möchten. Se aggiungi un altro verbo, va in fondo alla frase all'infinito: Ich möchte einen Kaffee trinken. La frase fa come una cornice: «möchte» al secondo posto, l'infinito alla fine. Senza secondo verbo basta il nome: Ich möchte einen Kaffee, bitte. «mit» (con) e «ohne» (senza) qui li usiamo con le sostanze, senza articolo: mit Milch, ohne Zucker. Dopo «mit» l'articolo cambia, ma lo vedrai più avanti.",
         "examples": [
           {
             "text": "Ich möchte einen Kaffee, bitte.",
@@ -1014,7 +1042,7 @@
           "pos": "verb",
           "id": "moechten",
           "term": "möchten",
-          "meaning": "volere, desiderare (gentile)",
+          "meaning": "volere, desiderare (forma gentile: vorrei)",
           "level": "A1",
           "separable": false,
           "present": {
@@ -1079,7 +1107,7 @@
           "examples": [
             {
               "text": "Möchtest du ein Eis?",
-              "translation": "Vuoi un gelato?"
+              "translation": "Vorresti un gelato?"
             }
           ]
         },
@@ -1130,7 +1158,7 @@
           "examples": [
             {
               "text": "Ich möchte keinen Zucker.",
-              "translation": "Non vorrei zucchero."
+              "translation": "Non voglio zucchero."
             }
           ]
         },
@@ -1330,7 +1358,7 @@
           "activity": "writing",
           "explanation": "Con «möchte» il secondo verbo va in fondo alla frase, all'infinito: «möchtest du ... trinken». Si può dire anche senza articolo.",
           "type": "translate",
-          "prompt": "Vuoi bere un caffè?",
+          "prompt": "Vorresti bere un caffè?",
           "answers": [
             "Möchtest du einen Kaffee trinken",
             "Möchtest du Kaffee trinken"
@@ -1447,7 +1475,7 @@
       "id": "ein-kilo-aepfel",
       "title": "Un chilo di mele",
       "canDo": "So chiedere una quantità e il prezzo.",
-      "topic": "personal",
+      "topic": "public",
       "grammar": "la quantità si dice senza «di»",
       "grammarTag": "quantity-no-preposition",
       "intro": {
@@ -1528,7 +1556,7 @@
           "pos": "noun",
           "id": "dose",
           "term": "Dose",
-          "meaning": "lattina, scatola",
+          "meaning": "lattina, scatoletta",
           "level": "A1",
           "gender": "feminine",
           "plural": "Dosen",
@@ -1536,7 +1564,7 @@
           "examples": [
             {
               "text": "Ich kaufe eine Dose Tomaten.",
-              "translation": "Compro una scatola di pomodori."
+              "translation": "Compro una lattina di pomodori."
             }
           ]
         },
@@ -1754,7 +1782,7 @@
           "activity": "writing",
           "explanation": "«Dose» è femminile: «eine Dose». «Tomaten» segue senza preposizione.",
           "type": "fill",
-          "prompt": "Eine ___ Tomaten, bitte. (scatola)",
+          "prompt": "Eine ___ Tomaten, bitte. (lattina)",
           "answers": [
             "Dose"
           ],
@@ -1925,7 +1953,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "Sono le misure e due verdure che trovi al mercato. «Dose» è una lattina o una scatola.",
+          "explanation": "Sono misure, confezioni e due verdure che trovi al mercato. «Dose» è una lattina o una scatoletta, non una «dose».",
           "type": "match",
           "pairs": [
             {
@@ -2267,13 +2295,14 @@
           "activity": "writing",
           "explanation": "«Nudeln» è plurale, quindi «schmecken». Con una cosa sola: «Die Suppe schmeckt».",
           "type": "fill",
-          "prompt": "Die Nudeln ___ lecker. (sono buone)",
+          "prompt": "Die Nudeln ___ lecker. (hanno un buon sapore; non «sind»)",
           "answers": [
             "schmecken"
           ],
           "full": "Die Nudeln schmecken lecker.",
           "others": [
-            "schmeckt"
+            "schmeckt",
+            "sind"
           ]
         },
         {
@@ -2322,11 +2351,12 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«lieber» sta dopo il verbo e si usa per preferire. «Pizza» senza articolo.",
+          "explanation": "«lieber» sta dopo il verbo e si usa per preferire. Per la pizza in generale non serve l'articolo; «die Pizza» è una pizza precisa.",
           "type": "translate",
           "prompt": "Preferisco mangiare la pizza.",
           "answers": [
-            "Ich esse lieber Pizza"
+            "Ich esse lieber Pizza",
+            "Ich esse lieber die Pizza"
           ],
           "full": "Ich esse lieber Pizza."
         },
@@ -2377,17 +2407,18 @@
         {
           "id": "ich-esse-gern-suppe-hear-abendessen",
           "items": [
-            "abendessen"
+            "abendessen",
+            "schmecken"
           ],
           "skill": "listening",
           "activity": "listening",
           "explanation": "«Abendessen» è la cena, «Mittagessen» è il pranzo e «Frühstück» è la colazione.",
           "type": "listening",
-          "spoken": "Wir essen das Abendessen zusammen.",
+          "spoken": "Das Abendessen schmeckt heute sehr gut.",
           "options": [
-            "Mangiamo la colazione insieme.",
-            "Mangiamo il pranzo insieme.",
-            "Mangiamo la cena insieme."
+            "La colazione oggi è molto buona.",
+            "Il pranzo oggi è molto buono.",
+            "La cena oggi è molto buona."
           ],
           "answer": 2
         },

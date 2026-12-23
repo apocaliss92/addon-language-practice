@@ -1,7 +1,8 @@
 /**
  * Authoring checks: mistakes an independent reader of a unit had to correct by hand. A lesson practises each
  * item it introduces, a hint is not the answer, an exercise shows the items it names, a tile carries no final
- * punctuation, and a listening key agrees with the translation the course already gives of the spoken text.
+ * punctuation, a listening key agrees with the translation the course already gives of the spoken text, and a
+ * question is translated by a question.
  */
 import { normalizeAnswer } from '../../shared/answer-check.js'
 import { BLANK, type Exercise } from '../../shared/content/exercise.js'
@@ -53,10 +54,10 @@ function formsOf(item: Item): readonly string[] {
   return forms
 }
 
-/** Every part of an exercise written in the learned language; what a learner reads, hears or types. */
+/** What an exercise practises in the learned language: its text and its right answer. The wrong options of a choice are not practised. */
 export function germanTextOf(e: Exercise): readonly string[] {
   switch (e.type) {
-    case 'choice': return [e.prompt, ...e.options]
+    case 'choice': return [e.prompt, e.options[e.answer] ?? '']
     case 'fill': case 'idiom-complete': return [e.prompt, ...e.answers, e.full]
     case 'translate': return [...e.answers, e.full]
     case 'reorder': return [...e.words, ...e.answer, ...(e.orders ?? []).flat()]
@@ -104,7 +105,7 @@ function tilePunctuation(e: Extract<Exercise, { type: 'reorder' }>, file: string
 
 const STOP = new Set(['il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'una', 'uno', 'e', 'di', 'a', 'da', 'in', 'che', 'non', 'è', 'si'])
 
-/** The Italian the course already gives for a German sentence, from item examples, intros, translations and pronunciation. */
+/** The Italian the course already gives for a German text, from items and their examples, intros, translations, matches and pronunciation. */
 export function translationsOf(model: PairModel): ReadonlyMap<string, readonly string[]> {
   const out = new Map<string, string[]>()
   const add = (german: string, known: string): void => {
@@ -113,25 +114,51 @@ export function translationsOf(model: PairModel): ReadonlyMap<string, readonly s
   }
   for (const { lesson } of lessonsOf(model)) {
     for (const ex of lesson.intro.examples) add(ex.text, ex.translation)
-    for (const item of lesson.items) for (const ex of item.examples) add(ex.text, ex.translation)
+    for (const item of lesson.items) {
+      add(item.term, item.meaning)
+      for (const ex of item.examples) add(ex.text, ex.translation)
+    }
     for (const e of lesson.exercises) {
       if (e.type === 'translate') add(e.full, e.prompt)
       else if (e.type === 'reorder') add(e.answer.join(' '), e.prompt)
       else if (e.type === 'pronunciation') add(e.phrase, e.meaning)
+      else if (e.type === 'match') for (const p of e.pairs) add(p.left, p.right)
     }
   }
   return out
 }
 
-/** (e) the right option of a listening exercise shares a word with the known translation of the spoken text. */
+const contentWords = (text: string): ReadonlySet<string> => new Set(wordsIn(text).map((w) => w.toLowerCase()).filter((w) => !STOP.has(w)))
+
+/** How close two texts are, 0 to 1: the share of their words they have in common. */
+function closeness(a: string, b: string): number {
+  const [x, y] = [contentWords(a), contentWords(b)]
+  const shared = [...x].filter((w) => y.has(w)).length
+  return shared === 0 ? 0 : shared / (x.size + y.size - shared)
+}
+
+/** Written in digits, a sum included (10 + 2 = 12). */
+const isNumber = (text: string): boolean => /\d/.test(text) && !/\p{L}/u.test(text)
+
+/**
+ * (e) the right option of a listening exercise is the one closest to the known translation of the spoken text.
+ * Options written in digits are compared with the digits the course gives (a match of zwei and 2); a number the
+ * course gives only in words cannot be judged here.
+ */
 function listeningKey(e: Extract<Exercise, { type: 'listening' }>, file: string, known: ReadonlyMap<string, readonly string[]>): Finding[] {
-  const translations = known.get(normalizeAnswer(e.spoken))
   const right = e.options[e.answer]
-  if (translations === undefined || right === undefined || wordsIn(right).every((w) => /^\d+$/.test(w))) return []
-  const bag = (t: string): ReadonlySet<string> => new Set(wordsIn(t).map((w) => w.toLowerCase()).filter((w) => !STOP.has(w)))
-  const rightWords = bag(right)
-  const shared = translations.some((t) => [...bag(t)].some((w) => rightWords.has(w)))
-  return shared ? [] : [warning('listening-key-unrelated', file, `"${e.spoken}" is translated "${translations.join('" / "')}" elsewhere, but the right option is "${right}"`, [e.id])]
+  if (right === undefined) return []
+  const translations = (known.get(normalizeAnswer(e.spoken)) ?? []).filter((t) => !isNumber(right) || isNumber(t))
+  if (translations.length === 0) return []
+  const score = (option: string): number => Math.max(...translations.map((t) => closeness(option, t)))
+  const best = Math.max(...e.options.map(score))
+  return score(right) > 0 && score(right) === best ? [] : [warning('listening-key-unrelated', file, `"${e.spoken}" is translated "${translations.join('" / "')}" elsewhere, but the right option is "${right}"`, [e.id])]
+}
+
+/** (f) a question is translated by a question: the prompt and the shown sentence end alike. */
+function questionMark(e: Extract<Exercise, { type: 'translate' }>, file: string): Finding[] {
+  const asks = (text: string): boolean => text.replace(/\([^()]*\)\s*$/, '').trim().endsWith('?')
+  return asks(e.prompt) === asks(e.full) ? [] : [error('translate-question-mark', file, `"${e.prompt}" and "${e.full}" are not both questions`, [e.id])]
 }
 
 export function checkAuthoring(model: PairModel): Finding[] {
@@ -142,6 +169,7 @@ export function checkAuthoring(model: PairModel): Finding[] {
   for (const { exercise: e, file } of exercisesOf(model)) {
     if (e.type === 'fill' || e.type === 'idiom-complete') findings.push(...hintGivesAnswer(e, file))
     if (e.type === 'reorder') findings.push(...tilePunctuation(e, file))
+    if (e.type === 'translate') findings.push(...questionMark(e, file))
     if (e.type === 'listening') findings.push(...listeningKey(e, file, known))
     const words = new Set(germanTextOf(e).flatMap((t) => wordsIn(t.replaceAll(BLANK, ' '))).map(foldWord))
     for (const id of model.to === 'de' ? e.items : []) {

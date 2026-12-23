@@ -59,6 +59,12 @@ describe('item-not-in-exercise: the items an exercise names occur in its text', 
     expect(out.map((f) => f.ids)).toEqual([['hund-und-katze-hund-wahl', 'aufstehen']])
   })
 
+  it('does not count a wrong option of a choice as the item practised', () => {
+    const unit = withExercise(0, (e) => ({ ...e, items: ['hund', 'katze'] }))
+    const out = build({ unit }).findings.filter((f) => f.code === 'item-not-in-exercise')
+    expect(out.map((f) => f.ids)).toEqual([['hund-und-katze-hund-wahl', 'katze']])
+  })
+
   it('knows a plural, a separable verb apart and an apostrophe', () => {
     const unit = plus({ ...base, id: 'hund-und-katze-forms', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'I cani si alzano.', answers: ['Die Hunde stehen auf'], full: 'Die Hunde stehen auf.' })
     expect(findingsOf(unit)).not.toContain('item-not-in-exercise')
@@ -87,10 +93,42 @@ describe('listening-key-unrelated: the right option agrees with the known transl
     expect(out[0]?.severity).toBe('warning')
   })
 
+  it('warns when a wrong option is closer to the translation than the key, though the key shares a word with it', () => {
+    const unit = withExercise(6, (e) => (e.type === 'listening' ? { ...e, options: ['Il cane dorme.', 'Il cane abbaia.'], answer: 1 } : e))
+    expect(findingsOf(unit)).toContain('listening-key-unrelated')
+  })
+
+  it('compares options in digits with the digits a match gives, and is silent when the course gives none', () => {
+    const unit = (answer: number, matched: boolean): UnitFile => {
+      const listening: Exercise = { ...base, id: 'hund-und-katze-zahl', items: ['hund'], skill: 'listening', activity: 'listening', type: 'listening', spoken: 'Sieben', options: ['6', '7', '8'], answer }
+      const match: Exercise = { ...base, id: 'hund-und-katze-zahlen', items: ['hund'], skill: 'reading', activity: 'cards', type: 'match', pairs: [{ left: 'sieben', right: '7' }, { left: 'acht', right: '8' }, { left: 'der Hund', right: 'il cane' }] }
+      const start = plus(listening)
+      const lesson = start.lessons[0]
+      if (lesson === undefined) throw new Error('lesson')
+      return matched ? { ...start, lessons: [{ ...lesson, exercises: [...lesson.exercises, match] }] } : start
+    }
+    expect(findingsOf(unit(2, true))).toContain('listening-key-unrelated')
+    expect(findingsOf(unit(1, true))).not.toContain('listening-key-unrelated')
+    expect(findingsOf(unit(2, false))).not.toContain('listening-key-unrelated')
+  })
+
   it('is silent when the key agrees, and when nothing is known of the sentence', () => {
     expect(findingsOf(sampleUnit())).not.toContain('listening-key-unrelated')
     const unknown = withExercise(6, (e) => (e.type === 'listening' ? { ...e, spoken: 'Der Hund ist alt.', answer: 1 } : e))
     expect(findingsOf(unknown)).not.toContain('listening-key-unrelated')
+  })
+})
+
+describe('translate-question-mark: a question is translated by a question', () => {
+  const translate = (prompt: string, full: string): UnitFile => plus({ ...base, id: 'hund-und-katze-frage', items: ['hund'], type: 'translate', prompt, answers: [full], full })
+
+  it('refuses a question shown with a full stop, and the reverse', () => {
+    expect(findingsOf(translate('Il cane abbaia? (in casa)', 'Bellt der Hund.'))).toContain('translate-question-mark')
+    expect(findingsOf(translate('Il cane abbaia.', 'Bellt der Hund?'))).toContain('translate-question-mark')
+  })
+
+  it('accepts a question with a trailing hint', () => {
+    expect(findingsOf(translate('Il cane abbaia? (in casa)', 'Bellt der Hund?'))).not.toContain('translate-question-mark')
   })
 })
 

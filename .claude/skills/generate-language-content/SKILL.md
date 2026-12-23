@@ -153,10 +153,12 @@ that shows it separated.
 Authoring checks (`src/content-build/checks/authoring.ts`), each one a mistake a second reader had to correct by hand:
 `item-unpractised` (error: an item a lesson introduces is named by none of its exercises), `fill-hint-is-answer` (error:
 the trailing "(hint)" of a fill contains the answer), `item-not-in-exercise` (error, German only: an item an exercise names has
-no form in its German text, which is its prompt, options, answers, tiles or spoken sentence; a distractor or a word only the
-explanation mentions is not "named"), `reorder-tile-punctuation` (error: a tile ends in `. , ; : ! ?`), and
+no form in its German text, which is its prompt, right option, answers, tiles or spoken sentence; a wrong option or a word
+only the explanation mentions does not count), `reorder-tile-punctuation` (error: a tile ends in `. , ; : ! ?`),
 `listening-key-unrelated` (warning: the right option shares no word with the translation the course already gives of the spoken
-text, from an item example, an intro example, a translate or a pronunciation exercise).
+text, or a wrong option is closer to it; the translation comes from an item, its examples, an intro example, a translate,
+reorder, match or pronunciation exercise. An option in digits is compared with the digits a match gives; with none, it is
+not judged), and `translate-question-mark` (error: a prompt that is a question whose `full` is not, or the reverse).
 A `match` lists the learned language on the LEFT.
 
 After moving the options of any `choice` or `listening` exercise, print the key and READ it line by line; the validator
