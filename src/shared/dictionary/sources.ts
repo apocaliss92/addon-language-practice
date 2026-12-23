@@ -33,7 +33,7 @@ export const WIKDICT_SOURCE: DictionarySource = {
   licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
   credit: 'Dictionary data: WikDict (wikdict.com), from Wiktionary via DBnary, licensed CC BY-SA 4.0.',
   changes:
-    'Reduced to headword, part of speech, gender, principal forms, translations and an index of inflected forms. Left out: affixes and symbols, headwords over 60 characters, names translated only by themselves, entries whose every sense is marked vulgar. The result is distributed under the same licence.',
+    'Reduced to headword, part of speech, gender, principal forms, translations and an index of inflected forms. Left out: affixes and symbols, headwords over 60 characters, names translated only by themselves, entries whose every sense is marked vulgar, a translation the dictionary of its own language does not know when the same sense has one it knows, and the words and translations of a short reviewed list of errors. Senses marked as no longer in use are moved last and flagged. The result is distributed under the same licence.',
 }
 
 export const DICTIONARY_SOURCES: readonly DictionarySource[] = [WIKDICT_SOURCE]
@@ -57,4 +57,4 @@ export function packLicenceText(pack: string, sourceDate: string): string {
 }
 
 /** The version of the pack format: the tables and columns of `src/dictionary-build/pack.ts`. */
-export const PACK_FORMAT = 1
+export const PACK_FORMAT = 2

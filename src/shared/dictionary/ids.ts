@@ -16,7 +16,7 @@ export const DICTIONARY_ID_PREFIX = 'wd.'
 /** The longest lemma part an id carries, so `<id>:<facet>` always fits a card id. */
 export const MAX_KEY_SLUG = 60
 
-export const DICT_POS = ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'numeral', 'preposition', 'conjunction', 'interjection', 'proper-noun', 'phrase', 'other'] as const
+export const DICT_POS = ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'article', 'numeral', 'preposition', 'conjunction', 'interjection', 'proper-noun', 'phrase', 'other'] as const
 export type DictPos = (typeof DICT_POS)[number]
 
 const POS_CODE: Readonly<Record<DictPos, string>> = {
@@ -25,6 +25,7 @@ const POS_CODE: Readonly<Record<DictPos, string>> = {
   adjective: 'adj',
   adverb: 'adv',
   pronoun: 'pro',
+  article: 'art',
   numeral: 'num',
   preposition: 'pre',
   conjunction: 'con',

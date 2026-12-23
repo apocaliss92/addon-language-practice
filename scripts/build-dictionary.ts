@@ -4,18 +4,22 @@
  * under CC BY-SA 4.0, so they are written OUTSIDE the package, with their licence text and a manifest of
  * checksums; the hub opens a pack only when its checksum is the manifest's.
  *
- *   tsx scripts/build-dictionary.ts --source <folder of the WikDict files> --out <folder> --date <YYYY-MM-DD> [--packs de-it,it-de,en-it,it-en]
+ *   tsx scripts/build-dictionary.ts --source <folder of the WikDict files> --out <folder> --date <YYYY-MM-DD> [--packs de-it,it-de,en-it,it-en] [--reviewed <file>]
  *
  * `--date` is the date of the source files (their Last-Modified on the download server): it is written in
- * every pack and shown on the app's sources page. A pack `de-it` needs `de-it.sqlite3` and `de.sqlite3`.
+ * every pack and shown on the app's sources page. A pack `de-it` needs `de-it.sqlite3` and `de.sqlite3`; with
+ * `it.sqlite3` beside them a translation Italian does not know is told from one it knows. `--reviewed` is the
+ * list of known errors to leave out (default: `src/dictionary-build/data/reviewed.json`).
  * The same source files give the same bytes, so a rebuild can be checked against a published checksum.
  * Install on a hub as the README says ("Installing or replacing the packs"): never by copying over packs the
  * addon has open.
  */
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 import { writePack } from '../src/dictionary-build/pack.js'
+import { ReviewedFileSchema, reviewedFor } from '../src/dictionary-build/reviewed.js'
 import { DROP_RULES, readWikdict } from '../src/dictionary-build/wikdict.js'
 import { splitPair } from '../src/shared/content/common.js'
 import { LICENCE_FILE, MANIFEST_FILE, packFile, type PackManifest, type PackStamp } from '../src/shared/dictionary/manifest.js'
@@ -38,6 +42,9 @@ const out = argOf('out') ?? fail('--out <folder> is required')
 const date = argOf('date') ?? fail('--date <YYYY-MM-DD> (the date of the source files) is required')
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail('--date is YYYY-MM-DD')
 const names = (argOf('packs') ?? DEFAULT_PACKS).split(',')
+const reviewedPath = argOf('reviewed') ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'dictionary-build', 'data', 'reviewed.json')
+const reviewedFile = ReviewedFileSchema.safeParse(JSON.parse(readFileSync(reviewedPath, 'utf8')))
+if (!reviewedFile.success) fail(`${reviewedPath} is not a reviewed list: ${reviewedFile.error.issues[0]?.message ?? 'unreadable'}`)
 
 mkdirSync(out, { recursive: true })
 const stamps: PackStamp[] = []
@@ -48,18 +55,22 @@ for (const name of names) {
   const bilingualPath = join(source, `${name}.sqlite3`)
   const monoPath = join(source, `${head}.sqlite3`)
   if (!existsSync(bilingualPath)) fail(`${bilingualPath} is missing`)
+  const targetPath = join(source, `${target}.sqlite3`)
+  if (!existsSync(targetPath)) console.warn(`${targetPath} is missing: ${name} is built without telling a translation in a third language`)
   if (!existsSync(monoPath)) console.warn(`${monoPath} is missing: ${name} is built without parts of speech from the entries, genders and forms`)
   const started = Date.now()
   const bilingual = new DatabaseSync(bilingualPath, { readOnly: true })
   const mono = existsSync(monoPath) ? new DatabaseSync(monoPath, { readOnly: true }) : null
-  const { entries, report } = readWikdict({ bilingual, mono, head, target })
+  const targetMono = existsSync(targetPath) ? new DatabaseSync(targetPath, { readOnly: true }) : null
+  const { entries, report } = readWikdict({ bilingual, mono, targetMono, reviewed: reviewedFor(reviewedFile.data, head, target), head, target })
   bilingual.close()
   mono?.close()
+  targetMono?.close()
   const stamp = writePack(join(out, packFile(head, target)), entries, { head, target, sourceDate: date })
   stamps.push(stamp)
   const dropped = DROP_RULES.map((rule) => `${rule} ${report.dropped[rule]}`).join(', ')
   console.log(
-    `${name}: ${report.entries} entries from ${report.rows} rows, ${report.senses} senses, ${stamp.forms} form keys, ${report.withGender} with gender, ${report.withForms} with principal forms; dropped: ${dropped}; key collisions ${report.keyCollisions}; ${(stamp.bytes / 1024 / 1024).toFixed(1)} MB, sha256 ${stamp.sha256}, ${((Date.now() - started) / 1000).toFixed(1)} s`,
+    `${name}: ${report.entries} entries from ${report.rows} rows, ${report.senses} senses, ${stamp.forms} form keys, ${report.withGender} with gender, ${report.withForms} with principal forms; dropped: ${dropped}; ${report.archaicSenses} senses no longer in use; ${report.posRecovered} parts of speech taken from the language file; key collisions ${report.keyCollisions}; ${(stamp.bytes / 1024 / 1024).toFixed(1)} MB, sha256 ${stamp.sha256}, ${((Date.now() - started) / 1000).toFixed(1)} s`,
   )
 }
 const manifest: PackManifest = { format: PACK_FORMAT, source: WIKDICT_SOURCE.id, sourceDate: date, licence: WIKDICT_SOURCE.licence, packs: stamps }

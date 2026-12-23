@@ -28,14 +28,25 @@ export interface PackRow {
   readonly rank: number
 }
 
+/** A headword found through one of its inflected forms. */
+export interface PackFormHit {
+  readonly row: PackRow
+  /** The key the form was found under. */
+  readonly fold: string
+  /** How the forms under that key are written, capitals included (`fahrt`, `fährt`; `Hunde`). */
+  readonly spellings: readonly string[]
+}
+
 export interface PackHandle {
   readonly head: Language
   readonly target: Language
   readonly sourceDate: string
+  /** Whether the pack indexes inflected forms: the source has them for some languages only. */
+  readonly inflected: boolean
   /** The headwords that fold to one of the two keys, the most important first. */
   byFolds(folds: readonly [string, string], limit: number): readonly PackRow[]
   /** The headwords one of the two keys is an inflected form of. */
-  byForms(folds: readonly [string, string], limit: number): readonly PackRow[]
+  byForms(folds: readonly [string, string], limit: number): readonly PackFormHit[]
   /** The headwords that start with one of the two keys and are not the key itself, the most important first. */
   byPrefix(folds: readonly [string, string], limit: number, offset: number): readonly PackRow[]
   byKey(key: string): PackRow | null
@@ -60,7 +71,8 @@ const RowSchema = z.object({
   rank: z.number(),
 })
 
-const MetaSchema = z.object({ format: z.literal(String(PACK_FORMAT)), head: LanguageSchema, target: LanguageSchema, sourceDate: z.string() })
+const MetaSchema = z.object({ format: z.literal(String(PACK_FORMAT)), head: LanguageSchema, target: LanguageSchema, sourceDate: z.string(), forms: z.string().regex(/^\d+$/) })
+const FormSchema = z.object({ form_fold: z.string(), spelled: z.string().nullable() })
 
 const COLUMNS = 'e.id, e.key, e.head, e.fold, e.pos, e.genders, e.forms, e.senses, e.rank'
 /** Above every character a key can hold: the end of a prefix range. */
@@ -85,7 +97,7 @@ export function openPack(path: string): PackHandle {
     const meta = MetaSchema.safeParse(Object.fromEntries(db.prepare('SELECT key, value FROM meta').all().map((row) => [String(row['key']), row['value']])))
     if (!meta.success) throw new PackUnreadable(`${path} is not a dictionary pack of format ${PACK_FORMAT}`)
     const folds = db.prepare(`SELECT ${COLUMNS} FROM entry e WHERE e.fold IN (?, ?) ORDER BY e.rank DESC, e.key LIMIT ?`)
-    const forms = db.prepare(`SELECT ${COLUMNS} FROM form f JOIN entry e ON e.id = f.entry WHERE f.fold IN (?, ?) ORDER BY e.rank DESC, e.key LIMIT ?`)
+    const forms = db.prepare(`SELECT ${COLUMNS}, f.fold AS form_fold, f.spelled FROM form f JOIN entry e ON e.id = f.entry WHERE f.fold IN (?, ?) ORDER BY e.rank DESC, e.key, f.fold LIMIT ?`)
     const prefix = db.prepare(
       `SELECT ${COLUMNS} FROM entry e WHERE ((e.fold >= ? AND e.fold < ?) OR (e.fold >= ? AND e.fold < ?)) AND e.fold NOT IN (?, ?) ORDER BY e.rank DESC, e.fold, e.key LIMIT ? OFFSET ?`,
     )
@@ -100,8 +112,15 @@ export function openPack(path: string): PackHandle {
       head: meta.data.head,
       target: meta.data.target,
       sourceDate: meta.data.sourceDate,
+      inflected: Number(meta.data.forms) > 0,
       byFolds: ([a, b], limit) => rows(folds.all(a, b, limit)),
-      byForms: ([a, b], limit) => rows(forms.all(a, b, limit)),
+      byForms: ([a, b], limit) => {
+        const raw = forms.all(a, b, limit)
+        return rows(raw).map((row, index) => {
+          const form = FormSchema.parse(raw[index])
+          return { row, fold: form.form_fold, spellings: form.spelled === null ? [form.form_fold] : form.spelled.split(' ') }
+        })
+      },
       byPrefix: ([a, b], limit, offset) => rows(prefix.all(a, a + LAST, b, b + LAST, a, b, limit, offset)),
       byKey: (value) => rows(key.all(value))[0] ?? null,
       formFolds: (id) => {

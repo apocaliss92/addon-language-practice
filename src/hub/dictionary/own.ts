@@ -7,7 +7,7 @@ import { CatalogSchema } from '../../shared/content/catalog.js'
 import { gendersOf, isNoun, isVerb, type Gender, type Idiom, type LessonItem } from '../../shared/content/item.js'
 import { IdiomDeckSchema } from '../../shared/content/lesson.js'
 import { readUnit } from '../../shared/content/read.js'
-import { foldWord } from '../../shared/dictionary/fold.js'
+import { foldWord, spelledOut } from '../../shared/dictionary/fold.js'
 import type { DictPos } from '../../shared/dictionary/ids.js'
 import type { Forms, Match } from '../../shared/dictionary/schema.js'
 import { profileOf } from '../../shared/languages/index.js'
@@ -21,8 +21,15 @@ export interface OwnWord {
   readonly genders: readonly Gender[]
   readonly forms: Forms
   readonly formFolds: readonly string[]
+  /** The forms as written, lower case, each with its fold. */
+  readonly formKeys: readonly OwnKey[]
   /** The meaning, part by part (`gatto, micio` is two), without a leading article. */
-  readonly meanings: readonly { readonly lower: string; readonly fold: string }[]
+  readonly meanings: readonly OwnKey[]
+}
+
+export interface OwnKey {
+  readonly lower: string
+  readonly fold: string
 }
 
 export interface OwnMatch {
@@ -131,6 +138,7 @@ export function loadOwn(content: ContentSource, pair: string): OwnIndex | null {
           genders: isNoun(item) ? gendersOf(item) : [],
           forms,
           formFolds: [...new Set(all.map(foldWord))].filter((form) => form !== fold),
+          formKeys: all.map((form) => ({ lower: form.normalize('NFC').toLowerCase(), fold: foldWord(form) })).filter((form) => form.fold !== fold),
           meanings: meaningParts(item.meaning, known),
         })
       }
@@ -148,17 +156,19 @@ export function loadOwn(content: ContentSource, pair: string): OwnIndex | null {
   const idiomsByToken = new Map<string, Idiom[]>()
   for (const idiom of idioms) for (const token of new Set(tokens(idiom.term))) idiomsByToken.set(token, [...(idiomsByToken.get(token) ?? []), idiom])
 
-  const collect = (lower: string, folds: readonly string[], keysOf: (word: OwnWord) => readonly { readonly lower: string; readonly fold: string }[], withForms: boolean): OwnMatch[] => {
+  const collect = (lower: string, folds: readonly string[], keysOf: (word: OwnWord) => readonly OwnKey[], withForms: boolean): OwnMatch[] => {
     const first = folds[0] ?? ''
+    // Under the second fold (an umlaut typed as two letters) a word counts only when it is the query spelled that way.
+    const meant = (key: OwnKey): boolean => key.fold === first || (folds.includes(key.fold) && spelledOut(key.lower) === first)
     const found: OwnMatch[] = []
     let prefixes = 0
     for (const word of words) {
       const keys = keysOf(word)
       const match: Match | null = keys.some((key) => key.lower === lower)
         ? 'exact'
-        : keys.some((key) => folds.includes(key.fold))
+        : keys.some(meant)
           ? 'accent'
-          : withForms && word.formFolds.some((form) => folds.includes(form))
+          : withForms && word.formKeys.some(meant)
             ? 'form'
             : first !== '' && keys.some((key) => key.fold.startsWith(first))
               ? 'prefix'

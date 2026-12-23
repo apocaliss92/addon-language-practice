@@ -58,7 +58,7 @@ describe('reading WikDict into pack entries', () => {
     expect(keys).not.toContain(idOf('de', 'Hund', 'noun', 'deu/Hund__Substantiv__3'))
     expect(entries.filter((entry) => entry.head === 'Hund').map((entry) => entry.key).toSorted()).toEqual([K.hund, K.hundBare].toSorted())
     expect(keys).toContain(K.deutschland)
-    expect(report.dropped).toEqual({ vulgar: 1, affix: 1, 'name-only': 2, headword: 0, duplicate: 1 })
+    expect(report.dropped).toEqual({ vulgar: 1, affix: 1, 'name-only': 2, headword: 0, duplicate: 1, foreign: 0, reviewed: 0 })
   })
 
   it('a word the source lists without an entry keeps only what its entries do not already say', () => {

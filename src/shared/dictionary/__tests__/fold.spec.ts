@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { foldWord, queryFolds } from '../fold.js'
+import { foldWord, queryFolds, spelledOut } from '../fold.js'
 import { DICTIONARY_ID_PREFIX, isDictionaryId, wikdictKey } from '../ids.js'
 import { ContentIdSchema } from '../../content/common.js'
 import { IdSchema } from '../../progress.js'
@@ -16,11 +16,22 @@ describe('folding a word for lookup', () => {
   })
 
   it('a query spelled with ae, oe, ue is also tried with the vowel alone', () => {
-    expect(queryFolds('schoen')).toEqual(['schoen', 'schon'])
-    expect(queryFolds('Maedchen')).toEqual(['maedchen', 'madchen'])
-    expect(queryFolds('fuhr')).toEqual(['fuhr'])
+    expect(queryFolds('schoen', 'de')).toEqual(['schoen', 'schon'])
+    expect(queryFolds('Maedchen', 'de')).toEqual(['maedchen', 'madchen'])
+    expect(queryFolds('fuhr', 'de')).toEqual(['fuhr'])
     // "neue" is a real spelling: it stays the first thing looked for.
-    expect(queryFolds('neue')[0]).toBe('neue')
+    expect(queryFolds('neue', 'de')[0]).toBe('neue')
+  })
+
+  it('only in a language that spells umlauts out: the Italian `due` is never looked up as `du`', () => {
+    expect(queryFolds('due', 'it')).toEqual(['due'])
+    expect(queryFolds('poet', 'en')).toEqual(['poet'])
+  })
+
+  it('a word spelled out is what a keyboard without umlauts types', () => {
+    expect(spelledOut('schön')).toBe('schoen')
+    expect(spelledOut('Mädchen')).toBe('maedchen')
+    expect(spelledOut('Pot')).toBe('pot')
   })
 })
 

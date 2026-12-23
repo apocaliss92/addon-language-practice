@@ -16,12 +16,25 @@ export function foldWord(word: string): string {
     .trim()
 }
 
+/** The languages whose umlauts are spelled out with an `e` when a keyboard lacks them (`schoen`, `Maedchen`). */
+const SPELLS_UMLAUTS: ReadonlySet<string> = new Set(['de'])
+const UMLAUTS: Readonly<Record<string, string>> = { ä: 'ae', ö: 'oe', ü: 'ue' }
+
+/** A word the way it is typed without umlauts, folded: `schön` as `schoen`, `Mädchen` as `maedchen`. */
+export function spelledOut(word: string): string {
+  return foldWord(word.normalize('NFC').toLowerCase().replace(/[äöü]/g, (c) => UMLAUTS[c] ?? c))
+}
+
 /**
- * The folds a typed query is looked up under, in order: the query itself, then (when it spells an umlaut
- * out, `schoen`, `Maedchen`) the same with the vowel alone, which is how `schön` and `Mädchen` are folded.
+ * The folds a typed query is looked up under, in order: the query itself, then, in a language that spells
+ * umlauts out and when the query has such a spelling (`schoen`, `Maedchen`), the same with the vowel alone,
+ * which is how `schön` and `Mädchen` are folded. The second fold is a guess: a word found under it counts
+ * only when `spelledOut` of the word is the first fold (`Poet` is not `Pot`), and it is never used for the
+ * words that merely start with the query.
  */
-export function queryFolds(query: string): readonly string[] {
+export function queryFolds(query: string, language: string): readonly string[] {
   const fold = foldWord(query)
+  if (!SPELLS_UMLAUTS.has(language)) return [fold]
   const collapsed = fold.replace(/([aou])e/g, '$1')
   return collapsed === fold ? [fold] : [fold, collapsed]
 }

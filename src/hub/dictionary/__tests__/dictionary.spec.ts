@@ -37,9 +37,8 @@ describe('searching the dictionary', () => {
     const reply = search(dictionary().dict, 'de', 'Hund')
     expect(reply.full).toBe(true)
     expect(reply.hits[0]).toEqual({ id: 'hund', source: 'own', lang: 'de', head: 'Hund', pos: 'noun', genders: ['masculine'], gloss: 'cane', level: 'A1', match: 'exact' })
-    // The dictionary's own noun entry is not listed a second time; what it lists without an entry still is.
-    expect(ids(reply)).not.toContain(`${K.hund} exact`)
-    expect(ids(reply)).toContain(`${K.hundBare} exact`)
+    // The dictionary's entries of the same noun, with and without an entry in the source, are not listed a second time.
+    expect(ids(reply)).toEqual(['hund exact'])
   })
 
   it('an inflected form finds its headword', () => {
@@ -47,15 +46,45 @@ describe('searching the dictionary', () => {
     expect(search(dictionary().dict, 'de', 'Hunden').hits[0]).toMatchObject({ id: 'hund', match: 'form' })
   })
 
-  it('the word as typed comes before the word it is a form of', () => {
-    expect(ids(search(dictionary().dict, 'de', 'fahrt'))).toEqual([`${K.fahrt} exact`, `${K.fahren} form`])
+  it('a form written as typed comes before a headword that only looks like it; the headword typed with its capital comes first', () => {
+    const { dict } = dictionary()
+    expect(ids(search(dict, 'de', 'fährt'))).toEqual([`${K.fahren} form`, `${K.fahrt} accent`])
+    expect(ids(search(dict, 'de', 'fahrt'))).toEqual([`${K.fahren} form`, `${K.fahrt} exact`])
+    expect(ids(search(dict, 'de', 'Fahrt'))).toEqual([`${K.fahrt} exact`, `${K.fahren} form`])
+    // Typed small it is the verb form; the dative of another noun, written with a capital, comes last whatever its importance.
+    expect(ids(search(dict, 'de', 'reise'))).toEqual([`${K.reisen} form`, `${K.reise} exact`, `${K.reis} form`])
+    expect(ids(search(dict, 'de', 'Reise'))).toEqual([`${K.reise} exact`, `${K.reis} form`, `${K.reisen} form`])
+    // A form typed without its capital stays after the headword typed without its own.
+    expect(search(dict, 'de', 'hunde').hits[0]).toMatchObject({ id: 'hund', match: 'form' })
+    // A form that only looks like the query (`führe` typed without its umlaut) is still found.
+    expect(ids(search(dict, 'de', 'fuhre'))).toEqual([`${K.fahren} form`])
+  })
+
+  it('an umlaut is guessed only for a word that is the query spelled out, and never for the words that start with it', () => {
+    const { dict } = dictionary()
+    // `Poet` is not `Pot`, and `Pott` does not start with it.
+    expect(ids(search(dict, 'de', 'Poet'))).toEqual([`${K.poet} exact`])
+    expect(ids(search(dict, 'de', 'Pot'))).toEqual([`${K.pot} exact`, `${K.pott} prefix`])
+    expect(ids(search(dict, 'de', 'schoe'))).toEqual([])
+  })
+
+  it('a word whose every sense is no longer in use comes after its homograph and is marked', () => {
+    const reply = search(dictionary().dict, 'de', 'Gift')
+    expect(ids(reply)).toEqual([`${K.gift} exact`, `${K.giftOld} exact`])
+    expect(reply.hits.map((hit) => hit.archaic ?? false)).toEqual([false, true])
+  })
+
+  it('says whether the language has inflected forms, so a form that finds nothing is not read as a word that does not exist', () => {
+    const { dict } = dictionary()
+    expect(search(dict, 'de', 'fuhr')).toMatchObject({ full: true, inflected: true })
+    expect(search(dict, 'it', 'cani')).toEqual({ hits: [], nextOffset: null, full: true, pack: 'ready', inflected: false })
   })
 
   it('forgives accents and umlauts, the exact spelling first', () => {
     const { dict } = dictionary()
     expect(ids(search(dict, 'de', 'schon'))).toEqual([`${K.schon} exact`, `${K.schoen} accent`])
     expect(ids(search(dict, 'de', 'schön'))).toEqual([`${K.schoen} exact`, `${K.schon} accent`])
-    expect(ids(search(dict, 'de', 'schoen'))).toEqual([`${K.schoen} accent`, `${K.schon} accent`])
+    expect(ids(search(dict, 'de', 'schoen'))).toEqual([`${K.schoen} accent`])
     expect(ids(search(dict, 'it', 'citta'))).toEqual([`${K.citta} accent`])
   })
 
@@ -82,7 +111,7 @@ describe('searching the dictionary', () => {
     const own = search(dict, 'de', 'Hund')
     expect(ids(own)).toEqual(['hund exact'])
     expect(own.full).toBe(false)
-    expect(search(dict, 'de', 'fahren')).toEqual({ hits: [], nextOffset: null, full: false, pack: 'absent' })
+    expect(search(dict, 'de', 'fahren')).toEqual({ hits: [], nextOffset: null, full: false, pack: 'absent', inflected: false })
   })
 
   it('runs the same few statements whatever the number of hits', () => {
@@ -131,6 +160,22 @@ describe('the page of a word', () => {
     expect(reply.word.reviewWord).toEqual({ term: 'Fahrt', meaning: 'viaggio, corsa', pos: 'noun', gender: 'feminine' })
     const fahren = dictionary().dict.word({ pair: 'it-de', id: K.fahren })
     expect(fahren).toMatchObject({ found: true, word: { forms: { present: 'fährt', preterite: 'fuhr', participle: 'gefahren' } } })
+  })
+
+  it('a word no longer in use is shown and cannot be put in review; a card never asks a sense no longer in use', () => {
+    const { dict } = dictionary()
+    const old = dict.word({ pair: 'it-de', id: K.giftOld })
+    if (!old.found) throw new Error('not found')
+    expect(old.word.senses).toEqual([{ gloss: 'veraltet: Geschenk', translations: ['regalo'], archaic: true }])
+    expect(old.word).toMatchObject({ reviewKeys: [], reviewWord: null })
+    expect(dict.word({ pair: 'it-de', id: K.gift })).toMatchObject({ found: true, word: { reviewWord: { meaning: 'veleno, tossico' } } })
+    expect(dict.word({ pair: 'it-de', id: idOf('de', 'Gabe', 'noun', 'deu/Gabe__Substantiv__1') })).toMatchObject({ found: true, word: { reviewWord: { meaning: 'dono' } } })
+  })
+
+  it('an article or a pronoun has no gender and no list of the idioms it happens to be in', () => {
+    const { dict } = dictionary()
+    expect(dict.word({ pair: 'it-de', id: K.derPronoun })).toMatchObject({ found: true, word: { pos: 'pronoun', genders: [], idioms: [], reviewWord: { term: 'der', meaning: 'quello, questo', pos: 'pronoun' } } })
+    expect(dict.word({ pair: 'it-de', id: K.derArticle })).toMatchObject({ found: true, word: { pos: 'article', genders: [], idioms: [] } })
   })
 
   it('a word of the known language is shown and cannot be reviewed', () => {

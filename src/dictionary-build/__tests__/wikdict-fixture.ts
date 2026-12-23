@@ -20,6 +20,19 @@ export const K = {
   schon: idOf('de', 'schon', 'adverb', 'deu/schon__Adverb__1'),
   citta: idOf('it', 'città', 'noun', 'ita/città__sost__1'),
   cane: idOf('it', 'cane', 'noun', 'ita/cane__sost__1'),
+  gift: idOf('de', 'Gift', 'noun', 'deu/Gift__Substantiv__1'),
+  giftOld: idOf('de', 'Gift', 'noun', 'deu/Gift__Substantiv__2'),
+  derArticle: idOf('de', 'der', 'article', 'deu/der__Artikel__1'),
+  derPronoun: idOf('de', 'der', 'pronoun', 'deu/der__Demonstrativpronomen__1'),
+  hatschek: idOf('de', 'Hatschek', 'noun', 'deu/Hatschek__Substantiv__1'),
+  poet: idOf('de', 'Poet', 'noun', 'deu/Poet__Substantiv__1'),
+  pott: idOf('de', 'Pott', 'noun', 'deu/Pott__Substantiv__1'),
+  pot: idOf('de', 'Pot', 'noun', 'deu/Pot__Substantiv__1'),
+  seekuh: idOf('de', 'Seekuh', 'noun', 'deu/Seekuh__Substantiv__1'),
+  andare: idOf('it', 'andare', 'other', 'it//andare'),
+  reise: idOf('de', 'Reise', 'noun', 'deu/Reise__Substantiv__1'),
+  reis: idOf('de', 'Reis', 'noun', 'deu/Reis__Substantiv__1'),
+  reisen: idOf('de', 'reisen', 'verb', 'deu/reisen__Verb__1'),
 } as const
 
 export type TranslationRow = readonly [lexentry: string | null, senseNum: string | null, sense: string | null, writtenRep: string, transList: string, score: number, importance: number]
@@ -68,6 +81,84 @@ export const GERMAN_ITALIAN: readonly TranslationRow[] = [
   [null, null, null, 'Hund', 'segugio', 16, 3.0],
   [null, null, null, 'Kladderadatsch', 'pasticcio', 16, 0.01],
 ]
+
+/**
+ * Rows for the rules about what the source gets wrong or leaves unclear: a sense no longer in use, an
+ * article with a pronoun beside it, a translation in a third language, a wrong translation that is on the
+ * reviewed list, and words that only look like the query once an umlaut is guessed.
+ */
+export const GERMAN_ODD: readonly TranslationRow[] = [
+  ['deu/Gift__Substantiv__1', '01', 'gesundheitsschädliche Substanz', 'Gift', 'veleno | tossico', 120, 1.19],
+  ['deu/Gift__Substantiv__2', '01', 'veraltet: Geschenk', 'Gift', 'regalo', 100, 0.83],
+  ['deu/Gabe__Substantiv__1', '01', 'veraltet: Almosen', 'Gabe', 'elemosina', 60, 0.5],
+  ['deu/Gabe__Substantiv__1', '02', 'etwas Geschenktes', 'Gabe', 'dono', 100, 0.5],
+  ['deu/der__Artikel__1', '01', 'definiter Artikel', 'der', "il | lo | l'", 100, 0.42],
+  ['deu/der__Demonstrativpronomen__1', '01', 'Nominativ Singular maskulin des Demonstrativpronomens', 'der', 'quello | questo', 100, 0.78],
+  ['deu/Hatschek__Substantiv__1', '01', 'diakritisches Zeichen', 'Hatschek', 'pipa | anticircunflejo | wedge', 90, 0.2],
+  ['deu/Kleinod__Substantiv__1', '01', 'Kostbarkeit', 'Kleinod', 'cimelio', 90, 0.2],
+  ['deu/Seekuh__Substantiv__1', '01', 'Zoologie: Meeressäuger', 'Seekuh', 'sirena | lamantino', 90, 0.8],
+  ['deu/Regalboden__Substantiv__1', '01', 'Brett in einem Regal', 'Regalboden', 'tablet', 1, 0.17],
+  ['deu/Poet__Substantiv__1', '01', 'Dichter', 'Poet', 'poeta', 114, 1.11],
+  ['deu/Pott__Substantiv__1', '01', 'Topf', 'Pott', 'pentola', 80, 2.0],
+  ['deu/Pot__Substantiv__1', '01', 'Einsatz beim Poker', 'Pot', 'piatto', 80, 1.5],
+  // The most important of the three is the one `reise` is least likely to mean.
+  ['deu/Reis__Substantiv__1', '01', 'Getreide', 'Reis', 'riso', 150, 3.0],
+  ['deu/Reise__Substantiv__1', '01', 'Fahrt', 'Reise', 'viaggio', 150, 2.0],
+  ['deu/reisen__Verb__1', '01', 'eine Reise machen', 'reisen', 'viaggiare', 150, 1.0],
+]
+
+export const ODD_FORMS: readonly FormRow[] = [
+  ['deu/Reis__Substantiv__1', 'dem Reise', 'dem Reise', { number: 'Singular', case: 'DativeCase' }],
+  ['deu/reisen__Verb__1', 'ich reise', 'reise'],
+]
+
+export const ODD_ENTRIES: readonly EntryRow[] = [
+  ['deu/Gift__Substantiv__1', 'Gift', 'noun'],
+  ['deu/Gift__Substantiv__2', 'Gift', 'noun'],
+  ['deu/Gabe__Substantiv__1', 'Gabe', 'noun'],
+  ['deu/der__Artikel__1', 'der', 'article'],
+  ['deu/der__Demonstrativpronomen__1', 'der', 'demonstrativePronoun'],
+  ['deu/Hatschek__Substantiv__1', 'Hatschek', 'noun'],
+  ['deu/Kleinod__Substantiv__1', 'Kleinod', 'noun'],
+  ['deu/Seekuh__Substantiv__1', 'Seekuh', 'noun'],
+  ['deu/Regalboden__Substantiv__1', 'Regalboden', 'noun'],
+  ['deu/Poet__Substantiv__1', 'Poet', 'noun'],
+  ['deu/Pott__Substantiv__1', 'Pott', 'noun'],
+  ['deu/Pot__Substantiv__1', 'Pot', 'noun'],
+  ['deu/Reis__Substantiv__1', 'Reis', 'noun'],
+  ['deu/Reise__Substantiv__1', 'Reise', 'noun'],
+  ['deu/reisen__Verb__1', 'reisen', 'verb'],
+]
+
+export const ODD_GENDERS: readonly (readonly [string, string])[] = [
+  ['deu/Gift__Substantiv__1', 'neuter'],
+  ['deu/Gift__Substantiv__2', 'feminine'],
+  ['deu/der__Demonstrativpronomen__1', 'masculine'],
+  ['deu/der__Demonstrativpronomen__1', 'feminine'],
+]
+
+/** The Italian the dictionary of Italian knows, for the rule about a translation in a third language (`cimelio` is not in it). */
+export const ITALIAN_KNOWN: readonly EntryRow[] = [
+  ['ita/pipa__sost__1', 'pipa', 'noun'],
+  ['ita/sirena__sost__1', 'sirena', 'noun'],
+  ['ita/lamantino__sost__1', 'lamantino', 'noun'],
+  ['ita/veleno__sost__1', 'veleno', 'noun'],
+  ['ita/tossico__sost__1', 'tossico', 'noun'],
+  ['ita/andare__verb__1', 'andare', 'verb'],
+  ['ita/guidare__verb__1', 'guidare', 'verb'],
+  ['ita/condurre__verb__1', 'condurre', 'verb'],
+  ['ita/bello__agg__1', 'bello', 'adjective'],
+  ['ita/bello__sost__1', 'bello', 'noun'],
+]
+
+export const REVIEWED_FIXTURE = {
+  schemaVersion: 1 as const,
+  deny: [
+    { lang: 'de' as const, word: 'Seekuh', target: 'it' as const, translation: 'sirena', why: 'a siren is not a sea cow' },
+    { lang: 'de' as const, word: 'Regalboden', target: 'it' as const, translation: 'tablet', why: 'a shelf board is not a tablet' },
+    { lang: 'it' as const, word: 'cazzo', why: 'vulgar; the source gives no gloss' },
+  ],
+}
 
 export const GERMAN_ENTRIES: readonly EntryRow[] = [
   ['deu/Hund__Substantiv__1', 'Hund', 'noun'],

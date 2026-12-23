@@ -51,8 +51,9 @@ describe('dictionary routes', () => {
     expect(res.status).toBe(200)
     expect(res.headers.get('cache-control')).toBe('no-store')
     const reply = SearchReplySchema.parse(await res.json())
-    expect(reply.hits.map((hit) => `${hit.id} ${hit.match}`)).toEqual([`${K.fahrt} accent`, `${K.fahren} form`])
+    expect(reply.hits.map((hit) => `${hit.id} ${hit.match}`)).toEqual([`${K.fahren} form`, `${K.fahrt} accent`])
     expect(reply.full).toBe(true)
+    expect(reply.inflected).toBe(true)
   })
 
   it('pages a search', async () => {
@@ -89,7 +90,7 @@ describe('dictionary routes', () => {
     const reply = SearchReplySchema.parse(await (await fetch(`${url}/dictionary/search?pair=it-de&lang=de&q=hund`)).json())
     expect(reply.hits.map((hit) => hit.id)).toEqual(['hund'])
     expect(reply.full).toBe(false)
-    expect(SearchReplySchema.parse(await (await fetch(`${url}/dictionary/search?pair=it-de&lang=de&q=fahren`)).json())).toEqual({ hits: [], nextOffset: null, full: false, pack: 'absent' })
+    expect(SearchReplySchema.parse(await (await fetch(`${url}/dictionary/search?pair=it-de&lang=de&q=fahren`)).json())).toEqual({ hits: [], nextOffset: null, full: false, pack: 'absent', inflected: false })
   })
 
   it('lists the false friends of a pair, and none for a pair without a list', async () => {

@@ -4,9 +4,10 @@
  *
  *   entry(id, key, head, fold, pos, genders, forms, senses, rank)   one row per headword and part of speech
  *   entry_fold(fold, rank DESC)                                     exact, accent-forgiving and prefix search
- *   form(fold, entry)                                               an inflected form to its headwords
+ *   form(fold, entry, spelled)                                      an inflected form to its headwords; `spelled` when the forms
+ *                                                                   under the key are not all written like it (`fahrt fährt`)
  *   form_entry(entry)                                               the forms of one headword, for its page
- *   meta(key, value)                                                format, languages, source date, credit, licence
+ *   meta(key, value)                                                format, languages, source date, credit, licence, counts
  *
  * The same entries give the same bytes (rows go in sorted, nothing reads the clock), so the checksum in the
  * manifest is the checksum of any rebuild from the same source files.
@@ -32,7 +33,7 @@ const SCHEMA = `
   PRAGMA synchronous = OFF;
   CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID;
   CREATE TABLE entry(id INTEGER PRIMARY KEY, key TEXT NOT NULL UNIQUE, head TEXT NOT NULL, fold TEXT NOT NULL, pos TEXT NOT NULL, genders TEXT NOT NULL, forms TEXT NOT NULL, senses TEXT NOT NULL, rank REAL NOT NULL);
-  CREATE TABLE form(fold TEXT NOT NULL, entry INTEGER NOT NULL, PRIMARY KEY(fold, entry)) WITHOUT ROWID;
+  CREATE TABLE form(fold TEXT NOT NULL, entry INTEGER NOT NULL, spelled TEXT, PRIMARY KEY(fold, entry)) WITHOUT ROWID;
 `
 
 export function writePack(path: string, entries: readonly PackEntry[], info: PackInfo): PackStamp {
@@ -43,12 +44,12 @@ export function writePack(path: string, entries: readonly PackEntry[], info: Pac
     db.exec(SCHEMA)
     db.exec('BEGIN')
     const entry = db.prepare('INSERT INTO entry(id, key, head, fold, pos, genders, forms, senses, rank) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-    const form = db.prepare('INSERT OR IGNORE INTO form(fold, entry) VALUES (?, ?)')
+    const form = db.prepare('INSERT OR IGNORE INTO form(fold, entry, spelled) VALUES (?, ?, ?)')
     entries.forEach((item, index) => {
       const id = index + 1
       entry.run(id, item.key, item.head, item.fold, item.pos, item.genders.join(','), JSON.stringify(item.forms), JSON.stringify(item.senses), item.rank)
       for (const fold of item.formFolds) {
-        form.run(fold, id)
+        form.run(fold, id, item.formSpelled[fold] ?? null)
         forms += 1
       }
     })
@@ -58,6 +59,7 @@ export function writePack(path: string, entries: readonly PackEntry[], info: Pac
       ['credit', WIKDICT_SOURCE.credit],
       ['entries', String(entries.length)],
       ['format', String(PACK_FORMAT)],
+      ['forms', String(forms)],
       ['head', info.head],
       ['licence', packLicenceText(name, info.sourceDate)],
       ['source', WIKDICT_SOURCE.id],

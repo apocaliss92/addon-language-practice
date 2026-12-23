@@ -12,7 +12,19 @@
  * - `vulgar`: an entry whose every sense is marked vulgar in its gloss. An entry with one ordinary sense
  *   stays whole;
  * - `duplicate`: a translation the source lists without an entry when an entry of the same headword
- *   already gives it.
+ *   already gives it;
+ * - `foreign`: a one-word translation the dictionary of its own language does not know, when the same sense
+ *   has one it does know (`Hatschek` is given a Spanish and an English word beside the Italian one). A sense
+ *   with no known translation is left as it is: a rare word is not thrown away on that evidence;
+ * - `reviewed`: a headword or a translation on the reviewed list (`reviewed.ts`).
+ *
+ * What is kept and marked:
+ * - a sense the source marks as no longer in use (`veraltet: Geschenk` for `Gift`) is `archaic` and goes
+ *   after the others;
+ * - a gender is kept for a noun only: the source gives `der` the pronoun two of them;
+ * - a word the source lists without an entry takes its part of speech from the file of its language when
+ *   every entry of that spelling agrees on one. Its id does not carry it (it stays `x`): another dump may
+ *   add a second part of speech, and an id never depends on the other entries.
  */
 import { createHash } from 'node:crypto'
 import type { DatabaseSync } from 'node:sqlite'
@@ -22,11 +34,14 @@ import type { Language } from '../shared/content/common.js'
 import { foldWord } from '../shared/dictionary/fold.js'
 import { KEY_MARK_LENGTH, MAX_KEY_SLUG, wikdictKey, type DictPos } from '../shared/dictionary/ids.js'
 import { lemmaSlug } from '../shared/content/id-format.js'
+import { NOTHING_REVIEWED, type Reviewed } from './reviewed.js'
 
 export interface PackSense {
   /** What the sense is, in the headword's language, when the source says. */
   readonly gloss: string | null
   readonly translations: readonly string[]
+  /** The source marks the sense as no longer in use. */
+  readonly archaic?: true
 }
 
 export interface PrincipalForms {
@@ -51,9 +66,15 @@ export interface PackEntry {
   readonly rank: number
   /** Every inflected form as a search key (folded), without the headword's own. */
   readonly formFolds: readonly string[]
+  /**
+   * For a form key whose forms are not all written like the key: how they are written, capitals included,
+   * separated by a space (`fahrt` for `fahren`: `fahrt fährt`; `hunde` for `Hund`: `Hunde`). It is what lets
+   * a search tell the form as typed from one that only looks like it.
+   */
+  readonly formSpelled: Readonly<Record<string, string>>
 }
 
-export const DROP_RULES = ['vulgar', 'affix', 'name-only', 'headword', 'duplicate'] as const
+export const DROP_RULES = ['vulgar', 'affix', 'name-only', 'headword', 'duplicate', 'foreign', 'reviewed'] as const
 export type DropRule = (typeof DROP_RULES)[number]
 
 export interface BuildReport {
@@ -66,12 +87,20 @@ export interface BuildReport {
   readonly dropped: Readonly<Record<DropRule, number>>
   /** Entries left out because their key is another entry's: two source names with the same hash, which is not expected to happen. */
   readonly keyCollisions: number
+  /** Senses marked as no longer in use. */
+  readonly archaicSenses: number
+  /** Words without an entry in the source that took a part of speech from the file of their language. */
+  readonly posRecovered: number
 }
 
 export interface WikdictInput {
   readonly bilingual: DatabaseSync
   /** The file of the headword's language, or null: no gender, no forms. */
   readonly mono: DatabaseSync | null
+  /** The file of the translations' language, or null: no translation is judged foreign. */
+  readonly targetMono?: DatabaseSync | null
+  /** The reviewed list for this pack. */
+  readonly reviewed?: Reviewed
   readonly head: Language
   readonly target: Language
   /** The mark of an entry from its name in the source; `entryMark` unless a spec needs two entries to meet. */
@@ -101,6 +130,7 @@ const POS_NAMES: readonly (readonly [RegExp, DictPos | 'affix'])[] = [
   [/^(verb|hilfsverb)/, 'verb'],
   [/^(adjective|adjektiv|agg)/, 'adjective'],
   [/^(adverb|avv)/, 'adverb'],
+  [/^(article|artikel|articolo|definitearticle|art$)/, 'article'],
   [/pron/, 'pronoun'],
   [/^(numeral|number|cardinal|ordinal|numerale|zahl)/, 'numeral'],
   [/^(preposition|adposition|prep|präposition)/, 'preposition'],
@@ -127,6 +157,14 @@ const VULGAR: Readonly<Partial<Record<Language, RegExp>>> = {
   it: /(^|[^\p{L}])(volgare|volg\.)([^\p{L}]|$)/iu,
   en: /(^|[^\p{L}])vulgar([^\p{L}]|$)/iu,
 }
+/** How a gloss says the sense is no longer in use. `veraltend` (going out of use) is not it. */
+const ARCHAIC: Readonly<Partial<Record<Language, RegExp>>> = {
+  de: /(^|[^\p{L}])veraltet([^\p{L}]|$)/iu,
+  it: /(^|[^\p{L}])(arcaico|arcaismo|obsoleto|desueto|antiquato)([^\p{L}]|$)/iu,
+  en: /(^|[^\p{L}])(archaic|obsolete)([^\p{L}]|$)/iu,
+}
+const GENDERED: ReadonlySet<DictPos> = new Set(['noun', 'proper-noun'])
+const ONE_WORD = /^\p{L}+$/u
 const NAME_GLOSS = /nachname|familienname|vorname|cognome|nome proprio|surname|given name|family name/i
 const ARTICLES: Readonly<Partial<Record<Language, ReadonlySet<string>>>> = { de: new Set(['der', 'die', 'das', 'den', 'dem', 'des']) }
 const LETTER = /\p{L}/u
@@ -233,17 +271,38 @@ function groupBy<T>(items: readonly T[], keyOf: (item: T) => string): Map<string
   return out
 }
 
-/** Senses in the source's order; a sense whose translations an earlier one already has, in the same order, is not repeated. */
-function sensesOf(rows: readonly Row[]): PackSense[] {
+/** Senses in the source's order, the ones no longer in use last; a sense whose translations an earlier one already has, in the same order, is not repeated. */
+function sensesOf(rows: readonly Row[], archaic: RegExp | undefined): PackSense[] {
   const seen = new Set<string>()
   const senses: PackSense[] = []
   for (const row of rows) {
     const signature = row.translations.join('\u0000')
     if (seen.has(signature)) continue
     seen.add(signature)
-    senses.push({ gloss: row.sense, translations: row.translations })
+    senses.push({ gloss: row.sense, translations: row.translations, ...(row.sense !== null && archaic?.test(row.sense) === true ? { archaic: true as const } : {}) })
   }
-  return senses
+  return [...senses.filter((sense) => sense.archaic !== true), ...senses.filter((sense) => sense.archaic === true)]
+}
+
+interface FormKeys {
+  readonly folds: readonly string[]
+  readonly spelled: Readonly<Record<string, string>>
+}
+
+/** The search keys of the forms of an entry, and how the forms under a key are written when not all like the key. */
+function formKeys(forms: readonly FormRow[], headFold: string): FormKeys {
+  const written = new Map<string, Set<string>>()
+  for (const form of forms) {
+    const fold = foldWord(form.word)
+    if (fold === headFold) continue
+    written.set(fold, (written.get(fold) ?? new Set<string>()).add(form.word.normalize('NFC')))
+  }
+  const folds = [...written.keys()].toSorted()
+  const spelled = Object.fromEntries(folds.flatMap((fold) => {
+    const all = [...(written.get(fold) ?? [])].toSorted()
+    return all.some((word) => word !== fold) ? [[fold, all.join(' ')] as const] : []
+  }))
+  return { folds, spelled }
 }
 
 const isGender = (value: unknown): value is Gender => GENDERS.some((gender) => gender === value)
@@ -252,7 +311,37 @@ const round = (value: number): number => Math.round(value * 100) / 100
 export function readWikdict(input: WikdictInput): { readonly entries: readonly PackEntry[]; readonly report: BuildReport } {
   const { head: language } = input
   const rows = readRows(input.bilingual)
-  const dropped: Record<DropRule, number> = { vulgar: 0, affix: 0, 'name-only': 0, headword: 0, duplicate: 0 }
+  const dropped: Record<DropRule, number> = { vulgar: 0, affix: 0, 'name-only': 0, headword: 0, duplicate: 0, foreign: 0, reviewed: 0 }
+  const reviewed = input.reviewed ?? NOTHING_REVIEWED
+  const archaic = ARCHAIC[language]
+  const targetHas = input.targetMono?.prepare('SELECT 1 FROM entry WHERE written_rep = ? LIMIT 1') ?? null
+  const knownCache = new Map<string, boolean>()
+  /** Whether the dictionary of the translations' language has the word, as written or in lower case. */
+  const targetKnows = (word: string): boolean => {
+    const cached = knownCache.get(word)
+    if (cached !== undefined) return cached
+    const known = targetHas !== null && (targetHas.get(word) !== undefined || (word !== word.toLowerCase() && targetHas.get(word.toLowerCase()) !== undefined))
+    knownCache.set(word, known)
+    return known
+  }
+  /** The translations of one sense without the reviewed errors and without the words judged foreign. */
+  const cleaned = (head: string, translations: readonly string[]): readonly string[] => {
+    const allowed = translations.filter((translation) => {
+      const denied = reviewed.translation(head, translation)
+      if (denied) dropped.reviewed += 1
+      return !denied
+    })
+    if (targetHas === null) return allowed
+    const single = allowed.filter((translation) => ONE_WORD.test(translation))
+    if (!single.some(targetKnows)) return allowed
+    return allowed.filter((translation) => {
+      const foreign = ONE_WORD.test(translation) && !targetKnows(translation)
+      if (foreign) dropped.foreign += 1
+      return !foreign
+    })
+  }
+  const headPos = input.mono?.prepare('SELECT DISTINCT part_of_speech AS pos FROM entry WHERE written_rep = ?') ?? null
+  let posRecovered = 0
   const monoEntry = input.mono?.prepare('SELECT part_of_speech AS pos FROM entry WHERE lexentry = ?') ?? null
   const monoForms = input.mono?.prepare('SELECT other_written_full AS "full", other_written AS written, rank, number, mood, tense, "case" AS kase FROM form WHERE lexentry = ? ORDER BY rowid') ?? null
   const vulgar = VULGAR[language]
@@ -298,7 +387,12 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
       dropped.headword += 1
       continue
     }
-    const kept = group.filter((row) => {
+    if (reviewed.word(head)) {
+      dropped.reviewed += 1
+      continue
+    }
+    const kept = group.map((row) => ({ ...row, translations: cleaned(head, row.translations) })).filter((row) => {
+      if (row.translations.length === 0) return false
       const nameOnly = (pos === 'proper-noun' || (row.sense !== null && NAME_GLOSS.test(row.sense))) && row.translations.every((t) => t === head)
       if (nameOnly) dropped['name-only'] += 1
       return !nameOnly
@@ -312,7 +406,8 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
     if (key === null) continue
     const forms = monoForms === null ? [] : singleForms(monoForms.all(lexentry), head, language)
     const fold = foldWord(head)
-    const genders = gendersOf.get(lexentry) ?? []
+    const genders = GENDERED.has(pos) ? (gendersOf.get(lexentry) ?? []) : []
+    const keys = formKeys(forms, fold)
     entries.push({
       key,
       head,
@@ -320,9 +415,10 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
       pos,
       genders: GENDERS.filter((gender) => genders.includes(gender)),
       forms: principalForms(forms, head, pos),
-      senses: sensesOf(kept),
+      senses: sensesOf(kept, archaic),
       rank: round(Math.max(...kept.map((row) => row.importance))),
-      formFolds: [...new Set(forms.map((form) => foldWord(form.word)))].filter((form) => form !== fold).toSorted(),
+      formFolds: keys.folds,
+      formSpelled: keys.spelled,
     })
   }
 
@@ -336,8 +432,12 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
       dropped.headword += 1
       continue
     }
+    if (reviewed.word(head)) {
+      dropped.reviewed += 1
+      continue
+    }
     const known = said.get(head)
-    const fresh = [...new Set(group.flatMap((row) => row.translations))].filter((translation) => {
+    const fresh = cleaned(head, [...new Set(group.flatMap((row) => row.translations))]).filter((translation) => {
       const repeat = known?.has(translation) === true
       if (repeat) dropped.duplicate += 1
       return !repeat
@@ -345,7 +445,10 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
     if (fresh.length === 0) continue
     const key = keyFor(head, 'other', `${language}//${head}`)
     if (key === null) continue
-    entries.push({ key, head, fold: foldWord(head), pos: 'other', genders: [], forms: {}, senses: [{ gloss: null, translations: fresh }], rank: round(Math.max(...group.map((row) => row.importance))), formFolds: [] })
+    const named = [...new Set((headPos?.all(head) ?? []).map((row) => posOf(str(row['pos']))).filter((pos): pos is Exclude<DictPos, 'other'> => pos !== 'affix' && pos !== 'other'))]
+    const pos = named.length === 1 ? (named[0] ?? 'other') : 'other'
+    if (pos !== 'other') posRecovered += 1
+    entries.push({ key, head, fold: foldWord(head), pos, genders: [], forms: {}, senses: [{ gloss: null, translations: fresh }], rank: round(Math.max(...group.map((row) => row.importance))), formFolds: [], formSpelled: {} })
   }
 
   const sorted = entries.toSorted((a, b) => (a.fold !== b.fold ? (a.fold < b.fold ? -1 : 1) : a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
@@ -360,6 +463,8 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
       withForms: sorted.filter((entry) => Object.keys(entry.forms).length > 0).length,
       dropped,
       keyCollisions,
+      archaicSenses: sorted.reduce((sum, entry) => sum + entry.senses.filter((sense) => sense.archaic === true).length, 0),
+      posRecovered,
     },
   }
 }

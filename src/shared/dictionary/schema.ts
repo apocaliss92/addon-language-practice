@@ -44,7 +44,8 @@ export const MATCHES = ['exact', 'accent', 'form', 'prefix'] as const
 export const MatchSchema = z.enum(MATCHES)
 export type Match = z.infer<typeof MatchSchema>
 
-export const SenseSchema = z.object({ gloss: z.string().nullable(), translations: z.array(z.string()) })
+/** `archaic`: the source marks the sense as no longer in use. It is listed last and is never what a review card asks. */
+export const SenseSchema = z.object({ gloss: z.string().nullable(), translations: z.array(z.string()), archaic: z.literal(true).optional() })
 export type Sense = z.infer<typeof SenseSchema>
 
 export const FORM_KEYS = ['plural', 'genitive', 'present', 'preterite', 'participle'] as const
@@ -65,6 +66,8 @@ export const SearchHitSchema = z.object({
   /** The level of our item; null for a dictionary word. */
   level: LevelSchema.nullable(),
   match: MatchSchema,
+  /** True when every sense of the word is one no longer in use (`Gift` as a present): to be shown as such. */
+  archaic: z.literal(true).optional(),
 })
 export type SearchHit = z.infer<typeof SearchHitSchema>
 
@@ -85,6 +88,12 @@ export const SearchReplySchema = z.object({
   /** False while the full dictionary of this language is not answering on the hub: the hits are our own words only, and an empty list does not mean the word does not exist. `pack` says why. */
   full: z.boolean(),
   pack: PackStateSchema,
+  /**
+   * Whether the dictionary of this language knows inflected forms. False (Italian and English: the source has none) means a
+   * form (`vado`, `went`, `parenti`) finds nothing although its base form is there: with no hit the app says "no entry for
+   * this form, try the base form", never "no such word".
+   */
+  inflected: z.boolean(),
 })
 export type SearchReply = z.infer<typeof SearchReplySchema>
 

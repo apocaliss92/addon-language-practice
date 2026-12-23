@@ -7,6 +7,7 @@ import { readWikdict } from '../../../dictionary-build/wikdict.js'
 import { bilingual, K, GERMAN_ENTRIES, GERMAN_FORMS, GERMAN_GENDERS, GERMAN_ITALIAN, mono } from '../../../dictionary-build/__tests__/wikdict-fixture.js'
 import { FalseFriendsFileSchema } from '../../../shared/dictionary/schema.js'
 import { foldWord } from '../../../shared/dictionary/fold.js'
+import { PACK_FORMAT } from '../../../shared/dictionary/sources.js'
 import { MANIFEST_FILE, type PackManifest } from '../../../shared/dictionary/manifest.js'
 import { falseFriendsOf } from '../false-friends.js'
 import { PACK_RECHECK_MS, openInstalledPacks } from '../install.js'
@@ -18,7 +19,7 @@ function installed(): { readonly dir: string; readonly manifest: PackManifest } 
   const dir = mkdtempSync(join(tmpdir(), 'dict-install-'))
   const { entries } = readWikdict({ bilingual: bilingual(GERMAN_ITALIAN), mono: mono(GERMAN_ENTRIES, GERMAN_GENDERS, GERMAN_FORMS), head: 'de', target: 'it' })
   const stamp = writePack(join(dir, 'de-it.sqlite'), entries, { head: 'de', target: 'it', sourceDate: '2026-11-25' })
-  const manifest: PackManifest = { format: 1, source: 'wikdict', sourceDate: '2026-11-25', licence: 'CC BY-SA 4.0', packs: [stamp] }
+  const manifest: PackManifest = { format: PACK_FORMAT, source: 'wikdict', sourceDate: '2026-11-25', licence: 'CC BY-SA 4.0', packs: [stamp] }
   writeFileSync(join(dir, MANIFEST_FILE), JSON.stringify(manifest))
   return { dir, manifest }
 }

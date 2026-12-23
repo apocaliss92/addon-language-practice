@@ -7,7 +7,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { buildContent } from '../../../content-build/build.js'
 import { writePack } from '../../../dictionary-build/pack.js'
 import { readWikdict } from '../../../dictionary-build/wikdict.js'
-import { bilingual, GERMAN_ENTRIES, GERMAN_FORMS, GERMAN_GENDERS, GERMAN_ITALIAN, mono, type TranslationRow } from '../../../dictionary-build/__tests__/wikdict-fixture.js'
+import { bilingual, GERMAN_ENTRIES, GERMAN_FORMS, GERMAN_GENDERS, GERMAN_ITALIAN, GERMAN_ODD, ITALIAN_KNOWN, mono, ODD_ENTRIES, ODD_FORMS, ODD_GENDERS, type TranslationRow } from '../../../dictionary-build/__tests__/wikdict-fixture.js'
 import { sampleTree } from '../../../shared/content/__tests__/sample.js'
 import { MANIFEST_FILE, type PackManifest, type PackStamp } from '../../../shared/dictionary/manifest.js'
 import { PACK_FORMAT } from '../../../shared/dictionary/sources.js'
@@ -25,7 +25,13 @@ const ITALIAN_GERMAN: readonly TranslationRow[] = [
 
 export function packDir(): string {
   const dir = mkdtempSync(join(tmpdir(), 'dict-packs-'))
-  const german = readWikdict({ bilingual: bilingual([...GERMAN_ITALIAN, ...EXTRA_GERMAN]), mono: mono([...GERMAN_ENTRIES, ['deu/kalt__Adjektiv__1', 'kalt', 'adjective']], GERMAN_GENDERS, GERMAN_FORMS), head: 'de', target: 'it' })
+  const german = readWikdict({
+    bilingual: bilingual([...GERMAN_ITALIAN, ...GERMAN_ODD, ...EXTRA_GERMAN]),
+    mono: mono([...GERMAN_ENTRIES, ...ODD_ENTRIES, ['deu/kalt__Adjektiv__1', 'kalt', 'adjective']], [...GERMAN_GENDERS, ...ODD_GENDERS], [...GERMAN_FORMS, ...ODD_FORMS]),
+    targetMono: mono(ITALIAN_KNOWN, [], []),
+    head: 'de',
+    target: 'it',
+  })
   writePack(join(dir, 'de-it.sqlite'), german.entries, { head: 'de', target: 'it', sourceDate: '2026-11-25' })
   const italian = readWikdict({ bilingual: bilingual(ITALIAN_GERMAN), mono: null, head: 'it', target: 'de' })
   writePack(join(dir, 'it-de.sqlite'), italian.entries, { head: 'it', target: 'de', sourceDate: '2026-11-25' })
