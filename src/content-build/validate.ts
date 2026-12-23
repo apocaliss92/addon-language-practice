@@ -5,6 +5,7 @@ import { checkExercises } from './checks/exercises.js'
 import { checkIdFormats, checkIdMap, checkIds, checkLock } from './checks/ids.js'
 import { checkGrammar } from './checks/grammar.js'
 import { checkItems } from './checks/items.js'
+import { checkLevelRead } from './checks/level-read.js'
 import { checkTextRules } from './checks/text-rules.js'
 import type { PairModel } from './model.js'
 import type { PairTree, SourceFile } from './tree.js'
@@ -35,6 +36,7 @@ export function validatePair(model: PairModel, tree: PairTree): Finding[] {
     ...checkItems(model),
     ...checkExercises(model),
     ...checkAuthoring(model),
+    ...checkLevelRead(model),
     ...checkReview(model),
     ...filesOf(tree).flatMap((f) => checkTextRules(f.file, f.json)),
   ]
