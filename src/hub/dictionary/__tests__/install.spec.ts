@@ -1,4 +1,4 @@
-import { appendFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { appendFileSync, copyFileSync, mkdtempSync, readFileSync, truncateSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -9,7 +9,10 @@ import { FalseFriendsFileSchema } from '../../../shared/dictionary/schema.js'
 import { foldWord } from '../../../shared/dictionary/fold.js'
 import { MANIFEST_FILE, type PackManifest } from '../../../shared/dictionary/manifest.js'
 import { falseFriendsOf } from '../false-friends.js'
-import { openInstalledPacks } from '../install.js'
+import { PACK_RECHECK_MS, openInstalledPacks } from '../install.js'
+import { createDictionary } from '../service.js'
+import { SearchQuerySchema, type SearchReply } from '../../../shared/dictionary/schema.js'
+import { installedWithBadRow, packDir, sampleContent } from './fixture.js'
 
 function installed(): { readonly dir: string; readonly manifest: PackManifest } {
   const dir = mkdtempSync(join(tmpdir(), 'dict-install-'))
@@ -62,6 +65,92 @@ describe('the packs installed on the hub', () => {
     expect(packs.get('de', 'it')).toBeNull()
     expect(packs.sources().packs).toEqual([])
     expect(lines).toEqual([expect.stringMatching(/^info no dictionary pack is installed/)])
+  })
+})
+
+describe('what the app is told about a direction', () => {
+  it('ready for an open pack, absent with no manifest, damaged for a pack the boot check refused', async () => {
+    const { dir } = installed()
+    const good = await openInstalledPacks(dir, logs().log)
+    expect(good.state('de', 'it')).toBe('ready')
+    expect(good.state('it', 'de')).toBe('absent')
+    good.close()
+    expect((await openInstalledPacks(mkdtempSync(join(tmpdir(), 'dict-none-')), logs().log)).state('de', 'it')).toBe('absent')
+    appendFileSync(join(dir, 'de-it.sqlite'), Buffer.alloc(4096))
+    const refused = await openInstalledPacks(dir, logs().log)
+    expect(refused.state('de', 'it')).toBe('damaged')
+    expect(refused.state('it', 'de')).toBe('absent')
+  })
+
+  it('a manifest that cannot be read: nothing is opened, one warning, and every direction is damaged, not absent', async () => {
+    for (const text of ['{not json', JSON.stringify({ format: 1, packs: 'no' })]) {
+      const { dir } = installed()
+      writeFileSync(join(dir, MANIFEST_FILE), text)
+      const { lines, log } = logs()
+      const packs = await openInstalledPacks(dir, log)
+      expect(packs.get('de', 'it')).toBeNull()
+      expect(packs.state('de', 'it')).toBe('damaged')
+      expect(lines).toEqual([expect.stringMatching(/^warn the dictionary manifest in .* cannot be read: no pack is opened/)])
+    }
+  })
+})
+
+describe('a pack that goes bad while the hub runs', () => {
+  const search = (dict: ReturnType<typeof createDictionary>, q: string): SearchReply => dict.search(SearchQuerySchema.parse({ pair: 'it-de', lang: 'de', q }))
+
+  it('a row that cannot be read closes that direction with one clear log, and every search still answers, from our own words', async () => {
+    const { lines, log } = logs()
+    const packs = await openInstalledPacks(installedWithBadRow(), log)
+    const dict = createDictionary({ content: sampleContent(), packs, falseFriends: () => null })
+    const fine = search(dict, 'machen')
+    expect(fine).toMatchObject({ full: true, pack: 'ready' })
+    expect(fine.hits.map((hit) => hit.id)).toContain(K.machen)
+    const warnings = (): string[] => lines.filter((line) => line.startsWith('warn'))
+    expect(warnings()).toEqual([])
+
+    const hit = search(dict, 'Fahrt')
+    expect(hit).toMatchObject({ full: false, pack: 'damaged' })
+    expect(hit.hits.every((found) => found.source === 'own')).toBe(true)
+    expect(warnings()).toEqual([expect.stringMatching(/^warn dictionary pack de-it\.sqlite .*closed.*until the addon is restarted/)])
+    expect(packs.get('de', 'it')).toBeNull()
+    expect(packs.state('de', 'it')).toBe('damaged')
+    expect(packs.sources().packs).toEqual([])
+
+    expect(search(dict, 'machen')).toMatchObject({ full: false, pack: 'damaged' })
+    expect(dict.word({ pair: 'it-de', id: K.machen })).toEqual({ found: false, full: false, pack: 'damaged' })
+    expect(warnings()).toHaveLength(1)
+  })
+
+  it('a word page that reaches the bad row answers "not found, pack damaged" instead of throwing', async () => {
+    const packs = await openInstalledPacks(installedWithBadRow(), logs().log)
+    const dict = createDictionary({ content: sampleContent(), packs, falseFriends: () => null })
+    expect(dict.word({ pair: 'it-de', id: K.fahrt })).toEqual({ found: false, full: false, pack: 'damaged' })
+  })
+
+  it('a pack overwritten in place is noticed at the next check and closed: it never serves the other file under its name', async () => {
+    const { dir } = installed()
+    let clock = 1_000_000
+    const { lines, log } = logs()
+    const packs = await openInstalledPacks(dir, log, { now: () => clock })
+    const dict = createDictionary({ content: sampleContent(), packs, falseFriends: () => null })
+    expect(search(dict, 'machen').pack).toBe('ready')
+    copyFileSync(join(packDir(), 'it-de.sqlite'), join(dir, 'de-it.sqlite'))
+    clock += PACK_RECHECK_MS + 1
+    const reply = search(dict, 'cane')
+    expect(reply).toMatchObject({ full: false, pack: 'damaged' })
+    expect(reply.hits.filter((found) => found.source === 'wikdict')).toEqual([])
+    expect(lines.filter((line) => line.startsWith('warn'))).toEqual([expect.stringMatching(/de-it\.sqlite .*changed on disk/)])
+  })
+
+  it('a truncated pack never makes a search throw', async () => {
+    const { dir } = installed()
+    let clock = 1_000_000
+    const packs = await openInstalledPacks(dir, logs().log, { now: () => clock })
+    const dict = createDictionary({ content: sampleContent(), packs, falseFriends: () => null })
+    truncateSync(join(dir, 'de-it.sqlite'), 4096)
+    expect(() => search(dict, 'Fahrt')).not.toThrow()
+    clock += PACK_RECHECK_MS + 1
+    expect(search(dict, 'Hund')).toMatchObject({ full: false, pack: 'damaged' })
   })
 })
 

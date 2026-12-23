@@ -68,6 +68,9 @@ const LAST = '\u{10FFFF}'
 
 export class PackUnreadable extends Error {}
 
+/** Thrown by a pack that was open and can no longer be trusted (a row that does not read, a file changed on disk). The pack is closed by then: the caller asks again and is answered without it. */
+export class PackDamaged extends Error {}
+
 /** Opens a pack; throws `PackUnreadable` when the file is not one this version reads. */
 export function openPack(path: string): PackHandle {
   let db: DatabaseSync

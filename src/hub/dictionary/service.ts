@@ -7,21 +7,40 @@
  *   the words that start with it; within a tier ours come first, then the pack's by importance.
  * - A search runs at most three statements on the pack whatever it finds, and a word page a fixed handful.
  * - With no pack installed our own words still answer, and the reply says `full: false`: an empty list
- *   then means "the dictionary is not installed", never "no such word".
+ *   then means "the dictionary is not installed", never "no such word". `pack` says whether it is absent
+ *   or damaged.
+ * - A pack that fails while it is read closes itself (`install.ts`) and throws `PackDamaged`: the question
+ *   is asked again and answered without it, so a damaged pack is one warning in the log and never an error
+ *   on every search.
  */
 import { splitPair, type Language } from '../../shared/content/common.js'
 import { foldWord, queryFolds } from '../../shared/dictionary/fold.js'
 import { isDictionaryId } from '../../shared/dictionary/ids.js'
-import { MAX_OFFSET, MAX_REVIEW_MEANING, MAX_REVIEW_TERM, type FalseFriend, type FalseFriendsFile, type Match, type SearchHit, type SearchQuery, type SearchReply, type Sense, type WordPage, type WordQuery, type WordReply } from '../../shared/dictionary/schema.js'
+import { MAX_OFFSET, MAX_REVIEW_MEANING, MAX_REVIEW_TERM, type FalseFriend, type FalseFriendsFile, type Match, type PackState, type SearchHit, type SearchQuery, type SearchReply, type Sense, type WordPage, type WordQuery, type WordReply } from '../../shared/dictionary/schema.js'
 import { WIKDICT_SOURCE } from '../../shared/dictionary/sources.js'
 import { facetsOf, profileOf } from '../../shared/languages/index.js'
 import type { ContentSource } from '../routes.js'
 import { loadOwn, type OwnIndex, type OwnWord } from './own.js'
-import type { PackHandle, PackRow } from './pack.js'
+import { PackDamaged, type PackHandle, type PackRow } from './pack.js'
 
 export interface PackSet {
   /** The pack whose headwords are in `head`, translated into `target`; null when it is not installed. */
   get(head: Language, target: Language): PackHandle | null
+  /** Why `get` answers what it answers: `ready` with a pack, else `absent` or `damaged`. */
+  state(head: Language, target: Language): PackState
+}
+
+/** A pack closes itself when it fails; each question touches two packs at most, so the third try is never needed. */
+const MAX_TRIES = 3
+
+function withoutDamaged<T>(run: () => T): T {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return run()
+    } catch (error) {
+      if (!(error instanceof PackDamaged) || attempt >= MAX_TRIES) throw error
+    }
+  }
 }
 
 export interface DictionaryDeps {
@@ -79,10 +98,11 @@ export function createDictionary(deps: DictionaryDeps): Dictionary {
 
   function search(query: SearchQuery): SearchReply {
     const parts = splitPair(query.pair)
-    if (parts === null) return { hits: [], nextOffset: null, full: false }
+    if (parts === null) return { hits: [], nextOffset: null, full: false, pack: 'absent' }
     const { from: known, to: learned } = parts
     const inLearned = query.lang === learned
     const pack = deps.packs.get(query.lang, inLearned ? known : learned)
+    const state = deps.packs.state(query.lang, inLearned ? known : learned)
     const own = ownOf(query.pair)
     const lower = lowerOf(query.q)
     const folds = queryFolds(query.q)
@@ -121,7 +141,7 @@ export function createDictionary(deps: DictionaryDeps): Dictionary {
       }
     }
     const next = query.offset + query.limit
-    return { hits: page, nextOffset: more && next <= MAX_OFFSET ? next : null, full: pack !== null }
+    return { hits: page, nextOffset: more && next <= MAX_OFFSET ? next : null, full: pack !== null, pack: state }
   }
 
   function ownPage(pair: string, own: OwnIndex, word: OwnWord, pack: PackHandle | null): WordPage {
@@ -180,22 +200,24 @@ export function createDictionary(deps: DictionaryDeps): Dictionary {
 
   function word(query: WordQuery): WordReply {
     const parts = splitPair(query.pair)
-    if (parts === null) return { found: false, full: false }
+    if (parts === null) return { found: false, full: false, pack: 'absent' }
     const { from: known, to: learned } = parts
     const learnedPack = deps.packs.get(learned, known)
+    const learnedState = deps.packs.state(learned, known)
     const own = ownOf(query.pair)
     if (!isDictionaryId(query.id)) {
       const mine = own?.byId.get(query.id)
-      if (own === null || mine === undefined) return { found: false, full: learnedPack !== null }
-      return { found: true, word: ownPage(query.pair, own, mine, learnedPack), full: learnedPack !== null }
+      if (own === null || mine === undefined) return { found: false, full: learnedPack !== null, pack: learnedState }
+      return { found: true, word: ownPage(query.pair, own, mine, learnedPack), full: learnedPack !== null, pack: learnedState }
     }
     const lang = query.id.split('.')[1]
-    const pack = lang === learned ? learnedPack : lang === known ? deps.packs.get(known, learned) : null
-    if (lang !== learned && lang !== known) return { found: false, full: learnedPack !== null }
-    if (pack === null) return { found: false, full: false }
+    if (lang !== learned && lang !== known) return { found: false, full: learnedPack !== null, pack: learnedState }
+    const pack = lang === learned ? learnedPack : deps.packs.get(known, learned)
+    const state = lang === learned ? learnedState : deps.packs.state(known, learned)
+    if (pack === null) return { found: false, full: false, pack: state }
     const row = pack.byKey(query.id)
-    return row === null ? { found: false, full: true } : { found: true, word: packPage(query.pair, own, row, pack, learned), full: true }
+    return row === null ? { found: false, full: true, pack: state } : { found: true, word: packPage(query.pair, own, row, pack, learned), full: true, pack: state }
   }
 
-  return { search, word }
+  return { search: (query) => withoutDamaged(() => search(query)), word: (query) => withoutDamaged(() => word(query)) }
 }

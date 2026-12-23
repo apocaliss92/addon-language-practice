@@ -68,12 +68,23 @@ export const SearchHitSchema = z.object({
 })
 export type SearchHit = z.infer<typeof SearchHitSchema>
 
+/**
+ * The pack of the language searched, on this hub: `ready` (open), `absent` (none installed: our own words
+ * answer), `damaged` (installed, but refused at start or closed because it could not be read: our own words
+ * answer until the operator replaces it and restarts the addon). Only `ready` makes an empty result mean
+ * "no such word".
+ */
+export const PACK_STATES = ['ready', 'absent', 'damaged'] as const
+export const PackStateSchema = z.enum(PACK_STATES)
+export type PackState = z.infer<typeof PackStateSchema>
+
 export const SearchReplySchema = z.object({
   hits: z.array(SearchHitSchema),
   /** The `offset` of the next page, or null when there is none. */
   nextOffset: z.number().int().nullable(),
-  /** False while the full dictionary of this language is not installed on the hub: the hits are our own words only, and an empty list does not mean the word does not exist. */
+  /** False while the full dictionary of this language is not answering on the hub: the hits are our own words only, and an empty list does not mean the word does not exist. `pack` says why. */
   full: z.boolean(),
+  pack: PackStateSchema,
 })
 export type SearchReply = z.infer<typeof SearchReplySchema>
 
@@ -135,9 +146,9 @@ export const WordPageSchema = z.object({
 export type WordPage = z.infer<typeof WordPageSchema>
 
 export const WordReplySchema = z.discriminatedUnion('found', [
-  z.object({ found: z.literal(true), word: WordPageSchema, full: z.boolean() }),
-  /** `full: false` says the dictionary is not installed, which is not the same as "no such word". */
-  z.object({ found: z.literal(false), full: z.boolean() }),
+  z.object({ found: z.literal(true), word: WordPageSchema, full: z.boolean(), pack: PackStateSchema }),
+  /** `full: false` says the dictionary is not answering (`pack` says why), which is not the same as "no such word". */
+  z.object({ found: z.literal(false), full: z.boolean(), pack: PackStateSchema }),
 ])
 export type WordReply = z.infer<typeof WordReplySchema>
 

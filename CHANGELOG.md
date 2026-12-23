@@ -5,6 +5,7 @@
 ### Added
 
 - Dictionary, hub half: search in either language of the pair (exact, accent-forgiving, inflected forms, prefix) and a word page that merge our own words with a free dictionary pack built from WikDict (CC BY-SA 4.0, credited on the sources route), the German-Italian false friends, and a dictionary word can be stored in review; the packs are installed apart from the package and without them our own words still answer (planning#1514).
+- The dictionary packs are left out of the system backup (they are rebuilt or downloaded again), the README says how to replace them safely, and a pack that is damaged or changed while the addon runs closes its direction with one warning: the searches keep answering from our own words and say `pack: damaged`, instead of failing each time (planning#1514).
 - A dictionary word can be taken out of review (hub and shared half; the button comes with the app half): the removal is kept as a marker so another phone cannot bring the word back, a slow clock cannot undo it, the limit of 400 counts only the words in review, and adding the word again continues the history of its card (planning#1514).
 
 ## [0.3.0] - 2026-12-23

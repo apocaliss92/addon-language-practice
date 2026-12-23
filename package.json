@@ -36,6 +36,13 @@
         "execution": {
           "placement": "hub-only"
         },
+        "dataFolders": [
+          {
+            "path": "dictionary",
+            "policy": "never",
+            "label": "Dictionary packs (built or downloaded again, never backed up)"
+          }
+        ],
         "capabilities": [
           {
             "name": "app-source"

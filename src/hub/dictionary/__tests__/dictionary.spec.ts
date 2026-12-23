@@ -25,7 +25,7 @@ function dictionary(withPacks = true): { readonly dict: Dictionary; readonly pac
       open.push(pack)
     }
   }
-  const dict = createDictionary({ content: sampleContent(), packs: { get: (head: Language, target: Language) => packs.get(`${head}-${target}`) ?? null }, falseFriends: (pair) => (pair === 'it-de' ? FRIENDS : null) })
+  const dict = createDictionary({ content: sampleContent(), packs: { get: (head: Language, target: Language) => packs.get(`${head}-${target}`) ?? null, state: (head: Language, target: Language) => (packs.has(`${head}-${target}`) ? 'ready' : 'absent') }, falseFriends: (pair) => (pair === 'it-de' ? FRIENDS : null) })
   return { dict, packs }
 }
 
@@ -82,7 +82,7 @@ describe('searching the dictionary', () => {
     const own = search(dict, 'de', 'Hund')
     expect(ids(own)).toEqual(['hund exact'])
     expect(own.full).toBe(false)
-    expect(search(dict, 'de', 'fahren')).toEqual({ hits: [], nextOffset: null, full: false })
+    expect(search(dict, 'de', 'fahren')).toEqual({ hits: [], nextOffset: null, full: false, pack: 'absent' })
   })
 
   it('runs the same few statements whatever the number of hits', () => {
@@ -146,8 +146,8 @@ describe('the page of a word', () => {
   })
 
   it('a word in neither source is not found; without the pack the reply says so', () => {
-    expect(dictionary().dict.word({ pair: 'it-de', id: 'wd.de.nirgendwo.n.1' })).toEqual({ found: false, full: true })
-    expect(dictionary(false).dict.word({ pair: 'it-de', id: K.fahrt })).toEqual({ found: false, full: false })
-    expect(dictionary().dict.word({ pair: 'it-de', id: 'wd.en.dog.n.1' })).toEqual({ found: false, full: true })
+    expect(dictionary().dict.word({ pair: 'it-de', id: 'wd.de.nirgendwo.n.1' })).toEqual({ found: false, full: true, pack: 'ready' })
+    expect(dictionary(false).dict.word({ pair: 'it-de', id: K.fahrt })).toEqual({ found: false, full: false, pack: 'absent' })
+    expect(dictionary().dict.word({ pair: 'it-de', id: 'wd.en.dog.n.1' })).toEqual({ found: false, full: true, pack: 'ready' })
   })
 })

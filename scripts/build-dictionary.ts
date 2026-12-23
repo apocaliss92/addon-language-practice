@@ -9,7 +9,8 @@
  * `--date` is the date of the source files (their Last-Modified on the download server): it is written in
  * every pack and shown on the app's sources page. A pack `de-it` needs `de-it.sqlite3` and `de.sqlite3`.
  * The same source files give the same bytes, so a rebuild can be checked against a published checksum.
- * Install on a hub by copying the output folder to `<addon data folder>/dictionary`.
+ * Install on a hub as the README says ("Installing or replacing the packs"): never by copying over packs the
+ * addon has open.
  */
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

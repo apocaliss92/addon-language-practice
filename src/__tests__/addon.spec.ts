@@ -1,17 +1,17 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { AppDeclarationSchema } from '@dominevo/types'
+import { AppDeclarationSchema, validateAddonDataFolders } from '@dominevo/types'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { APP_ID, buildApp, PLUGIN_HOST_API } from '../app-source.js'
-import { BACKEND_ACCESS, CONTENT_PATH, LANGUAGE_PRACTICE_EVENTS } from '../language-practice.addon.js'
+import { BACKEND_ACCESS, CONTENT_PATH, DICTIONARY_DIR, LANGUAGE_PRACTICE_EVENTS } from '../language-practice.addon.js'
 import { PLUGIN_NATIVE_ASSET, PLUGIN_WEB_ASSET, readPluginVersion } from '../plugin-version.js'
 
 const ManifestShape = z.object({
   version: z.string(),
   keywords: z.array(z.string()),
-  dominevo: z.object({ addons: z.array(z.object({ id: z.string(), capabilities: z.array(z.object({ name: z.string() })) })) }),
+  dominevo: z.object({ addons: z.array(z.object({ id: z.string(), capabilities: z.array(z.object({ name: z.string() })), dataFolders: z.unknown() })) }),
 })
 const manifest = ManifestShape.parse(JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')))
 
@@ -30,6 +30,11 @@ describe('manifest', () => {
   it('declares the one addon, its app-source capability, and the keyword discovery uses', () => {
     expect(manifest.dominevo.addons.map((a) => [a.id, a.capabilities.map((c) => c.name)])).toEqual([[APP_ID, ['app-source']]])
     expect(manifest.keywords).toContain('dominevo-addon')
+  })
+
+  it('keeps the dictionary packs out of the system backup: they are rebuildable data, and an undeclared folder is always archived', () => {
+    const folders = validateAddonDataFolders(APP_ID, manifest.dominevo.addons[0]?.dataFolders)
+    expect(folders.map((folder) => [folder.path, folder.policy])).toEqual([[DICTIONARY_DIR, 'never']])
   })
 })
 
