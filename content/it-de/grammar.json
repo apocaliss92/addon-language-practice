@@ -1089,6 +1089,50 @@
         "conjunction-obwohl",
         "conjunction-bevor-waehrend"
       ]
+    },
+    {
+      "tag": "relative-dative",
+      "label": "der Mann, dem ich helfe",
+      "dependsOn": [
+        "relative-accusative",
+        "dative-pronouns",
+        "dative-plural"
+      ]
+    },
+    {
+      "tag": "relative-preposition",
+      "label": "die Stadt, in der ich wohne",
+      "dependsOn": [
+        "relative-dative",
+        "two-way-prepositions-wo",
+        "verb-preposition-dative"
+      ]
+    },
+    {
+      "tag": "pronoun-jemand-irgend",
+      "label": "jemand, niemand, irgendwo",
+      "dependsOn": [
+        "pronoun-einer-keiner",
+        "negation-nicht-kein"
+      ]
+    },
+    {
+      "tag": "adjective-after-etwas",
+      "label": "etwas Neues, nichts Besonderes",
+      "dependsOn": [
+        "adjective-endings-no-article",
+        "pronoun-jemand-irgend",
+        "noun-capitals"
+      ]
+    },
+    {
+      "tag": "relative-was-wo",
+      "label": "alles, was ...; dort, wo ...",
+      "dependsOn": [
+        "relative-preposition",
+        "adjective-after-etwas",
+        "wo-compounds"
+      ]
     }
   ]
 }

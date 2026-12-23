@@ -1,0 +1,3394 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B1",
+  "id": "geld-und-konsum",
+  "title": "Soldi e acquisti",
+  "lessons": [
+    {
+      "id": "der-berater-dem-ich-vertraue",
+      "title": "Il consulente di cui mi fido",
+      "canDo": "So parlare di soldi e delle persone a cui chiedo un consiglio o un prestito.",
+      "topic": "public",
+      "grammar": "Conosci già il pronome relativo al nominativo («der Mann, der hier arbeitet») e all'accusativo («der Mann, den ich kenne»). Ora arriva il dativo: «dem» per il maschile e il neutro, «der» per il femminile, «denen» per il plurale. «der Berater, dem ich vertraue», «das Kind, dem ich helfe», «die Freundin, der ich Geld leihe», «die Leute, denen ich vertraue». Genere e numero vengono dal nome a cui il pronome si riferisce; il caso lo decide il verbo della frase relativa. Il dativo serve con i verbi che lo vogliono, come «helfen», «vertrauen», «gehören», e quando la persona è quella a cui dai, presti o mandi qualcosa: «der Kollege, dem ich hundert Euro geliehen habe». Al dativo le forme sono quelle dell'articolo, tranne al plurale: l'articolo è «den», il pronome relativo è «denen». In italiano dici «a cui» o «di cui» («il consulente di cui mi fido»): in tedesco non si aggiunge nessuna preposizione, conta solo il caso che il verbo vuole. Come sempre: virgola prima del pronome, verbo in fondo.",
+      "grammarTag": "relative-dative",
+      "intro": {
+        "text": "Pronome relativo al dativo: «dem» (maschile e neutro), «der» (femminile), «denen» (plurale). «der Berater, dem ich vertraue»; «die Leute, denen ich helfe».",
+        "examples": [
+          {
+            "text": "Das ist der Berater, dem ich vertraue.",
+            "translation": "Questo è il consulente di cui mi fido."
+          },
+          {
+            "text": "Die Freundin, der ich Geld geliehen habe, zahlt es mir bald zurück.",
+            "translation": "L'amica a cui ho prestato dei soldi me li restituisce presto."
+          },
+          {
+            "text": "Wo ist das Kind, dem dieses Fahrrad gehört?",
+            "translation": "Dov'è il bambino a cui appartiene questa bicicletta?"
+          },
+          {
+            "text": "Ich kenne viele Leute, denen die Bank keinen Kredit gibt.",
+            "translation": "Conosco molte persone a cui la banca non dà un prestito."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "berater",
+          "term": "Berater",
+          "meaning": "consulente",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Berater",
+          "examples": [
+            {
+              "text": "Mein Berater bei der Bank heißt Herr Keller.",
+              "translation": "Il mio consulente in banca si chiama signor Keller."
+            },
+            {
+              "text": "Der Berater erklärte uns den Vertrag.",
+              "translation": "Il consulente ci spiegò il contratto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "beratung",
+          "term": "Beratung",
+          "meaning": "consulenza",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Beratungen",
+          "examples": [
+            {
+              "text": "Die erste Beratung ist kostenlos.",
+              "translation": "La prima consulenza è gratuita."
+            },
+            {
+              "text": "Nach der Beratung wusste ich mehr über Kredite.",
+              "translation": "Dopo la consulenza ne sapevo di più sui prestiti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beraten",
+          "term": "beraten",
+          "meaning": "consigliare, dare una consulenza a (+ accusativo)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beraten",
+          "preterite": "beriet",
+          "present": {
+            "du": "berätst",
+            "er": "berät"
+          },
+          "examples": [
+            {
+              "text": "Die Bank berät ihre Kunden gut.",
+              "translation": "La banca consiglia bene i suoi clienti."
+            },
+            {
+              "text": "Ein Freund beriet mich, bevor ich den Vertrag unterschrieb.",
+              "translation": "Un amico mi consigliò prima che firmassi il contratto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vertrauen",
+          "term": "vertrauen",
+          "meaning": "fidarsi di (+ dativo)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vertraut",
+          "preterite": "vertraute",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Ich vertraue meiner Schwester.",
+              "translation": "Mi fido di mia sorella."
+            },
+            {
+              "text": "Vertraust du dieser Bank?",
+              "translation": "Ti fidi di questa banca?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kredit",
+          "term": "Kredit",
+          "meaning": "prestito, credito (di una banca)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Kredite",
+          "examples": [
+            {
+              "text": "Für das Haus brauchen wir einen Kredit.",
+              "translation": "Per la casa abbiamo bisogno di un prestito."
+            },
+            {
+              "text": "Die Bank gab ihm einen Kredit, den er in zehn Jahren zurückzahlen muss.",
+              "translation": "La banca gli diede un prestito che deve restituire in dieci anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schulden",
+          "term": "Schulden",
+          "meaning": "debiti (al singolare «die Schuld» è la colpa)",
+          "level": "B1",
+          "pluralOnly": true,
+          "examples": [
+            {
+              "text": "Er hat hohe Schulden bei der Bank.",
+              "translation": "Ha grossi debiti con la banca."
+            },
+            {
+              "text": "Ich möchte keine Schulden machen.",
+              "translation": "Non vorrei fare debiti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zinsen",
+          "term": "Zinsen",
+          "meaning": "interessi (su un prestito o un risparmio)",
+          "level": "B1",
+          "pluralOnly": true,
+          "examples": [
+            {
+              "text": "Für den Kredit bezahlen wir hohe Zinsen.",
+              "translation": "Per il prestito paghiamo interessi alti."
+            },
+            {
+              "text": "Auf meinem Konto bekomme ich fast keine Zinsen.",
+              "translation": "Sul mio conto non ricevo quasi interessi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rate",
+          "term": "Rate",
+          "meaning": "rata (come in italiano)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Raten",
+          "examples": [
+            {
+              "text": "Wir bezahlen das Auto in Raten.",
+              "translation": "Paghiamo la macchina a rate."
+            },
+            {
+              "text": "Die monatliche Rate ist nicht hoch.",
+              "translation": "La rata mensile non è alta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einkommen",
+          "term": "Einkommen",
+          "meaning": "reddito",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Einkommen",
+          "examples": [
+            {
+              "text": "Sie hat ein gutes Einkommen.",
+              "translation": "Ha un buon reddito."
+            },
+            {
+              "text": "Mit einem festen Einkommen bekommt man leichter einen Kredit.",
+              "translation": "Con un reddito fisso si ottiene più facilmente un prestito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausgabe",
+          "term": "Ausgabe",
+          "meaning": "spesa, uscita",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Ausgaben",
+          "examples": [
+            {
+              "text": "Die Miete ist unsere größte Ausgabe.",
+              "translation": "L'affitto è la nostra spesa più grande."
+            },
+            {
+              "text": "Wir müssen bei den Ausgaben sparen.",
+              "translation": "Dobbiamo risparmiare sulle spese."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einnahme",
+          "term": "Einnahme",
+          "meaning": "entrata, incasso",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Einnahmen",
+          "examples": [
+            {
+              "text": "Das Geschäft hat im Sommer gute Einnahmen.",
+              "translation": "In estate il negozio ha buoni incassi."
+            },
+            {
+              "text": "Ich kenne alle meine Einnahmen und Ausgaben.",
+              "translation": "Conosco tutte le mie entrate e uscite."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "steuer",
+          "term": "Steuer",
+          "meaning": "tassa, imposta",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Steuern",
+          "examples": [
+            {
+              "text": "In Deutschland bezahlt man hohe Steuern.",
+              "translation": "In Germania si pagano tasse alte."
+            },
+            {
+              "text": "Auf mein Gehalt bezahle ich Steuern.",
+              "translation": "Sul mio stipendio pago le tasse."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zurueckzahlen",
+          "term": "zurückzahlen",
+          "meaning": "restituire (soldi), rimborsare",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "zurückgezahlt",
+          "preterite": "zahlte zurück",
+          "examples": [
+            {
+              "text": "Ich zahle dir das Geld nächste Woche zurück.",
+              "translation": "Ti restituisco i soldi la settimana prossima."
+            },
+            {
+              "text": "Er zahlte den Kredit in fünf Jahren zurück.",
+              "translation": "Restituì il prestito in cinque anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "verschuldet",
+          "term": "verschuldet",
+          "meaning": "indebitato",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Die Firma ist hoch verschuldet.",
+              "translation": "L'azienda è molto indebitata."
+            },
+            {
+              "text": "Nach dem Kauf des Hauses war die Familie verschuldet.",
+              "translation": "Dopo l'acquisto della casa la famiglia era indebitata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "finanziell",
+          "term": "finanziell",
+          "meaning": "finanziario, economico",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Sie hat finanzielle Probleme.",
+              "translation": "Ha problemi economici."
+            },
+            {
+              "text": "Meine Eltern helfen mir finanziell.",
+              "translation": "I miei genitori mi aiutano economicamente."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "berater",
+            "vertrauen"
+          ],
+          "explanation": "«vertrauen» vuole il dativo e «der Berater» è maschile: «dem». L'italiano «di cui» qui non diventa «von»: il verbo tedesco non ha preposizione.",
+          "prompt": "Questo è il consulente di cui mi fido.",
+          "optionsIn": "learned",
+          "options": [
+            "Das ist der Berater, den ich vertraue.",
+            "Das ist der Berater, von dem ich vertraue.",
+            "Das ist der Berater, dem ich vertraue.",
+            "Das ist der Berater, der ich vertraue."
+          ],
+          "answer": 2,
+          "id": "der-berater-dem-ich-vertraue-c-dem",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "leihen"
+          ],
+          "explanation": "«leihen» vuole la persona al dativo. Al plurale il pronome relativo non è «den», come l'articolo, ma «denen». Il verbo coniugato va in fondo: «geliehen hast».",
+          "prompt": "Chi sono le persone a cui hai prestato dei soldi?",
+          "optionsIn": "learned",
+          "options": [
+            "Wer sind die Leute, denen du Geld geliehen hast?",
+            "Wer sind die Leute, den du Geld geliehen hast?",
+            "Wer sind die Leute, die du Geld geliehen hast?",
+            "Wer sind die Leute, denen du hast Geld geliehen?"
+          ],
+          "answer": 0,
+          "id": "der-berater-dem-ich-vertraue-c-denen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "verschuldet",
+            "kredit",
+            "zurueckzahlen"
+          ],
+          "explanation": "«verschuldet» = che ha debiti («Schulden»). «den er bekommen hat» è una relativa all'accusativo: «der Kredit» è l'oggetto di «bekommen».",
+          "prompt": "«Er ist verschuldet und kann den Kredit, den er bekommen hat, nicht zurückzahlen.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Ha prestato dei soldi a un amico, che non riesce a restituirli.",
+            "Guadagna bene, ma non vuole restituire il prestito che ha ricevuto.",
+            "Ha debiti, ma ha già restituito il prestito che aveva ricevuto.",
+            "Ha debiti e non riesce a restituire il prestito che ha ricevuto."
+          ],
+          "answer": 3,
+          "id": "der-berater-dem-ich-vertraue-c-verschuldet",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zurueckzahlen",
+            "rate",
+            "schulden"
+          ],
+          "explanation": "«die Freundin» è femminile, e chi riceve il prestito sta al dativo: «der». Ha la stessa forma del nominativo maschile, ma qui è un dativo femminile.",
+          "prompt": "Die Freundin, ___ ich Geld geliehen habe, zahlt ihre Schulden in Raten zurück. (a cui)",
+          "answers": [
+            "der"
+          ],
+          "full": "Die Freundin, der ich Geld geliehen habe, zahlt ihre Schulden in Raten zurück.",
+          "id": "der-berater-dem-ich-vertraue-f-der",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "die",
+            "dem",
+            "denen",
+            "den"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kredit",
+            "verschuldet"
+          ],
+          "explanation": "«viele Familien» è plurale e «geben» vuole la persona al dativo: «denen». L'articolo sarebbe «den» («den Familien»), il pronome relativo ha una sillaba in più.",
+          "prompt": "Viele Familien, ___ die Bank einen Kredit gegeben hat, sind heute verschuldet. (a cui)",
+          "answers": [
+            "denen"
+          ],
+          "full": "Viele Familien, denen die Bank einen Kredit gegeben hat, sind heute verschuldet.",
+          "id": "der-berater-dem-ich-vertraue-f-denen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "den",
+            "die",
+            "dem",
+            "der"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "beraten"
+          ],
+          "explanation": "«beraten» cambia la vocale come «schlafen» e «fahren»: «du berätst», «er berät». Attenzione: vuole l'accusativo («seine Kunden»), non il dativo come «helfen».",
+          "prompt": "Herr Keller ___ seine Kunden seit zwanzig Jahren. (beraten, presente)",
+          "answers": [
+            "berät"
+          ],
+          "full": "Herr Keller berät seine Kunden seit zwanzig Jahren.",
+          "id": "der-berater-dem-ich-vertraue-f-beraet",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "beratet",
+            "berate",
+            "beraten",
+            "beriet"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "vertrauen",
+            "berater"
+          ],
+          "explanation": "«fidarsi di» è «vertrauen» + dativo, senza preposizione: «meinem Berater».",
+          "prompt": "Mi fido del mio consulente.",
+          "answers": [
+            "Ich vertraue meinem Berater."
+          ],
+          "full": "Ich vertraue meinem Berater.",
+          "id": "der-berater-dem-ich-vertraue-t-vertraue",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "kredit",
+            "zurueckzahlen"
+          ],
+          "explanation": "«zurückzahlen» è separabile, ma dopo un verbo modale sta intero in fondo. «in fünf Jahren»: dativo plurale con «-n».",
+          "prompt": "Devo restituire il prestito in cinque anni.",
+          "answers": [
+            "Ich muss den Kredit in fünf Jahren zurückzahlen.",
+            "Ich muss in fünf Jahren den Kredit zurückzahlen.",
+            "Den Kredit muss ich in fünf Jahren zurückzahlen.",
+            "In fünf Jahren muss ich den Kredit zurückzahlen."
+          ],
+          "full": "Ich muss den Kredit in fünf Jahren zurückzahlen.",
+          "id": "der-berater-dem-ich-vertraue-t-kredit",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ausgabe",
+            "einnahme"
+          ],
+          "explanation": "«die Ausgaben» sono i soldi che escono, «die Einnahmen» quelli che entrano. Le somme di denaro sono «hoch», non «groß»: «höher als».",
+          "prompt": "Le nostre spese sono più alte delle nostre entrate.",
+          "answers": [
+            "Unsere Ausgaben sind höher als unsere Einnahmen.",
+            "Unsere Ausgaben sind höher als die Einnahmen."
+          ],
+          "full": "Unsere Ausgaben sind höher als unsere Einnahmen.",
+          "id": "der-berater-dem-ich-vertraue-t-ausgaben",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "einkommen",
+            "steuer"
+          ],
+          "explanation": "«Steuern auf» + accusativo: «auf mein Einkommen». Se il complemento sta al primo posto, segue subito il verbo: «bezahle ich».",
+          "prompt": "Sul mio reddito pago tasse alte.",
+          "words": [
+            "ich",
+            "hohe",
+            "Auf",
+            "Steuern",
+            "bezahle",
+            "Einkommen",
+            "mein"
+          ],
+          "answer": [
+            "Auf",
+            "mein",
+            "Einkommen",
+            "bezahle",
+            "ich",
+            "hohe",
+            "Steuern"
+          ],
+          "orders": [
+            [
+              "Ich",
+              "bezahle",
+              "auf",
+              "mein",
+              "Einkommen",
+              "hohe",
+              "Steuern"
+            ],
+            [
+              "Ich",
+              "bezahle",
+              "hohe",
+              "Steuern",
+              "auf",
+              "mein",
+              "Einkommen"
+            ],
+            [
+              "Hohe",
+              "Steuern",
+              "bezahle",
+              "ich",
+              "auf",
+              "mein",
+              "Einkommen"
+            ]
+          ],
+          "id": "der-berater-dem-ich-vertraue-r-steuern",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "finanziell"
+          ],
+          "explanation": "«Ich helfe einem Freund, der finanzielle Probleme hat.» Nella relativa «der» è il soggetto di «hat», quindi nominativo; il dativo «einem Freund» dipende da «helfen».",
+          "prompt": "Aiuto un amico che ha problemi economici.",
+          "words": [
+            "Freund",
+            "helfe",
+            "Ich",
+            "Probleme",
+            "der",
+            "finanzielle",
+            "einem",
+            "hat"
+          ],
+          "answer": [
+            "Ich",
+            "helfe",
+            "einem",
+            "Freund",
+            "der",
+            "finanzielle",
+            "Probleme",
+            "hat"
+          ],
+          "orders": [
+            [
+              "Einem",
+              "Freund",
+              "der",
+              "finanzielle",
+              "Probleme",
+              "hat",
+              "helfe",
+              "ich"
+            ],
+            [
+              "Einem",
+              "Freund",
+              "helfe",
+              "ich",
+              "der",
+              "finanzielle",
+              "Probleme",
+              "hat"
+            ]
+          ],
+          "id": "der-berater-dem-ich-vertraue-r-finanzielle",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "beratung",
+            "zinsen",
+            "kredit"
+          ],
+          "explanation": "«die Beratung» viene da «beraten», «kostenlos» = gratis. «die Zinsen» esiste quasi solo al plurale, come «die Schulden».",
+          "spoken": "Die Beratung bei der Bank war kostenlos, aber die Zinsen für den Kredit sind hoch.",
+          "options": [
+            "La consulenza in banca era cara, ma gli interessi del prestito sono bassi.",
+            "La consulenza in banca era gratuita, ma gli interessi del prestito sono alti.",
+            "Il prestito della banca era senza interessi, ma la consulenza è cara.",
+            "La consulenza in banca era gratuita e anche gli interessi del prestito sono bassi."
+          ],
+          "answer": 1,
+          "id": "der-berater-dem-ich-vertraue-h-beratung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "einkommen"
+          ],
+          "explanation": "È «das Einkommen». Ha la forma di un infinito usato come nome, e questi nomi sono neutri: «das Essen», «das Leben», «das Einkommen». Il plurale è uguale al singolare.",
+          "noun": "Einkommen",
+          "answer": "neuter",
+          "id": "der-berater-dem-ich-vertraue-g-einkommen",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "das-geschaeft-in-dem-ich-einkaufe",
+      "title": "Il negozio in cui compro",
+      "canDo": "So descrivere un negozio, un sito o un prodotto con una frase relativa con preposizione.",
+      "topic": "public",
+      "grammar": "Quando il verbo della frase relativa vuole una preposizione, la preposizione sta davanti al pronome relativo e ne decide il caso: «das Geschäft, in dem ich einkaufe» (il negozio in cui compro), «die Kollegin, mit der ich arbeite», «der Händler, bei dem ich bestelle», «die Kunden, für die wir arbeiten». Con «mit», «bei», «von», «aus», «zu», «nach» c'è il dativo: «dem», «der», «denen». Con «für», «ohne», «um» c'è l'accusativo: «den», «die», «das». Con «in», «an», «auf» vale la regola che conosci: dove? dativo («die Stadt, in der ich wohne»); verso dove? accusativo («die Stadt, in die ich fahre»). Con i verbi che hanno una preposizione fissa il caso è quello che il verbo chiede: «warten auf» + accusativo dà «das Paket, auf das ich warte». Due differenze importanti. La preposizione non va mai in fondo alla frase, come in inglese. E davanti al pronome relativo non si fonde con l'articolo: «in dem», non «im». L'italiano «in cui», «con cui», «di cui», «da cui» è ogni volta preposizione + pronome. In una domanda dici «Worauf wartest du?»; nella relativa che si riferisce a un nome la forma normale è «auf das».",
+      "grammarTag": "relative-preposition",
+      "intro": {
+        "text": "Preposizione + pronome relativo: «das Geschäft, in dem ich einkaufe», «die Kollegin, mit der ich arbeite». Il caso lo decide la preposizione; la preposizione non va mai in fondo.",
+        "examples": [
+          {
+            "text": "Das ist das Geschäft, in dem ich immer einkaufe.",
+            "translation": "Questo è il negozio in cui compro sempre."
+          },
+          {
+            "text": "Die Marke, von der alle sprechen, ist sehr teuer.",
+            "translation": "La marca di cui parlano tutti è molto cara."
+          },
+          {
+            "text": "Wo ist das Paket, auf das ich seit Montag warte?",
+            "translation": "Dov'è il pacco che aspetto da lunedì?"
+          },
+          {
+            "text": "Das sind die Kunden, für die wir arbeiten.",
+            "translation": "Questi sono i clienti per cui lavoriamo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "onlineshop",
+          "term": "Onlineshop",
+          "meaning": "negozio online",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Onlineshops",
+          "examples": [
+            {
+              "text": "Ich kaufe meine Schuhe in einem Onlineshop.",
+              "translation": "Compro le mie scarpe in un negozio online."
+            },
+            {
+              "text": "Der Onlineshop liefert in zwei Tagen.",
+              "translation": "Il negozio online consegna in due giorni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "warenkorb",
+          "term": "Warenkorb",
+          "meaning": "carrello (di un negozio online)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Warenkörbe",
+          "examples": [
+            {
+              "text": "Im Warenkorb liegen drei Bücher.",
+              "translation": "Nel carrello ci sono tre libri."
+            },
+            {
+              "text": "Legen Sie den Artikel in den Warenkorb.",
+              "translation": "Metta l'articolo nel carrello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ware",
+          "term": "Ware",
+          "meaning": "merce",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Waren",
+          "examples": [
+            {
+              "text": "Die Ware kam zwei Tage nach der Bestellung an.",
+              "translation": "La merce arrivò due giorni dopo l'ordine."
+            },
+            {
+              "text": "Der Händler verkauft nur frische Ware.",
+              "translation": "Il commerciante vende solo merce fresca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "versand",
+          "term": "Versand",
+          "meaning": "spedizione",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Versand ist kostenlos.",
+              "translation": "La spedizione è gratuita."
+            },
+            {
+              "text": "Der Versand ins Ausland dauert eine Woche.",
+              "translation": "La spedizione all'estero richiede una settimana."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zahlung",
+          "term": "Zahlung",
+          "meaning": "pagamento",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Zahlungen",
+          "examples": [
+            {
+              "text": "Die Zahlung mit Karte ist möglich.",
+              "translation": "Il pagamento con la carta è possibile."
+            },
+            {
+              "text": "Die Zahlung ist auch bei der Lieferung möglich.",
+              "translation": "Il pagamento è possibile anche alla consegna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "seite",
+          "term": "Seite",
+          "meaning": "pagina; lato, parte",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Seiten",
+          "examples": [
+            {
+              "text": "Auf dieser Seite finden Sie alle Preise.",
+              "translation": "In questa pagina trova tutti i prezzi."
+            },
+            {
+              "text": "Die Bank liegt auf der anderen Seite der Straße.",
+              "translation": "La banca si trova dall'altro lato della strada."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "garantie",
+          "term": "Garantie",
+          "meaning": "garanzia",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Garantien",
+          "examples": [
+            {
+              "text": "Das Gerät hat zwei Jahre Garantie.",
+              "translation": "L'apparecchio ha due anni di garanzia."
+            },
+            {
+              "text": "Die Garantie gilt nur mit der Rechnung.",
+              "translation": "La garanzia vale solo con la fattura."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "haendler",
+          "term": "Händler",
+          "meaning": "commerciante, rivenditore",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Händler",
+          "examples": [
+            {
+              "text": "Der Händler gab mir einen guten Rabatt.",
+              "translation": "Il commerciante mi fece un buono sconto."
+            },
+            {
+              "text": "Ich kaufe mein Gemüse bei einem Händler auf dem Markt.",
+              "translation": "Compro la verdura da un commerciante al mercato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verbraucher",
+          "term": "Verbraucher",
+          "meaning": "consumatore",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Verbraucher",
+          "examples": [
+            {
+              "text": "Die Verbraucher achten auf den Preis.",
+              "translation": "I consumatori fanno attenzione al prezzo."
+            },
+            {
+              "text": "Für die Verbraucher wird alles teurer.",
+              "translation": "Per i consumatori tutto diventa più caro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "auswahl",
+          "term": "Auswahl",
+          "meaning": "scelta, assortimento",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Das Geschäft hat eine große Auswahl an Schuhen.",
+              "translation": "Il negozio ha una grande scelta di scarpe."
+            },
+            {
+              "text": "Im Supermarkt ist die Auswahl größer als auf dem Markt.",
+              "translation": "Al supermercato la scelta è più grande che al mercato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "enthalten",
+          "term": "enthalten",
+          "meaning": "contenere (im Preis enthalten: compreso nel prezzo)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "enthalten",
+          "preterite": "enthielt",
+          "present": {
+            "du": "enthältst",
+            "er": "enthält"
+          },
+          "examples": [
+            {
+              "text": "Die Packung enthält zehn Stück.",
+              "translation": "La confezione contiene dieci pezzi."
+            },
+            {
+              "text": "Das Frühstück ist im Preis enthalten.",
+              "translation": "La colazione è compresa nel prezzo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "auswaehlen",
+          "term": "auswählen",
+          "meaning": "scegliere, selezionare",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgewählt",
+          "preterite": "wählte aus",
+          "examples": [
+            {
+              "text": "Wählen Sie bitte eine Farbe aus.",
+              "translation": "Scelga un colore, per favore."
+            },
+            {
+              "text": "Sie wählte ein Geschenk für ihren Bruder aus.",
+              "translation": "Scelse un regalo per suo fratello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "handeln",
+          "term": "handeln",
+          "meaning": "commerciare (mit + dativo: in)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gehandelt",
+          "preterite": "handelte",
+          "present": {
+            "ich": "handle"
+          },
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          },
+          "examples": [
+            {
+              "text": "Die Firma handelt mit gebrauchten Autos.",
+              "translation": "L'azienda commercia in auto usate."
+            },
+            {
+              "text": "Sein Großvater handelte mit Wein.",
+              "translation": "Suo nonno commerciava in vino."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verbrauchen",
+          "term": "verbrauchen",
+          "meaning": "consumare (energia, acqua, benzina)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verbraucht",
+          "preterite": "verbrauchte",
+          "examples": [
+            {
+              "text": "Das alte Auto verbraucht viel Benzin.",
+              "translation": "La vecchia macchina consuma molta benzina."
+            },
+            {
+              "text": "Wir verbrauchen zu viel Strom.",
+              "translation": "Consumiamo troppa corrente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "preiswert",
+          "term": "preiswert",
+          "meaning": "conveniente, a buon prezzo",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Dieser Onlineshop ist sehr preiswert.",
+              "translation": "Questo negozio online è molto conveniente."
+            },
+            {
+              "text": "Ich suche ein preiswertes Hotel in der Nähe.",
+              "translation": "Cerco un albergo a buon prezzo qui vicino."
+            }
+          ],
+          "comparative": "preiswerter",
+          "superlative": "am preiswertesten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "onlineshop"
+          ],
+          "explanation": "Dove hai comprato? Dativo: «in dem». La preposizione sta davanti al pronome, mai in fondo alla frase, e non si fonde con lui: «in dem», non «im».",
+          "prompt": "Come si chiama il negozio online in cui hai comprato le scarpe?",
+          "optionsIn": "learned",
+          "options": [
+            "Wie heißt der Onlineshop, in den du die Schuhe gekauft hast?",
+            "Wie heißt der Onlineshop, in dem du die Schuhe gekauft hast?",
+            "Wie heißt der Onlineshop, im du die Schuhe gekauft hast?",
+            "Wie heißt der Onlineshop, den du die Schuhe gekauft hast in?"
+          ],
+          "answer": 1,
+          "id": "das-geschaeft-in-dem-ich-einkaufe-c-indem",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "haendler",
+            "ware"
+          ],
+          "explanation": "«bei» vuole sempre il dativo: «bei dem». Dopo un nome il pronome relativo è «der, die, das», non «wer»: «bei dem», mai «bei wem». Il verbo «bestelle» chiude la relativa.",
+          "prompt": "Il commerciante da cui ordino la merce consegna in fretta.",
+          "optionsIn": "learned",
+          "options": [
+            "Der Händler, bei den ich die Ware bestelle, liefert schnell.",
+            "Der Händler, bei wem ich die Ware bestelle, liefert schnell.",
+            "Der Händler, bei dem ich bestelle die Ware, liefert schnell.",
+            "Der Händler, bei dem ich die Ware bestelle, liefert schnell."
+          ],
+          "answer": 3,
+          "id": "das-geschaeft-in-dem-ich-einkaufe-c-beidem",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "garantie"
+          ],
+          "explanation": "«sprechen von» + dativo, e «die Garantie» è femminile: «von der». In una domanda diresti «Wovon spricht er?»; dopo un nome si usa preposizione + pronome.",
+          "prompt": "La garanzia di cui parla il venditore vale solo un anno.",
+          "optionsIn": "learned",
+          "options": [
+            "Die Garantie, von der der Verkäufer spricht, gilt nur ein Jahr.",
+            "Die Garantie, von die der Verkäufer spricht, gilt nur ein Jahr.",
+            "Die Garantie, die der Verkäufer spricht von, gilt nur ein Jahr.",
+            "Die Garantie, von dem der Verkäufer spricht, gilt nur ein Jahr."
+          ],
+          "answer": 0,
+          "id": "das-geschaeft-in-dem-ich-einkaufe-c-vonder",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "seite",
+            "auswaehlen"
+          ],
+          "explanation": "«die Seite» è femminile; la scelta si fa «su» quella pagina, senza movimento: dativo, «auf der».",
+          "prompt": "Das ist die Seite, auf ___ man die Farbe auswählen kann. (su cui: dove?)",
+          "answers": [
+            "der"
+          ],
+          "full": "Das ist die Seite, auf der man die Farbe auswählen kann.",
+          "id": "das-geschaeft-in-dem-ich-einkaufe-f-aufder",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "die",
+            "dem",
+            "denen",
+            "den"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "handeln",
+            "ware"
+          ],
+          "explanation": "«handeln mit» + dativo, e «die Waren» è plurale: «mit denen». L'italiano dice «commerciare in».",
+          "prompt": "Die Waren, mit ___ die Firma handelt, kommen aus Italien. (con cui, plurale)",
+          "answers": [
+            "denen"
+          ],
+          "full": "Die Waren, mit denen die Firma handelt, kommen aus Italien.",
+          "id": "das-geschaeft-in-dem-ich-einkaufe-f-mitdenen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "den",
+            "die",
+            "dem",
+            "der"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "auswahl",
+            "geschaeft"
+          ],
+          "explanation": "«einkaufen in» + dativo (dove?): «in dem». La relativa sta fra due virgole, subito dopo «das Geschäft». Per un luogo si sente anche «wo»: lo vedrai fra poco.",
+          "prompt": "Il negozio in cui compro ha una grande scelta.",
+          "answers": [
+            "Das Geschäft, in dem ich einkaufe, hat eine große Auswahl.",
+            "Der Laden, in dem ich einkaufe, hat eine große Auswahl.",
+            "Das Geschäft, wo ich einkaufe, hat eine große Auswahl.",
+            "Der Laden, wo ich einkaufe, hat eine große Auswahl."
+          ],
+          "full": "Das Geschäft, in dem ich einkaufe, hat eine große Auswahl.",
+          "id": "das-geschaeft-in-dem-ich-einkaufe-t-auswahl",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "versand",
+            "enthalten"
+          ],
+          "explanation": "«im Preis enthalten» = compreso nel prezzo: participio di «enthalten» (uguale all'infinito), con «in» + dativo.",
+          "prompt": "La spedizione è compresa nel prezzo.",
+          "answers": [
+            "Der Versand ist im Preis enthalten.",
+            "Der Versand ist in dem Preis enthalten.",
+            "Im Preis ist der Versand enthalten.",
+            "Die Lieferung ist im Preis enthalten.",
+            "Im Preis ist die Lieferung enthalten."
+          ],
+          "full": "Der Versand ist im Preis enthalten.",
+          "id": "das-geschaeft-in-dem-ich-einkaufe-t-versand",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verbraucher",
+            "preiswert"
+          ],
+          "explanation": "«der Verbraucher» ha il plurale uguale al singolare: «die Verbraucher». «preiswert» = che vale il suo prezzo; senza articolo l'aggettivo prende «-e» al plurale: «preiswerte Produkte».",
+          "prompt": "I consumatori cercano prodotti a buon prezzo.",
+          "answers": [
+            "Die Verbraucher suchen preiswerte Produkte.",
+            "Die Verbraucher suchen günstige Produkte.",
+            "Die Verbraucher suchen billige Produkte.",
+            "Verbraucher suchen preiswerte Produkte.",
+            "Verbraucher suchen günstige Produkte.",
+            "Verbraucher suchen billige Produkte.",
+            "Die Verbraucher suchen nach preiswerten Produkten.",
+            "Die Verbraucher suchen nach günstigen Produkten.",
+            "Die Verbraucher suchen nach billigen Produkten.",
+            "Verbraucher suchen nach preiswerten Produkten.",
+            "Verbraucher suchen nach günstigen Produkten.",
+            "Verbraucher suchen nach billigen Produkten."
+          ],
+          "full": "Die Verbraucher suchen preiswerte Produkte.",
+          "id": "das-geschaeft-in-dem-ich-einkaufe-t-verbraucher",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "verbrauchen"
+          ],
+          "explanation": "«Das Auto, mit dem ich zur Arbeit fahre, verbraucht viel Benzin.» «mit» + dativo, «das Auto» è neutro: «mit dem». Dopo la relativa viene subito il verbo della frase principale.",
+          "prompt": "L'auto con cui vado al lavoro consuma molta benzina.",
+          "words": [
+            "Auto",
+            "Benzin",
+            "dem",
+            "viel",
+            "verbraucht",
+            "ich",
+            "fahre",
+            "Das",
+            "Arbeit",
+            "mit",
+            "zur"
+          ],
+          "answer": [
+            "Das",
+            "Auto",
+            "mit",
+            "dem",
+            "ich",
+            "zur",
+            "Arbeit",
+            "fahre",
+            "verbraucht",
+            "viel",
+            "Benzin"
+          ],
+          "orders": [
+            [
+              "Viel",
+              "Benzin",
+              "verbraucht",
+              "das",
+              "Auto",
+              "mit",
+              "dem",
+              "ich",
+              "zur",
+              "Arbeit",
+              "fahre"
+            ]
+          ],
+          "id": "das-geschaeft-in-dem-ich-einkaufe-r-benzin",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "warenkorb"
+          ],
+          "explanation": "Dove le metti? Movimento, quindi accusativo: «in den Warenkorb». Per dire dove sono: «Sie liegen im Warenkorb».",
+          "prompt": "Hai già messo le scarpe nel carrello?",
+          "words": [
+            "in",
+            "die",
+            "Warenkorb",
+            "du",
+            "gelegt",
+            "schon",
+            "Schuhe",
+            "den",
+            "Hast"
+          ],
+          "answer": [
+            "Hast",
+            "du",
+            "die",
+            "Schuhe",
+            "schon",
+            "in",
+            "den",
+            "Warenkorb",
+            "gelegt"
+          ],
+          "orders": [
+            [
+              "Hast",
+              "du",
+              "schon",
+              "die",
+              "Schuhe",
+              "in",
+              "den",
+              "Warenkorb",
+              "gelegt"
+            ]
+          ],
+          "id": "das-geschaeft-in-dem-ich-einkaufe-r-warenkorb",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "onlineshop",
+            "ware",
+            "zahlung"
+          ],
+          "explanation": "«bei dem ich bestelle»: «bei» + dativo. «die Zahlung» viene da «zahlen», come «die Bestellung» da «bestellen».",
+          "spoken": "Der Onlineshop, bei dem ich bestelle, schickt die Ware sofort nach der Zahlung.",
+          "answers": [
+            "Der Onlineshop, bei dem ich bestelle, schickt die Ware sofort nach der Zahlung."
+          ],
+          "id": "das-geschaeft-in-dem-ich-einkaufe-d-zahlung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "versand"
+          ],
+          "explanation": "È «der Versand», senza plurale. I nomi fatti con la sola radice di un verbo sono spesso maschili: «der Kauf», «der Besuch», «der Versand».",
+          "noun": "Versand",
+          "answer": "masculine",
+          "id": "das-geschaeft-in-dem-ich-einkaufe-g-versand",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "match",
+          "items": [
+            "onlineshop",
+            "warenkorb",
+            "ware",
+            "versand",
+            "zahlung",
+            "garantie"
+          ],
+          "explanation": "Le parole di un acquisto in rete, dal carrello alla garanzia. «die Garantie» è un vero amico: si usa come in italiano.",
+          "pairs": [
+            {
+              "left": "der Onlineshop",
+              "right": "il negozio online"
+            },
+            {
+              "left": "der Warenkorb",
+              "right": "il carrello"
+            },
+            {
+              "left": "die Ware",
+              "right": "la merce"
+            },
+            {
+              "left": "der Versand",
+              "right": "la spedizione"
+            },
+            {
+              "left": "die Zahlung",
+              "right": "il pagamento"
+            },
+            {
+              "left": "die Garantie",
+              "right": "la garanzia"
+            }
+          ],
+          "id": "das-geschaeft-in-dem-ich-einkaufe-m-shop",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "irgendwo-muss-es-sein",
+      "title": "Da qualche parte dev'essere",
+      "canDo": "So parlare di persone e cose non precisate: qualcuno, da qualche parte, in qualche modo.",
+      "topic": "personal",
+      "grammar": "«jemand» (qualcuno), «niemand» (nessuno), «etwas» (qualcosa) e «nichts» (niente) li conosci. Con «irgend-» dici che non sai, o che non importa, chi, che cosa, dove, quando o come: «irgendwo» (da qualche parte), «irgendwann» (prima o poi), «irgendwie» (in qualche modo), «irgendetwas» (qualcosa, una cosa qualsiasi), «irgendjemand» (qualcuno, uno qualsiasi) e «irgendein» (uno qualunque), che si declina come «ein»: «irgendeine Bank», «in irgendeinem Geschäft». Il contrario di «irgendwo» è «nirgends» (da nessuna parte; si dice anche «nirgendwo»); «überall» vuol dire dappertutto. «jeder» (ogni, ognuno) si declina come «dieser» ed è seguito da un nome al singolare: «jeder Kunde», «jede Bank», «jedes Kind». «mancher» ha le stesse desinenze e si usa soprattutto al plurale: «manche Leute» (certe persone, alcuni). «jemand» e «niemand» possono prendere una desinenza, «jemanden» all'accusativo e «jemandem» al dativo; nel parlato restano spesso senza. Attenzione alla negazione: in tedesco ce n'è una sola per frase. «Non ho visto nessuno» è «Ich habe niemanden gesehen», senza «nicht»; «non lo trovo da nessuna parte» è «Ich finde es nirgends»; «non ho niente» è «Ich habe nichts», non «nicht irgendetwas».",
+      "grammarTag": "pronoun-jemand-irgend",
+      "intro": {
+        "text": "«irgend-» + wo, wann, wie, etwas, jemand, ein: non si sa, o non importa, quale. «nirgends» = da nessuna parte, «überall» = dappertutto, «jeder» = ogni, ognuno. Una sola negazione per frase.",
+        "examples": [
+          {
+            "text": "Mein Portemonnaie muss irgendwo in der Wohnung sein.",
+            "translation": "Il mio portafoglio dev'essere da qualche parte in casa."
+          },
+          {
+            "text": "Ich habe überall gesucht, aber ich finde es nirgends.",
+            "translation": "Ho cercato dappertutto, ma non lo trovo da nessuna parte."
+          },
+          {
+            "text": "Hat irgendjemand meinen Schlüssel gesehen?",
+            "translation": "Qualcuno ha visto la mia chiave?"
+          },
+          {
+            "text": "Hast du etwas gefunden? – Nein, nichts.",
+            "translation": "Hai trovato qualcosa? – No, niente."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "irgendwo",
+          "term": "irgendwo",
+          "meaning": "da qualche parte",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich habe meine Karte irgendwo verloren.",
+              "translation": "Ho perso la mia carta da qualche parte."
+            },
+            {
+              "text": "Irgendwo in diesem Haus liegt mein Handy.",
+              "translation": "Da qualche parte in questa casa c'è il mio cellulare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "irgendwann",
+          "term": "irgendwann",
+          "meaning": "prima o poi; a un certo punto",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Irgendwann kaufe ich mir ein neues Auto.",
+              "translation": "Prima o poi mi compro una macchina nuova."
+            },
+            {
+              "text": "Irgendwann am Abend rief die Polizei an.",
+              "translation": "A un certo punto, in serata, chiamò la polizia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "irgendwie",
+          "term": "irgendwie",
+          "meaning": "in qualche modo",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Irgendwie finden wir eine Lösung.",
+              "translation": "In qualche modo troviamo una soluzione."
+            },
+            {
+              "text": "Er hat die Tür irgendwie geöffnet.",
+              "translation": "Ha aperto la porta in qualche modo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "irgendetwas",
+          "term": "irgendetwas",
+          "meaning": "qualcosa, una cosa qualsiasi",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Keiner der Nachbarn hat irgendetwas gehört.",
+              "translation": "Nessuno dei vicini ha sentito niente."
+            },
+            {
+              "text": "Irgendetwas stimmt hier nicht.",
+              "translation": "C'è qualcosa che non va qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "irgendjemand",
+          "term": "irgendjemand",
+          "meaning": "qualcuno, uno qualsiasi",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Irgendjemand hat mein Fahrrad gestohlen.",
+              "translation": "Qualcuno ha rubato la mia bicicletta."
+            },
+            {
+              "text": "Kennt irgendjemand diesen Mann?",
+              "translation": "Qualcuno conosce quest'uomo?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "irgendein",
+          "term": "irgendein",
+          "meaning": "uno qualunque, qualche (si declina come «ein»)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Sie arbeitet bei irgendeiner Bank in Berlin.",
+              "translation": "Lavora in una qualche banca a Berlino."
+            },
+            {
+              "text": "Das war sicher irgendein Dieb vom Bahnhof.",
+              "translation": "Sarà stato di sicuro un qualche ladro della stazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "nirgends",
+          "term": "nirgends",
+          "meaning": "da nessuna parte",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich kann meinen Ausweis nirgends finden.",
+              "translation": "Non riesco a trovare il mio documento da nessuna parte."
+            },
+            {
+              "text": "Nirgends ist das Brot so gut wie hier.",
+              "translation": "Da nessuna parte il pane è buono come qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "ueberall",
+          "term": "überall",
+          "meaning": "dappertutto, ovunque",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich habe überall gesucht.",
+              "translation": "Ho cercato dappertutto."
+            },
+            {
+              "text": "Diese Marke kann man überall kaufen.",
+              "translation": "Questa marca si può comprare ovunque."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "jeder",
+          "term": "jeder",
+          "meaning": "ogni; ognuno, ciascuno (jeder, jede, jedes)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Jeder Kunde bekommt eine Rechnung.",
+              "translation": "Ogni cliente riceve una fattura."
+            },
+            {
+              "text": "Das kann jedem passieren.",
+              "translation": "Può succedere a chiunque."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verlust",
+          "term": "Verlust",
+          "meaning": "perdita; smarrimento",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Verluste",
+          "examples": [
+            {
+              "text": "Ich habe den Verlust meiner Karte sofort gemeldet.",
+              "translation": "Ho comunicato subito lo smarrimento della mia carta."
+            },
+            {
+              "text": "Die Firma machte im letzten Jahr hohe Verluste.",
+              "translation": "L'anno scorso l'azienda ebbe grosse perdite."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "mancher",
+          "term": "mancher",
+          "meaning": "qualche, certi; più d'uno (al plurale: manche)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Manche Kunden bezahlen nur bar.",
+              "translation": "Certi clienti pagano solo in contanti."
+            },
+            {
+              "text": "Manche Versicherungen bezahlen den Schaden nicht.",
+              "translation": "Alcune assicurazioni non pagano il danno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wert",
+          "term": "Wert",
+          "meaning": "valore",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Werte",
+          "examples": [
+            {
+              "text": "Der Ring hat einen hohen Wert.",
+              "translation": "L'anello ha un grande valore."
+            },
+            {
+              "text": "Der Wert des Hauses ist gestiegen.",
+              "translation": "Il valore della casa è salito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schaden",
+          "term": "Schaden",
+          "meaning": "danno",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Schäden",
+          "examples": [
+            {
+              "text": "Die Versicherung bezahlt den Schaden.",
+              "translation": "L'assicurazione paga il danno."
+            },
+            {
+              "text": "Nach dem Sturm gab es große Schäden am Dach.",
+              "translation": "Dopo la tempesta c'erano grossi danni al tetto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "meistens",
+          "term": "meistens",
+          "meaning": "di solito, il più delle volte",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Meistens bezahle ich mit Karte.",
+              "translation": "Di solito pago con la carta."
+            },
+            {
+              "text": "Am Bahnhof sind meistens viele Leute.",
+              "translation": "Alla stazione di solito c'è molta gente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anzeige",
+          "term": "Anzeige",
+          "meaning": "denuncia; annuncio",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Anzeigen",
+          "examples": [
+            {
+              "text": "Ich habe bei der Polizei eine Anzeige gemacht.",
+              "translation": "Ho fatto una denuncia alla polizia."
+            },
+            {
+              "text": "Ich habe das Auto über eine Anzeige im Internet gefunden.",
+              "translation": "Ho trovato la macchina con un annuncio su internet."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "nirgends",
+            "portemonnaie"
+          ],
+          "explanation": "«nirgends» è già una negazione: niente «nicht» e niente «kein» nella stessa frase. E «da nessuna parte» non è «irgendwo nicht».",
+          "prompt": "Non trovo il mio portafoglio da nessuna parte.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich finde mein Portemonnaie nicht nirgends.",
+            "Ich finde mein Portemonnaie irgendwo nicht.",
+            "Ich finde mein Portemonnaie nirgends.",
+            "Ich finde kein Portemonnaie nirgends."
+          ],
+          "answer": 2,
+          "id": "irgendwo-muss-es-sein-c-nirgends",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "irgendjemand",
+            "portemonnaie"
+          ],
+          "explanation": "Per una persona: «irgendjemand» (o solo «jemand»). «irgendein» vuole un nome dopo di sé, «irgendwo» indica un luogo. Dov'era il portafoglio? Dativo: «in der».",
+          "prompt": "Qualcuno ha visto la borsa in cui c'era il mio portafoglio?",
+          "optionsIn": "learned",
+          "options": [
+            "Hat irgendein die Tasche gesehen, in der mein Portemonnaie war?",
+            "Hat irgendjemand die Tasche gesehen, in die mein Portemonnaie war?",
+            "Hat irgendwo die Tasche gesehen, in der mein Portemonnaie war?",
+            "Hat irgendjemand die Tasche gesehen, in der mein Portemonnaie war?"
+          ],
+          "answer": 3,
+          "id": "irgendwo-muss-es-sein-c-irgendjemand",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "anzeige"
+          ],
+          "explanation": "«die Anzeige» ha due sensi: alla polizia è la denuncia, sul giornale o in internet è l'annuncio. Qui lo dice «bei der Polizei».",
+          "prompt": "«Sie hat bei der Polizei eine Anzeige gemacht.» Che cosa ha fatto?",
+          "optionsIn": "known",
+          "options": [
+            "Ha messo un annuncio.",
+            "Ha fatto una denuncia.",
+            "Ha pagato una multa.",
+            "Ha chiesto un'informazione."
+          ],
+          "answer": 1,
+          "id": "irgendwo-muss-es-sein-c-anzeige",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "irgendein"
+          ],
+          "explanation": "«irgendein» si declina come «ein»: «das Geschäft» è neutro e dopo «in» (dove?) c'è il dativo, quindi «in irgendeinem Geschäft».",
+          "prompt": "In ___ Geschäft in der Stadt habe ich meine Karte vergessen. (in un qualche: dove?)",
+          "answers": [
+            "irgendeinem"
+          ],
+          "full": "In irgendeinem Geschäft in der Stadt habe ich meine Karte vergessen.",
+          "id": "irgendwo-muss-es-sein-f-irgendeinem",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "irgendein",
+            "irgendeinen",
+            "irgendeiner",
+            "irgendeines"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "jeder"
+          ],
+          "explanation": "«jeder» si declina come «dieser»: «der Kunde» è maschile e qui è soggetto, quindi «jeder Kunde». Il nome resta al singolare.",
+          "prompt": "An der Kasse bekommt ___ Kunde eine Rechnung. (ogni)",
+          "answers": [
+            "jeder"
+          ],
+          "full": "An der Kasse bekommt jeder Kunde eine Rechnung.",
+          "id": "irgendwo-muss-es-sein-f-jeder",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "jede",
+            "jedes",
+            "jeden",
+            "jedem"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "mancher",
+            "verlust"
+          ],
+          "explanation": "«mancher» al plurale fa «manche»: «manche Leute» = certe persone, alcune, non tutte. Ha le desinenze di «dieser».",
+          "prompt": "Nach dem Verlust der Karte rufen ___ Leute sofort die Bank an. (mancher)",
+          "answers": [
+            "manche"
+          ],
+          "full": "Nach dem Verlust der Karte rufen manche Leute sofort die Bank an.",
+          "id": "irgendwo-muss-es-sein-f-manche",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "mancher",
+            "manches",
+            "manchen",
+            "manchem"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ueberall",
+            "nichts"
+          ],
+          "explanation": "«überall» = dappertutto. «nichts» basta da solo: «Ich finde nichts», senza «nicht».",
+          "prompt": "Ho cercato dappertutto, ma non trovo niente.",
+          "answers": [
+            "Ich habe überall gesucht, aber ich finde nichts.",
+            "Ich habe überall gesucht, aber finde nichts.",
+            "Ich habe überall gesucht, aber ich kann nichts finden.",
+            "Ich habe überall gesucht, aber kann nichts finden.",
+            "Ich suchte überall, aber ich finde nichts.",
+            "Ich suchte überall, aber finde nichts.",
+            "Ich suchte überall, aber ich kann nichts finden.",
+            "Ich suchte überall, aber kann nichts finden."
+          ],
+          "full": "Ich habe überall gesucht, aber ich finde nichts.",
+          "id": "irgendwo-muss-es-sein-t-ueberall",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "jemand",
+            "irgendjemand",
+            "portemonnaie"
+          ],
+          "explanation": "«jemand» o «irgendjemand»: il secondo dice più chiaramente che non si sa chi. Il participio di «stehlen» è «gestohlen».",
+          "prompt": "Qualcuno ha rubato il mio portafoglio.",
+          "answers": [
+            "Jemand hat mein Portemonnaie gestohlen.",
+            "Jemand hat mir mein Portemonnaie gestohlen.",
+            "Jemand hat mir das Portemonnaie gestohlen.",
+            "Jemand stahl mein Portemonnaie.",
+            "Jemand stahl mir mein Portemonnaie.",
+            "Jemand stahl mir das Portemonnaie.",
+            "Irgendjemand hat mein Portemonnaie gestohlen.",
+            "Irgendjemand hat mir mein Portemonnaie gestohlen.",
+            "Irgendjemand hat mir das Portemonnaie gestohlen.",
+            "Irgendjemand stahl mein Portemonnaie.",
+            "Irgendjemand stahl mir mein Portemonnaie.",
+            "Irgendjemand stahl mir das Portemonnaie."
+          ],
+          "full": "Jemand hat mein Portemonnaie gestohlen.",
+          "id": "irgendwo-muss-es-sein-t-gestohlen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "meistens",
+            "schaden"
+          ],
+          "explanation": "«meistens» = di solito, il più delle volte. Se sta al primo posto, il verbo viene subito dopo: «Meistens bezahlt die Versicherung ...».",
+          "prompt": "Di solito l'assicurazione paga il danno.",
+          "answers": [
+            "Meistens bezahlt die Versicherung den Schaden.",
+            "Die Versicherung bezahlt meistens den Schaden.",
+            "Die Versicherung bezahlt den Schaden meistens.",
+            "Den Schaden bezahlt meistens die Versicherung.",
+            "Meistens zahlt die Versicherung den Schaden.",
+            "Die Versicherung zahlt meistens den Schaden.",
+            "Die Versicherung zahlt den Schaden meistens.",
+            "Den Schaden zahlt meistens die Versicherung."
+          ],
+          "full": "Meistens bezahlt die Versicherung den Schaden.",
+          "id": "irgendwo-muss-es-sein-t-schaden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "irgendwann",
+            "dieb"
+          ],
+          "explanation": "«irgendwann» = prima o poi, non si sa quando. Al primo posto è seguito dal verbo: «Irgendwann finden wir ...».",
+          "prompt": "Prima o poi troviamo il ladro.",
+          "words": [
+            "wir",
+            "Irgendwann",
+            "finden",
+            "Dieb",
+            "den"
+          ],
+          "answer": [
+            "Irgendwann",
+            "finden",
+            "wir",
+            "den",
+            "Dieb"
+          ],
+          "orders": [
+            [
+              "Wir",
+              "finden",
+              "den",
+              "Dieb",
+              "irgendwann"
+            ],
+            [
+              "Wir",
+              "finden",
+              "irgendwann",
+              "den",
+              "Dieb"
+            ],
+            [
+              "Den",
+              "Dieb",
+              "finden",
+              "wir",
+              "irgendwann"
+            ]
+          ],
+          "id": "irgendwo-muss-es-sein-r-irgendwann",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "irgendwo",
+            "portemonnaie"
+          ],
+          "explanation": "«irgendwo» = da qualche parte. L'infinito «sein» chiude la frase, dopo il verbo modale «muss».",
+          "prompt": "Il mio portafoglio dev'essere da qualche parte.",
+          "words": [
+            "sein",
+            "Mein",
+            "Portemonnaie",
+            "muss",
+            "irgendwo"
+          ],
+          "answer": [
+            "Mein",
+            "Portemonnaie",
+            "muss",
+            "irgendwo",
+            "sein"
+          ],
+          "orders": [
+            [
+              "Irgendwo",
+              "muss",
+              "mein",
+              "Portemonnaie",
+              "sein"
+            ]
+          ],
+          "id": "irgendwo-muss-es-sein-r-irgendwo",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "wert"
+          ],
+          "explanation": "«suchen nach» + dativo: «nach dem du suchst». Un valore è «hoch», non «groß»: «einen hohen Wert».",
+          "spoken": "Der Ring, nach dem du suchst, hat keinen hohen Wert.",
+          "options": [
+            "L'anello che hai trovato ha un grande valore.",
+            "L'anello che stai cercando è stato rubato.",
+            "L'anello che stai cercando non ha un grande valore.",
+            "L'anello che hai perso valeva moltissimo."
+          ],
+          "answer": 2,
+          "id": "irgendwo-muss-es-sein-h-wert",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "irgendwie",
+            "irgendetwas",
+            "niemand"
+          ],
+          "explanation": "«niemand» è l'unica negazione della frase: per questo dopo c'è «irgendetwas», non «nichts». L'italiano ne mette due: «nessuno ha visto niente».",
+          "spoken": "Irgendwie hat der Dieb die Tür geöffnet, aber niemand hat irgendetwas gesehen.",
+          "answers": [
+            "Irgendwie hat der Dieb die Tür geöffnet, aber niemand hat irgendetwas gesehen."
+          ],
+          "id": "irgendwo-muss-es-sein-d-irgendwie",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "etwas-neues-nichts-besonderes",
+      "title": "Qualcosa di nuovo, niente di speciale",
+      "canDo": "So dire che cerco qualcosa di economico o che non ho trovato niente di adatto.",
+      "topic": "public",
+      "grammar": "Dopo «etwas», «nichts», «viel» e «wenig» l'aggettivo diventa un nome neutro: prende la maiuscola e la desinenza «-es». «etwas Neues» (qualcosa di nuovo), «nichts Besonderes» (niente di speciale), «viel Gutes» (molte cose buone), «wenig Neues» (poco di nuovo). L'italiano dice «qualcosa di nuovo»; in tedesco non c'è nessun «von». Dopo «alles» la desinenza è «-e»: «alles Gute» (alla lettera: tutto il bene), «alles Nötige» (tutto il necessario). La regola vale anche per il comparativo: «etwas Billigeres» (qualcosa di più economico), «nichts Besseres». Dopo una preposizione con il dativo la desinenza diventa «-em»: «mit etwas Neuem». Due cose da ricordare. «nichts Besonderes» viene dall'aggettivo «besonder-» (speciale), che sta solo davanti a un nome: «ein besonderer Tag». La parola che impari qui, «besonders», è l'avverbio: «besonders teuer» (particolarmente caro). E «anderes» di regola resta minuscolo: «etwas anderes» (qualcos'altro).",
+      "grammarTag": "adjective-after-etwas",
+      "intro": {
+        "text": "«etwas», «nichts», «viel», «wenig» + aggettivo con la maiuscola e «-es»: «etwas Neues», «nichts Besonderes». Dopo «alles»: «-e», «alles Gute». Mai «von».",
+        "examples": [
+          {
+            "text": "Ich suche etwas Günstiges.",
+            "translation": "Cerco qualcosa di economico."
+          },
+          {
+            "text": "Im Geschäft gab es nichts Passendes.",
+            "translation": "Nel negozio non c'era niente di adatto."
+          },
+          {
+            "text": "Heute gibt es nichts Neues.",
+            "translation": "Oggi non c'è niente di nuovo."
+          },
+          {
+            "text": "Alles Gute zum Geburtstag!",
+            "translation": "Tanti auguri di buon compleanno!"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "besonders",
+          "term": "besonders",
+          "meaning": "particolarmente, soprattutto",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Dieses Geschäft ist besonders teuer.",
+              "translation": "Questo negozio è particolarmente caro."
+            },
+            {
+              "text": "Ich kaufe gern ein, besonders am Samstag.",
+              "translation": "Mi piace fare la spesa, soprattutto il sabato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "nuetzlich",
+          "term": "nützlich",
+          "meaning": "utile",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Das ist ein nützliches Geschenk.",
+              "translation": "È un regalo utile."
+            },
+            {
+              "text": "Auf dieser Seite finde ich viele nützliche Informationen.",
+              "translation": "In questa pagina trovo molte informazioni utili."
+            }
+          ],
+          "comparative": "nützlicher",
+          "superlative": "am nützlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "noetig",
+          "term": "nötig",
+          "meaning": "necessario",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ein Termin ist nicht nötig.",
+              "translation": "Non è necessario un appuntamento."
+            },
+            {
+              "text": "Hast du alles Nötige eingekauft?",
+              "translation": "Hai comprato tutto il necessario?"
+            }
+          ],
+          "comparative": "nötiger",
+          "superlative": "am nötigsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "normal",
+          "term": "normal",
+          "meaning": "normale",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Das ist der normale Preis.",
+              "translation": "Questo è il prezzo normale."
+            },
+            {
+              "text": "Es ist normal, dass der Strom im Winter mehr kostet.",
+              "translation": "È normale che d'inverno la corrente costi di più."
+            }
+          ],
+          "comparative": "normaler",
+          "superlative": "am normalsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "aehnlich",
+          "term": "ähnlich",
+          "meaning": "simile",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Die Qualität der zwei Marken ist ähnlich.",
+              "translation": "La qualità delle due marche è simile."
+            },
+            {
+              "text": "Ich suche ein ähnliches Kleid in Blau.",
+              "translation": "Cerco un vestito simile in blu."
+            }
+          ],
+          "comparative": "ähnlicher",
+          "superlative": "am ähnlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "passend",
+          "term": "passend",
+          "meaning": "adatto, giusto",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich finde keine passenden Schuhe.",
+              "translation": "Non trovo scarpe adatte."
+            },
+            {
+              "text": "Nirgends fand ich etwas Passendes.",
+              "translation": "Da nessuna parte trovai qualcosa di adatto."
+            }
+          ],
+          "comparative": "passender",
+          "superlative": "am passendsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ueblich",
+          "term": "üblich",
+          "meaning": "usuale, consueto",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Wir treffen uns zur üblichen Zeit.",
+              "translation": "Ci vediamo alla solita ora."
+            },
+            {
+              "text": "Es ist üblich, im Restaurant Trinkgeld zu geben.",
+              "translation": "È consuetudine dare la mancia al ristorante."
+            }
+          ],
+          "comparative": "üblicher",
+          "superlative": "am üblichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "selten",
+          "term": "selten",
+          "meaning": "raro; raramente",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich kaufe selten neue Kleidung.",
+              "translation": "Compro raramente vestiti nuovi."
+            },
+            {
+              "text": "Das ist eine seltene Marke.",
+              "translation": "È una marca rara."
+            }
+          ],
+          "comparative": "seltener",
+          "superlative": "am seltensten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "haeufig",
+          "term": "häufig",
+          "meaning": "frequente; spesso",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich bestelle häufig im Internet.",
+              "translation": "Ordino spesso su internet."
+            },
+            {
+              "text": "Das ist ein häufiger Fehler.",
+              "translation": "È un errore frequente."
+            }
+          ],
+          "comparative": "häufiger",
+          "superlative": "am häufigsten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "luxus",
+          "term": "Luxus",
+          "meaning": "lusso",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ein Urlaub am Meer ist für uns ein Luxus.",
+              "translation": "Una vacanza al mare per noi è un lusso."
+            },
+            {
+              "text": "Auf diesen Luxus kann ich verzichten.",
+              "translation": "A questo lusso posso rinunciare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bedarf",
+          "term": "Bedarf",
+          "meaning": "fabbisogno, bisogno, domanda",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Bedarf an günstigen Wohnungen ist groß.",
+              "translation": "Il bisogno di appartamenti economici è grande."
+            },
+            {
+              "text": "Bei Bedarf rufen Sie uns bitte an.",
+              "translation": "In caso di bisogno ci chiami, per favore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "konsum",
+          "term": "Konsum",
+          "meaning": "consumo, consumi",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Konsum von Fleisch sinkt.",
+              "translation": "Il consumo di carne cala."
+            },
+            {
+              "text": "Viele Menschen denken über ihren Konsum nach.",
+              "translation": "Molte persone riflettono sui propri consumi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "wenig",
+          "term": "wenig",
+          "meaning": "poco",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Am Ende des Monats habe ich wenig Geld.",
+              "translation": "Alla fine del mese ho pochi soldi."
+            },
+            {
+              "text": "Im Geschäft waren heute wenige Kunden.",
+              "translation": "Oggi in negozio c'erano pochi clienti."
+            }
+          ],
+          "comparative": "weniger",
+          "superlative": "am wenigsten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sonderangebot",
+          "term": "Sonderangebot",
+          "meaning": "offerta speciale",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Sonderangebote",
+          "examples": [
+            {
+              "text": "Der Supermarkt hat heute viele Sonderangebote.",
+              "translation": "Oggi il supermercato ha molte offerte speciali."
+            },
+            {
+              "text": "Ich habe die Jacke im Sonderangebot gekauft.",
+              "translation": "Ho comprato la giacca in offerta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verzichten",
+          "term": "verzichten",
+          "meaning": "rinunciare (auf + accusativo: a)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verzichtet",
+          "preterite": "verzichtete",
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Ich verzichte auf den Nachtisch.",
+              "translation": "Rinuncio al dolce."
+            },
+            {
+              "text": "Sie verzichtete auf ein neues Handy.",
+              "translation": "Rinunciò a un cellulare nuovo."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "wenig",
+            "neu"
+          ],
+          "explanation": "Dopo «wenig» l'aggettivo prende la maiuscola e «-es»: «wenig Neues». L'italiano «di» non si traduce: niente «von».",
+          "prompt": "In questo negozio c'è poco di nuovo.",
+          "optionsIn": "learned",
+          "options": [
+            "In diesem Geschäft gibt es wenig Neues.",
+            "In diesem Geschäft gibt es wenig von Neuem.",
+            "In diesem Geschäft gibt es wenig neu.",
+            "In diesem Geschäft gibt es wenig Neue."
+          ],
+          "answer": 0,
+          "id": "etwas-neues-nichts-besonderes-c-wenig",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "geschaeft"
+          ],
+          "explanation": "«nichts Besonderes» si forma dall'aggettivo «besonder-» + «-es». «besonders», senza la seconda «e», è l'avverbio: «besonders teuer».",
+          "prompt": "Nel negozio non c'era niente di speciale.",
+          "optionsIn": "learned",
+          "options": [
+            "Im Geschäft gab es nichts besonders.",
+            "Im Geschäft gab es nichts von Besonderem.",
+            "Im Geschäft gab es nichts Besonderes.",
+            "Im Geschäft gab es nichts Besonders."
+          ],
+          "answer": 2,
+          "id": "etwas-neues-nichts-besonderes-c-besonderes",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "billig",
+            "irgendetwas"
+          ],
+          "explanation": "Il comparativo si forma con «-er», mai con «mehr»: «billiger». Dopo «etwas» o «irgendetwas» prende la maiuscola e «-es»: «Billigeres».",
+          "prompt": "Avete qualcosa di più economico?",
+          "optionsIn": "learned",
+          "options": [
+            "Haben Sie irgendetwas Billigeres?",
+            "Haben Sie irgendetwas mehr Billiges?",
+            "Haben Sie irgendetwas von Billigerem?",
+            "Haben Sie irgendetwas Billiger?"
+          ],
+          "answer": 0,
+          "id": "etwas-neues-nichts-besonderes-c-billigeres",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "noetig"
+          ],
+          "explanation": "Dopo «alles» la desinenza è «-e», non «-es»: «alles Nötige», come «alles Gute».",
+          "prompt": "Hast du alles ___ für die Reise eingekauft? (nötig)",
+          "answers": [
+            "Nötige"
+          ],
+          "full": "Hast du alles Nötige für die Reise eingekauft?",
+          "id": "etwas-neues-nichts-besonderes-f-noetige",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Nötiges",
+            "Nötigen"
+          ],
+          "distinct": [
+            "nötige"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "passend"
+          ],
+          "explanation": "Dopo «nichts» l'aggettivo diventa un nome neutro: maiuscola e «-es», «nichts Passendes».",
+          "prompt": "Ich habe lange gesucht, aber nichts ___ gefunden. (passend)",
+          "answers": [
+            "Passendes"
+          ],
+          "full": "Ich habe lange gesucht, aber nichts Passendes gefunden.",
+          "id": "etwas-neues-nichts-besonderes-f-passendes",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Passende",
+            "Passenden",
+            "Passender"
+          ],
+          "distinct": [
+            "passendes"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "konsum"
+          ],
+          "explanation": "«nachdenken über» + accusativo: «über meinen Konsum». «der Konsum» non ha plurale: in italiano spesso «i consumi».",
+          "prompt": "Rifletto spesso sui miei consumi.",
+          "answers": [
+            "Ich denke oft über meinen Konsum nach.",
+            "Über meinen Konsum denke ich oft nach.",
+            "Ich denke über meinen Konsum oft nach.",
+            "Ich denke häufig über meinen Konsum nach.",
+            "Über meinen Konsum denke ich häufig nach.",
+            "Ich denke über meinen Konsum häufig nach.",
+            "Oft denke ich über meinen Konsum nach.",
+            "Häufig denke ich über meinen Konsum nach."
+          ],
+          "full": "Ich denke oft über meinen Konsum nach.",
+          "id": "etwas-neues-nichts-besonderes-t-konsum",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "selten",
+            "teuer"
+          ],
+          "explanation": "«etwas Teures»: «teuer» perde la «e» davanti alla desinenza, come in «ein teures Auto». «selten» è anche avverbio: raramente.",
+          "prompt": "Compro raramente qualcosa di caro.",
+          "answers": [
+            "Ich kaufe selten etwas Teures.",
+            "Selten kaufe ich etwas Teures.",
+            "Etwas Teures kaufe ich selten."
+          ],
+          "full": "Ich kaufe selten etwas Teures.",
+          "id": "etwas-neues-nichts-besonderes-t-teures",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verzichten",
+            "luxus"
+          ],
+          "explanation": "«verzichten auf» + accusativo. «per» + infinito con uno scopo è «um ... zu»: «um zu sparen».",
+          "prompt": "Per risparmiare rinuncio al lusso.",
+          "answers": [
+            "Um zu sparen, verzichte ich auf Luxus.",
+            "Ich verzichte auf Luxus, um zu sparen.",
+            "Um zu sparen, verzichte ich auf den Luxus.",
+            "Ich verzichte auf den Luxus, um zu sparen."
+          ],
+          "full": "Um zu sparen, verzichte ich auf Luxus.",
+          "id": "etwas-neues-nichts-besonderes-t-luxus",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "haeufig",
+            "nuetzlich"
+          ],
+          "explanation": "«etwas Nützliches»: maiuscola e «-es». «häufig» = spesso, come «oft». Con il luogo al primo posto il soggetto va dopo il verbo.",
+          "prompt": "In questo negozio compro spesso qualcosa di utile.",
+          "words": [
+            "kaufe",
+            "diesem",
+            "In",
+            "etwas",
+            "ich",
+            "häufig",
+            "Geschäft",
+            "Nützliches"
+          ],
+          "answer": [
+            "In",
+            "diesem",
+            "Geschäft",
+            "kaufe",
+            "ich",
+            "häufig",
+            "etwas",
+            "Nützliches"
+          ],
+          "orders": [
+            [
+              "Ich",
+              "kaufe",
+              "in",
+              "diesem",
+              "Geschäft",
+              "häufig",
+              "etwas",
+              "Nützliches"
+            ],
+            [
+              "Ich",
+              "kaufe",
+              "häufig",
+              "in",
+              "diesem",
+              "Geschäft",
+              "etwas",
+              "Nützliches"
+            ],
+            [
+              "Häufig",
+              "kaufe",
+              "ich",
+              "in",
+              "diesem",
+              "Geschäft",
+              "etwas",
+              "Nützliches"
+            ],
+            [
+              "Etwas",
+              "Nützliches",
+              "kaufe",
+              "ich",
+              "häufig",
+              "in",
+              "diesem",
+              "Geschäft"
+            ],
+            [
+              "Etwas",
+              "Nützliches",
+              "kaufe",
+              "ich",
+              "in",
+              "diesem",
+              "Geschäft",
+              "häufig"
+            ]
+          ],
+          "id": "etwas-neues-nichts-besonderes-r-nuetzliches",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "sonderangebot",
+            "normal",
+            "guenstig"
+          ],
+          "explanation": "Comparativo + «als»: «günstiger als». Dopo «als» c'è lo stesso caso del primo termine, il nominativo: «der normale Preis».",
+          "prompt": "L'offerta speciale è più conveniente del prezzo normale.",
+          "words": [
+            "Das",
+            "ist",
+            "günstiger",
+            "Preis",
+            "normale",
+            "der",
+            "als",
+            "Sonderangebot"
+          ],
+          "answer": [
+            "Das",
+            "Sonderangebot",
+            "ist",
+            "günstiger",
+            "als",
+            "der",
+            "normale",
+            "Preis"
+          ],
+          "orders": [
+            [
+              "Günstiger",
+              "als",
+              "der",
+              "normale",
+              "Preis",
+              "ist",
+              "das",
+              "Sonderangebot"
+            ]
+          ],
+          "id": "etwas-neues-nichts-besonderes-r-sonderangebot",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "bedarf",
+            "besonders",
+            "gebraucht"
+          ],
+          "explanation": "«der Bedarf an» + dativo: «an gebrauchten Möbeln». «besonders» davanti a un aggettivo = particolarmente.",
+          "spoken": "Der Bedarf an gebrauchten Möbeln ist groß, weil neue Möbel besonders teuer sind.",
+          "options": [
+            "La domanda di mobili nuovi è grande, perché quelli usati sono particolarmente cari.",
+            "I mobili usati sono particolarmente cari, perché la domanda è grande.",
+            "La domanda di mobili usati è piccola, anche se i mobili nuovi sono particolarmente cari.",
+            "La domanda di mobili usati è grande, perché i mobili nuovi sono particolarmente cari."
+          ],
+          "answer": 3,
+          "id": "etwas-neues-nichts-besonderes-h-bedarf",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "match",
+          "items": [
+            "selten",
+            "haeufig",
+            "ueblich",
+            "aehnlich",
+            "nuetzlich",
+            "noetig"
+          ],
+          "explanation": "Sei aggettivi per descrivere quello che compri e quanto spesso lo compri. «selten» e «häufig» sono anche avverbi.",
+          "pairs": [
+            {
+              "left": "selten",
+              "right": "raro"
+            },
+            {
+              "left": "häufig",
+              "right": "frequente"
+            },
+            {
+              "left": "üblich",
+              "right": "usuale"
+            },
+            {
+              "left": "ähnlich",
+              "right": "simile"
+            },
+            {
+              "left": "nützlich",
+              "right": "utile"
+            },
+            {
+              "left": "nötig",
+              "right": "necessario"
+            }
+          ],
+          "id": "etwas-neues-nichts-besonderes-m-wie",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "ueblich",
+            "aehnlich"
+          ],
+          "explanation": "In «üblich» la «ü» è lunga, e la «b» davanti a «l» suona quasi come «p». In «ähnlich» la «ä» è lunga e aperta. In tutte e due le parole «-lich» finisce con il «ch» dolce di «ich».",
+          "phrase": "Es ist üblich, ähnliche Produkte zu vergleichen.",
+          "meaning": "È normale confrontare prodotti simili.",
+          "id": "etwas-neues-nichts-besonderes-p-ueblich",
+          "skill": "speaking",
+          "activity": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "alles-was-ich-brauche",
+      "title": "Tutto quello che mi serve",
+      "canDo": "So dire tutto quello che penso di un acquisto e fare un reclamo semplice.",
+      "topic": "public",
+      "grammar": "Dopo «alles», «etwas», «nichts» e dopo il pronome «das» la frase relativa comincia con «was»: «alles, was ich brauche» (tutto quello che mi serve), «nichts, was mir gefällt», «etwas, was ich nicht verstehe», «das, was Sie bestellt haben» (quello che ha ordinato). Lo stesso succede dopo un superlativo usato come nome, «das Beste, was ich tun kann», e quando la relativa si riferisce a tutta la frase: «Das Paket kam zu spät, was mich sehr geärgert hat» (cosa che mi ha fatto arrabbiare). Per i luoghi puoi usare «wo» al posto di preposizione + pronome: «das Geschäft, wo ich einkaufe» = «in dem ich einkaufe». Dopo «dort», «überall» e i nomi di città si usa «wo»: «dort, wo ich wohne», «in Berlin, wo ich arbeite». Se il verbo ha una preposizione fissa, dopo «alles», «etwas», «nichts» si usa «wo(r)-» + preposizione: «etwas, worüber ich mich ärgere», «nichts, wofür ich Geld ausgebe». Due errori tipici: «alles, das» e «alles, dass». «dass» è la congiunzione («Ich weiß, dass ...») e non si riferisce mai a una parola. Dopo «etwas» si trova anche «das» («etwas, das»): è corretto, ma con «was» non sbagli.",
+      "grammarTag": "relative-was-wo",
+      "intro": {
+        "text": "«alles, was», «nichts, was», «etwas, was», «das Beste, was»; per i luoghi «wo»: «dort, wo ich wohne». Non «alles, das» né «alles, dass».",
+        "examples": [
+          {
+            "text": "Das ist alles, was ich brauche.",
+            "translation": "Questo è tutto quello che mi serve."
+          },
+          {
+            "text": "Im Paket war nichts, was ich bestellt hatte.",
+            "translation": "Nel pacco non c'era niente di quello che avevo ordinato."
+          },
+          {
+            "text": "Dort, wo ich wohne, gibt es kein Kaufhaus.",
+            "translation": "Là dove abito non c'è nessun grande magazzino."
+          },
+          {
+            "text": "Das ist das Beste, was Sie tun können.",
+            "translation": "È la cosa migliore che Lei possa fare."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "dort",
+          "term": "dort",
+          "meaning": "là, lì",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Dort ist die Kasse.",
+              "translation": "Là c'è la cassa."
+            },
+            {
+              "text": "Ich kaufe dort, wo es am günstigsten ist.",
+              "translation": "Compro là dove costa meno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "reklamation",
+          "term": "Reklamation",
+          "meaning": "reclamo",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Reklamationen",
+          "examples": [
+            {
+              "text": "Für Reklamationen brauchen Sie die Rechnung.",
+              "translation": "Per i reclami Le serve la fattura."
+            },
+            {
+              "text": "Auf meine Reklamation hat niemand geantwortet.",
+              "translation": "Al mio reclamo non ha risposto nessuno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mangel",
+          "term": "Mangel",
+          "meaning": "difetto; mancanza",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Mängel",
+          "examples": [
+            {
+              "text": "Das Gerät hat einen Mangel.",
+              "translation": "L'apparecchio ha un difetto."
+            },
+            {
+              "text": "Ich habe dem Händler alle Mängel gezeigt.",
+              "translation": "Ho mostrato al rivenditore tutti i difetti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umtausch",
+          "term": "Umtausch",
+          "meaning": "cambio (di un acquisto)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ein Umtausch ist nur mit der Rechnung möglich.",
+              "translation": "Il cambio è possibile solo con la fattura."
+            },
+            {
+              "text": "Der Umtausch der Schuhe war kein Problem.",
+              "translation": "Il cambio delle scarpe non fu un problema."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rueckgabe",
+          "term": "Rückgabe",
+          "meaning": "restituzione, reso",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Rückgabe der Ware ist kostenlos.",
+              "translation": "La restituzione della merce è gratuita."
+            },
+            {
+              "text": "Für die Rückgabe haben Sie vierzehn Tage Zeit.",
+              "translation": "Per la restituzione ha quattordici giorni di tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ersatz",
+          "term": "Ersatz",
+          "meaning": "sostituzione; ricambio, sostituto",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Wir schicken Ihnen sofort Ersatz.",
+              "translation": "Le mandiamo subito un ricambio."
+            },
+            {
+              "text": "Können Sie mir sagen, wann der Ersatz kommt?",
+              "translation": "Mi sa dire quando arriva il ricambio?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ersetzen",
+          "term": "ersetzen",
+          "meaning": "sostituire; risarcire",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "ersetzt",
+          "preterite": "ersetzte",
+          "examples": [
+            {
+              "text": "Der Händler ersetzt das kaputte Gerät.",
+              "translation": "Il rivenditore sostituisce l'apparecchio rotto."
+            },
+            {
+              "text": "Die Firma ersetzte mir den Schaden.",
+              "translation": "L'azienda mi risarcì il danno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "reklamieren",
+          "term": "reklamieren",
+          "meaning": "fare reclamo (per), reclamare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "reklamiert",
+          "preterite": "reklamierte",
+          "examples": [
+            {
+              "text": "Ich habe die Jacke sofort reklamiert.",
+              "translation": "Ho fatto subito reclamo per la giacca."
+            },
+            {
+              "text": "Der Kunde reklamierte, weil ein Teil fehlte.",
+              "translation": "Il cliente fece reclamo perché mancava un pezzo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erstatten",
+          "term": "erstatten",
+          "meaning": "rimborsare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erstattet",
+          "preterite": "erstattete",
+          "examples": [
+            {
+              "text": "Wir erstatten Ihnen den Preis.",
+              "translation": "Le rimborsiamo il prezzo."
+            },
+            {
+              "text": "Der Onlineshop erstattete mir das Geld nach einer Woche.",
+              "translation": "Il negozio online mi rimborsò i soldi dopo una settimana."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "beschaedigt",
+          "term": "beschädigt",
+          "meaning": "danneggiato",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Das Paket kam beschädigt an.",
+              "translation": "Il pacco arrivò danneggiato."
+            },
+            {
+              "text": "Die beschädigte Ware schicke ich zurück.",
+              "translation": "La merce danneggiata la rispedisco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "defekt",
+          "term": "defekt",
+          "meaning": "difettoso, guasto",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Fernseher ist defekt.",
+              "translation": "Il televisore è guasto."
+            },
+            {
+              "text": "Defekte Geräte können Sie umtauschen.",
+              "translation": "Gli apparecchi difettosi li può cambiare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gegenteil",
+          "term": "Gegenteil",
+          "meaning": "contrario",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Gegenteile",
+          "examples": [
+            {
+              "text": "«Billig» ist das Gegenteil von «teuer».",
+              "translation": "«Billig» è il contrario di «teuer»."
+            },
+            {
+              "text": "Ich bin nicht böse, im Gegenteil!",
+              "translation": "Non sono arrabbiato, al contrario!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zustand",
+          "term": "Zustand",
+          "meaning": "stato, condizione",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Zustände",
+          "examples": [
+            {
+              "text": "Das gebrauchte Fahrrad ist in einem guten Zustand.",
+              "translation": "La bicicletta usata è in buono stato."
+            },
+            {
+              "text": "Der Zustand der Ware war sehr schlecht.",
+              "translation": "Lo stato della merce era pessimo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lieferzeit",
+          "term": "Lieferzeit",
+          "meaning": "tempo di consegna",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Lieferzeiten",
+          "examples": [
+            {
+              "text": "Die Lieferzeit ist sehr lang.",
+              "translation": "Il tempo di consegna è molto lungo."
+            },
+            {
+              "text": "Wegen der langen Lieferzeit bestelle ich dort nicht mehr.",
+              "translation": "Per via dei lunghi tempi di consegna lì non ordino più."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ruecksendung",
+          "term": "Rücksendung",
+          "meaning": "rispedizione, reso",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Rücksendungen",
+          "examples": [
+            {
+              "text": "Die Rücksendung ist für Kunden kostenlos.",
+              "translation": "Il reso è gratuito per i clienti."
+            },
+            {
+              "text": "Für die Rücksendung brauchen Sie den Karton.",
+              "translation": "Per il reso Le serve la scatola."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "alles"
+          ],
+          "explanation": "Dopo «alles» il pronome relativo è «was». «dass» è la congiunzione, e non si riferisce mai a una parola. Il verbo va in fondo: «weiß».",
+          "prompt": "Questo è tutto quello che so.",
+          "optionsIn": "learned",
+          "options": [
+            "Das ist alles, das ich weiß.",
+            "Das ist alles, was ich weiß.",
+            "Das ist alles, dass ich weiß.",
+            "Das ist alles, was weiß ich."
+          ],
+          "answer": 1,
+          "id": "alles-was-ich-brauche-c-alles",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "umtausch"
+          ],
+          "explanation": "Dopo un superlativo usato come nome («das Beste») la relativa comincia con «was». Il verbo coniugato «konnte» sta in fondo, dopo l'infinito.",
+          "prompt": "Il cambio era la cosa migliore che potessi fare.",
+          "optionsIn": "learned",
+          "options": [
+            "Der Umtausch war das Beste, dass ich tun konnte.",
+            "Der Umtausch war das Beste, was ich tun konnte.",
+            "Der Umtausch war das Beste, was ich konnte tun.",
+            "Der Umtausch war das Beste, wo ich tun konnte."
+          ],
+          "answer": 1,
+          "id": "alles-was-ich-brauche-c-beste",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "dort",
+            "rueckgabe"
+          ],
+          "explanation": "Dopo «dort» la relativa di luogo comincia con «wo»: «dort, wo ...». «in dem» ha bisogno di un nome a cui riferirsi.",
+          "prompt": "Ordino solo là dove la restituzione è gratuita.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich bestelle nur dort, was die Rückgabe kostenlos ist.",
+            "Ich bestelle nur dort, wo die Rückgabe ist kostenlos.",
+            "Ich bestelle nur dort, in dem die Rückgabe kostenlos ist.",
+            "Ich bestelle nur dort, wo die Rückgabe kostenlos ist."
+          ],
+          "answer": 3,
+          "id": "alles-was-ich-brauche-c-dort",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "beschaedigt",
+            "defekt"
+          ],
+          "explanation": "Dopo «nichts» il pronome relativo è «was»: «nichts, was ...». Qui «was» è il soggetto della relativa.",
+          "prompt": "Im Karton war nichts, ___ beschädigt oder defekt war. (che)",
+          "answers": [
+            "was"
+          ],
+          "full": "Im Karton war nichts, was beschädigt oder defekt war.",
+          "id": "alles-was-ich-brauche-f-was",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "dass",
+            "wo",
+            "wer"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "lieferzeit"
+          ],
+          "explanation": "«sich ärgern über»: dopo «etwas» la preposizione si unisce a «wo-», con una «r» davanti a vocale: «worüber». Si trova anche «über das».",
+          "prompt": "Die lange Lieferzeit ist etwas, ___ ich mich sehr ärgere. (di cui: sich ärgern über)",
+          "answers": [
+            "worüber",
+            "über das"
+          ],
+          "full": "Die lange Lieferzeit ist etwas, worüber ich mich sehr ärgere.",
+          "id": "alles-was-ich-brauche-f-worueber",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wofür",
+            "worauf",
+            "womit"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ersetzen",
+            "defekt"
+          ],
+          "explanation": "«ersetzen» è regolare: «ersetzte», «hat ersetzt». «ersetzen durch» + accusativo = sostituire con.",
+          "prompt": "Der Händler ___ mir das defekte Gerät sofort durch ein neues. (ersetzen, preterito)",
+          "answers": [
+            "ersetzte"
+          ],
+          "full": "Der Händler ersetzte mir das defekte Gerät sofort durch ein neues.",
+          "id": "alles-was-ich-brauche-f-ersetzte",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ersetzt",
+            "ersetze",
+            "ersetzten"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "alles"
+          ],
+          "explanation": "«tutto quello che» = «alles, was», con la virgola. Il verbo della relativa va in fondo: «brauche».",
+          "prompt": "Ho tutto quello che mi serve.",
+          "answers": [
+            "Ich habe alles, was ich brauche."
+          ],
+          "full": "Ich habe alles, was ich brauche.",
+          "id": "alles-was-ich-brauche-t-alles",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "reklamieren",
+            "reklamation",
+            "defekt"
+          ],
+          "explanation": "«reklamieren» = fare reclamo; il nome è «die Reklamation». «defekt» si dice degli apparecchi; nel parlato anche «kaputt».",
+          "prompt": "Vorrei fare un reclamo. L'apparecchio è guasto.",
+          "answers": [
+            "Ich möchte reklamieren. Das Gerät ist defekt.",
+            "Ich möchte reklamieren. Das Gerät ist kaputt.",
+            "Ich möchte eine Reklamation machen. Das Gerät ist defekt.",
+            "Ich möchte eine Reklamation machen. Das Gerät ist kaputt.",
+            "Ich würde gern reklamieren. Das Gerät ist defekt.",
+            "Ich würde gern reklamieren. Das Gerät ist kaputt.",
+            "Ich würde gern eine Reklamation machen. Das Gerät ist defekt.",
+            "Ich würde gern eine Reklamation machen. Das Gerät ist kaputt.",
+            "Ich würde gerne reklamieren. Das Gerät ist defekt.",
+            "Ich würde gerne reklamieren. Das Gerät ist kaputt.",
+            "Ich würde gerne eine Reklamation machen. Das Gerät ist defekt.",
+            "Ich würde gerne eine Reklamation machen. Das Gerät ist kaputt."
+          ],
+          "full": "Ich möchte reklamieren. Das Gerät ist defekt.",
+          "id": "alles-was-ich-brauche-t-reklamieren",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "erstatten",
+            "ersatz"
+          ],
+          "explanation": "«erstatten» = restituire i soldi a un cliente: la persona al dativo («mir»), la somma all'accusativo. «Ersatz» sta spesso senza articolo.",
+          "prompt": "Mi rimborsa i soldi o mi manda un ricambio?",
+          "answers": [
+            "Erstatten Sie mir das Geld oder schicken Sie mir Ersatz?",
+            "Erstatten Sie mir das Geld oder schicken Sie mir einen Ersatz?",
+            "Geben Sie mir das Geld zurück oder schicken Sie mir Ersatz?",
+            "Geben Sie mir das Geld zurück oder schicken Sie mir einen Ersatz?"
+          ],
+          "full": "Erstatten Sie mir das Geld oder schicken Sie mir Ersatz?",
+          "id": "alles-was-ich-brauche-t-erstatten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "alles",
+            "zurueckgeben",
+            "beschaedigt",
+            "kunde"
+          ],
+          "explanation": "«Der Kunde hat alles zurückgegeben, was beschädigt war.» La relativa con «was» può stare dopo il participio o subito dopo «alles».",
+          "prompt": "Il cliente ha restituito tutto quello che era danneggiato.",
+          "words": [
+            "war",
+            "hat",
+            "was",
+            "Kunde",
+            "beschädigt",
+            "zurückgegeben",
+            "Der",
+            "alles"
+          ],
+          "answer": [
+            "Der",
+            "Kunde",
+            "hat",
+            "alles",
+            "zurückgegeben",
+            "was",
+            "beschädigt",
+            "war"
+          ],
+          "orders": [
+            [
+              "Der",
+              "Kunde",
+              "hat",
+              "alles",
+              "was",
+              "beschädigt",
+              "war",
+              "zurückgegeben"
+            ],
+            [
+              "Alles",
+              "was",
+              "beschädigt",
+              "war",
+              "hat",
+              "der",
+              "Kunde",
+              "zurückgegeben"
+            ]
+          ],
+          "id": "alles-was-ich-brauche-r-zurueckgegeben",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gegenteil",
+            "rechnung"
+          ],
+          "explanation": "«Er sagt das Gegenteil von dem, was auf der Rechnung steht.» Dopo «von» il pronome «das» va al dativo, «dem», e la relativa comincia con «was».",
+          "prompt": "Dice il contrario di quello che c'è scritto sulla fattura.",
+          "words": [
+            "dem",
+            "das",
+            "der",
+            "Gegenteil",
+            "sagt",
+            "steht",
+            "von",
+            "auf",
+            "was",
+            "Er",
+            "Rechnung"
+          ],
+          "answer": [
+            "Er",
+            "sagt",
+            "das",
+            "Gegenteil",
+            "von",
+            "dem",
+            "was",
+            "auf",
+            "der",
+            "Rechnung",
+            "steht"
+          ],
+          "orders": [
+            [
+              "Das",
+              "Gegenteil",
+              "von",
+              "dem",
+              "was",
+              "auf",
+              "der",
+              "Rechnung",
+              "steht",
+              "sagt",
+              "er"
+            ]
+          ],
+          "id": "alles-was-ich-brauche-r-gegenteil",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "ruecksendung",
+            "zustand"
+          ],
+          "explanation": "«die Rücksendung» viene da «zurücksenden», rispedire: nel nome «zurück» diventa «Rück-», come in «die Rückgabe». «der Zustand» = lo stato in cui si trova una cosa.",
+          "spoken": "Die Rücksendung ist kostenlos, wenn Sie die Ware in einem guten Zustand zurückschicken.",
+          "options": [
+            "Il reso è gratuito se rispedisce la merce in buono stato.",
+            "Il reso costa dieci euro se la merce è in cattivo stato.",
+            "La consegna è gratuita se ordina merce in buono stato.",
+            "Il reso è gratuito solo se la merce è danneggiata."
+          ],
+          "answer": 0,
+          "id": "alles-was-ich-brauche-h-ruecksendung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "mangel"
+          ],
+          "explanation": "È «der Mangel». Al plurale prende l'Umlaut e nessuna desinenza: «die Mängel», come «der Apfel, die Äpfel» e «der Mantel, die Mäntel».",
+          "noun": "Mangel",
+          "answer": "masculine",
+          "id": "alles-was-ich-brauche-g-mangel",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "onlineshop",
+            "haendler",
+            "vertrauen",
+            "beschaedigt",
+            "erstatten",
+            "ruecksendung",
+            "ersatz",
+            "passend",
+            "aehnlich",
+            "zustand",
+            "auswaehlen",
+            "seite"
+          ],
+          "explanation": "Nel testo trovi le relative di questa unità: con preposizione («bei dem», «auf die»), al dativo («dem sie immer vertraut hatte»), con «was» («das, was», «alles, was»), e «etwas Passendes» con la maiuscola.",
+          "passage": "Marta bestellte eine Jacke in einem Onlineshop, bei dem sie schon oft eingekauft hatte. Nach einer Woche kam das Paket an, aber die Jacke war an einer Seite beschädigt. Noch am Abend schrieb Marta dem Händler, dem sie immer vertraut hatte. Sie schrieb: „Die Jacke, auf die ich eine Woche gewartet habe, ist leider beschädigt. Das ist nicht das, was ich bestellt habe. Bitte erstatten Sie mir das Geld.“ Am nächsten Tag kam die Antwort: „Es tut uns sehr leid. Alles, was Sie schreiben, stimmt. Die Rücksendung ist für Sie kostenlos. Wir erstatten Ihnen den Preis oder schicken Ihnen Ersatz. Vielleicht finden Sie auf unserer Seite etwas Passendes.“ Marta wählte eine ähnliche Jacke aus. Sie kam drei Tage später an, in einem guten Zustand.",
+          "questions": [
+            {
+              "prompt": "Perché Marta scrive al negozio?",
+              "options": [
+                "Perché il pacco non è mai arrivato.",
+                "Perché la giacca è arrivata danneggiata.",
+                "Perché la giacca costava più del previsto."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Che cosa propone il negozio nella sua risposta?",
+              "options": [
+                "Il rimborso del prezzo oppure una sostituzione.",
+                "Uno sconto sul prossimo acquisto.",
+                "Una riparazione gratuita della giacca."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Come finisce la storia?",
+              "options": [
+                "Marta riceve i soldi e non ordina più niente.",
+                "Marta tiene la giacca danneggiata e ottiene uno sconto.",
+                "Marta sceglie una giacca simile, che arriva in buono stato."
+              ],
+              "answer": 2
+            }
+          ],
+          "id": "alles-was-ich-brauche-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
