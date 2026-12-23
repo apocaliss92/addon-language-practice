@@ -1941,7 +1941,6 @@
     "in-die-stadt-stadt",
     "in-die-stadt-stadt-wo",
     "in-die-stadt-wohin",
-    "in-die-stadt-wohin-frage",
     "ins-kino-besuchen",
     "ins-kino-dict-film",
     "ins-kino-film-sehen",
@@ -1997,7 +1996,6 @@
     "mit-dem-bus-arbeit",
     "mit-dem-bus-bus",
     "mit-dem-bus-dict-zug",
-    "mit-dem-bus-fahrrad",
     "mit-dem-bus-fliegen",
     "mit-dem-bus-gender-fahrrad",
     "mit-dem-bus-hear-strassenbahn",
@@ -2026,7 +2024,6 @@
     "nach-dem-weg-fragen-dict-weg",
     "nach-dem-weg-fragen-geradeaus",
     "nach-dem-weg-fragen-hear-geradeaus",
-    "nach-dem-weg-fragen-kreuzung",
     "nach-dem-weg-fragen-kreuzung-order",
     "nach-dem-weg-fragen-naehe",
     "nach-dem-weg-fragen-nah",
@@ -2119,7 +2116,6 @@
     "welcher-bus-bruecke",
     "welcher-bus-dict-rathaus",
     "welcher-bus-gender-turm",
-    "welcher-bus-haltestelle",
     "welcher-bus-hear-touristen",
     "welcher-bus-linie",
     "welcher-bus-platz",
@@ -2264,6 +2260,23 @@
     "zwei-hunde-tr-child-balls",
     "zwei-hunde-tr-dogs"
   ],
-  "removed": [],
+  "removed": [
+    {
+      "id": "in-die-stadt-wohin-frage",
+      "reason": "dropped in the second read, never published"
+    },
+    {
+      "id": "mit-dem-bus-fahrrad",
+      "reason": "dropped in the second read, never published"
+    },
+    {
+      "id": "nach-dem-weg-fragen-kreuzung",
+      "reason": "dropped in the second read, never published"
+    },
+    {
+      "id": "welcher-bus-haltestelle",
+      "reason": "dropped in the second read, never published"
+    }
+  ],
   "renamed": []
 }

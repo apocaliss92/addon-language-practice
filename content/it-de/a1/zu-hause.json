@@ -4,6 +4,12 @@
   "level": "A1",
   "id": "zu-hause",
   "title": "A casa",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 25,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "meine-wohnung",
@@ -327,11 +333,12 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«das Bad» è il bagno e «dunkel» vuol dire buio. Il plurale di «Bad» è «Bäder».",
+          "explanation": "«das Bad» è il bagno e «dunkel» vuol dire buio. Il plurale di «Bad» è «Bäder». Si dice anche «das Badezimmer».",
           "type": "fill",
           "prompt": "Das ___ ist dunkel. (il bagno)",
           "answers": [
-            "Bad"
+            "Bad",
+            "Badezimmer"
           ],
           "full": "Das Bad ist dunkel."
         },
@@ -344,12 +351,14 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«aber» non conta come primo posto: dopo di lui viene il soggetto e poi il verbo. «hell» vuol dire luminoso, chiaro.",
+          "explanation": "«aber» non conta come primo posto: dopo di lui viene il soggetto e poi il verbo. «hell» vuol dire luminoso, chiaro. Di un affitto si dice spesso anche «hoch» (alto).",
           "type": "translate",
           "prompt": "L'appartamento è luminoso, ma l'affitto è caro.",
           "answers": [
             "Die Wohnung ist hell, aber die Miete ist teuer",
-            "Die Wohnung ist hell, die Miete ist aber teuer"
+            "Die Wohnung ist hell, die Miete ist aber teuer",
+            "Die Wohnung ist hell, aber die Miete ist hoch",
+            "Die Wohnung ist hell, die Miete ist aber hoch"
           ],
           "full": "Die Wohnung ist hell, aber die Miete ist teuer."
         },
@@ -368,7 +377,9 @@
           "prompt": "La cucina è luminosa, ma il bagno è buio.",
           "answers": [
             "Die Küche ist hell, aber das Bad ist dunkel",
-            "Die Küche ist hell, das Bad ist aber dunkel"
+            "Die Küche ist hell, das Bad ist aber dunkel",
+            "Die Küche ist hell, aber das Badezimmer ist dunkel",
+            "Die Küche ist hell, das Badezimmer ist aber dunkel"
           ],
           "full": "Die Küche ist hell, aber das Bad ist dunkel."
         },
@@ -417,7 +428,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«ein Wohnzimmer» c'è; «keinen Balkon» non c'è. «aber» vuol dire ma.",
+          "explanation": "Il soggiorno c'è («ein Wohnzimmer»), il balcone no («keinen Balkon»). «aber» vuol dire ma. Il plurale di «Balkon» è «Balkone» o «Balkons».",
           "type": "listening",
           "spoken": "Es gibt ein Wohnzimmer, aber keinen Balkon.",
           "options": [
@@ -436,7 +447,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«das Schlafzimmer» è neutro (ein), «die Küche» è femminile (eine). Anche «hat» si scrive con una sola «t».",
+          "explanation": "«das Schlafzimmer» è neutro (ein), «die Küche» è femminile (eine). I nomi hanno sempre la maiuscola.",
           "type": "dictation",
           "spoken": "Die Wohnung hat ein Schlafzimmer und eine Küche.",
           "answers": [
@@ -491,7 +502,7 @@
           "pos": "preposition",
           "id": "in",
           "term": "in",
-          "meaning": "in; (luogo) a, in",
+          "meaning": "in, dentro",
           "level": "A1",
           "contrast": [
             "wo? + dativo"
@@ -795,12 +806,11 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Il frigorifero è alto e sta in piedi: «steht». Va bene anche «ist», ma qui esercitiamo «stehen».",
+          "explanation": "Il frigorifero è alto e sta in piedi: «steht». Con «ist» diresti solo che è in cucina, non che sta in piedi.",
           "type": "fill",
           "prompt": "Der Kühlschrank ___ in der Küche. (sta in piedi)",
           "answers": [
-            "steht",
-            "ist"
+            "steht"
           ],
           "full": "Der Kühlschrank steht in der Küche."
         },
@@ -819,7 +829,8 @@
           "answers": [
             "Die Milch ist im Kühlschrank",
             "Die Milch steht im Kühlschrank",
-            "Die Milch ist in dem Kühlschrank"
+            "Die Milch ist in dem Kühlschrank",
+            "Die Milch steht in dem Kühlschrank"
           ],
           "full": "Die Milch ist im Kühlschrank."
         },
@@ -836,7 +847,17 @@
           "prompt": "Lo specchio è in bagno.",
           "answers": [
             "Der Spiegel ist im Bad",
-            "Der Spiegel ist in dem Bad"
+            "Der Spiegel ist in dem Bad",
+            "Der Spiegel hängt im Bad",
+            "Der Spiegel steht im Bad",
+            "Der Spiegel ist im Badezimmer",
+            "Der Spiegel hängt im Badezimmer",
+            "Der Spiegel steht im Badezimmer",
+            "Der Spiegel hängt in dem Bad",
+            "Der Spiegel steht in dem Bad",
+            "Der Spiegel ist in dem Badezimmer",
+            "Der Spiegel hängt in dem Badezimmer",
+            "Der Spiegel steht in dem Badezimmer"
           ],
           "full": "Der Spiegel ist im Bad."
         },
@@ -869,7 +890,7 @@
           "activity": "writing",
           "explanation": "«steht» è al secondo posto. «das Schlafzimmer» è neutro: «im». Puoi anche cominciare con il luogo: «Im Schlafzimmer steht der Schrank».",
           "type": "reorder",
-          "prompt": "L'armadio (in piedi) sta in camera da letto.",
+          "prompt": "L'armadio sta in camera da letto.",
           "words": [
             "steht",
             "Schlafzimmer",
@@ -901,11 +922,11 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«das Regal» è lo scaffale o la libreria. «im Regal» è «nello scaffale».",
+          "explanation": "«das Regal» è lo scaffale o la libreria. In tedesco i libri stanno «im Regal», alla lettera «nello scaffale»; in italiano diciamo «sullo scaffale».",
           "type": "listening",
           "spoken": "Das Buch ist im Regal.",
           "options": [
-            "Il libro è nello scaffale.",
+            "Il libro è sullo scaffale.",
             "Il libro è sul tavolo.",
             "Il libro è nell'armadio."
           ],
@@ -919,7 +940,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«im» è «in dem» ed è di una sola parola. «das Schlafzimmer» si scrive con la maiuscola.",
+          "explanation": "«im» è una parola sola: viene da «in dem». «das Schlafzimmer» si scrive con la maiuscola.",
           "type": "dictation",
           "spoken": "Der Schrank steht im Schlafzimmer.",
           "answers": [
@@ -1208,7 +1229,7 @@
           "activity": "cards",
           "explanation": "«der Tisch» è maschile e qui risponde a «Wo?»: dativo, «dem». «auf den» sarebbe l'accusativo.",
           "type": "choice",
-          "prompt": "Dove è la chiave? «Der Schlüssel liegt ___ Tisch.»",
+          "prompt": "Dov'è la chiave? «Der Schlüssel liegt ___ Tisch.»",
           "options": [
             "auf dem",
             "auf den",
@@ -1226,7 +1247,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«an» è contro una superficie verticale. «die Wand» è femminile: dativo «der», e «an der».",
+          "explanation": "«an» è contro una superficie verticale. «die Wand» è femminile: il dativo è «der», quindi «an der Wand».",
           "type": "choice",
           "prompt": "Il quadro tocca la parete. Quale forma completa «Das Bild hängt ___ Wand»?",
           "options": [
@@ -1300,7 +1321,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«neben» vuol dire accanto a, e dopo di lui il dativo: «dem Sofa».",
+          "explanation": "«neben» vuol dire accanto a, e qui (wo?) vuole il dativo: «dem Sofa».",
           "type": "fill",
           "prompt": "Der Schrank steht ___ dem Sofa. (accanto a)",
           "answers": [
@@ -1318,7 +1339,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«unter» è sotto e vuole il dativo. Il verbo può essere «ist», «sitzt» o «liegt», secondo come sta il gatto.",
+          "explanation": "«unter» è sotto e qui (wo?) vuole il dativo. Il verbo può essere «ist», «sitzt» o «liegt», secondo come sta il gatto.",
           "type": "translate",
           "prompt": "Il gatto è sotto il tavolo.",
           "answers": [
@@ -1342,8 +1363,7 @@
           "type": "translate",
           "prompt": "Il quadro è appeso alla parete.",
           "answers": [
-            "Das Bild hängt an der Wand",
-            "Das Bild ist an der Wand"
+            "Das Bild hängt an der Wand"
           ],
           "full": "Das Bild hängt an der Wand."
         },
@@ -1378,7 +1398,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«zwischen» vuole due cose, unite da «und», entrambe al dativo: «dem Sofa und dem Schrank». L'ordine delle due cose può cambiare.",
+          "explanation": "«zwischen» vuole due cose, unite da «und», qui (wo?) entrambe al dativo: «dem Sofa und dem Schrank». L'ordine delle due cose può cambiare.",
           "type": "reorder",
           "prompt": "Il gatto è seduto tra il divano e l'armadio.",
           "words": [
@@ -1414,6 +1434,28 @@
               "und",
               "dem",
               "Sofa"
+            ],
+            [
+              "Zwischen",
+              "dem",
+              "Sofa",
+              "und",
+              "dem",
+              "Schrank",
+              "sitzt",
+              "die",
+              "Katze"
+            ],
+            [
+              "Zwischen",
+              "dem",
+              "Schrank",
+              "und",
+              "dem",
+              "Sofa",
+              "sitzt",
+              "die",
+              "Katze"
             ]
           ]
         },
@@ -1505,7 +1547,7 @@
       "grammar": "Parole composte: l'articolo è quello dell'ultima parola",
       "grammarTag": "compound-nouns",
       "intro": {
-        "text": "In tedesco due nomi si uniscono in una sola parola: Schreib + Tisch = Schreibtisch. L'ultima parola dice che cosa è e dà il genere: der Tisch → der Schreibtisch, die Tür → die Haustür, das Zimmer → das Badezimmer. La prima parola dice di che tipo è (la scrivania, la porta di casa). A volte tra le due parole c'è una -s: der Wohnungsschlüssel. Di solito l'accento cade sulla prima parte: SCHREIBtisch, KAFfeemaschine. Per il genere non guardare la prima parola, e nemmeno l'italiano.",
+        "text": "In tedesco due parole si uniscono spesso in una sola: Tisch + Lampe = Tischlampe. La prima può anche venire da un verbo: schreiben + Tisch = Schreibtisch. L'ultima parola dice che cosa è e dà il genere: der Tisch → der Schreibtisch, die Tür → die Haustür, das Zimmer → das Badezimmer. La prima parola dice di che tipo è (la scrivania, la porta di casa). A volte tra le due parole c'è una -s: der Wohnungsschlüssel. Di solito l'accento cade sulla prima parte: SCHREIBtisch, KAFfeemaschine. Per il genere non guardare la prima parola, e nemmeno l'italiano.",
         "examples": [
           {
             "text": "Der Schreibtisch steht im Kinderzimmer.",
@@ -1756,7 +1798,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«das Kinderzimmer» è neutro, come «das Zimmer»: «im Kinderzimmer». «das Kind» + «das Zimmer».",
+          "explanation": "«das Kinderzimmer» è neutro, come «das Zimmer»: «im Kinderzimmer». «Kinder» (bambini) + «Zimmer» (stanza).",
           "type": "fill",
           "prompt": "Mein Sohn ist im ___. (nella camera dei bambini)",
           "answers": [
@@ -1789,7 +1831,7 @@
           "activity": "writing",
           "explanation": "«das Regal» è neutro, quindi «das Bücherregal» e «im Bücherregal». «Bücher» è il plurale di «Buch».",
           "type": "fill",
-          "prompt": "Im ___ stehen viele Bücher. (libreria)",
+          "prompt": "Im ___ stehen viele Bücher. (libri + scaffale, in una parola)",
           "answers": [
             "Bücherregal"
           ],
@@ -1803,12 +1845,14 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«Wohnung» + «s» + «Schlüssel»: la -s tiene unite le due parole. Il genere è quello di «der Schlüssel»: maschile.",
+          "explanation": "«Wohnung» + «s» + «Schlüssel»: la -s tiene unite le due parole. Il genere è quello di «der Schlüssel»: maschile. Va bene anche «der Hausschlüssel».",
           "type": "translate",
           "prompt": "La chiave di casa è sulla scrivania.",
           "answers": [
             "Der Wohnungsschlüssel liegt auf dem Schreibtisch",
-            "Der Wohnungsschlüssel ist auf dem Schreibtisch"
+            "Der Wohnungsschlüssel ist auf dem Schreibtisch",
+            "Der Hausschlüssel liegt auf dem Schreibtisch",
+            "Der Hausschlüssel ist auf dem Schreibtisch"
           ],
           "full": "Der Wohnungsschlüssel liegt auf dem Schreibtisch."
         },
@@ -1844,7 +1888,14 @@
             "Das Kochbuch ist im Bücherregal",
             "Das Kochbuch liegt im Bücherregal",
             "Das Kochbuch steht im Regal",
-            "Das Kochbuch ist im Regal"
+            "Das Kochbuch ist im Regal",
+            "Das Kochbuch liegt im Regal",
+            "Das Kochbuch steht in dem Bücherregal",
+            "Das Kochbuch ist in dem Bücherregal",
+            "Das Kochbuch liegt in dem Bücherregal",
+            "Das Kochbuch steht in dem Regal",
+            "Das Kochbuch ist in dem Regal",
+            "Das Kochbuch liegt in dem Regal"
           ],
           "full": "Das Kochbuch steht im Bücherregal."
         },
@@ -2196,7 +2247,7 @@
           "activity": "writing",
           "explanation": "«wir» all'accusativo fa «uns». «besuchen» vuol dire andare a trovare qualcuno.",
           "type": "fill",
-          "prompt": "Paul besucht ___ am Sonntag. (noi)",
+          "prompt": "Paul besucht ___ am Sonntag. (ci)",
           "answers": [
             "uns"
           ],
@@ -2244,11 +2295,12 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«euch» è l'accusativo di «ihr». «nett» vuol dire gentile, simpatico, e non prende desinenza.",
+          "explanation": "«euch» è l'accusativo di «ihr». «nett» vuol dire gentile, simpatico, e qui non prende desinenza. Si dice anche «sympathisch».",
           "type": "translate",
-          "prompt": "Vi trovo molto simpatici.",
+          "prompt": "(a due amici) Vi trovo molto simpatici.",
           "answers": [
-            "Ich finde euch sehr nett"
+            "Ich finde euch sehr nett",
+            "Ich finde euch sehr sympathisch"
           ],
           "full": "Ich finde euch sehr nett."
         },
