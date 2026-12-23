@@ -136,9 +136,9 @@ describe('the it-de spine in the repository', () => {
   const tree = readTree(new URL('../../../content', import.meta.url).pathname)
   const raw: unknown = JSON.parse(readFileSync(new URL('../../../content/it-de/grammar.json', import.meta.url), 'utf8'))
 
-  it('has the 59 points of the A1 syllabus and then the 10 of A2 batch 1, the 9 of batch 2 and the 10 of batch 3 and the 10 of batch 4 and the 10 of batch 5, each once, each after what it depends on', () => {
+  it('has the 59 points of the A1 syllabus and then the 10 of A2 batch 1, the 9 of batch 2 and the 10 of batch 3 and the 10 of batch 4 and the 10 of batch 5 and the 9 of batch 6, each once, each after what it depends on', () => {
     const spine = GrammarSpineSchema.parse(raw)
-    expect(spine.points).toHaveLength(108)
+    expect(spine.points).toHaveLength(117)
     expect(spine.points.slice(59).map((p) => p.tag)).toEqual([
       'perfect-strong-participles', 'perfect-separable', 'perfect-without-ge', 'perfect-haben-or-sein', 'perfect-questions-negation',
       'subordinate-weil', 'subordinate-dass', 'subordinate-verb-cluster', 'subordinate-wenn', 'subordinate-first',
@@ -150,6 +150,8 @@ describe('the it-de spine in the repository', () => {
       'reflexive-accusative', 'reflexive-word-order', 'reflexive-dative', 'konjunktiv-sollte', 'connector-deshalb',
       'verb-preposition-accusative', 'verb-preposition-dative', 'da-compounds', 'wo-compounds', 'weak-nouns',
       'wissen-present', 'indirect-question-w', 'indirect-question-ob', 'dative-prepositions-bei-von', 'infinitive-zu',
+      'werden-present', 'future-werden', 'time-accusative', 'destinations-an-auf-in', 'connector-trotzdem',
+      'preterite-regular', 'preterite-strong', 'preterite-mixed', 'preterite-or-perfect',
     ])
     const seen = new Set<string>()
     for (const p of spine.points) {

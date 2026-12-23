@@ -1,0 +1,2672 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A2",
+  "id": "reiseplaene",
+  "title": "Progetti di viaggio",
+  "lessons": [
+    {
+      "id": "es-wird-kalt",
+      "title": "Diventa freddo",
+      "canDo": "So capire le previsioni e dire come cambia il tempo.",
+      "topic": "public",
+      "grammar": "«werden» vuol dire «diventare»: dice che qualcosa cambia. «Es wird kalt» = «Si sta facendo freddo»; «Es ist kalt» = «Fa freddo» (è già così). Il verbo è irregolare: ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden. Con «du» e «er» la «e» diventa «i», come in «sprechen → du sprichst». Dopo «werden» l'aggettivo non ha desinenza: «Es wird dunkel.» Per il tempo si usa sempre «es». Con il comparativo si dice «Es wird kälter», non «mehr kalt». Se il cambiamento è già avvenuto si usa «sein»: «Es ist kalt geworden» = ormai fa freddo.",
+      "grammarTag": "werden-present",
+      "intro": {
+        "text": "werden + aggettivo = diventare: Es wird kalt; ich werde, du wirst, er wird.",
+        "examples": [
+          {
+            "text": "Es wird kalt.",
+            "translation": "Si sta facendo freddo."
+          },
+          {
+            "text": "Im Winter wird es früh dunkel.",
+            "translation": "In inverno diventa buio presto."
+          },
+          {
+            "text": "Morgen wird es kühler.",
+            "translation": "Domani si farà più fresco."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "kuehl",
+          "term": "kühl",
+          "meaning": "fresco, freddino",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Der Abend ist kühl.",
+              "translation": "La sera è fresca."
+            },
+            {
+              "text": "Am Abend wird es kühl.",
+              "translation": "La sera si fa fresco."
+            }
+          ],
+          "comparative": "kühler",
+          "superlative": "am kühlsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "bewoelkt",
+          "term": "bewölkt",
+          "meaning": "nuvoloso, coperto",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Heute ist es bewölkt.",
+              "translation": "Oggi è nuvoloso."
+            },
+            {
+              "text": "Morgen ist es bewölkt, aber trocken.",
+              "translation": "Domani è nuvoloso, ma asciutto."
+            }
+          ],
+          "comparative": "bewölkter",
+          "superlative": "am bewölktesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "trocken",
+          "term": "trocken",
+          "meaning": "asciutto, secco",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Der Sommer ist trocken.",
+              "translation": "L'estate è asciutta."
+            },
+            {
+              "text": "Das Wetter bleibt trocken.",
+              "translation": "Il tempo resta asciutto."
+            }
+          ],
+          "comparative": "trockener",
+          "superlative": "am trockensten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "feucht",
+          "term": "feucht",
+          "meaning": "umido",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Die Luft ist feucht.",
+              "translation": "L'aria è umida."
+            },
+            {
+              "text": "Im Herbst ist es oft feucht.",
+              "translation": "In autunno è spesso umido."
+            }
+          ],
+          "comparative": "feuchter",
+          "superlative": "am feuchtesten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nebel",
+          "term": "Nebel",
+          "meaning": "nebbia",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Nebel",
+          "examples": [
+            {
+              "text": "Morgens ist oft Nebel.",
+              "translation": "Al mattino c'è spesso nebbia."
+            },
+            {
+              "text": "Bei Nebel fahre ich langsam.",
+              "translation": "Con la nebbia vado piano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sturm",
+          "term": "Sturm",
+          "meaning": "tempesta, bufera",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Stürme",
+          "examples": [
+            {
+              "text": "Heute Nacht kommt ein Sturm.",
+              "translation": "Stanotte arriva una tempesta."
+            },
+            {
+              "text": "Der Sturm ist stark.",
+              "translation": "La tempesta è forte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wetterbericht",
+          "term": "Wetterbericht",
+          "meaning": "bollettino meteo",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Wetterberichte",
+          "examples": [
+            {
+              "text": "Der Wetterbericht sagt Regen.",
+              "translation": "Il bollettino meteo dice pioggia."
+            },
+            {
+              "text": "Hast du den Wetterbericht gesehen?",
+              "translation": "Hai visto il bollettino meteo?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hitze",
+          "term": "Hitze",
+          "meaning": "caldo forte, afa",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Hitze ist stark.",
+              "translation": "Il caldo è forte."
+            },
+            {
+              "text": "Bei Hitze trinke ich viel Wasser.",
+              "translation": "Quando fa un caldo forte bevo molta acqua."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kaelte",
+          "term": "Kälte",
+          "meaning": "freddo (il freddo intenso)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Kälte gefällt mir nicht.",
+              "translation": "Il freddo non mi piace."
+            },
+            {
+              "text": "Bei Kälte trage ich einen Mantel.",
+              "translation": "Quando fa freddo porto un cappotto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "grad",
+          "term": "Grad",
+          "meaning": "grado",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Grade",
+          "examples": [
+            {
+              "text": "Heute sind es zehn Grad.",
+              "translation": "Oggi ci sono dieci gradi."
+            },
+            {
+              "text": "Bei dreißig Grad ist es sehr heiß.",
+              "translation": "Con trenta gradi fa molto caldo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "jahreszeit",
+          "term": "Jahreszeit",
+          "meaning": "stagione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Jahreszeiten",
+          "examples": [
+            {
+              "text": "Welche Jahreszeit gefällt dir?",
+              "translation": "Quale stagione ti piace?"
+            },
+            {
+              "text": "Es gibt vier Jahreszeiten.",
+              "translation": "Ci sono quattro stagioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "bald",
+          "term": "bald",
+          "meaning": "bald: presto, fra poco",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Bald wird es dunkel.",
+              "translation": "Fra poco diventa buio."
+            },
+            {
+              "text": "Wir sind bald zu Hause.",
+              "translation": "Siamo presto a casa."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "dunkel"
+          ],
+          "explanation": "«werden» con «es» è «wird». Dopo «werden» viene l'aggettivo, senza desinenza: «es wird dunkel». Il verbo resta al secondo posto.",
+          "prompt": "Sono le quattro e si sta facendo buio.",
+          "options": [
+            "Es ist vier Uhr und es werden dunkel.",
+            "Es ist vier Uhr und es wirst dunkel.",
+            "Es ist vier Uhr und es wird dunkel.",
+            "Es ist vier Uhr und es dunkel wird."
+          ],
+          "answer": 2,
+          "id": "es-wird-kalt-c-werden",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "kuehl"
+          ],
+          "explanation": "Il comparativo si forma con «-er»: «kühler», mai «mehr kühl». Ci vuole «es»: «wird es», con il verbo al secondo posto.",
+          "prompt": "Domani il tempo diventa più fresco.",
+          "options": [
+            "Morgen wird es kühler.",
+            "Morgen wird es mehr kühl.",
+            "Morgen wird kühler.",
+            "Morgen es wird kühler."
+          ],
+          "answer": 0,
+          "id": "es-wird-kalt-c-kuehler",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "wetterbericht",
+            "sturm",
+            "nebel"
+          ],
+          "explanation": "«der Wetterbericht» è maschile, come «der Bericht». «Sturm» e «Nebel» qui sono al singolare, senza articolo.",
+          "prompt": "Il bollettino meteo dice: tempesta e nebbia.",
+          "options": [
+            "Die Wetterbericht sagt: Sturm und Nebel.",
+            "Das Wetterbericht sagt: Sturm und Nebel.",
+            "Der Wetterbericht sagt: Stürmen und Nebel.",
+            "Der Wetterbericht sagt: Sturm und Nebel."
+          ],
+          "answer": 3,
+          "id": "es-wird-kalt-c-bericht",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "dunkel",
+            "winter"
+          ],
+          "explanation": "Con «es» si dice «wird». «werde» è per «ich», «wirst» per «du», «werden» per «wir» e «sie».",
+          "prompt": "Im Winter ___ es früh dunkel. (diventa)",
+          "answers": [
+            "wird"
+          ],
+          "full": "Im Winter wird es früh dunkel.",
+          "id": "es-wird-kalt-f-wird",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "werde",
+            "wirst",
+            "werden",
+            "werdet"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "werden"
+          ],
+          "explanation": "Con «du» la «e» di «werden» diventa «i» e c'è «-st»: «du wirst». Dopo «wenn» il verbo è in fondo: «es regnet».",
+          "prompt": "Du ___ nass, wenn es regnet. (diventi)",
+          "answers": [
+            "wirst"
+          ],
+          "full": "Du wirst nass, wenn es regnet.",
+          "id": "es-wird-kalt-f-wirst",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wird",
+            "werde",
+            "werden",
+            "werdet"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "grad"
+          ],
+          "explanation": "Dopo un numero «Grad» non cambia: «zehn Grad». «Grade» esiste, ma non dopo un numero.",
+          "prompt": "Heute sind es nur zehn ___. (gradi)",
+          "answers": [
+            "Grad"
+          ],
+          "full": "Heute sind es nur zehn Grad.",
+          "id": "es-wird-kalt-f-grad",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Grade"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "kuehl"
+          ],
+          "explanation": "«Fa caldo» = «Es ist heiß» (o «warm»). «am Abend» o «abends». Il cambiamento è «wird es kühl», con il verbo al secondo posto.",
+          "prompt": "Fa molto caldo, ma la sera diventa fresco.",
+          "answers": [
+            "Es ist heiß, aber am Abend wird es kühl.",
+            "Es ist heiß, aber abends wird es kühl.",
+            "Es ist sehr heiß, aber am Abend wird es kühl.",
+            "Es ist sehr heiß, aber abends wird es kühl.",
+            "Es ist warm, aber am Abend wird es kühl.",
+            "Es ist warm, aber abends wird es kühl."
+          ],
+          "full": "Es ist heiß, aber am Abend wird es kühl.",
+          "id": "es-wird-kalt-t-abend",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "jahreszeit"
+          ],
+          "explanation": "«die Jahreszeit» è femminile: «welche Jahreszeit». «gefallen» vuole il dativo: «gefällt dir» (a te).",
+          "prompt": "Quale stagione ti piace?",
+          "answers": [
+            "Welche Jahreszeit gefällt dir?",
+            "Welche Jahreszeit gefällt dir am besten?",
+            "Welche Jahreszeit hast du am liebsten?"
+          ],
+          "full": "Welche Jahreszeit gefällt dir?",
+          "id": "es-wird-kalt-t-jahreszeit",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "wetterbericht",
+            "sturm",
+            "bald"
+          ],
+          "explanation": "Dopo i due punti la frase è principale: «Bald kommt ein Sturm», verbo al secondo posto. Con «dass» il verbo va in fondo: «dass bald ein Sturm kommt».",
+          "prompt": "Il bollettino meteo dice: fra poco arriva una tempesta.",
+          "answers": [
+            "Der Wetterbericht sagt: Bald kommt ein Sturm.",
+            "Der Wetterbericht sagt, dass bald ein Sturm kommt."
+          ],
+          "full": "Der Wetterbericht sagt: Bald kommt ein Sturm.",
+          "id": "es-wird-kalt-t-sturm",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "kaelte"
+          ],
+          "explanation": "Il verbo resta al secondo posto: «Bei Kälte wird es ...». Si può anche iniziare con «Es wird bei Kälte früh dunkel».",
+          "prompt": "Con il freddo diventa presto buio.",
+          "words": [
+            "früh",
+            "Bei",
+            "dunkel",
+            "es",
+            "Kälte",
+            "wird"
+          ],
+          "answer": [
+            "Bei",
+            "Kälte",
+            "wird",
+            "es",
+            "früh",
+            "dunkel"
+          ],
+          "orders": [
+            [
+              "Es",
+              "wird",
+              "bei",
+              "Kälte",
+              "früh",
+              "dunkel"
+            ]
+          ],
+          "id": "es-wird-kalt-r-kaelte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "hitze",
+            "trocken"
+          ],
+          "explanation": "«Hitze» è il caldo forte, «trocken» vuol dire «secco». «feucht» sarebbe «umido».",
+          "spoken": "Bei Hitze ist die Luft trocken.",
+          "options": [
+            "Quando fa freddo l'aria è umida.",
+            "Quando fa un caldo forte l'aria è secca.",
+            "Quando fa un caldo forte l'aria è umida.",
+            "Con la nebbia l'aria è secca."
+          ],
+          "answer": 1,
+          "id": "es-wird-kalt-h-hitze",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "jahreszeit"
+          ],
+          "explanation": "È «die Jahreszeit», plurale «die Jahreszeiten». «Zeit» è femminile e dà il genere alla parola composta.",
+          "noun": "Jahreszeit",
+          "answer": "feminine",
+          "id": "es-wird-kalt-g-jahreszeit",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "bewoelkt",
+            "feucht"
+          ],
+          "explanation": "«bewölkt» viene da «die Wolke» (nuvola). «feucht» vuol dire «umido».",
+          "spoken": "Morgen ist es bewölkt und feucht.",
+          "answers": [
+            "Morgen ist es bewölkt und feucht."
+          ],
+          "id": "es-wird-kalt-d-nebel",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "wir-werden-verreisen",
+      "title": "Andremo in vacanza",
+      "canDo": "So parlare di un viaggio futuro e di quanto è probabile.",
+      "topic": "personal",
+      "grammar": "Il futuro si fa con «werden» + infinito in fondo alla frase: «Wir werden im Sommer fliegen.» «Es wird wahrscheinlich regnen.» Ma in tedesco il presente basta quando c'è un'indicazione di tempo: «Morgen buche ich ein Zimmer» è il modo più comune di dire «Domani prenoto una camera». «werden» si usa soprattutto per una previsione («wahrscheinlich», «hoffentlich») o per sottolineare un progetto. Attenzione: «Ich will fliegen» non è «volerò», ma «voglio volare». In una frase con «dass» o «weil» il verbo «werden» va in fondo: «Ich glaube, dass es regnen wird.»",
+      "grammarTag": "future-werden",
+      "intro": {
+        "text": "futuro = werden + infinito in fondo; spesso basta il presente con una parola di tempo.",
+        "examples": [
+          {
+            "text": "Wir werden im Sommer fliegen.",
+            "translation": "Voleremo in estate."
+          },
+          {
+            "text": "Morgen buche ich ein Zimmer.",
+            "translation": "Domani prenoto una camera."
+          },
+          {
+            "text": "Ich glaube, dass es regnen wird.",
+            "translation": "Credo che pioverà."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "reisebuero",
+          "term": "Reisebüro",
+          "meaning": "agenzia di viaggi",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Reisebüros",
+          "examples": [
+            {
+              "text": "Das Reisebüro ist in der Stadt.",
+              "translation": "L'agenzia di viaggi è in città."
+            },
+            {
+              "text": "Ich gehe ins Reisebüro.",
+              "translation": "Vado in agenzia di viaggi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "buchen",
+          "term": "buchen",
+          "meaning": "buchen: prenotare (viaggio, volo, camera)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gebucht",
+          "preterite": "buchte",
+          "examples": [
+            {
+              "text": "Ich buche morgen einen Flug.",
+              "translation": "Domani prenoto un volo."
+            },
+            {
+              "text": "Wir haben ein Zimmer gebucht.",
+              "translation": "Abbiamo prenotato una camera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "unterkunft",
+          "term": "Unterkunft",
+          "meaning": "alloggio, sistemazione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Unterkünfte",
+          "examples": [
+            {
+              "text": "Die Unterkunft ist nicht teuer.",
+              "translation": "L'alloggio non è caro."
+            },
+            {
+              "text": "Wir suchen eine Unterkunft.",
+              "translation": "Cerchiamo un alloggio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "jugendherberge",
+          "term": "Jugendherberge",
+          "meaning": "ostello della gioventù",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Jugendherbergen",
+          "examples": [
+            {
+              "text": "Die Jugendherberge ist billig.",
+              "translation": "L'ostello è economico."
+            },
+            {
+              "text": "Wir wohnen in einer Jugendherberge.",
+              "translation": "Alloggiamo in un ostello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einzelzimmer",
+          "term": "Einzelzimmer",
+          "meaning": "camera singola",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Einzelzimmer",
+          "examples": [
+            {
+              "text": "Ich brauche ein Einzelzimmer.",
+              "translation": "Mi serve una camera singola."
+            },
+            {
+              "text": "Das Einzelzimmer ist ruhig.",
+              "translation": "La camera singola è tranquilla."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "doppelzimmer",
+          "term": "Doppelzimmer",
+          "meaning": "camera doppia",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Doppelzimmer",
+          "examples": [
+            {
+              "text": "Wir möchten ein Doppelzimmer.",
+              "translation": "Vorremmo una camera doppia."
+            },
+            {
+              "text": "Das Doppelzimmer ist groß.",
+              "translation": "La camera doppia è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "flug",
+          "term": "Flug",
+          "meaning": "volo",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Flüge",
+          "examples": [
+            {
+              "text": "Der Flug dauert zwei Stunden.",
+              "translation": "Il volo dura due ore."
+            },
+            {
+              "text": "Die Flüge sind teuer.",
+              "translation": "I voli sono cari."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "uebernachten",
+          "term": "übernachten",
+          "meaning": "übernachten: passare la notte",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "übernachtet",
+          "preterite": "übernachtete",
+          "examples": [
+            {
+              "text": "Wir übernachten im Hotel.",
+              "translation": "Passiamo la notte in albergo."
+            },
+            {
+              "text": "Wo werdet ihr übernachten?",
+              "translation": "Dove passerete la notte?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "wahrscheinlich",
+          "term": "wahrscheinlich",
+          "meaning": "wahrscheinlich: probabilmente",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Es wird wahrscheinlich regnen.",
+              "translation": "Probabilmente pioverà."
+            },
+            {
+              "text": "Wahrscheinlich ist der Flug teuer.",
+              "translation": "Probabilmente il volo è caro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "hoffentlich",
+          "term": "hoffentlich",
+          "meaning": "hoffentlich: speriamo che, c'è da sperare che",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Hoffentlich wird das Wetter gut.",
+              "translation": "Speriamo che il tempo sia bello."
+            },
+            {
+              "text": "Hoffentlich ist das Zimmer ruhig.",
+              "translation": "Speriamo che la camera sia tranquilla."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gepaeck",
+          "term": "Gepäck",
+          "meaning": "bagaglio (di solito singolare)",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe viel Gepäck.",
+              "translation": "Ho molto bagaglio."
+            },
+            {
+              "text": "Das Gepäck ist schwer.",
+              "translation": "Il bagaglio è pesante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "reisefuehrer",
+          "term": "Reiseführer",
+          "meaning": "guida (libro o persona)",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Reiseführer",
+          "examples": [
+            {
+              "text": "Ich lese den Reiseführer.",
+              "translation": "Leggo la guida."
+            },
+            {
+              "text": "Der Reiseführer erklärt die Stadt.",
+              "translation": "La guida spiega la città."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "buchen",
+            "einzelzimmer"
+          ],
+          "explanation": "«das Einzelzimmer» è neutro, anche se in italiano «camera» è femminile: «ein Einzelzimmer». Con «Morgen» all'inizio il verbo viene subito dopo.",
+          "prompt": "Domani prenoto una camera singola.",
+          "options": [
+            "Morgen buche ich eine Einzelzimmer.",
+            "Morgen ich buche ein Einzelzimmer.",
+            "Morgen buche ich ein Einzelzimmer.",
+            "Morgen buche ich einen Einzelzimmer."
+          ],
+          "answer": 2,
+          "id": "wir-werden-verreisen-c-einzelzimmer",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "fliegen"
+          ],
+          "explanation": "Il futuro è «werden» + infinito: «fliegen» resta all'infinito e va in fondo. Con «wir» si dice «werden».",
+          "prompt": "Voleremo in estate.",
+          "options": [
+            "Wir werden im Sommer fliegen.",
+            "Wir werden im Sommer fliegt.",
+            "Wir werden fliegen im Sommer.",
+            "Wir wird im Sommer fliegen."
+          ],
+          "answer": 0,
+          "id": "wir-werden-verreisen-c-fliegen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "wahrscheinlich"
+          ],
+          "explanation": "«werden» è al secondo posto e l'infinito «regnen» in fondo. «wahrscheinlich» sta prima dell'infinito.",
+          "prompt": "Probabilmente pioverà.",
+          "options": [
+            "Es wird wahrscheinlich regnet.",
+            "Es wahrscheinlich wird regnen.",
+            "Es wird regnen wahrscheinlich.",
+            "Es wird wahrscheinlich regnen."
+          ],
+          "answer": 3,
+          "id": "wir-werden-verreisen-c-regnen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "uebernachten",
+            "jugendherberge"
+          ],
+          "explanation": "Futuro: «werden» + infinito in fondo. «übernachten» non cambia. «wollen» direbbe «vogliamo», non «faremo».",
+          "prompt": "Wir ___ im Sommer in einer Jugendherberge übernachten. (futuro)",
+          "answers": [
+            "werden"
+          ],
+          "full": "Wir werden im Sommer in einer Jugendherberge übernachten.",
+          "id": "wir-werden-verreisen-f-futuro",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wird",
+            "werde",
+            "wirst",
+            "werdet"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "unterkunft"
+          ],
+          "explanation": "«die Unterkunft» è femminile: «eine Unterkunft». Il plurale è «Unterkünfte», con la «ü».",
+          "prompt": "Wir suchen eine ___ für drei Nächte. (alloggio)",
+          "answers": [
+            "Unterkunft"
+          ],
+          "full": "Wir suchen eine Unterkunft für drei Nächte.",
+          "id": "wir-werden-verreisen-f-unterkunft",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "hoffentlich",
+            "doppelzimmer"
+          ],
+          "explanation": "«Hoffentlich» apre la frase e il verbo viene subito dopo: «Hoffentlich ist ...».",
+          "prompt": "___ ist das Doppelzimmer nicht teuer. (speriamo che)",
+          "answers": [
+            "Hoffentlich"
+          ],
+          "full": "Hoffentlich ist das Doppelzimmer nicht teuer.",
+          "id": "wir-werden-verreisen-f-hoffentlich",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "doppelzimmer",
+            "buchen"
+          ],
+          "explanation": "Con «morgen» il presente basta. «das Doppelzimmer» è neutro. «die Nacht» ha il plurale «Nächte», con la «ä».",
+          "prompt": "Domani prenoto una camera doppia per due notti.",
+          "answers": [
+            "Morgen buche ich ein Doppelzimmer für zwei Nächte.",
+            "Ich buche morgen ein Doppelzimmer für zwei Nächte."
+          ],
+          "full": "Morgen buche ich ein Doppelzimmer für zwei Nächte.",
+          "id": "wir-werden-verreisen-t-doppelzimmer",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "uebernachten",
+            "jugendherberge"
+          ],
+          "explanation": "«in» con «wo?» vuole il dativo: «in einer Jugendherberge», «in der Jugendherberge». Il futuro con «werden» o il presente sono entrambi giusti.",
+          "prompt": "Passeremo la notte in ostello.",
+          "answers": [
+            "Wir werden in einer Jugendherberge übernachten.",
+            "Wir übernachten in einer Jugendherberge.",
+            "Wir werden in der Jugendherberge übernachten.",
+            "Wir übernachten in der Jugendherberge."
+          ],
+          "full": "Wir werden in einer Jugendherberge übernachten.",
+          "id": "wir-werden-verreisen-t-uebernachten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "flug",
+            "wahrscheinlich"
+          ],
+          "explanation": "«der Flug» è maschile. Se «wahrscheinlich» è all'inizio, il verbo segue subito: «Wahrscheinlich ist der Flug teuer».",
+          "prompt": "Il volo probabilmente è caro.",
+          "answers": [
+            "Der Flug ist wahrscheinlich teuer.",
+            "Wahrscheinlich ist der Flug teuer."
+          ],
+          "full": "Der Flug ist wahrscheinlich teuer.",
+          "id": "wir-werden-verreisen-t-flug",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "buchen",
+            "flug"
+          ],
+          "explanation": "Futuro: «werden» al secondo posto, «buchen» in fondo. «der Flug» all'accusativo è «einen Flug». Si può iniziare anche con «Im Sommer» o con «Einen Flug».",
+          "prompt": "Prenoteremo un volo in estate.",
+          "words": [
+            "Flug",
+            "buchen",
+            "einen",
+            "Wir",
+            "Sommer",
+            "werden",
+            "im"
+          ],
+          "answer": [
+            "Wir",
+            "werden",
+            "im",
+            "Sommer",
+            "einen",
+            "Flug",
+            "buchen"
+          ],
+          "orders": [
+            [
+              "Im",
+              "Sommer",
+              "werden",
+              "wir",
+              "einen",
+              "Flug",
+              "buchen"
+            ],
+            [
+              "Wir",
+              "werden",
+              "einen",
+              "Flug",
+              "im",
+              "Sommer",
+              "buchen"
+            ],
+            [
+              "Einen",
+              "Flug",
+              "werden",
+              "wir",
+              "im",
+              "Sommer",
+              "buchen"
+            ]
+          ],
+          "id": "wir-werden-verreisen-r-buchen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "einzelzimmer",
+            "buchen"
+          ],
+          "explanation": "«werden» + infinito è il futuro: «faremo». «wollen» sarebbe «vogliamo». «Einzelzimmer» è la camera singola, «Doppelzimmer» la doppia.",
+          "spoken": "Wir werden ein Einzelzimmer buchen.",
+          "options": [
+            "Prenoteremo una camera doppia.",
+            "Prenoteremo una camera singola.",
+            "Abbiamo prenotato una camera singola.",
+            "Vogliamo prenotare una camera singola."
+          ],
+          "answer": 1,
+          "id": "wir-werden-verreisen-h-einzel",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "reisebuero"
+          ],
+          "explanation": "È «das Reisebüro»: una parola composta prende il genere dell'ultima parte, «das Büro». Plurale: «die Reisebüros».",
+          "noun": "Reisebüro",
+          "answer": "neuter",
+          "id": "wir-werden-verreisen-g-reisebuero",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "gepaeck",
+            "reisefuehrer"
+          ],
+          "explanation": "«das Gepäck» non ha plurale: si dice «viel Gepäck». «der Reiseführer» è maschile: all'accusativo «einen Reiseführer».",
+          "spoken": "Ich habe viel Gepäck und einen Reiseführer.",
+          "answers": [
+            "Ich habe viel Gepäck und einen Reiseführer."
+          ],
+          "id": "wir-werden-verreisen-d-gepaeck",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "naechsten-monat",
+      "title": "Il mese prossimo",
+      "canDo": "So dire quando parto, quando arrivo e per quanto tempo.",
+      "topic": "public",
+      "grammar": "Per dire «quando» o «per quanto tempo» spesso non serve nessuna preposizione: la parola di tempo sta all'accusativo. «Nächsten Monat fahre ich weg» (non «in nächsten Monat»). «Den ganzen Tag» = «tutto il giorno». L'aggettivo prende la desinenza dell'articolo: maschile «-en» (nächsten Monat, den ganzen Tag), femminile «-e» (nächste Woche, die ganze Woche), neutro «-es» senza articolo (nächstes Jahr) e «-e» con l'articolo (das ganze Jahr). «Jeden Tag» e «letzte Woche» funzionano allo stesso modo. Con la parola di tempo all'inizio il verbo viene subito dopo: «Nächste Woche habe ich frei.»",
+      "grammarTag": "time-accusative",
+      "intro": {
+        "text": "tempo senza preposizione = accusativo: nächsten Monat, nächste Woche, nächstes Jahr, den ganzen Tag.",
+        "examples": [
+          {
+            "text": "Nächsten Monat fahre ich weg.",
+            "translation": "Il mese prossimo parto."
+          },
+          {
+            "text": "Wir bleiben den ganzen Tag zu Hause.",
+            "translation": "Restiamo a casa tutto il giorno."
+          },
+          {
+            "text": "Nächste Woche habe ich frei.",
+            "translation": "La settimana prossima sono libero."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "naechste",
+          "term": "nächste",
+          "meaning": "prossimo (nächsten Monat, nächste Woche)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Nächste Woche habe ich frei.",
+              "translation": "La settimana prossima sono libero."
+            },
+            {
+              "text": "Nächsten Monat fahre ich nach Rom.",
+              "translation": "Il mese prossimo vado a Roma."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ganz",
+          "term": "ganz",
+          "meaning": "intero, tutto",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich arbeite den ganzen Tag.",
+              "translation": "Lavoro tutto il giorno."
+            },
+            {
+              "text": "Die ganze Woche ist es kalt.",
+              "translation": "Tutta la settimana fa freddo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "feiertag",
+          "term": "Feiertag",
+          "meaning": "giorno festivo",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Feiertage",
+          "examples": [
+            {
+              "text": "Nächsten Freitag ist Feiertag.",
+              "translation": "Venerdì prossimo è festa."
+            },
+            {
+              "text": "Am Feiertag sind die Geschäfte zu.",
+              "translation": "Nei giorni festivi i negozi sono chiusi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abfahrt",
+          "term": "Abfahrt",
+          "meaning": "partenza (di un mezzo)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Abfahrten",
+          "examples": [
+            {
+              "text": "Die Abfahrt ist um acht Uhr.",
+              "translation": "La partenza è alle otto."
+            },
+            {
+              "text": "Die Abfahrt ist am Gleis drei.",
+              "translation": "La partenza è dal binario tre."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ankunft",
+          "term": "Ankunft",
+          "meaning": "arrivo",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Ankünfte",
+          "examples": [
+            {
+              "text": "Die Ankunft ist um zehn Uhr.",
+              "translation": "L'arrivo è alle dieci."
+            },
+            {
+              "text": "Wir warten auf die Ankunft.",
+              "translation": "Aspettiamo l'arrivo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fahrt",
+          "term": "Fahrt",
+          "meaning": "viaggio, tragitto",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Fahrten",
+          "examples": [
+            {
+              "text": "Die Fahrt dauert drei Stunden.",
+              "translation": "Il viaggio dura tre ore."
+            },
+            {
+              "text": "Gute Fahrt!",
+              "translation": "Buon viaggio!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fahrplan",
+          "term": "Fahrplan",
+          "meaning": "orario (dei mezzi)",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Fahrpläne",
+          "examples": [
+            {
+              "text": "Der Fahrplan hängt am Bahnhof.",
+              "translation": "L'orario è appeso alla stazione."
+            },
+            {
+              "text": "Im neuen Fahrplan gibt es mehr Züge.",
+              "translation": "Nel nuovo orario ci sono più treni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anschluss",
+          "term": "Anschluss",
+          "meaning": "coincidenza",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Anschlüsse",
+          "examples": [
+            {
+              "text": "Ich habe den Anschluss verpasst.",
+              "translation": "Ho perso la coincidenza."
+            },
+            {
+              "text": "Der Anschluss ist in zehn Minuten.",
+              "translation": "La coincidenza è fra dieci minuti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verpassen",
+          "term": "verpassen",
+          "meaning": "verpassen: perdere (un mezzo, un'occasione)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verpasst",
+          "preterite": "verpasste",
+          "examples": [
+            {
+              "text": "Wir verpassen den Zug.",
+              "translation": "Perdiamo il treno."
+            },
+            {
+              "text": "Er hat den Bus verpasst.",
+              "translation": "Ha perso l'autobus."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verreisen",
+          "term": "verreisen",
+          "meaning": "verreisen: andare in viaggio",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "verreist",
+          "preterite": "verreiste",
+          "examples": [
+            {
+              "text": "Nächsten Monat verreise ich.",
+              "translation": "Il mese prossimo vado in viaggio."
+            },
+            {
+              "text": "Wir sind letzte Woche verreist.",
+              "translation": "La settimana scorsa siamo partiti per un viaggio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "direkt",
+          "term": "direkt",
+          "meaning": "diretto, direttamente",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Der Zug ist direkt.",
+              "translation": "Il treno è diretto."
+            },
+            {
+              "text": "Es gibt einen direkten Zug.",
+              "translation": "C'è un treno diretto."
+            }
+          ],
+          "comparative": "direkter",
+          "superlative": "am direktesten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rueckkehr",
+          "term": "Rückkehr",
+          "meaning": "ritorno, rientro",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Rückkehr ist am Sonntag.",
+              "translation": "Il rientro è domenica."
+            },
+            {
+              "text": "Vor der Rückkehr kaufe ich Geschenke.",
+              "translation": "Prima del rientro compro dei regali."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "naechste",
+            "urlaub"
+          ],
+          "explanation": "Il tempo non vuole preposizione: «nächsten Monat», accusativo maschile con «-en». Il verbo viene subito dopo la parola di tempo.",
+          "prompt": "Il mese prossimo ho le ferie.",
+          "options": [
+            "In nächsten Monat habe ich Urlaub.",
+            "Nächster Monat habe ich Urlaub.",
+            "Nächsten Monat habe ich Urlaub.",
+            "Nächsten Monat ich habe Urlaub."
+          ],
+          "answer": 2,
+          "id": "naechsten-monat-c-naechsten",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ganz",
+            "tag"
+          ],
+          "explanation": "«der Tag» è maschile: all'accusativo «den ganzen Tag», con «-en» sull'aggettivo. «gearbeitet» è il participio.",
+          "prompt": "Ho lavorato tutto il giorno.",
+          "options": [
+            "Ich habe den ganzen Tag gearbeitet.",
+            "Ich habe der ganze Tag gearbeitet.",
+            "Ich habe den ganze Tag gearbeitet.",
+            "Ich habe ganzen Tag gearbeitet."
+          ],
+          "answer": 0,
+          "id": "naechsten-monat-c-ganzen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "fahrplan",
+            "direkt"
+          ],
+          "explanation": "«im neuen Fahrplan» è dativo maschile. «es gibt» vuole l'accusativo: «einen direkten Zug», con «-en» su «direkt».",
+          "prompt": "Nel nuovo orario c'è un treno diretto.",
+          "options": [
+            "Im neuen Fahrplan gibt es ein direkter Zug.",
+            "Im neue Fahrplan gibt es einen direkten Zug.",
+            "Im neuen Fahrplan gibt es einen direkt Zug.",
+            "Im neuen Fahrplan gibt es einen direkten Zug."
+          ],
+          "answer": 3,
+          "id": "naechsten-monat-c-fahrplan",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "naechste",
+            "jahr"
+          ],
+          "explanation": "«das Jahr» è neutro: senza articolo l'aggettivo prende «-es», «nächstes Jahr». Per «der Monat» si dice «nächsten», per «die Woche» «nächste».",
+          "prompt": "___ Jahr fahren wir nach Italien. (l'anno prossimo)",
+          "answers": [
+            "Nächstes"
+          ],
+          "full": "Nächstes Jahr fahren wir nach Italien.",
+          "id": "naechsten-monat-f-jahr",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Nächste",
+            "Nächsten"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ganz"
+          ],
+          "explanation": "Dopo «den» (accusativo maschile) l'aggettivo finisce in «-en»: «den ganzen Tag».",
+          "prompt": "Wir bleiben den ___ Tag zu Hause. (intero)",
+          "answers": [
+            "ganzen"
+          ],
+          "full": "Wir bleiben den ganzen Tag zu Hause.",
+          "id": "naechsten-monat-f-ganzen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ganze",
+            "ganzer",
+            "ganzes"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "fahrt"
+          ],
+          "explanation": "«die Fahrt» è il tragitto, plurale «Fahrten». «Gute Fahrt!» = «Buon viaggio!».",
+          "prompt": "Die ___ nach Rom dauert fünf Stunden. (il viaggio)",
+          "answers": [
+            "Fahrt"
+          ],
+          "full": "Die Fahrt nach Rom dauert fünf Stunden.",
+          "id": "naechsten-monat-f-fahrt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verreisen"
+          ],
+          "explanation": "«nächsten Monat» è accusativo, senza preposizione. Il verbo viene subito dopo la parola di tempo. Anche il futuro con «werden» è giusto.",
+          "prompt": "Il mese prossimo vado in viaggio.",
+          "answers": [
+            "Nächsten Monat verreise ich.",
+            "Ich verreise nächsten Monat.",
+            "Nächsten Monat werde ich verreisen.",
+            "Ich werde nächsten Monat verreisen."
+          ],
+          "full": "Nächsten Monat verreise ich.",
+          "id": "naechsten-monat-t-verreisen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "anschluss",
+            "verpassen"
+          ],
+          "explanation": "«der Anschluss» è maschile: all'accusativo «den Anschluss». «verpassen» non ha «ge-» nel participio: «verpasst».",
+          "prompt": "Abbiamo perso la coincidenza.",
+          "answers": [
+            "Wir haben den Anschluss verpasst."
+          ],
+          "full": "Wir haben den Anschluss verpasst.",
+          "id": "naechsten-monat-t-anschluss",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "feiertag",
+            "naechste"
+          ],
+          "explanation": "«nächsten Freitag» senza preposizione (accusativo) o «am nächsten Freitag» (dativo): sono giusti tutti e due. «der Feiertag» è maschile.",
+          "prompt": "Venerdì prossimo è giorno festivo.",
+          "answers": [
+            "Nächsten Freitag ist Feiertag.",
+            "Nächsten Freitag ist ein Feiertag.",
+            "Am nächsten Freitag ist Feiertag.",
+            "Am nächsten Freitag ist ein Feiertag."
+          ],
+          "full": "Nächsten Freitag ist Feiertag.",
+          "id": "naechsten-monat-t-feiertag",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ganz",
+            "tag"
+          ],
+          "explanation": "Il tempo è all'accusativo: «den ganzen Tag». Si può iniziare anche con «Den ganzen Tag bleiben wir zu Hause».",
+          "prompt": "Restiamo a casa tutto il giorno.",
+          "words": [
+            "zu",
+            "Hause",
+            "Tag",
+            "Wir",
+            "ganzen",
+            "bleiben",
+            "den"
+          ],
+          "answer": [
+            "Wir",
+            "bleiben",
+            "den",
+            "ganzen",
+            "Tag",
+            "zu",
+            "Hause"
+          ],
+          "orders": [
+            [
+              "Den",
+              "ganzen",
+              "Tag",
+              "bleiben",
+              "wir",
+              "zu",
+              "Hause"
+            ]
+          ],
+          "id": "naechsten-monat-r-ganzen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "rueckkehr",
+            "naechste"
+          ],
+          "explanation": "«Rückkehr» è il ritorno, «Abfahrt» la partenza. «nächste Woche» = «la settimana prossima», senza preposizione.",
+          "spoken": "Die Rückkehr ist nächste Woche.",
+          "options": [
+            "Il rientro è il mese prossimo.",
+            "Il rientro è la settimana prossima.",
+            "La partenza è la settimana prossima.",
+            "Il rientro era la settimana scorsa."
+          ],
+          "answer": 1,
+          "id": "naechsten-monat-h-rueckkehr",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "abfahrt"
+          ],
+          "explanation": "È «die Abfahrt», come «die Fahrt» (e «die Ankunft»). Plurale: «die Abfahrten».",
+          "noun": "Abfahrt",
+          "answer": "feminine",
+          "id": "naechsten-monat-g-abfahrt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "ankunft"
+          ],
+          "explanation": "«die Ankunft» è femminile: «meine Ankunft». «die Abfahrt» è la partenza, «die Ankunft» l'arrivo.",
+          "spoken": "Meine Ankunft ist um zehn Uhr.",
+          "answers": [
+            "Meine Ankunft ist um zehn Uhr.",
+            "Meine Ankunft ist um zehn."
+          ],
+          "id": "naechsten-monat-d-ankunft",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "ans-meer-oder-in-die-berge",
+      "title": "Al mare o in montagna?",
+      "canDo": "So dire dove vado in vacanza: al lago, in montagna, su un'isola.",
+      "topic": "personal",
+      "grammar": "Per dire dove si va in vacanza, il tedesco sceglie la preposizione secondo il luogo, e con «wohin?» vuole l'accusativo. «an» per l'acqua e i suoi bordi: «ans Meer» (an + das), «an den See», «an den Strand». «auf» per le isole e i luoghi aperti: «auf die Insel», «auf den Campingplatz», «auf den Gipfel». «in» per le montagne e i boschi: «in die Berge», «in den Wald». Per dire dove si sta («wo?») si usa il dativo: «am Meer», «auf der Insel», «in den Bergen». Errori tipici: «in die Insel» (si dice «auf die Insel») e «an Meer» (manca l'articolo: «ans Meer»). «Ich fahre zum Meer» si capisce, ma si dice «ans Meer».",
+      "grammarTag": "destinations-an-auf-in",
+      "intro": {
+        "text": "dove vado: an (acqua) + acc., auf (isole, luoghi aperti) + acc., in (montagne, boschi) + acc.",
+        "examples": [
+          {
+            "text": "Wir fahren ans Meer.",
+            "translation": "Andiamo al mare."
+          },
+          {
+            "text": "Wir fahren auf eine Insel.",
+            "translation": "Andiamo su un'isola."
+          },
+          {
+            "text": "Wir fahren in die Berge.",
+            "translation": "Andiamo in montagna."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ufer",
+          "term": "Ufer",
+          "meaning": "riva, sponda",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Ufer",
+          "examples": [
+            {
+              "text": "Das Ufer ist leer.",
+              "translation": "La riva è vuota."
+            },
+            {
+              "text": "Wir sitzen am Ufer.",
+              "translation": "Siamo seduti sulla riva."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "campingplatz",
+          "term": "Campingplatz",
+          "meaning": "campeggio",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Campingplätze",
+          "examples": [
+            {
+              "text": "Der Campingplatz ist am See.",
+              "translation": "Il campeggio è sul lago."
+            },
+            {
+              "text": "Wir fahren auf den Campingplatz.",
+              "translation": "Andiamo al campeggio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zelt",
+          "term": "Zelt",
+          "meaning": "tenda (da campeggio)",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Zelte",
+          "examples": [
+            {
+              "text": "Das Zelt ist klein.",
+              "translation": "La tenda è piccola."
+            },
+            {
+              "text": "Wir schlafen im Zelt.",
+              "translation": "Dormiamo in tenda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zelten",
+          "term": "zelten",
+          "meaning": "zelten: campeggiare, dormire in tenda",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gezeltet",
+          "preterite": "zeltete",
+          "examples": [
+            {
+              "text": "Wir zelten am Strand.",
+              "translation": "Campeggiamo sulla spiaggia."
+            },
+            {
+              "text": "Wo habt ihr gezeltet?",
+              "translation": "Dove avete campeggiato?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sand",
+          "term": "Sand",
+          "meaning": "sabbia",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Sand ist heiß.",
+              "translation": "La sabbia è calda."
+            },
+            {
+              "text": "Ich habe Sand in den Schuhen.",
+              "translation": "Ho della sabbia nelle scarpe."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "welle",
+          "term": "Welle",
+          "meaning": "onda",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Wellen",
+          "examples": [
+            {
+              "text": "Die Wellen sind hoch.",
+              "translation": "Le onde sono alte."
+            },
+            {
+              "text": "Ich sehe die Welle.",
+              "translation": "Vedo l'onda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "tauchen",
+          "term": "tauchen",
+          "meaning": "tauchen: immergersi, fare immersioni",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "getaucht",
+          "preterite": "tauchte",
+          "examples": [
+            {
+              "text": "Im Meer kann man tauchen.",
+              "translation": "Nel mare si può fare immersione."
+            },
+            {
+              "text": "Er ist ins Wasser getaucht.",
+              "translation": "Si è immerso nell'acqua."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "baden",
+          "term": "baden",
+          "meaning": "baden: fare il bagno",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gebadet",
+          "preterite": "badete",
+          "examples": [
+            {
+              "text": "Wir baden im See.",
+              "translation": "Facciamo il bagno nel lago."
+            },
+            {
+              "text": "Gestern habe ich gebadet.",
+              "translation": "Ieri ho fatto il bagno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sonnencreme",
+          "term": "Sonnencreme",
+          "meaning": "crema solare",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Sonnencremes",
+          "examples": [
+            {
+              "text": "Ich brauche Sonnencreme.",
+              "translation": "Mi serve la crema solare."
+            },
+            {
+              "text": "Hast du die Sonnencreme?",
+              "translation": "Hai la crema solare?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "huette",
+          "term": "Hütte",
+          "meaning": "capanna, rifugio",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Hütten",
+          "examples": [
+            {
+              "text": "Die Hütte liegt in den Bergen.",
+              "translation": "La capanna è in montagna."
+            },
+            {
+              "text": "Wir übernachten in einer Hütte.",
+              "translation": "Passiamo la notte in una capanna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gipfel",
+          "term": "Gipfel",
+          "meaning": "cima, vetta",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Gipfel",
+          "examples": [
+            {
+              "text": "Der Gipfel ist sehr hoch.",
+              "translation": "La cima è molto alta."
+            },
+            {
+              "text": "Wir gehen auf den Gipfel.",
+              "translation": "Saliamo sulla cima."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schlafsack",
+          "term": "Schlafsack",
+          "meaning": "sacco a pelo",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Schlafsäcke",
+          "examples": [
+            {
+              "text": "Mein Schlafsack ist warm.",
+              "translation": "Il mio sacco a pelo è caldo."
+            },
+            {
+              "text": "Der Schlafsack liegt im Zelt.",
+              "translation": "Il sacco a pelo è nella tenda."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "insel"
+          ],
+          "explanation": "Per un'isola si dice «auf», non «in» né «an». Con «wohin?» segue l'accusativo: «auf eine Insel». Il verbo resta al secondo posto.",
+          "prompt": "Andiamo su un'isola.",
+          "options": [
+            "Wir fahren in eine Insel.",
+            "Wir fahren an eine Insel.",
+            "Wir fahren auf eine Insel.",
+            "Wir auf eine Insel fahren."
+          ],
+          "answer": 2,
+          "id": "ans-meer-oder-in-die-berge-c-insel",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "sonnencreme",
+            "berg"
+          ],
+          "explanation": "«in die Berge»: plurale, accusativo (wohin?). «der Berg» ha il plurale «die Berge». Dopo la virgola la frase principale ha il verbo al secondo posto: «wir fahren».",
+          "prompt": "Ti serve la crema solare, andiamo in montagna.",
+          "options": [
+            "Du brauchst Sonnencreme, wir fahren in die Berge.",
+            "Du brauchst Sonnencreme, wir fahren in den Berge.",
+            "Du brauchst Sonnencreme, wir fahren in die Berg.",
+            "Du brauchst Sonnencreme, wir in die Berge fahren."
+          ],
+          "answer": 0,
+          "id": "ans-meer-oder-in-die-berge-c-berge",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "zelt",
+            "campingplatz"
+          ],
+          "explanation": "«im Zelt» = «in dem Zelt» (wo?, dativo neutro). «der Campingplatz» è maschile: «auf dem Campingplatz». Non si sta «in Zelt»: serve l'articolo.",
+          "prompt": "Dormiamo in tenda al campeggio.",
+          "options": [
+            "Wir schlafen in Zelt auf dem Campingplatz.",
+            "Wir schlafen im Zelt auf den Campingplatz.",
+            "Wir schlafen im Zelt auf der Campingplatz.",
+            "Wir schlafen im Zelt auf dem Campingplatz."
+          ],
+          "answer": 3,
+          "id": "ans-meer-oder-in-die-berge-c-zelt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "meer"
+          ],
+          "explanation": "Per il mare si usa «an»; «das Meer» all'accusativo (wohin?) è «an das», che si contrae in «ans». Non si dice «an Meer».",
+          "prompt": "Im Sommer fahren wir ___ Meer. (+ articolo: dove va?)",
+          "answers": [
+            "ans",
+            "an das"
+          ],
+          "full": "Im Sommer fahren wir ans Meer.",
+          "id": "ans-meer-oder-in-die-berge-f-ans",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "am",
+            "ans das"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "berg"
+          ],
+          "explanation": "Per le montagne e i boschi si usa «in» + accusativo: «in die Berge», «in den Wald».",
+          "prompt": "Im August fahren wir ___ die Berge. (dove va?)",
+          "answers": [
+            "in"
+          ],
+          "full": "Im August fahren wir in die Berge.",
+          "id": "ans-meer-oder-in-die-berge-f-in",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "an",
+            "auf"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "insel"
+          ],
+          "explanation": "Per le isole si usa «auf» + accusativo: «auf die Insel». In italiano si dice «su», non «in».",
+          "prompt": "Wir fahren ___ die Insel. (dove va?)",
+          "answers": [
+            "auf"
+          ],
+          "full": "Wir fahren auf die Insel.",
+          "id": "ans-meer-oder-in-die-berge-f-auf",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "in",
+            "an"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "huette",
+            "berg",
+            "uebernachten"
+          ],
+          "explanation": "«nächsten Monat» senza preposizione; «in die Berge» (wohin?, accusativo); «in einer Hütte» (wo?, dativo). «die Hütte» è femminile.",
+          "prompt": "Il mese prossimo andiamo in montagna e passiamo la notte in una capanna.",
+          "answers": [
+            "Nächsten Monat fahren wir in die Berge und übernachten in einer Hütte.",
+            "Nächsten Monat fahren wir in die Berge und schlafen in einer Hütte."
+          ],
+          "full": "Nächsten Monat fahren wir in die Berge und übernachten in einer Hütte.",
+          "id": "ans-meer-oder-in-die-berge-t-huette",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ufer",
+            "welle"
+          ],
+          "explanation": "«am Ufer» = «an dem Ufer» (wo?, dativo neutro). «die Welle» ha il plurale «die Wellen».",
+          "prompt": "Siamo sulla riva e vediamo le onde.",
+          "answers": [
+            "Wir sind am Ufer und sehen die Wellen."
+          ],
+          "full": "Wir sind am Ufer und sehen die Wellen.",
+          "id": "ans-meer-oder-in-die-berge-t-ufer",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "baden",
+            "tauchen"
+          ],
+          "explanation": "«baden» e «tauchen» sono due infiniti in fondo dopo «möchte». «im Meer» = «in dem Meer» (wo?, dativo neutro).",
+          "prompt": "Vorrei fare il bagno e fare immersioni nel mare.",
+          "answers": [
+            "Ich möchte im Meer baden und tauchen.",
+            "Ich möchte baden und im Meer tauchen."
+          ],
+          "full": "Ich möchte im Meer baden und tauchen.",
+          "id": "ans-meer-oder-in-die-berge-t-baden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gipfel"
+          ],
+          "explanation": "«auf den Gipfel»: accusativo maschile (wohin?). Il verbo è al secondo posto, anche dopo «Am Wochenende». Si può dire anche «Wir gehen am Wochenende auf den Gipfel».",
+          "prompt": "Nel fine settimana andiamo sulla cima.",
+          "words": [
+            "den",
+            "Gipfel",
+            "auf",
+            "Am",
+            "wir",
+            "Wochenende",
+            "gehen"
+          ],
+          "answer": [
+            "Am",
+            "Wochenende",
+            "gehen",
+            "wir",
+            "auf",
+            "den",
+            "Gipfel"
+          ],
+          "orders": [
+            [
+              "Wir",
+              "gehen",
+              "am",
+              "Wochenende",
+              "auf",
+              "den",
+              "Gipfel"
+            ],
+            [
+              "Wir",
+              "gehen",
+              "auf",
+              "den",
+              "Gipfel",
+              "am",
+              "Wochenende"
+            ]
+          ],
+          "id": "ans-meer-oder-in-die-berge-r-gipfel",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "sand",
+            "welle"
+          ],
+          "explanation": "«der Sand» è la sabbia, «die Wellen» sono le onde. «heiß» = «caldo», «hoch» = «alto».",
+          "spoken": "Der Sand ist heiß und die Wellen sind hoch.",
+          "options": [
+            "La sabbia è fredda e le onde sono alte.",
+            "La sabbia è calda e le onde sono alte.",
+            "La sabbia è calda e le onde sono basse.",
+            "Il sole è caldo e le onde sono alte."
+          ],
+          "answer": 1,
+          "id": "ans-meer-oder-in-die-berge-h-sand",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "schlafsack"
+          ],
+          "explanation": "È «der Schlafsack», plurale «die Schlafsäcke»: una parola composta prende il genere dell'ultima parte, «der Sack».",
+          "noun": "Schlafsack",
+          "answer": "masculine",
+          "id": "ans-meer-oder-in-die-berge-g-schlafsack",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "zelten",
+            "strand"
+          ],
+          "explanation": "«Zelt» comincia con «ts», come la «z» di «pizza». In «Strand» la «st» iniziale si legge «scht», e la «r» è in gola, non arrotolata.",
+          "phrase": "Wir zelten am Strand.",
+          "meaning": "Campeggiamo sulla spiaggia.",
+          "id": "ans-meer-oder-in-die-berge-p-zelten",
+          "skill": "speaking",
+          "activity": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "trotzdem-fahren-wir-weiter",
+      "title": "Partiamo lo stesso",
+      "canDo": "So raccontare un problema in viaggio e come è andata a finire.",
+      "topic": "public",
+      "grammar": "«trotzdem» vuol dire «lo stesso, nonostante ciò». Mette in contrasto due frasi: «Es regnet. Trotzdem fahren wir weiter.» È un avverbio, non una congiunzione: occupa il primo posto della frase e il verbo viene subito dopo, come con «deshalb». Non si dice «Trotzdem wir fahren». Si può anche dire «Wir fahren trotzdem weiter». Non è «obwohl» e non è «aber»: «aber» sta fuori dalla frase («..., aber wir fahren weiter»), «trotzdem» ne fa parte. Confronta: «Es regnet. Deshalb bleiben wir hier» (per questo) e «Es regnet. Trotzdem fahren wir weiter» (lo stesso).",
+      "grammarTag": "connector-trotzdem",
+      "intro": {
+        "text": "trotzdem = lo stesso; occupa il primo posto e il verbo viene subito dopo: Trotzdem fahren wir weiter.",
+        "examples": [
+          {
+            "text": "Es regnet. Trotzdem fahren wir weiter.",
+            "translation": "Piove. Lo stesso andiamo avanti."
+          },
+          {
+            "text": "Wir sind müde, aber wir fahren trotzdem weiter.",
+            "translation": "Siamo stanchi, ma andiamo avanti lo stesso."
+          },
+          {
+            "text": "Es regnet. Deshalb bleiben wir hier.",
+            "translation": "Piove. Perciò restiamo qui."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "trotzdem",
+          "term": "trotzdem",
+          "meaning": "trotzdem: lo stesso, nonostante ciò",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Es ist spät. Trotzdem fahren wir weiter.",
+              "translation": "È tardi. Lo stesso proseguiamo."
+            },
+            {
+              "text": "Ich bin müde, trotzdem arbeite ich.",
+              "translation": "Sono stanco, eppure lavoro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "panne",
+          "term": "Panne",
+          "meaning": "guasto, panne",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Pannen",
+          "examples": [
+            {
+              "text": "Wir haben eine Panne.",
+              "translation": "Abbiamo un guasto."
+            },
+            {
+              "text": "Die Panne ist auf der Straße.",
+              "translation": "Il guasto è sulla strada."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zoll",
+          "term": "Zoll",
+          "meaning": "dogana",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Am Zoll warten wir lange.",
+              "translation": "Alla dogana aspettiamo a lungo."
+            },
+            {
+              "text": "Der Zoll ist an der Grenze.",
+              "translation": "La dogana è al confine."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kontrolle",
+          "term": "Kontrolle",
+          "meaning": "controllo",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Kontrollen",
+          "examples": [
+            {
+              "text": "Die Kontrolle dauert zehn Minuten.",
+              "translation": "Il controllo dura dieci minuti."
+            },
+            {
+              "text": "Am Zoll gibt es eine Kontrolle.",
+              "translation": "Alla dogana c'è un controllo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "kontrollieren",
+          "term": "kontrollieren",
+          "meaning": "kontrollieren: controllare, verificare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "kontrolliert",
+          "preterite": "kontrollierte",
+          "examples": [
+            {
+              "text": "Der Fahrer kontrolliert den Motor.",
+              "translation": "L'autista controlla il motore."
+            },
+            {
+              "text": "Sie kontrollieren das Gepäck.",
+              "translation": "Controllano il bagaglio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "baustelle",
+          "term": "Baustelle",
+          "meaning": "cantiere (stradale, edile)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Baustellen",
+          "examples": [
+            {
+              "text": "Auf der Straße ist eine Baustelle.",
+              "translation": "Sulla strada c'è un cantiere."
+            },
+            {
+              "text": "Die Baustelle ist groß.",
+              "translation": "Il cantiere è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umleitung",
+          "term": "Umleitung",
+          "meaning": "deviazione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Umleitungen",
+          "examples": [
+            {
+              "text": "Wir fahren die Umleitung.",
+              "translation": "Prendiamo la deviazione."
+            },
+            {
+              "text": "Es gibt eine Umleitung.",
+              "translation": "C'è una deviazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fahrer",
+          "term": "Fahrer",
+          "meaning": "autista, conducente",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Fahrer",
+          "examples": [
+            {
+              "text": "Mein Bruder ist der Fahrer.",
+              "translation": "Mio fratello è l'autista."
+            },
+            {
+              "text": "Der Fahrer ist müde.",
+              "translation": "L'autista è stanco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fahrerin",
+          "term": "Fahrerin",
+          "meaning": "autista, conducente (donna)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Fahrerinnen",
+          "examples": [
+            {
+              "text": "Die Fahrerin wartet am Zoll.",
+              "translation": "La conducente aspetta alla dogana."
+            },
+            {
+              "text": "Meine Schwester ist die Fahrerin.",
+              "translation": "Mia sorella è la conducente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "werkstatt",
+          "term": "Werkstatt",
+          "meaning": "officina",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Werkstätten",
+          "examples": [
+            {
+              "text": "Das Auto steht in der Werkstatt.",
+              "translation": "L'auto è in officina."
+            },
+            {
+              "text": "Die Werkstatt ist heute zu.",
+              "translation": "L'officina oggi è chiusa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "motor",
+          "term": "Motor",
+          "meaning": "motore",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Motoren",
+          "examples": [
+            {
+              "text": "Der Motor ist kaputt.",
+              "translation": "Il motore è rotto."
+            },
+            {
+              "text": "Der Motor ist laut.",
+              "translation": "Il motore è rumoroso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "pech",
+          "term": "Pech",
+          "meaning": "sfortuna",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Wir haben Pech.",
+              "translation": "Siamo sfortunati."
+            },
+            {
+              "text": "Pech gehabt!",
+              "translation": "Peccato, è andata male!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "trotzdem",
+            "regnen"
+          ],
+          "explanation": "«trotzdem» occupa il primo posto e il verbo viene subito dopo: «Trotzdem fahren wir weiter». Si può dire anche «Wir fahren trotzdem weiter».",
+          "prompt": "Piove. Lo stesso andiamo avanti.",
+          "options": [
+            "Es regnet. Trotzdem wir fahren weiter.",
+            "Es regnet. Wir trotzdem fahren weiter.",
+            "Es regnet. Trotzdem fahren wir weiter.",
+            "Es regnet, trotzdem wir fahren weiter."
+          ],
+          "answer": 2,
+          "id": "trotzdem-fahren-wir-weiter-c-trotzdem",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "werkstatt",
+            "motor"
+          ],
+          "explanation": "Il motore rotto è la causa: «deshalb» (perciò), con il verbo subito dopo. «in die Werkstatt» risponde a «wohin?», quindi accusativo: «die Werkstatt» è femminile.",
+          "prompt": "Il motore è rotto, perciò andiamo in officina.",
+          "options": [
+            "Der Motor ist kaputt. Deshalb fahren wir in die Werkstatt.",
+            "Der Motor ist kaputt. Deshalb wir fahren in die Werkstatt.",
+            "Der Motor ist kaputt. Deshalb in die Werkstatt fahren wir.",
+            "Der Motor ist kaputt. Deshalb fahren wir in der Werkstatt."
+          ],
+          "answer": 0,
+          "id": "trotzdem-fahren-wir-weiter-c-deshalb",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "zoll",
+            "kontrolle"
+          ],
+          "explanation": "«die Kontrolle» è femminile: «eine Kontrolle». «am Zoll» = «an dem Zoll». Il verbo «gibt» resta al secondo posto.",
+          "prompt": "Alla dogana c'è un controllo.",
+          "options": [
+            "Am Zoll gibt es ein Kontrolle.",
+            "Am Zoll gibt es einen Kontrolle.",
+            "Am Zoll es gibt eine Kontrolle.",
+            "Am Zoll gibt es eine Kontrolle."
+          ],
+          "answer": 3,
+          "id": "trotzdem-fahren-wir-weiter-c-kontrolle",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "trotzdem"
+          ],
+          "explanation": "«Trotzdem» = «lo stesso». Occupa il primo posto e il verbo viene subito dopo: «Trotzdem fahren wir weiter».",
+          "prompt": "Es ist schon spät. ___ fahren wir weiter. (lo stesso)",
+          "answers": [
+            "Trotzdem"
+          ],
+          "full": "Es ist schon spät. Trotzdem fahren wir weiter.",
+          "id": "trotzdem-fahren-wir-weiter-f-trotzdem",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Deshalb"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "panne",
+            "umleitung"
+          ],
+          "explanation": "La panne è la causa: «Deshalb» (perciò) + verbo. «trotzdem» direbbe «lo stesso», che qui non ha senso.",
+          "prompt": "Wir haben eine Panne. ___ nehmen wir die Umleitung. (perciò)",
+          "answers": [
+            "Deshalb"
+          ],
+          "full": "Wir haben eine Panne. Deshalb nehmen wir die Umleitung.",
+          "id": "trotzdem-fahren-wir-weiter-f-deshalb",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Trotzdem"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kontrollieren",
+            "fahrer",
+            "motor"
+          ],
+          "explanation": "«kontrollieren» è regolare: «er kontrolliert». «der Motor» è maschile e qui è l'oggetto: «den Motor».",
+          "prompt": "Der Fahrer ___ den Motor. (controlla)",
+          "answers": [
+            "kontrolliert"
+          ],
+          "full": "Der Fahrer kontrolliert den Motor.",
+          "id": "trotzdem-fahren-wir-weiter-f-kontrolliert",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "kontrollierst",
+            "kontrollieren"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "trotzdem"
+          ],
+          "explanation": "«aber» sta fuori dalla frase: «..., aber wir fahren trotzdem weiter». Con «Trotzdem» all'inizio il verbo viene subito dopo: «Trotzdem fahren wir weiter».",
+          "prompt": "Siamo stanchi, ma proseguiamo lo stesso in auto.",
+          "answers": [
+            "Wir sind müde, aber wir fahren trotzdem weiter.",
+            "Wir sind müde. Trotzdem fahren wir weiter."
+          ],
+          "full": "Wir sind müde, aber wir fahren trotzdem weiter.",
+          "id": "trotzdem-fahren-wir-weiter-t-muede",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "fahrerin",
+            "zoll"
+          ],
+          "explanation": "«die Fahrerin» è il femminile di «der Fahrer», con «-in». «am Zoll» = «an dem Zoll». «warten» è regolare: «sie wartet».",
+          "prompt": "La conducente aspetta alla dogana.",
+          "answers": [
+            "Die Fahrerin wartet am Zoll."
+          ],
+          "full": "Die Fahrerin wartet am Zoll.",
+          "id": "trotzdem-fahren-wir-weiter-t-fahrerin",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "baustelle",
+            "umleitung"
+          ],
+          "explanation": "«es gibt» vuole l'accusativo; «die Baustelle» e «die Umleitung» sono femminili: «eine».",
+          "prompt": "C'è un cantiere e c'è una deviazione.",
+          "answers": [
+            "Es gibt eine Baustelle und eine Umleitung.",
+            "Es gibt eine Baustelle, und es gibt eine Umleitung."
+          ],
+          "full": "Es gibt eine Baustelle und eine Umleitung.",
+          "id": "trotzdem-fahren-wir-weiter-t-baustelle",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "panne",
+            "trotzdem"
+          ],
+          "explanation": "Frase completa: «Wir haben eine Panne, trotzdem fahren wir weiter.» Dopo «trotzdem» il verbo viene subito. Si può anche dire «..., wir fahren trotzdem weiter».",
+          "prompt": "Abbiamo un guasto, ma proseguiamo lo stesso.",
+          "words": [
+            "fahren",
+            "weiter",
+            "wir",
+            "trotzdem",
+            "Wir",
+            "eine",
+            "Panne",
+            "haben"
+          ],
+          "answer": [
+            "Wir",
+            "haben",
+            "eine",
+            "Panne",
+            "trotzdem",
+            "fahren",
+            "wir",
+            "weiter"
+          ],
+          "orders": [
+            [
+              "Wir",
+              "haben",
+              "eine",
+              "Panne",
+              "wir",
+              "fahren",
+              "trotzdem",
+              "weiter"
+            ]
+          ],
+          "id": "trotzdem-fahren-wir-weiter-r-panne",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "pech",
+            "motor"
+          ],
+          "explanation": "«Pech haben» = «essere sfortunati»; «Glück haben» è il contrario. «der Motor» è il motore, «kaputt» = «rotto».",
+          "spoken": "Wir haben Pech: Der Motor ist kaputt.",
+          "options": [
+            "Abbiamo fortuna: il motore è rotto.",
+            "Siamo sfortunati: il motore è rotto.",
+            "Siamo sfortunati: il motore è nuovo.",
+            "Siamo sfortunati: la porta è rotta."
+          ],
+          "answer": 1,
+          "id": "trotzdem-fahren-wir-weiter-h-pech",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "pech"
+          ],
+          "explanation": "È «das Pech», senza plurale: si dice «Pech haben». Anche «das Glück» è neutro.",
+          "noun": "Pech",
+          "answer": "neuter",
+          "id": "trotzdem-fahren-wir-weiter-g-pech",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "trotzdem",
+            "panne",
+            "werkstatt",
+            "motor",
+            "fahrer"
+          ],
+          "explanation": "Il testo usa «Deshalb» per la conseguenza (perciò sono andati in officina) e «Trotzdem» per il contrasto (sono stanchi, ma ripartono lo stesso).",
+          "passage": "Sonntag. Wir sind früh losgefahren, denn wir wollen ans Meer. Mein Bruder ist der Fahrer. Nach zwei Stunden hatten wir eine Panne: Der Motor ist kaputt! Wir haben Pech. Deshalb sind wir in eine Werkstatt gefahren. Die Werkstatt ist klein, aber der Mann ist nett. Wir müssen lange warten. Es ist schon spät und wir sind müde. Trotzdem fahren wir weiter, denn wir werden morgen am Strand zelten. Hoffentlich bleibt das Wetter schön.",
+          "questions": [
+            {
+              "prompt": "Dove vogliono andare?",
+              "options": [
+                "In montagna.",
+                "Al mare.",
+                "In campagna."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Che cosa è successo dopo due ore?",
+              "options": [
+                "Hanno perso il treno.",
+                "Il motore si è rotto.",
+                "Hanno trovato un cantiere."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Perché ripartono lo stesso?",
+              "options": [
+                "Perché domani vogliono campeggiare sulla spiaggia.",
+                "Perché l'officina è chiusa.",
+                "Perché non sono stanchi."
+              ],
+              "answer": 0
+            }
+          ],
+          "id": "trotzdem-fahren-wir-weiter-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

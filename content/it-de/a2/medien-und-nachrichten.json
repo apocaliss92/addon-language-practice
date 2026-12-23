@@ -1,0 +1,2669 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A2",
+  "id": "medien-und-nachrichten",
+  "title": "Notizie e storie",
+  "lessons": [
+    {
+      "id": "die-feuerwehr-rettete",
+      "title": "Una notizia di cronaca",
+      "canDo": "So capire e raccontare una breve notizia al passato, come nei giornali e alla radio.",
+      "topic": "public",
+      "grammar": "Nei giornali, alla radio e nei racconti si usa spesso il «Präteritum» (imperfetto/passato remoto): «Die Feuerwehr rettete den Mann.» Nel parlato di tutti i giorni, invece, si preferisce il «Perfekt»: «Die Feuerwehr hat den Mann gerettet.» Il significato è lo stesso. I verbi regolari formano il Präteritum con la radice + «-te»: «suchen → ich suchte». Le desinenze: «ich suchte, du suchtest, er/sie/es suchte, wir suchten, ihr suchtet, sie suchten». Attenzione: «ich» ed «er» sono uguali. Se la radice finisce in «-t» o «-d» (retten, melden, warten), si inserisce una «e»: «rettete, meldete, wartete». Il verbo sta al secondo posto, come sempre: «Gestern suchte die Polizei den Mann.» Non si dice «suchete» o «hat suchte».",
+      "grammarTag": "preterite-regular",
+      "intro": {
+        "text": "Verbo regolare al Präteritum: radice + -te (suchte, rettete). Verbo al secondo posto.",
+        "examples": [
+          {
+            "text": "Die Polizei suchte den Mann.",
+            "translation": "La polizia cercò l'uomo."
+          },
+          {
+            "text": "Die Feuerwehr rettete das Kind.",
+            "translation": "I vigili del fuoco salvarono il bambino."
+          },
+          {
+            "text": "Ich meldete das Feuer.",
+            "translation": "Segnalai l'incendio."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "radio",
+          "term": "Radio",
+          "meaning": "radio",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Radios",
+          "examples": [
+            {
+              "text": "Das Radio ist an.",
+              "translation": "La radio è accesa."
+            },
+            {
+              "text": "Im Radio gibt es heute viel Musik.",
+              "translation": "Alla radio c'è oggi molta musica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bericht",
+          "term": "Bericht",
+          "meaning": "notizia, resoconto, articolo",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Berichte",
+          "examples": [
+            {
+              "text": "Der Bericht ist kurz.",
+              "translation": "Il resoconto è breve."
+            },
+            {
+              "text": "Ich lese einen Bericht über den Sturm.",
+              "translation": "Leggo un resoconto sulla tempesta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "berichten",
+          "term": "berichten",
+          "meaning": "berichten (über + acc.): riferire, raccontare (nei media)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "berichtet",
+          "preterite": "berichtete",
+          "examples": [
+            {
+              "text": "Die Zeitung berichtet über das Feuer.",
+              "translation": "Il giornale riferisce dell'incendio."
+            },
+            {
+              "text": "Das Radio berichtete über den Sturm.",
+              "translation": "La radio riferì della tempesta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sendung",
+          "term": "Sendung",
+          "meaning": "trasmissione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Sendungen",
+          "examples": [
+            {
+              "text": "Die Sendung ist lang.",
+              "translation": "La trasmissione è lunga."
+            },
+            {
+              "text": "Ich höre gern diese Sendung.",
+              "translation": "Ascolto volentieri questa trasmissione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "artikel",
+          "term": "Artikel",
+          "meaning": "articolo (di giornale)",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Artikel",
+          "examples": [
+            {
+              "text": "Der Artikel ist lang.",
+              "translation": "L'articolo è lungo."
+            },
+            {
+              "text": "Ich lese einen Artikel in der Zeitung.",
+              "translation": "Leggo un articolo sul giornale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zeitschrift",
+          "term": "Zeitschrift",
+          "meaning": "rivista",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Zeitschriften",
+          "examples": [
+            {
+              "text": "Die Zeitschrift ist neu.",
+              "translation": "La rivista è nuova."
+            },
+            {
+              "text": "Meine Mutter liest eine Zeitschrift.",
+              "translation": "Mia madre legge una rivista."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "polizei",
+          "term": "Polizei",
+          "meaning": "polizia (di solito singolare)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Polizei kommt schnell.",
+              "translation": "La polizia arriva in fretta."
+            },
+            {
+              "text": "Ich rufe die Polizei.",
+              "translation": "Chiamo la polizia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "feuerwehr",
+          "term": "Feuerwehr",
+          "meaning": "vigili del fuoco",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Feuerwehren",
+          "examples": [
+            {
+              "text": "Die Feuerwehr kommt sofort.",
+              "translation": "I vigili del fuoco arrivano subito."
+            },
+            {
+              "text": "Die Feuerwehr ist im Dorf.",
+              "translation": "I vigili del fuoco sono nel paese."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "feuer",
+          "term": "Feuer",
+          "meaning": "fuoco, incendio",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Feuer",
+          "examples": [
+            {
+              "text": "Das Feuer ist groß.",
+              "translation": "Il fuoco è grande."
+            },
+            {
+              "text": "Im Haus ist ein Feuer.",
+              "translation": "In casa c'è un incendio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "retten",
+          "term": "retten",
+          "meaning": "retten: salvare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gerettet",
+          "preterite": "rettete",
+          "examples": [
+            {
+              "text": "Die Feuerwehr rettet das Kind.",
+              "translation": "I vigili del fuoco salvano il bambino."
+            },
+            {
+              "text": "Der Mann rettete den Hund.",
+              "translation": "L'uomo salvò il cane."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "melden",
+          "term": "melden",
+          "meaning": "melden: segnalare, comunicare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gemeldet",
+          "preterite": "meldete",
+          "examples": [
+            {
+              "text": "Ich melde das Feuer.",
+              "translation": "Segnalo l'incendio."
+            },
+            {
+              "text": "Die Nachbarin meldete den Sturm.",
+              "translation": "La vicina segnalò la tempesta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "aktuell",
+          "term": "aktuell",
+          "meaning": "attuale, di attualità, aggiornato",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Die Zeitung ist aktuell.",
+              "translation": "Il giornale è aggiornato."
+            },
+            {
+              "text": "Das ist ein aktueller Bericht.",
+              "translation": "È un resoconto di attualità."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "suchen",
+            "polizei"
+          ],
+          "explanation": "Il Präteritum regolare è radice + «-te»: «suchen → suchte». «die Polizei» è singolare («sie»), quindi «suchte». Non si mescola con «hat»: o «hat gesucht» o «suchte».",
+          "prompt": "La polizia cercò l'uomo per due ore.",
+          "options": [
+            "Die Polizei suchen den Mann zwei Stunden.",
+            "Die Polizei hat suchte den Mann zwei Stunden.",
+            "Die Polizei suchte den Mann zwei Stunden.",
+            "Die Polizei suchete den Mann zwei Stunden."
+          ],
+          "answer": 2,
+          "id": "die-feuerwehr-rettete-c-suchte",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "retten",
+            "feuerwehr"
+          ],
+          "explanation": "La radice di «retten» finisce in «-t», quindi si inserisce «e»: «rettete». «die Feuerwehr» è singolare: «rettete», non «retteten». «hat» vuole il participio: «hat gerettet».",
+          "prompt": "I vigili del fuoco salvarono il bambino.",
+          "options": [
+            "Die Feuerwehr rettete das Kind.",
+            "Die Feuerwehr retteten das Kind.",
+            "Die Feuerwehr gerettet das Kind.",
+            "Die Feuerwehr hat rettete das Kind."
+          ],
+          "answer": 0,
+          "id": "die-feuerwehr-rettete-c-rettete",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "radio",
+            "bericht",
+            "feuer"
+          ],
+          "explanation": "«der Bericht» è maschile: all'accusativo «einen Bericht». «über» + accusativo quando si parla di un argomento: «über das Feuer». «das Radio» è neutro, a differenza dell'italiano.",
+          "prompt": "Alla radio c'è un resoconto sull'incendio.",
+          "options": [
+            "Im Radio gibt es ein Bericht über das Feuer.",
+            "Im Radio gibt es einen Bericht über dem Feuer.",
+            "Im Radio es gibt einen Bericht über das Feuer.",
+            "Im Radio gibt es einen Bericht über das Feuer."
+          ],
+          "answer": 3,
+          "id": "die-feuerwehr-rettete-c-radio",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "melden",
+            "polizei",
+            "feuer"
+          ],
+          "explanation": "«melden» ha la radice in «-d»: si inserisce «e», «meldete». Il verbo sta al secondo posto, subito dopo «Vor einer Stunde».",
+          "prompt": "Vor einer Stunde ___ die Polizei ein Feuer. (segnalò)",
+          "answers": [
+            "meldete"
+          ],
+          "full": "Vor einer Stunde meldete die Polizei ein Feuer.",
+          "id": "die-feuerwehr-rettete-f-meldete",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "melden",
+            "gemeldet",
+            "meldte"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "retten",
+            "feuerwehr"
+          ],
+          "explanation": "«retten» → «rettete» (radice in «-t», quindi «e» in più). Con «die Feuerwehr» (sie, singolare) la forma è «rettete».",
+          "prompt": "Gestern ___ die Feuerwehr einen Mann. (salvò)",
+          "answers": [
+            "rettete"
+          ],
+          "full": "Gestern rettete die Feuerwehr einen Mann.",
+          "id": "die-feuerwehr-rettete-f-rettete",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "rettet",
+            "retteten",
+            "gerettet"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "berichten",
+            "zeitschrift"
+          ],
+          "explanation": "«berichten» ha la radice in «-t»: si inserisce «e», «berichtete». «die Zeitschrift» è «sie»: stessa forma di «er».",
+          "prompt": "Die Zeitschrift ___ über den Sturm. (riferì)",
+          "answers": [
+            "berichtete"
+          ],
+          "full": "Die Zeitschrift berichtete über den Sturm.",
+          "id": "die-feuerwehr-rettete-f-berichtete",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "berichtet",
+            "berichtte",
+            "berichteten"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "suchen",
+            "polizei"
+          ],
+          "explanation": "Si può usare il Präteritum («suchte») o il Perfekt («hat gesucht»). «der Mann» all'accusativo: «den Mann».",
+          "prompt": "La polizia cercò l'uomo per due ore.",
+          "answers": [
+            "Die Polizei suchte den Mann zwei Stunden.",
+            "Die Polizei suchte den Mann zwei Stunden lang.",
+            "Die Polizei suchte zwei Stunden den Mann.",
+            "Die Polizei suchte zwei Stunden lang den Mann.",
+            "Die Polizei hat den Mann zwei Stunden gesucht.",
+            "Die Polizei hat den Mann zwei Stunden lang gesucht."
+          ],
+          "full": "Die Polizei suchte den Mann zwei Stunden.",
+          "id": "die-feuerwehr-rettete-t-suchte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "melden",
+            "polizei",
+            "feuer"
+          ],
+          "explanation": "«melden» → «meldete» (con la «e»). «vor einer Stunde» = «un'ora fa». Il verbo resta al secondo posto: se la frase inizia con «Vor einer Stunde», segue «meldete».",
+          "prompt": "Un'ora fa la polizia ha segnalato un incendio.",
+          "answers": [
+            "Vor einer Stunde meldete die Polizei ein Feuer.",
+            "Die Polizei meldete vor einer Stunde ein Feuer.",
+            "Vor einer Stunde hat die Polizei ein Feuer gemeldet.",
+            "Die Polizei hat vor einer Stunde ein Feuer gemeldet."
+          ],
+          "full": "Vor einer Stunde meldete die Polizei ein Feuer.",
+          "id": "die-feuerwehr-rettete-t-melden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "artikel",
+            "zeitschrift",
+            "aktuell"
+          ],
+          "explanation": "Qui si usa il Perfekt: «habe ... gelesen». «der Artikel» all'accusativo con aggettivo: «einen aktuellen Artikel». «in einer Zeitschrift»: «in» + dativo, perché si risponde a «dove?».",
+          "prompt": "Ho letto un articolo attuale su una rivista.",
+          "answers": [
+            "Ich habe einen aktuellen Artikel in einer Zeitschrift gelesen.",
+            "Ich habe in einer Zeitschrift einen aktuellen Artikel gelesen."
+          ],
+          "full": "Ich habe einen aktuellen Artikel in einer Zeitschrift gelesen.",
+          "id": "die-feuerwehr-rettete-t-artikel",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "berichten",
+            "feuer"
+          ],
+          "explanation": "Frase completa: «Gestern berichtete die Zeitung über das Feuer.» Il verbo «berichtete» resta al secondo posto, dopo «Gestern».",
+          "prompt": "Ieri il giornale riferì dell'incendio.",
+          "words": [
+            "über",
+            "das",
+            "Gestern",
+            "Feuer",
+            "Zeitung",
+            "die",
+            "berichtete"
+          ],
+          "answer": [
+            "Gestern",
+            "berichtete",
+            "die",
+            "Zeitung",
+            "über",
+            "das",
+            "Feuer"
+          ],
+          "orders": [
+            [
+              "Die",
+              "Zeitung",
+              "berichtete",
+              "gestern",
+              "über",
+              "das",
+              "Feuer"
+            ]
+          ],
+          "id": "die-feuerwehr-rettete-r-zeitung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "sendung",
+            "berichten",
+            "feuer"
+          ],
+          "explanation": "«berichtete» è passato (Präteritum); «berichtet» sarebbe presente. «die Sendung» = la trasmissione, «das Feuer» = l'incendio.",
+          "spoken": "Die Sendung berichtete über das Feuer.",
+          "options": [
+            "La trasmissione riferisce dell'incendio.",
+            "La trasmissione riferì dell'incendio.",
+            "La rivista riferì dell'incendio.",
+            "La trasmissione riferì della tempesta."
+          ],
+          "answer": 1,
+          "id": "die-feuerwehr-rettete-h-sendung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "radio"
+          ],
+          "explanation": "È «das Radio»: neutro, anche se in italiano «la radio» è femminile. Plurale: «die Radios».",
+          "noun": "Radio",
+          "answer": "neuter",
+          "id": "die-feuerwehr-rettete-g-radio",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "polizei",
+            "melden",
+            "feuer"
+          ],
+          "explanation": "«die Polizei» è singolare e femminile: «meldete». «das Feuer» è l'oggetto, neutro.",
+          "spoken": "Die Polizei meldete das Feuer.",
+          "answers": [
+            "Die Polizei meldete das Feuer."
+          ],
+          "id": "die-feuerwehr-rettete-d-polizei",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "der-dieb-lief-weg",
+      "title": "Il ladro scappò",
+      "canDo": "So raccontare al passato una breve storia con i verbi forti più comuni.",
+      "topic": "public",
+      "grammar": "I verbi «forti» cambiano la vocale della radice al Präteritum e non hanno desinenza per «ich» ed «er/sie/es»: «gehen → ging», «kommen → kam», «sehen → sah», «finden → fand», «laufen → lief», «stehlen → stahl», «fangen → fing». Le altre persone: «du ging-st, wir ging-en, ihr ging-t, sie ging-en». Queste forme vanno imparate insieme al verbo, come il participio. Non si aggiunge «-te»: non si dice «gehte», «kommte», «sehte». Con i verbi separabili il prefisso va in fondo alla frase: «Der Dieb lief weg.» Con «als» il verbo va in fondo: «Als die Polizei kam, lief der Dieb weg.» Una nota: «der Zeuge» (il testimone) è un nome «debole»: all'accusativo diventa «den Zeugen».",
+      "grammarTag": "preterite-strong",
+      "intro": {
+        "text": "Verbi forti: vocale diversa, nessuna desinenza per ich/er: lief, stahl, fing, verschwand, schrie.",
+        "examples": [
+          {
+            "text": "Der Dieb lief weg.",
+            "translation": "Il ladro scappò."
+          },
+          {
+            "text": "Jemand stahl die Tasche.",
+            "translation": "Qualcuno rubò la borsa."
+          },
+          {
+            "text": "Als die Polizei kam, verschwand der Dieb.",
+            "translation": "Quando arrivò la polizia, il ladro sparì."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "dieb",
+          "term": "Dieb",
+          "meaning": "ladro",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Diebe",
+          "examples": [
+            {
+              "text": "Der Dieb ist schnell.",
+              "translation": "Il ladro è veloce."
+            },
+            {
+              "text": "Die Polizei sucht den Dieb.",
+              "translation": "La polizia cerca il ladro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "stehlen",
+          "term": "stehlen",
+          "meaning": "stehlen: rubare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gestohlen",
+          "preterite": "stahl",
+          "present": {
+            "du": "stiehlst",
+            "er": "stiehlt"
+          },
+          "examples": [
+            {
+              "text": "Der Dieb stiehlt eine Tasche.",
+              "translation": "Il ladro ruba una borsa."
+            },
+            {
+              "text": "Jemand stahl mein Fahrrad.",
+              "translation": "Qualcuno rubò la mia bicicletta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "fangen",
+          "term": "fangen",
+          "meaning": "fangen: prendere, catturare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gefangen",
+          "preterite": "fing",
+          "present": {
+            "du": "fängst",
+            "er": "fängt"
+          },
+          "examples": [
+            {
+              "text": "Die Polizei fängt den Dieb.",
+              "translation": "La polizia prende il ladro."
+            },
+            {
+              "text": "Gestern fing die Polizei den Dieb.",
+              "translation": "Ieri la polizia prese il ladro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "weglaufen",
+          "term": "weglaufen",
+          "meaning": "weglaufen: scappare, correre via",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "weggelaufen",
+          "preterite": "lief weg",
+          "present": {
+            "du": "läufst weg",
+            "er": "läuft weg"
+          },
+          "examples": [
+            {
+              "text": "Der Hund läuft weg.",
+              "translation": "Il cane scappa."
+            },
+            {
+              "text": "Der Dieb lief schnell weg.",
+              "translation": "Il ladro scappò in fretta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zeuge",
+          "term": "Zeuge",
+          "meaning": "testimone",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Zeugen",
+          "examples": [
+            {
+              "text": "Der Zeuge ist müde.",
+              "translation": "Il testimone è stanco."
+            },
+            {
+              "text": "Die Polizei fragt den Zeugen.",
+              "translation": "La polizia interroga il testimone."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zeugin",
+          "term": "Zeugin",
+          "meaning": "testimone (donna)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Zeuginnen",
+          "examples": [
+            {
+              "text": "Die Zeugin hat alles gesehen.",
+              "translation": "La testimone ha visto tutto."
+            },
+            {
+              "text": "Die Zeugin wartet auf die Polizei.",
+              "translation": "La testimone aspetta la polizia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verschwinden",
+          "term": "verschwinden",
+          "meaning": "verschwinden: sparire, scomparire",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "verschwunden",
+          "preterite": "verschwand",
+          "examples": [
+            {
+              "text": "Der Mann verschwindet im Wald.",
+              "translation": "L'uomo sparisce nel bosco."
+            },
+            {
+              "text": "Meine Tasche verschwand.",
+              "translation": "La mia borsa sparì."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schreien",
+          "term": "schreien",
+          "meaning": "schreien: gridare, urlare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschrien",
+          "preterite": "schrie",
+          "examples": [
+            {
+              "text": "Das Kind schreit laut.",
+              "translation": "Il bambino urla forte."
+            },
+            {
+              "text": "Die Frau schrie.",
+              "translation": "La donna gridò."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "jemand",
+          "term": "jemand",
+          "meaning": "jemand: qualcuno",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Jemand ist im Haus.",
+              "translation": "Qualcuno è in casa."
+            },
+            {
+              "text": "Jemand ruft die Polizei.",
+              "translation": "Qualcuno chiama la polizia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "niemand",
+          "term": "niemand",
+          "meaning": "niemand: nessuno (con il verbo non si usa «nicht»)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Niemand ist im Haus.",
+              "translation": "Nessuno è in casa."
+            },
+            {
+              "text": "Niemand ruft die Polizei.",
+              "translation": "Nessuno chiama la polizia."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "stehlen",
+            "dieb"
+          ],
+          "explanation": "«stehlen» è un verbo forte: «stahl» (ich/er). Non prende «-te»: «stehlte» non esiste. «gestohlen» è il participio e si usa solo con «hat».",
+          "prompt": "Il ladro rubò una borsa.",
+          "options": [
+            "Der Dieb stehlte eine Tasche.",
+            "Der Dieb stohl eine Tasche.",
+            "Der Dieb stahl eine Tasche.",
+            "Der Dieb gestohlen eine Tasche."
+          ],
+          "answer": 2,
+          "id": "der-dieb-lief-weg-c-stahl",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "weglaufen",
+            "dieb",
+            "kommen"
+          ],
+          "explanation": "«weglaufen» è separabile: «lief ... weg», con «weg» in fondo. Dopo «als» il verbo va in fondo e al passato è «kam» (verbo forte), non «kommte».",
+          "prompt": "Il ladro scappò quando arrivò la polizia.",
+          "options": [
+            "Der Dieb lief weg, als die Polizei kam.",
+            "Der Dieb lief weg, als die Polizei kommte.",
+            "Der Dieb weglief, als die Polizei kam.",
+            "Der Dieb lief weg, als die Polizei gekommen."
+          ],
+          "answer": 0,
+          "id": "der-dieb-lief-weg-c-lief",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "zeugin",
+            "sehen"
+          ],
+          "explanation": "«sehen» → «sah» (verbo forte). «der Mann» è l'oggetto: accusativo, «den Mann». «die Zeugin» è singolare: «sah», non «sahen».",
+          "prompt": "La testimone vide l'uomo.",
+          "options": [
+            "Die Zeugin sehte den Mann.",
+            "Die Zeugin sah der Mann.",
+            "Die Zeugin sahen den Mann.",
+            "Die Zeugin sah den Mann."
+          ],
+          "answer": 3,
+          "id": "der-dieb-lief-weg-c-zeugin",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "sehen",
+            "niemand"
+          ],
+          "explanation": "«sehen» al Präteritum: «ich/er sah». Niente «-te» e nessuna desinenza per «er» o per «niemand».",
+          "prompt": "Gestern ___ niemand den Dieb. (vide)",
+          "answers": [
+            "sah"
+          ],
+          "full": "Gestern sah niemand den Dieb.",
+          "id": "der-dieb-lief-weg-f-sah",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "sehte",
+            "sieht",
+            "gesehen"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "weglaufen",
+            "dieb"
+          ],
+          "explanation": "«weglaufen» al Präteritum: «lief ... weg». Il prefisso «weg» va in fondo alla frase.",
+          "prompt": "Der Dieb ___ schnell weg. (scappò)",
+          "answers": [
+            "lief"
+          ],
+          "full": "Der Dieb lief schnell weg.",
+          "id": "der-dieb-lief-weg-f-lief",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "läuft",
+            "laufte",
+            "gelaufen"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verschwinden",
+            "jemand"
+          ],
+          "explanation": "«verschwinden» è forte: «verschwand». Non è «verschwindete». Il participio è «verschwunden» (con «ist»).",
+          "prompt": "Jemand schrie, und der Dieb ___. (sparì)",
+          "answers": [
+            "verschwand"
+          ],
+          "full": "Jemand schrie, und der Dieb verschwand.",
+          "id": "der-dieb-lief-weg-f-verschwand",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "verschwindete",
+            "verschwindet",
+            "verschwunden"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "fangen",
+            "polizei",
+            "dieb"
+          ],
+          "explanation": "«fangen» → «fing» (verbo forte). «der Dieb» è l'oggetto: accusativo, «den Dieb». Si può dire anche al Perfekt: «hat ... gefangen».",
+          "prompt": "La polizia prese il ladro.",
+          "answers": [
+            "Die Polizei fing den Dieb.",
+            "Die Polizei hat den Dieb gefangen."
+          ],
+          "full": "Die Polizei fing den Dieb.",
+          "id": "der-dieb-lief-weg-t-fing",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "niemand",
+            "sehen",
+            "dieb"
+          ],
+          "explanation": "«niemand» = «nessuno» e basta: non si aggiunge «nicht». «sehen» → «sah» (o «hat gesehen»). Il ladro è l'oggetto: «den Dieb».",
+          "prompt": "Nessuno vide il ladro.",
+          "answers": [
+            "Niemand sah den Dieb.",
+            "Niemand hat den Dieb gesehen."
+          ],
+          "full": "Niemand sah den Dieb.",
+          "id": "der-dieb-lief-weg-t-niemand",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "jemand",
+            "schreien",
+            "verschwinden"
+          ],
+          "explanation": "«schreien» → «schrie»; «verschwinden» → «verschwand». Due frasi principali unite da «und»: il verbo resta al secondo posto in ciascuna.",
+          "prompt": "Qualcuno gridò e il ladro sparì.",
+          "answers": [
+            "Jemand schrie, und der Dieb verschwand.",
+            "Jemand schrie und der Dieb verschwand.",
+            "Jemand hat geschrien, und der Dieb ist verschwunden."
+          ],
+          "full": "Jemand schrie, und der Dieb verschwand.",
+          "id": "der-dieb-lief-weg-t-schrie",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "weglaufen",
+            "kommen"
+          ],
+          "explanation": "Frase completa: «Als die Polizei kam, lief der Dieb weg.» Dopo «als» il verbo «kam» va in fondo. Poi la frase principale riparte con il verbo: «lief der Dieb weg».",
+          "prompt": "Appena la polizia fu lì, il ladro corse via.",
+          "words": [
+            "die",
+            "Dieb",
+            "der",
+            "lief",
+            "weg",
+            "Als",
+            "Polizei",
+            "kam"
+          ],
+          "answer": [
+            "Als",
+            "die",
+            "Polizei",
+            "kam",
+            "lief",
+            "der",
+            "Dieb",
+            "weg"
+          ],
+          "id": "der-dieb-lief-weg-r-als",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "zeuge",
+            "finden"
+          ],
+          "explanation": "«fand» è il Präteritum di «finden». «der Zeuge» è maschile (il testimone); la donna sarebbe «die Zeugin».",
+          "spoken": "Der Zeuge fand die Tasche.",
+          "options": [
+            "Il testimone trova la borsa.",
+            "Il testimone trovò la borsa.",
+            "La testimone trovò la borsa.",
+            "Il testimone perse la borsa."
+          ],
+          "answer": 1,
+          "id": "der-dieb-lief-weg-h-zeuge",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "zeuge"
+          ],
+          "explanation": "È «der Zeuge», maschile, con il femminile «die Zeugin». Plurale: «die Zeugen». Come «der Kollege», all'accusativo fa «den Zeugen».",
+          "noun": "Zeuge",
+          "answer": "masculine",
+          "id": "der-dieb-lief-weg-g-zeuge",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "niemand",
+            "sehen",
+            "dieb"
+          ],
+          "explanation": "«niemand» = «nessuno». «sah» è il Präteritum di «sehen». «den Dieb» è accusativo maschile.",
+          "spoken": "Niemand sah den Dieb.",
+          "answers": [
+            "Niemand sah den Dieb."
+          ],
+          "id": "der-dieb-lief-weg-d-niemand",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "ich-dachte-es-brennt",
+      "title": "Pensavo, sapevo, conoscevo",
+      "canDo": "So raccontare che cosa pensavo, sapevo o dicevo in una situazione passata.",
+      "topic": "public",
+      "grammar": "Alcuni verbi sono «misti»: cambiano la vocale come i verbi forti, ma prendono anche «-te» come i verbi regolari. I più usati: «denken → ich dachte», «wissen → ich wusste», «bringen → ich brachte», «brennen → ich brannte», «nennen → ich nannte». Le desinenze sono quelle dei verbi regolari: «ich dachte, du dachtest, er dachte, wir dachten, ihr dachtet, sie dachten». Non si dice «denkte», «wisste», «bringte»: la vocale cambia sempre. «Ich dachte, es brennt» = «pensavo che bruciasse»: in tedesco dopo «dachte» il presente nella frase seguente è normale. Anche «ich wusste, dass ...» porta il verbo in fondo.",
+      "grammarTag": "preterite-mixed",
+      "intro": {
+        "text": "Verbi misti: nuova vocale + -te (dachte, wusste, brachte, brannte, nannte).",
+        "examples": [
+          {
+            "text": "Ich dachte, es brennt.",
+            "translation": "Pensavo che bruciasse."
+          },
+          {
+            "text": "Ich wusste, dass das eine Gefahr war.",
+            "translation": "Sapevo che era un pericolo."
+          },
+          {
+            "text": "Die Kerze brannte die ganze Nacht.",
+            "translation": "La candela bruciò tutta la notte."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "brennen",
+          "term": "brennen",
+          "meaning": "brennen: bruciare, essere acceso",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gebrannt",
+          "preterite": "brannte",
+          "examples": [
+            {
+              "text": "Das Feuer brennt.",
+              "translation": "Il fuoco brucia."
+            },
+            {
+              "text": "Die Kerze brannte.",
+              "translation": "La candela bruciava."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "nennen",
+          "term": "nennen",
+          "meaning": "nennen: dire, nominare, chiamare (per nome)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "genannt",
+          "preterite": "nannte",
+          "examples": [
+            {
+              "text": "Der Mann nannte keinen Namen.",
+              "translation": "L'uomo non fece nessun nome."
+            },
+            {
+              "text": "Wie nennt man das?",
+              "translation": "Come si chiama questo?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rauch",
+          "term": "Rauch",
+          "meaning": "fumo",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Rauch ist schwarz.",
+              "translation": "Il fumo è nero."
+            },
+            {
+              "text": "Ich sehe Rauch im Haus.",
+              "translation": "Vedo del fumo in casa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gefahr",
+          "term": "Gefahr",
+          "meaning": "pericolo",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Gefahren",
+          "examples": [
+            {
+              "text": "Das Feuer ist eine Gefahr.",
+              "translation": "Il fuoco è un pericolo."
+            },
+            {
+              "text": "Es gibt keine Gefahr.",
+              "translation": "Non c'è pericolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "alarm",
+          "term": "Alarm",
+          "meaning": "allarme",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Alarme",
+          "examples": [
+            {
+              "text": "Der Alarm ist laut.",
+              "translation": "L'allarme è forte."
+            },
+            {
+              "text": "Das ist ein falscher Alarm.",
+              "translation": "È un falso allarme."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kerze",
+          "term": "Kerze",
+          "meaning": "candela",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Kerzen",
+          "examples": [
+            {
+              "text": "Die Kerze brennt.",
+              "translation": "La candela è accesa."
+            },
+            {
+              "text": "Wir haben drei Kerzen.",
+              "translation": "Abbiamo tre candele."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "streichholz",
+          "term": "Streichholz",
+          "meaning": "fiammifero",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Streichhölzer",
+          "examples": [
+            {
+              "text": "Ich brauche ein Streichholz.",
+              "translation": "Mi serve un fiammifero."
+            },
+            {
+              "text": "Die Streichhölzer sind in der Küche.",
+              "translation": "I fiammiferi sono in cucina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "loeschen",
+          "term": "löschen",
+          "meaning": "löschen: spegnere (fuoco, luce), estinguere",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gelöscht",
+          "preterite": "löschte",
+          "examples": [
+            {
+              "text": "Die Feuerwehr löscht das Feuer.",
+              "translation": "I vigili del fuoco spengono l'incendio."
+            },
+            {
+              "text": "Ich löschte die Kerze.",
+              "translation": "Spensi la candela."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "missverstaendnis",
+          "term": "Missverständnis",
+          "meaning": "malinteso",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Missverständnisse",
+          "examples": [
+            {
+              "text": "Das ist ein Missverständnis.",
+              "translation": "È un malinteso."
+            },
+            {
+              "text": "Es gibt ein Missverständnis.",
+              "translation": "C'è un malinteso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "irrtum",
+          "term": "Irrtum",
+          "meaning": "errore, sbaglio (di valutazione)",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Irrtümer",
+          "examples": [
+            {
+              "text": "Das ist ein Irrtum.",
+              "translation": "Questo è uno sbaglio."
+            },
+            {
+              "text": "Ein Irrtum ist möglich.",
+              "translation": "Uno sbaglio è possibile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "aufgeregt",
+          "term": "aufgeregt",
+          "meaning": "agitato, eccitato",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Kind ist aufgeregt.",
+              "translation": "Il bambino è agitato."
+            },
+            {
+              "text": "Sie ist sehr aufgeregt.",
+              "translation": "È molto agitata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verwechseln",
+          "term": "verwechseln",
+          "meaning": "verwechseln: confondere (una cosa con un'altra)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verwechselt",
+          "preterite": "verwechselte",
+          "examples": [
+            {
+              "text": "Er verwechselt oft die Kerzen.",
+              "translation": "Confonde spesso le candele."
+            },
+            {
+              "text": "Er verwechselte die Tage.",
+              "translation": "Confuse i giorni."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "brennen"
+          ],
+          "explanation": "«denken» è un verbo misto: «dachte» (cambia la vocale, più «-te»). Non è «denkte». «es» vuole «brennt»; «gedacht» è un participio e senza «habe» non è un passato.",
+          "prompt": "Pensavo che bruciasse.",
+          "options": [
+            "Ich denkte, es brennt.",
+            "Ich dachte, es brennen.",
+            "Ich dachte, es brennt.",
+            "Ich gedacht, es brennt."
+          ],
+          "answer": 2,
+          "id": "ich-dachte-es-brennt-c-dachte",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "kerze",
+            "brennen"
+          ],
+          "explanation": "«wissen → wusste», «brennen → brannte»: vocale nuova più «-te». Dopo «dass» il verbo va in fondo, ed è «brannte», non il participio da solo.",
+          "prompt": "Sapevo che la candela bruciava.",
+          "options": [
+            "Ich wusste, dass die Kerze brannte.",
+            "Ich wisste, dass die Kerze brannte.",
+            "Ich wusste, dass die Kerze gebrannt.",
+            "Ich wusste, dass brannte die Kerze."
+          ],
+          "answer": 0,
+          "id": "ich-dachte-es-brennt-c-wusste",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "streichholz"
+          ],
+          "explanation": "«bringen → brachte» (verbo misto). «das Streichholz» fa il plurale con la dieresi: «die Streichhölzer». «der Nachbar» è singolare: «brachte».",
+          "prompt": "Il vicino portò i fiammiferi.",
+          "options": [
+            "Der Nachbar bringte die Streichhölzer.",
+            "Der Nachbar brachte die Streichholzer.",
+            "Der Nachbar brachten die Streichhölzer.",
+            "Der Nachbar brachte die Streichhölzer."
+          ],
+          "answer": 3,
+          "id": "ich-dachte-es-brennt-c-brachte",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wissen",
+            "gefahr"
+          ],
+          "explanation": "«wissen → wusste» (verbo misto). Dopo la virgola, con «dass», il verbo va in fondo: «dass das eine Gefahr ist».",
+          "prompt": "Ich ___, dass das eine Gefahr ist. (sapevo)",
+          "answers": [
+            "wusste"
+          ],
+          "full": "Ich wusste, dass das eine Gefahr ist.",
+          "id": "ich-dachte-es-brennt-f-wusste",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wisste",
+            "wusstete",
+            "gewusst"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "brennen",
+            "kerze"
+          ],
+          "explanation": "«brennen → brannte» (verbo misto). «die ganze Nacht» è un accusativo di tempo: dura tutta la notte.",
+          "prompt": "Die Kerze ___ die ganze Nacht. (bruciò)",
+          "answers": [
+            "brannte"
+          ],
+          "full": "Die Kerze brannte die ganze Nacht.",
+          "id": "ich-dachte-es-brennt-f-brannte",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "brennte",
+            "brennt",
+            "gebrannt"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "nennen"
+          ],
+          "explanation": "«nennen → nannte» (verbo misto). «kein» vuole l'accusativo maschile: «keinen Namen».",
+          "prompt": "Der Zeuge ___ keinen Namen. (disse)",
+          "answers": [
+            "nannte"
+          ],
+          "full": "Der Zeuge nannte keinen Namen.",
+          "id": "ich-dachte-es-brennt-f-nannte",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "nennte",
+            "nennt",
+            "genannt"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "alarm"
+          ],
+          "explanation": "Dopo «dachte» si può usare il presente («ist») o il passato («war»). Con «dass» il verbo va in fondo: «dass das ein Alarm ist».",
+          "prompt": "Pensavo che fosse un allarme.",
+          "answers": [
+            "Ich dachte, das ist ein Alarm.",
+            "Ich dachte, dass das ein Alarm ist.",
+            "Ich dachte, das war ein Alarm.",
+            "Ich dachte, dass das ein Alarm war."
+          ],
+          "full": "Ich dachte, das ist ein Alarm.",
+          "id": "ich-dachte-es-brennt-t-alarm",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verwechseln",
+            "kerze",
+            "streichholz"
+          ],
+          "explanation": "«verwechseln … mit» + dativo: «mit den Streichhölzern» (plurale dativo: «-n» già presente in «Streichhölzern»). Passato: «habe ... verwechselt» o «verwechselte».",
+          "prompt": "Ho confuso le candele con i fiammiferi.",
+          "answers": [
+            "Ich habe die Kerzen mit den Streichhölzern verwechselt.",
+            "Ich verwechselte die Kerzen mit den Streichhölzern."
+          ],
+          "full": "Ich habe die Kerzen mit den Streichhölzern verwechselt.",
+          "id": "ich-dachte-es-brennt-t-verwechselt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "missverstaendnis",
+            "irrtum"
+          ],
+          "explanation": "«kein» nega un nome: «kein Irrtum». «das Missverständnis» è neutro (con «ein»), «der Irrtum» è maschile.",
+          "prompt": "Era solo un malinteso, non uno sbaglio.",
+          "answers": [
+            "Es war nur ein Missverständnis, kein Irrtum.",
+            "Es war nur ein Missverständnis und kein Irrtum.",
+            "Das war nur ein Missverständnis, kein Irrtum."
+          ],
+          "full": "Es war nur ein Missverständnis, kein Irrtum.",
+          "id": "ich-dachte-es-brennt-t-irrtum",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "rauch"
+          ],
+          "explanation": "Frase completa: «Der Rauch kam aus der Küche.» «aus» + dativo: «aus der Küche».",
+          "prompt": "Il fumo veniva dalla cucina.",
+          "words": [
+            "aus",
+            "Küche",
+            "Der",
+            "kam",
+            "der",
+            "Rauch"
+          ],
+          "answer": [
+            "Der",
+            "Rauch",
+            "kam",
+            "aus",
+            "der",
+            "Küche"
+          ],
+          "orders": [
+            [
+              "Aus",
+              "der",
+              "Küche",
+              "kam",
+              "der",
+              "Rauch"
+            ]
+          ],
+          "id": "ich-dachte-es-brennt-r-rauch",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "aufgeregt"
+          ],
+          "explanation": "«war» è il passato di «sein»: era. «die Nachbarin» è femminile. «aufgeregt» = agitato, emozionato.",
+          "spoken": "Die Nachbarin war sehr aufgeregt.",
+          "options": [
+            "La vicina è molto agitata.",
+            "La vicina era molto agitata.",
+            "Il vicino era molto agitato.",
+            "La vicina era molto stanca."
+          ],
+          "answer": 1,
+          "id": "ich-dachte-es-brennt-h-aufgeregt",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "streichholz"
+          ],
+          "explanation": "È «das Streichholz», neutro. Plurale: «die Streichhölzer», con la dieresi.",
+          "noun": "Streichholz",
+          "answer": "neuter",
+          "id": "ich-dachte-es-brennt-g-streichholz",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "loeschen",
+            "kerze"
+          ],
+          "explanation": "«löschen» è regolare: «löschte» (con -te). «die Kerze» è femminile.",
+          "spoken": "Er löschte die Kerze.",
+          "answers": [
+            "Er löschte die Kerze."
+          ],
+          "id": "ich-dachte-es-brennt-d-loeschen",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "es-war-einmal",
+      "title": "C'era una volta",
+      "canDo": "So scegliere tra Perfekt e Präteritum e leggere una breve fiaba.",
+      "topic": "personal",
+      "grammar": "In tedesco si sceglie il tempo in base a dove si parla. Quando si racconta a voce che cosa è successo, si usa il «Perfekt»: «Gestern habe ich einen Wolf gesehen.» Nelle fiabe, nei romanzi e nei giornali si usa il «Präteritum»: «Es war einmal ein König. Er hatte eine Tochter.» Fanno eccezione «sein», «haben» e i verbi modali: «war, hatte, konnte, wollte, musste» si usano al Präteritum anche nel parlato («Ich war gestern müde», non «Ich bin gestern müde gewesen»). Attenzione: non è la differenza italiana tra passato prossimo e imperfetto. In tedesco, il Präteritum e il Perfekt dicono la stessa cosa; cambia solo il registro. Una fiaba comincia con «Es war einmal ...» e finisce spesso con il «Ende».",
+      "grammarTag": "preterite-or-perfect",
+      "intro": {
+        "text": "Parlato: Perfekt. Racconto scritto, fiaba, notizia: Präteritum. «war», «hatte» e i modali vanno bene in tutti e due.",
+        "examples": [
+          {
+            "text": "Es war einmal ein König.",
+            "translation": "C'era una volta un re."
+          },
+          {
+            "text": "Der König hatte eine Tochter.",
+            "translation": "Il re aveva una figlia."
+          },
+          {
+            "text": "Gestern habe ich einen Wolf gesehen.",
+            "translation": "Ieri ho visto un lupo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "es-war-einmal",
+          "term": "Es war einmal",
+          "meaning": "c'era una volta (inizio di una fiaba)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Es war einmal eine Prinzessin.",
+              "translation": "C'era una volta una principessa."
+            },
+            {
+              "text": "Es war einmal ein Wolf.",
+              "translation": "C'era una volta un lupo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "koenig",
+          "term": "König",
+          "meaning": "re",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Könige",
+          "examples": [
+            {
+              "text": "Der König ist alt.",
+              "translation": "Il re è vecchio."
+            },
+            {
+              "text": "Der König wohnt im Schloss.",
+              "translation": "Il re abita nel castello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "koenigin",
+          "term": "Königin",
+          "meaning": "regina",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Königinnen",
+          "examples": [
+            {
+              "text": "Die Königin ist schön.",
+              "translation": "La regina è bella."
+            },
+            {
+              "text": "Die Königin wohnte im Schloss.",
+              "translation": "La regina abitava nel castello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "prinz",
+          "term": "Prinz",
+          "meaning": "principe",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Prinzen",
+          "examples": [
+            {
+              "text": "Der Prinz ist jung.",
+              "translation": "Il principe è giovane."
+            },
+            {
+              "text": "Der Prinz hatte einen Hund.",
+              "translation": "Il principe aveva un cane."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "prinzessin",
+          "term": "Prinzessin",
+          "meaning": "principessa",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Prinzessinnen",
+          "examples": [
+            {
+              "text": "Die Prinzessin ist traurig.",
+              "translation": "La principessa è triste."
+            },
+            {
+              "text": "Die Prinzessin fand das Schloss.",
+              "translation": "La principessa trovò il castello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hexe",
+          "term": "Hexe",
+          "meaning": "strega",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Hexen",
+          "examples": [
+            {
+              "text": "Die Hexe wohnt im Wald.",
+              "translation": "La strega abita nel bosco."
+            },
+            {
+              "text": "Die Hexe ist alt.",
+              "translation": "La strega è vecchia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wolf",
+          "term": "Wolf",
+          "meaning": "lupo",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Wölfe",
+          "examples": [
+            {
+              "text": "Der Wolf ist im Wald.",
+              "translation": "Il lupo è nel bosco."
+            },
+            {
+              "text": "Wir haben einen Wolf gesehen.",
+              "translation": "Abbiamo visto un lupo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "held",
+          "term": "Held",
+          "meaning": "eroe",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Helden",
+          "examples": [
+            {
+              "text": "Der Held ist stark.",
+              "translation": "L'eroe è forte."
+            },
+            {
+              "text": "Der Held half dem Kind.",
+              "translation": "L'eroe aiutò il bambino."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "heldin",
+          "term": "Heldin",
+          "meaning": "eroina",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Heldinnen",
+          "examples": [
+            {
+              "text": "Die Heldin ist mutig.",
+              "translation": "L'eroina è coraggiosa."
+            },
+            {
+              "text": "Die Heldin ging in den Wald.",
+              "translation": "L'eroina andò nel bosco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "mutig",
+          "term": "mutig",
+          "meaning": "coraggioso",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Kind ist mutig.",
+              "translation": "Il bambino è coraggioso."
+            },
+            {
+              "text": "Der Held war sehr mutig.",
+              "translation": "L'eroe era molto coraggioso."
+            }
+          ],
+          "comparative": "mutiger",
+          "superlative": "am mutigsten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anfang",
+          "term": "Anfang",
+          "meaning": "inizio",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Anfänge",
+          "examples": [
+            {
+              "text": "Der Anfang ist schön.",
+              "translation": "L'inizio è bello."
+            },
+            {
+              "text": "Am Anfang war es dunkel.",
+              "translation": "All'inizio era buio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ende",
+          "term": "Ende",
+          "meaning": "fine",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Enden",
+          "examples": [
+            {
+              "text": "Das Ende ist traurig.",
+              "translation": "La fine è triste."
+            },
+            {
+              "text": "Am Ende kommt der Prinz.",
+              "translation": "Alla fine arriva il principe."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "es-war-einmal",
+            "koenig"
+          ],
+          "explanation": "«Es war einmal» è la formula d'inizio delle fiabe, scritta con «einmal» in una parola. Dopo «es war» il nome è nominativo: «ein König», non «einen».",
+          "prompt": "C'era una volta un re.",
+          "options": [
+            "Es war einmal einen König.",
+            "Es war ein Mal ein König.",
+            "Es war einmal ein König.",
+            "Es einmal war ein König."
+          ],
+          "answer": 2,
+          "id": "es-war-einmal-c-einmal",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "prinzessin",
+            "wolf"
+          ],
+          "explanation": "«finden» è forte: «fand» (non «findete»). «der Wolf» è l'oggetto: accusativo, «einen Wolf». «im Wald» = «in dem Wald»: «in» + articolo si fonde.",
+          "prompt": "La principessa trovò un lupo nel bosco.",
+          "options": [
+            "Die Prinzessin fand einen Wolf im Wald.",
+            "Die Prinzessin findete einen Wolf im Wald.",
+            "Die Prinzessin fand ein Wolf im Wald.",
+            "Die Prinzessin fand einen Wolf in Wald."
+          ],
+          "answer": 0,
+          "id": "es-war-einmal-c-prinzessin",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "held",
+            "mutig"
+          ],
+          "explanation": "«der Held» è maschile e singolare: «war». Dopo «sein» l'aggettivo resta senza desinenza: «mutig».",
+          "prompt": "L'eroe era coraggioso.",
+          "options": [
+            "Der Held war mutigen.",
+            "Die Held war mutig.",
+            "Der Held waren mutig.",
+            "Der Held war mutig."
+          ],
+          "answer": 3,
+          "id": "es-war-einmal-c-held",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wolf"
+          ],
+          "explanation": "A voce si usa il Perfekt: «habe ... gesehen». Il participio va in fondo alla frase.",
+          "prompt": "Gestern habe ich einen Wolf ___. (visto)",
+          "answers": [
+            "gesehen"
+          ],
+          "full": "Gestern habe ich einen Wolf gesehen.",
+          "id": "es-war-einmal-f-gesehen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "sah",
+            "sehen",
+            "gesah"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "koenigin"
+          ],
+          "explanation": "«wohnen» è regolare: «wohnte». Nelle fiabe si usa il Präteritum. «im Schloss» = «in dem Schloss».",
+          "prompt": "Die Königin ___ im Schloss. (abitava)",
+          "answers": [
+            "wohnte"
+          ],
+          "full": "Die Königin wohnte im Schloss.",
+          "id": "es-war-einmal-f-wohnte",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wohnt",
+            "wohnten",
+            "gewohnt"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "prinz"
+          ],
+          "explanation": "«war» è il Präteritum di «sein». Le fiabe cominciano con «Es war einmal ...».",
+          "prompt": "Es ___ einmal ein Prinz. (c'era)",
+          "answers": [
+            "war"
+          ],
+          "full": "Es war einmal ein Prinz.",
+          "id": "es-war-einmal-f-war",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ist",
+            "wurde",
+            "gewesen"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "prinz",
+            "wolf"
+          ],
+          "explanation": "«hatte» è il Präteritum di «haben»; si usa anche nel parlato. «der Wolf» all'accusativo: «einen Wolf».",
+          "prompt": "Il principe aveva un lupo.",
+          "answers": [
+            "Der Prinz hatte einen Wolf."
+          ],
+          "full": "Der Prinz hatte einen Wolf.",
+          "id": "es-war-einmal-t-hatte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "heldin",
+            "hexe"
+          ],
+          "explanation": "«gehen» → «ging» (verbo forte). «zu» + persona vuole il dativo: «zur Hexe» = «zu der Hexe». Al Perfekt: «ist gegangen».",
+          "prompt": "L'eroina andò dalla strega.",
+          "answers": [
+            "Die Heldin ging zur Hexe.",
+            "Die Heldin ging zu der Hexe.",
+            "Die Heldin ist zur Hexe gegangen.",
+            "Die Heldin ist zu der Hexe gegangen."
+          ],
+          "full": "Die Heldin ging zur Hexe.",
+          "id": "es-war-einmal-t-heldin",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "anfang",
+            "ende"
+          ],
+          "explanation": "«der Anfang» è maschile, «das Ende» è neutro. Il verbo «sein» va bene al presente o al Präteritum: «ist» o «war».",
+          "prompt": "L'inizio è bello e la fine è triste.",
+          "answers": [
+            "Der Anfang ist schön und das Ende ist traurig.",
+            "Der Anfang ist schön, und das Ende ist traurig.",
+            "Der Anfang war schön und das Ende war traurig.",
+            "Der Anfang war schön, und das Ende war traurig."
+          ],
+          "full": "Der Anfang ist schön und das Ende ist traurig.",
+          "id": "es-war-einmal-t-ende",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "koenig"
+          ],
+          "explanation": "Frase completa: «Der König hatte eine schöne Tochter.» «eine schöne Tochter»: accusativo femminile, con «-e» nell'aggettivo.",
+          "prompt": "Il re aveva una bella figlia.",
+          "words": [
+            "schöne",
+            "Der",
+            "Tochter",
+            "eine",
+            "König",
+            "hatte"
+          ],
+          "answer": [
+            "Der",
+            "König",
+            "hatte",
+            "eine",
+            "schöne",
+            "Tochter"
+          ],
+          "id": "es-war-einmal-r-koenig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "koenig",
+            "koenigin",
+            "es-war-einmal"
+          ],
+          "explanation": "«Es war einmal» = «c'era una volta». «der König» e «die Königin»: il femminile si forma con «-in».",
+          "spoken": "Es war einmal ein König und eine Königin.",
+          "options": [
+            "C'era una volta una regina e un re.",
+            "C'era una volta un re e una regina.",
+            "C'è un re e una regina.",
+            "C'era una volta un re e una principessa."
+          ],
+          "answer": 1,
+          "id": "es-war-einmal-h-koenigin",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "ende"
+          ],
+          "explanation": "È «das Ende», neutro. Plurale: «die Enden». Il contrario è «der Anfang», maschile.",
+          "noun": "Ende",
+          "answer": "neuter",
+          "id": "es-war-einmal-g-ende",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "hexe",
+            "es-war-einmal"
+          ],
+          "explanation": "«Es war einmal» apre la fiaba. «die Hexe» è femminile: «eine Hexe».",
+          "spoken": "Es war einmal eine Hexe.",
+          "answers": [
+            "Es war einmal eine Hexe."
+          ],
+          "id": "es-war-einmal-d-hexe",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "als-oder-wenn",
+      "title": "Una volta o ogni volta?",
+      "canDo": "So parlare di una serie e dire «quando» con als e wenn.",
+      "topic": "personal",
+      "grammar": "Per dire «quando» in tedesco ci sono due parole. «als» si usa per un fatto singolo nel passato: «Als ich klein war, sah ich viel fern.» «wenn» si usa per un fatto che si ripete («ogni volta che») e per il presente e il futuro: «Jedes Mal, wenn ich die Serie sehe, lache ich.» Con «jedes Mal» e «immer» si usa sempre «wenn», anche nel passato: «Jedes Mal, wenn ich den Fernseher einschaltete, kam Werbung.» In tutti e due i casi il verbo va in fondo alla frase secondaria; il verbo separabile si riunisce: «wenn ich den Fernseher einschalte». Dopo la virgola la frase principale comincia con il verbo: «..., kommt Werbung».",
+      "grammarTag": "conjunction-als",
+      "intro": {
+        "text": "als = una volta nel passato; wenn = ogni volta, presente e futuro. Il verbo va in fondo.",
+        "examples": [
+          {
+            "text": "Als ich klein war, sah ich viel fern.",
+            "translation": "Quando ero piccolo guardavo molta tv."
+          },
+          {
+            "text": "Jedes Mal, wenn ich die Serie sehe, lache ich.",
+            "translation": "Ogni volta che vedo la serie, rido."
+          },
+          {
+            "text": "Wenn ich Zeit habe, schalte ich den Fernseher ein.",
+            "translation": "Quando ho tempo, accendo la tv."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "jedes-mal",
+          "term": "jedes Mal",
+          "meaning": "ogni volta (che)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Jedes Mal, wenn es regnet, bleibe ich zu Hause.",
+              "translation": "Ogni volta che piove, resto a casa."
+            },
+            {
+              "text": "Jedes Mal lacht das Publikum.",
+              "translation": "Ogni volta il pubblico ride."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "internet",
+          "term": "Internet",
+          "meaning": "Internet (sempre senza plurale)",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Das Internet ist schnell.",
+              "translation": "Internet è veloce."
+            },
+            {
+              "text": "Im Internet gibt es viele Sendungen.",
+              "translation": "Su Internet ci sono molte trasmissioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "serie",
+          "term": "Serie",
+          "meaning": "serie (televisiva)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Serien",
+          "examples": [
+            {
+              "text": "Die Serie ist neu.",
+              "translation": "La serie è nuova."
+            },
+            {
+              "text": "Ich sehe jeden Abend eine Serie.",
+              "translation": "Guardo una serie ogni sera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zuschauer",
+          "term": "Zuschauer",
+          "meaning": "spettatore",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Zuschauer",
+          "examples": [
+            {
+              "text": "Der Zuschauer lacht.",
+              "translation": "Lo spettatore ride."
+            },
+            {
+              "text": "Die Zuschauer warten auf die Sendung.",
+              "translation": "Gli spettatori aspettano la trasmissione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zuschauerin",
+          "term": "Zuschauerin",
+          "meaning": "spettatrice",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Zuschauerinnen",
+          "examples": [
+            {
+              "text": "Die Zuschauerin ist müde.",
+              "translation": "La spettatrice è stanca."
+            },
+            {
+              "text": "Die Zuschauerin sieht die Serie.",
+              "translation": "La spettatrice guarda la serie."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "handlung",
+          "term": "Handlung",
+          "meaning": "trama, azione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Handlungen",
+          "examples": [
+            {
+              "text": "Die Handlung ist lang.",
+              "translation": "La trama è lunga."
+            },
+            {
+              "text": "Ich kenne die Handlung nicht.",
+              "translation": "Non conosco la trama."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "publikum",
+          "term": "Publikum",
+          "meaning": "pubblico",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Das Publikum ist laut.",
+              "translation": "Il pubblico è rumoroso."
+            },
+            {
+              "text": "Das Publikum wartet auf die Sendung.",
+              "translation": "Il pubblico aspetta la trasmissione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "szene",
+          "term": "Szene",
+          "meaning": "scena",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Szenen",
+          "examples": [
+            {
+              "text": "Die Szene ist lang.",
+              "translation": "La scena è lunga."
+            },
+            {
+              "text": "Die Szene mit dem Wolf ist spannend.",
+              "translation": "La scena con il lupo è avvincente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sender",
+          "term": "Sender",
+          "meaning": "emittente, canale (tv, radio)",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Sender",
+          "examples": [
+            {
+              "text": "Der Sender ist neu.",
+              "translation": "Il canale è nuovo."
+            },
+            {
+              "text": "Der Sender berichtet über das Feuer.",
+              "translation": "L'emittente riferisce dell'incendio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "werbung",
+          "term": "Werbung",
+          "meaning": "pubblicità",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Werbung ist laut.",
+              "translation": "La pubblicità è rumorosa."
+            },
+            {
+              "text": "Im Radio gibt es viel Werbung.",
+              "translation": "Alla radio c'è molta pubblicità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "spannend",
+          "term": "spannend",
+          "meaning": "avvincente, pieno di suspense",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Die Serie ist spannend.",
+              "translation": "La serie è avvincente."
+            },
+            {
+              "text": "Das ist ein spannender Bericht.",
+              "translation": "È un resoconto avvincente."
+            }
+          ],
+          "comparative": "spannender",
+          "superlative": "am spannendsten"
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einschalten",
+          "term": "einschalten",
+          "meaning": "einschalten: accendere (tv, luce, apparecchio)",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingeschaltet",
+          "preterite": "schaltete ein",
+          "present": {
+            "du": "schaltest ein",
+            "er": "schaltet ein"
+          },
+          "examples": [
+            {
+              "text": "Ich schalte den Fernseher ein.",
+              "translation": "Accendo la tv."
+            },
+            {
+              "text": "Er schaltete das Radio ein.",
+              "translation": "Accese la radio."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "fernsehen"
+          ],
+          "explanation": "Un periodo concluso nel passato: «als». Dopo «als ich klein war,» la frase principale comincia con il verbo: «sah ich». «fernsehen» è separabile: «sah ... fern».",
+          "prompt": "Quando ero piccolo, guardavo la tv ogni giorno.",
+          "options": [
+            "Wenn ich klein war, sah ich jeden Tag fern.",
+            "Als ich klein war, ich sah jeden Tag fern.",
+            "Als ich klein war, sah ich jeden Tag fern.",
+            "Als ich klein war, fernsah ich jeden Tag."
+          ],
+          "answer": 2,
+          "id": "als-oder-wenn-c-klein",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "jedes-mal",
+            "einschalten",
+            "werbung"
+          ],
+          "explanation": "«jedes Mal» (ogni volta) vuole «wenn». Nella secondaria il verbo va in fondo e «einschalten» si riunisce: «einschalte». Poi la principale comincia con il verbo: «kommt Werbung».",
+          "prompt": "Ogni volta che accendo la tv, c'è pubblicità.",
+          "options": [
+            "Jedes Mal, wenn ich den Fernseher einschalte, kommt Werbung.",
+            "Jedes Mal, als ich den Fernseher einschalte, kommt Werbung.",
+            "Jedes Mal, wenn ich schalte den Fernseher ein, kommt Werbung.",
+            "Jedes Mal, wenn ich den Fernseher einschalte, Werbung kommt."
+          ],
+          "answer": 0,
+          "id": "als-oder-wenn-c-jedes-mal",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "serie"
+          ],
+          "explanation": "Un fatto singolo nel passato: «als». «kommen» è forte: «kam» (non «kommte»). Dopo la virgola la principale comincia con il verbo: «war eine Serie».",
+          "prompt": "Quando ieri sera sono tornato a casa, c'era una serie in tv.",
+          "options": [
+            "Wenn ich gestern Abend nach Hause kam, war eine Serie im Fernsehen.",
+            "Als ich gestern Abend nach Hause kommte, war eine Serie im Fernsehen.",
+            "Als ich gestern Abend nach Hause kam, eine Serie war im Fernsehen.",
+            "Als ich gestern Abend nach Hause kam, war eine Serie im Fernsehen."
+          ],
+          "answer": 3,
+          "id": "als-oder-wenn-c-serie",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "sturm"
+          ],
+          "explanation": "Un fatto singolo nel passato: «als». «wenn» è per ripetizioni, presente e futuro.",
+          "prompt": "___ der Sturm kam, waren wir zu Hause. (quando)",
+          "answers": [
+            "Als"
+          ],
+          "full": "Als der Sturm kam, waren wir zu Hause.",
+          "id": "als-oder-wenn-f-als",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Wenn"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "jedes-mal"
+          ],
+          "explanation": "«jedes Mal» introduce un fatto che si ripete, quindi «wenn», anche nel passato.",
+          "prompt": "Jedes Mal, ___ er lacht, lachen alle. (che)",
+          "answers": [
+            "wenn"
+          ],
+          "full": "Jedes Mal, wenn er lacht, lachen alle.",
+          "id": "als-oder-wenn-f-wenn",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "als"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "publikum"
+          ],
+          "explanation": "«lachen» è regolare: «lachte». «das Publikum» è singolare, quindi la forma è quella di «er».",
+          "prompt": "Gestern ___ das Publikum sehr laut. (rise)",
+          "answers": [
+            "lachte"
+          ],
+          "full": "Gestern lachte das Publikum sehr laut.",
+          "id": "als-oder-wenn-f-lachte",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "lachten",
+            "gelacht",
+            "lachtete"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "jedes-mal",
+            "serie"
+          ],
+          "explanation": "«wenn» per le ripetizioni. Dopo la virgola la principale comincia con il verbo: «lache ich». «sehen» ha il verbo in fondo nella secondaria.",
+          "prompt": "Ogni volta che vedo la serie, rido.",
+          "answers": [
+            "Jedes Mal, wenn ich die Serie sehe, lache ich.",
+            "Immer wenn ich die Serie sehe, lache ich.",
+            "Ich lache jedes Mal, wenn ich die Serie sehe.",
+            "Ich lache immer, wenn ich die Serie sehe."
+          ],
+          "full": "Jedes Mal, wenn ich die Serie sehe, lache ich.",
+          "id": "als-oder-wenn-t-jedes-mal",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "zuschauer",
+            "szene"
+          ],
+          "explanation": "«lachen über» + accusativo: «über die Szene». «die Zuschauer» è plurale: «lachen».",
+          "prompt": "Gli spettatori ridono della scena.",
+          "answers": [
+            "Die Zuschauer lachen über die Szene."
+          ],
+          "full": "Die Zuschauer lachen über die Szene.",
+          "id": "als-oder-wenn-t-szene",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "internet",
+            "serie",
+            "handlung",
+            "spannend"
+          ],
+          "explanation": "«im Internet» (neutro). «es gibt» + accusativo: «eine Serie». «mit» + dativo femminile con aggettivo: «mit einer spannenden Handlung».",
+          "prompt": "Su Internet c'è una serie con una trama avvincente.",
+          "answers": [
+            "Im Internet gibt es eine Serie mit einer spannenden Handlung.",
+            "Es gibt eine Serie mit einer spannenden Handlung im Internet."
+          ],
+          "full": "Im Internet gibt es eine Serie mit einer spannenden Handlung.",
+          "id": "als-oder-wenn-t-handlung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "zuschauerin",
+            "einschalten"
+          ],
+          "explanation": "Frase completa: «Die Zuschauerin schaltete den Fernseher ein.» «einschalten» è separabile: «schaltete ... ein», con «ein» in fondo.",
+          "prompt": "La spettatrice accese la tv.",
+          "words": [
+            "ein",
+            "Zuschauerin",
+            "Die",
+            "Fernseher",
+            "schaltete",
+            "den"
+          ],
+          "answer": [
+            "Die",
+            "Zuschauerin",
+            "schaltete",
+            "den",
+            "Fernseher",
+            "ein"
+          ],
+          "orders": [
+            [
+              "Den",
+              "Fernseher",
+              "schaltete",
+              "die",
+              "Zuschauerin",
+              "ein"
+            ]
+          ],
+          "id": "als-oder-wenn-r-zuschauerin",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "sender",
+            "werbung"
+          ],
+          "explanation": "«der Sender» = il canale; «die Werbung» = la pubblicità; «viel Werbung» = molta pubblicità.",
+          "spoken": "Der Sender hat viel Werbung.",
+          "options": [
+            "Il canale ha poca pubblicità.",
+            "Il canale ha molta pubblicità.",
+            "Il canale ha una nuova serie.",
+            "La trasmissione ha molta pubblicità."
+          ],
+          "answer": 1,
+          "id": "als-oder-wenn-h-werbung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "match",
+          "items": [
+            "zuschauer",
+            "sender",
+            "werbung",
+            "handlung",
+            "szene"
+          ],
+          "explanation": "Quasi tutti sono femminili in «-ung» o «-e»: «die Werbung», «die Handlung», «die Szene». «der Zuschauer» e «der Sender» sono maschili, terminano in «-er».",
+          "pairs": [
+            {
+              "left": "der Zuschauer",
+              "right": "lo spettatore"
+            },
+            {
+              "left": "der Sender",
+              "right": "il canale"
+            },
+            {
+              "left": "die Werbung",
+              "right": "la pubblicità"
+            },
+            {
+              "left": "die Handlung",
+              "right": "la trama"
+            },
+            {
+              "left": "die Szene",
+              "right": "la scena"
+            }
+          ],
+          "id": "als-oder-wenn-m-medien",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "es-war-einmal",
+            "hexe",
+            "wolf",
+            "held",
+            "mutig",
+            "jedes-mal"
+          ],
+          "explanation": "Nella fiaba si usa il Präteritum («wohnte», «sah», «dachte»). Con «jedes Mal» si usa «wenn», con un fatto singolo «als».",
+          "passage": "Es war einmal eine Hexe. Sie wohnte allein im Wald und hatte keinen Freund. Jedes Mal, wenn jemand in den Wald kam, lief er schnell weg. Dann kam ein mutiger Junge. Er sah einen Wolf und dachte: «Das ist eine Gefahr!» Aber der Wolf war nur traurig. Als die Hexe den Jungen fand, fragte sie: «Hast du Angst?» «Nein», sagte er, «ich bin ein Held!» Am Ende hatte die Hexe einen Freund.",
+          "questions": [
+            {
+              "prompt": "Che cosa faceva chiunque entrasse nel bosco?",
+              "options": [
+                "Scappava via.",
+                "Restava a lungo.",
+                "Chiamava la polizia."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa pensò il ragazzo del lupo?",
+              "options": [
+                "Che era un amico.",
+                "Che era un cane.",
+                "Che era un pericolo."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Come finì la storia?",
+              "options": [
+                "Il lupo scappò.",
+                "La strega ebbe un amico.",
+                "La strega scomparve."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "als-oder-wenn-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

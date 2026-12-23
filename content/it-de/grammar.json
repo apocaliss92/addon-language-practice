@@ -822,6 +822,76 @@
         "separable-verbs",
         "modal-muessen"
       ]
+    },
+    {
+      "tag": "werden-present",
+      "label": "Es wird kalt",
+      "dependsOn": [
+        "stem-change-e-i",
+        "impersonal-es"
+      ]
+    },
+    {
+      "tag": "future-werden",
+      "label": "Wir werden reisen",
+      "dependsOn": [
+        "werden-present",
+        "moechten-bracket"
+      ]
+    },
+    {
+      "tag": "time-accusative",
+      "label": "nächsten Monat, den ganzen Tag",
+      "dependsOn": [
+        "accusative-masculine",
+        "adjective-endings-accusative"
+      ]
+    },
+    {
+      "tag": "destinations-an-auf-in",
+      "label": "ans Meer, auf die Insel, in die Berge",
+      "dependsOn": [
+        "two-way-prepositions-motion",
+        "nach-zu-in-destinations"
+      ]
+    },
+    {
+      "tag": "connector-trotzdem",
+      "label": "trotzdem: lo stesso",
+      "dependsOn": [
+        "connector-deshalb"
+      ]
+    },
+    {
+      "tag": "preterite-regular",
+      "label": "klingelte, suchte",
+      "dependsOn": [
+        "modal-preterite"
+      ]
+    },
+    {
+      "tag": "preterite-strong",
+      "label": "ging, kam, sah, fand",
+      "dependsOn": [
+        "preterite-regular",
+        "stem-change-e-i"
+      ]
+    },
+    {
+      "tag": "preterite-mixed",
+      "label": "dachte, wusste, brachte",
+      "dependsOn": [
+        "preterite-strong",
+        "wissen-present"
+      ]
+    },
+    {
+      "tag": "preterite-or-perfect",
+      "label": "Ho fatto o feci?",
+      "dependsOn": [
+        "preterite-mixed",
+        "perfect-questions-negation"
+      ]
     }
   ]
 }
