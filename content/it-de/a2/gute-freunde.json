@@ -4,13 +4,19 @@
   "level": "A2",
   "id": "gute-freunde",
   "title": "Amici, motivi, opinioni",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 39,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "ich-bin-traurig-weil",
       "title": "Perché sei triste?",
       "canDo": "So dire come mi sento e spiegare il perché.",
       "topic": "personal",
-      "grammar": "Per chiedere il motivo si dice «Warum ...?» e si risponde con «weil» (perché). Dopo «weil» il verbo coniugato va in FONDO alla frase: «..., weil ich müde bin». Davanti a «weil» c'è sempre una virgola. Attenzione: in italiano «perché» non cambia l'ordine delle parole, in tedesco sì. Con «denn» invece l'ordine resta normale (verbo al secondo posto): «..., denn ich bin müde».",
+      "grammar": "Per chiedere il motivo si dice «Warum ...?» e si risponde con «weil» (perché). Dopo «weil» il verbo coniugato va in FONDO alla frase: «..., weil ich müde bin». Una virgola separa sempre le due frasi. Attenzione: in italiano «perché» non cambia l'ordine delle parole, in tedesco sì. Con «denn» invece l'ordine resta normale (verbo al secondo posto): «..., denn ich bin müde».",
       "grammarTag": "subordinate-weil",
       "intro": {
         "text": "Una frase con «weil» è una frase subordinata: la virgola la separa dalla principale, e il verbo va alla fine. La principale resta com'è.",
@@ -133,8 +139,8 @@
           "superlative": "am bösesten",
           "examples": [
             {
-              "text": "Lena ist heute böse.",
-              "translation": "Oggi Lena è arrabbiata."
+              "text": "Bist du böse auf mich?",
+              "translation": "Sei arrabbiato con me?"
             }
           ]
         },
@@ -228,8 +234,8 @@
           "plural": "Kontakte",
           "examples": [
             {
-              "text": "Ich habe keinen Kontakt mehr.",
-              "translation": "Non ho più contatti."
+              "text": "Ich habe keinen Kontakt mehr zu Lena.",
+              "translation": "Non ho più contatti con Lena."
             }
           ]
         }
@@ -302,10 +308,11 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Dopo «weil» il verbo coniugato va in fondo: «weil sie Geburtstag hat».",
+          "explanation": "Dopo «weil» il verbo coniugato va in fondo: «weil sie Geburtstag hat». «denn» qui è sbagliato: vuole il verbo al secondo posto.",
           "prompt": "Mia ist glücklich, ___ sie Geburtstag hat. (perché)",
           "answers": [
-            "weil"
+            "weil",
+            "da"
           ],
           "full": "Mia ist glücklich, weil sie Geburtstag hat.",
           "id": "ich-bin-traurig-weil-f-weil",
@@ -350,12 +357,12 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Dopo la parola c'è «wir streiten»: il verbo è al secondo posto, quindi serve «denn», non «weil».",
-          "prompt": "Ich habe keinen Kontakt mehr zu Mia, ___ wir streiten oft. (perché)",
+          "explanation": "Dopo lo spazio c'è «wir haben»: il verbo è al secondo posto, quindi serve «denn», non «weil». «gestritten» è il participio di «streiten».",
+          "prompt": "Ich habe keinen Kontakt mehr zu Mia, ___ wir haben oft gestritten. (perché)",
           "answers": [
             "denn"
           ],
-          "full": "Ich habe keinen Kontakt mehr zu Mia, denn wir streiten oft.",
+          "full": "Ich habe keinen Kontakt mehr zu Mia, denn wir haben oft gestritten.",
           "id": "ich-bin-traurig-weil-f-kontakt",
           "grammarTag": "coordinating-conjunctions"
         },
@@ -366,11 +373,15 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «weil» il verbo va in fondo: «weil wir müde sind». La virgola è obbligatoria.",
-          "prompt": "Litighiamo spesso, perché siamo stanchi.",
+          "explanation": "Con «weil» il verbo va in fondo: «weil wir müde sind». Con «denn» resta al secondo posto: «denn wir sind müde». La virgola è obbligatoria.",
+          "prompt": "Litighiamo spesso perché siamo stanchi.",
           "answers": [
             "Wir streiten oft, weil wir müde sind.",
-            "Weil wir müde sind, streiten wir oft."
+            "Weil wir müde sind, streiten wir oft.",
+            "Wir streiten oft, denn wir sind müde.",
+            "Wir streiten uns oft, weil wir müde sind.",
+            "Weil wir müde sind, streiten wir uns oft.",
+            "Wir streiten uns oft, denn wir sind müde."
           ],
           "full": "Wir streiten oft, weil wir müde sind.",
           "id": "ich-bin-traurig-weil-t-streiten",
@@ -385,9 +396,10 @@
           "skill": "writing",
           "activity": "writing",
           "explanation": "Si chiede con «Warum» e il verbo subito dopo. «nicht» sta prima dell'aggettivo.",
-          "prompt": "Perché non sei contento?",
+          "prompt": "Perché non sei soddisfatto?",
           "answers": [
-            "Warum bist du nicht zufrieden?"
+            "Warum bist du nicht zufrieden?",
+            "Wieso bist du nicht zufrieden?"
           ],
           "full": "Warum bist du nicht zufrieden?",
           "id": "ich-bin-traurig-weil-t-zufrieden",
@@ -401,7 +413,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "In «weil Lena nicht kommt» il verbo «kommt» sta in fondo. Se la subordinata va per prima, la principale comincia dal verbo: «Weil Lena nicht kommt, ist Mia böse».",
+          "explanation": "Si scrive con la virgola: «Mia ist böse, weil Lena nicht kommt». Dopo «weil» il verbo «kommt» sta in fondo. È giusto anche «Weil Lena nicht kommt, ist Mia böse»: lo imparerai più avanti.",
           "prompt": "Mia è arrabbiata perché Lena non viene.",
           "words": [
             "weil",
@@ -443,7 +455,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Dopo «weil» il verbo «hat» va in fondo.",
+          "explanation": "Si scrive con la virgola: «Mia ist zufrieden, weil sie Zeit hat». Dopo «weil» il verbo «hat» va in fondo.",
           "prompt": "Mia è contenta perché ha tempo.",
           "words": [
             "Zeit",
@@ -515,7 +527,7 @@
       "title": "Credo che...",
       "canDo": "So dire che cosa penso e se sono d'accordo.",
       "topic": "personal",
-      "grammar": "Per riferire un'opinione si usa «Ich glaube, dass ...», «Ich denke, dass ...», «Ich meine, dass ...». Dopo «dass» (che) il verbo coniugato va in fondo, e davanti a «dass» c'è sempre la virgola. Dopo «dass» il verbo è all'indicativo: non esiste il congiuntivo come in italiano («penso che sia» → «ich denke, dass es ist»). Attenzione alla scrittura: «dass» (congiunzione) ha la doppia s, «das» (articolo, pronome) una sola.",
+      "grammar": "Per riferire un'opinione si usa «Ich glaube, dass ...», «Ich denke, dass ...», «Ich meine, dass ...». Dopo «dass» (che) il verbo coniugato va in fondo, e davanti a «dass» c'è sempre la virgola. Dopo «dass» si usa l'indicativo, non il congiuntivo come in italiano: «Penso che sia vero» → «Ich denke, dass das wahr ist». Attenzione alla scrittura: «dass» (congiunzione) ha la doppia s, «das» (articolo, pronome) una sola.",
       "grammarTag": "subordinate-dass",
       "intro": {
         "text": "«dass» funziona come «weil»: è una congiunzione che manda il verbo in fondo. Si usa dopo verbi di pensiero e di parola, e dopo «Ich hoffe» e «Ich bin sicher».",
@@ -624,8 +636,8 @@
           },
           "examples": [
             {
-              "text": "Wir hoffen auf einen guten Tag.",
-              "translation": "Speriamo in una buona giornata."
+              "text": "Ich hoffe auf eine Einladung.",
+              "translation": "Spero in un invito."
             }
           ]
         },
@@ -766,13 +778,13 @@
           "items": [
             "recht-haben"
           ],
-          "explanation": "«avere ragione» si dice «recht haben», con «haben», mai con «sein». Dopo «kann» l'infinito «haben» va in fondo.",
-          "prompt": "Mia può avere ragione.",
+          "explanation": "«avere ragione» si dice «recht haben» (si scrive anche «Recht haben»), mai con «sein». Dopo «will» l'infinito «haben» va in fondo. «rechts» vuol dire «a destra».",
+          "prompt": "Mia vuole sempre avere ragione.",
           "options": [
-            "Mia kann recht sein.",
-            "Mia kann rechts haben.",
-            "Mia kann recht haben.",
-            "Mia kann haben recht."
+            "Mia will immer recht sein.",
+            "Mia will immer rechts haben.",
+            "Mia will immer recht haben.",
+            "Mia will immer haben recht."
           ],
           "answer": 2,
           "id": "ich-glaube-dass-c-recht",
@@ -858,11 +870,11 @@
           "skill": "writing",
           "activity": "writing",
           "explanation": "«sollen» è irregolare: ich soll, du sollst, er/sie soll. Il secondo verbo va in fondo all'infinito.",
-          "prompt": "Mia ___ mehr schlafen. (sollen)",
+          "prompt": "Die Ärztin sagt, Mia ___ langsam essen. (sollen)",
           "answers": [
             "soll"
           ],
-          "full": "Mia soll mehr schlafen.",
+          "full": "Die Ärztin sagt, Mia soll langsam essen.",
           "id": "ich-glaube-dass-f-soll",
           "grammarTag": "modal-sollen"
         },
@@ -873,13 +885,19 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«Ich meine, dass ...» è «secondo me». Dopo «dass» il verbo «ist» va in fondo, con la virgola davanti.",
-          "prompt": "Secondo me il film è interessante.",
+          "explanation": "Per «penso che» si può dire «ich meine», «ich denke», «ich glaube» o «ich finde». Dopo «dass» il verbo «ist» va in fondo, con la virgola davanti. Con «finden» va bene anche «Ich finde den Film interessant».",
+          "prompt": "Penso che il film sia interessante.",
           "answers": [
-            "Ich meine, dass der Film interessant ist.",
             "Ich glaube, dass der Film interessant ist.",
+            "Ich glaube, der Film ist interessant.",
             "Ich denke, dass der Film interessant ist.",
-            "Ich finde, dass der Film interessant ist."
+            "Ich denke, der Film ist interessant.",
+            "Ich meine, dass der Film interessant ist.",
+            "Ich meine, der Film ist interessant.",
+            "Ich finde, dass der Film interessant ist.",
+            "Ich finde, der Film ist interessant.",
+            "Ich finde den Film interessant.",
+            "Den Film finde ich interessant."
           ],
           "full": "Ich meine, dass der Film interessant ist.",
           "id": "ich-glaube-dass-t-meinen",
@@ -892,12 +910,15 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«sollen» in questo senso è un consiglio o un'indicazione: «du sollst». L'infinito «schlafen» sta in fondo.",
-          "prompt": "Devi dormire di più.",
+          "explanation": "Quando riferisci quello che dice il medico si usa «sollen»: «du sollst»; «du musst» è più forte. Senza «dass» la frase resta normale. È giusto anche «dass du mehr schlafen sollst», che imparerai nella prossima lezione.",
+          "prompt": "Il medico dice che devi dormire di più.",
           "answers": [
-            "Du sollst mehr schlafen."
+            "Der Arzt sagt, du sollst mehr schlafen.",
+            "Der Arzt sagt, dass du mehr schlafen sollst.",
+            "Der Arzt sagt, du musst mehr schlafen.",
+            "Der Arzt sagt, dass du mehr schlafen musst."
           ],
-          "full": "Du sollst mehr schlafen.",
+          "full": "Der Arzt sagt, du sollst mehr schlafen.",
           "id": "ich-glaube-dass-t-sollen",
           "grammarTag": "modal-sollen"
         },
@@ -908,16 +929,16 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«geblieben» chiude la frase principale. Dopo «weil» il verbo «bin» va in fondo.",
-          "prompt": "Sono rimasto a casa perché sono stanco.",
+          "explanation": "Si scrive con la virgola: «Ich bin zu Hause geblieben, weil ich Fieber habe». «geblieben» chiude la principale; dopo «weil» il verbo «habe» va in fondo.",
+          "prompt": "Sono rimasto a casa perché ho la febbre.",
           "words": [
             "zu",
-            "Hause",
+            "Fieber",
             "Ich",
-            "weil",
-            "müde",
             "geblieben",
-            "bin",
+            "habe",
+            "weil",
+            "Hause",
             "bin",
             "ich"
           ],
@@ -929,15 +950,15 @@
             "geblieben",
             "weil",
             "ich",
-            "müde",
-            "bin"
+            "Fieber",
+            "habe"
           ],
           "orders": [
             [
               "Weil",
               "ich",
-              "müde",
-              "bin",
+              "Fieber",
+              "habe",
               "bin",
               "ich",
               "zu",
@@ -955,7 +976,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Dopo «dass» il verbo «hat» va in fondo. «recht haben» resta insieme: «Mia hat recht».",
+          "explanation": "Si scrive con la virgola: «Ich glaube, dass Mia recht hat». Dopo «dass» il verbo «hat» va in fondo. «recht haben» resta insieme.",
           "prompt": "Credo che Mia abbia ragione.",
           "words": [
             "Ich",
@@ -974,7 +995,17 @@
             "hat"
           ],
           "id": "ich-glaube-dass-r-dass",
-          "grammarTag": "subordinate-dass"
+          "grammarTag": "subordinate-dass",
+          "orders": [
+            [
+              "Dass",
+              "Mia",
+              "recht",
+              "hat",
+              "glaube",
+              "ich"
+            ]
+          ]
         },
         {
           "type": "listening",
@@ -1106,8 +1137,8 @@
           "preterite": "bot an",
           "examples": [
             {
-              "text": "Er bietet uns Kaffee an.",
-              "translation": "Ci offre del caffè."
+              "text": "Er bietet mir einen Tee an.",
+              "translation": "Mi offre un tè."
             }
           ]
         },
@@ -1161,7 +1192,7 @@
           "pos": "noun",
           "id": "besuch",
           "term": "Besuch",
-          "meaning": "visita; visitatore",
+          "meaning": "visita; ospiti (in visita)",
           "level": "A2",
           "gender": "masculine",
           "plural": "Besuche",
@@ -1318,7 +1349,7 @@
           "skill": "writing",
           "activity": "writing",
           "explanation": "«anbieten» è separabile: «biete» al secondo posto, «an» in fondo. «dir» è il dativo.",
-          "prompt": "Ti offro un caffè.",
+          "prompt": "Ti offro un caffè. (con «anbieten»)",
           "answers": [
             "Ich biete dir einen Kaffee an."
           ],
@@ -1349,11 +1380,15 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Dopo «weil» il verbo va in fondo: «weil ich beschäftigt bin». La virgola è obbligatoria.",
+          "explanation": "Dopo «weil» il verbo va in fondo: «weil ich beschäftigt bin». Con «denn» resta al secondo posto. La virgola è obbligatoria. «zu Hause» si scrive anche «zuhause».",
           "prompt": "Resto a casa perché sono occupato.",
           "answers": [
             "Ich bleibe zu Hause, weil ich beschäftigt bin.",
-            "Weil ich beschäftigt bin, bleibe ich zu Hause."
+            "Weil ich beschäftigt bin, bleibe ich zu Hause.",
+            "Ich bleibe zu Hause, denn ich bin beschäftigt.",
+            "Ich bleibe zuhause, weil ich beschäftigt bin.",
+            "Weil ich beschäftigt bin, bleibe ich zuhause.",
+            "Ich bleibe zuhause, denn ich bin beschäftigt."
           ],
           "full": "Ich bleibe zu Hause, weil ich beschäftigt bin.",
           "id": "weil-ich-arbeiten-muss-t-beschaeftigt",
@@ -1391,7 +1426,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «weil» il verbo «habe» va in fondo. Nella principale «ab» sta in fondo alla sua parte.",
+          "explanation": "Si scrive con la virgola: «Ich sage ab, weil ich Besuch habe». Dopo «weil» il verbo «habe» va in fondo. Nella principale «ab» sta in fondo alla sua parte, prima della virgola.",
           "prompt": "Disdico perché ho visite.",
           "words": [
             "ab",
@@ -1451,9 +1486,9 @@
           "skill": "listening",
           "activity": "listening",
           "explanation": "«Plan» è maschile: «einen Plan» all'accusativo. «schon» = già.",
-          "spoken": "Hast du am Samstag schon einen Plan?",
+          "spoken": "Hast du schon einen Plan für Samstag?",
           "answers": [
-            "Hast du am Samstag schon einen Plan"
+            "Hast du schon einen Plan für Samstag?"
           ],
           "id": "weil-ich-arbeiten-muss-d-plan"
         }
@@ -1573,7 +1608,7 @@
           "plural": "Gewitter",
           "examples": [
             {
-              "text": "Ein Gewitter kommt.",
+              "text": "Es kommt ein Gewitter.",
               "translation": "Arriva un temporale."
             }
           ]
@@ -1737,16 +1772,18 @@
           "type": "fill",
           "items": [
             "drinnen",
-            "wenn"
+            "wenn",
+            "wind"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«drinnen» indica dove si sta (dentro), «draußen» è il contrario.",
-          "prompt": "Wir bleiben ___, wenn es kalt ist. (dentro)",
+          "explanation": "«drinnen» indica dove si sta (dentro), «draußen» è il contrario. Nel parlato si dice anche «drin».",
+          "prompt": "Wir bleiben ___, wenn der Wind kalt ist. (dentro)",
           "answers": [
-            "drinnen"
+            "drinnen",
+            "drin"
           ],
-          "full": "Wir bleiben drinnen, wenn es kalt ist.",
+          "full": "Wir bleiben drinnen, wenn der Wind kalt ist.",
           "id": "wenn-es-regnet-f-drinnen",
           "grammarTag": "subordinate-wenn"
         },
@@ -1758,12 +1795,12 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«der Regen» è maschile. Dopo «dass» il verbo «kommt» va in fondo.",
-          "prompt": "Ich hoffe, dass der ___ nicht kommt. (pioggia)",
+          "explanation": "«der Regen» è maschile. Dopo «dass» il verbo va in fondo e «aufhören» torna una parola sola: «aufhört».",
+          "prompt": "Ich hoffe, dass der ___ aufhört. (pioggia)",
           "answers": [
             "Regen"
           ],
-          "full": "Ich hoffe, dass der Regen nicht kommt.",
+          "full": "Ich hoffe, dass der Regen aufhört.",
           "id": "wenn-es-regnet-f-regen",
           "grammarTag": "subordinate-dass"
         },
@@ -1774,10 +1811,11 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Il nome composto unisce due parole: Regen (pioggia) + Schirm (riparo) = Regenschirm. Il genere viene dall'ultima parola.",
+          "explanation": "Il nome composto unisce due parole: Regen (pioggia) + Schirm (ombrello) = Regenschirm. Il genere viene dall'ultima parola. Spesso si dice solo «Schirm».",
           "prompt": "Ich bin nass. Ich brauche einen ___. (ombrello)",
           "answers": [
-            "Regenschirm"
+            "Regenschirm",
+            "Schirm"
           ],
           "full": "Ich bin nass. Ich brauche einen Regenschirm.",
           "id": "wenn-es-regnet-f-schirm",
@@ -1790,12 +1828,13 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«es gibt» si usa per dire «c'è / ci sono». Il soggetto «es» resta sempre.",
-          "prompt": "C'è un temporale.",
+          "explanation": "«es gibt» si usa per dire «c'è / ci sono», anche per il tempo previsto. Con «heute» davanti il verbo resta secondo: «Heute gibt es».",
+          "prompt": "Oggi c'è un temporale.",
           "answers": [
-            "Es gibt ein Gewitter."
+            "Heute gibt es ein Gewitter.",
+            "Es gibt heute ein Gewitter."
           ],
-          "full": "Es gibt ein Gewitter.",
+          "full": "Heute gibt es ein Gewitter.",
           "id": "wenn-es-regnet-t-gewitter",
           "grammarTag": "impersonal-es"
         },
@@ -1810,7 +1849,9 @@
           "prompt": "Restiamo a casa se nevica.",
           "answers": [
             "Wir bleiben zu Hause, wenn es schneit.",
-            "Wenn es schneit, bleiben wir zu Hause."
+            "Wenn es schneit, bleiben wir zu Hause.",
+            "Wir bleiben zuhause, wenn es schneit.",
+            "Wenn es schneit, bleiben wir zuhause."
           ],
           "full": "Wir bleiben zu Hause, wenn es schneit.",
           "id": "wenn-es-regnet-t-schnee",
@@ -1820,41 +1861,44 @@
           "type": "reorder",
           "items": [
             "wolke",
-            "wind",
             "draussen"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«Draußen» al primo posto: il verbo «gibt» resta secondo e «es» lo segue.",
-          "prompt": "Fuori ci sono nuvole e vento.",
+          "explanation": "«Draußen» al primo posto: il verbo «sehen» resta secondo e «wir» lo segue. «Wolken» è il plurale di «die Wolke».",
+          "prompt": "Fuori vediamo molte nuvole.",
           "words": [
-            "es",
-            "und",
-            "gibt",
-            "Wind",
+            "wir",
             "Wolken",
-            "Draußen"
+            "sehen",
+            "Draußen",
+            "viele"
           ],
           "answer": [
             "Draußen",
-            "gibt",
-            "es",
-            "Wolken",
-            "und",
-            "Wind"
+            "sehen",
+            "wir",
+            "viele",
+            "Wolken"
           ],
           "orders": [
             [
-              "Es",
-              "gibt",
+              "Wir",
+              "sehen",
               "draußen",
+              "viele",
+              "Wolken"
+            ],
+            [
+              "Viele",
               "Wolken",
-              "und",
-              "Wind"
+              "sehen",
+              "wir",
+              "draußen"
             ]
           ],
           "id": "wenn-es-regnet-r-wolke",
-          "grammarTag": "impersonal-es"
+          "grammarTag": "inversion-after-time"
         },
         {
           "type": "reorder",
@@ -1864,7 +1908,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«wenn es regnet» è la frase secondaria: il verbo «regnet» va in fondo. Se la metti all'inizio, la principale comincia dal verbo.",
+          "explanation": "Si scrive con la virgola: «Ich brauche einen Regenschirm, wenn es regnet». Dopo «wenn» il verbo «regnet» va in fondo. Se la metti all'inizio, la principale comincia dal verbo.",
           "prompt": "Mi serve un ombrello quando piove.",
           "words": [
             "es",
@@ -1936,7 +1980,7 @@
           ],
           "skill": "speaking",
           "activity": "speaking",
-          "explanation": "«wenn» si pronuncia «venn», con la «w» come la «v» italiana. In «drinnen» la «nn» è doppia: la «i» è breve.",
+          "explanation": "«wenn» si pronuncia «ven», con la «w» come la «v» italiana. In «drinnen» la doppia «n» dice che la «i» è breve: non si pronuncia una «n» lunga come in italiano.",
           "phrase": "Ich bleibe drinnen, wenn es regnet.",
           "meaning": "Resto dentro quando piove.",
           "id": "wenn-es-regnet-p-wenn"
@@ -1951,7 +1995,7 @@
       "grammar": "La frase con «wenn» può stare anche all'inizio. Allora occupa da sola il primo posto, e la principale comincia subito col verbo: «Wenn ich Zeit habe, male ich gern». Il verbo viene prima del soggetto, come dopo «heute» o «am Samstag». In italiano si dice «se ho tempo, io dipingo» (soggetto prima del verbo), in tedesco «male ich». Tra le due frasi c'è la virgola.",
       "grammarTag": "subordinate-first",
       "intro": {
-        "text": "Rimani sempre sul principio: due verbi coniugati si toccano in mezzo alla frase: «..., habe, male ...». La virgola li separa: il primo chiude la subordinata, il secondo apre la principale.",
+        "text": "Quando la frase con «wenn» sta davanti, due verbi coniugati si toccano in mezzo: «Wenn ich Zeit habe, male ich». La virgola li separa: il primo chiude la subordinata, il secondo apre la principale.",
         "examples": [
           {
             "text": "Wenn ich Zeit habe, male ich gern.",
@@ -2088,7 +2132,7 @@
           "examples": [
             {
               "text": "Wir trainieren am Samstag.",
-              "translation": "Ci alleniamo il sabato."
+              "translation": "Ci alleniamo sabato."
             }
           ]
         },
@@ -2196,15 +2240,16 @@
         {
           "type": "choice",
           "items": [
-            "zeichnen"
+            "zeichnen",
+            "malen"
           ],
           "explanation": "«lieber» è il comparativo di «gern»: preferisco fare una cosa. Non si dice «mehr gern» né «gerner».",
-          "prompt": "Preferisco disegnare quando ho tempo.",
+          "prompt": "Mi piace dipingere, ma preferisco disegnare.",
           "options": [
-            "Ich zeichne mehr gern, wenn ich Zeit habe.",
-            "Ich zeichne besser gern, wenn ich Zeit habe.",
-            "Ich zeichne lieber, wenn ich Zeit habe.",
-            "Ich zeichne gerner, wenn ich Zeit habe."
+            "Ich male gern, aber ich zeichne mehr gern.",
+            "Ich male gern, aber ich zeichne besser gern.",
+            "Ich male gern, aber ich zeichne lieber.",
+            "Ich male gern, aber ich zeichne gerner."
           ],
           "answer": 2,
           "id": "wenn-ich-zeit-habe-c-lieber",
@@ -2256,11 +2301,11 @@
           "skill": "writing",
           "activity": "writing",
           "explanation": "«will» richiede l'infinito in fondo alla frase: «sammeln».",
-          "prompt": "Mein Hobby: Ich will Bücher ___. (collezionare)",
+          "prompt": "Ich brauche ein Hobby. Ich will Bücher ___. (collezionare)",
           "answers": [
             "sammeln"
           ],
-          "full": "Mein Hobby: Ich will Bücher sammeln.",
+          "full": "Ich brauche ein Hobby. Ich will Bücher sammeln.",
           "id": "wenn-ich-zeit-habe-f-sammeln",
           "grammarTag": "modal-wollen"
         },
@@ -2324,7 +2369,7 @@
           "skill": "writing",
           "activity": "writing",
           "explanation": "«Am Samstag» davanti: il verbo resta secondo e il soggetto lo segue.",
-          "prompt": "Il sabato la squadra si allena.",
+          "prompt": "Sabato la squadra si allena.",
           "words": [
             "Am",
             "Mannschaft",
@@ -2402,7 +2447,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Si sente un'unica pausa prima di «wenn». «üben» si scrive con la dieresi.",
+          "explanation": "La virgola sta prima di «wenn», dove si sente una piccola pausa. «üben» si scrive con la dieresi.",
           "spoken": "Wir üben, wenn wir Zeit haben.",
           "answers": [
             "Wir üben, wenn wir Zeit haben."
@@ -2427,7 +2472,7 @@
           "skill": "reading",
           "activity": "reading",
           "explanation": "Leggi con calma: ci sono solo parole che conosci. Lena disegna, Max suona, Mia si allena; stanno insieme nel parco e cantano perché è divertente.",
-          "passage": "Wir sind eine Gruppe und wir sind Freunde. Lena zeichnet gern. Max spielt Gitarre und übt oft. Mia trainiert in der Mannschaft. Wenn wir Zeit haben, sind wir im Park. Im Park singen wir zusammen, weil das Spaß macht. Manchmal bastelt Lena ein Geschenk für uns. Ich glaube, dass unsere Freundschaft sehr wichtig ist. Wir sind glücklich, wenn wir zusammen sind.",
+          "passage": "Wir sind eine Gruppe und wir sind Freunde. Lena zeichnet gern. Max spielt Gitarre und übt oft. Mia trainiert in einer Mannschaft. Wenn wir Zeit haben, sind wir im Park. Im Park singen wir zusammen, weil das Spaß macht. Manchmal bastelt Lena ein Geschenk für uns. Ich glaube, dass unsere Freundschaft sehr wichtig ist. Wir sind glücklich, wenn wir zusammen sind.",
           "questions": [
             {
               "prompt": "Che cosa fa volentieri Lena?",

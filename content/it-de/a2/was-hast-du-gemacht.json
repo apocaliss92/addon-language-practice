@@ -4,13 +4,19 @@
   "level": "A2",
   "id": "was-hast-du-gemacht",
   "title": "Che cosa hai fatto?",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 29,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "mein-wochenende",
       "title": "Il mio fine settimana",
       "canDo": "So raccontare che cosa ho letto, scritto e mangiato nel fine settimana.",
       "topic": "personal",
-      "grammar": "Molti verbi comuni hanno un participio «forte»: finisce in -en e spesso cambia la vocale. Vanno imparati insieme al verbo: lesen → gelesen, schreiben → geschrieben, trinken → getrunken, essen → gegessen. Il participio sta sempre in fondo alla frase, dopo «habe, hast, hat...». Anche i verbi regolari come backen fanno gebacken: guarda sempre la forma.",
+      "grammar": "Molti verbi comuni hanno un participio «forte»: finisce in -en e spesso cambia la vocale. Vanno imparati insieme al verbo: lesen → gelesen, schreiben → geschrieben, trinken → getrunken, essen → gegessen. Il participio sta sempre in fondo alla frase, dopo «habe, hast, hat...». Alcuni non cambiano la vocale: backen → gebacken. Il participio non si può indovinare: guarda sempre la forma.",
       "grammarTag": "perfect-strong-participles",
       "intro": {
         "text": "Per raccontare il fine settimana usiamo il Perfekt: «haben» al secondo posto e il participio in fondo. Con un'indicazione di tempo davanti (gestern Abend) il verbo resta al secondo posto: il soggetto passa dopo.",
@@ -157,10 +163,14 @@
           "auxiliary": "hat",
           "participle": "gebacken",
           "preterite": "backte",
+          "present": {
+            "du": "bäckst",
+            "er": "bäckt"
+          },
           "examples": [
             {
-              "text": "Ich backe gern einen Kuchen.",
-              "translation": "Mi piace fare una torta."
+              "text": "Ich backe gern Kuchen.",
+              "translation": "Mi piace fare le torte."
             }
           ]
         },
@@ -309,7 +319,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«backen» è forte: il participio è «gebacken» (non «gebackt»).",
+          "explanation": "«backen» è forte: il participio è «gebacken» (non «gebackt»). Al presente si dice «er bäckt» o anche «er backt».",
           "prompt": "Wir haben einen Kuchen ___. (backen)",
           "answers": [
             "gebacken"
@@ -475,15 +485,6 @@
               "Abend",
               "einen",
               "Kuchen",
-              "gebacken"
-            ],
-            [
-              "Mia",
-              "hat",
-              "einen",
-              "Kuchen",
-              "gestern",
-              "Abend",
               "gebacken"
             ],
             [
@@ -737,8 +738,8 @@
           "plural": "Einkäufe",
           "examples": [
             {
-              "text": "Mein Einkauf ist schwer.",
-              "translation": "La mia spesa è pesante."
+              "text": "Der Einkauf war teuer.",
+              "translation": "La spesa è stata cara."
             }
           ]
         },
@@ -781,8 +782,8 @@
           "items": [
             "abholen"
           ],
-          "explanation": "«abholen» è separabile: il «ge-» va in mezzo, «ab-ge-holt». Non si dice «geabholt». Si usa «haben».",
-          "prompt": "Ho preso i bambini a scuola.",
+          "explanation": "«abholen» (andare a prendere) è separabile: il «ge-» va in mezzo, «ab-ge-holt». Non si dice «geabholt». In italiano c'è «sono andato», ma «abholen» ha un oggetto (die Kinder) e vuole «haben».",
+          "prompt": "Sono andato a prendere i bambini.",
           "options": [
             "Ich habe die Kinder geabholt.",
             "Ich habe die Kinder abgeholt.",
@@ -858,11 +859,11 @@
           "skill": "writing",
           "activity": "writing",
           "explanation": "Dopo una quantità non serve «di»: «eine Packung Kaffee». «mitbringen» fa «mitgebracht».",
-          "prompt": "Auf der Liste steht Kaffee. Ich habe eine Packung ___. (mitbringen)",
+          "prompt": "Die Liste war lang. Ich habe auch eine Packung Kaffee ___. (mitbringen)",
           "answers": [
             "mitgebracht"
           ],
-          "full": "Auf der Liste steht Kaffee. Ich habe eine Packung mitgebracht.",
+          "full": "Die Liste war lang. Ich habe auch eine Packung Kaffee mitgebracht.",
           "id": "ich-habe-eingekauft-f-mitbringen",
           "grammarTag": "quantity-no-preposition"
         },
@@ -890,13 +891,25 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«aufmachen» è separabile: «auf-ge-macht». Si usa «haben». Va bene anche «öffnen» (geöffnet).",
+          "explanation": "«aufmachen» è separabile: «auf-ge-macht». Si usa «haben». Va bene anche «öffnen» (geöffnet), e «das Geschäft» al posto di «der Laden».",
           "prompt": "Il negozio ha aperto alle otto.",
           "answers": [
             "Der Laden hat um acht Uhr aufgemacht.",
             "Um acht Uhr hat der Laden aufgemacht.",
+            "Der Laden hat um acht aufgemacht.",
+            "Um acht hat der Laden aufgemacht.",
             "Der Laden hat um acht Uhr geöffnet.",
-            "Um acht Uhr hat der Laden geöffnet."
+            "Um acht Uhr hat der Laden geöffnet.",
+            "Der Laden hat um acht geöffnet.",
+            "Um acht hat der Laden geöffnet.",
+            "Das Geschäft hat um acht Uhr aufgemacht.",
+            "Um acht Uhr hat das Geschäft aufgemacht.",
+            "Das Geschäft hat um acht aufgemacht.",
+            "Um acht hat das Geschäft aufgemacht.",
+            "Das Geschäft hat um acht Uhr geöffnet.",
+            "Um acht Uhr hat das Geschäft geöffnet.",
+            "Das Geschäft hat um acht geöffnet.",
+            "Um acht hat das Geschäft geöffnet."
           ],
           "full": "Der Laden hat um acht Uhr aufgemacht.",
           "id": "ich-habe-eingekauft-t-laden",
@@ -1058,10 +1071,10 @@
       "title": "Perso, venduto, pagato",
       "canDo": "So dire che cosa ho perso, comprato o venduto.",
       "topic": "personal",
-      "grammar": "I verbi con un prefisso inseparabile (be-, er-, ver-, ent-, zer-) e quelli in -ieren NON prendono «ge-» nel participio: bezahlen → bezahlt, erzählen → erzählt, verlieren → verloren, reparieren → repariert. Attenzione: «gewinnen» ha già un «ge-» nella radice, quindi il participio è «gewonnen» (un solo ge). Il prefisso non è separabile, quindi nella frase principale il verbo resta intero.",
+      "grammar": "I verbi con un prefisso inseparabile (be-, er-, ver-, ent-, zer-) e quelli in -ieren NON prendono «ge-» nel participio: bezahlen → bezahlt, erzählen → erzählt, verlieren → verloren, reparieren → repariert. Attenzione: «gewinnen» comincia già con «ge-», quindi il participio è «gewonnen» (un solo ge). Il prefisso non è separabile, quindi nella frase principale il verbo resta intero.",
       "grammarTag": "perfect-without-ge",
       "intro": {
-        "text": "Se il verbo comincia con be-, er-, ver- o finisce in -ieren, il participio è uguale al verbo con un cambio minimo: bezahlt, erklärt, verloren, repariert. Niente «ge-» davanti.",
+        "text": "Se il verbo comincia con be-, er-, ver- o finisce in -ieren, il participio non prende «ge-»: bezahlt, erklärt, repariert. Se il verbo è forte spesso cambia anche la vocale: verlieren → verloren.",
         "examples": [
           {
             "text": "Ich habe mein Portemonnaie verloren.",
@@ -1073,7 +1086,7 @@
           },
           {
             "text": "Er hat das Handy repariert.",
-            "translation": "Ha riparato il telefono."
+            "translation": "Ha riparato il cellulare."
           }
         ]
       },
@@ -1145,8 +1158,8 @@
           "preterite": "erzählte",
           "examples": [
             {
-              "text": "Er erzählt uns eine Geschichte.",
-              "translation": "Ci racconta una storia."
+              "text": "Er erzählt mir eine Geschichte.",
+              "translation": "Mi racconta una storia."
             }
           ]
         },
@@ -1254,7 +1267,7 @@
           "examples": [
             {
               "text": "Du kannst mein Handy benutzen.",
-              "translation": "Puoi usare il mio telefono."
+              "translation": "Puoi usare il mio cellulare."
             }
           ]
         },
@@ -1374,11 +1387,11 @@
           "skill": "writing",
           "activity": "writing",
           "explanation": "«erzählen» comincia con «er-»: «erzählt», senza «ge-».",
-          "prompt": "Lena hat uns eine Geschichte ___. (erzählen)",
+          "prompt": "Lena hat mir eine Geschichte ___. (erzählen)",
           "answers": [
             "erzählt"
           ],
-          "full": "Lena hat uns eine Geschichte erzählt.",
+          "full": "Lena hat mir eine Geschichte erzählt.",
           "id": "ich-habe-alles-bezahlt-f-erzaehlen",
           "grammarTag": "perfect-without-ge"
         },
@@ -1390,7 +1403,7 @@
           "skill": "writing",
           "activity": "writing",
           "explanation": "«das Handy» è neutro: il pronome all'accusativo è «es». I verbi in -ieren fanno «repariert», senza «ge-».",
-          "prompt": "Mein Handy war kaputt. Lena hat ___ repariert.",
+          "prompt": "Mein Handy war kaputt. Lena hat ___ repariert. (il pronome per «Handy»)",
           "answers": [
             "es"
           ],
@@ -1422,11 +1435,13 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«di Lena» diventa «Lenas», davanti al nome. «verkaufen» comincia con «ver-»: «verkauft».",
+          "explanation": "«di Lena» diventa «Lenas», davanti al nome. È giusto anche «das Fahrrad von Lena». «verkaufen» comincia con «ver-»: «verkauft».",
           "prompt": "Ho venduto la bicicletta di Lena.",
           "answers": [
             "Ich habe Lenas Fahrrad verkauft.",
-            "Lenas Fahrrad habe ich verkauft."
+            "Lenas Fahrrad habe ich verkauft.",
+            "Ich habe das Fahrrad von Lena verkauft.",
+            "Das Fahrrad von Lena habe ich verkauft."
           ],
           "full": "Ich habe Lenas Fahrrad verkauft.",
           "id": "ich-habe-alles-bezahlt-t-fahrrad",
@@ -1548,6 +1563,14 @@
               "Spiel",
               "gestern",
               "gewonnen"
+            ],
+            [
+              "Das",
+              "Spiel",
+              "haben",
+              "wir",
+              "gestern",
+              "gewonnen"
             ]
           ],
           "id": "ich-habe-alles-bezahlt-r-gewinnen",
@@ -1580,7 +1603,7 @@
           ],
           "skill": "speaking",
           "activity": "speaking",
-          "explanation": "«Portemonnaie» è una parola francese: si pronuncia più o meno «portmonè». Il participio «verloren» ha l'accento su «lo».",
+          "explanation": "«Portemonnaie» viene dal francese: si pronuncia più o meno «portmoné», con l'accento sulla fine. Il participio «verloren» ha l'accento su «lo».",
           "phrase": "Ich habe mein Portemonnaie verloren.",
           "meaning": "Ho perso il portafoglio.",
           "id": "ich-habe-alles-bezahlt-p-portemonnaie"
@@ -1592,10 +1615,10 @@
       "title": "Una gita nella natura",
       "canDo": "So raccontare una gita e scegliere bene fra haben e sein.",
       "topic": "personal",
-      "grammar": "Il Perfekt si fa con «sein» quando il verbo indica un movimento verso un luogo (gehen, fahren, rennen, springen, klettern) o un cambiamento di stato (einschlafen, aufwachen). In tutti gli altri casi, anche per un'attività senza meta, si usa «haben» (eine Radtour machen, lesen, schreiben). Attenzione: in italiano si dice sempre «sono» o «ho» a seconda del verbo, in tedesco conta se c'è una direzione. Con joggen e klettern si sente anche «haben».",
+      "grammar": "Il Perfekt si fa con «sein» quando il verbo dice che il soggetto si sposta (gehen, fahren, wandern, rennen, springen, klettern) o cambia stato (einschlafen, aufwachen), e con «bleiben» e «sein». Con gli altri verbi si usa «haben» (lesen, schreiben, machen). Attenzione alle differenze: «ho camminato» è «ich bin gewandert», e «eine Radtour machen» vuole «haben» perché il verbo è «machen». Con «joggen» si sente sia «sein» sia «haben».",
       "grammarTag": "perfect-haben-or-sein",
       "intro": {
-        "text": "Domanda da farsi: il soggetto SI SPOSTA da un posto a un altro, oppure cambia stato? Allora «sein». Se fa soltanto un'attività, «haben». «bleiben» e «sein» stessi vogliono «sein».",
+        "text": "Domanda da farsi: il soggetto SI SPOSTA oppure cambia stato? Allora «sein». Negli altri casi quasi sempre «haben». Anche «bleiben» e «sein» vogliono «sein».",
         "examples": [
           {
             "text": "Wir sind zum Fluss gewandert.",
@@ -1848,7 +1871,7 @@
           "items": [
             "rennen"
           ],
-          "explanation": "«rennen» ha una meta («zum Bahnhof»): «sein». Il participio è irregolare: «gerannt».",
+          "explanation": "«rennen» è uno spostamento: «sein». Il participio è irregolare: «gerannt». Per «alla stazione» si dice «zum Bahnhof».",
           "prompt": "Siamo corsi alla stazione.",
           "options": [
             "Wir haben zum Bahnhof gerannt.",
@@ -1955,10 +1978,13 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «machen» si usa «haben». «eine Radtour machen» è il giro in bici.",
+          "explanation": "«eine Radtour machen» è il giro in bici: con «machen» si usa «haben». Con «Fahrrad fahren» invece si usa «sein»: «Wir sind Fahrrad gefahren».",
           "prompt": "Abbiamo fatto un giro in bici.",
           "answers": [
-            "Wir haben eine Radtour gemacht."
+            "Wir haben eine Radtour gemacht.",
+            "Wir haben eine Fahrradtour gemacht.",
+            "Wir sind Fahrrad gefahren.",
+            "Wir sind Rad gefahren."
           ],
           "full": "Wir haben eine Radtour gemacht.",
           "id": "wir-sind-gewandert-t-radtour",
@@ -1991,8 +2017,8 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «wandern» si usa «sein». «in der Natur» si può mettere anche all'inizio.",
-          "prompt": "Siamo andati a piedi nella natura.",
+          "explanation": "Con «wandern» si usa «sein», anche se in italiano si dice «abbiamo camminato». «in der Natur» si può mettere anche all'inizio.",
+          "prompt": "Abbiamo camminato nella natura.",
           "words": [
             "in",
             "sind",
@@ -2085,10 +2111,10 @@
       "title": "Hai già fatto colazione?",
       "canDo": "So chiedere che cosa qualcuno ha già fatto e rispondere non ancora o mai.",
       "topic": "personal",
-      "grammar": "La domanda sì/no col Perfekt comincia dal verbo ausiliare: «Hast du schon gefrühstückt?». Le risposte tipiche: «Ja, schon» (sì, già), «Nein, noch nicht» (no, non ancora), «Nein, noch nie» (no, mai). «Nicht» e «noch nicht» stanno prima del participio: «Ich habe noch nicht gegessen». Davanti a un nome senza articolo si usa «kein»: «Ich habe noch kein Frühstück gehabt». In una domanda «schon einmal» corrisponde all'italiano «mai»: «Bist du schon einmal geflogen?» = «Hai mai volato?».",
+      "grammar": "La domanda sì/no col Perfekt comincia dal verbo ausiliare: «Hast du schon gefrühstückt?». Le risposte tipiche: «Ja, schon» (sì, già), «Nein, noch nicht» (no, non ancora), «Nein, noch nie» (no, mai). «Nicht» e «noch nicht» stanno prima del participio: «Ich habe noch nicht gegessen». Con un nome senza articolo o con «ein» si usa «noch kein»: «Ich habe noch keinen Kaffee getrunken». In una domanda «schon einmal» corrisponde all'italiano «mai»: «Bist du schon einmal geflogen?» = «Hai mai volato?».",
       "grammarTag": "perfect-questions-negation",
       "intro": {
-        "text": "«schon» = già, «noch nicht» = non ancora, «noch nie» = mai, «schon einmal» = una volta (già). Tutti stanno nel mezzo della frase, prima del participio finale.",
+        "text": "«schon» = già, «noch nicht» = non ancora, «noch nie» = mai, «schon einmal» = già una volta (nelle domande: mai). Tutti stanno nel mezzo della frase, prima del participio finale.",
         "examples": [
           {
             "text": "Hast du schon gefrühstückt?",
@@ -2359,10 +2385,10 @@
           "items": [
             "duschen"
           ],
-          "explanation": "In italiano si dice «mi sono fatto» (essere), in tedesco «duschen» è un verbo normale con «haben» e il participio regolare «geduscht». Non esiste «ich bin geduscht».",
+          "explanation": "In italiano si dice «mi sono fatto» (essere), in tedesco «duschen» vuole «haben» e ha il participio regolare «geduscht». È giusto anche «Ich habe mich geduscht».",
           "prompt": "Mi sono fatto la doccia.",
           "options": [
-            "Ich bin geduscht.",
+            "Ich bin mich geduscht.",
             "Ich habe geduschen.",
             "Ich habe geduscht.",
             "Ich habe duschen."
@@ -2397,10 +2423,11 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«gerade» ha due sensi: «proprio adesso» (presente) e «appena» (con il Perfekt).",
+          "explanation": "«gerade» ha due sensi: «proprio adesso» (presente) e «appena» (con il Perfekt). Per «appena» si dice anche «eben».",
           "prompt": "Ich habe ___ gefrühstückt. (appena)",
           "answers": [
-            "gerade"
+            "gerade",
+            "eben"
           ],
           "full": "Ich habe gerade gefrühstückt.",
           "id": "hast-du-schon-gefruehstueckt-f-gerade"
@@ -2417,7 +2444,8 @@
           "answers": [
             "Ich habe schon ein Schloss gesehen.",
             "Ein Schloss habe ich schon gesehen.",
-            "Ich habe ein Schloss schon gesehen."
+            "Ich habe schon einmal ein Schloss gesehen.",
+            "Ich habe schon mal ein Schloss gesehen."
           ],
           "full": "Ich habe schon ein Schloss gesehen.",
           "id": "hast-du-schon-gefruehstueckt-t-schloss",
@@ -2431,13 +2459,21 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Una domanda si traduce con una domanda. «schon einmal» vuol dire «mai» nelle domande. «Warst du» o «Bist du ... gewesen» vanno bene entrambi.",
-          "prompt": "Sei già stato in uno stadio?",
+          "explanation": "Nelle domande «mai» si dice «schon einmal», nel parlato «schon mal». «Warst du ...?» e «Bist du ... gewesen?» vanno bene entrambi. Si dice spesso anche «im Stadion».",
+          "prompt": "Sei mai stato in uno stadio?",
           "answers": [
             "Warst du schon einmal in einem Stadion?",
             "Bist du schon einmal in einem Stadion gewesen?",
             "Warst du schon einmal im Stadion?",
-            "Bist du schon einmal im Stadion gewesen?"
+            "Bist du schon einmal im Stadion gewesen?",
+            "Warst du schon mal in einem Stadion?",
+            "Bist du schon mal in einem Stadion gewesen?",
+            "Warst du schon mal im Stadion?",
+            "Bist du schon mal im Stadion gewesen?",
+            "Warst du schon in einem Stadion?",
+            "Bist du schon in einem Stadion gewesen?",
+            "Warst du schon im Stadion?",
+            "Bist du schon im Stadion gewesen?"
           ],
           "full": "Warst du schon einmal in einem Stadion?",
           "id": "hast-du-schon-gefruehstueckt-t-stadion",
@@ -2497,7 +2533,7 @@
           "skill": "reading",
           "activity": "reading",
           "explanation": "Leggi con calma: ci sono solo parole che conosci. Gli amici vanno al lago, Mia salta in acqua, poi piove e Lena trova il portafoglio perso.",
-          "passage": "Gestern sind wir zum See gefahren. Wir haben ein Picknick gemacht und Kuchen gegessen. Lena hat Kaffee getrunken. Mia ist ins Wasser gesprungen und war nass. Sie hat gelacht. Dann hat es plötzlich geregnet. Wir sind schnell nach Hause gerannt. Ich habe mein Portemonnaie verloren, aber Lena hat es gefunden. Das war fast ein Erlebnis! Morgen bleiben wir zu Hause und frühstücken lange.",
+          "passage": "Gestern sind wir zum See gefahren. Wir haben ein Picknick gemacht und Kuchen gegessen. Lena hat Kaffee getrunken. Mia ist ins Wasser gesprungen und hat gelacht. Dann hat es plötzlich geregnet. Wir sind schnell zum Auto gerannt, aber fast alles war nass. Ich habe mein Portemonnaie verloren, aber Lena hat es gefunden. Der Tag war ein Erlebnis! Morgen bleiben wir zu Hause und frühstücken lange.",
           "questions": [
             {
               "prompt": "Dove sono andati gli amici?",
