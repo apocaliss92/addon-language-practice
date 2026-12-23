@@ -1007,6 +1007,46 @@
         "conjunction-nachdem",
         "conjunction-als"
       ]
+    },
+    {
+      "tag": "infinitive-zu-verbs",
+      "label": "versuchen zu, aufhören zu, Lust haben zu",
+      "dependsOn": [
+        "infinitive-zu",
+        "separable-verbs"
+      ]
+    },
+    {
+      "tag": "final-um-zu",
+      "label": "um ... zu: per + infinito",
+      "dependsOn": [
+        "infinitive-zu-verbs"
+      ]
+    },
+    {
+      "tag": "final-damit",
+      "label": "damit: affinché",
+      "dependsOn": [
+        "final-um-zu",
+        "subordinate-verb-cluster",
+        "da-compounds"
+      ]
+    },
+    {
+      "tag": "conjunction-obwohl",
+      "label": "obwohl: anche se, benché",
+      "dependsOn": [
+        "connector-trotzdem",
+        "subordinate-first"
+      ]
+    },
+    {
+      "tag": "conjunction-seitdem-bis",
+      "label": "seitdem, bis: da quando, finché",
+      "dependsOn": [
+        "seit-present",
+        "conjunction-bevor-waehrend"
+      ]
     }
   ]
 }

@@ -1,0 +1,3458 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B1",
+  "id": "auf-jobsuche",
+  "title": "Cercare lavoro",
+  "lessons": [
+    {
+      "id": "zeit-etwas-zu-aendern",
+      "title": "È ora di cambiare",
+      "canDo": "So dire che cosa ho intenzione di fare e che cosa ho smesso di fare nel lavoro.",
+      "topic": "work",
+      "grammar": "Molti verbi vogliono dopo di sé «zu» + infinito: «versuchen», «vorhaben», «anfangen», «aufhören», «vergessen», «hoffen», «planen», «sich entschließen», «sich bemühen». Lo stesso fanno alcuni nomi e aggettivi: «Lust haben», «Zeit haben», «die Absicht haben», «die Gelegenheit haben», «bereit sein». L'italiano cambia preposizione («cerco di», «comincio a», «sono disposto a»); il tedesco ha sempre e solo «zu». L'infinito va in fondo, e tutto quello che gli appartiene sta prima: «Ich versuche, eine neue Stelle zu finden». Con un verbo separabile «zu» entra tra il prefisso e il verbo, in una parola sola: «aufzuhören», «anzufangen», mai «zu aufhören». Dopo un verbo modale e dopo «werden» invece «zu» non c'è: «Ich will kündigen», «Ich werde kündigen», mai «Ich will zu kündigen». La virgola prima del gruppo con «zu» non è obbligatoria, ma aiuta a leggere. «Es lohnt sich, ...» = vale la pena di ...",
+      "grammarTag": "infinitive-zu-verbs",
+      "intro": {
+        "text": "Dopo «versuchen», «vorhaben», «aufhören», «die Absicht haben», «bereit sein» viene «zu» + infinito in fondo. Con i separabili in una parola: «aufzuhören». Mai dopo un modale.",
+        "examples": [
+          {
+            "text": "Ich habe vor, die Stelle zu wechseln.",
+            "translation": "Ho intenzione di cambiare posto di lavoro."
+          },
+          {
+            "text": "Er hat aufgehört, am Wochenende zu arbeiten.",
+            "translation": "Ha smesso di lavorare nel fine settimana."
+          },
+          {
+            "text": "Es ist Zeit, etwas zu ändern.",
+            "translation": "È ora di cambiare qualcosa."
+          },
+          {
+            "text": "Sie hat sich entschlossen, noch einmal anzufangen.",
+            "translation": "Ha deciso di ricominciare."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entschliessen",
+          "term": "entschließen",
+          "meaning": "sich entschließen (zu + dat.): decidersi (a), risolversi (a)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "entschlossen",
+          "preterite": "entschloss",
+          "reflexive": true,
+          "governs": {
+            "case": "dative",
+            "preposition": "zu"
+          },
+          "examples": [
+            {
+              "text": "Ich habe mich entschlossen zu kündigen.",
+              "translation": "Ho deciso di licenziarmi."
+            },
+            {
+              "text": "Nach zwanzig Jahren entschloss sich Paolo zu einem neuen Anfang.",
+              "translation": "Dopo vent'anni Paolo si decise a ricominciare da capo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "planen",
+          "term": "planen",
+          "meaning": "progettare, programmare, avere in programma",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geplant",
+          "preterite": "plante",
+          "examples": [
+            {
+              "text": "Wir planen, im Sommer umzuziehen.",
+              "translation": "Abbiamo in programma di traslocare in estate."
+            },
+            {
+              "text": "Er plante jeden Schritt.",
+              "translation": "Programmava ogni passo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bemuehen",
+          "term": "bemühen",
+          "meaning": "sich bemühen (um + acc.): darsi da fare (per ottenere), impegnarsi",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bemüht",
+          "preterite": "bemühte",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "um"
+          },
+          "examples": [
+            {
+              "text": "Ich bemühe mich um eine Stelle im Ausland.",
+              "translation": "Mi sto dando da fare per un posto all'estero."
+            },
+            {
+              "text": "Er bemühte sich, immer pünktlich zu sein.",
+              "translation": "Si sforzava di essere sempre puntuale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aufgeben",
+          "term": "aufgeben",
+          "meaning": "rinunciare a, lasciare (un lavoro, un progetto); arrendersi",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "aufgegeben",
+          "preterite": "gab auf",
+          "present": {
+            "du": "gibst auf",
+            "er": "gibt auf"
+          },
+          "examples": [
+            {
+              "text": "Gib nicht auf!",
+              "translation": "Non arrenderti!"
+            },
+            {
+              "text": "Sie gab ihre Stelle auf und zog in den Süden.",
+              "translation": "Lasciò il suo posto e si trasferì al sud."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "wechseln",
+          "term": "wechseln",
+          "meaning": "cambiare (prendere una cosa al posto di un'altra: die Stelle, die Branche)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gewechselt",
+          "preterite": "wechselte",
+          "examples": [
+            {
+              "text": "Ich möchte die Stelle wechseln.",
+              "translation": "Vorrei cambiare posto di lavoro."
+            },
+            {
+              "text": "Mit dreißig wechselte sie den Beruf.",
+              "translation": "A trent'anni cambiò mestiere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "lohnen",
+          "term": "lohnen",
+          "meaning": "sich lohnen: valere la pena",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gelohnt",
+          "preterite": "lohnte",
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Es lohnt sich, eine Fremdsprache zu lernen.",
+              "translation": "Vale la pena di imparare una lingua straniera."
+            },
+            {
+              "text": "Hat sich der Kurs gelohnt?",
+              "translation": "È valsa la pena di fare il corso?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "absicht",
+          "term": "Absicht",
+          "meaning": "intenzione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Absichten",
+          "examples": [
+            {
+              "text": "Ich habe die Absicht, mich zu bewerben.",
+              "translation": "Ho intenzione di candidarmi."
+            },
+            {
+              "text": "Das war nicht meine Absicht.",
+              "translation": "Non era mia intenzione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "karriere",
+          "term": "Karriere",
+          "meaning": "carriera",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Karrieren",
+          "examples": [
+            {
+              "text": "Sie will Karriere machen.",
+              "translation": "Vuole fare carriera."
+            },
+            {
+              "text": "Seine Karriere begann in einer kleinen Firma.",
+              "translation": "La sua carriera cominciò in una piccola azienda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "herausforderung",
+          "term": "Herausforderung",
+          "meaning": "sfida",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Herausforderungen",
+          "examples": [
+            {
+              "text": "Ich suche eine neue Herausforderung.",
+              "translation": "Cerco una nuova sfida."
+            },
+            {
+              "text": "Die fremde Sprache war eine große Herausforderung.",
+              "translation": "La lingua straniera era una grande sfida."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "taetigkeit",
+          "term": "Tätigkeit",
+          "meaning": "attività, mansione (il lavoro che si svolge)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Tätigkeiten",
+          "examples": [
+            {
+              "text": "Meine Tätigkeit im Büro ist langweilig.",
+              "translation": "La mia attività in ufficio è noiosa."
+            },
+            {
+              "text": "Er suchte eine Tätigkeit mit mehr Kontakt zu Menschen.",
+              "translation": "Cercava un'attività con più contatto con le persone."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "branche",
+          "term": "Branche",
+          "meaning": "settore (dell'economia)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Branchen",
+          "examples": [
+            {
+              "text": "In welcher Branche arbeitest du?",
+              "translation": "In che settore lavori?"
+            },
+            {
+              "text": "Sie kannte die Branche seit vielen Jahren.",
+              "translation": "Conosceva il settore da molti anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gelegenheit",
+          "term": "Gelegenheit",
+          "meaning": "occasione, opportunità",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Gelegenheiten",
+          "examples": [
+            {
+              "text": "Das ist eine gute Gelegenheit.",
+              "translation": "È una buona occasione."
+            },
+            {
+              "text": "Im Kurs hatte er oft Gelegenheit, Deutsch zu sprechen.",
+              "translation": "Al corso aveva spesso occasione di parlare tedesco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "bereit",
+          "term": "bereit",
+          "meaning": "pronto, disposto (bereit für + acc.; bereit, ... zu ...)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich bin bereit, mehr zu lernen.",
+              "translation": "Sono disposto a imparare di più."
+            },
+            {
+              "text": "Bist du bereit für das Gespräch?",
+              "translation": "Sei pronto per il colloquio?"
+            }
+          ],
+          "comparative": "bereiter",
+          "superlative": "am bereitesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "beruflich",
+          "term": "beruflich",
+          "meaning": "professionale, di lavoro; per lavoro",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich möchte mich beruflich verändern.",
+              "translation": "Vorrei cambiare vita professionale."
+            },
+            {
+              "text": "Er ist beruflich oft im Ausland.",
+              "translation": "Per lavoro è spesso all'estero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "selbststaendig",
+          "term": "selbstständig",
+          "meaning": "autonomo, indipendente (sich selbstständig machen: mettersi in proprio)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Sie arbeitet sehr selbstständig.",
+              "translation": "Lavora in modo molto autonomo."
+            },
+            {
+              "text": "Er machte sich mit einem kleinen Laden selbstständig.",
+              "translation": "Si mise in proprio con un piccolo negozio."
+            }
+          ],
+          "comparative": "selbstständiger",
+          "superlative": "am selbstständigsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "entschliessen",
+            "wechseln",
+            "branche"
+          ],
+          "explanation": "Dopo «sich entschließen» viene «zu» + infinito, e l'infinito sta in fondo, dopo il suo oggetto: «die Branche zu wechseln». Il verbo è riflessivo: «Ich habe mich entschlossen».",
+          "prompt": "Ho deciso di cambiare settore.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich habe mich entschlossen, die Branche wechseln.",
+            "Ich habe mich entschlossen, zu die Branche wechseln.",
+            "Ich habe mich entschlossen, die Branche zu wechseln.",
+            "Ich habe entschlossen, die Branche zu wechseln."
+          ],
+          "answer": 2,
+          "id": "zeit-etwas-zu-aendern-c-entschlossen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "absicht",
+            "aufgeben"
+          ],
+          "explanation": "Dopo «die Absicht haben» viene «zu» + infinito. «aufgeben» è separabile: «zu» entra tra il prefisso e il verbo, in una parola sola, «aufzugeben».",
+          "prompt": "Non ho intenzione di arrendermi.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich habe nicht die Absicht aufzugeben.",
+            "Ich habe nicht die Absicht zu aufgeben.",
+            "Ich habe nicht die Absicht aufgeben zu.",
+            "Ich habe nicht die Absicht aufgeben."
+          ],
+          "answer": 0,
+          "id": "zeit-etwas-zu-aendern-c-aufzugeben",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "karriere"
+          ],
+          "explanation": "«wollen» è un verbo modale: dopo un modale l'infinito sta in fondo senza «zu». «Karriere machen» = fare carriera, senza articolo.",
+          "prompt": "Voglio fare carriera in questo settore.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich will in dieser Branche Karriere zu machen.",
+            "Ich will zu in dieser Branche Karriere machen.",
+            "Ich will in dieser Branche zu Karriere machen.",
+            "Ich will in dieser Branche Karriere machen."
+          ],
+          "answer": 3,
+          "id": "zeit-etwas-zu-aendern-c-will",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "anfangen"
+          ],
+          "explanation": "«anfangen» è separabile: «zu» sta tra «an» e «fangen» e si scrive tutto attaccato, «anzufangen». «noch einmal anfangen» = ricominciare.",
+          "prompt": "Es ist nie zu spät, noch einmal ___. (anfangen, con «zu»)",
+          "answers": [
+            "anzufangen"
+          ],
+          "full": "Es ist nie zu spät, noch einmal anzufangen.",
+          "id": "zeit-etwas-zu-aendern-f-anzufangen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "anfangen",
+            "angefangen"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "lohnen"
+          ],
+          "explanation": "«würde» + infinito è il condizionale: «Es würde sich lohnen» = varrebbe la pena. Dopo «sich lohnen» segue «zu» + infinito in fondo: «zu sprechen».",
+          "prompt": "Es ___ sich lohnen, mit der Chefin zu sprechen. (condizionale: varrebbe la pena)",
+          "answers": [
+            "würde"
+          ],
+          "full": "Es würde sich lohnen, mit der Chefin zu sprechen.",
+          "id": "zeit-etwas-zu-aendern-f-wuerde",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wird",
+            "wurde",
+            "würden"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "bemuehen",
+            "stelle"
+          ],
+          "explanation": "«sich bemühen um» + accusativo = darsi da fare per ottenere qualcosa. È la stessa preposizione di «sich bewerben um». L'italiano «per» porta a «für», che qui non va.",
+          "prompt": "Seit Monaten bemüht er sich ___ eine neue Stelle. (preposizione)",
+          "answers": [
+            "um"
+          ],
+          "full": "Seit Monaten bemüht er sich um eine neue Stelle.",
+          "id": "zeit-etwas-zu-aendern-f-um",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "für",
+            "über",
+            "an",
+            "auf"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "aufhoeren"
+          ],
+          "explanation": "«smettere di» + infinito è «aufhören, ... zu ...»: l'italiano ha «di», il tedesco solo «zu». «würde gern» = lo farei volentieri. «aufgeben» invece vuole un nome: «die Stelle aufgeben».",
+          "prompt": "Smetterei volentieri di lavorare nel fine settimana.",
+          "answers": [
+            "Ich würde gern aufhören, am Wochenende zu arbeiten.",
+            "Ich würde gerne aufhören, am Wochenende zu arbeiten."
+          ],
+          "full": "Ich würde gern aufhören, am Wochenende zu arbeiten.",
+          "id": "zeit-etwas-zu-aendern-t-aufhoeren",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gelegenheit"
+          ],
+          "explanation": "«(die) Gelegenheit haben» + «zu» + infinito = avere occasione di. Tutto quello che appartiene all'infinito sta prima di «zu sprechen»: «mit dem Chef».",
+          "prompt": "Hai avuto occasione di parlare con il capo?",
+          "answers": [
+            "Hattest du Gelegenheit, mit dem Chef zu sprechen?",
+            "Hattest du die Gelegenheit, mit dem Chef zu sprechen?",
+            "Hast du Gelegenheit gehabt, mit dem Chef zu sprechen?",
+            "Hast du die Gelegenheit gehabt, mit dem Chef zu sprechen?"
+          ],
+          "full": "Hattest du Gelegenheit, mit dem Chef zu sprechen?",
+          "id": "zeit-etwas-zu-aendern-t-gelegenheit",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bereit",
+            "herausforderung"
+          ],
+          "explanation": "«bereit für» + accusativo: «für eine neue Herausforderung». Con un verbo si dice «bereit, ... zu ...»: «Ich bin bereit, etwas zu ändern». L'aggettivo non cambia al femminile.",
+          "prompt": "Sono pronta per una nuova sfida.",
+          "answers": [
+            "Ich bin bereit für eine neue Herausforderung.",
+            "Ich bin für eine neue Herausforderung bereit.",
+            "Ich bin zu einer neuen Herausforderung bereit.",
+            "Ich bin bereit zu einer neuen Herausforderung."
+          ],
+          "full": "Ich bin bereit für eine neue Herausforderung.",
+          "id": "zeit-etwas-zu-aendern-t-bereit",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "planen",
+            "selbststaendig"
+          ],
+          "explanation": "Frase completa: «Sie plant, sich selbstständig zu machen.» Dopo «planen» viene «zu» + infinito in fondo; il riflessivo «sich» apre il gruppo. «sich selbstständig machen» = mettersi in proprio.",
+          "prompt": "Ha in programma di mettersi in proprio.",
+          "words": [
+            "sich",
+            "machen",
+            "plant",
+            "selbstständig",
+            "Sie",
+            "zu"
+          ],
+          "answer": [
+            "Sie",
+            "plant",
+            "sich",
+            "selbstständig",
+            "zu",
+            "machen"
+          ],
+          "id": "zeit-etwas-zu-aendern-r-plant",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "versuchen"
+          ],
+          "explanation": "Frase completa: «Ich werde versuchen, mit dem Chef zu sprechen.» Dopo «werde» l'infinito «versuchen» non ha «zu»; dopo «versuchen» sì: «zu sprechen».",
+          "prompt": "Proverò a parlare con il capo.",
+          "words": [
+            "Chef",
+            "sprechen",
+            "zu",
+            "dem",
+            "Ich",
+            "versuchen",
+            "mit",
+            "werde"
+          ],
+          "answer": [
+            "Ich",
+            "werde",
+            "versuchen",
+            "mit",
+            "dem",
+            "Chef",
+            "zu",
+            "sprechen"
+          ],
+          "orders": [
+            [
+              "Ich",
+              "werde",
+              "mit",
+              "dem",
+              "Chef",
+              "zu",
+              "sprechen",
+              "versuchen"
+            ],
+            [
+              "Mit",
+              "dem",
+              "Chef",
+              "werde",
+              "ich",
+              "versuchen",
+              "zu",
+              "sprechen"
+            ],
+            [
+              "Mit",
+              "dem",
+              "Chef",
+              "zu",
+              "sprechen",
+              "werde",
+              "ich",
+              "versuchen"
+            ],
+            [
+              "Mit",
+              "dem",
+              "Chef",
+              "werde",
+              "ich",
+              "zu",
+              "sprechen",
+              "versuchen"
+            ]
+          ],
+          "id": "zeit-etwas-zu-aendern-r-werde",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "taetigkeit",
+            "hoffen",
+            "beruflich"
+          ],
+          "explanation": "«die Tätigkeit» è il lavoro che si svolge. «sich beruflich verändern» = cambiare lavoro o posizione. Dopo «hoffen» viene «zu» + infinito: «zu verändern».",
+          "spoken": "Meine Tätigkeit ist langweilig, deshalb hoffe ich, mich bald beruflich zu verändern.",
+          "options": [
+            "La mia attività è interessante, perciò spero di non cambiare lavoro.",
+            "La mia attività è noiosa, perciò spero di cambiare presto lavoro.",
+            "La mia attività è noiosa, ma non ho intenzione di cambiare lavoro.",
+            "La mia attività è faticosa, perciò spero di andare presto in vacanza."
+          ],
+          "answer": 1,
+          "id": "zeit-etwas-zu-aendern-h-beruflich",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "gelegenheit"
+          ],
+          "explanation": "È «die Gelegenheit». I nomi in «-heit» e in «-keit» sono femminili: «die Gesundheit», «die Kindheit», «die Tätigkeit».",
+          "noun": "Gelegenheit",
+          "answer": "feminine",
+          "id": "zeit-etwas-zu-aendern-g-gelegenheit",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "um-eine-stelle-zu-finden",
+      "title": "Per trovare un posto",
+      "canDo": "So spiegare a che scopo faccio un corso o mando una candidatura.",
+      "topic": "work",
+      "grammar": "Per dire lo scopo, quando il soggetto delle due azioni è lo stesso, il tedesco usa «um ... zu» + infinito: «um» apre il gruppo, «zu» + infinito lo chiude, in mezzo sta tutto il resto. «Ich mache einen Kurs, um eine Stelle zu finden» = faccio un corso per trovare un posto. L'italiano dice «per» + infinito, ma «für» sta solo davanti a un nome («für die Arbeit»): mai «für eine Stelle zu finden» e mai «für finden». Con un verbo separabile «zu» entra nel verbo: «um früher anzufangen». Con un modale, «zu» sta davanti al modale: «um hier arbeiten zu können». Il gruppo con «um» può stare al primo posto; allora la frase principale comincia con il verbo: «Um die Stelle zu bekommen, braucht man gute Zeugnisse». La domanda è «Wozu?» (a che scopo?); si può chiedere anche «Warum?». Attenzione: «um ... zu» funziona solo se chi fa le due azioni è la stessa persona.",
+      "grammarTag": "final-um-zu",
+      "intro": {
+        "text": "«um ... zu» + infinito = per + infinito, quando il soggetto è lo stesso: «um» apre, «zu» + infinito chiude. Mai «für» + infinito.",
+        "examples": [
+          {
+            "text": "Ich mache eine Fortbildung, um eine Stelle zu finden.",
+            "translation": "Faccio un corso di aggiornamento per trovare un posto."
+          },
+          {
+            "text": "Wozu lernst du Deutsch? – Um in Deutschland zu arbeiten.",
+            "translation": "A che scopo studi il tedesco? – Per lavorare in Germania."
+          },
+          {
+            "text": "Um die Stelle zu bekommen, braucht man gute Zeugnisse.",
+            "translation": "Per ottenere il posto servono buoni attestati."
+          },
+          {
+            "text": "Sie rief an, um sich nach der Stelle zu erkundigen.",
+            "translation": "Telefonò per informarsi sul posto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "um-zu",
+          "term": "um ... zu",
+          "meaning": "per (+ infinito; stesso soggetto)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+              "translation": "Studio il tedesco per lavorare in Germania."
+            },
+            {
+              "text": "Er stand früh auf, um den ersten Zug zu nehmen.",
+              "translation": "Si alzò presto per prendere il primo treno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stellenanzeige",
+          "term": "Stellenanzeige",
+          "meaning": "annuncio di lavoro, offerta di lavoro",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Stellenanzeigen",
+          "examples": [
+            {
+              "text": "Ich lese jeden Tag die Stellenanzeigen.",
+              "translation": "Leggo ogni giorno gli annunci di lavoro."
+            },
+            {
+              "text": "Die Stellenanzeige stand in der Zeitung.",
+              "translation": "L'annuncio di lavoro era sul giornale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "arbeitgeber",
+          "term": "Arbeitgeber",
+          "meaning": "datore di lavoro",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Arbeitgeber",
+          "examples": [
+            {
+              "text": "Mein Arbeitgeber bezahlt den Kurs.",
+              "translation": "Il mio datore di lavoro paga il corso."
+            },
+            {
+              "text": "Der Arbeitgeber suchte Leute mit Erfahrung.",
+              "translation": "Il datore di lavoro cercava persone con esperienza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "arbeitnehmer",
+          "term": "Arbeitnehmer",
+          "meaning": "lavoratore dipendente",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Arbeitnehmer",
+          "examples": [
+            {
+              "text": "Arbeitnehmer bekommen jeden Monat ihr Gehalt.",
+              "translation": "I lavoratori dipendenti ricevono lo stipendio ogni mese."
+            },
+            {
+              "text": "Die Firma hatte damals nur zwanzig Arbeitnehmer.",
+              "translation": "L'azienda allora aveva solo venti dipendenti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bewerber",
+          "term": "Bewerber",
+          "meaning": "candidato (a un posto)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Bewerber",
+          "examples": [
+            {
+              "text": "Für die Stelle gibt es zwanzig Bewerber.",
+              "translation": "Per il posto ci sono venti candidati."
+            },
+            {
+              "text": "Die Chefin sprach mit allen Bewerbern.",
+              "translation": "La direttrice parlò con tutti i candidati."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fortbildung",
+          "term": "Fortbildung",
+          "meaning": "corso di aggiornamento, formazione (per chi lavora già)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Fortbildungen",
+          "examples": [
+            {
+              "text": "Meine Firma bietet viele Fortbildungen an.",
+              "translation": "La mia azienda offre molti corsi di aggiornamento."
+            },
+            {
+              "text": "Nach der Fortbildung fand er schnell eine Stelle.",
+              "translation": "Dopo il corso di aggiornamento trovò presto un posto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kenntnis",
+          "term": "Kenntnis",
+          "meaning": "conoscenza (quasi sempre al plurale: Kenntnisse)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Kenntnisse",
+          "examples": [
+            {
+              "text": "Ich habe gute Kenntnisse in Englisch.",
+              "translation": "Ho buone conoscenze di inglese."
+            },
+            {
+              "text": "Ohne gute Kenntnisse in Deutsch bekam man die Stelle nicht.",
+              "translation": "Senza buone conoscenze di tedesco non si otteneva il posto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "faehigkeit",
+          "term": "Fähigkeit",
+          "meaning": "capacità, abilità",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Fähigkeiten",
+          "examples": [
+            {
+              "text": "Sie hat die Fähigkeit, gut zu erklären.",
+              "translation": "Ha la capacità di spiegare bene."
+            },
+            {
+              "text": "Für diese Tätigkeit braucht man viele Fähigkeiten.",
+              "translation": "Per questa attività servono molte capacità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zeugnis",
+          "term": "Zeugnis",
+          "meaning": "attestato; pagella; referenze scritte del datore di lavoro",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Zeugnisse",
+          "examples": [
+            {
+              "text": "Mein Zeugnis ist gut.",
+              "translation": "Il mio attestato è buono."
+            },
+            {
+              "text": "Sie schickte alle Zeugnisse mit der Bewerbung.",
+              "translation": "Mandò tutti gli attestati con la candidatura."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "unterlage",
+          "term": "Unterlage",
+          "meaning": "documento (di solito al plurale: Unterlagen = la documentazione)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Unterlagen",
+          "examples": [
+            {
+              "text": "Bitte schicken Sie uns Ihre Unterlagen.",
+              "translation": "La preghiamo di mandarci la Sua documentazione."
+            },
+            {
+              "text": "Alle Unterlagen lagen auf dem Schreibtisch.",
+              "translation": "Tutti i documenti erano sulla scrivania."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anforderung",
+          "term": "Anforderung",
+          "meaning": "requisito (richiesto da un posto, da un compito)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Anforderungen",
+          "examples": [
+            {
+              "text": "Die Anforderungen sind hoch.",
+              "translation": "I requisiti sono alti."
+            },
+            {
+              "text": "In der Stellenanzeige standen fünf Anforderungen.",
+              "translation": "Nell'annuncio c'erano cinque requisiti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erfuellen",
+          "term": "erfüllen",
+          "meaning": "soddisfare (un requisito), esaudire (un desiderio)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erfüllt",
+          "preterite": "erfüllte",
+          "examples": [
+            {
+              "text": "Ich erfülle alle Anforderungen.",
+              "translation": "Soddisfo tutti i requisiti."
+            },
+            {
+              "text": "Er erfüllte seiner Tochter jeden Wunsch.",
+              "translation": "Esaudiva ogni desiderio di sua figlia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erwerben",
+          "term": "erwerben",
+          "meaning": "acquisire (conoscenze, un titolo); acquistare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erworben",
+          "preterite": "erwarb",
+          "present": {
+            "du": "erwirbst",
+            "er": "erwirbt"
+          },
+          "examples": [
+            {
+              "text": "In dem Kurs erwirbt man wichtige Kenntnisse.",
+              "translation": "Nel corso si acquisiscono conoscenze importanti."
+            },
+            {
+              "text": "Seine Kenntnisse erwarb er im Ausland.",
+              "translation": "Le sue conoscenze le acquisì all'estero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einstellen",
+          "term": "einstellen",
+          "meaning": "assumere",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingestellt",
+          "preterite": "stellte ein",
+          "examples": [
+            {
+              "text": "Die Firma stellt zehn neue Mitarbeiter ein.",
+              "translation": "L'azienda assume dieci nuovi collaboratori."
+            },
+            {
+              "text": "Der Chef stellte sie sofort ein.",
+              "translation": "Il capo la assunse subito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "geeignet",
+          "term": "geeignet",
+          "meaning": "adatto, idoneo (geeignet für + acc.)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Er ist für die Stelle geeignet.",
+              "translation": "È adatto al posto."
+            },
+            {
+              "text": "Sie suchten einen geeigneten Bewerber.",
+              "translation": "Cercavano un candidato adatto."
+            }
+          ],
+          "comparative": "geeigneter",
+          "superlative": "am geeignetsten",
+          "governs": {
+            "case": "accusative",
+            "preposition": "für"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "um-zu",
+            "stellenanzeige"
+          ],
+          "explanation": "«per» + infinito è «um ... zu»: «um» apre il gruppo e «zu finden» lo chiude, con l'oggetto in mezzo. «für» va solo davanti a un nome: «für die Arbeit».",
+          "prompt": "Leggo gli annunci di lavoro per trovare un posto.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich lese die Stellenanzeigen, für eine Stelle zu finden.",
+            "Ich lese die Stellenanzeigen, um eine Stelle zu finden.",
+            "Ich lese die Stellenanzeigen, für eine Stelle finden.",
+            "Ich lese die Stellenanzeigen, um zu finden eine Stelle."
+          ],
+          "answer": 1,
+          "id": "um-eine-stelle-zu-finden-c-um",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "um-zu",
+            "anforderung",
+            "erfuellen"
+          ],
+          "explanation": "Il gruppo con «um ... zu» occupa il primo posto: subito dopo viene il verbo («musst du»). Dopo il modale «musst» l'infinito «erfüllen» non ha «zu».",
+          "prompt": "Per ottenere il posto devi soddisfare tutti i requisiti.",
+          "optionsIn": "learned",
+          "options": [
+            "Um die Stelle zu bekommen, du musst alle Anforderungen erfüllen.",
+            "Um die Stelle bekommen, musst du alle Anforderungen erfüllen.",
+            "Für die Stelle zu bekommen, musst du alle Anforderungen erfüllen.",
+            "Um die Stelle zu bekommen, musst du alle Anforderungen erfüllen."
+          ],
+          "answer": 3,
+          "id": "um-eine-stelle-zu-finden-c-erfuellen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "arbeitgeber",
+            "arbeitnehmer"
+          ],
+          "explanation": "«der Arbeitgeber» è chi «dà» il lavoro (geben), «der Arbeitnehmer» chi lo «prende» (nehmen). «der Bewerber» è il candidato: non ha ancora il posto.",
+          "prompt": "Datori di lavoro e dipendenti hanno firmato il contratto.",
+          "optionsIn": "learned",
+          "options": [
+            "Arbeitgeber und Arbeitnehmer haben den Vertrag unterschrieben.",
+            "Arbeitgeber und Bewerber haben den Vertrag unterschrieben.",
+            "Arbeitnehmer und Mitarbeiter haben den Vertrag unterschrieben.",
+            "Mieter und Vermieter haben den Vertrag unterschrieben."
+          ],
+          "answer": 0,
+          "id": "um-eine-stelle-zu-finden-c-arbeitgeber",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "um-zu"
+          ],
+          "explanation": "Lo scopo con lo stesso soggetto: «um ... zu». Chi studia e chi vuole passare l'esame è la stessa persona. Con «weil» servirebbe una frase intera: «weil er die Prüfung bestehen will».",
+          "prompt": "Er lernt jeden Abend, ___ die Prüfung zu bestehen. (per)",
+          "answers": [
+            "um"
+          ],
+          "full": "Er lernt jeden Abend, um die Prüfung zu bestehen.",
+          "id": "um-eine-stelle-zu-finden-f-um",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "für",
+            "damit",
+            "weil",
+            "zu"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "einstellen"
+          ],
+          "explanation": "«einstellen» è separabile: «zu» entra tra «ein» e «stellen», in una parola sola. Lo stesso in «anzufangen» e «aufzuhören».",
+          "prompt": "Die Firma braucht mehr Geld, um neue Mitarbeiter ___. (assumere, con «zu»)",
+          "answers": [
+            "einzustellen"
+          ],
+          "full": "Die Firma braucht mehr Geld, um neue Mitarbeiter einzustellen.",
+          "id": "um-eine-stelle-zu-finden-f-einzustellen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "einstellen",
+            "eingestellt"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "erwerben",
+            "kenntnis",
+            "fortbildung"
+          ],
+          "explanation": "«erwerben» cambia la vocale come «werfen» e «helfen»: «du erwirbst, er erwirbt». Al passato «erwarb», participio «erworben». Con «man» il verbo è alla terza persona.",
+          "prompt": "In dieser Fortbildung ___ man wichtige Kenntnisse. (acquisire, presente)",
+          "answers": [
+            "erwirbt"
+          ],
+          "full": "In dieser Fortbildung erwirbt man wichtige Kenntnisse.",
+          "id": "um-eine-stelle-zu-finden-f-erwirbt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "erwerbt",
+            "erwerben",
+            "erwarb"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bewerber",
+            "geeignet"
+          ],
+          "explanation": "«geeignet für» + accusativo: «für diese Stelle». L'italiano dice «adatto a», ma il tedesco non usa il dativo da solo né «zu».",
+          "prompt": "Il candidato è adatto a questo posto.",
+          "answers": [
+            "Der Bewerber ist für diese Stelle geeignet.",
+            "Der Bewerber ist geeignet für diese Stelle."
+          ],
+          "full": "Der Bewerber ist für diese Stelle geeignet.",
+          "id": "um-eine-stelle-zu-finden-t-geeignet",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "unterlage",
+            "bewerben",
+            "um-zu"
+          ],
+          "explanation": "«sich bewerben» è riflessivo: il pronome apre il gruppo, «um mich zu bewerben». «die Unterlagen» sono le carte di una pratica: curriculum, attestati, lettera.",
+          "prompt": "Per candidarmi ho bisogno di tutti i documenti.",
+          "answers": [
+            "Um mich zu bewerben, brauche ich alle Unterlagen.",
+            "Ich brauche alle Unterlagen, um mich zu bewerben.",
+            "Um mich zu bewerben, brauche ich alle Dokumente.",
+            "Ich brauche alle Dokumente, um mich zu bewerben."
+          ],
+          "full": "Um mich zu bewerben, brauche ich alle Unterlagen.",
+          "id": "um-eine-stelle-zu-finden-t-unterlagen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "kenntnis"
+          ],
+          "explanation": "«Was für ...?» chiede il tipo; al plurale non c'è articolo: «Was für Kenntnisse?». «Kenntnisse» si usa quasi sempre al plurale. «servono» = «man braucht».",
+          "prompt": "Che conoscenze servono per questo posto?",
+          "answers": [
+            "Was für Kenntnisse braucht man für diese Stelle?",
+            "Welche Kenntnisse braucht man für diese Stelle?",
+            "Was für Kenntnisse braucht man für diesen Arbeitsplatz?",
+            "Welche Kenntnisse braucht man für diesen Arbeitsplatz?"
+          ],
+          "full": "Was für Kenntnisse braucht man für diese Stelle?",
+          "id": "um-eine-stelle-zu-finden-t-kenntnisse",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "praktikum",
+            "erfahrung",
+            "um-zu"
+          ],
+          "explanation": "Frase completa: «Ich mache ein Praktikum, um Erfahrung zu sammeln.» «um» apre il gruppo, «zu sammeln» lo chiude. «Erfahrung sammeln» = fare esperienza: in tedesco l'esperienza si «raccoglie».",
+          "prompt": "Faccio un tirocinio per fare esperienza.",
+          "words": [
+            "ein",
+            "mache",
+            "Erfahrung",
+            "sammeln",
+            "um",
+            "zu",
+            "Praktikum",
+            "Ich"
+          ],
+          "answer": [
+            "Ich",
+            "mache",
+            "ein",
+            "Praktikum",
+            "um",
+            "Erfahrung",
+            "zu",
+            "sammeln"
+          ],
+          "orders": [
+            [
+              "Um",
+              "Erfahrung",
+              "zu",
+              "sammeln",
+              "mache",
+              "ich",
+              "ein",
+              "Praktikum"
+            ],
+            [
+              "Ein",
+              "Praktikum",
+              "mache",
+              "ich",
+              "um",
+              "Erfahrung",
+              "zu",
+              "sammeln"
+            ]
+          ],
+          "id": "um-eine-stelle-zu-finden-r-praktikum",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "stellenanzeige",
+            "faehigkeit"
+          ],
+          "explanation": "«die Stellenanzeige» = «die Stelle» + «die Anzeige» (annuncio). «in der Zeitung steht» = sul giornale c'è scritto. Dopo «welche» il verbo va in fondo: «braucht».",
+          "spoken": "In der Stellenanzeige steht, welche Fähigkeiten man braucht.",
+          "answers": [
+            "In der Stellenanzeige steht, welche Fähigkeiten man braucht."
+          ],
+          "id": "um-eine-stelle-zu-finden-d-faehigkeiten",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "zeugnis"
+          ],
+          "explanation": "È «das Zeugnis», plurale «die Zeugnisse». Le parole in «-nis» non hanno un genere solo: «das Ergebnis», «das Erlebnis», ma «die Kenntnis». Vanno imparate con l'articolo.",
+          "noun": "Zeugnis",
+          "answer": "neuter",
+          "id": "um-eine-stelle-zu-finden-g-zeugnis",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "match",
+          "items": [
+            "arbeitgeber",
+            "arbeitnehmer",
+            "bewerber",
+            "zeugnis",
+            "unterlage",
+            "anforderung"
+          ],
+          "explanation": "Chi dà il lavoro, chi lo prende e chi lo cerca; e le carte che servono per candidarsi.",
+          "pairs": [
+            {
+              "left": "der Arbeitgeber",
+              "right": "il datore di lavoro"
+            },
+            {
+              "left": "der Arbeitnehmer",
+              "right": "il lavoratore dipendente"
+            },
+            {
+              "left": "der Bewerber",
+              "right": "il candidato"
+            },
+            {
+              "left": "das Zeugnis",
+              "right": "l'attestato"
+            },
+            {
+              "left": "die Unterlagen",
+              "right": "la documentazione"
+            },
+            {
+              "left": "die Anforderung",
+              "right": "il requisito"
+            }
+          ],
+          "id": "um-eine-stelle-zu-finden-m-wer",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "damit-alle-zufrieden-sind",
+      "title": "Perché tutti siano contenti",
+      "canDo": "So dire a che scopo si fa qualcosa quando i soggetti sono due.",
+      "topic": "work",
+      "grammar": "«um ... zu» va bene solo se chi fa le due azioni è la stessa persona. Quando i soggetti sono due serve «damit» + frase intera, con il verbo coniugato in fondo: «Ich spreche langsam, damit alle mich verstehen» = parlo piano perché tutti mi capiscano. L'italiano dopo «perché» e «affinché» vuole il congiuntivo; il tedesco usa l'indicativo normale: «damit du Zeit hast», mai «damit du Zeit habest» o «hättest». Spesso c'è «können»: «damit die Eltern ihre Kinder abholen können»; il modale chiude la frase. Con lo stesso soggetto si possono usare tutti e due, ma «um ... zu» è più corto e più frequente. Attenzione a due cose. Il «perché» della causa è «weil», quello dello scopo è «damit»: sono due parole diverse. E «damit» è anche l'avverbio che conosci già («con ciò»): «Hier ist der Schlüssel. Damit öffnest du die Tür». Lì il verbo sta al secondo posto, qui in fondo.",
+      "grammarTag": "final-damit",
+      "intro": {
+        "text": "Scopo con due soggetti: «damit» + frase con il verbo in fondo e all'indicativo: «damit alle mich verstehen». Con un soggetto solo basta «um ... zu».",
+        "examples": [
+          {
+            "text": "Ich erkläre es noch einmal, damit alle es verstehen.",
+            "translation": "Lo spiego ancora una volta perché tutti lo capiscano."
+          },
+          {
+            "text": "Die Chefin ändert die Arbeitszeiten, damit die Mitarbeiter zufrieden sind.",
+            "translation": "La direttrice cambia gli orari perché i collaboratori siano contenti."
+          },
+          {
+            "text": "Schreib es auf, damit du es nicht vergisst.",
+            "translation": "Scrivitelo, così non lo dimentichi."
+          },
+          {
+            "text": "Marta blieb länger, damit ihre Kollegin nach Hause gehen konnte.",
+            "translation": "Marta rimase più a lungo perché la sua collega potesse andare a casa."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "damit-so-that",
+          "term": "damit",
+          "meaning": "perché, affinché, così (che) (scopo; + frase con il verbo in fondo)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich rufe dich an, damit du Bescheid weißt.",
+              "translation": "Ti chiamo perché tu lo sappia."
+            },
+            {
+              "text": "Er sprach laut, damit alle ihn hörten.",
+              "translation": "Parlava forte perché tutti lo sentissero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "arbeitszeit",
+          "term": "Arbeitszeit",
+          "meaning": "orario di lavoro",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Arbeitszeiten",
+          "examples": [
+            {
+              "text": "Meine Arbeitszeit beginnt um acht.",
+              "translation": "Il mio orario di lavoro comincia alle otto."
+            },
+            {
+              "text": "In der alten Firma waren die Arbeitszeiten sehr lang.",
+              "translation": "Nella vecchia azienda gli orari di lavoro erano molto lunghi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "teilzeit",
+          "term": "Teilzeit",
+          "meaning": "tempo parziale, part-time (in Teilzeit arbeiten)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich arbeite in Teilzeit.",
+              "translation": "Lavoro part-time."
+            },
+            {
+              "text": "Als ihre Tochter klein war, arbeitete sie in Teilzeit.",
+              "translation": "Quando sua figlia era piccola, lavorava part-time."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vollzeit",
+          "term": "Vollzeit",
+          "meaning": "tempo pieno (in Vollzeit arbeiten)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Suchst du eine Stelle in Vollzeit?",
+              "translation": "Cerchi un posto a tempo pieno?"
+            },
+            {
+              "text": "Er arbeitete in Vollzeit und lernte abends.",
+              "translation": "Lavorava a tempo pieno e studiava la sera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ueberstunde",
+          "term": "Überstunde",
+          "meaning": "ora di straordinario (Überstunden machen: fare gli straordinari)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Überstunden",
+          "examples": [
+            {
+              "text": "Ich muss heute Überstunden machen.",
+              "translation": "Oggi devo fare gli straordinari."
+            },
+            {
+              "text": "Im Dezember machte das ganze Team Überstunden.",
+              "translation": "A dicembre tutta la squadra fece gli straordinari."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schicht",
+          "term": "Schicht",
+          "meaning": "turno (di lavoro)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Schichten",
+          "examples": [
+            {
+              "text": "Meine Schicht beginnt um sechs.",
+              "translation": "Il mio turno comincia alle sei."
+            },
+            {
+              "text": "Nach der langen Schicht war er müde.",
+              "translation": "Dopo il lungo turno era stanco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "feierabend",
+          "term": "Feierabend",
+          "meaning": "fine della giornata di lavoro (Feierabend haben: staccare, finire di lavorare)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Feierabende",
+          "examples": [
+            {
+              "text": "Wann hast du Feierabend?",
+              "translation": "A che ora stacchi?"
+            },
+            {
+              "text": "Nach Feierabend ging sie noch einkaufen.",
+              "translation": "Finito il lavoro andò ancora a fare la spesa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lohn",
+          "term": "Lohn",
+          "meaning": "paga, salario",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Löhne",
+          "examples": [
+            {
+              "text": "Wie hoch ist der Lohn?",
+              "translation": "Quant'è la paga?"
+            },
+            {
+              "text": "Die Löhne waren in dieser Branche niedrig.",
+              "translation": "In questo settore i salari erano bassi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "leitung",
+          "term": "Leitung",
+          "meaning": "direzione (chi dirige; il dirigere)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Leitungen",
+          "examples": [
+            {
+              "text": "Die Leitung hat noch nicht geantwortet.",
+              "translation": "La direzione non ha ancora risposto."
+            },
+            {
+              "text": "Die neue Leitung änderte sofort die Arbeitszeiten.",
+              "translation": "La nuova direzione cambiò subito gli orari di lavoro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "aufgabe",
+          "term": "Aufgabe",
+          "meaning": "compito, mansione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Aufgaben",
+          "examples": [
+            {
+              "text": "Das ist nicht meine Aufgabe.",
+              "translation": "Non è compito mio."
+            },
+            {
+              "text": "Am ersten Tag bekam sie nur leichte Aufgaben.",
+              "translation": "Il primo giorno ricevette solo compiti facili."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "leiten",
+          "term": "leiten",
+          "meaning": "dirigere, guidare (un gruppo, un'azienda)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geleitet",
+          "preterite": "leitete",
+          "examples": [
+            {
+              "text": "Wer leitet das Team?",
+              "translation": "Chi dirige la squadra?"
+            },
+            {
+              "text": "Er leitete die Firma zwanzig Jahre lang.",
+              "translation": "Diresse l'azienda per vent'anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verteilen",
+          "term": "verteilen",
+          "meaning": "distribuire, ripartire",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verteilt",
+          "preterite": "verteilte",
+          "examples": [
+            {
+              "text": "Die Chefin verteilt die Aufgaben.",
+              "translation": "La direttrice distribuisce i compiti."
+            },
+            {
+              "text": "Er verteilte die Arbeit auf drei Tage.",
+              "translation": "Ripartì il lavoro su tre giorni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vertreten",
+          "term": "vertreten",
+          "meaning": "sostituire (un collega assente); rappresentare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vertreten",
+          "preterite": "vertrat",
+          "present": {
+            "du": "vertrittst",
+            "er": "vertritt"
+          },
+          "examples": [
+            {
+              "text": "Kannst du mich morgen vertreten?",
+              "translation": "Puoi sostituirmi domani?"
+            },
+            {
+              "text": "Im August vertrat sie ihren Chef.",
+              "translation": "Ad agosto sostituì il suo capo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "flexibel",
+          "term": "flexibel",
+          "meaning": "flessibile",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Meine Arbeitszeiten sind flexibel.",
+              "translation": "I miei orari di lavoro sono flessibili."
+            },
+            {
+              "text": "Die Firma suchte flexible Mitarbeiter.",
+              "translation": "L'azienda cercava collaboratori flessibili."
+            }
+          ],
+          "comparative": "flexibler",
+          "superlative": "am flexibelsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gerecht",
+          "term": "gerecht",
+          "meaning": "giusto, equo",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Das ist nicht gerecht!",
+              "translation": "Non è giusto!"
+            },
+            {
+              "text": "Alle fanden die neue Chefin gerecht.",
+              "translation": "Tutti trovavano giusta la nuova direttrice."
+            }
+          ],
+          "comparative": "gerechter",
+          "superlative": "am gerechtesten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "damit-so-that"
+          ],
+          "explanation": "I soggetti sono due («ich» e «alle»): serve «damit» con il verbo in fondo. «um ... zu» non può avere un soggetto suo, e «für» sta solo davanti a un nome.",
+          "prompt": "Parlo piano perché tutti mi capiscano.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich spreche langsam, um alle mich zu verstehen.",
+            "Ich spreche langsam, damit alle verstehen mich.",
+            "Ich spreche langsam, damit alle mich verstehen.",
+            "Ich spreche langsam, für alle mich verstehen."
+          ],
+          "answer": 2,
+          "id": "damit-alle-zufrieden-sind-c-verstehen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "damit-so-that",
+            "arbeitszeit",
+            "flexibel"
+          ],
+          "explanation": "Dopo «damit» il verbo coniugato chiude la frase: prima l'infinito, poi il modale, «abholen können». L'italiano vuole il congiuntivo («possano»), il tedesco l'indicativo.",
+          "prompt": "Gli orari sono flessibili perché i genitori possano andare a prendere i figli.",
+          "optionsIn": "learned",
+          "options": [
+            "Die Arbeitszeiten sind flexibel, damit Eltern können ihre Kinder abholen.",
+            "Die Arbeitszeiten sind flexibel, damit Eltern ihre Kinder können abholen.",
+            "Die Arbeitszeiten sind flexibel, um Eltern ihre Kinder abholen zu können.",
+            "Die Arbeitszeiten sind flexibel, damit Eltern ihre Kinder abholen können."
+          ],
+          "answer": 3,
+          "id": "damit-alle-zufrieden-sind-c-abholen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "damit"
+          ],
+          "explanation": "Qui il verbo sta al secondo posto («Damit kannst du»): è l'avverbio «da» + «mit», con ciò. La congiunzione «damit» (affinché) manda il verbo in fondo.",
+          "prompt": "«Hier ist das Passwort. Damit kannst du dich anmelden.» Che cosa vuol dire qui «Damit»?",
+          "optionsIn": "known",
+          "options": [
+            "perché tu possa, affinché",
+            "con questa (con la password)",
+            "perciò, per questo motivo",
+            "nonostante ciò"
+          ],
+          "answer": 1,
+          "id": "damit-alle-zufrieden-sind-c-womit",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "damit-so-that",
+            "ueberstunde"
+          ],
+          "explanation": "Due soggetti («wir» e «die Kunden») e uno scopo: «damit», con il verbo in fondo («bekommen»). «weil» direbbe la causa; «um» vorrebbe «zu» e un soggetto solo.",
+          "prompt": "Wir machen heute Überstunden, ___ die Kunden morgen ihre Pakete bekommen. (perché, scopo)",
+          "answers": [
+            "damit"
+          ],
+          "full": "Wir machen heute Überstunden, damit die Kunden morgen ihre Pakete bekommen.",
+          "id": "damit-alle-zufrieden-sind-f-damit",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "um",
+            "weil",
+            "dass",
+            "für"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "damit-so-that",
+            "vertreten"
+          ],
+          "explanation": "Dopo «damit» viene l'indicativo normale: «damit du frei hast». L'italiano direbbe «perché tu abbia», ma il tedesco qui non usa il congiuntivo. «frei haben» = avere il giorno libero.",
+          "prompt": "Ich vertrete dich, damit du morgen frei ___. (avere)",
+          "answers": [
+            "hast"
+          ],
+          "full": "Ich vertrete dich, damit du morgen frei hast.",
+          "id": "damit-alle-zufrieden-sind-f-hast",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "habest",
+            "hättest",
+            "haben",
+            "hat"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "vollzeit"
+          ],
+          "explanation": "«in Vollzeit» = a tempo pieno («voll» = pieno); «in Teilzeit» = part-time («der Teil» = la parte). Senza articolo.",
+          "prompt": "Früher habe ich nur zwanzig Stunden gearbeitet, jetzt arbeite ich in ___. (a tempo pieno)",
+          "answers": [
+            "Vollzeit"
+          ],
+          "full": "Früher habe ich nur zwanzig Stunden gearbeitet, jetzt arbeite ich in Vollzeit.",
+          "id": "damit-alle-zufrieden-sind-f-vollzeit",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Teilzeit",
+            "Arbeitszeit",
+            "Freizeit"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "lohn",
+            "gerecht"
+          ],
+          "explanation": "«der Lohn» è la paga, spesso calcolata a ore; «das Gehalt» è lo stipendio fisso mensile. «gerecht» = giusto nel senso di equo; «richtig» = giusto nel senso di corretto.",
+          "prompt": "La paga non è giusta.",
+          "answers": [
+            "Der Lohn ist nicht gerecht.",
+            "Der Lohn ist ungerecht."
+          ],
+          "full": "Der Lohn ist nicht gerecht.",
+          "id": "damit-alle-zufrieden-sind-t-lohn",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "leiten",
+            "team"
+          ],
+          "explanation": "Una situazione che dura ancora: «seit» + dativo e il presente, «leitet». La radice finisce in «-t», quindi «er leitet» con una «e» in più, come «arbeitet».",
+          "prompt": "Dirige la squadra da due anni.",
+          "answers": [
+            "Sie leitet das Team seit zwei Jahren.",
+            "Sie leitet seit zwei Jahren das Team.",
+            "Er leitet das Team seit zwei Jahren.",
+            "Er leitet seit zwei Jahren das Team.",
+            "Seit zwei Jahren leitet sie das Team.",
+            "Seit zwei Jahren leitet er das Team."
+          ],
+          "full": "Sie leitet das Team seit zwei Jahren.",
+          "id": "damit-alle-zufrieden-sind-t-leitet",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "teilzeit"
+          ],
+          "explanation": "Il soggetto è lo stesso («ich»): la forma più naturale è «um ... zu», ma anche «damit ich ... habe» è giusto. «in Teilzeit arbeiten», senza articolo.",
+          "prompt": "Lavoro part-time per avere più tempo per i miei figli.",
+          "answers": [
+            "Ich arbeite in Teilzeit, um mehr Zeit für meine Kinder zu haben.",
+            "Ich arbeite Teilzeit, um mehr Zeit für meine Kinder zu haben.",
+            "Ich arbeite in Teilzeit, damit ich mehr Zeit für meine Kinder habe.",
+            "Ich arbeite Teilzeit, damit ich mehr Zeit für meine Kinder habe.",
+            "Um mehr Zeit für meine Kinder zu haben, arbeite ich in Teilzeit.",
+            "Um mehr Zeit für meine Kinder zu haben, arbeite ich Teilzeit."
+          ],
+          "full": "Ich arbeite in Teilzeit, um mehr Zeit für meine Kinder zu haben.",
+          "id": "damit-alle-zufrieden-sind-t-teilzeit",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "leitung",
+            "lohn",
+            "damit-so-that"
+          ],
+          "explanation": "Frase completa: «Die Leitung bietet mehr Lohn, damit die Mitarbeiter bleiben.» Due soggetti: «damit», con il verbo in fondo. «die Leitung» è femminile singolare: «bietet».",
+          "prompt": "La direzione offre più paga perché i collaboratori restino.",
+          "words": [
+            "Mitarbeiter",
+            "die",
+            "bietet",
+            "bleiben",
+            "Lohn",
+            "Leitung",
+            "damit",
+            "mehr",
+            "Die"
+          ],
+          "answer": [
+            "Die",
+            "Leitung",
+            "bietet",
+            "mehr",
+            "Lohn",
+            "damit",
+            "die",
+            "Mitarbeiter",
+            "bleiben"
+          ],
+          "orders": [
+            [
+              "Mehr",
+              "Lohn",
+              "bietet",
+              "die",
+              "Leitung",
+              "damit",
+              "die",
+              "Mitarbeiter",
+              "bleiben"
+            ],
+            [
+              "Damit",
+              "die",
+              "Mitarbeiter",
+              "bleiben",
+              "bietet",
+              "die",
+              "Leitung",
+              "mehr",
+              "Lohn"
+            ]
+          ],
+          "id": "damit-alle-zufrieden-sind-r-bleiben",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "vertreten",
+            "damit-so-that"
+          ],
+          "explanation": "Frase completa: «Sag mir bitte Bescheid, damit ich dich vertreten kann.» Dopo «damit» il modale chiude la frase: «vertreten kann». «Bescheid sagen» = far sapere.",
+          "prompt": "Per favore fammelo sapere, così posso sostituirti.",
+          "words": [
+            "Bescheid",
+            "dich",
+            "damit",
+            "Sag",
+            "kann",
+            "mir",
+            "bitte",
+            "ich",
+            "vertreten"
+          ],
+          "answer": [
+            "Sag",
+            "mir",
+            "bitte",
+            "Bescheid",
+            "damit",
+            "ich",
+            "dich",
+            "vertreten",
+            "kann"
+          ],
+          "orders": [
+            [
+              "Sag",
+              "mir",
+              "Bescheid",
+              "bitte",
+              "damit",
+              "ich",
+              "dich",
+              "vertreten",
+              "kann"
+            ],
+            [
+              "Bitte",
+              "sag",
+              "mir",
+              "Bescheid",
+              "damit",
+              "ich",
+              "dich",
+              "vertreten",
+              "kann"
+            ],
+            [
+              "Damit",
+              "ich",
+              "dich",
+              "vertreten",
+              "kann",
+              "sag",
+              "mir",
+              "bitte",
+              "Bescheid"
+            ],
+            [
+              "Damit",
+              "ich",
+              "dich",
+              "vertreten",
+              "kann",
+              "sag",
+              "mir",
+              "Bescheid",
+              "bitte"
+            ]
+          ],
+          "id": "damit-alle-zufrieden-sind-r-bescheid",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "schicht",
+            "feierabend"
+          ],
+          "explanation": "«die Schicht» è il turno; «Feierabend haben» = aver finito la giornata di lavoro. «Schönen Feierabend!» è l'augurio tra colleghi a fine giornata.",
+          "spoken": "Meine Schicht beginnt um sechs, deshalb habe ich schon um zwei Feierabend.",
+          "options": [
+            "Il mio turno comincia alle due, perciò stacco solo alle sei.",
+            "Il mio turno finisce alle sei, perciò ceno già alle due.",
+            "Il mio turno comincia alle sei, perciò stacco già alle due.",
+            "Comincio alle sei, ma devo restare al lavoro fino a sera."
+          ],
+          "answer": 2,
+          "id": "damit-alle-zufrieden-sind-h-feierabend",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "gerecht",
+            "verteilen",
+            "aufgabe"
+          ],
+          "explanation": "«verteilen» non è separabile: «ver-» resta attaccato, participio «verteilt». «die Aufgabe» viene da «aufgeben» nel senso di assegnare.",
+          "spoken": "Die neue Chefin ist gerecht und verteilt die Aufgaben gut.",
+          "answers": [
+            "Die neue Chefin ist gerecht und verteilt die Aufgaben gut."
+          ],
+          "id": "damit-alle-zufrieden-sind-d-aufgaben",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "obwohl-ich-nervoes-war",
+      "title": "Anche se ero nervoso",
+      "canDo": "So raccontare un colloquio di lavoro andato bene nonostante le difficoltà.",
+      "topic": "work",
+      "grammar": "«obwohl» = anche se, benché, sebbene. Introduce un fatto vero che però non impedisce quello che dice la frase principale. È una congiunzione subordinante: il verbo coniugato va in fondo. «Obwohl ich nervös war, lief das Gespräch gut». Se la frase con «obwohl» sta al primo posto, la principale comincia con il verbo: «..., lief das Gespräch gut». L'italiano dopo «benché» e «sebbene» vuole il congiuntivo; il tedesco usa sempre l'indicativo: «obwohl er krank ist», mai «obwohl er krank sei». Conosci già «trotzdem» (lo stesso, nonostante ciò): dice la stessa cosa dall'altra parte. «obwohl» apre la frase dell'ostacolo e manda il verbo in fondo; «trotzdem» apre la frase del risultato ed è seguito subito dal verbo: «Ich war nervös. Trotzdem lief das Gespräch gut». Se ne usa uno solo: l'italiano «benché ..., tuttavia ...» non si traduce con «obwohl ..., trotzdem ...». E «obwohl» non è «wenn»: «wenn» pone una condizione, «obwohl» parla di un fatto.",
+      "grammarTag": "conjunction-obwohl",
+      "intro": {
+        "text": "«obwohl» + frase con il verbo in fondo e all'indicativo: «Obwohl ich nervös war, ...». «trotzdem» sta nell'altra frase, con il verbo subito dopo. Mai tutti e due insieme.",
+        "examples": [
+          {
+            "text": "Obwohl ich nervös war, lief das Gespräch gut.",
+            "translation": "Anche se ero nervoso, il colloquio andò bene."
+          },
+          {
+            "text": "Ich war nervös. Trotzdem lief das Gespräch gut.",
+            "translation": "Ero nervoso. Il colloquio andò bene lo stesso."
+          },
+          {
+            "text": "Er bekam die Stelle, obwohl er keine Erfahrung hatte.",
+            "translation": "Ottenne il posto benché non avesse esperienza."
+          },
+          {
+            "text": "Obwohl es regnet, gehe ich zu Fuß zur Arbeit.",
+            "translation": "Anche se piove, vado al lavoro a piedi."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "obwohl",
+          "term": "obwohl",
+          "meaning": "anche se, benché, sebbene (+ frase con il verbo in fondo)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich gehe arbeiten, obwohl ich müde bin.",
+              "translation": "Vado a lavorare anche se sono stanco."
+            },
+            {
+              "text": "Obwohl der Lohn niedrig war, blieb sie in der Firma.",
+              "translation": "Benché la paga fosse bassa, rimase nell'azienda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "eindruck",
+          "term": "Eindruck",
+          "meaning": "impressione (einen guten Eindruck machen: fare una buona impressione)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Eindrücke",
+          "examples": [
+            {
+              "text": "Ich habe einen guten Eindruck von der Firma.",
+              "translation": "Ho una buona impressione dell'azienda."
+            },
+            {
+              "text": "Der erste Eindruck war schlecht.",
+              "translation": "La prima impressione fu cattiva."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "staerke",
+          "term": "Stärke",
+          "meaning": "punto di forza; forza",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Stärken",
+          "examples": [
+            {
+              "text": "Geduld ist meine Stärke.",
+              "translation": "La pazienza è il mio punto di forza."
+            },
+            {
+              "text": "Im Gespräch sprach er über seine Stärken.",
+              "translation": "Nel colloquio parlò dei suoi punti di forza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schwaeche",
+          "term": "Schwäche",
+          "meaning": "punto debole; debolezza",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Schwächen",
+          "examples": [
+            {
+              "text": "Alle Menschen haben Schwächen.",
+              "translation": "Tutte le persone hanno dei punti deboli."
+            },
+            {
+              "text": "Englisch war immer meine Schwäche.",
+              "translation": "L'inglese è sempre stato il mio punto debole."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zusage",
+          "term": "Zusage",
+          "meaning": "risposta positiva (a una candidatura, a un invito)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Zusagen",
+          "examples": [
+            {
+              "text": "Ich habe eine Zusage bekommen!",
+              "translation": "Ho ricevuto una risposta positiva!"
+            },
+            {
+              "text": "Die Zusage kam nach zwei Wochen.",
+              "translation": "La risposta positiva arrivò dopo due settimane."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "absage",
+          "term": "Absage",
+          "meaning": "risposta negativa, rifiuto",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Absagen",
+          "examples": [
+            {
+              "text": "Leider habe ich nur Absagen bekommen.",
+              "translation": "Purtroppo ho ricevuto solo risposte negative."
+            },
+            {
+              "text": "Nach der dritten Absage war er traurig.",
+              "translation": "Dopo la terza risposta negativa era triste."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erfolg",
+          "term": "Erfolg",
+          "meaning": "successo (Erfolg haben: avere successo)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Erfolge",
+          "examples": [
+            {
+              "text": "Viel Erfolg!",
+              "translation": "In bocca al lupo!"
+            },
+            {
+              "text": "Das Gespräch war ein großer Erfolg.",
+              "translation": "Il colloquio fu un grande successo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "misserfolg",
+          "term": "Misserfolg",
+          "meaning": "insuccesso, fallimento",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Misserfolge",
+          "examples": [
+            {
+              "text": "Aus einem Misserfolg kann man viel lernen.",
+              "translation": "Da un insuccesso si può imparare molto."
+            },
+            {
+              "text": "Nach zwei Misserfolgen gab er fast auf.",
+              "translation": "Dopo due insuccessi stava per arrendersi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ueberzeugen",
+          "term": "überzeugen",
+          "meaning": "convincere (überzeugen von + dat.: convincere di)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "überzeugt",
+          "preterite": "überzeugte",
+          "governs": {
+            "case": "dative",
+            "preposition": "von"
+          },
+          "examples": [
+            {
+              "text": "Du hast mich überzeugt.",
+              "translation": "Mi hai convinto."
+            },
+            {
+              "text": "Mit ihrer Erfahrung überzeugte sie alle.",
+              "translation": "Con la sua esperienza convinse tutti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "wirken",
+          "term": "wirken",
+          "meaning": "sembrare, dare l'impressione di essere; fare effetto",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gewirkt",
+          "preterite": "wirkte",
+          "examples": [
+            {
+              "text": "Du wirkst müde.",
+              "translation": "Sembri stanco."
+            },
+            {
+              "text": "Der Chef wirkte freundlich, aber streng.",
+              "translation": "Il capo sembrava gentile, ma severo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zusagen",
+          "term": "zusagen",
+          "meaning": "accettare, dire di sì (a un'offerta, a un invito)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "zugesagt",
+          "preterite": "sagte zu",
+          "examples": [
+            {
+              "text": "Hast du schon zugesagt?",
+              "translation": "Hai già accettato?"
+            },
+            {
+              "text": "Die Firma bot ihr die Stelle an, und sie sagte sofort zu.",
+              "translation": "L'azienda le offrì il posto, e lei accettò subito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ablehnen",
+          "term": "ablehnen",
+          "meaning": "rifiutare, respingere",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgelehnt",
+          "preterite": "lehnte ab",
+          "examples": [
+            {
+              "text": "Ich lehne das Angebot ab.",
+              "translation": "Rifiuto l'offerta."
+            },
+            {
+              "text": "Die Leitung lehnte seinen Vorschlag ab.",
+              "translation": "La direzione respinse la sua proposta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "selbstbewusst",
+          "term": "selbstbewusst",
+          "meaning": "sicuro di sé",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Sie ist sehr selbstbewusst.",
+              "translation": "È molto sicura di sé."
+            },
+            {
+              "text": "Im Gespräch wirkte er ruhig und selbstbewusst.",
+              "translation": "Nel colloquio sembrava calmo e sicuro di sé."
+            }
+          ],
+          "comparative": "selbstbewusster",
+          "superlative": "am selbstbewusstesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ehrlich",
+          "term": "ehrlich",
+          "meaning": "onesto, sincero",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Sei bitte ehrlich!",
+              "translation": "Sii sincero, per favore!"
+            },
+            {
+              "text": "Sie war ehrlich und sprach auch über ihre Schwächen.",
+              "translation": "Fu sincera e parlò anche dei suoi punti deboli."
+            }
+          ],
+          "comparative": "ehrlicher",
+          "superlative": "am ehrlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "zuverlaessig",
+          "term": "zuverlässig",
+          "meaning": "affidabile",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Mein Kollege ist sehr zuverlässig.",
+              "translation": "Il mio collega è molto affidabile."
+            },
+            {
+              "text": "Die Firma suchte zuverlässige Leute.",
+              "translation": "L'azienda cercava persone affidabili."
+            }
+          ],
+          "comparative": "zuverlässiger",
+          "superlative": "am zuverlässigsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "obwohl",
+            "vorstellungsgespraech",
+            "erfolg"
+          ],
+          "explanation": "Dopo «obwohl» il verbo va in fondo («nervös war»); la principale che segue comincia con il verbo («war das ...»). E niente «trotzdem» insieme a «obwohl».",
+          "prompt": "Anche se ero nervoso, il colloquio di lavoro è stato un successo.",
+          "optionsIn": "learned",
+          "options": [
+            "Obwohl ich nervös war, war das Vorstellungsgespräch ein Erfolg.",
+            "Obwohl ich war nervös, war das Vorstellungsgespräch ein Erfolg.",
+            "Obwohl ich nervös war, das Vorstellungsgespräch war ein Erfolg.",
+            "Obwohl ich nervös war, trotzdem war das Vorstellungsgespräch ein Erfolg."
+          ],
+          "answer": 0,
+          "id": "obwohl-ich-nervoes-war-c-nervoes",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "trotzdem",
+            "einstellen"
+          ],
+          "explanation": "«trotzdem» è un avverbio: occupa il primo posto e il verbo lo segue subito («Trotzdem hat ...»). «obwohl» invece non può aprire una frase principale.",
+          "prompt": "Non aveva esperienza. Eppure l'azienda lo ha assunto.",
+          "optionsIn": "learned",
+          "options": [
+            "Er hatte keine Erfahrung. Trotzdem die Firma hat ihn eingestellt.",
+            "Er hatte keine Erfahrung. Obwohl hat die Firma ihn eingestellt.",
+            "Er hatte keine Erfahrung. Trotzdem hat die Firma ihn eingestellt.",
+            "Er hatte keine Erfahrung. Trotzdem die Firma ihn eingestellt hat."
+          ],
+          "answer": 2,
+          "id": "obwohl-ich-nervoes-war-c-trotzdem",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "misserfolg",
+            "zusage"
+          ],
+          "explanation": "«die Zusage» è il sì (zusagen), «die Absage» il no (absagen). «der Misserfolg» = «miss-» + «Erfolg»: il successo mancato. Dopo «nach» il dativo plurale: «Misserfolgen».",
+          "prompt": "Dopo due insuccessi è arrivata finalmente una risposta positiva.",
+          "optionsIn": "learned",
+          "options": [
+            "Nach zwei Misserfolgen kam endlich eine Zusage.",
+            "Nach zwei Erfolgen kam endlich eine Absage.",
+            "Nach zwei Misserfolgen kam endlich eine Absage.",
+            "Nach zwei Zusagen kam endlich ein Misserfolg."
+          ],
+          "answer": 0,
+          "id": "obwohl-ich-nervoes-war-c-zusage",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "obwohl",
+            "absage"
+          ],
+          "explanation": "Un fatto vero che non impedisce il resto, e il verbo in fondo («erfüllte»): è «obwohl». «Trotzdem» vorrebbe il verbo subito dopo; «Weil» darebbe una causa.",
+          "prompt": "___ er alle Anforderungen erfüllte, bekam er eine Absage. (benché)",
+          "answers": [
+            "Obwohl"
+          ],
+          "full": "Obwohl er alle Anforderungen erfüllte, bekam er eine Absage.",
+          "id": "obwohl-ich-nervoes-war-f-obwohl",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Trotzdem",
+            "Weil",
+            "Wenn",
+            "Damit"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "trotzdem",
+            "ueberzeugen"
+          ],
+          "explanation": "Frase nuova, e il verbo viene subito dopo («hat sie»): serve l'avverbio «trotzdem». «Obwohl» manderebbe il verbo in fondo e non può stare in una frase principale.",
+          "prompt": "Die neue Kollegin war sehr jung. ___ hat sie alle überzeugt. (eppure, lo stesso)",
+          "answers": [
+            "Trotzdem"
+          ],
+          "full": "Die neue Kollegin war sehr jung. Trotzdem hat sie alle überzeugt.",
+          "id": "obwohl-ich-nervoes-war-f-trotzdem",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Obwohl",
+            "Deshalb",
+            "Weil",
+            "Damit"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wirken",
+            "ehrlich"
+          ],
+          "explanation": "«wirken» + aggettivo = dare l'impressione di essere. È regolare: «wirkte», «hat gewirkt». L'aggettivo dopo «wirken» resta senza desinenza, come dopo «sein».",
+          "prompt": "Der Bewerber ___ ehrlich und freundlich. (sembrare, Präteritum)",
+          "answers": [
+            "wirkte"
+          ],
+          "full": "Der Bewerber wirkte ehrlich und freundlich.",
+          "id": "obwohl-ich-nervoes-war-f-wirkte",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wirkt",
+            "wurde",
+            "wirken",
+            "gewirkt"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ueberzeugen",
+            "ehrlich",
+            "wirken"
+          ],
+          "explanation": "«überzeugen» non è separabile: participio «überzeugt», senza «ge-». Dopo «obwohl» il verbo chiude la frase: «ehrlich wirkte». L'italiano «sembrava» resta all'indicativo anche in tedesco.",
+          "prompt": "Lui non mi ha convinto, anche se sembrava sincero.",
+          "answers": [
+            "Er hat mich nicht überzeugt, obwohl er ehrlich wirkte.",
+            "Er überzeugte mich nicht, obwohl er ehrlich wirkte.",
+            "Er hat mich nicht überzeugt, obwohl er ehrlich gewirkt hat.",
+            "Obwohl er ehrlich wirkte, hat er mich nicht überzeugt.",
+            "Obwohl er ehrlich wirkte, überzeugte er mich nicht.",
+            "Obwohl er ehrlich gewirkt hat, hat er mich nicht überzeugt."
+          ],
+          "full": "Er hat mich nicht überzeugt, obwohl er ehrlich wirkte.",
+          "id": "obwohl-ich-nervoes-war-t-ueberzeugt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ablehnen",
+            "zusagen"
+          ],
+          "explanation": "Due separabili: «ablehnen» (abgelehnt) e «zusagen» (zugesagt), con «ge» tra prefisso e verbo. Dopo una negazione «ma» è «sondern».",
+          "prompt": "Paolo non ha rifiutato l'offerta, ma ha accettato subito.",
+          "answers": [
+            "Paolo hat das Angebot nicht abgelehnt, sondern sofort zugesagt.",
+            "Paolo hat das Angebot nicht abgelehnt, sondern hat sofort zugesagt.",
+            "Paolo lehnte das Angebot nicht ab, sondern sagte sofort zu."
+          ],
+          "full": "Paolo hat das Angebot nicht abgelehnt, sondern sofort zugesagt.",
+          "id": "obwohl-ich-nervoes-war-t-zugesagt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "staerke",
+            "schwaeche"
+          ],
+          "explanation": "È la domanda classica del colloquio. «die Stärke» viene da «stark», «die Schwäche» da «schwach»: tutte e due con l'Umlaut. La forma di cortesia: «Ihre», maiuscolo.",
+          "prompt": "Quali sono i Suoi punti di forza e i Suoi punti deboli?",
+          "answers": [
+            "Was sind Ihre Stärken und Schwächen?",
+            "Was sind Ihre Stärken und Ihre Schwächen?",
+            "Welche Stärken und Schwächen haben Sie?"
+          ],
+          "full": "Was sind Ihre Stärken und Schwächen?",
+          "id": "obwohl-ich-nervoes-war-t-staerken",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "obwohl",
+            "nervoes"
+          ],
+          "explanation": "Frase completa: «Obwohl er sich gut vorbereitet hatte, war er nervös.» La preparazione viene prima: Plusquamperfekt, con «hatte» in fondo. Poi la principale comincia con il verbo: «war er».",
+          "prompt": "Benché si fosse preparato bene, era nervoso.",
+          "words": [
+            "war",
+            "Obwohl",
+            "gut",
+            "er",
+            "sich",
+            "nervös",
+            "hatte",
+            "vorbereitet",
+            "er"
+          ],
+          "answer": [
+            "Obwohl",
+            "er",
+            "sich",
+            "gut",
+            "vorbereitet",
+            "hatte",
+            "war",
+            "er",
+            "nervös"
+          ],
+          "orders": [
+            [
+              "Er",
+              "war",
+              "nervös",
+              "obwohl",
+              "er",
+              "sich",
+              "gut",
+              "vorbereitet",
+              "hatte"
+            ],
+            [
+              "Nervös",
+              "war",
+              "er",
+              "obwohl",
+              "er",
+              "sich",
+              "gut",
+              "vorbereitet",
+              "hatte"
+            ]
+          ],
+          "id": "obwohl-ich-nervoes-war-r-vorbereitet",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "eindruck"
+          ],
+          "explanation": "Frase completa: «Sie hat einen guten Eindruck auf mich gemacht.» «einen Eindruck machen auf» + accusativo: «auf mich». L'italiano dice «mi ha fatto», il tedesco vuole la preposizione.",
+          "prompt": "Mi ha fatto una buona impressione.",
+          "words": [
+            "guten",
+            "mich",
+            "Sie",
+            "hat",
+            "auf",
+            "einen",
+            "Eindruck",
+            "gemacht"
+          ],
+          "answer": [
+            "Sie",
+            "hat",
+            "einen",
+            "guten",
+            "Eindruck",
+            "auf",
+            "mich",
+            "gemacht"
+          ],
+          "orders": [
+            [
+              "Sie",
+              "hat",
+              "auf",
+              "mich",
+              "einen",
+              "guten",
+              "Eindruck",
+              "gemacht"
+            ],
+            [
+              "Auf",
+              "mich",
+              "hat",
+              "sie",
+              "einen",
+              "guten",
+              "Eindruck",
+              "gemacht"
+            ],
+            [
+              "Einen",
+              "guten",
+              "Eindruck",
+              "hat",
+              "sie",
+              "auf",
+              "mich",
+              "gemacht"
+            ]
+          ],
+          "id": "obwohl-ich-nervoes-war-r-eindruck",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "selbstbewusst",
+            "zuverlaessig",
+            "zusage"
+          ],
+          "explanation": "«selbstbewusst» = «selbst» + «bewusst»: consapevole di sé, sicuro. «zuverlässig» è chi fa quello che promette. «die Zusage» è il sì dell'azienda.",
+          "spoken": "Der Bewerber wirkte selbstbewusst und zuverlässig, deshalb bekam er schnell eine Zusage.",
+          "options": [
+            "Il candidato sembrava insicuro ma affidabile, perciò dovette aspettare a lungo.",
+            "Il candidato sembrava sicuro di sé e affidabile, ma ricevette un rifiuto.",
+            "Il candidato era sicuro di ricevere presto una risposta positiva.",
+            "Il candidato sembrava sicuro di sé e affidabile, perciò ricevette presto una risposta positiva."
+          ],
+          "answer": 3,
+          "id": "obwohl-ich-nervoes-war-h-zuverlaessig",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "selbstbewusst",
+            "obwohl"
+          ],
+          "explanation": "In «obwohl» l'accento cade su «-wohl». In «selbstbewusst» l'accento è su «selbst» e il gruppo «stb» si pronuncia tutto. «nervös» ha l'accento sull'ultima sillaba, con la «ö» lunga.",
+          "phrase": "Obwohl ich selbstbewusst wirkte, war ich sehr nervös.",
+          "meaning": "Anche se sembravo sicuro di me, ero molto nervoso.",
+          "id": "obwohl-ich-nervoes-war-p-selbstbewusst",
+          "skill": "speaking",
+          "activity": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "seitdem-ich-hier-arbeite",
+      "title": "Da quando lavoro qui",
+      "canDo": "So dire da quando e fino a quando dura una situazione di lavoro.",
+      "topic": "work",
+      "grammar": "«seitdem» = da quando; «bis» = finché, fino a quando. Tutti e due aprono una frase con il verbo in fondo. Conosci già «seit» e «bis» come preposizioni, davanti a un nome: «seit zwei Jahren», «bis Freitag». Davanti a una frase intera servono le congiunzioni: «Seitdem ich hier arbeite, bin ich zufrieden»; anche «seit» da solo può fare da congiunzione («Seit ich hier arbeite, ...»). Il tempo è il punto delicato. Se la situazione dura ancora, il tedesco usa il presente, come con «seit»: «Seitdem ich hier arbeite» = da quando lavoro qui (e ci lavoro ancora). «Seitdem ich hier gearbeitet habe» è sbagliato. Il Perfekt va bene solo per un fatto concluso da cui si comincia a contare: «Seitdem er gekündigt hat, sucht er eine Stelle». Con «bis» l'italiano dice spesso «finché non»; il tedesco non mette la negazione: «Ich warte, bis du kommst» = aspetto finché (non) arrivi. Se la subordinata sta al primo posto, la principale comincia con il verbo.",
+      "grammarTag": "conjunction-seitdem-bis",
+      "intro": {
+        "text": "«seitdem» (da quando) e «bis» (finché) + frase con il verbo in fondo. Situazione che dura ancora: presente, «Seitdem ich hier arbeite». Dopo «bis» niente «nicht».",
+        "examples": [
+          {
+            "text": "Seitdem ich hier arbeite, bin ich zufrieden.",
+            "translation": "Da quando lavoro qui sono contento."
+          },
+          {
+            "text": "Ich bleibe im Büro, bis die Arbeit fertig ist.",
+            "translation": "Resto in ufficio finché il lavoro non è finito."
+          },
+          {
+            "text": "Seitdem er gekündigt hat, sucht er eine neue Stelle.",
+            "translation": "Da quando si è licenziato cerca un nuovo posto."
+          },
+          {
+            "text": "Sie wartete, bis der Chef Zeit hatte.",
+            "translation": "Aspettò finché il capo non ebbe tempo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "seitdem",
+          "term": "seitdem",
+          "meaning": "da quando (+ frase con il verbo in fondo); da allora",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Seitdem ich Deutsch spreche, habe ich mehr Freunde.",
+              "translation": "Da quando parlo tedesco ho più amici."
+            },
+            {
+              "text": "Seitdem er nicht mehr arbeitete, reiste er viel.",
+              "translation": "Da quando non lavorava più, viaggiava molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "probezeit",
+          "term": "Probezeit",
+          "meaning": "periodo di prova",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Probezeiten",
+          "examples": [
+            {
+              "text": "Die Probezeit dauert sechs Monate.",
+              "translation": "Il periodo di prova dura sei mesi."
+            },
+            {
+              "text": "In der Probezeit lernte er alle Kollegen kennen.",
+              "translation": "Durante il periodo di prova conobbe tutti i colleghi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "arbeitsvertrag",
+          "term": "Arbeitsvertrag",
+          "meaning": "contratto di lavoro",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Arbeitsverträge",
+          "examples": [
+            {
+              "text": "Hast du den Arbeitsvertrag schon unterschrieben?",
+              "translation": "Hai già firmato il contratto di lavoro?"
+            },
+            {
+              "text": "Der Arbeitsvertrag kam mit der Post.",
+              "translation": "Il contratto di lavoro arrivò per posta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kuendigung",
+          "term": "Kündigung",
+          "meaning": "licenziamento, dimissioni; disdetta (la lettera o l'atto)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Kündigungen",
+          "examples": [
+            {
+              "text": "Gestern habe ich meine Kündigung geschrieben.",
+              "translation": "Ieri ho scritto la mia lettera di dimissioni."
+            },
+            {
+              "text": "Die Kündigung kam für alle plötzlich.",
+              "translation": "Il licenziamento arrivò all'improvviso per tutti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rente",
+          "term": "Rente",
+          "meaning": "pensione di chi ha smesso di lavorare; non è la rendita (in Rente gehen: andare in pensione)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Renten",
+          "examples": [
+            {
+              "text": "Nächstes Jahr gehe ich in Rente.",
+              "translation": "L'anno prossimo vado in pensione."
+            },
+            {
+              "text": "Seine Rente war nicht hoch.",
+              "translation": "La sua pensione non era alta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rentner",
+          "term": "Rentner",
+          "meaning": "pensionato",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Rentner",
+          "examples": [
+            {
+              "text": "Mein Großvater ist Rentner.",
+              "translation": "Mio nonno è pensionato."
+            },
+            {
+              "text": "Die Rentner trafen sich am Nachmittag im Park.",
+              "translation": "I pensionati si incontravano il pomeriggio al parco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gewerkschaft",
+          "term": "Gewerkschaft",
+          "meaning": "sindacato",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Gewerkschaften",
+          "examples": [
+            {
+              "text": "Bist du Mitglied in der Gewerkschaft?",
+              "translation": "Sei iscritto al sindacato?"
+            },
+            {
+              "text": "Die Gewerkschaft sprach mit den Arbeitgebern.",
+              "translation": "Il sindacato parlò con i datori di lavoro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "streik",
+          "term": "Streik",
+          "meaning": "sciopero",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Streiks",
+          "examples": [
+            {
+              "text": "Morgen ist Streik bei der Bahn.",
+              "translation": "Domani c'è sciopero delle ferrovie."
+            },
+            {
+              "text": "Der Streik dauerte drei Wochen.",
+              "translation": "Lo sciopero durò tre settimane."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gelten",
+          "term": "gelten",
+          "meaning": "valere, essere valido",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gegolten",
+          "preterite": "galt",
+          "present": {
+            "du": "giltst",
+            "er": "gilt"
+          },
+          "examples": [
+            {
+              "text": "Der Vertrag gilt für ein Jahr.",
+              "translation": "Il contratto vale per un anno."
+            },
+            {
+              "text": "Die alten Regeln galten nicht mehr.",
+              "translation": "Le vecchie regole non valevano più."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entlassen",
+          "term": "entlassen",
+          "meaning": "licenziare (lo fa il datore di lavoro)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "entlassen",
+          "preterite": "entließ",
+          "present": {
+            "du": "entlässt",
+            "er": "entlässt"
+          },
+          "examples": [
+            {
+              "text": "Die Firma will hundert Mitarbeiter entlassen.",
+              "translation": "L'azienda vuole licenziare cento dipendenti."
+            },
+            {
+              "text": "Der Chef entließ ihn nach zwanzig Jahren.",
+              "translation": "Il capo lo licenziò dopo vent'anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "befoerdern",
+          "term": "befördern",
+          "meaning": "promuovere (sul lavoro)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "befördert",
+          "preterite": "beförderte",
+          "examples": [
+            {
+              "text": "Meine Chefin will mich befördern.",
+              "translation": "La mia direttrice vuole promuovermi."
+            },
+            {
+              "text": "Nach drei Jahren beförderte ihn die Firma.",
+              "translation": "Dopo tre anni l'azienda lo promosse."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "arbeitslos",
+          "term": "arbeitslos",
+          "meaning": "disoccupato",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Mein Bruder ist seit Mai arbeitslos.",
+              "translation": "Mio fratello è disoccupato da maggio."
+            },
+            {
+              "text": "Nach der Kündigung war sie ein Jahr arbeitslos.",
+              "translation": "Dopo il licenziamento rimase disoccupata per un anno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "befristet",
+          "term": "befristet",
+          "meaning": "a tempo determinato, a termine",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Mein Vertrag ist befristet.",
+              "translation": "Il mio contratto è a tempo determinato."
+            },
+            {
+              "text": "Sie bekam nur eine befristete Stelle.",
+              "translation": "Ottenne solo un posto a termine."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "behalten",
+          "term": "behalten",
+          "meaning": "tenere, conservare, mantenere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "behalten",
+          "preterite": "behielt",
+          "present": {
+            "du": "behältst",
+            "er": "behält"
+          },
+          "examples": [
+            {
+              "text": "Du kannst das Buch behalten.",
+              "translation": "Puoi tenere il libro."
+            },
+            {
+              "text": "Viele Kollegen gingen, aber er behielt seine Stelle.",
+              "translation": "Molti colleghi se ne andarono, ma lui conservò il suo posto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "arbeitslosigkeit",
+          "term": "Arbeitslosigkeit",
+          "meaning": "disoccupazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Arbeitslosigkeit ist hier hoch.",
+              "translation": "Qui la disoccupazione è alta."
+            },
+            {
+              "text": "Nach einem Jahr Arbeitslosigkeit fand er wieder eine Stelle.",
+              "translation": "Dopo un anno di disoccupazione ritrovò un posto."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "seitdem",
+            "gewerkschaft"
+          ],
+          "explanation": "«da quando» è «seitdem», con il verbo in fondo («bin»); la principale che segue comincia con il verbo («kenne ich»). La situazione dura ancora: presente.",
+          "prompt": "Da quando sono nel sindacato conosco molti colleghi.",
+          "optionsIn": "learned",
+          "options": [
+            "Seitdem ich bin in der Gewerkschaft, kenne ich viele Kollegen.",
+            "Seitdem ich in der Gewerkschaft bin, kenne ich viele Kollegen.",
+            "Seitdem ich in der Gewerkschaft bin, ich kenne viele Kollegen.",
+            "Von wann ich in der Gewerkschaft bin, kenne ich viele Kollegen."
+          ],
+          "answer": 1,
+          "id": "seitdem-ich-hier-arbeite-c-seitdem",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "bis",
+            "stelle"
+          ],
+          "explanation": "«finché non» è solo «bis»: il tedesco non mette la negazione. E il verbo va in fondo: «finde».",
+          "prompt": "Resto finché non trovo un altro posto.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich bleibe, bis ich nicht eine andere Stelle finde.",
+            "Ich bleibe, bis ich eine andere Stelle finde.",
+            "Ich bleibe, bis ich finde eine andere Stelle.",
+            "Ich bleibe, bis zu eine andere Stelle finden."
+          ],
+          "answer": 1,
+          "id": "seitdem-ich-hier-arbeite-c-bis",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "rente"
+          ],
+          "explanation": "«in Rente sein» = essere in pensione, senza articolo. «die Rente» non è la rendita e non c'entra con l'affitto («die Miete»). Una situazione che dura: «seit» e il presente.",
+          "prompt": "Mio padre è in pensione da due anni.",
+          "optionsIn": "learned",
+          "options": [
+            "Mein Vater ist seit zwei Jahren in der Miete.",
+            "Mein Vater ist seit zwei Jahren in Rentner.",
+            "Mein Vater ist vor zwei Jahren in Rente.",
+            "Mein Vater ist seit zwei Jahren in Rente."
+          ],
+          "answer": 3,
+          "id": "seitdem-ich-hier-arbeite-c-rente",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "seitdem"
+          ],
+          "explanation": "La situazione dura ancora: presente, «arbeite», come con «seit». «gearbeitet habe» direbbe che ho smesso. Dopo «seitdem» il verbo va in fondo.",
+          "prompt": "Seitdem ich in dieser Firma ___, verdiene ich mehr. (lavorare: ci lavoro ancora)",
+          "answers": [
+            "arbeite"
+          ],
+          "full": "Seitdem ich in dieser Firma arbeite, verdiene ich mehr.",
+          "id": "seitdem-ich-hier-arbeite-f-arbeite",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "gearbeitet habe",
+            "arbeitete",
+            "arbeiten",
+            "gearbeitet"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "bis",
+            "probezeit"
+          ],
+          "explanation": "Davanti a una frase intera «bis» è una congiunzione: verbo in fondo («ist») e nessun «nicht». «seitdem» guarda all'inizio, «bis» alla fine.",
+          "prompt": "Du bekommst weniger Lohn, ___ die Probezeit vorbei ist. (finché non)",
+          "answers": [
+            "bis"
+          ],
+          "full": "Du bekommst weniger Lohn, bis die Probezeit vorbei ist.",
+          "id": "seitdem-ich-hier-arbeite-f-bis",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "seitdem",
+            "bis nicht",
+            "während",
+            "bevor"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gelten",
+            "arbeitsvertrag"
+          ],
+          "explanation": "«gelten» cambia la vocale: «er gilt», come «er hilft» e «er gibt». La radice finisce già in «-t», quindi non se ne aggiunge un'altra. Al passato «galt», participio «gegolten».",
+          "prompt": "Mein Arbeitsvertrag ___ nur für ein Jahr. (valere, presente)",
+          "answers": [
+            "gilt"
+          ],
+          "full": "Mein Arbeitsvertrag gilt nur für ein Jahr.",
+          "id": "seitdem-ich-hier-arbeite-f-gilt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "geltet",
+            "gelt",
+            "giltet",
+            "gelten"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "seitdem",
+            "kuendigung",
+            "arbeitslos"
+          ],
+          "explanation": "Ricevere la lettera è un fatto concluso da cui si conta: qui il Perfekt dopo «seitdem» è giusto. Essere disoccupato dura ancora: presente, «ist».",
+          "prompt": "Da quando ha ricevuto la lettera di licenziamento è disoccupato.",
+          "answers": [
+            "Seitdem er die Kündigung bekommen hat, ist er arbeitslos.",
+            "Seit er die Kündigung bekommen hat, ist er arbeitslos.",
+            "Er ist arbeitslos, seitdem er die Kündigung bekommen hat.",
+            "Er ist arbeitslos, seit er die Kündigung bekommen hat.",
+            "Seitdem er die Kündigung bekam, ist er arbeitslos.",
+            "Seit er die Kündigung bekam, ist er arbeitslos.",
+            "Seitdem er die Kündigung erhalten hat, ist er arbeitslos.",
+            "Seit er die Kündigung erhalten hat, ist er arbeitslos."
+          ],
+          "full": "Seitdem er die Kündigung bekommen hat, ist er arbeitslos.",
+          "id": "seitdem-ich-hier-arbeite-t-arbeitslos",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "befristet",
+            "gelten"
+          ],
+          "explanation": "«befristet» viene da «die Frist» (la scadenza): un contratto con una fine. Davanti a un nome «bis» è preposizione: «bis Dezember», senza articolo.",
+          "prompt": "Il mio contratto è a tempo determinato: vale fino a dicembre.",
+          "answers": [
+            "Mein Vertrag ist befristet: Er gilt bis Dezember.",
+            "Mein Vertrag ist befristet. Er gilt bis Dezember.",
+            "Mein Arbeitsvertrag ist befristet: Er gilt bis Dezember.",
+            "Mein Arbeitsvertrag ist befristet. Er gilt bis Dezember.",
+            "Mein Vertrag ist befristet: Er gilt bis zum Dezember.",
+            "Mein Vertrag ist befristet und gilt bis Dezember.",
+            "Mein Arbeitsvertrag ist befristet und gilt bis Dezember."
+          ],
+          "full": "Mein Vertrag ist befristet: Er gilt bis Dezember.",
+          "id": "seitdem-ich-hier-arbeite-t-befristet",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "behalten",
+            "entlassen",
+            "obwohl"
+          ],
+          "explanation": "«behalten» ed «entlassen» hanno il participio uguale all'infinito, senza «ge-». Dopo «obwohl» l'indicativo, con l'ausiliare in fondo: «entlassen hat».",
+          "prompt": "Ha conservato il suo posto, benché l'azienda abbia licenziato molti dipendenti.",
+          "answers": [
+            "Er hat seine Stelle behalten, obwohl die Firma viele Mitarbeiter entlassen hat.",
+            "Sie hat ihre Stelle behalten, obwohl die Firma viele Mitarbeiter entlassen hat.",
+            "Er behielt seine Stelle, obwohl die Firma viele Mitarbeiter entließ.",
+            "Sie behielt ihre Stelle, obwohl die Firma viele Mitarbeiter entließ.",
+            "Er hat seine Stelle behalten, obwohl die Firma viele Arbeitnehmer entlassen hat.",
+            "Sie hat ihre Stelle behalten, obwohl die Firma viele Arbeitnehmer entlassen hat.",
+            "Er behielt seine Stelle, obwohl die Firma viele Mitarbeiter entlassen hatte.",
+            "Sie behielt ihre Stelle, obwohl die Firma viele Mitarbeiter entlassen hatte.",
+            "Obwohl die Firma viele Mitarbeiter entlassen hat, hat er seine Stelle behalten.",
+            "Obwohl die Firma viele Mitarbeiter entlassen hat, hat sie ihre Stelle behalten."
+          ],
+          "full": "Er hat seine Stelle behalten, obwohl die Firma viele Mitarbeiter entlassen hat.",
+          "id": "seitdem-ich-hier-arbeite-t-behalten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "seitdem",
+            "befoerdern",
+            "verdienen"
+          ],
+          "explanation": "Frase completa: «Seitdem die Chefin ihn befördert hat, verdient er mehr.» La promozione è un fatto concluso (Perfekt), il guadagno dura (presente). La principale comincia con il verbo.",
+          "prompt": "Da quando la direttrice lo ha promosso guadagna di più.",
+          "words": [
+            "Chefin",
+            "verdient",
+            "Seitdem",
+            "die",
+            "hat",
+            "befördert",
+            "ihn",
+            "mehr",
+            "er"
+          ],
+          "answer": [
+            "Seitdem",
+            "die",
+            "Chefin",
+            "ihn",
+            "befördert",
+            "hat",
+            "verdient",
+            "er",
+            "mehr"
+          ],
+          "orders": [
+            [
+              "Er",
+              "verdient",
+              "mehr",
+              "seitdem",
+              "die",
+              "Chefin",
+              "ihn",
+              "befördert",
+              "hat"
+            ],
+            [
+              "Seitdem",
+              "ihn",
+              "die",
+              "Chefin",
+              "befördert",
+              "hat",
+              "verdient",
+              "er",
+              "mehr"
+            ],
+            [
+              "Er",
+              "verdient",
+              "mehr",
+              "seitdem",
+              "ihn",
+              "die",
+              "Chefin",
+              "befördert",
+              "hat"
+            ],
+            [
+              "Mehr",
+              "verdient",
+              "er",
+              "seitdem",
+              "die",
+              "Chefin",
+              "ihn",
+              "befördert",
+              "hat"
+            ],
+            [
+              "Mehr",
+              "verdient",
+              "er",
+              "seitdem",
+              "ihn",
+              "die",
+              "Chefin",
+              "befördert",
+              "hat"
+            ]
+          ],
+          "id": "seitdem-ich-hier-arbeite-r-befoerdert",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "streik",
+            "bis",
+            "arbeitgeber"
+          ],
+          "explanation": "Frase completa: «Der Streik dauert, bis die Arbeitgeber mehr Lohn bieten.» Dopo «bis» il verbo va in fondo e non c'è «nicht». «die Arbeitgeber» è plurale: «bieten».",
+          "prompt": "Lo sciopero dura finché i datori di lavoro non offrono più paga.",
+          "words": [
+            "Streik",
+            "mehr",
+            "Lohn",
+            "die",
+            "Der",
+            "bieten",
+            "bis",
+            "dauert",
+            "Arbeitgeber"
+          ],
+          "answer": [
+            "Der",
+            "Streik",
+            "dauert",
+            "bis",
+            "die",
+            "Arbeitgeber",
+            "mehr",
+            "Lohn",
+            "bieten"
+          ],
+          "orders": [
+            [
+              "Bis",
+              "die",
+              "Arbeitgeber",
+              "mehr",
+              "Lohn",
+              "bieten",
+              "dauert",
+              "der",
+              "Streik"
+            ]
+          ],
+          "id": "seitdem-ich-hier-arbeite-r-streik",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "seitdem",
+            "rentner"
+          ],
+          "explanation": "«der Rentner» è chi riceve la «Rente». Con le professioni e le condizioni non c'è articolo: «Er ist Rentner». La situazione dura: presente dopo «seitdem».",
+          "spoken": "Seitdem mein Nachbar Rentner ist, arbeitet er jeden Tag im Garten.",
+          "options": [
+            "Da quando il mio vicino è pensionato, lavora ogni giorno in giardino.",
+            "Finché il mio vicino non va in pensione, lavora ogni giorno in giardino.",
+            "Il mio vicino è pensionato, ma lavora ancora ogni giorno in ufficio.",
+            "Da quando il mio vicino è disoccupato, lavora ogni giorno in giardino."
+          ],
+          "answer": 0,
+          "id": "seitdem-ich-hier-arbeite-h-rentner",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "arbeitslosigkeit"
+          ],
+          "explanation": "È «die Arbeitslosigkeit»: «arbeitslos» + «-igkeit». I nomi in «-keit» e «-igkeit» sono sempre femminili, e questo non ha plurale.",
+          "noun": "Arbeitslosigkeit",
+          "answer": "feminine",
+          "id": "seitdem-ich-hier-arbeite-g-arbeitslosigkeit",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "seitdem",
+            "probezeit",
+            "um-zu",
+            "damit-so-that",
+            "obwohl",
+            "absage",
+            "zusage",
+            "fortbildung"
+          ],
+          "explanation": "Nel testo ci sono le quattro strutture dell'unità: «um ... zu» (stesso soggetto), «damit» (due soggetti), «obwohl» (un ostacolo) e «seitdem» con il presente, perché Paolo lavora ancora lì.",
+          "passage": "Zwanzig Jahre lang war Paolo Kellner. Dann entschloss er sich, die Branche ganz zu wechseln. Abends machte er eine Fortbildung, um in einem Reisebüro arbeiten zu können. Danach schickte er drei Bewerbungen. Die erste Firma antwortete nie. Die zweite schickte eine Absage, obwohl er alle Anforderungen erfüllte. Paolo war enttäuscht, aber er gab nicht auf. Die dritte Firma lud ihn zu einem Vorstellungsgespräch ein. Er bereitete sich gut vor, damit die Chefin einen guten Eindruck von ihm bekam. Zwei Tage später kam die Zusage. Seitdem Paolo im Reisebüro arbeitet, steht er jeden Morgen gern auf. Seine Probezeit dauert, bis der Sommer beginnt. Er hat keine Angst: Reisen verkaufen ist leichter als Teller tragen.",
+          "questions": [
+            {
+              "prompt": "A che scopo Paolo fece un corso di aggiornamento?",
+              "options": [
+                "Per poter lavorare in un'agenzia di viaggi.",
+                "Per diventare capo dei camerieri.",
+                "Perché la sua azienda lo voleva."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa rispose la seconda azienda?",
+              "options": [
+                "Non rispose mai.",
+                "Lo invitò a un colloquio.",
+                "Mandò una risposta negativa."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Fino a quando dura il periodo di prova di Paolo?",
+              "options": [
+                "Finché la direttrice non decide.",
+                "Fino all'inizio dell'estate.",
+                "Fino alla fine dell'anno."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "seitdem-ich-hier-arbeite-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
