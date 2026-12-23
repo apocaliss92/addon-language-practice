@@ -26,11 +26,11 @@ export function LevelPicker({ tabs, selected, onSelect }: { readonly tabs: reado
             accessibilityLabel={`${tab.level}, ${tab.caption}`}
             testID={`level-${tab.level}`}
             onPress={() => onSelect(tab.level)}
-            style={{ flex: 1, alignItems: 'center', gap: spacing.md, paddingVertical: spacing.lg, paddingHorizontal: spacing.sm, borderRadius: radius.lg, backgroundColor: active ? colors.primary : colors.surface }}
+            style={{ flex: 1, alignItems: 'center', gap: spacing.md, paddingVertical: spacing.lg, paddingHorizontal: spacing.sm, borderRadius: radius.lg, backgroundColor: active ? colors.primaryFill : colors.surface }}
           >
-            <Text style={{ color: active ? colors.primaryForeground : colors.foregroundMuted, fontSize: typography.size.xl, fontWeight: typography.weight.bold }}>{tab.level}</Text>
+            <Text style={{ color: active ? colors.primaryOn : colors.foregroundMuted, fontSize: typography.size.xl, fontWeight: typography.weight.bold }}>{tab.level}</Text>
             <View style={{ alignSelf: 'stretch', paddingHorizontal: spacing.md }}>{tab.fraction === null ? <View style={{ height: spacing.md }} /> : <Bar fraction={tab.fraction} onFill={active} />}</View>
-            <Text style={{ color: active ? colors.primaryForeground : colors.foregroundMuted, fontSize: typography.size.md }}>
+            <Text style={{ color: active ? colors.primaryOn : colors.foregroundMuted, fontSize: typography.size.md }}>
               {tab.caption}
             </Text>
           </Pressable>

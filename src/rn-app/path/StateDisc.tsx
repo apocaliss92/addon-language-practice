@@ -23,7 +23,7 @@ export function StateDisc({ number, state, label }: { readonly number: number; r
   }
   return (
     <ProgressRing value={state.fraction} size={DISC} strokeWidth={RING_STROKE} label={label}>
-      <Text style={{ color: state.current ? colors.primary : colors.foregroundMuted, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>{number}</Text>
+      <Text style={{ color: state.current ? colors.primaryFill : colors.foregroundMuted, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>{number}</Text>
     </ProgressRing>
   )
 }

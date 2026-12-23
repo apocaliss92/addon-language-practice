@@ -22,14 +22,14 @@ export interface HeroCardProps {
 
 function DayDisc({ cell, label }: { readonly cell: WeekCell; readonly label: string }): React.JSX.Element {
   const { colors, typography, radius, spacing } = useTheme()
-  const fill = cell.practised ? colors.primary : 'transparent'
+  const fill = cell.practised ? colors.primaryFill : 'transparent'
   return (
     <View style={{ alignItems: 'center', gap: spacing.sm, flex: 1 }}>
       <View
         accessibilityLabel={label}
-        style={{ width: DAY_DISC, height: DAY_DISC, borderRadius: radius.pill, backgroundColor: fill, borderWidth: 1, borderStyle: cell.today && !cell.practised ? 'dashed' : 'solid', borderColor: cell.practised || cell.today ? colors.primary : colors.border, alignItems: 'center', justifyContent: 'center' }}
+        style={{ width: DAY_DISC, height: DAY_DISC, borderRadius: radius.pill, backgroundColor: fill, borderWidth: 1, borderStyle: cell.today && !cell.practised ? 'dashed' : 'solid', borderColor: cell.practised || cell.today ? colors.primaryFill : colors.border, alignItems: 'center', justifyContent: 'center' }}
       >
-        {cell.practised ? <Icon name="check" size={typography.size.lg} color={colors.primaryForeground} /> : null}
+        {cell.practised ? <Icon name="check" size={typography.size.lg} color={colors.primaryOn} /> : null}
       </View>
       <Text style={{ color: cell.today ? colors.foreground : colors.foregroundMuted, fontSize: typography.size.md, fontWeight: cell.today ? typography.weight.bold : typography.weight.regular }}>{label}</Text>
     </View>

@@ -137,9 +137,9 @@ export function SpeakBody({ exerciseId, phrase, language, onHeard, onAccept, loc
               </>
             )
           ) : turn.kind === 'problem' && turn.outcome.kind === 'unavailable' ? null : (
-            <Pressable accessibilityRole="button" accessibilityLabel={turn.kind === 'problem' ? t('voice.speak.retry') : t('voice.speak.start')} onPress={listen} testID="speak-mic" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: colors.primary }}>
-              <Icon name="mic" size={typography.size.xl} color={colors.primaryForeground} />
-              <Text style={{ color: colors.primaryForeground, fontSize: typography.size.lg, fontWeight: typography.weight.bold }}>{turn.kind === 'problem' ? t('voice.speak.retry') : t('voice.speak.start')}</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel={turn.kind === 'problem' ? t('voice.speak.retry') : t('voice.speak.start')} onPress={listen} testID="speak-mic" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: colors.primaryFill }}>
+              <Icon name="mic" size={typography.size.xl} color={colors.primaryOn} />
+              <Text style={{ color: colors.primaryOn, fontSize: typography.size.lg, fontWeight: typography.weight.bold }}>{turn.kind === 'problem' ? t('voice.speak.retry') : t('voice.speak.start')}</Text>
             </Pressable>
           )}
         </View>

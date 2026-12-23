@@ -5,7 +5,7 @@ import { AppDeclarationSchema } from '@dominevo/types'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { APP_ID, buildApp, PLUGIN_HOST_API } from '../app-source.js'
-import { BACKEND_ACCESS, LANGUAGE_PRACTICE_EVENTS } from '../language-practice.addon.js'
+import { BACKEND_ACCESS, CONTENT_PATH, LANGUAGE_PRACTICE_EVENTS } from '../language-practice.addon.js'
 import { PLUGIN_NATIVE_ASSET, PLUGIN_WEB_ASSET, readPluginVersion } from '../plugin-version.js'
 
 const ManifestShape = z.object({
@@ -99,6 +99,16 @@ describe('the id maps of the content', () => {
 
   it('are served by the same content filter that serves the build, so the phone can ask for them', () => {
     expect(source).toMatch(/CONTENT_PATH = [^\n]*id-map/)
+  })
+})
+
+describe('the served content', () => {
+  it('lets through every kind of file the build writes, the grammar spine included (without it the topics read as long rule summaries)', () => {
+    for (const path of ['catalog.json', 'it-de/placement.json', 'en-it/id-map.json', 'it-de/grammar.json', 'it-de/a1/index.json', 'it-de/a1/kennenlernen.json', 'it-de/a1/idioms.json']) expect(CONTENT_PATH.test(path), path).toBe(true)
+  })
+
+  it('refuses a path that leaves the content folder', () => {
+    for (const path of ['../secret.json', 'it-de/../../x.json', 'it-de/grammar.json/x', 'it-de/a1/../grammar.txt']) expect(CONTENT_PATH.test(path), path).toBe(false)
   })
 })
 

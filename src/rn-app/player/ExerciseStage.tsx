@@ -133,7 +133,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
         {checked === null ? (
           exercise.type === 'pronunciation' ? null : <Button label={checkLabel} size="lg" disabled={answer === null} onPress={check} testID="check" />
         ) : (
-          <Button label={t('player.continue')} size="lg" kind={checked.feedback.tone === 'good' ? 'primary' : 'secondary'} onPress={() => advance(checked.step)} testID="continue" />
+          <Button label={t('player.continue')} size="lg" onPress={() => advance(checked.step)} testID="continue" />
         )}
         {group !== null && checked === null ? <Button label={t(`player.skip.${group}`)} kind="secondary" onPress={() => onSkip(group)} testID={`skip-${group}`} /> : null}
       </View>

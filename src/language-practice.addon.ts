@@ -36,7 +36,8 @@ export const BACKEND_ACCESS = 'viewer'
 /** The package root (`dist/..`). The build is ESM, where `__dirname` does not exist. */
 const PACKAGE_DIR = fileURLToPath(new URL('..', import.meta.url))
 const CONTENT_DIR = join(PACKAGE_DIR, 'dist', 'content')
-const CONTENT_PATH = /^(catalog|[a-z0-9-]+\/placement|[a-z0-9-]+\/id-map|[a-z0-9-]+\/[a-c][12]\/[a-z0-9-]+)\.json$/
+/** The built files the hub serves: the catalog, and per pair its placement, id map, grammar spine and each level's index, units and idioms. A file the build writes that is not here is a 404 on the phone. */
+export const CONTENT_PATH = /^(catalog|[a-z0-9-]+\/(placement|id-map|grammar)|[a-z0-9-]+\/[a-c][12]\/[a-z0-9-]+)\.json$/
 
 const ReminderPayload = z.object({ userId: z.string(), dueCount: z.number().int(), title: z.string(), body: z.string() })
 
