@@ -13,6 +13,8 @@ import { OpBatchSchema, type Ack, type OpBatch } from '../shared/progress-ops.js
 import { NewerDocument, TooManyIds } from './progress-store.js'
 import type { ExtraLessonRequest } from './extra-lesson.js'
 import type { Exercise } from '../shared/content-schema.js'
+import { PairIdSchema } from '../shared/content/common.js'
+import { SearchQuerySchema, WordQuerySchema, type FalseFriend, type SearchQuery, type SearchReply, type SourcesReply, type WordQuery, type WordReply } from '../shared/dictionary/schema.js'
 
 /** Where the built content lives; a path is `catalog.json`, `<pair>/<level>/index.json`, `<pair>/<level>/<unit>.json`, `<pair>/<level>/idioms.json` or `<pair>/placement.json`. */
 export interface ContentSource {
@@ -23,8 +25,18 @@ export type ExtraLessonResult =
   | { readonly ok: true; readonly exercises: readonly Exercise[] }
   | { readonly ok: false; readonly reason: 'no-model' | 'failed' | 'unreadable' | 'empty' }
 
+/** The dictionary behind `dictionary/*`: our own words merged with the installed pack (`src/hub/dictionary/service.ts`). */
+export interface DictionaryRoutes {
+  search(query: SearchQuery): SearchReply
+  word(query: WordQuery): WordReply
+  /** The false friends of a pair; empty for a pair with no list. */
+  falseFriends(pair: string): readonly FalseFriend[]
+  sources(): SourcesReply
+}
+
 export interface RouteDeps {
   readonly content: ContentSource
+  readonly dictionary: DictionaryRoutes
   readonly store: {
     get(userId: string, pair: string): Promise<Progress | null>
     apply(userId: string, pair: string, ops: OpBatch['ops']): Promise<Ack>
@@ -138,6 +150,28 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
         if (bytes === null && head === 'idmap' && path !== null) return send(res, 204, '')
         if (bytes === null) return sendJson(res, 404, { error: 'not-found' })
         return send(res, 200, bytes)
+      }
+      // The dictionary reads like the content: nothing of the caller is in it, so it needs no caller id.
+      if (head === 'dictionary' && req.method === 'GET' && segments.length === 2) {
+        const query = Object.fromEntries(url.searchParams)
+        switch (segments[1]) {
+          case 'search': {
+            const parsed = SearchQuerySchema.safeParse(query)
+            return parsed.success ? sendJson(res, 200, deps.dictionary.search(parsed.data)) : sendJson(res, 400, { error: 'invalid query' })
+          }
+          case 'word': {
+            const parsed = WordQuerySchema.safeParse(query)
+            return parsed.success ? sendJson(res, 200, deps.dictionary.word(parsed.data)) : sendJson(res, 400, { error: 'invalid query' })
+          }
+          case 'false-friends': {
+            const parsed = PairIdSchema.safeParse(query['pair'])
+            return parsed.success ? sendJson(res, 200, { entries: deps.dictionary.falseFriends(parsed.data) }) : sendJson(res, 400, { error: 'pair required' })
+          }
+          case 'sources':
+            return sendJson(res, 200, deps.dictionary.sources())
+          default:
+            return sendJson(res, 404, { error: 'not-found' })
+        }
       }
       if (head === 'progress' || head === 'extra-lesson' || head === 'choice') {
         const userId = callerId(req)

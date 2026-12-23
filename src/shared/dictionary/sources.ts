@@ -5,20 +5,23 @@
  * linked to version 4.0, with "Data from Wiktionary via DBnary licensed under the Creative Commons
  * Attribution-ShareAlike License". A pack is an adaptation of that data, so it is under the same licence.
  */
-export interface DictionarySource {
-  readonly id: string
-  readonly name: string
-  readonly url: string
+import { z } from 'zod'
+
+export const DictionarySourceSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  url: z.string(),
   /** Where the source itself takes its data from. */
-  readonly origin: string
-  readonly licence: string
-  readonly licenceName: string
-  readonly licenceUrl: string
+  origin: z.string(),
+  licence: z.string(),
+  licenceName: z.string(),
+  licenceUrl: z.string(),
   /** The credit line to show as it is. */
-  readonly credit: string
+  credit: z.string(),
   /** What was changed, which the licence asks to say. */
-  readonly changes: string
-}
+  changes: z.string(),
+})
+export type DictionarySource = z.infer<typeof DictionarySourceSchema>
 
 export const WIKDICT_SOURCE: DictionarySource = {
   id: 'wikdict',

@@ -1,0 +1,113 @@
+import { createServer, type Server } from 'node:http'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it } from 'vitest'
+import { languageRoutes } from '../routes.js'
+import { createDictionary } from '../dictionary/service.js'
+import { falseFriendsOf } from '../dictionary/false-friends.js'
+import { openPack, type PackHandle } from '../dictionary/pack.js'
+import { packDir, sampleContent } from '../dictionary/__tests__/fixture.js'
+import { FalseFriendsReplySchema, SearchReplySchema, SourcesReplySchema, WordReplySchema } from '../../shared/dictionary/schema.js'
+import { DICTIONARY_SOURCES } from '../../shared/dictionary/sources.js'
+import { emptyProgress } from '../../shared/progress.js'
+import { ackOf } from '../../shared/progress-ops.js'
+
+let server: Server | undefined
+const open: PackHandle[] = []
+afterEach(async () => {
+  await new Promise<void>((resolve) => (server ? server.close(() => resolve()) : resolve()))
+  server = undefined
+  for (const pack of open.splice(0)) pack.close()
+})
+
+async function start(withPack: boolean): Promise<string> {
+  const content = sampleContent()
+  const pack = withPack ? openPack(join(packDir(), 'de-it.sqlite')) : null
+  if (pack !== null) open.push(pack)
+  const dictionary = createDictionary({ content, packs: { get: (head, target) => (head === 'de' && target === 'it' ? pack : null) }, falseFriends: falseFriendsOf })
+  const handler = languageRoutes({
+    content,
+    store: { get: async () => null, apply: async () => ackOf(emptyProgress('it-de', new Date(0)), 0), getChoice: async () => null, setChoice: async () => undefined },
+    extra: { run: async () => ({ ok: false, reason: 'no-model' }) },
+    dictionary: {
+      search: dictionary.search,
+      word: dictionary.word,
+      falseFriends: (pair) => falseFriendsOf(pair)?.entries ?? [],
+      sources: () => ({ sources: [...DICTIONARY_SOURCES], packs: pack === null ? [] : [{ source: 'wikdict', head: pack.head, target: pack.target, sourceDate: pack.sourceDate, entries: 1 }] }),
+    },
+  })
+  server = createServer((req, res) => void handler(req, res))
+  await new Promise<void>((resolve) => server?.listen(0, '127.0.0.1', resolve))
+  const address = server.address()
+  if (address === null || typeof address === 'string') throw new Error('no port')
+  return `http://127.0.0.1:${address.port}`
+}
+
+describe('dictionary routes', () => {
+  it('searches in the language typed, with a reply the shared schema reads', async () => {
+    const url = await start(true)
+    const res = await fetch(`${url}/dictionary/search?pair=it-de&lang=de&q=${encodeURIComponent('fährt')}`)
+    expect(res.status).toBe(200)
+    expect(res.headers.get('cache-control')).toBe('no-store')
+    const reply = SearchReplySchema.parse(await res.json())
+    expect(reply.hits.map((hit) => `${hit.id} ${hit.match}`)).toEqual(['wd.de.fahrt.n.1 accent', 'wd.de.fahren.v.1 form'])
+    expect(reply.full).toBe(true)
+  })
+
+  it('pages a search', async () => {
+    const url = await start(true)
+    const first = SearchReplySchema.parse(await (await fetch(`${url}/dictionary/search?pair=it-de&lang=de&q=fah&limit=1`)).json())
+    expect(first.nextOffset).toBe(1)
+    const second = SearchReplySchema.parse(await (await fetch(`${url}/dictionary/search?pair=it-de&lang=de&q=fah&limit=1&offset=1`)).json())
+    expect(second.hits.map((hit) => hit.id)).toEqual(['wd.de.fahrt.n.1'])
+  })
+
+  it('refuses a search it cannot read', async () => {
+    const url = await start(true)
+    for (const query of ['pair=it-de&lang=de', 'pair=it-de&lang=en&q=dog', 'pair=it-de&lang=de&q=a&limit=500', `pair=it-de&lang=de&q=${'x'.repeat(65)}`, 'pair=..%2F&lang=de&q=a']) {
+      const res = await fetch(`${url}/dictionary/search?${query}`)
+      expect(res.status, query).toBe(400)
+    }
+  })
+
+  it('answers the page of a word, ours or the dictionary one, and says when there is none', async () => {
+    const url = await start(true)
+    const ours = WordReplySchema.parse(await (await fetch(`${url}/dictionary/word?pair=it-de&id=hund`)).json())
+    expect(ours).toMatchObject({ found: true, word: { source: 'own', level: 'A1' } })
+    const theirs = WordReplySchema.parse(await (await fetch(`${url}/dictionary/word?pair=it-de&id=wd.de.fahren.v.1`)).json())
+    expect(theirs).toMatchObject({ found: true, word: { source: 'wikdict', head: 'fahren' } })
+    const none = await fetch(`${url}/dictionary/word?pair=it-de&id=wd.de.nirgendwo.n.1`)
+    expect(none.status).toBe(200)
+    expect(WordReplySchema.parse(await none.json())).toEqual({ found: false, full: true })
+    expect((await fetch(`${url}/dictionary/word?pair=it-de&id=${encodeURIComponent("x' OR 1=1")}`)).status).toBe(400)
+    expect((await fetch(`${url}/dictionary/word?pair=it-de`)).status).toBe(400)
+  })
+
+  it('with no pack, our words answer and the reply says the dictionary is not installed', async () => {
+    const url = await start(false)
+    const reply = SearchReplySchema.parse(await (await fetch(`${url}/dictionary/search?pair=it-de&lang=de&q=hund`)).json())
+    expect(reply.hits.map((hit) => hit.id)).toEqual(['hund'])
+    expect(reply.full).toBe(false)
+    expect(SearchReplySchema.parse(await (await fetch(`${url}/dictionary/search?pair=it-de&lang=de&q=fahren`)).json())).toEqual({ hits: [], nextOffset: null, full: false })
+  })
+
+  it('lists the false friends of a pair, and none for a pair without a list', async () => {
+    const url = await start(false)
+    const list = FalseFriendsReplySchema.parse(await (await fetch(`${url}/dictionary/false-friends?pair=it-de`)).json())
+    expect(list.entries.find((entry) => entry.id === 'kalt-caldo')).toMatchObject({ word: 'kalt', looksLike: 'caldo', means: 'freddo' })
+    expect(FalseFriendsReplySchema.parse(await (await fetch(`${url}/dictionary/false-friends?pair=en-it`)).json())).toEqual({ entries: [] })
+    expect((await fetch(`${url}/dictionary/false-friends`)).status).toBe(400)
+  })
+
+  it('gives the sources page its credit, licence and the date of the files', async () => {
+    const url = await start(true)
+    const reply = SourcesReplySchema.parse(await (await fetch(`${url}/dictionary/sources`)).json())
+    expect(reply.sources[0]).toMatchObject({ id: 'wikdict', licence: 'CC BY-SA 4.0' })
+    expect(reply.packs[0]).toMatchObject({ head: 'de', target: 'it', sourceDate: '2026-11-25' })
+  })
+
+  it('answers nothing else under dictionary, and only to GET', async () => {
+    const url = await start(true)
+    expect((await fetch(`${url}/dictionary/nope`)).status).toBe(404)
+    expect((await fetch(`${url}/dictionary/search?pair=it-de&lang=de&q=a`, { method: 'POST' })).status).toBe(404)
+  })
+})

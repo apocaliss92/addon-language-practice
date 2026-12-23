@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { ExampleSchema, LanguageSchema, LevelSchema, PairIdSchema, splitPair } from '../content/common.js'
 import { GenderSchema, ItemSchema } from '../content/item.js'
 import { DICT_POS } from './ids.js'
+import { DictionarySourceSchema } from './sources.js'
 
 export const MAX_QUERY = 64
 export const MAX_PAGE = 50
@@ -142,3 +143,14 @@ export const WordReplySchema = z.discriminatedUnion('found', [
   z.object({ found: z.literal(false), full: z.boolean() }),
 ])
 export type WordReply = z.infer<typeof WordReplySchema>
+
+/** `GET dictionary/false-friends?pair=it-de`: the whole list of the pair, small enough to keep on the phone, so a review card can warn after the answer without the hub. */
+export const FalseFriendsReplySchema = z.object({ entries: z.array(FalseFriendSchema) })
+export type FalseFriendsReply = z.infer<typeof FalseFriendsReplySchema>
+
+/** `GET dictionary/sources`: what the "Fonti" page shows. `packs` are the dictionaries installed on this hub, with the date of the source files each was built from. */
+export const SourcesReplySchema = z.object({
+  sources: z.array(DictionarySourceSchema),
+  packs: z.array(z.object({ source: z.string(), head: LanguageSchema, target: LanguageSchema, sourceDate: z.string(), entries: z.number().int() })),
+})
+export type SourcesReply = z.infer<typeof SourcesReplySchema>
