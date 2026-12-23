@@ -1,7 +1,7 @@
 import { RATING, type Rating } from '../../../shared/fsrs.js'
 import type { ActivityId } from '../../../shared/content-schema.js'
 import { completeReview, reviewWord, type Progress } from '../../../shared/progress.js'
-import type { DeviceCapabilities } from '../../capabilities.js'
+import type { VoiceStatus } from '../voice/status.js'
 import { activityOf, activityStates, type UnavailableReason } from '../today/activities.js'
 import { isDueOn } from '../today/due.js'
 import { intervalOf, intervalsOf, type CardIntervals } from '../today/intervals.js'
@@ -79,8 +79,8 @@ export interface ModeState {
 }
 
 /** The four modes in the order the screen shows them, each with the true reason when this phone cannot run it. */
-export function modeStates(caps: DeviceCapabilities): readonly ModeState[] {
-  const states = activityStates(caps)
+export function modeStates(voice: VoiceStatus): readonly ModeState[] {
+  const states = activityStates(voice)
   const reason = (id: ActivityId): UnavailableReason | null => states.find((s) => s.id === id)?.reason ?? null
   return [{ id: 'cards', reason: null }, { id: 'listening', reason: reason('listening') }, { id: 'writing', reason: reason('writing') }, { id: 'speaking', reason: reason('speaking') }]
 }

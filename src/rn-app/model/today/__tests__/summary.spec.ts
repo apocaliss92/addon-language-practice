@@ -8,9 +8,12 @@ import { buildPlan } from '../plan.js'
 import { daySummary, groupStats } from '../stats.js'
 import { RATING } from '../../../../shared/fsrs.js'
 import { recogniseCard } from '../../../../shared/id-maps.js'
-import { DEVICE_CAPABILITIES } from '../../../capabilities.js'
+import type { VoiceStatus } from '../../voice/status.js'
 import { choice, dictation, listening, pronunciation } from '../../__tests__/make.js'
 import { ALL, DAY, NOON, ZONE, answered, cardIdsOf, done, poolOfSize, withCards } from './world.js'
+
+const NONE: VoiceStatus = { speak: 'unsupported', listen: 'unsupported' }
+const ABLE: VoiceStatus = { speak: 'ready', listen: 'ready' }
 
 describe('the markers kept in daily', () => {
   it('round-trip, and an entry too long to store is not stored', () => {
@@ -56,12 +59,12 @@ describe('activities', () => {
     expect(activityOf(dictation('d', 's', ['a']))).toBe('listening')
     expect(activityOf(pronunciation('p', 'x', 'y'))).toBe('speaking')
     expect(activityOf(choice('c', 'q', ['a', 'b'], 0))).toBe('writing')
-    expect(activityStates(DEVICE_CAPABILITIES).filter((s) => s.reason !== null)).toEqual([{ id: 'listening', reason: 'speak' }, { id: 'speaking', reason: 'recognise' }])
-    expect(activityStates({ speak: true, recognise: true }).every((s) => s.reason === null)).toBe(true)
+    expect(activityStates(NONE).filter((s) => s.reason !== null)).toEqual([{ id: 'listening', reason: 'voice-unsupported' }, { id: 'speaking', reason: 'not-recognised' }])
+    expect(activityStates(ABLE).every((s) => s.reason === null)).toBe(true)
   })
 
   it('plans only what is on and available', () => {
-    expect(usableActivities(['cards', 'listening', 'speaking'], DEVICE_CAPABILITIES)).toEqual(['cards'])
+    expect(usableActivities(['cards', 'listening', 'speaking'], NONE)).toEqual(['cards'])
   })
 
   it('keeps at least one on, in the fixed order', () => {

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { EmptyState } from '@dominevo/viewer-kit'
 import { CourseGate } from '../CourseGate.js'
 import { LearnSection } from '../LearnSection.js'
-import { DEVICE_CAPABILITIES } from '../capabilities.js'
 import { usableActivities } from '../model/today/activities.js'
 import { usePractice } from '../practice.js'
 import { useAppT } from '../use-t.js'
@@ -67,6 +66,6 @@ function TodayReady(): React.JSX.Element {
   const today = useToday()
   if (progress === null || today === null) return <EmptyState icon="calendar" title={t('common.loading')} />
   if (today.firstDay) return <FirstDay today={today} />
-  if (today.plan.total === 0) return <EmptyPlan unavailable={usableActivities(progress.activities, DEVICE_CAPABILITIES).length === 0} />
+  if (today.plan.total === 0) return <EmptyPlan unavailable={usableActivities(progress.activities, today.voice).length === 0} />
   return <TodayLoaded today={today} />
 }

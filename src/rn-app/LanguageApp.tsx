@@ -3,6 +3,7 @@ import { AppSections, type KitAppSection } from '@dominevo/viewer-kit'
 import { LearnSection } from './LearnSection.js'
 import { shownSections, type SectionId } from './model/sections.js'
 import { PracticeProvider } from './practice.js'
+import { CourseVoice } from './voice.js'
 import { IdiomsSection } from './review/IdiomsSection.js'
 import { ReviewScreen } from './review/ReviewScreen.js'
 import { SettingsPanel } from './SettingsPanel.js'
@@ -34,7 +35,9 @@ export function LanguageApp(): React.JSX.Element {
   })
   return (
     <PracticeProvider>
-      <AppSections sections={sections} initial="lessons" stateKey="language-practice" settings={{ render: () => <SettingsPanel /> }} />
+      <CourseVoice>
+        <AppSections sections={sections} initial="lessons" stateKey="language-practice" settings={{ render: () => <SettingsPanel /> }} />
+      </CourseVoice>
     </PracticeProvider>
   )
 }

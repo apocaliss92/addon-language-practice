@@ -4,7 +4,6 @@ import { Button, Row, useKitNetwork } from '../kit.js'
 import type { Idiom } from '../../shared/content-schema.js'
 import { ACTIVITIES } from '../../shared/progress.js'
 import { usableActivities } from '../model/today/activities.js'
-import { DEVICE_CAPABILITIES } from '../capabilities.js'
 import { Notice } from '../path/Notice.js'
 import { plural } from '../plural.js'
 import { useTheme } from '../theme.js'
@@ -41,7 +40,7 @@ export function TodayHome({ today, idiom, onStart, onActivities, onIdiom, onLess
   const offline = useKitNetwork()?.kind === 'offline'
   const { finished } = today.summary
   const started = today.plan.done > 0
-  const on = usableActivities(today.progress.activities, DEVICE_CAPABILITIES).length
+  const on = usableActivities(today.progress.activities, today.voice).length
   const lesson = today.lesson
   return (
     <View style={{ flex: 1 }}>

@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import { View } from 'react-native'
 import { EmptyState, KitScreenScroll, ScreenToolbar } from '@dominevo/viewer-kit'
 import { Button } from '../kit.js'
-import { DEVICE_CAPABILITIES } from '../capabilities.js'
 import { estimateMinutes, mistakeTurns, mistakesOf, unitTitles } from '../model/review/errors.js'
 import type { Turn } from '../model/today/run.js'
 import { Notice } from '../path/Notice.js'
@@ -27,7 +26,7 @@ export function ErrorsScreen({ today, onBack, onTrain }: ErrorsScreenProps): Rea
   const { spacing } = useTheme()
   const { modules } = usePractice()
   usePushedScreen(true, onBack)
-  const mistakes = useMemo(() => mistakesOf(today.progress, today.pool, unitTitles(modules), today.day, DEVICE_CAPABILITIES, (g) => t(`gender.${g}`)), [today.progress, today.pool, today.day, modules, t])
+  const mistakes = useMemo(() => mistakesOf(today.progress, today.pool, unitTitles(modules), today.day, today.voice, (g) => t(`gender.${g}`)), [today.progress, today.pool, today.day, today.voice, modules, t])
   const n = mistakes.rows.length
   return (
     <View style={{ flex: 1 }}>

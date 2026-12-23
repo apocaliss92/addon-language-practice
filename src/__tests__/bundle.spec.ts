@@ -113,9 +113,10 @@ describe('the built native app', () => {
     const Root = exports.default
     if (typeof Root !== 'function') throw new Error('no root')
     const provider = Root({ appId: 'language-practice', initialPath: '/' }) as Element
-    const children = provider.props.children
-    const sections = Array.isArray(children) ? (children[0] as Element) : null
-    if (sections === null) throw new Error('the provider has no AppSections child')
+    // The provider holds the course's voice, which holds the sections.
+    const voiceHolder = Array.isArray(provider.props.children) ? (provider.props.children[0] as Element) : (provider.props.children as Element)
+    const sections = Array.isArray(voiceHolder.props.children) ? (voiceHolder.props.children[0] as Element) : (voiceHolder.props.children as Element)
+    if (sections === null || sections === undefined) throw new Error('the provider has no AppSections child')
     expect(sections.type).toBe('AppSections')
     const list = sections.props.sections as readonly { id: string; label: string; icon: string }[]
     expect(list.map((s) => s.id)).toEqual(['lessons', 'today', 'review', 'idioms'])

@@ -19,6 +19,7 @@ const GERMAN_GENDERS: LanguageProfile['genders'] = [
 
 export const GERMAN: LanguageProfile = {
   language: 'de',
+  speechTag: 'de-DE',
   genders: GERMAN_GENDERS,
   pluralArticle: 'die',
   articleForms: new Set(['der', 'die', 'das']),
@@ -63,6 +64,7 @@ const ITALIAN_GENDERS: LanguageProfile['genders'] = [
 
 export const ITALIAN: LanguageProfile = {
   language: 'it',
+  speechTag: 'it-IT',
   genders: ITALIAN_GENDERS,
   pluralArticle: null,
   articleForms: new Set(['il', 'lo', "l'", 'la', 'i', 'gli', 'le']),
@@ -83,6 +85,7 @@ export const ITALIAN: LanguageProfile = {
 
 export const ENGLISH: LanguageProfile = {
   language: 'en',
+  speechTag: 'en-US',
   genders: [],
   pluralArticle: null,
   articleForms: NO_FORMS,
@@ -108,6 +111,7 @@ const DUTCH_GENDERS: LanguageProfile['genders'] = [
 
 export const DUTCH: LanguageProfile = {
   language: 'nl',
+  speechTag: 'nl-NL',
   genders: DUTCH_GENDERS,
   pluralArticle: 'de',
   articleForms: new Set(['de', 'het']),

@@ -1,16 +1,12 @@
 /**
- * What the device can do for the exercises that need more than the screen. Each flag is a capability
- * check the exercise reads, so the day a host module appears the change is here and nowhere else.
- *
- * Today no host module offers either: the host's module list (`RN_PLUGIN_HOST_MODULES`) has no text to
- * speech and no speech recognition, so a listening exercise shows its sentence and a pronunciation
- * exercise is self-assessed. Both gaps are named in the README.
+ * What the phone can do for the exercises that need more than the screen, as the models read it: a yes or a no.
+ * It is never a constant. The phone answers once the app is running (`voice.tsx`), the answer can change when the
+ * learner installs a voice, and `model/voice/status.ts` turns what the phone said into this. A lesson takes the value
+ * it opened with and keeps it to its end, so an answer that arrives later changes nothing half-way.
  */
 export interface DeviceCapabilities {
-  /** The device speaks a sentence aloud. */
+  /** The phone speaks a sentence aloud, in the course's language. */
   readonly speak: boolean
-  /** The device listens to the learner and scores what it heard. */
+  /** The phone listens to the learner and says what it heard, in the course's language. */
   readonly recognise: boolean
 }
-
-export const DEVICE_CAPABILITIES: DeviceCapabilities = { speak: false, recognise: false }

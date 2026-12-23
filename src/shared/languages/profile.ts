@@ -33,6 +33,8 @@ export function pronounBefore(pronoun: string): ReflexiveRule {
 
 export interface LanguageProfile {
   readonly language: Language
+  /** The BCP 47 tag the phone's voice and speech recognition are asked in (`de-DE`). */
+  readonly speechTag: string
   /** The genders of the language in the order they are listed; empty when nouns have none. */
   readonly genders: readonly GenderEntry[]
   /** Every noun carries its plural (or an explicit `null`). */

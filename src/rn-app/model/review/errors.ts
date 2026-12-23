@@ -1,6 +1,6 @@
 import type { Exercise, LevelContent } from '../../../shared/content-schema.js'
 import type { Progress } from '../../../shared/progress.js'
-import type { DeviceCapabilities } from '../../capabilities.js'
+import type { VoiceStatus } from '../voice/status.js'
 import type { GenderLabel } from '../grade.js'
 import { reviewLine } from '../review-line.js'
 import { activityOf, activityStates } from '../today/activities.js'
@@ -32,9 +32,9 @@ export interface Mistakes {
  * The learner's mistakes: the exercises whose last answer is wrong, by the same rule the daily review uses. Today's answers
  * count here at once (a mistake answered right a minute ago is already off the list), where the day's plan ignores them.
  */
-export function mistakesOf(progress: Progress, pool: readonly PoolExercise[], unitOf: ReadonlyMap<string, string>, day: string, caps: DeviceCapabilities, genderLabel: GenderLabel): Mistakes {
+export function mistakesOf(progress: Progress, pool: readonly PoolExercise[], unitOf: ReadonlyMap<string, string>, day: string, voice: VoiceStatus, genderLabel: GenderLabel): Mistakes {
   const standings = standingsOf(progress, pool, nextDay(day))
-  const cannot = new Set(activityStates(caps).filter((s) => s.reason !== null).map((s) => s.id))
+  const cannot = new Set(activityStates(voice).filter((s) => s.reason !== null).map((s) => s.id))
   const wrong = pool.filter((p) => standings.get(p.exercise.id)?.mistake === true)
   const runnable = wrong.filter((p) => !cannot.has(activityOf(p.exercise)))
   const rows = runnable.map((p): MistakeRow => ({ id: p.exercise.id, lessonId: p.lessonId, line: reviewLine(p.exercise, genderLabel), explanation: p.exercise.explanation, wrong: standings.get(p.exercise.id)?.wrong ?? '', exercise: p.exercise }))

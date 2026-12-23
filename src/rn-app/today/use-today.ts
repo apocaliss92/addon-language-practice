@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import type { Level } from '../../shared/content-schema.js'
 import { currentStreak, type Progress } from '../../shared/progress.js'
-import { DEVICE_CAPABILITIES } from '../capabilities.js'
 import { cardIndex, type CardView } from '../model/level-flow.js'
 import { effectiveLength, type EffectiveLength } from '../model/today/length.js'
 import { usableActivities } from '../model/today/activities.js'
@@ -11,6 +10,8 @@ import { groupStats, daySummary, type DaySummary, type GroupStats } from '../mod
 import { weekOf, type WeekCell } from '../model/today/week.js'
 import { continueTarget, unitRows, type ContinueTarget } from '../model/path.js'
 import { usePractice } from '../practice.js'
+import { capabilitiesOf, type VoiceStatus } from '../model/voice/status.js'
+import { useVoice } from '../voice.js'
 import { useDay } from './use-day.js'
 import { usePhoneState, type PhoneState } from './use-phone-state.js'
 
@@ -32,12 +33,15 @@ export interface TodayData {
   readonly lesson: ContinueTarget | null
   /** Nothing has been learned yet: no lesson answered and no card. */
   readonly firstDay: boolean
+  /** What the phone's voice and ears can do; not-known until the phone has answered. */
+  readonly voice: VoiceStatus
 }
 
 /** The data of the daily review for the active pair, or null while there is no progress or no pair. */
 export function useToday(): TodayData | null {
   const { modules, pair, progress, gapsByLevel } = usePractice()
   const phone = usePhoneState(pair)
+  const { status: voice } = useVoice()
   const now = new Date()
   const { day, zone } = useDay()
   const mine = useMemo(() => (pair === null ? [] : modules.filter((m) => `${m.from}-${m.to}` === pair)), [modules, pair])
@@ -46,10 +50,10 @@ export function useToday(): TodayData | null {
   if (progress === null || pair === null) return null
 
   const length = effectiveLength(progress.reviewMinutes, phone.length, day)
-  const plan = buildPlan({ progress, pool, cardIds: new Set(cards.keys()), day, zone, minutes: length.minutes, activities: usableActivities(progress.activities, DEVICE_CAPABILITIES) })
+  const plan = buildPlan({ progress, pool, cardIds: new Set(cards.keys()), day, zone, minutes: length.minutes, activities: usableActivities(progress.activities, voice) })
   const level: Level | null = progress.level ?? mine[0]?.level ?? null
   const module = mine.find((m) => m.level === level)
-  const lesson = module === undefined ? null : continueTarget(unitRows(module, gapsByLevel[module.id] ?? [], progress))
+  const lesson = module === undefined ? null : continueTarget(unitRows(module, gapsByLevel[module.id] ?? [], progress, capabilitiesOf(voice)))
   const firstDay = Object.keys(progress.completed).length === 0 && Object.keys(progress.cards).length === 0
   return {
     progress,
@@ -67,5 +71,6 @@ export function useToday(): TodayData | null {
     week: weekOf(progress, day),
     lesson,
     firstDay,
+    voice,
   }
 }

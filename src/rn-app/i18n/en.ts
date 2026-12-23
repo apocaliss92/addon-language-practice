@@ -1,12 +1,14 @@
 import type { AppCatalog } from './translate.js'
 import { REVIEW_EN } from './review-en.js'
 import { TODAY_EN } from './today-en.js'
+import { VOICE_EN } from './voice-en.js'
 
 /** The app's English strings. Every key exists in `it.ts` too (a spec keeps the two equal). */
 export const EN: AppCatalog = {
   locale: 'en',
   strings: {
     ...TODAY_EN,
+    ...VOICE_EN,
     ...REVIEW_EN,
     'app.sections.lessons': 'Lessons',
     'app.sections.review': 'Review',

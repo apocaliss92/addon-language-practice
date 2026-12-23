@@ -13,6 +13,10 @@ import { usePushedScreen } from './pushed-screen.js'
 import { ReviewSettings } from './today/ReviewSettings.js'
 import { useReviewDraft } from './today/use-review-draft.js'
 import { Note } from './ui.js'
+import { voiceSummaryOf } from './model/voice/summary.js'
+import { VoiceScreen } from './voice/VoiceScreen.js'
+import { useVoice } from './voice.js'
+import { useLearnedLanguage, voiceWordsOf } from './voice-texts.js'
 import { useAppT } from './use-t.js'
 
 /** 0 = Sunday, as the hub reads `Reminder.days`; shown Monday first. */
@@ -30,8 +34,12 @@ export function SettingsPanel(): React.JSX.Element {
   const [showDownloads, setShowDownloads] = useState(false)
   const extra = useExtraLesson()
   const review = useReviewDraft()
+  const [showVoice, setShowVoice] = useState(false)
+  const voice = useVoice()
+  const words = voiceWordsOf(t, useLearnedLanguage())
   usePushedScreen(showDownloads, () => setShowDownloads(false))
   if (extra.screen !== null) return extra.screen
+  if (showVoice) return <VoiceScreen onBack={() => setShowVoice(false)} />
   if (showDownloads && downloads !== null) {
     // The button offers the first level that still has units off the phone.
     const level = unitRefs.find((u) => missingOf(unitRefs.filter((r) => r.entry.level === u.entry.level), downloads.kept).units.length > 0)?.entry.level ?? unitRefs[0]?.entry.level ?? ''
@@ -48,7 +56,12 @@ export function SettingsPanel(): React.JSX.Element {
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={t('settings.title')} />
       <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
-        {review === null ? null : <ReviewSettings draft={review} />}
+        {review === null ? null : <ReviewSettings draft={review} onVoice={() => setShowVoice(true)} />}
+        {words.voice === '' ? null : (
+          <Section title={t('voice.section')}>
+            <Row icon="volume-2" label={t('voice.row.title', words)} description={t(`voice.summary.${voiceSummaryOf(voice.status)}`, words)} onPress={() => setShowVoice(true)} last testID="open-voice" />
+          </Section>
+        )}
         <Section title={t('settings.reminderSection')}>
           <ToggleRow label={t('settings.reminder')} description={t('settings.reminderHint')} value={reminder.enabled} onValueChange={(enabled) => change({ enabled })} haptic="action" />
           <SelectRow label={t('settings.time')} options={reminderTimes().map((time) => ({ value: time, label: time }))} value={reminder.time} onChange={(time) => change({ time })} last />

@@ -7,7 +7,8 @@ import { placeLevel } from '../shared/placement.js'
 import { ContentNotice } from './ContentNotice.js'
 import { ExercisePlayer } from './player/ExercisePlayer.js'
 import { saveNotice } from './model/save-notice.js'
-import { DEVICE_CAPABILITIES } from './capabilities.js'
+import type { DeviceCapabilities } from './capabilities.js'
+import { useVoice } from './voice.js'
 import { lessonResult, nextLesson } from './model/lesson-result.js'
 import { askableIds } from './model/lesson-ids.js'
 import { settleInLesson } from './model/lesson-settle.js'
@@ -29,10 +30,10 @@ import { useAppT } from './use-t.js'
 type View_ =
   | { readonly kind: 'list' }
   | { readonly kind: 'unit'; readonly level: Level; readonly unitId: string }
-  | { readonly kind: 'intro'; readonly lesson: Lesson; readonly record: LessonRecord | undefined; readonly doneIds: readonly string[]; readonly from: View_ }
-  | { readonly kind: 'lesson'; readonly lesson: Lesson; readonly record: LessonRecord | undefined; readonly doneIds: readonly string[]; readonly from: View_ }
-  | { readonly kind: 'lesson-done'; readonly lesson: Lesson; /** Mistakes of this sitting answered right on a later ask. */ readonly recovered: number; readonly from: View_ }
-  | { readonly kind: 'placement'; readonly test: PlacementTest }
+  | { readonly kind: 'intro'; readonly lesson: Lesson; readonly record: LessonRecord | undefined; readonly doneIds: readonly string[]; readonly caps: DeviceCapabilities; readonly from: View_ }
+  | { readonly kind: 'lesson'; readonly lesson: Lesson; readonly record: LessonRecord | undefined; readonly doneIds: readonly string[]; readonly caps: DeviceCapabilities; readonly from: View_ }
+  | { readonly kind: 'lesson-done'; readonly lesson: Lesson; readonly caps: DeviceCapabilities; /** Mistakes of this sitting answered right on a later ask. */ readonly recovered: number; readonly from: View_ }
+  | { readonly kind: 'placement'; readonly test: PlacementTest; readonly caps: DeviceCapabilities }
   | { readonly kind: 'placement-done'; readonly level: Level }
 
 const LIST: View_ = { kind: 'list' }
@@ -44,21 +45,33 @@ export interface LearnSectionProps {
 }
 
 /** The lesson a section opens on, started as the path would start it; the path itself when it is not there. */
-function openingView(modules: readonly LevelContent[], progress: Progress | null, lessonId: string | undefined): View_ {
+function openingView(modules: readonly LevelContent[], progress: Progress | null, lessonId: string | undefined, caps: DeviceCapabilities): View_ {
   const lesson = lessonId === undefined ? undefined : modules.flatMap((m) => m.units.flatMap((u) => u.lessons)).find((l) => l.id === lessonId)
   if (lesson === undefined || progress === null) return LIST
   const record = progress.completed[lesson.id]
-  const start = lessonStart(record, askableIds(record, lesson.exercises, DEVICE_CAPABILITIES))
-  return start.kind === 'repeat' ? LIST : { kind: start.intro ? 'intro' : 'lesson', lesson, record, doneIds: start.doneIds, from: LIST }
+  const start = lessonStart(record, askableIds(record, lesson.exercises, caps))
+  return start.kind === 'repeat' ? LIST : { kind: start.intro ? 'intro' : 'lesson', lesson, record, doneIds: start.doneIds, caps, from: LIST }
 }
 
-/** Lessons: the levels and their units read from the hub, one unit at a time, and the player behind them. */
-export function LearnSection({ open }: LearnSectionProps = {}): React.JSX.Element {
+/**
+ * Lessons: the levels and their units read from the hub, one unit at a time, and the player behind them. Nothing is drawn
+ * before the phone has said what its voice can do: a lesson opened on "not known yet" would count and settle over fewer
+ * exercises than the learner is then asked.
+ */
+export function LearnSection(props: LearnSectionProps = {}): React.JSX.Element {
   const t = useAppT()
+  const { settled } = useVoice()
+  if (!settled) return <EmptyState icon="book-open" title={t('common.loading')} />
+  return <LearnLoaded {...props} />
+}
+
+function LearnLoaded({ open }: LearnSectionProps): React.JSX.Element {
+  const t = useAppT()
+  const { caps } = useVoice()
   const practice = usePractice()
   const network = useKitNetwork()
   const { modules, pair, progress, update } = practice
-  const [view, setView] = useState<View_>(() => openingView(modules, progress, open?.lessonId))
+  const [view, setView] = useState<View_>(() => openingView(modules, progress, open?.lessonId, caps))
   // Back to where a view came from; the path of an opened lesson is not shown, the caller gets the screen back instead.
   const goBack = (origin: View_): void => (origin.kind === 'list' && open !== undefined ? open.onLeave() : setView(origin))
   const [chosen, setChosen] = useState<Level | null>(null)
@@ -88,17 +101,17 @@ export function LearnSection({ open }: LearnSectionProps = {}): React.JSX.Elemen
   const startLesson = (lesson: Lesson, from: View_): void => {
     const record = progress.completed[lesson.id]
     // Counted over what this device shows: an exercise it cannot do is neither done nor left.
-    const ids = askableIds(record, lesson.exercises, DEVICE_CAPABILITIES)
+    const ids = askableIds(record, lesson.exercises, caps)
     const start = lessonStart(record, ids)
     practice.keepUnitOf(lesson.id)
     if (start.kind === 'repeat') update((p, now) => startRepeat(p, lesson.id, ids, now))
-    setView({ kind: start.intro ? 'intro' : 'lesson', lesson, record: start.kind === 'repeat' ? undefined : record, doneIds: start.doneIds, from })
+    setView({ kind: start.intro ? 'intro' : 'lesson', lesson, record: start.kind === 'repeat' ? undefined : record, doneIds: start.doneIds, caps, from })
   }
 
   const startPlacement = (): void => {
     setPlacementError(null)
     practice.loadPlacement().then(
-      (test) => (test === null ? setPlacementError(t('learn.placementMissing')) : setView({ kind: 'placement', test })),
+      (test) => (test === null ? setPlacementError(t('learn.placementMissing')) : setView({ kind: 'placement', test, caps })),
       () => setPlacementError(t('learn.placementOffline')),
     )
   }
@@ -110,6 +123,7 @@ export function LearnSection({ open }: LearnSectionProps = {}): React.JSX.Elemen
         exercises={view.test.items.map((item) => item.exercise)}
         silent
         language={language}
+        caps={view.caps}
         onExit={() => setView(LIST)}
         onFinish={(summary) => {
           // A skipped or ungraded exercise says nothing about the level: only right and wrong are placed on.
@@ -132,7 +146,7 @@ export function LearnSection({ open }: LearnSectionProps = {}): React.JSX.Elemen
   }
   if (view.kind === 'intro') {
     const intro = view
-    return <LessonIntro lesson={intro.lesson} saving={saving} done={intro.doneIds.length} onBack={() => goBack(intro.from)} onStart={() => setView({ kind: 'lesson', lesson: intro.lesson, record: intro.record, doneIds: intro.doneIds, from: intro.from })} />
+    return <LessonIntro lesson={intro.lesson} saving={saving} done={intro.doneIds.length} onBack={() => goBack(intro.from)} onStart={() => setView({ kind: 'lesson', lesson: intro.lesson, record: intro.record, doneIds: intro.doneIds, caps: intro.caps, from: intro.from })} />
   }
   if (view.kind === 'lesson') {
     const lesson = view.lesson
@@ -143,16 +157,17 @@ export function LearnSection({ open }: LearnSectionProps = {}): React.JSX.Elemen
         title={lesson.title}
         exercises={lesson.exercises}
         language={language}
+        caps={view.caps}
         record={view.record}
         saving={saving}
         onExit={() => goBack(origin)}
         onSettled={(settled) => {
           // The outcome of the first attempt is all that is stored, as soon as it is known (a wrong one before it is asked
           // again), and the level follows it: leaving after the last Check has finished the lesson all the same.
-          update((p, now) => settleInLesson(p, mine, lesson, settled, now, deviceTimeZone(), DEVICE_CAPABILITIES))
+          update((p, now) => settleInLesson(p, mine, lesson, settled, now, deviceTimeZone(), view.caps))
         }}
         onFinish={(summary) => {
-          setView({ kind: 'lesson-done', lesson, recovered: summary.recovered, from: origin })
+          setView({ kind: 'lesson-done', lesson, caps: view.caps, recovered: summary.recovered, from: origin })
         }}
       />
     )
@@ -162,11 +177,11 @@ export function LearnSection({ open }: LearnSectionProps = {}): React.JSX.Elemen
     const origin = view.from
     const words = done.items.filter((item) => progress.cards[recogniseCard(item.id)] !== undefined).length
     // Counted from the whole lesson, so a lesson done in two sittings is one result; nothing graded has no score.
-    const score = lessonScoreOf(progress, done.id, askableIds(progress.completed[done.id], done.exercises, DEVICE_CAPABILITIES))
+    const score = lessonScoreOf(progress, done.id, askableIds(progress.completed[done.id], done.exercises, view.caps))
     return (
       <LessonResult
         lesson={done}
-        result={lessonResult(progress, done, DEVICE_CAPABILITIES)}
+        result={lessonResult(progress, done, view.caps)}
         words={words}
         score={score}
         recovered={view.recovered}
@@ -181,7 +196,7 @@ export function LearnSection({ open }: LearnSectionProps = {}): React.JSX.Elemen
 
   const rowsOf = (level: Level): readonly UnitRow[] | null => {
     const module = mine.find((m) => m.level === level)
-    return module === undefined ? null : unitRows(module, practice.gapsByLevel[module.id] ?? [], progress)
+    return module === undefined ? null : unitRows(module, practice.gapsByLevel[module.id] ?? [], progress, caps)
   }
 
   if (view.kind === 'unit') {
@@ -206,7 +221,7 @@ export function LearnSection({ open }: LearnSectionProps = {}): React.JSX.Elemen
     const here = (practice.gapsByLevel[module.id] ?? []).length
     // Offline, or with units left out, the picker says how many units are here; otherwise how far the level is.
     if (offline || here > 0) return { level: entry.level, caption: module.units.length === 0 ? t('path.tabNone') : plural(t, 'path.tabUnits', module.units.length), fraction: null }
-    const share = levelPercent(module, entry.units, progress)
+    const share = levelPercent(module, entry.units, progress, caps)
     // A listed unit that is not on the phone cannot be counted: say how many units are here instead of a percent.
     if (share === null) return { level: entry.level, caption: plural(t, 'path.tabUnits', module.units.length), fraction: null }
     return { level: entry.level, caption: `${share}%`, fraction: share / 100 }

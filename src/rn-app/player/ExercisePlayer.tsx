@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Platform, View } from 'react-native'
 import { ScreenToolbar } from '@dominevo/viewer-kit'
 import type { Exercise, Language } from '../../shared/content-schema.js'
 import type { LessonRecord } from '../../shared/progress.js'
-import { DEVICE_CAPABILITIES } from '../capabilities.js'
+import type { DeviceCapabilities } from '../capabilities.js'
 import { openLesson } from '../model/lesson-open.js'
 import { MAX_ASKS, attemptOf, currentExercise, progressOf, summarise, type Session, type SessionSummary, type Settled, type SkillGroup, type Step } from '../model/session.js'
 import { mountFlow, settleAndAdvance, skipAndAdvance, type FlowEnds } from '../model/player-flow.js'
@@ -19,6 +19,11 @@ export interface ExercisePlayerProps {
   readonly exercises: readonly Exercise[]
   /** The language the learner writes: typed answers are judged by its rules. */
   readonly language: Language
+  /**
+   * What the phone could do when the lesson was opened. Fixed for the sitting: what the phone answers later (a voice
+   * installed, a permission changed) must not add or drop an exercise of a lesson already open.
+   */
+  readonly caps: DeviceCapabilities
   /** Called once, when no exercise is left to ask (a wrong one has been asked again first). */
   readonly onFinish: (summary: SessionSummary) => void
   /** Called as soon as an answer is checked, for the exercise that left (right, wrong, ungraded, skipped) and for a wrong first attempt still to be asked again. */
@@ -34,13 +39,13 @@ export interface ExercisePlayerProps {
 
 /**
  * One lesson's exercises, one at a time: answer, check, see the explanation, continue; a wrong one comes
- * back before the end. Exercises this device cannot do (speech is not released) are never shown and never
+ * back before the end. Exercises this device cannot do (no voice, no speech recognition) are never shown and never
  * stored. Every answer is stored as it is checked, so leaving at any point resumes at the next exercise.
  */
-export function ExercisePlayer({ title, exercises, language, onFinish, onSettled, record, onExit, silent = false, saving = null }: ExercisePlayerProps): React.JSX.Element {
+export function ExercisePlayer({ title, exercises, language, caps, onFinish, onSettled, record, onExit, silent = false, saving = null }: ExercisePlayerProps): React.JSX.Element {
   const t = useAppT()
   const { spacing } = useTheme()
-  const [opened] = useState(() => openLesson(exercises, record, DEVICE_CAPABILITIES, silent ? 1 : MAX_ASKS))
+  const [opened] = useState(() => openLesson(exercises, record, caps, silent ? 1 : MAX_ASKS))
   const [session, setSession] = useState<Session>(opened.step.session)
 
   const ends: FlowEnds = { store: (one) => onSettled?.(one), advance: setSession, finish: (s) => onFinish(summarise(s)) }

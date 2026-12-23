@@ -8,7 +8,7 @@ import { LengthPicker } from './LengthPicker.js'
 import type { ReviewDraftState } from './use-review-draft.js'
 
 /** The daily review's usual length and activities, in Settings. Edited in a draft; the screen's Save / Discard bar writes them. */
-export function ReviewSettings({ draft }: { readonly draft: ReviewDraftState }): React.JSX.Element {
+export function ReviewSettings({ draft, onVoice }: { readonly draft: ReviewDraftState; readonly onVoice: () => void }): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
   const n = PLAN_SIZE[draft.current.minutes]
@@ -21,7 +21,7 @@ export function ReviewSettings({ draft }: { readonly draft: ReviewDraftState }):
           <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{t(`settings.reviewLengthHint.${n === 1 ? 'one' : 'other'}`, { n })}</Text>
         </View>
       </Section>
-      <ActivityRows draft={draft} title={t('settings.reviewActivities')} />
+      <ActivityRows draft={draft} onVoice={onVoice} title={t('settings.reviewActivities')} />
     </>
   )
 }

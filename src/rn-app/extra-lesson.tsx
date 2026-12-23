@@ -1,3 +1,4 @@
+import { useVoice } from './voice.js'
 import { useState, type ReactElement } from 'react'
 import { View } from 'react-native'
 import { EmptyState, SelectRow, Section } from '@dominevo/viewer-kit'
@@ -36,6 +37,7 @@ export function useExtraLesson(): ExtraLesson {
   const t = useAppT()
   const { spacing } = useTheme()
   const practice = usePractice()
+  const voice = useVoice()
   const { api, pair, pairs, progress, syncPending, saveFailed } = practice
   const [topic, setTopic] = useState<Topic>('personal')
   const [extra, setExtra] = useState<Extra>({ kind: 'idle' })
@@ -61,6 +63,7 @@ export function useExtraLesson(): ExtraLesson {
         title={t('more.extraTitle')}
         exercises={extra.exercises}
         language={isLanguage(to) ? to : 'en'}
+        caps={voice.caps}
         onExit={() => setExtra({ kind: 'idle' })}
         onFinish={(summary) => setExtra({ kind: 'done', score: summary.score })}
       />

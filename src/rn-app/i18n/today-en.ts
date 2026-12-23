@@ -68,8 +68,6 @@ export const TODAY_EN: Readonly<Record<string, string>> = {
   'activities.idiomsHint': 'a new one and the ones you have seen',
   'activities.reading': 'Reading',
   'activities.readingHint': 'a short text, from A2',
-  'activities.noSpeak': 'This phone cannot read aloud yet, and listening needs it.',
-  'activities.noRecognise': 'This phone cannot listen to you yet, and speaking needs it.',
   'activities.unavailable': 'Not available',
   'activities.lastOne': 'At least one must stay on.',
   'activities.save': 'Applies from the next review. Lessons do not change.',

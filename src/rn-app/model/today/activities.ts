@@ -1,6 +1,6 @@
 import type { ActivityId, Exercise } from '../../../shared/content-schema.js'
 import { ACTIVITIES } from '../../../shared/content-schema.js'
-import type { DeviceCapabilities } from '../../capabilities.js'
+import type { VoiceStatus } from '../voice/status.js'
 
 /** The activity an exercise belongs to in the daily review. Cards are not exercises: they are the cards activity. */
 export function activityOf(exercise: Exercise): ActivityId {
@@ -20,22 +20,53 @@ export function activityOf(exercise: Exercise): ActivityId {
   }
 }
 
-/** Why an activity cannot run on this phone: it cannot read aloud, or it cannot listen. */
-export type UnavailableReason = 'speak' | 'recognise'
+/**
+ * Why an activity cannot run on this phone: the phone has not answered yet (`checking`, which is not "not available"),
+ * the voice of the language is missing, the phone has no speech at all, it does not recognise the language, or the
+ * learner refused the microphone.
+ */
+export type UnavailableReason = 'checking' | 'voice-missing' | 'voice-unsupported' | 'not-recognised' | 'permission-denied'
 
 export interface ActivityState {
   readonly id: ActivityId
   readonly reason: UnavailableReason | null
 }
 
+function listeningReason(status: VoiceStatus): UnavailableReason | null {
+  switch (status.speak) {
+    case 'unknown':
+      return 'checking'
+    case 'no-voice':
+      return 'voice-missing'
+    case 'unsupported':
+      return 'voice-unsupported'
+    case 'ready':
+      return null
+  }
+}
+
+function speakingReason(status: VoiceStatus): UnavailableReason | null {
+  switch (status.listen) {
+    case 'unknown':
+      return 'checking'
+    case 'no-language':
+    case 'unsupported':
+      return 'not-recognised'
+    case 'denied':
+      return 'permission-denied'
+    case 'ready':
+      return null
+  }
+}
+
 /** Every activity, with the true reason when this phone cannot do it. */
-export function activityStates(caps: DeviceCapabilities): readonly ActivityState[] {
-  return ACTIVITIES.map((id) => ({ id, reason: id === 'listening' && !caps.speak ? 'speak' : id === 'speaking' && !caps.recognise ? 'recognise' : null }))
+export function activityStates(status: VoiceStatus): readonly ActivityState[] {
+  return ACTIVITIES.map((id) => ({ id, reason: id === 'listening' ? listeningReason(status) : id === 'speaking' ? speakingReason(status) : null }))
 }
 
 /** The activities that are on AND can run here: what the plan of the day is built from. */
-export function usableActivities(on: readonly ActivityId[], caps: DeviceCapabilities): readonly ActivityId[] {
-  const blocked = new Set(activityStates(caps).filter((s) => s.reason !== null).map((s) => s.id))
+export function usableActivities(on: readonly ActivityId[], status: VoiceStatus): readonly ActivityId[] {
+  const blocked = new Set(activityStates(status).filter((s) => s.reason !== null).map((s) => s.id))
   return on.filter((id) => !blocked.has(id))
 }
 

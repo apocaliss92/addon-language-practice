@@ -4,7 +4,7 @@
  */
 import type { Lesson, LevelContent, UnitFile } from '../../shared/content-schema.js'
 import { exercisesDone, lessonFinished, lessonScoreOf, unitDone, type Progress } from '../../shared/progress.js'
-import { DEVICE_CAPABILITIES, type DeviceCapabilities } from '../capabilities.js'
+import type { DeviceCapabilities } from '../capabilities.js'
 import { askableIds, countedShape } from './lesson-ids.js'
 import { isShown } from './shown.js'
 
@@ -88,7 +88,7 @@ function readyRow(unit: UnitFile, number: number, progress: Progress, caps: Devi
 }
 
 /** The units of a level in the hub's order: those read, with the ones left out put back in their place. */
-export function unitRows(module: LevelContent, gaps: readonly UnitGap[], progress: Progress, caps: DeviceCapabilities = DEVICE_CAPABILITIES): readonly UnitRow[] {
+export function unitRows(module: LevelContent, gaps: readonly UnitGap[], progress: Progress, caps: DeviceCapabilities): readonly UnitRow[] {
   const rows: UnitRow[] = []
   const ready = [...module.units]
   const total = ready.length + gaps.length
@@ -129,7 +129,7 @@ export interface ListedUnit {
  * it can see: when a listed unit is not on the device (damaged, not fetched) the exercises of that unit are not
  * known here and a percent would be a guess, so it answers null and the caller says how many units it holds instead.
  */
-export function levelPercent(module: LevelContent, listedUnits: readonly ListedUnit[], progress: Progress, caps: DeviceCapabilities = DEVICE_CAPABILITIES): number | null {
+export function levelPercent(module: LevelContent, listedUnits: readonly ListedUnit[], progress: Progress, caps: DeviceCapabilities): number | null {
   if (listedUnits.some((listed) => !module.units.some((unit) => unit.id === listed.id))) return null
   const lessons = module.units.flatMap((u) => u.lessons)
   // The hub's count includes the exercises this device cannot do; they are not part of its level.

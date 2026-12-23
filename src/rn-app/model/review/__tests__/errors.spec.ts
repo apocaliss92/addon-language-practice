@@ -4,6 +4,7 @@ import { estimateMinutes, mistakeTurns, mistakesOf, unitTitles } from '../errors
 import { markExercise, recordAnswer } from '../../../../shared/progress.js'
 import { DAY, answered, done, extraExercise } from '../../today/__tests__/world.js'
 import type { PoolExercise } from '../../today/pool.js'
+import type { VoiceStatus } from '../../voice/status.js'
 
 const units = new Map([['lesson-1', 'In viaggio'], ['lesson-2', 'A tavola']])
 const label = (g: string): string => g
@@ -13,7 +14,8 @@ const pool: readonly PoolExercise[] = [
   { ...extraExercise(choice('c-3', 'Das ___ Brot.', ['der', 'das'], 1)), lessonId: 'lesson-2' },
   extraExercise(listening('l-1', 'hallo', ['a', 'b'], 0)),
 ]
-const CAN = { speak: false, recognise: false }
+const CAN: VoiceStatus = { speak: 'unsupported', listen: 'unsupported' }
+const ABLE: VoiceStatus = { speak: 'ready', listen: 'ready' }
 
 describe('the mistakes of the learner', () => {
   const progress = answered({ 'c-1': 'wrong', 'c-2': 'right', 'l-1': 'wrong' })
@@ -40,7 +42,7 @@ describe('the mistakes of the learner', () => {
     const { rows, blocked } = mistakesOf(progress, pool, units, DAY, CAN, label)
     expect(rows.map((r) => r.id)).not.toContain('l-1')
     expect(blocked).toBe(1)
-    expect(mistakesOf(progress, pool, units, DAY, { speak: true, recognise: true }, label).blocked).toBe(0)
+    expect(mistakesOf(progress, pool, units, DAY, ABLE, label).blocked).toBe(0)
   })
 
   it('an exercise never answered is not a mistake', () => {
