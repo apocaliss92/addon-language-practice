@@ -70,6 +70,11 @@ export interface LanguageProfile {
   readonly endingLetters: number
   /** Function words whose change is another form and never a typo. */
   readonly caseWords: ReadonlySet<string>
+  /**
+   * The words that turn a sentence around (German nicht, kein, nie): a heard sentence with one the target lacks is
+   * another sentence, never a complete try. Folded spellings; a trailing `*` is a stem (`kein*` = keine, keinen...).
+   */
+  readonly negations: readonly string[]
   /** Longest example sentence, in words, per level. */
   readonly maxWords: Readonly<Record<Level, number>>
 }

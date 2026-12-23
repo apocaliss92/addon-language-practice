@@ -1,5 +1,5 @@
 import type { RecognizeResult } from '@dominevo/viewer-kit'
-import { compareSpoken, type Compared } from './spoken.js'
+import { compareSpoken, type Compared, type Spelling } from './spoken.js'
 
 /** Why a try is offered again: nothing here is the learner's answer, so nothing here is a mistake. */
 export type AgainReason = 'nothing-heard' | 'busy' | 'cancelled' | 'error'
@@ -14,10 +14,10 @@ export type ListenOutcome =
   | { readonly kind: 'unavailable' }
 
 /** One recognition against the phrase asked. A try that did not hear the learner is never a wrong answer. */
-export function listenOutcomeOf(result: RecognizeResult, phrase: string, fold: (text: string) => string): ListenOutcome {
+export function listenOutcomeOf(result: RecognizeResult, phrase: string, spelling: Spelling): ListenOutcome {
   switch (result.status) {
     case 'heard':
-      return { kind: 'compared', ...compareSpoken(phrase, [result.transcript, ...result.alternatives], fold) }
+      return { kind: 'compared', ...compareSpoken(phrase, [result.transcript, ...result.alternatives], spelling) }
     case 'nothing-heard':
     case 'busy':
     case 'cancelled':

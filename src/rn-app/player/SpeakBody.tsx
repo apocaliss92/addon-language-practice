@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { Icon } from '@dominevo/viewer-kit'
 import { Button } from '../kit.js'
+import { createListenGuard } from '../model/voice/listen-guard.js'
 import type { Language } from '../../shared/content-schema.js'
 import { profileOf } from '../../shared/languages/index.js'
 import { listenOutcomeOf, type AgainReason, type ListenOutcome } from '../model/voice/outcome.js'
@@ -14,6 +15,8 @@ import { useLearnedLanguage, voiceWordsOf } from '../voice-texts.js'
 import { SpeakerControls } from './SpeakerControls.js'
 
 export interface SpeakBodyProps {
+  /** The exercise asked: what the phone heard for another one is never used here. */
+  readonly exerciseId: string
   /** The phrase the learner is asked to say. */
   readonly phrase: string
   /** The language of the phrase: the way its spellings are compared. */
@@ -36,7 +39,7 @@ function WordMark({ word, understood, onReplay }: { readonly word: string; reado
     <Pressable accessibilityRole={understood ? 'text' : 'button'} accessibilityLabel={word} disabled={understood} onPress={onReplay} style={{ alignItems: 'center', gap: spacing.xs }}>
       <Text style={{ color: colors.foreground, fontSize: typography.size.xl, fontWeight: typography.weight.medium }}>{word}</Text>
       <View style={{ height: 3, alignSelf: 'stretch', backgroundColor: tone }} />
-      <Icon name={understood ? 'check' : 'circle-help'} size={typography.size.md} color={tone} />
+      <Icon name={understood ? 'check' : 'circle-question-mark'} size={typography.size.md} color={tone} />
     </Pressable>
   )
 }
@@ -46,19 +49,32 @@ function WordMark({ word, understood, onReplay }: { readonly word: string; reado
  * opening the screen), the phone listens once and marks the words it understood. A try that heard nothing, a busy phone
  * or an error says what happened and offers another try; none of them is an answer.
  */
-export function SpeakBody({ phrase, language, onHeard, onAccept, locked }: SpeakBodyProps): React.JSX.Element {
+export function SpeakBody({ exerciseId, phrase, language, onHeard, onAccept, locked }: SpeakBodyProps): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography, radius } = useTheme()
   const voice = useVoice()
   const words = voiceWordsOf(t, useLearnedLanguage())
   const [turn, setTurn] = useState<Turn>({ kind: 'idle' })
-  const fold = profileOf(language).fold
+  const spelling = profileOf(language)
+
+  // A try that outlives its exercise (skip, back) must not answer another one: leaving cancels the microphone and drops the result.
+  const guard = useRef(createListenGuard())
+  const { cancelListening } = voice
+  useEffect(() => {
+    const current = guard.current
+    current.open(exerciseId)
+    return () => {
+      if (current.close()) cancelListening()
+    }
+  }, [exerciseId, cancelListening])
 
   const listen = (): void => {
     setTurn({ kind: 'listening' })
     voice.stopSpeaking()
+    const ticket = guard.current.begin()
     voice.listen([phrase]).then((result) => {
-      const outcome = listenOutcomeOf(result, phrase, fold)
+      if (!guard.current.take(ticket)) return
+      const outcome = listenOutcomeOf(result, phrase, spelling)
       if (outcome.kind === 'compared') {
         setTurn({ kind: 'done', compared: outcome })
         onHeard(outcome.complete)
@@ -100,12 +116,12 @@ export function SpeakBody({ phrase, language, onHeard, onAccept, locked }: Speak
           </View>
           <View style={{ flexDirection: 'row', gap: spacing.xl }}>
             <Legend icon="check" tone={colors.success} label={t('voice.speak.understood')} />
-            <Legend icon="circle-help" tone={colors.warning} label={t('voice.speak.notUnderstood')} />
+            <Legend icon="circle-question-mark" tone={colors.warning} label={t('voice.speak.notUnderstood')} />
           </View>
           {turn.compared.complete ? null : (
             <>
               <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{t('voice.speak.replay')}</Text>
-              <Notice icon="info" text={t('voice.speak.noise')} testID="speak-noise" />
+              <Notice icon="info" text={turn.compared.surplus ? t('voice.speak.surplus') : t('voice.speak.noise')} testID={turn.compared.surplus ? 'speak-surplus' : 'speak-noise'} />
             </>
           )}
         </View>

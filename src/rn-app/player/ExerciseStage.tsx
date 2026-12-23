@@ -117,6 +117,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
         {(exercise.type === 'listening' || exercise.type === 'dictation') && spoken !== null ? <ListenBody text={spoken} checked={locked} /> : null}
         {exercise.type === 'pronunciation' && spoken !== null ? (
           <SpeakBody
+            exerciseId={exercise.id}
             phrase={spoken}
             language={language}
             locked={locked}

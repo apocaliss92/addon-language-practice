@@ -35,6 +35,7 @@ export const VOICE_IT: Readonly<Record<string, string>> = {
   'voice.speak.notUnderstood': 'non capita',
   'voice.speak.replay': 'Riascoltala da sola, poi riprova la frase.',
   'voice.speak.noise': 'Una parola non capita può dipendere anche dal rumore. Non conta come errore.',
+  'voice.speak.surplus': 'Il telefono ha sentito anche altro rispetto alla frase (una parola in più, o un "non" che non c\'è). Non conta come errore: riprova, oppure continua se era solo il rumore.',
   'voice.speak.retry': 'Riprova',
   'voice.speak.accept': 'Va bene così, continua',
   'voice.speak.unavailable': 'Questo telefono non riconosce {{language}}. Salta il parlato.',

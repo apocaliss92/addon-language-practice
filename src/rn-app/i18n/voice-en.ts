@@ -35,6 +35,7 @@ export const VOICE_EN: Readonly<Record<string, string>> = {
   'voice.speak.notUnderstood': 'not understood',
   'voice.speak.replay': 'Listen to it on its own, then say the sentence again.',
   'voice.speak.noise': 'A word that was not understood can also be the noise around you. It does not count as a mistake.',
+  'voice.speak.surplus': 'The phone also heard more than the sentence (an extra word, or a "not" it does not have). It does not count as a mistake: try again, or continue if it was only the noise.',
   'voice.speak.retry': 'Try again',
   'voice.speak.accept': 'That is fine, continue',
   'voice.speak.unavailable': 'This phone does not recognise {{language}}. Skip the speaking.',

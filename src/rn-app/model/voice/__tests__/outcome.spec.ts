@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { profileOf } from '../../../../shared/languages/index.js'
 import { listenOutcomeOf } from '../outcome.js'
 
-const de = profileOf('de').fold
+const de = profileOf('de')
 
 describe('what a recognition says', () => {
   it('compares what was heard, the transcript and its alternatives', () => {

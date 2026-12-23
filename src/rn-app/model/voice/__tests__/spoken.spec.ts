@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { profileOf } from '../../../../shared/languages/index.js'
 import { compareSpoken } from '../spoken.js'
 
-const de = profileOf('de').fold
+const de = profileOf('de')
 const marks = (c: ReturnType<typeof compareSpoken>): string => c.words.map((w) => `${w.word}${w.understood ? '+' : '-'}`).join(' ')
 
 describe('comparing what was heard with the sentence', () => {
@@ -42,7 +42,42 @@ describe('comparing what was heard with the sentence', () => {
   })
 
   it('folds by the language of the course, not by German rules', () => {
-    const en = profileOf('en').fold
+    const en = profileOf('en')
     expect(compareSpoken("We're late", ["we’re late"], en).complete).toBe(true)
+  })
+
+  describe('a sentence turned around or padded', () => {
+    it('does not let an extra negation pass for the target', () => {
+      const c = compareSpoken('Ich bin müde', ['ich bin nicht müde'], de)
+      expect(c.understood).toBe(3)
+      expect(c.surplus).toBe(true)
+      expect(c.complete).toBe(false)
+    })
+
+    it('knows the negations of the profile, stems included', () => {
+      expect(compareSpoken('Ich habe Zeit', ['ich habe keine Zeit'], de).complete).toBe(false)
+      expect(compareSpoken('Ich habe Zeit', ['ich habe niemals Zeit'], de).complete).toBe(false)
+      expect(compareSpoken('I am tired', ['I am never tired'], profileOf('en')).complete).toBe(false)
+    })
+
+    it('lets a negation the target has through', () => {
+      expect(compareSpoken('Ich bin nicht müde', ['ich bin nicht müde'], de).complete).toBe(true)
+      expect(compareSpoken('Ich bin nicht müde', ['ich bin müde'], de).complete).toBe(false)
+    })
+
+    it('does not count a sentence with clearly more words than the target as complete', () => {
+      const c = compareSpoken('Ich bin müde', ['ich bin müde und ich will jetzt nach Hause gehen'], de)
+      expect(c.surplus).toBe(true)
+      expect(c.complete).toBe(false)
+    })
+
+    it('tolerates a repeated word and a hesitation', () => {
+      expect(compareSpoken('Ich bin müde', ['ich ich bin müde'], de).complete).toBe(true)
+      expect(compareSpoken('Ich bin müde', ['äh ich bin bin müde'], de).complete).toBe(true)
+    })
+
+    it('prefers the alternative without the surplus', () => {
+      expect(compareSpoken('Ich bin müde', ['ich bin nicht müde', 'ich bin müde'], de).complete).toBe(true)
+    })
   })
 })

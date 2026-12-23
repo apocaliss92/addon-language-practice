@@ -7,8 +7,10 @@ export interface SpokenWord {
 export interface Compared {
   readonly words: readonly SpokenWord[]
   readonly understood: number
-  /** Every word was understood. */
+  /** Every word was understood and nothing was added to it: no negation the sentence lacks, no run of extra words. */
   readonly complete: boolean
+  /** What was heard added to the sentence (a negation it lacks, or clearly more words): never complete, never wrong. */
+  readonly surplus: boolean
 }
 
 /** An apostrophe joins a word (we're, l'amico); the phone may write it with either mark or none, so it is not a break. */
@@ -20,6 +22,24 @@ function wordsOf(text: string, fold: (text: string) => string): readonly { reado
     .split(/\s+/)
     .map((word) => ({ word, key: fold(word.replace(APOSTROPHES, '')) }))
     .filter((w) => w.key !== '')
+}
+
+/** What the course's language says about how its words are spelled and which of them turn a sentence around. */
+export interface Spelling {
+  readonly fold: (text: string) => string
+  readonly negations: readonly string[]
+}
+
+const isNegation = (key: string, negations: readonly string[]): boolean => negations.some((n) => (n.endsWith('*') ? key.startsWith(n.slice(0, -1)) : key === n))
+
+/** Extra words that are not a negation are tolerated up to this many (a hesitation, a repeated word, a greeting). */
+const TOLERATED_EXTRA_WORDS = 2
+
+/** The heard words added a negation the target does not have, or clearly more words than it. */
+function addsToTarget(expected: readonly string[], heard: readonly string[], negations: readonly string[]): boolean {
+  const count = (keys: readonly string[]): number => keys.filter((k) => isNegation(k, negations)).length
+  if (count(heard) > count(expected)) return true
+  return heard.length > expected.length + Math.max(TOLERATED_EXTRA_WORDS, Math.floor(expected.length / 2))
 }
 
 /** Which of `expected` a heard sequence covers, in order, no word used twice (the longest common subsequence). */
@@ -47,14 +67,29 @@ function covered(expected: readonly string[], heard: readonly string[]): readonl
 /**
  * The sentence against what the phone heard (the transcript and its alternatives). Words are compared the way the course's
  * language compares two spellings (`fold`: case, punctuation, ß/ss, spacing), so a recogniser's way of writing is never
- * the learner's mistake. The alternative that understood the most is the one shown.
+ * the learner's mistake. The alternative that understood the most is the one shown, one without a surplus first.
+ * A heard sentence with a negation the target lacks, or clearly more words, is not complete: it is offered again
+ * or accepted, never judged wrong.
  */
-export function compareSpoken(expected: string, heard: readonly string[], fold: (text: string) => string): Compared {
-  const words = wordsOf(expected, fold)
+export function compareSpoken(expected: string, heard: readonly string[], spelling: Spelling): Compared {
+  const words = wordsOf(expected, spelling.fold)
   const keys = words.map((w) => w.key)
-  const best = heard
-    .map((candidate) => covered(keys, wordsOf(candidate, fold).map((w) => w.key)))
-    .reduce<readonly boolean[]>((top, marks) => (marks.filter(Boolean).length > top.filter(Boolean).length ? marks : top), keys.map(() => false))
-  const understood = best.filter(Boolean).length
-  return { words: words.map((w, i): SpokenWord => ({ word: w.word, understood: best[i] === true })), understood, complete: words.length > 0 && understood === words.length }
+  interface Candidate {
+    readonly marks: readonly boolean[]
+    readonly surplus: boolean
+  }
+  const candidates = heard.map((text): Candidate => {
+    const heardKeys = wordsOf(text, spelling.fold).map((w) => w.key)
+    return { marks: covered(keys, heardKeys), surplus: addsToTarget(keys, heardKeys, spelling.negations) }
+  })
+  const none: Candidate = { marks: keys.map(() => false), surplus: false }
+  const score = (c: Candidate): number => c.marks.filter(Boolean).length * 2 + (c.surplus ? 0 : 1)
+  const best = candidates.reduce<Candidate>((top, c) => (score(c) > score(top) ? c : top), none)
+  const understood = best.marks.filter(Boolean).length
+  return {
+    words: words.map((w, i): SpokenWord => ({ word: w.word, understood: best.marks[i] === true })),
+    understood,
+    surplus: best.surplus,
+    complete: words.length > 0 && understood === words.length && !best.surplus,
+  }
 }

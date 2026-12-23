@@ -58,6 +58,8 @@ export function useExtraLesson(): ExtraLesson {
   }
 
   if (extra.kind === 'play') {
+    // The exercises are chosen by what the phone can do: wait for its answer, as the other lesson openers do.
+    if (!voice.settled) return { screen: <EmptyState icon="book-open" title={t('common.loading')} />, sections: <View /> }
     const screen = (
       <ExercisePlayer
         title={t('more.extraTitle')}

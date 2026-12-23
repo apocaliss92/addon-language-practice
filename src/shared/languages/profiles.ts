@@ -39,6 +39,7 @@ export const GERMAN: LanguageProfile = {
     'kein', 'keine', 'keinen', 'keinem', 'keiner', 'mein', 'meine', 'meinen', 'meinem', 'meiner',
     'dein', 'deine', 'sein', 'seine', 'ihr', 'ihre',
   ]),
+  negations: ['nicht', 'kein*', 'nie', 'niemals', 'nichts'],
   maxWords: DEFAULT_MAX_WORDS,
 }
 
@@ -80,6 +81,7 @@ export const ITALIAN: LanguageProfile = {
   capitalisedNouns: false,
   endingLetters: 3,
   caseWords: NONE,
+  negations: ['non', 'mai', 'niente', 'nulla', 'nessun*'],
   maxWords: DEFAULT_MAX_WORDS,
 }
 
@@ -101,6 +103,7 @@ export const ENGLISH: LanguageProfile = {
   capitalisedNouns: false,
   endingLetters: 1,
   caseWords: NONE,
+  negations: ['not', 'no', 'never', 'nothing', 'nobody'],
   maxWords: DEFAULT_MAX_WORDS,
 }
 
@@ -127,5 +130,6 @@ export const DUTCH: LanguageProfile = {
   capitalisedNouns: false,
   endingLetters: 2,
   caseWords: new Set(['de', 'het', 'een']),
+  negations: ['niet', 'geen', 'nooit', 'niets'],
   maxWords: DEFAULT_MAX_WORDS,
 }
