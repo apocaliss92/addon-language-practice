@@ -427,6 +427,84 @@
         "perfect-haben",
         "sein-present"
       ]
+    },
+    {
+      "tag": "perfect-strong-participles",
+      "label": "Participi forti: getrunken, geschrieben",
+      "dependsOn": [
+        "perfect-haben"
+      ]
+    },
+    {
+      "tag": "perfect-separable",
+      "label": "eingekauft, angerufen",
+      "dependsOn": [
+        "perfect-haben",
+        "separable-verbs"
+      ]
+    },
+    {
+      "tag": "perfect-without-ge",
+      "label": "bezahlt, verloren, repariert",
+      "dependsOn": [
+        "perfect-strong-participles"
+      ]
+    },
+    {
+      "tag": "perfect-haben-or-sein",
+      "label": "haben o sein?",
+      "dependsOn": [
+        "perfect-sein",
+        "perfect-strong-participles"
+      ]
+    },
+    {
+      "tag": "perfect-questions-negation",
+      "label": "Hast du schon ...? Noch nicht",
+      "dependsOn": [
+        "perfect-haben-or-sein",
+        "yes-no-questions",
+        "negation-nicht-kein"
+      ]
+    },
+    {
+      "tag": "subordinate-weil",
+      "label": "weil: il verbo in fondo",
+      "dependsOn": [
+        "verb-second",
+        "coordinating-conjunctions"
+      ]
+    },
+    {
+      "tag": "subordinate-dass",
+      "label": "dass: credo che ...",
+      "dependsOn": [
+        "subordinate-weil"
+      ]
+    },
+    {
+      "tag": "subordinate-verb-cluster",
+      "label": "..., weil ich arbeiten muss",
+      "dependsOn": [
+        "subordinate-weil",
+        "modal-muessen",
+        "perfect-separable"
+      ]
+    },
+    {
+      "tag": "subordinate-wenn",
+      "label": "wenn: se, quando",
+      "dependsOn": [
+        "subordinate-weil"
+      ]
+    },
+    {
+      "tag": "subordinate-first",
+      "label": "Wenn ich Zeit habe, koche ich",
+      "dependsOn": [
+        "subordinate-wenn",
+        "inversion-after-time"
+      ]
     }
   ]
 }

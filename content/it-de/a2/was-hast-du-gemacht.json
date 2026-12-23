@@ -1,0 +1,2581 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A2",
+  "id": "was-hast-du-gemacht",
+  "title": "Che cosa hai fatto?",
+  "lessons": [
+    {
+      "id": "mein-wochenende",
+      "title": "Il mio fine settimana",
+      "canDo": "So raccontare che cosa ho letto, scritto e mangiato nel fine settimana.",
+      "topic": "personal",
+      "grammar": "Molti verbi comuni hanno un participio «forte»: finisce in -en e spesso cambia la vocale. Vanno imparati insieme al verbo: lesen → gelesen, schreiben → geschrieben, trinken → getrunken, essen → gegessen. Il participio sta sempre in fondo alla frase, dopo «habe, hast, hat...». Anche i verbi regolari come backen fanno gebacken: guarda sempre la forma.",
+      "grammarTag": "perfect-strong-participles",
+      "intro": {
+        "text": "Per raccontare il fine settimana usiamo il Perfekt: «haben» al secondo posto e il participio in fondo. Con un'indicazione di tempo davanti (gestern Abend) il verbo resta al secondo posto: il soggetto passa dopo.",
+        "examples": [
+          {
+            "text": "Ich habe gestern Abend einen Roman gelesen.",
+            "translation": "Ieri sera ho letto un romanzo."
+          },
+          {
+            "text": "Mia hat eine Geschichte geschrieben.",
+            "translation": "Mia ha scritto una storia."
+          },
+          {
+            "text": "Wir haben einen Kuchen gebacken.",
+            "translation": "Abbiamo fatto una torta."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zeitung",
+          "term": "Zeitung",
+          "meaning": "giornale",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Zeitungen",
+          "examples": [
+            {
+              "text": "Ich lese jeden Morgen die Zeitung.",
+              "translation": "Leggo il giornale ogni mattina."
+            },
+            {
+              "text": "Die Zeitung liegt auf dem Tisch.",
+              "translation": "Il giornale è sul tavolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nachricht",
+          "term": "Nachricht",
+          "meaning": "notizia; messaggio",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Nachrichten",
+          "examples": [
+            {
+              "text": "Lena schreibt mir eine Nachricht.",
+              "translation": "Lena mi scrive un messaggio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "roman",
+          "term": "Roman",
+          "meaning": "romanzo",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Romane",
+          "examples": [
+            {
+              "text": "Der Roman ist sehr lang.",
+              "translation": "Il romanzo è molto lungo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geschichte",
+          "term": "Geschichte",
+          "meaning": "storia; racconto",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Geschichten",
+          "examples": [
+            {
+              "text": "Mia schreibt eine Geschichte.",
+              "translation": "Mia scrive una storia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lied",
+          "term": "Lied",
+          "meaning": "canzone",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Lieder",
+          "examples": [
+            {
+              "text": "Wir singen das Lied zusammen.",
+              "translation": "Cantiamo la canzone insieme."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "spiel",
+          "term": "Spiel",
+          "meaning": "gioco; partita",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Spiele",
+          "examples": [
+            {
+              "text": "Das Spiel beginnt um acht Uhr.",
+              "translation": "La partita comincia alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "picknick",
+          "term": "Picknick",
+          "meaning": "picnic",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Picknicks",
+          "examples": [
+            {
+              "text": "Wir machen ein Picknick am See.",
+              "translation": "Facciamo un picnic al lago."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "backen",
+          "term": "backen",
+          "meaning": "cuocere al forno; fare (torte, pane)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gebacken",
+          "preterite": "backte",
+          "examples": [
+            {
+              "text": "Ich backe gern einen Kuchen.",
+              "translation": "Mi piace fare una torta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schneiden",
+          "term": "schneiden",
+          "meaning": "tagliare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschnitten",
+          "preterite": "schnitt",
+          "examples": [
+            {
+              "text": "Er schneidet das Brot.",
+              "translation": "Taglia il pane."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "werfen",
+          "term": "werfen",
+          "meaning": "lanciare, tirare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geworfen",
+          "preterite": "warf",
+          "present": {
+            "du": "wirfst",
+            "er": "wirft"
+          },
+          "examples": [
+            {
+              "text": "Mia wirft den Ball weit.",
+              "translation": "Mia lancia la palla lontano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "endlich",
+          "term": "endlich",
+          "meaning": "finalmente",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Endlich ist Wochenende.",
+              "translation": "Finalmente è il fine settimana."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "gestern-abend",
+          "term": "gestern Abend",
+          "meaning": "ieri sera",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Gestern Abend war ich zu Hause.",
+              "translation": "Ieri sera ero a casa."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "zeitung",
+            "lesen"
+          ],
+          "explanation": "Dopo «gestern» il verbo resta secondo: «habe ich». Il participio «gelesen» sta in fondo alla frase.",
+          "prompt": "Ieri ho letto il giornale.",
+          "options": [
+            "Gestern ich habe die Zeitung gelesen.",
+            "Gestern habe ich die Zeitung gelesen.",
+            "Gestern habe ich die Zeitung lesen.",
+            "Gestern habe ich gelesen die Zeitung."
+          ],
+          "answer": 1,
+          "id": "mein-wochenende-c-zeitung",
+          "grammarTag": "inversion-after-time",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "nachricht",
+            "schreiben"
+          ],
+          "explanation": "«schreiben» è forte: il participio è «geschrieben», non «geschreibt». Con «schreiben» si usa «haben», mai «sein».",
+          "prompt": "Ho scritto un messaggio a Lena.",
+          "options": [
+            "Ich habe Lena eine Nachricht geschreibt.",
+            "Ich habe Lena eine Nachricht schreiben.",
+            "Ich habe Lena eine Nachricht geschrieben.",
+            "Ich bin Lena eine Nachricht geschrieben."
+          ],
+          "answer": 2,
+          "id": "mein-wochenende-c-nachricht",
+          "grammarTag": "perfect-haben",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "roman"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «der Roman», maschile. Il plurale è «die Romane».",
+          "noun": "Roman",
+          "answer": "masculine",
+          "id": "mein-wochenende-g-roman"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "geschichte",
+            "lesen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«lesen» cambia la vocale: er/sie liest. Ma ricorda che il participio è «gelesen».",
+          "prompt": "Mia ___ oft eine Geschichte. (lesen)",
+          "answers": [
+            "liest"
+          ],
+          "full": "Mia liest oft eine Geschichte.",
+          "id": "mein-wochenende-f-geschichte",
+          "grammarTag": "stem-change-e-i"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "backen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«backen» è forte: il participio è «gebacken» (non «gebackt»).",
+          "prompt": "Wir haben einen Kuchen ___. (backen)",
+          "answers": [
+            "gebacken"
+          ],
+          "full": "Wir haben einen Kuchen gebacken.",
+          "id": "mein-wochenende-f-backen",
+          "grammarTag": "perfect-strong-participles"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schneiden"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«schneiden» fa «geschnitten»: ge- davanti, la vocale cambia (ei diventa i) e finisce in -en.",
+          "prompt": "Er hat das Brot ___. (schneiden)",
+          "answers": [
+            "geschnitten"
+          ],
+          "full": "Er hat das Brot geschnitten.",
+          "id": "mein-wochenende-f-schneiden",
+          "grammarTag": "perfect-strong-participles"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "werfen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«werfen» cambia la vocale: er wirft (e diventa i), come «sprechen» → er spricht.",
+          "prompt": "Lui lancia la palla.",
+          "answers": [
+            "Er wirft den Ball."
+          ],
+          "full": "Er wirft den Ball.",
+          "id": "mein-wochenende-t-werfen",
+          "grammarTag": "stem-change-e-i"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "picknick"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "In tedesco il picnic si «fa»: «ein Picknick machen». Il Perfekt è «haben» + «gemacht».",
+          "prompt": "Abbiamo fatto un picnic.",
+          "answers": [
+            "Wir haben ein Picknick gemacht."
+          ],
+          "full": "Wir haben ein Picknick gemacht.",
+          "id": "mein-wochenende-t-picknick",
+          "grammarTag": "perfect-haben"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gestern-abend",
+            "lied"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«singen» è forte: «gesungen». Con «gestern Abend» davanti il soggetto passa dopo il verbo.",
+          "prompt": "Ieri sera abbiamo cantato una canzone.",
+          "answers": [
+            "Gestern Abend haben wir ein Lied gesungen.",
+            "Wir haben gestern Abend ein Lied gesungen."
+          ],
+          "full": "Gestern Abend haben wir ein Lied gesungen.",
+          "id": "mein-wochenende-t-lied",
+          "grammarTag": "inversion-after-time"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "endlich",
+            "spiel"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Endlich» occupa il primo posto, quindi «haben» è secondo e il soggetto «wir» lo segue. Il participio resta in fondo.",
+          "prompt": "Finalmente abbiamo visto la partita.",
+          "words": [
+            "Spiel",
+            "wir",
+            "gesehen",
+            "Endlich",
+            "haben",
+            "das"
+          ],
+          "answer": [
+            "Endlich",
+            "haben",
+            "wir",
+            "das",
+            "Spiel",
+            "gesehen"
+          ],
+          "orders": [
+            [
+              "Wir",
+              "haben",
+              "endlich",
+              "das",
+              "Spiel",
+              "gesehen"
+            ],
+            [
+              "Wir",
+              "haben",
+              "das",
+              "Spiel",
+              "endlich",
+              "gesehen"
+            ],
+            [
+              "Das",
+              "Spiel",
+              "haben",
+              "wir",
+              "endlich",
+              "gesehen"
+            ]
+          ],
+          "id": "mein-wochenende-r-spiel",
+          "grammarTag": "perfect-haben"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gestern-abend",
+            "backen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Gestern Abend» sta davanti, poi il verbo «hat», poi il soggetto. «gebacken» va in fondo.",
+          "prompt": "Ieri sera Mia ha fatto una torta.",
+          "words": [
+            "Mia",
+            "einen",
+            "Gestern",
+            "Abend",
+            "gebacken",
+            "Kuchen",
+            "hat"
+          ],
+          "answer": [
+            "Gestern",
+            "Abend",
+            "hat",
+            "Mia",
+            "einen",
+            "Kuchen",
+            "gebacken"
+          ],
+          "orders": [
+            [
+              "Mia",
+              "hat",
+              "gestern",
+              "Abend",
+              "einen",
+              "Kuchen",
+              "gebacken"
+            ],
+            [
+              "Mia",
+              "hat",
+              "einen",
+              "Kuchen",
+              "gestern",
+              "Abend",
+              "gebacken"
+            ],
+            [
+              "Einen",
+              "Kuchen",
+              "hat",
+              "Mia",
+              "gestern",
+              "Abend",
+              "gebacken"
+            ]
+          ],
+          "id": "mein-wochenende-r-kuchen",
+          "grammarTag": "inversion-after-time"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "nachricht",
+            "lesen"
+          ],
+          "explanation": "«Nachricht» è un messaggio o una notizia. «gelesen» è il participio di «lesen»: ho letto.",
+          "spoken": "Ich habe eine Nachricht gelesen.",
+          "options": [
+            "Ho letto un messaggio.",
+            "Ho scritto un messaggio.",
+            "Leggo un giornale.",
+            "Ho letto una storia."
+          ],
+          "answer": 0,
+          "id": "mein-wochenende-h-nachricht",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "zeitung",
+            "essen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Due participi in fondo: «gelesen» e «gegessen». Il primo chiude la prima parte, il secondo la frase.",
+          "spoken": "Er hat die Zeitung gelesen und Brot gegessen.",
+          "answers": [
+            "Er hat die Zeitung gelesen und Brot gegessen"
+          ],
+          "id": "mein-wochenende-d-zeitung"
+        }
+      ]
+    },
+    {
+      "id": "ich-habe-eingekauft",
+      "title": "Ho fatto la spesa",
+      "canDo": "So raccontare le commissioni di ieri con i verbi separabili.",
+      "topic": "personal",
+      "grammar": "Nei verbi separabili il «ge-» del participio si mette fra il prefisso e il verbo: ein·kaufen → eingekauft, ab·holen → abgeholt, mit·bringen → mitgebracht, aus·geben → ausgegeben. Come in italiano si sceglie l'ausiliare dal significato: «haben» per la maggior parte, «sein» se c'è un movimento o un cambio di luogo: zurückkommen → ist zurückgekommen, weggehen → ist weggegangen.",
+      "grammarTag": "perfect-separable",
+      "intro": {
+        "text": "Il prefisso separabile non si stacca nel participio: resta unito al verbo e il «ge-» entra in mezzo. Il participio, come sempre, va in fondo alla frase.",
+        "examples": [
+          {
+            "text": "Ich habe heute früh eingekauft.",
+            "translation": "Stamattina presto ho fatto la spesa."
+          },
+          {
+            "text": "Wir haben das Brot mitgebracht.",
+            "translation": "Abbiamo portato il pane."
+          },
+          {
+            "text": "Er ist spät zurückgekommen.",
+            "translation": "È tornato tardi."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abholen",
+          "term": "abholen",
+          "meaning": "andare a prendere; ritirare",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgeholt",
+          "preterite": "holte ab",
+          "examples": [
+            {
+              "text": "Ich hole dich um acht Uhr ab.",
+              "translation": "Passo a prenderti alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "mitbringen",
+          "term": "mitbringen",
+          "meaning": "portare con sé",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "mitgebracht",
+          "preterite": "brachte mit",
+          "examples": [
+            {
+              "text": "Bringst du Brot mit?",
+              "translation": "Porti del pane?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ausgeben",
+          "term": "ausgeben",
+          "meaning": "spendere",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgegeben",
+          "preterite": "gab aus",
+          "present": {
+            "du": "gibst aus",
+            "er": "gibt aus"
+          },
+          "examples": [
+            {
+              "text": "Ich gebe heute kein Geld aus.",
+              "translation": "Oggi non spendo soldi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zurueckkommen",
+          "term": "zurückkommen",
+          "meaning": "tornare",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "zurückgekommen",
+          "preterite": "kam zurück",
+          "examples": [
+            {
+              "text": "Wann kommst du zurück?",
+              "translation": "Quando torni?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "weggehen",
+          "term": "weggehen",
+          "meaning": "andare via",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "weggegangen",
+          "preterite": "ging weg",
+          "examples": [
+            {
+              "text": "Er geht nie früh weg.",
+              "translation": "Non va mai via presto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aufmachen",
+          "term": "aufmachen",
+          "meaning": "aprire",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "aufgemacht",
+          "preterite": "machte auf",
+          "examples": [
+            {
+              "text": "Ich mache die Tür auf.",
+              "translation": "Apro la porta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zumachen",
+          "term": "zumachen",
+          "meaning": "chiudere",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "zugemacht",
+          "preterite": "machte zu",
+          "examples": [
+            {
+              "text": "Der Laden macht um sechs Uhr zu.",
+              "translation": "Il negozio chiude alle sei."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "anmachen",
+          "term": "anmachen",
+          "meaning": "accendere (luce, apparecchio)",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angemacht",
+          "preterite": "machte an",
+          "examples": [
+            {
+              "text": "Ich mache die Lampe an.",
+              "translation": "Accendo la lampada."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ausmachen",
+          "term": "ausmachen",
+          "meaning": "spegnere",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgemacht",
+          "preterite": "machte aus",
+          "examples": [
+            {
+              "text": "Er macht den Computer aus.",
+              "translation": "Spegne il computer."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einkauf",
+          "term": "Einkauf",
+          "meaning": "spesa; acquisto",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Einkäufe",
+          "examples": [
+            {
+              "text": "Mein Einkauf ist schwer.",
+              "translation": "La mia spesa è pesante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "liste",
+          "term": "Liste",
+          "meaning": "lista",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Listen",
+          "examples": [
+            {
+              "text": "Die Liste ist kurz.",
+              "translation": "La lista è corta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "laden",
+          "term": "Laden",
+          "meaning": "negozio",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Läden",
+          "examples": [
+            {
+              "text": "Der Laden ist in der Nähe.",
+              "translation": "Il negozio è qui vicino."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "abholen"
+          ],
+          "explanation": "«abholen» è separabile: il «ge-» va in mezzo, «ab-ge-holt». Non si dice «geabholt». Si usa «haben».",
+          "prompt": "Ho preso i bambini a scuola.",
+          "options": [
+            "Ich habe die Kinder geabholt.",
+            "Ich habe die Kinder abgeholt.",
+            "Ich habe die Kinder abholt.",
+            "Ich bin die Kinder abgeholt."
+          ],
+          "answer": 1,
+          "id": "ich-habe-eingekauft-c-abholen",
+          "grammarTag": "perfect-separable",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "weggehen"
+          ],
+          "explanation": "«weggehen» indica un movimento: come «gehen» vuole «sein». Il participio è «weggegangen».",
+          "prompt": "Mia è andata via presto.",
+          "options": [
+            "Mia hat früh weggegangen.",
+            "Mia ist früh geweggegangen.",
+            "Mia ist früh weggegangen.",
+            "Mia ist früh weggeht."
+          ],
+          "answer": 2,
+          "id": "ich-habe-eingekauft-c-weggehen",
+          "grammarTag": "perfect-sein",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ausmachen"
+          ],
+          "explanation": "Il participio è «aus-ge-macht», tutto in una parola e in fondo alla frase.",
+          "prompt": "Ho spento la lampada.",
+          "options": [
+            "Ich habe die Lampe ausgemacht.",
+            "Ich habe die Lampe gemacht aus.",
+            "Ich habe die Lampe ausmacht.",
+            "Ich habe die Lampe geausmacht."
+          ],
+          "answer": 0,
+          "id": "ich-habe-eingekauft-c-ausmachen",
+          "grammarTag": "separable-verbs",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ausgeben"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«ausgeben» è un verbo forte e separabile: «aus-ge-geben».",
+          "prompt": "Ich habe mein Geld ___. (ausgeben)",
+          "answers": [
+            "ausgegeben"
+          ],
+          "full": "Ich habe mein Geld ausgegeben.",
+          "id": "ich-habe-eingekauft-f-ausgeben",
+          "grammarTag": "perfect-separable"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "liste",
+            "mitbringen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo una quantità non serve «di»: «eine Packung Kaffee». «mitbringen» fa «mitgebracht».",
+          "prompt": "Auf der Liste steht Kaffee. Ich habe eine Packung ___. (mitbringen)",
+          "answers": [
+            "mitgebracht"
+          ],
+          "full": "Auf der Liste steht Kaffee. Ich habe eine Packung mitgebracht.",
+          "id": "ich-habe-eingekauft-f-mitbringen",
+          "grammarTag": "quantity-no-preposition"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zurueckkommen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«zurückkommen» è un movimento, quindi «ist». Il participio è «zurück-ge-kommen».",
+          "prompt": "Wann ist Mia ___? (zurückkommen)",
+          "answers": [
+            "zurückgekommen"
+          ],
+          "full": "Wann ist Mia zurückgekommen?",
+          "id": "ich-habe-eingekauft-f-zurueck",
+          "grammarTag": "perfect-sein"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "laden",
+            "aufmachen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«aufmachen» è separabile: «auf-ge-macht». Si usa «haben». Va bene anche «öffnen» (geöffnet).",
+          "prompt": "Il negozio ha aperto alle otto.",
+          "answers": [
+            "Der Laden hat um acht Uhr aufgemacht.",
+            "Um acht Uhr hat der Laden aufgemacht.",
+            "Der Laden hat um acht Uhr geöffnet.",
+            "Um acht Uhr hat der Laden geöffnet."
+          ],
+          "full": "Der Laden hat um acht Uhr aufgemacht.",
+          "id": "ich-habe-eingekauft-t-laden",
+          "grammarTag": "perfect-separable"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "kaufen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo «Kilo» non c'è «di»: si scrive direttamente «zwei Kilo Äpfel».",
+          "prompt": "Ho comprato due chili di mele.",
+          "answers": [
+            "Ich habe zwei Kilo Äpfel gekauft.",
+            "Zwei Kilo Äpfel habe ich gekauft.",
+            "Ich habe zwei Kilo Äpfel eingekauft."
+          ],
+          "full": "Ich habe zwei Kilo Äpfel gekauft.",
+          "id": "ich-habe-eingekauft-t-aepfel",
+          "grammarTag": "quantity-no-preposition"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "einkauf",
+            "mitbringen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«mitgebracht» va in fondo e il «den Einkauf» sta prima del participio.",
+          "prompt": "Mia ha portato la spesa.",
+          "words": [
+            "Einkauf",
+            "Mia",
+            "den",
+            "hat",
+            "mitgebracht"
+          ],
+          "answer": [
+            "Mia",
+            "hat",
+            "den",
+            "Einkauf",
+            "mitgebracht"
+          ],
+          "orders": [
+            [
+              "Den",
+              "Einkauf",
+              "hat",
+              "Mia",
+              "mitgebracht"
+            ]
+          ],
+          "id": "ich-habe-eingekauft-r-einkauf",
+          "grammarTag": "perfect-separable"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "zurueckkommen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il verbo ausiliare «ist» è al secondo posto. Se parti da «Früh», il soggetto segue: «Früh ist er zurückgekommen».",
+          "prompt": "È tornato presto.",
+          "words": [
+            "Er",
+            "früh",
+            "zurückgekommen",
+            "ist"
+          ],
+          "answer": [
+            "Er",
+            "ist",
+            "früh",
+            "zurückgekommen"
+          ],
+          "orders": [
+            [
+              "Früh",
+              "ist",
+              "er",
+              "zurückgekommen"
+            ]
+          ],
+          "id": "ich-habe-eingekauft-r-frueh",
+          "grammarTag": "perfect-sein"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "zumachen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«zumachen» fa «zugemacht»: il «ge-» sta fra «zu» e «macht». Si sente «tsu-ge-macht».",
+          "spoken": "Er hat die Tür zugemacht.",
+          "answers": [
+            "Er hat die Tür zugemacht."
+          ],
+          "id": "ich-habe-eingekauft-d-zumachen",
+          "grammarTag": "separable-verbs"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "laden"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «der Laden», maschile. Il plurale ha la dieresi: «die Läden».",
+          "noun": "Laden",
+          "answer": "masculine",
+          "id": "ich-habe-eingekauft-g-laden"
+        },
+        {
+          "type": "match",
+          "items": [
+            "abholen",
+            "mitbringen",
+            "ausgeben",
+            "anmachen",
+            "ausmachen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«anmachen» e «ausmachen» sono opposti: accendere e spegnere. «ausgeben» significa spendere, non «uscire».",
+          "pairs": [
+            {
+              "left": "abholen",
+              "right": "andare a prendere"
+            },
+            {
+              "left": "mitbringen",
+              "right": "portare con sé"
+            },
+            {
+              "left": "ausgeben",
+              "right": "spendere"
+            },
+            {
+              "left": "anmachen",
+              "right": "accendere"
+            },
+            {
+              "left": "ausmachen",
+              "right": "spegnere"
+            }
+          ],
+          "id": "ich-habe-eingekauft-m-verben"
+        }
+      ]
+    },
+    {
+      "id": "ich-habe-alles-bezahlt",
+      "title": "Perso, venduto, pagato",
+      "canDo": "So dire che cosa ho perso, comprato o venduto.",
+      "topic": "personal",
+      "grammar": "I verbi con un prefisso inseparabile (be-, er-, ver-, ent-, zer-) e quelli in -ieren NON prendono «ge-» nel participio: bezahlen → bezahlt, erzählen → erzählt, verlieren → verloren, reparieren → repariert. Attenzione: «gewinnen» ha già un «ge-» nella radice, quindi il participio è «gewonnen» (un solo ge). Il prefisso non è separabile, quindi nella frase principale il verbo resta intero.",
+      "grammarTag": "perfect-without-ge",
+      "intro": {
+        "text": "Se il verbo comincia con be-, er-, ver- o finisce in -ieren, il participio è uguale al verbo con un cambio minimo: bezahlt, erklärt, verloren, repariert. Niente «ge-» davanti.",
+        "examples": [
+          {
+            "text": "Ich habe mein Portemonnaie verloren.",
+            "translation": "Ho perso il portafoglio."
+          },
+          {
+            "text": "Wir haben das Fahrrad verkauft.",
+            "translation": "Abbiamo venduto la bicicletta."
+          },
+          {
+            "text": "Er hat das Handy repariert.",
+            "translation": "Ha riparato il telefono."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verlieren",
+          "term": "verlieren",
+          "meaning": "perdere",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verloren",
+          "preterite": "verlor",
+          "examples": [
+            {
+              "text": "Ich verliere oft meinen Schlüssel.",
+              "translation": "Perdo spesso la chiave."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verstehen",
+          "term": "verstehen",
+          "meaning": "capire",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verstanden",
+          "preterite": "verstand",
+          "examples": [
+            {
+              "text": "Ich verstehe die Frage nicht.",
+              "translation": "Non capisco la domanda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bekommen",
+          "term": "bekommen",
+          "meaning": "ricevere; ottenere",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bekommen",
+          "preterite": "bekam",
+          "examples": [
+            {
+              "text": "Ich bekomme heute ein Geschenk.",
+              "translation": "Oggi ricevo un regalo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erzaehlen",
+          "term": "erzählen",
+          "meaning": "raccontare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erzählt",
+          "preterite": "erzählte",
+          "examples": [
+            {
+              "text": "Er erzählt uns eine Geschichte.",
+              "translation": "Ci racconta una storia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erklaeren",
+          "term": "erklären",
+          "meaning": "spiegare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erklärt",
+          "preterite": "erklärte",
+          "examples": [
+            {
+              "text": "Kannst du das bitte erklären?",
+              "translation": "Puoi spiegarlo, per favore?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bezahlen",
+          "term": "bezahlen",
+          "meaning": "pagare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bezahlt",
+          "preterite": "bezahlte",
+          "examples": [
+            {
+              "text": "Ich bezahle den Kaffee.",
+              "translation": "Pago il caffè."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verkaufen",
+          "term": "verkaufen",
+          "meaning": "vendere",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verkauft",
+          "preterite": "verkaufte",
+          "examples": [
+            {
+              "text": "Wir verkaufen unser Auto.",
+              "translation": "Vendiamo la nostra auto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gewinnen",
+          "term": "gewinnen",
+          "meaning": "vincere",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gewonnen",
+          "preterite": "gewann",
+          "examples": [
+            {
+              "text": "Gewinnt Mia das Spiel?",
+              "translation": "Mia vince la partita?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "reparieren",
+          "term": "reparieren",
+          "meaning": "riparare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "repariert",
+          "preterite": "reparierte",
+          "examples": [
+            {
+              "text": "Er repariert das Fahrrad.",
+              "translation": "Ripara la bicicletta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "benutzen",
+          "term": "benutzen",
+          "meaning": "usare, utilizzare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "benutzt",
+          "preterite": "benutzte",
+          "examples": [
+            {
+              "text": "Du kannst mein Handy benutzen.",
+              "translation": "Puoi usare il mio telefono."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "werkzeug",
+          "term": "Werkzeug",
+          "meaning": "attrezzo, attrezzi",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Werkzeuge",
+          "examples": [
+            {
+              "text": "Das Werkzeug liegt auf dem Tisch.",
+              "translation": "Gli attrezzi sono sul tavolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "portemonnaie",
+          "term": "Portemonnaie",
+          "meaning": "portafoglio",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Portemonnaies",
+          "examples": [
+            {
+              "text": "Mein Portemonnaie ist in der Tasche.",
+              "translation": "Il mio portafoglio è nella borsa."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "verlieren",
+            "portemonnaie"
+          ],
+          "explanation": "«verlieren» comincia con «ver-»: niente «ge-». È un verbo forte: «verloren».",
+          "prompt": "Ho perso il portafoglio.",
+          "options": [
+            "Ich habe mein Portemonnaie geverloren.",
+            "Ich habe mein Portemonnaie verloren.",
+            "Ich habe mein Portemonnaie verlieren.",
+            "Ich habe mein Portemonnaie verlort."
+          ],
+          "answer": 1,
+          "id": "ich-habe-alles-bezahlt-c-verlieren",
+          "grammarTag": "perfect-without-ge",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "bezahlen"
+          ],
+          "explanation": "«bezahlen» comincia con «be-»: il participio è «bezahlt», senza «ge-».",
+          "prompt": "Ho pagato la spesa.",
+          "options": [
+            "Ich habe den Einkauf gebezahlt.",
+            "Ich habe den Einkauf bezahlen.",
+            "Ich habe den Einkauf bezahlt.",
+            "Ich habe den Einkauf bezahlte."
+          ],
+          "answer": 2,
+          "id": "ich-habe-alles-bezahlt-c-bezahlen",
+          "grammarTag": "perfect-without-ge",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "benutzen"
+          ],
+          "explanation": "«benutzen» vuole l'accusativo. «der Computer» è maschile: al posto del nome si dice «ihn».",
+          "prompt": "Mia hat den Computer benutzt. Ich habe ___ auch benutzt.",
+          "options": [
+            "ihn",
+            "er",
+            "ihm",
+            "sie"
+          ],
+          "answer": 0,
+          "id": "ich-habe-alles-bezahlt-c-ihn",
+          "grammarTag": "accusative-pronouns",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verstehen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«verstehen» ha «ver-»: niente «ge-». Il participio forte è «verstanden».",
+          "prompt": "Ich habe die Frage nicht ___. (verstehen)",
+          "answers": [
+            "verstanden"
+          ],
+          "full": "Ich habe die Frage nicht verstanden.",
+          "id": "ich-habe-alles-bezahlt-f-verstehen",
+          "grammarTag": "perfect-without-ge"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "erzaehlen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«erzählen» comincia con «er-»: «erzählt», senza «ge-».",
+          "prompt": "Lena hat uns eine Geschichte ___. (erzählen)",
+          "answers": [
+            "erzählt"
+          ],
+          "full": "Lena hat uns eine Geschichte erzählt.",
+          "id": "ich-habe-alles-bezahlt-f-erzaehlen",
+          "grammarTag": "perfect-without-ge"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "reparieren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Handy» è neutro: il pronome all'accusativo è «es». I verbi in -ieren fanno «repariert», senza «ge-».",
+          "prompt": "Mein Handy war kaputt. Lena hat ___ repariert.",
+          "answers": [
+            "es"
+          ],
+          "full": "Mein Handy war kaputt. Lena hat es repariert.",
+          "id": "ich-habe-alles-bezahlt-f-reparieren",
+          "grammarTag": "accusative-pronouns"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "werkzeug",
+            "benutzen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il genitivo dei nomi propri è facile: si aggiunge solo «-s», senza apostrofo: «Mias Werkzeug».",
+          "prompt": "Hast du ___ Werkzeug benutzt? (Mia)",
+          "answers": [
+            "Mias"
+          ],
+          "full": "Hast du Mias Werkzeug benutzt?",
+          "id": "ich-habe-alles-bezahlt-f-mias",
+          "grammarTag": "name-genitive-s"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verkaufen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«di Lena» diventa «Lenas», davanti al nome. «verkaufen» comincia con «ver-»: «verkauft».",
+          "prompt": "Ho venduto la bicicletta di Lena.",
+          "answers": [
+            "Ich habe Lenas Fahrrad verkauft.",
+            "Lenas Fahrrad habe ich verkauft."
+          ],
+          "full": "Ich habe Lenas Fahrrad verkauft.",
+          "id": "ich-habe-alles-bezahlt-t-fahrrad",
+          "grammarTag": "name-genitive-s"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bekommen",
+            "nachricht"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«bekommen» ha il participio uguale all'infinito: «bekommen». Non è «gebekommen».",
+          "prompt": "Ho ricevuto un messaggio da Mia.",
+          "answers": [
+            "Ich habe eine Nachricht von Mia bekommen.",
+            "Ich habe von Mia eine Nachricht bekommen.",
+            "Von Mia habe ich eine Nachricht bekommen."
+          ],
+          "full": "Ich habe eine Nachricht von Mia bekommen.",
+          "id": "ich-habe-alles-bezahlt-t-bekommen",
+          "grammarTag": "perfect-haben"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "erklaeren",
+            "spiel"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«erklärt» va in fondo. Prima viene «mir» (a me), poi «das Spiel».",
+          "prompt": "Mia mi ha spiegato il gioco.",
+          "words": [
+            "Spiel",
+            "Mia",
+            "das",
+            "hat",
+            "mir",
+            "erklärt"
+          ],
+          "answer": [
+            "Mia",
+            "hat",
+            "mir",
+            "das",
+            "Spiel",
+            "erklärt"
+          ],
+          "orders": [
+            [
+              "Mir",
+              "hat",
+              "Mia",
+              "das",
+              "Spiel",
+              "erklärt"
+            ],
+            [
+              "Das",
+              "Spiel",
+              "hat",
+              "Mia",
+              "mir",
+              "erklärt"
+            ],
+            [
+              "Das",
+              "Spiel",
+              "hat",
+              "mir",
+              "Mia",
+              "erklärt"
+            ]
+          ],
+          "id": "ich-habe-alles-bezahlt-r-erklaeren",
+          "grammarTag": "perfect-haben"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gewinnen",
+            "spiel"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo «gestern» il verbo è secondo e il soggetto lo segue. «gewonnen» sta in fondo.",
+          "prompt": "Ieri abbiamo vinto la partita.",
+          "words": [
+            "Spiel",
+            "wir",
+            "gewonnen",
+            "Gestern",
+            "haben",
+            "das"
+          ],
+          "answer": [
+            "Gestern",
+            "haben",
+            "wir",
+            "das",
+            "Spiel",
+            "gewonnen"
+          ],
+          "orders": [
+            [
+              "Wir",
+              "haben",
+              "gestern",
+              "das",
+              "Spiel",
+              "gewonnen"
+            ],
+            [
+              "Wir",
+              "haben",
+              "das",
+              "Spiel",
+              "gestern",
+              "gewonnen"
+            ]
+          ],
+          "id": "ich-habe-alles-bezahlt-r-gewinnen",
+          "grammarTag": "perfect-haben"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "werkzeug",
+            "verkaufen"
+          ],
+          "explanation": "«verkauft» è il participio di «verkaufen», vendere. Non confonderlo con «verloren» (perso).",
+          "spoken": "Ich habe mein Werkzeug verkauft.",
+          "options": [
+            "Ho perso i miei attrezzi.",
+            "Ho comprato nuovi attrezzi.",
+            "Ho venduto i miei attrezzi.",
+            "Ho riparato i miei attrezzi."
+          ],
+          "answer": 2,
+          "id": "ich-habe-alles-bezahlt-h-werkzeug",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "portemonnaie",
+            "verlieren"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "«Portemonnaie» è una parola francese: si pronuncia più o meno «portmonè». Il participio «verloren» ha l'accento su «lo».",
+          "phrase": "Ich habe mein Portemonnaie verloren.",
+          "meaning": "Ho perso il portafoglio.",
+          "id": "ich-habe-alles-bezahlt-p-portemonnaie"
+        }
+      ]
+    },
+    {
+      "id": "wir-sind-gewandert",
+      "title": "Una gita nella natura",
+      "canDo": "So raccontare una gita e scegliere bene fra haben e sein.",
+      "topic": "personal",
+      "grammar": "Il Perfekt si fa con «sein» quando il verbo indica un movimento verso un luogo (gehen, fahren, rennen, springen, klettern) o un cambiamento di stato (einschlafen, aufwachen). In tutti gli altri casi, anche per un'attività senza meta, si usa «haben» (eine Radtour machen, lesen, schreiben). Attenzione: in italiano si dice sempre «sono» o «ho» a seconda del verbo, in tedesco conta se c'è una direzione. Con joggen e klettern si sente anche «haben».",
+      "grammarTag": "perfect-haben-or-sein",
+      "intro": {
+        "text": "Domanda da farsi: il soggetto SI SPOSTA da un posto a un altro, oppure cambia stato? Allora «sein». Se fa soltanto un'attività, «haben». «bleiben» e «sein» stessi vogliono «sein».",
+        "examples": [
+          {
+            "text": "Wir sind zum Fluss gewandert.",
+            "translation": "Siamo andati a piedi fino al fiume."
+          },
+          {
+            "text": "Sie ist früh eingeschlafen.",
+            "translation": "Si è addormentata presto."
+          },
+          {
+            "text": "Ich habe eine Radtour gemacht.",
+            "translation": "Ho fatto un giro in bici."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einschlafen",
+          "term": "einschlafen",
+          "meaning": "addormentarsi",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "eingeschlafen",
+          "preterite": "schlief ein",
+          "present": {
+            "du": "schläfst ein",
+            "er": "schläft ein"
+          },
+          "examples": [
+            {
+              "text": "Das Kind schläft schnell ein.",
+              "translation": "Il bambino si addormenta in fretta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "losfahren",
+          "term": "losfahren",
+          "meaning": "partire (con un veicolo)",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "losgefahren",
+          "preterite": "fuhr los",
+          "present": {
+            "du": "fährst los",
+            "er": "fährt los"
+          },
+          "examples": [
+            {
+              "text": "Wir fahren um sieben Uhr los.",
+              "translation": "Partiamo alle sette."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "klettern",
+          "term": "klettern",
+          "meaning": "arrampicarsi",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "geklettert",
+          "preterite": "kletterte",
+          "examples": [
+            {
+              "text": "Er klettert auf den Berg.",
+              "translation": "Si arrampica sulla montagna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "joggen",
+          "term": "joggen",
+          "meaning": "fare jogging",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gejoggt",
+          "preterite": "joggte",
+          "examples": [
+            {
+              "text": "Ich jogge am Fluss.",
+              "translation": "Faccio jogging lungo il fiume."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "rennen",
+          "term": "rennen",
+          "meaning": "correre (veloce)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gerannt",
+          "preterite": "rannte",
+          "examples": [
+            {
+              "text": "Die Kinder rennen zum Bus.",
+              "translation": "I bambini corrono verso l'autobus."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "springen",
+          "term": "springen",
+          "meaning": "saltare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gesprungen",
+          "preterite": "sprang",
+          "examples": [
+            {
+              "text": "Der Hund springt ins Wasser.",
+              "translation": "Il cane salta in acqua."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wanderung",
+          "term": "Wanderung",
+          "meaning": "escursione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Wanderungen",
+          "examples": [
+            {
+              "text": "Die Wanderung dauert drei Stunden.",
+              "translation": "L'escursione dura tre ore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "radtour",
+          "term": "Radtour",
+          "meaning": "giro in bicicletta",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Radtouren",
+          "examples": [
+            {
+              "text": "Wir machen eine Radtour am Fluss.",
+              "translation": "Facciamo un giro in bici lungo il fiume."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fluss",
+          "term": "Fluss",
+          "meaning": "fiume",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Flüsse",
+          "examples": [
+            {
+              "text": "Der Fluss ist kalt.",
+              "translation": "Il fiume è freddo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "natur",
+          "term": "Natur",
+          "meaning": "natura",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich liebe die Natur.",
+              "translation": "Amo la natura."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "nass",
+          "term": "nass",
+          "meaning": "bagnato",
+          "level": "A2",
+          "comparative": "nasser",
+          "superlative": "am nassesten",
+          "examples": [
+            {
+              "text": "Meine Schuhe sind nass.",
+              "translation": "Le mie scarpe sono bagnate."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "ploetzlich",
+          "term": "plötzlich",
+          "meaning": "all'improvviso",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Plötzlich ist es kalt.",
+              "translation": "All'improvviso fa freddo."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "einschlafen"
+          ],
+          "explanation": "«einschlafen» è un cambio di stato: «sein». Il participio è «ein-ge-schlafen».",
+          "prompt": "Mia si è addormentata presto.",
+          "options": [
+            "Mia hat früh eingeschlafen.",
+            "Mia ist früh eingeschlafen.",
+            "Mia ist früh geeinschlafen.",
+            "Mia ist früh einschlafen."
+          ],
+          "answer": 1,
+          "id": "wir-sind-gewandert-c-einschlafen",
+          "grammarTag": "perfect-separable",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "rennen"
+          ],
+          "explanation": "«rennen» ha una meta («zum Bahnhof»): «sein». Il participio è irregolare: «gerannt».",
+          "prompt": "Siamo corsi alla stazione.",
+          "options": [
+            "Wir haben zum Bahnhof gerannt.",
+            "Wir sind zum Bahnhof gerennt.",
+            "Wir sind zum Bahnhof gerannt.",
+            "Wir sind zum Bahnhof rennen."
+          ],
+          "answer": 2,
+          "id": "wir-sind-gewandert-c-rennen",
+          "grammarTag": "nach-zu-in-destinations",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "springen",
+            "fluss"
+          ],
+          "explanation": "«springen» con una direzione («in den Fluss») vuole «sein». Il participio forte è «gesprungen».",
+          "prompt": "Lui è saltato nel fiume.",
+          "options": [
+            "Er ist in den Fluss gesprungen.",
+            "Er hat in den Fluss gesprungen.",
+            "Er ist in den Fluss gesprungt.",
+            "Er ist in den Fluss springen."
+          ],
+          "answer": 0,
+          "id": "wir-sind-gewandert-c-springen",
+          "grammarTag": "perfect-sein",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "nass"
+          ],
+          "explanation": "«nach Hause» indica dove vai; «zu Hause» dove sei. «kommen» ha una meta, quindi «sein».",
+          "prompt": "Siamo tornati a casa bagnati.",
+          "options": [
+            "Wir sind nass zu Hause gekommen.",
+            "Wir haben nass nach Hause gekommen.",
+            "Wir sind nass nach Hause gekommen.",
+            "Wir sind nass nach Hause kommen."
+          ],
+          "answer": 2,
+          "id": "wir-sind-gewandert-c-nass",
+          "grammarTag": "nach-zu-in-destinations",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wanderung"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Wanderung» è l'escursione a piedi. Viene da «wandern».",
+          "prompt": "Die ___ war lang und schön. (escursione)",
+          "answers": [
+            "Wanderung"
+          ],
+          "full": "Die Wanderung war lang und schön.",
+          "id": "wir-sind-gewandert-f-wanderung"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "losfahren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«losfahren» è separabile: «los-ge-fahren». Si usa «sein».",
+          "prompt": "Wir sind früh ___. (losfahren)",
+          "answers": [
+            "losgefahren"
+          ],
+          "full": "Wir sind früh losgefahren.",
+          "id": "wir-sind-gewandert-f-losfahren",
+          "grammarTag": "perfect-separable"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ploetzlich"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "I verbi del tempo (regnen, schneien) non si spostano: vogliono «haben».",
+          "prompt": "Plötzlich ___ es geregnet. (haben)",
+          "answers": [
+            "hat"
+          ],
+          "full": "Plötzlich hat es geregnet.",
+          "id": "wir-sind-gewandert-f-hat",
+          "grammarTag": "perfect-haben-or-sein"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "radtour"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «machen» si usa «haben». «eine Radtour machen» è il giro in bici.",
+          "prompt": "Abbiamo fatto un giro in bici.",
+          "answers": [
+            "Wir haben eine Radtour gemacht."
+          ],
+          "full": "Wir haben eine Radtour gemacht.",
+          "id": "wir-sind-gewandert-t-radtour",
+          "grammarTag": "perfect-haben-or-sein"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "joggen",
+            "fluss"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«joggen» accetta sia «sein» sia «haben». Il participio è «gejoggt».",
+          "prompt": "Ieri ho fatto jogging lungo il fiume.",
+          "answers": [
+            "Ich bin gestern am Fluss gejoggt.",
+            "Gestern bin ich am Fluss gejoggt.",
+            "Ich habe gestern am Fluss gejoggt.",
+            "Gestern habe ich am Fluss gejoggt."
+          ],
+          "full": "Ich bin gestern am Fluss gejoggt.",
+          "id": "wir-sind-gewandert-t-joggen",
+          "grammarTag": "perfect-haben-or-sein"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "natur"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «wandern» si usa «sein». «in der Natur» si può mettere anche all'inizio.",
+          "prompt": "Siamo andati a piedi nella natura.",
+          "words": [
+            "in",
+            "sind",
+            "gewandert",
+            "Wir",
+            "der",
+            "Natur"
+          ],
+          "answer": [
+            "Wir",
+            "sind",
+            "in",
+            "der",
+            "Natur",
+            "gewandert"
+          ],
+          "orders": [
+            [
+              "In",
+              "der",
+              "Natur",
+              "sind",
+              "wir",
+              "gewandert"
+            ]
+          ],
+          "id": "wir-sind-gewandert-r-natur",
+          "grammarTag": "perfect-sein"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "losfahren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Um sieben Uhr» è al primo posto: «sind» è secondo, poi «wir».",
+          "prompt": "Siamo partiti alle sette.",
+          "words": [
+            "Um",
+            "losgefahren",
+            "wir",
+            "sieben",
+            "sind",
+            "Uhr"
+          ],
+          "answer": [
+            "Um",
+            "sieben",
+            "Uhr",
+            "sind",
+            "wir",
+            "losgefahren"
+          ],
+          "orders": [
+            [
+              "Wir",
+              "sind",
+              "um",
+              "sieben",
+              "Uhr",
+              "losgefahren"
+            ]
+          ],
+          "id": "wir-sind-gewandert-r-sieben",
+          "grammarTag": "perfect-separable"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "klettern"
+          ],
+          "explanation": "«klettern» è arrampicarsi, e «Berg» è la montagna. Il participio è «geklettert».",
+          "spoken": "Wir sind auf den Berg geklettert.",
+          "options": [
+            "Ci siamo arrampicati sulla montagna.",
+            "Abbiamo camminato fino al lago.",
+            "Siamo scesi dalla montagna.",
+            "Siamo andati in bici sulla montagna."
+          ],
+          "answer": 0,
+          "id": "wir-sind-gewandert-h-klettern",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "hast-du-schon-gefruehstueckt",
+      "title": "Hai già fatto colazione?",
+      "canDo": "So chiedere che cosa qualcuno ha già fatto e rispondere non ancora o mai.",
+      "topic": "personal",
+      "grammar": "La domanda sì/no col Perfekt comincia dal verbo ausiliare: «Hast du schon gefrühstückt?». Le risposte tipiche: «Ja, schon» (sì, già), «Nein, noch nicht» (no, non ancora), «Nein, noch nie» (no, mai). «Nicht» e «noch nicht» stanno prima del participio: «Ich habe noch nicht gegessen». Davanti a un nome senza articolo si usa «kein»: «Ich habe noch kein Frühstück gehabt». In una domanda «schon einmal» corrisponde all'italiano «mai»: «Bist du schon einmal geflogen?» = «Hai mai volato?».",
+      "grammarTag": "perfect-questions-negation",
+      "intro": {
+        "text": "«schon» = già, «noch nicht» = non ancora, «noch nie» = mai, «schon einmal» = una volta (già). Tutti stanno nel mezzo della frase, prima del participio finale.",
+        "examples": [
+          {
+            "text": "Hast du schon gefrühstückt?",
+            "translation": "Hai già fatto colazione?"
+          },
+          {
+            "text": "Nein, ich habe noch nicht gefrühstückt.",
+            "translation": "No, non ho ancora fatto colazione."
+          },
+          {
+            "text": "Ich bin noch nie im Zoo gewesen.",
+            "translation": "Non sono mai stato allo zoo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "fruehstuecken",
+          "term": "frühstücken",
+          "meaning": "fare colazione",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gefrühstückt",
+          "preterite": "frühstückte",
+          "examples": [
+            {
+              "text": "Wir frühstücken um acht Uhr.",
+              "translation": "Facciamo colazione alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "duschen",
+          "term": "duschen",
+          "meaning": "fare la doccia",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geduscht",
+          "preterite": "duschte",
+          "examples": [
+            {
+              "text": "Ich dusche am Abend.",
+              "translation": "Faccio la doccia la sera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "probieren",
+          "term": "probieren",
+          "meaning": "assaggiare; provare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "probiert",
+          "preterite": "probierte",
+          "examples": [
+            {
+              "text": "Möchtest du den Kuchen probieren?",
+              "translation": "Vuoi assaggiare la torta?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "gerade",
+          "term": "gerade",
+          "meaning": "proprio adesso; appena",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich esse gerade.",
+              "translation": "Sto mangiando proprio adesso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "fast",
+          "term": "fast",
+          "meaning": "quasi",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Der Kaffee ist fast kalt.",
+              "translation": "Il caffè è quasi freddo."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "noch-nie",
+          "term": "noch nie",
+          "meaning": "mai (finora)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich war noch nie am Meer.",
+              "translation": "Non sono mai stato al mare."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "schon-einmal",
+          "term": "schon einmal",
+          "meaning": "già una volta",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Bist du schon einmal geflogen?",
+              "translation": "Hai mai volato?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erlebnis",
+          "term": "Erlebnis",
+          "meaning": "esperienza; avventura",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Erlebnisse",
+          "examples": [
+            {
+              "text": "Die Reise war ein Erlebnis.",
+              "translation": "Il viaggio è stato un'esperienza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausstellung",
+          "term": "Ausstellung",
+          "meaning": "mostra",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Ausstellungen",
+          "examples": [
+            {
+              "text": "Die Ausstellung ist im Museum.",
+              "translation": "La mostra è al museo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stadion",
+          "term": "Stadion",
+          "meaning": "stadio",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Stadien",
+          "examples": [
+            {
+              "text": "Das Stadion ist groß.",
+              "translation": "Lo stadio è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zoo",
+          "term": "Zoo",
+          "meaning": "zoo",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Zoos",
+          "examples": [
+            {
+              "text": "Die Kinder lieben den Zoo.",
+              "translation": "I bambini amano lo zoo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schloss",
+          "term": "Schloss",
+          "meaning": "castello (anche: serratura)",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Schlösser",
+          "examples": [
+            {
+              "text": "Das Schloss steht auf dem Berg.",
+              "translation": "Il castello sta sulla montagna."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "fruehstuecken"
+          ],
+          "explanation": "La domanda sì/no comincia dal verbo: «Hast du...». «schon» sta prima del participio, che va in fondo. «frühstücken» vuole «haben».",
+          "prompt": "Hai già fatto colazione?",
+          "options": [
+            "Hast du gefrühstückt schon?",
+            "Hast du schon gefrühstückt?",
+            "Hast du schon frühstücken?",
+            "Bist du schon gefrühstückt?"
+          ],
+          "answer": 1,
+          "id": "hast-du-schon-gefruehstueckt-c-schon",
+          "grammarTag": "yes-no-questions",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "noch-nicht",
+            "essen"
+          ],
+          "explanation": "«noch nicht» (non ancora) sta prima del participio. «schon nicht» non esiste con questo senso.",
+          "prompt": "Non ho ancora mangiato.",
+          "options": [
+            "Ich habe schon nicht gegessen.",
+            "Ich habe nicht noch gegessen.",
+            "Ich habe noch nicht gegessen.",
+            "Ich habe noch gegessen nicht."
+          ],
+          "answer": 2,
+          "id": "hast-du-schon-gefruehstueckt-c-noch-nicht",
+          "grammarTag": "negation-nicht-kein",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "noch-nie",
+            "zoo"
+          ],
+          "explanation": "«noch nie» = mai. Il participio di «sein» è «gewesen» e vuole «sein». Non si raddoppia la negazione: «nicht nie» è sbagliato.",
+          "prompt": "Non sono mai stato allo zoo.",
+          "options": [
+            "Ich bin noch nie im Zoo gewesen.",
+            "Ich habe noch nie im Zoo gewesen.",
+            "Ich bin nie noch im Zoo gewesen.",
+            "Ich bin nicht nie im Zoo gewesen."
+          ],
+          "answer": 0,
+          "id": "hast-du-schon-gefruehstueckt-c-nie",
+          "grammarTag": "perfect-haben-or-sein",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "duschen"
+          ],
+          "explanation": "In italiano si dice «mi sono fatto» (essere), in tedesco «duschen» è un verbo normale con «haben» e il participio regolare «geduscht». Non esiste «ich bin geduscht».",
+          "prompt": "Mi sono fatto la doccia.",
+          "options": [
+            "Ich bin geduscht.",
+            "Ich habe geduschen.",
+            "Ich habe geduscht.",
+            "Ich habe duschen."
+          ],
+          "answer": 2,
+          "id": "hast-du-schon-gefruehstueckt-c-duschen",
+          "grammarTag": "perfect-haben-or-sein",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "probieren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«probieren» finisce in -ieren: niente «ge-», quindi «probiert». La domanda sì/no comincia dal verbo.",
+          "prompt": "Hast du den Kuchen schon ___? (probieren)",
+          "answers": [
+            "probiert"
+          ],
+          "full": "Hast du den Kuchen schon probiert?",
+          "id": "hast-du-schon-gefruehstueckt-f-probieren",
+          "grammarTag": "yes-no-questions"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gerade",
+            "fruehstuecken"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«gerade» ha due sensi: «proprio adesso» (presente) e «appena» (con il Perfekt).",
+          "prompt": "Ich habe ___ gefrühstückt. (appena)",
+          "answers": [
+            "gerade"
+          ],
+          "full": "Ich habe gerade gefrühstückt.",
+          "id": "hast-du-schon-gefruehstueckt-f-gerade"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "schloss"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«sehen» è forte: «gesehen». «schon» (già) sta prima del participio.",
+          "prompt": "Ho già visto un castello.",
+          "answers": [
+            "Ich habe schon ein Schloss gesehen.",
+            "Ein Schloss habe ich schon gesehen.",
+            "Ich habe ein Schloss schon gesehen."
+          ],
+          "full": "Ich habe schon ein Schloss gesehen.",
+          "id": "hast-du-schon-gefruehstueckt-t-schloss",
+          "grammarTag": "perfect-strong-participles"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "schon-einmal",
+            "stadion"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Una domanda si traduce con una domanda. «schon einmal» vuol dire «mai» nelle domande. «Warst du» o «Bist du ... gewesen» vanno bene entrambi.",
+          "prompt": "Sei già stato in uno stadio?",
+          "answers": [
+            "Warst du schon einmal in einem Stadion?",
+            "Bist du schon einmal in einem Stadion gewesen?",
+            "Warst du schon einmal im Stadion?",
+            "Bist du schon einmal im Stadion gewesen?"
+          ],
+          "full": "Warst du schon einmal in einem Stadion?",
+          "id": "hast-du-schon-gefruehstueckt-t-stadion",
+          "grammarTag": "yes-no-questions"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ausstellung"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "La domanda sì/no comincia dal verbo. «schon» può stare prima o dopo l'oggetto, il participio resta in fondo.",
+          "prompt": "Hai già visto la mostra?",
+          "words": [
+            "du",
+            "Ausstellung",
+            "gesehen",
+            "Hast",
+            "die",
+            "schon"
+          ],
+          "answer": [
+            "Hast",
+            "du",
+            "die",
+            "Ausstellung",
+            "schon",
+            "gesehen"
+          ],
+          "orders": [
+            [
+              "Hast",
+              "du",
+              "schon",
+              "die",
+              "Ausstellung",
+              "gesehen"
+            ]
+          ],
+          "id": "hast-du-schon-gefruehstueckt-r-ausstellung",
+          "grammarTag": "perfect-strong-participles"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "erlebnis",
+            "fast",
+            "nass",
+            "springen",
+            "verlieren",
+            "picknick",
+            "portemonnaie",
+            "fruehstuecken",
+            "trinken"
+          ],
+          "skill": "reading",
+          "activity": "reading",
+          "explanation": "Leggi con calma: ci sono solo parole che conosci. Gli amici vanno al lago, Mia salta in acqua, poi piove e Lena trova il portafoglio perso.",
+          "passage": "Gestern sind wir zum See gefahren. Wir haben ein Picknick gemacht und Kuchen gegessen. Lena hat Kaffee getrunken. Mia ist ins Wasser gesprungen und war nass. Sie hat gelacht. Dann hat es plötzlich geregnet. Wir sind schnell nach Hause gerannt. Ich habe mein Portemonnaie verloren, aber Lena hat es gefunden. Das war fast ein Erlebnis! Morgen bleiben wir zu Hause und frühstücken lange.",
+          "questions": [
+            {
+              "prompt": "Dove sono andati gli amici?",
+              "options": [
+                "Al lago",
+                "Al mare",
+                "In montagna"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa ha fatto Mia?",
+              "options": [
+                "Ha perso il portafoglio.",
+                "È saltata in acqua.",
+                "Ha fatto una torta."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Chi ha trovato il portafoglio?",
+              "options": [
+                "Lena",
+                "Mia",
+                "Chi racconta"
+              ],
+              "answer": 0
+            }
+          ],
+          "id": "hast-du-schon-gefruehstueckt-reading"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "ausstellung"
+          ],
+          "explanation": "«noch nicht» = non ancora. «die Ausstellung» è la mostra, «gesehen» è il participio di «sehen».",
+          "spoken": "Ich habe die Ausstellung noch nicht gesehen.",
+          "options": [
+            "Ho già visto la mostra.",
+            "Non ho mai visto un castello.",
+            "Non ho ancora visto la mostra.",
+            "Non ho ancora visto lo stadio."
+          ],
+          "answer": 2,
+          "id": "hast-du-schon-gefruehstueckt-h-ausstellung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "fruehstuecken"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«noch nicht» sta prima del participio «gefrühstückt». Si scrive «ü» e «ck».",
+          "spoken": "Ich habe noch nicht gefrühstückt.",
+          "answers": [
+            "Ich habe noch nicht gefrühstückt."
+          ],
+          "id": "hast-du-schon-gefruehstueckt-d-fruehstueck",
+          "grammarTag": "negation-nicht-kein"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "stadion",
+            "noch-nie"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "In «Stadion» si sente «shta-dion». «noch nie» si pronuncia «noch-nì», con il «ch» come nella parola «Bach».",
+          "phrase": "Ich bin noch nie im Stadion gewesen.",
+          "meaning": "Non sono mai stato allo stadio.",
+          "id": "hast-du-schon-gefruehstueckt-p-stadion"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2465 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A2",
+  "id": "gute-freunde",
+  "title": "Amici, motivi, opinioni",
+  "lessons": [
+    {
+      "id": "ich-bin-traurig-weil",
+      "title": "Perché sei triste?",
+      "canDo": "So dire come mi sento e spiegare il perché.",
+      "topic": "personal",
+      "grammar": "Per chiedere il motivo si dice «Warum ...?» e si risponde con «weil» (perché). Dopo «weil» il verbo coniugato va in FONDO alla frase: «..., weil ich müde bin». Davanti a «weil» c'è sempre una virgola. Attenzione: in italiano «perché» non cambia l'ordine delle parole, in tedesco sì. Con «denn» invece l'ordine resta normale (verbo al secondo posto): «..., denn ich bin müde».",
+      "grammarTag": "subordinate-weil",
+      "intro": {
+        "text": "Una frase con «weil» è una frase subordinata: la virgola la separa dalla principale, e il verbo va alla fine. La principale resta com'è.",
+        "examples": [
+          {
+            "text": "Warum bist du traurig?",
+            "translation": "Perché sei triste?"
+          },
+          {
+            "text": "Ich bin traurig, weil ich Mia vermisse.",
+            "translation": "Sono triste perché mi manca Mia."
+          },
+          {
+            "text": "Ich bin müde, denn ich schlafe schlecht.",
+            "translation": "Sono stanco, perché dormo male."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "warum",
+          "term": "warum",
+          "meaning": "perché (domanda)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Warum lernst du Deutsch?",
+              "translation": "Perché studi tedesco?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "weil",
+          "term": "weil",
+          "meaning": "perché (risposta)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich lerne Deutsch, weil ich gern reise.",
+              "translation": "Studio tedesco perché mi piace viaggiare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "freundschaft",
+          "term": "Freundschaft",
+          "meaning": "amicizia",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Freundschaften",
+          "examples": [
+            {
+              "text": "Freundschaft ist wichtig.",
+              "translation": "L'amicizia è importante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "grund",
+          "term": "Grund",
+          "meaning": "motivo, ragione",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Gründe",
+          "examples": [
+            {
+              "text": "Das ist kein Grund.",
+              "translation": "Non è un motivo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "traurig",
+          "term": "traurig",
+          "meaning": "triste",
+          "level": "A2",
+          "comparative": "trauriger",
+          "superlative": "am traurigsten",
+          "examples": [
+            {
+              "text": "Mia ist heute traurig.",
+              "translation": "Oggi Mia è triste."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gluecklich",
+          "term": "glücklich",
+          "meaning": "felice",
+          "level": "A2",
+          "comparative": "glücklicher",
+          "superlative": "am glücklichsten",
+          "examples": [
+            {
+              "text": "Wir sind sehr glücklich.",
+              "translation": "Siamo molto felici."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "boese",
+          "term": "böse",
+          "meaning": "arrabbiato; cattivo",
+          "level": "A2",
+          "comparative": "böser",
+          "superlative": "am bösesten",
+          "examples": [
+            {
+              "text": "Lena ist heute böse.",
+              "translation": "Oggi Lena è arrabbiata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "nervoes",
+          "term": "nervös",
+          "meaning": "nervoso, agitato",
+          "level": "A2",
+          "comparative": "nervöser",
+          "superlative": "am nervösesten",
+          "examples": [
+            {
+              "text": "Ich bin vor dem Konzert nervös.",
+              "translation": "Prima del concerto sono agitato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "zufrieden",
+          "term": "zufrieden",
+          "meaning": "contento, soddisfatto",
+          "level": "A2",
+          "comparative": "zufriedener",
+          "superlative": "am zufriedensten",
+          "examples": [
+            {
+              "text": "Bist du mit dem Essen zufrieden?",
+              "translation": "Sei contento del cibo?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "streiten",
+          "term": "streiten",
+          "meaning": "litigare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gestritten",
+          "preterite": "stritt",
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          },
+          "examples": [
+            {
+              "text": "Wir streiten oft.",
+              "translation": "Litighiamo spesso."
+            },
+            {
+              "text": "Ich streite nicht gern mit Lena.",
+              "translation": "Non mi piace litigare con Lena."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vermissen",
+          "term": "vermissen",
+          "meaning": "sentire la mancanza di",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vermisst",
+          "preterite": "vermisste",
+          "governs": {
+            "case": "accusative"
+          },
+          "examples": [
+            {
+              "text": "Ich vermisse dich.",
+              "translation": "Mi manchi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kontakt",
+          "term": "Kontakt",
+          "meaning": "contatto",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Kontakte",
+          "examples": [
+            {
+              "text": "Ich habe keinen Kontakt mehr.",
+              "translation": "Non ho più contatti."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "traurig",
+            "vermissen"
+          ],
+          "explanation": "Dopo «weil» il verbo coniugato va in fondo: «weil ich dich vermisse». Prima di «weil» c'è la virgola.",
+          "prompt": "Sono triste perché mi manchi.",
+          "options": [
+            "Ich bin traurig, weil ich vermisse dich.",
+            "Ich bin traurig, weil ich dich vermisse.",
+            "Ich bin traurig, weil vermisse ich dich.",
+            "Ich bin traurig, weil ich dich vermissen."
+          ],
+          "answer": 1,
+          "id": "ich-bin-traurig-weil-c-weil",
+          "grammarTag": "subordinate-weil",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "warum",
+            "nervoes"
+          ],
+          "explanation": "«Warum» è la parola per chiedere il perché. È una domanda con parola interrogativa: il verbo viene subito dopo.",
+          "prompt": "Perché sei nervosa?",
+          "options": [
+            "Weil bist du nervös?",
+            "Wer bist du nervös?",
+            "Warum bist du nervös?",
+            "Warum du bist nervös?"
+          ],
+          "answer": 2,
+          "id": "ich-bin-traurig-weil-c-warum",
+          "grammarTag": "w-questions",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "krank"
+          ],
+          "explanation": "Dopo «denn» il verbo resta al secondo posto: «ich bin krank». Con «weil» servirebbe «ich krank bin».",
+          "prompt": "Ich bleibe zu Hause, ___ ich bin krank.",
+          "options": [
+            "denn",
+            "weil",
+            "warum",
+            "wer"
+          ],
+          "answer": 0,
+          "id": "ich-bin-traurig-weil-c-denn",
+          "grammarTag": "coordinating-conjunctions",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "weil",
+            "gluecklich"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo «weil» il verbo coniugato va in fondo: «weil sie Geburtstag hat».",
+          "prompt": "Mia ist glücklich, ___ sie Geburtstag hat. (perché)",
+          "answers": [
+            "weil"
+          ],
+          "full": "Mia ist glücklich, weil sie Geburtstag hat.",
+          "id": "ich-bin-traurig-weil-f-weil",
+          "grammarTag": "subordinate-weil"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "nervoes"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«haben» a fine frase resta «hat» (er/sie/es). Dopo «weil» il verbo va in fondo.",
+          "prompt": "Er ist nervös, weil er Angst ___. (haben)",
+          "answers": [
+            "hat"
+          ],
+          "full": "Er ist nervös, weil er Angst hat.",
+          "id": "ich-bin-traurig-weil-f-hat",
+          "grammarTag": "haben-present"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "grund"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Grund» è il motivo. «Gründe» è il plurale, con la dieresi.",
+          "prompt": "Das ist der ___: Ich habe Angst. (motivo)",
+          "answers": [
+            "Grund"
+          ],
+          "full": "Das ist der Grund: Ich habe Angst.",
+          "id": "ich-bin-traurig-weil-f-grund"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kontakt",
+            "streiten"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo la parola c'è «wir streiten»: il verbo è al secondo posto, quindi serve «denn», non «weil».",
+          "prompt": "Ich habe keinen Kontakt mehr zu Mia, ___ wir streiten oft. (perché)",
+          "answers": [
+            "denn"
+          ],
+          "full": "Ich habe keinen Kontakt mehr zu Mia, denn wir streiten oft.",
+          "id": "ich-bin-traurig-weil-f-kontakt",
+          "grammarTag": "coordinating-conjunctions"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "streiten"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «weil» il verbo va in fondo: «weil wir müde sind». La virgola è obbligatoria.",
+          "prompt": "Litighiamo spesso, perché siamo stanchi.",
+          "answers": [
+            "Wir streiten oft, weil wir müde sind.",
+            "Weil wir müde sind, streiten wir oft."
+          ],
+          "full": "Wir streiten oft, weil wir müde sind.",
+          "id": "ich-bin-traurig-weil-t-streiten",
+          "grammarTag": "subordinate-weil"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "warum",
+            "zufrieden"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Si chiede con «Warum» e il verbo subito dopo. «nicht» sta prima dell'aggettivo.",
+          "prompt": "Perché non sei contento?",
+          "answers": [
+            "Warum bist du nicht zufrieden?"
+          ],
+          "full": "Warum bist du nicht zufrieden?",
+          "id": "ich-bin-traurig-weil-t-zufrieden",
+          "grammarTag": "w-questions"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "boese",
+            "weil"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "In «weil Lena nicht kommt» il verbo «kommt» sta in fondo. Se la subordinata va per prima, la principale comincia dal verbo: «Weil Lena nicht kommt, ist Mia böse».",
+          "prompt": "Mia è arrabbiata perché Lena non viene.",
+          "words": [
+            "weil",
+            "Mia",
+            "böse",
+            "Lena",
+            "nicht",
+            "ist",
+            "kommt"
+          ],
+          "answer": [
+            "Mia",
+            "ist",
+            "böse",
+            "weil",
+            "Lena",
+            "nicht",
+            "kommt"
+          ],
+          "orders": [
+            [
+              "Weil",
+              "Lena",
+              "nicht",
+              "kommt",
+              "ist",
+              "Mia",
+              "böse"
+            ]
+          ],
+          "id": "ich-bin-traurig-weil-r-boese",
+          "grammarTag": "subordinate-weil"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "zufrieden",
+            "haben"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo «weil» il verbo «hat» va in fondo.",
+          "prompt": "Mia è contenta perché ha tempo.",
+          "words": [
+            "Zeit",
+            "weil",
+            "Mia",
+            "zufrieden",
+            "hat",
+            "ist",
+            "sie"
+          ],
+          "answer": [
+            "Mia",
+            "ist",
+            "zufrieden",
+            "weil",
+            "sie",
+            "Zeit",
+            "hat"
+          ],
+          "orders": [
+            [
+              "Weil",
+              "sie",
+              "Zeit",
+              "hat",
+              "ist",
+              "Mia",
+              "zufrieden"
+            ]
+          ],
+          "id": "ich-bin-traurig-weil-r-zufrieden",
+          "grammarTag": "haben-present"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "gluecklich",
+            "weil"
+          ],
+          "explanation": "«glücklich» = felice, «weil» = perché. «hier bist» in fondo: il verbo «bist» chiude la frase.",
+          "spoken": "Ich bin glücklich, weil du hier bist.",
+          "options": [
+            "Sono felice perché sei stato qui.",
+            "Sono triste perché sei qui.",
+            "Sono felice perché sei qui.",
+            "Sono felice perché non sei qui."
+          ],
+          "answer": 2,
+          "id": "ich-bin-traurig-weil-h-glueck",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "freundschaft"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Le parole in -schaft sono sempre femminili: «die Freundschaft». Il plurale è «die Freundschaften».",
+          "noun": "Freundschaft",
+          "answer": "feminine",
+          "id": "ich-bin-traurig-weil-g-freundschaft"
+        }
+      ]
+    },
+    {
+      "id": "ich-glaube-dass",
+      "title": "Credo che...",
+      "canDo": "So dire che cosa penso e se sono d'accordo.",
+      "topic": "personal",
+      "grammar": "Per riferire un'opinione si usa «Ich glaube, dass ...», «Ich denke, dass ...», «Ich meine, dass ...». Dopo «dass» (che) il verbo coniugato va in fondo, e davanti a «dass» c'è sempre la virgola. Dopo «dass» il verbo è all'indicativo: non esiste il congiuntivo come in italiano («penso che sia» → «ich denke, dass es ist»). Attenzione alla scrittura: «dass» (congiunzione) ha la doppia s, «das» (articolo, pronome) una sola.",
+      "grammarTag": "subordinate-dass",
+      "intro": {
+        "text": "«dass» funziona come «weil»: è una congiunzione che manda il verbo in fondo. Si usa dopo verbi di pensiero e di parola, e dopo «Ich hoffe» e «Ich bin sicher».",
+        "examples": [
+          {
+            "text": "Ich glaube, dass das wahr ist.",
+            "translation": "Credo che sia vero."
+          },
+          {
+            "text": "Ich denke, dass Mia recht hat.",
+            "translation": "Penso che Mia abbia ragione."
+          },
+          {
+            "text": "Wir hoffen, dass alles klar ist.",
+            "translation": "Speriamo che tutto sia chiaro."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "dass",
+          "term": "dass",
+          "meaning": "che (congiunzione)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich glaube, dass du recht hast.",
+              "translation": "Credo che tu abbia ragione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "glauben",
+          "term": "glauben",
+          "meaning": "credere; pensare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geglaubt",
+          "preterite": "glaubte",
+          "examples": [
+            {
+              "text": "Glaubst du das?",
+              "translation": "Ci credi?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "denken",
+          "term": "denken",
+          "meaning": "pensare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gedacht",
+          "preterite": "dachte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "an"
+          },
+          "examples": [
+            {
+              "text": "Ich denke oft an dich.",
+              "translation": "Penso spesso a te."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "meinen",
+          "term": "meinen",
+          "meaning": "pensare, essere dell'opinione; intendere",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gemeint",
+          "preterite": "meinte",
+          "examples": [
+            {
+              "text": "Was meinst du?",
+              "translation": "Che cosa ne pensi? Che cosa intendi?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "hoffen",
+          "term": "hoffen",
+          "meaning": "sperare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gehofft",
+          "preterite": "hoffte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Wir hoffen auf einen guten Tag.",
+              "translation": "Speriamo in una buona giornata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "stimmen",
+          "term": "stimmen",
+          "meaning": "essere giusto, essere vero",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gestimmt",
+          "preterite": "stimmte",
+          "examples": [
+            {
+              "text": "Das stimmt nicht.",
+              "translation": "Non è vero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "meinung",
+          "term": "Meinung",
+          "meaning": "opinione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Meinungen",
+          "examples": [
+            {
+              "text": "Das ist meine Meinung.",
+              "translation": "Questa è la mia opinione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "wahr",
+          "term": "wahr",
+          "meaning": "vero",
+          "level": "A2",
+          "comparative": "wahrer",
+          "superlative": "am wahrsten",
+          "examples": [
+            {
+              "text": "Das ist wahr.",
+              "translation": "È vero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "klar",
+          "term": "klar",
+          "meaning": "chiaro",
+          "level": "A2",
+          "comparative": "klarer",
+          "superlative": "am klarsten",
+          "examples": [
+            {
+              "text": "Ist das klar?",
+              "translation": "È chiaro?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "egal",
+          "term": "egal",
+          "meaning": "indifferente",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das ist mir egal.",
+              "translation": "Per me è uguale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "sicher",
+          "term": "sicher",
+          "meaning": "sicuro",
+          "level": "A2",
+          "comparative": "sicherer",
+          "superlative": "am sichersten",
+          "examples": [
+            {
+              "text": "Bist du sicher?",
+              "translation": "Sei sicuro?"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "recht-haben",
+          "term": "recht haben",
+          "meaning": "avere ragione",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Du hast recht.",
+              "translation": "Hai ragione."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "glauben",
+            "wahr",
+            "dass"
+          ],
+          "explanation": "Dopo «dass» il verbo coniugato va in fondo: «dass das wahr ist». Non ci vuole il congiuntivo.",
+          "prompt": "Credo che sia vero.",
+          "options": [
+            "Ich glaube, dass das ist wahr.",
+            "Ich glaube, dass das wahr ist.",
+            "Ich glaube, dass wahr ist das.",
+            "Ich glaube, dass ist das wahr."
+          ],
+          "answer": 1,
+          "id": "ich-glaube-dass-c-dass",
+          "grammarTag": "subordinate-dass",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "recht-haben"
+          ],
+          "explanation": "«avere ragione» si dice «recht haben», con «haben», mai con «sein». Dopo «kann» l'infinito «haben» va in fondo.",
+          "prompt": "Mia può avere ragione.",
+          "options": [
+            "Mia kann recht sein.",
+            "Mia kann rechts haben.",
+            "Mia kann recht haben.",
+            "Mia kann haben recht."
+          ],
+          "answer": 2,
+          "id": "ich-glaube-dass-c-recht",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "egal"
+          ],
+          "explanation": "«egal» si usa con «sein» e col dativo: «Das ist mir egal». Il soggetto è «das», quindi «ist».",
+          "prompt": "Per me è indifferente.",
+          "options": [
+            "Das ist mir egal.",
+            "Das ist ich egal.",
+            "Das ist mich egal.",
+            "Das bin mir egal."
+          ],
+          "answer": 0,
+          "id": "ich-glaube-dass-c-egal",
+          "grammarTag": "adjective-after-sein",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "bleiben"
+          ],
+          "explanation": "Per rispondere a «Warum?» si comincia con «Weil». Il verbo «bin» va in fondo.",
+          "prompt": "Warum bist du zu Hause geblieben? ___ ich krank bin.",
+          "options": [
+            "Und",
+            "Aber",
+            "Weil",
+            "Oder"
+          ],
+          "answer": 2,
+          "id": "ich-glaube-dass-c-weil",
+          "grammarTag": "subordinate-weil",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "hoffen",
+            "dass"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«dass» con due s è la congiunzione. Dopo «dass» il verbo «kommst» va in fondo.",
+          "prompt": "Ich hoffe, ___ du kommst. (che)",
+          "answers": [
+            "dass"
+          ],
+          "full": "Ich hoffe, dass du kommst.",
+          "id": "ich-glaube-dass-f-dass",
+          "grammarTag": "subordinate-dass"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "sicher"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«sicher» dopo «sein» non prende nessuna desinenza.",
+          "prompt": "Bist du ___? (sicuro)",
+          "answers": [
+            "sicher"
+          ],
+          "full": "Bist du sicher?",
+          "id": "ich-glaube-dass-f-sicher",
+          "grammarTag": "adjective-after-sein"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "sollen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«sollen» è irregolare: ich soll, du sollst, er/sie soll. Il secondo verbo va in fondo all'infinito.",
+          "prompt": "Mia ___ mehr schlafen. (sollen)",
+          "answers": [
+            "soll"
+          ],
+          "full": "Mia soll mehr schlafen.",
+          "id": "ich-glaube-dass-f-soll",
+          "grammarTag": "modal-sollen"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "meinen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Ich meine, dass ...» è «secondo me». Dopo «dass» il verbo «ist» va in fondo, con la virgola davanti.",
+          "prompt": "Secondo me il film è interessante.",
+          "answers": [
+            "Ich meine, dass der Film interessant ist.",
+            "Ich glaube, dass der Film interessant ist.",
+            "Ich denke, dass der Film interessant ist.",
+            "Ich finde, dass der Film interessant ist."
+          ],
+          "full": "Ich meine, dass der Film interessant ist.",
+          "id": "ich-glaube-dass-t-meinen",
+          "grammarTag": "subordinate-dass"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "sollen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«sollen» in questo senso è un consiglio o un'indicazione: «du sollst». L'infinito «schlafen» sta in fondo.",
+          "prompt": "Devi dormire di più.",
+          "answers": [
+            "Du sollst mehr schlafen."
+          ],
+          "full": "Du sollst mehr schlafen.",
+          "id": "ich-glaube-dass-t-sollen",
+          "grammarTag": "modal-sollen"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "bleiben"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«geblieben» chiude la frase principale. Dopo «weil» il verbo «bin» va in fondo.",
+          "prompt": "Sono rimasto a casa perché sono stanco.",
+          "words": [
+            "zu",
+            "Hause",
+            "Ich",
+            "weil",
+            "müde",
+            "geblieben",
+            "bin",
+            "bin",
+            "ich"
+          ],
+          "answer": [
+            "Ich",
+            "bin",
+            "zu",
+            "Hause",
+            "geblieben",
+            "weil",
+            "ich",
+            "müde",
+            "bin"
+          ],
+          "orders": [
+            [
+              "Weil",
+              "ich",
+              "müde",
+              "bin",
+              "bin",
+              "ich",
+              "zu",
+              "Hause",
+              "geblieben"
+            ]
+          ],
+          "id": "ich-glaube-dass-r-weil",
+          "grammarTag": "subordinate-weil"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "glauben"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo «dass» il verbo «hat» va in fondo. «recht haben» resta insieme: «Mia hat recht».",
+          "prompt": "Credo che Mia abbia ragione.",
+          "words": [
+            "Ich",
+            "Mia",
+            "dass",
+            "glaube",
+            "recht",
+            "hat"
+          ],
+          "answer": [
+            "Ich",
+            "glaube",
+            "dass",
+            "Mia",
+            "recht",
+            "hat"
+          ],
+          "id": "ich-glaube-dass-r-dass",
+          "grammarTag": "subordinate-dass"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "denken",
+            "stimmen"
+          ],
+          "explanation": "«denken» = pensare, «stimmen» = essere giusto. «dass das stimmt»: il verbo «stimmt» chiude la frase.",
+          "spoken": "Ich denke, dass das stimmt.",
+          "options": [
+            "Penso che sia giusto.",
+            "Penso che sia sbagliato.",
+            "Spero che sia giusto.",
+            "Credo di avere ragione."
+          ],
+          "answer": 0,
+          "id": "ich-glaube-dass-h-denken",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "meinung",
+            "klar"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Meinung» si scrive con «ei» e «ng» finale. È femminile: «die Meinung».",
+          "spoken": "Meine Meinung ist klar.",
+          "answers": [
+            "Meine Meinung ist klar."
+          ],
+          "id": "ich-glaube-dass-d-klar"
+        }
+      ]
+    },
+    {
+      "id": "weil-ich-arbeiten-muss",
+      "title": "Perché devo lavorare",
+      "canDo": "So disdire un incontro e dare una spiegazione precisa.",
+      "topic": "personal",
+      "grammar": "In una frase con «weil» tutti i verbi vanno in fondo. Se c'è un verbo modale, l'infinito viene prima e il modale coniugato chiude la frase: «..., weil ich arbeiten muss». Con il Perfekt l'ausiliare coniugato chiude la frase: «..., weil ich lange gearbeitet habe». Un verbo separabile si riunisce: «..., weil ich früh aufstehe», ma con il modale resta all'infinito: «..., weil ich früh aufstehen muss». In italiano «perché devo lavorare» non cambia posto al verbo.",
+      "grammarTag": "subordinate-verb-cluster",
+      "intro": {
+        "text": "Regola unica: nella frase con «weil» il verbo coniugato è l'ULTIMO. Prima di lui stanno infinito o participio. Il resto della frase non cambia.",
+        "examples": [
+          {
+            "text": "Ich kann nicht kommen, weil ich arbeiten muss.",
+            "translation": "Non posso venire perché devo lavorare."
+          },
+          {
+            "text": "Ich sage ab, weil ich keine Zeit habe.",
+            "translation": "Disdico perché non ho tempo."
+          },
+          {
+            "text": "Ich bin müde, weil ich lange gearbeitet habe.",
+            "translation": "Sono stanco perché ho lavorato a lungo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verabredung",
+          "term": "Verabredung",
+          "meaning": "appuntamento (fra amici)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Verabredungen",
+          "examples": [
+            {
+              "text": "Ich habe heute eine Verabredung.",
+              "translation": "Oggi ho un appuntamento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vorbeikommen",
+          "term": "vorbeikommen",
+          "meaning": "passare (da qualcuno)",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "vorbeigekommen",
+          "preterite": "kam vorbei",
+          "examples": [
+            {
+              "text": "Kommst du morgen vorbei?",
+              "translation": "Passi domani?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ausfallen",
+          "term": "ausfallen",
+          "meaning": "essere annullato",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "ausgefallen",
+          "preterite": "fiel aus",
+          "present": {
+            "du": "fällst aus",
+            "er": "fällt aus"
+          },
+          "examples": [
+            {
+              "text": "Das Konzert fällt heute aus.",
+              "translation": "Oggi il concerto è annullato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "anbieten",
+          "term": "anbieten",
+          "meaning": "offrire, proporre",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angeboten",
+          "preterite": "bot an",
+          "examples": [
+            {
+              "text": "Er bietet uns Kaffee an.",
+              "translation": "Ci offre del caffè."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "bescheid-sagen",
+          "term": "Bescheid sagen",
+          "meaning": "far sapere, avvisare",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Kannst du bitte Bescheid sagen?",
+              "translation": "Puoi avvisare, per favore?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ueberraschung",
+          "term": "Überraschung",
+          "meaning": "sorpresa",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Überraschungen",
+          "examples": [
+            {
+              "text": "Das ist eine Überraschung!",
+              "translation": "È una sorpresa!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gast",
+          "term": "Gast",
+          "meaning": "ospite",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Gäste",
+          "examples": [
+            {
+              "text": "Der Gast kommt um acht Uhr.",
+              "translation": "L'ospite arriva alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "besuch",
+          "term": "Besuch",
+          "meaning": "visita; visitatore",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Besuche",
+          "examples": [
+            {
+              "text": "Wir haben morgen Besuch.",
+              "translation": "Domani abbiamo visite."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "beschaeftigt",
+          "term": "beschäftigt",
+          "meaning": "occupato",
+          "level": "A2",
+          "comparative": "beschäftigter",
+          "superlative": "am beschäftigtsten",
+          "examples": [
+            {
+              "text": "Ich bin heute sehr beschäftigt.",
+              "translation": "Oggi sono molto occupato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "plan",
+          "term": "Plan",
+          "meaning": "piano, programma",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Pläne",
+          "examples": [
+            {
+              "text": "Ich habe einen Plan.",
+              "translation": "Ho un piano."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "muessen"
+          ],
+          "explanation": "Con un modale dopo «weil» l'infinito «arbeiten» viene prima, e «muss» chiude la frase. L'ultima non dice «devo» ma «posso».",
+          "prompt": "Non posso venire perché devo lavorare.",
+          "options": [
+            "Ich kann nicht kommen, weil ich muss arbeiten.",
+            "Ich kann nicht kommen, weil ich arbeiten muss.",
+            "Ich kann nicht kommen, weil ich arbeite muss.",
+            "Ich kann nicht kommen, weil ich arbeiten kann."
+          ],
+          "answer": 1,
+          "id": "weil-ich-arbeiten-muss-c-muss",
+          "grammarTag": "modal-muessen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "absagen"
+          ],
+          "explanation": "Dopo «weil» l'ausiliare coniugato «habe» sta all'ultimo posto, dopo il participio «gearbeitet». «arbeiten» vuole «haben», non «sein».",
+          "prompt": "Ho disdetto perché ho lavorato a lungo.",
+          "options": [
+            "Ich habe abgesagt, weil ich habe lange gearbeitet.",
+            "Ich habe abgesagt, weil ich lange habe gearbeitet.",
+            "Ich habe abgesagt, weil ich lange gearbeitet habe.",
+            "Ich habe abgesagt, weil ich lange gearbeitet bin."
+          ],
+          "answer": 2,
+          "id": "weil-ich-arbeiten-muss-c-abgesagt",
+          "grammarTag": "perfect-separable",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ausfallen"
+          ],
+          "explanation": "«ausfallen» è un cambio di stato (da «c'è» a «non c'è»): «sein». Il participio è «aus-ge-fallen».",
+          "prompt": "Il concerto è stato annullato.",
+          "options": [
+            "Das Konzert ist ausgefallen.",
+            "Das Konzert hat ausgefallen.",
+            "Das Konzert ist geausgefallen.",
+            "Das Konzert ist ausfallen."
+          ],
+          "answer": 0,
+          "id": "weil-ich-arbeiten-muss-c-ausfallen",
+          "grammarTag": "perfect-sein",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "vorbeikommen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«vorbeikommen» è separabile e indica un movimento: «vorbei-ge-kommen» con «sein».",
+          "prompt": "Lena ist gestern ___. (vorbeikommen)",
+          "answers": [
+            "vorbeigekommen"
+          ],
+          "full": "Lena ist gestern vorbeigekommen.",
+          "id": "weil-ich-arbeiten-muss-f-vorbei",
+          "grammarTag": "perfect-separable"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "bescheid-sagen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Bescheid sagen» si usa quando si avvisa qualcuno. Dopo «muss» l'infinito «sagen» va in fondo.",
+          "prompt": "Ich muss noch Bescheid ___. (dire)",
+          "answers": [
+            "sagen"
+          ],
+          "full": "Ich muss noch Bescheid sagen.",
+          "id": "weil-ich-arbeiten-muss-f-bescheid",
+          "grammarTag": "modal-muessen"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verabredung"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Verabredung» è un appuntamento fra amici. Non si usa per il medico: per quello si dice «Termin».",
+          "prompt": "Ich habe heute eine ___ mit Lena. (appuntamento)",
+          "answers": [
+            "Verabredung"
+          ],
+          "full": "Ich habe heute eine Verabredung mit Lena.",
+          "id": "weil-ich-arbeiten-muss-f-verabredung"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "anbieten"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«anbieten» è separabile: «biete» al secondo posto, «an» in fondo. «dir» è il dativo.",
+          "prompt": "Ti offro un caffè.",
+          "answers": [
+            "Ich biete dir einen Kaffee an."
+          ],
+          "full": "Ich biete dir einen Kaffee an.",
+          "id": "weil-ich-arbeiten-muss-t-anbieten",
+          "grammarTag": "separable-verbs"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ueberraschung"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Überraschung» è femminile. Con «für» si dice per chi.",
+          "prompt": "Ho una sorpresa per Mia.",
+          "answers": [
+            "Ich habe eine Überraschung für Mia.",
+            "Für Mia habe ich eine Überraschung."
+          ],
+          "full": "Ich habe eine Überraschung für Mia.",
+          "id": "weil-ich-arbeiten-muss-t-ueberraschung"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "beschaeftigt"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo «weil» il verbo va in fondo: «weil ich beschäftigt bin». La virgola è obbligatoria.",
+          "prompt": "Resto a casa perché sono occupato.",
+          "answers": [
+            "Ich bleibe zu Hause, weil ich beschäftigt bin.",
+            "Weil ich beschäftigt bin, bleibe ich zu Hause."
+          ],
+          "full": "Ich bleibe zu Hause, weil ich beschäftigt bin.",
+          "id": "weil-ich-arbeiten-muss-t-beschaeftigt",
+          "grammarTag": "subordinate-weil"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ausfallen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«fällt» sta al secondo posto, il prefisso «aus» va in fondo. Così si dice quando succede ora.",
+          "prompt": "Il concerto viene annullato.",
+          "words": [
+            "Konzert",
+            "Das",
+            "fällt",
+            "aus"
+          ],
+          "answer": [
+            "Das",
+            "Konzert",
+            "fällt",
+            "aus"
+          ],
+          "id": "weil-ich-arbeiten-muss-r-faellt-aus",
+          "grammarTag": "separable-verbs"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "besuch",
+            "absagen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «weil» il verbo «habe» va in fondo. Nella principale «ab» sta in fondo alla sua parte.",
+          "prompt": "Disdico perché ho visite.",
+          "words": [
+            "ab",
+            "sage",
+            "Ich",
+            "weil",
+            "habe",
+            "Besuch",
+            "ich"
+          ],
+          "answer": [
+            "Ich",
+            "sage",
+            "ab",
+            "weil",
+            "ich",
+            "Besuch",
+            "habe"
+          ],
+          "orders": [
+            [
+              "Weil",
+              "ich",
+              "Besuch",
+              "habe",
+              "sage",
+              "ich",
+              "ab"
+            ]
+          ],
+          "id": "weil-ich-arbeiten-muss-r-besuch",
+          "grammarTag": "subordinate-weil"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "gast"
+          ],
+          "explanation": "«Gäste» è il plurale di «Gast», ospite. «haben wir Gäste» = abbiamo ospiti.",
+          "spoken": "Heute Abend haben wir Gäste.",
+          "options": [
+            "Stasera siamo ospiti.",
+            "Stasera abbiamo un appuntamento.",
+            "Stasera abbiamo ospiti.",
+            "Domani abbiamo ospiti."
+          ],
+          "answer": 2,
+          "id": "weil-ich-arbeiten-muss-h-gast",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "plan"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Plan» è maschile: «einen Plan» all'accusativo. «schon» = già.",
+          "spoken": "Hast du am Samstag schon einen Plan?",
+          "answers": [
+            "Hast du am Samstag schon einen Plan"
+          ],
+          "id": "weil-ich-arbeiten-muss-d-plan"
+        }
+      ]
+    },
+    {
+      "id": "wenn-es-regnet",
+      "title": "Se piove...",
+      "canDo": "So dire che cosa faccio con il sole o con la pioggia.",
+      "topic": "personal",
+      "grammar": "«wenn» vuol dire «se» o «quando» (ogni volta che). È una congiunzione subordinante, come «weil» e «dass»: il verbo coniugato va in fondo e davanti c'è la virgola. In italiano «se piove» e «quando piove» hanno due parole diverse; in tedesco si usa «wenn» per entrambi. Il soggetto «es» è obbligatorio con i verbi del tempo: «es regnet, es schneit».",
+      "grammarTag": "subordinate-wenn",
+      "intro": {
+        "text": "La principale resta com'è e la frase con «wenn» la segue: «Ich bleibe zu Hause, wenn es regnet». Dopo «wenn» l'ordine è soggetto, resto, verbo: «wenn es regnet».",
+        "examples": [
+          {
+            "text": "Ich bleibe zu Hause, wenn es regnet.",
+            "translation": "Resto a casa se piove."
+          },
+          {
+            "text": "Wir machen einen Spaziergang, wenn die Sonne scheint.",
+            "translation": "Facciamo una passeggiata quando c'è il sole."
+          },
+          {
+            "text": "Ich brauche einen Regenschirm, wenn es regnet.",
+            "translation": "Mi serve un ombrello quando piove."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "wenn",
+          "term": "wenn",
+          "meaning": "se; quando (ogni volta che)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich bleibe zu Hause, wenn es regnet.",
+              "translation": "Resto a casa quando piove."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "regen",
+          "term": "Regen",
+          "meaning": "pioggia",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Regen ist kalt.",
+              "translation": "La pioggia è fredda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schnee",
+          "term": "Schnee",
+          "meaning": "neve",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Schnee ist weiß.",
+              "translation": "La neve è bianca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wind",
+          "term": "Wind",
+          "meaning": "vento",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Winde",
+          "examples": [
+            {
+              "text": "Der Wind ist heute kalt.",
+              "translation": "Oggi il vento è freddo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sonne",
+          "term": "Sonne",
+          "meaning": "sole",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Sonnen",
+          "examples": [
+            {
+              "text": "Die Sonne ist heiß.",
+              "translation": "Il sole è caldo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gewitter",
+          "term": "Gewitter",
+          "meaning": "temporale",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Gewitter",
+          "examples": [
+            {
+              "text": "Ein Gewitter kommt.",
+              "translation": "Arriva un temporale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wolke",
+          "term": "Wolke",
+          "meaning": "nuvola",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Wolken",
+          "examples": [
+            {
+              "text": "Die Wolke ist grau.",
+              "translation": "La nuvola è grigia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "regenschirm",
+          "term": "Regenschirm",
+          "meaning": "ombrello",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Regenschirme",
+          "examples": [
+            {
+              "text": "Mein Regenschirm ist kaputt.",
+              "translation": "Il mio ombrello è rotto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "scheinen",
+          "term": "scheinen",
+          "meaning": "splendere; sembrare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschienen",
+          "preterite": "schien",
+          "examples": [
+            {
+              "text": "Die Sonne scheint.",
+              "translation": "Il sole splende."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "drinnen",
+          "term": "drinnen",
+          "meaning": "dentro, in casa",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Wir essen drinnen.",
+              "translation": "Mangiamo dentro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "draussen",
+          "term": "draußen",
+          "meaning": "fuori, all'aperto",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Die Kinder spielen draußen.",
+              "translation": "I bambini giocano fuori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "spaziergang",
+          "term": "Spaziergang",
+          "meaning": "passeggiata",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Spaziergänge",
+          "examples": [
+            {
+              "text": "Wir machen einen Spaziergang.",
+              "translation": "Facciamo una passeggiata."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "wenn"
+          ],
+          "explanation": "Dopo «wenn» il verbo va in fondo: «wenn es regnet». L'ultima frase dice il contrario: «se non piove».",
+          "prompt": "Resto a casa se piove.",
+          "options": [
+            "Ich bleibe zu Hause, wenn regnet es.",
+            "Ich bleibe zu Hause, wenn es regnet.",
+            "Ich bleibe zu Hause, wenn es regnen.",
+            "Ich bleibe zu Hause, wenn es nicht regnet."
+          ],
+          "answer": 1,
+          "id": "wenn-es-regnet-c-wenn",
+          "grammarTag": "impersonal-es",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "spaziergang",
+            "sonne",
+            "scheinen"
+          ],
+          "explanation": "«scheinen» a fine frase si coniuga: «die Sonne scheint». «wenn» manda il verbo in fondo.",
+          "prompt": "Faccio una passeggiata quando il sole splende.",
+          "options": [
+            "Ich mache einen Spaziergang, wenn die Sonne scheinen.",
+            "Ich mache einen Spaziergang, wenn scheint die Sonne.",
+            "Ich mache einen Spaziergang, wenn die Sonne scheint.",
+            "Ich mache einen Spaziergang, wenn die Sonne ist scheint."
+          ],
+          "answer": 2,
+          "id": "wenn-es-regnet-c-sonne",
+          "grammarTag": "subordinate-wenn",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "regnen"
+          ],
+          "explanation": "Dopo «dass» il verbo «regnet» va in fondo. Il soggetto «es» non si può omettere.",
+          "prompt": "Credo che domani piova.",
+          "options": [
+            "Ich glaube, dass es morgen regnet.",
+            "Ich glaube, dass es morgen regnen.",
+            "Ich glaube, dass morgen es regnet.",
+            "Ich glaube, dass regnet es morgen."
+          ],
+          "answer": 0,
+          "id": "wenn-es-regnet-c-dass",
+          "grammarTag": "subordinate-dass",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "drinnen",
+            "wenn"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«drinnen» indica dove si sta (dentro), «draußen» è il contrario.",
+          "prompt": "Wir bleiben ___, wenn es kalt ist. (dentro)",
+          "answers": [
+            "drinnen"
+          ],
+          "full": "Wir bleiben drinnen, wenn es kalt ist.",
+          "id": "wenn-es-regnet-f-drinnen",
+          "grammarTag": "subordinate-wenn"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "regen",
+            "hoffen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Regen» è maschile. Dopo «dass» il verbo «kommt» va in fondo.",
+          "prompt": "Ich hoffe, dass der ___ nicht kommt. (pioggia)",
+          "answers": [
+            "Regen"
+          ],
+          "full": "Ich hoffe, dass der Regen nicht kommt.",
+          "id": "wenn-es-regnet-f-regen",
+          "grammarTag": "subordinate-dass"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "regenschirm"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il nome composto unisce due parole: Regen (pioggia) + Schirm (riparo) = Regenschirm. Il genere viene dall'ultima parola.",
+          "prompt": "Ich bin nass. Ich brauche einen ___. (ombrello)",
+          "answers": [
+            "Regenschirm"
+          ],
+          "full": "Ich bin nass. Ich brauche einen Regenschirm.",
+          "id": "wenn-es-regnet-f-schirm",
+          "grammarTag": "compound-nouns"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gewitter"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«es gibt» si usa per dire «c'è / ci sono». Il soggetto «es» resta sempre.",
+          "prompt": "C'è un temporale.",
+          "answers": [
+            "Es gibt ein Gewitter."
+          ],
+          "full": "Es gibt ein Gewitter.",
+          "id": "wenn-es-regnet-t-gewitter",
+          "grammarTag": "impersonal-es"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "wenn"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«wenn es schneit»: «es» è obbligatorio e il verbo va in fondo. In italiano si dice solo «nevica».",
+          "prompt": "Restiamo a casa se nevica.",
+          "answers": [
+            "Wir bleiben zu Hause, wenn es schneit.",
+            "Wenn es schneit, bleiben wir zu Hause."
+          ],
+          "full": "Wir bleiben zu Hause, wenn es schneit.",
+          "id": "wenn-es-regnet-t-schnee",
+          "grammarTag": "subordinate-wenn"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "wolke",
+            "wind",
+            "draussen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Draußen» al primo posto: il verbo «gibt» resta secondo e «es» lo segue.",
+          "prompt": "Fuori ci sono nuvole e vento.",
+          "words": [
+            "es",
+            "und",
+            "gibt",
+            "Wind",
+            "Wolken",
+            "Draußen"
+          ],
+          "answer": [
+            "Draußen",
+            "gibt",
+            "es",
+            "Wolken",
+            "und",
+            "Wind"
+          ],
+          "orders": [
+            [
+              "Es",
+              "gibt",
+              "draußen",
+              "Wolken",
+              "und",
+              "Wind"
+            ]
+          ],
+          "id": "wenn-es-regnet-r-wolke",
+          "grammarTag": "impersonal-es"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "regenschirm",
+            "wenn"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«wenn es regnet» è la frase secondaria: il verbo «regnet» va in fondo. Se la metti all'inizio, la principale comincia dal verbo.",
+          "prompt": "Mi serve un ombrello quando piove.",
+          "words": [
+            "es",
+            "brauche",
+            "Regenschirm",
+            "Ich",
+            "wenn",
+            "einen",
+            "regnet"
+          ],
+          "answer": [
+            "Ich",
+            "brauche",
+            "einen",
+            "Regenschirm",
+            "wenn",
+            "es",
+            "regnet"
+          ],
+          "orders": [
+            [
+              "Wenn",
+              "es",
+              "regnet",
+              "brauche",
+              "ich",
+              "einen",
+              "Regenschirm"
+            ]
+          ],
+          "id": "wenn-es-regnet-r-brauche",
+          "grammarTag": "subordinate-wenn"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "schnee"
+          ],
+          "explanation": "«Schnee» è la neve. «liegt» vuol dire «sta, è disteso»: la neve «liegt» sulla montagna.",
+          "spoken": "Im Winter liegt Schnee auf dem Berg.",
+          "options": [
+            "In estate c'è sole sulla montagna.",
+            "In inverno piove sulla montagna.",
+            "In inverno c'è la neve sulla montagna.",
+            "In inverno c'è vento al mare."
+          ],
+          "answer": 2,
+          "id": "wenn-es-regnet-h-schnee",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "regenschirm"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Un nome composto prende il genere dell'ULTIMA parola: «der Schirm», quindi «der Regenschirm».",
+          "noun": "Regenschirm",
+          "answer": "masculine",
+          "id": "wenn-es-regnet-g-regenschirm",
+          "grammarTag": "compound-nouns"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "wenn"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "«wenn» si pronuncia «venn», con la «w» come la «v» italiana. In «drinnen» la «nn» è doppia: la «i» è breve.",
+          "phrase": "Ich bleibe drinnen, wenn es regnet.",
+          "meaning": "Resto dentro quando piove.",
+          "id": "wenn-es-regnet-p-wenn"
+        }
+      ]
+    },
+    {
+      "id": "wenn-ich-zeit-habe",
+      "title": "Quando ho tempo libero",
+      "canDo": "So parlare dei miei hobby cominciando la frase con wenn.",
+      "topic": "personal",
+      "grammar": "La frase con «wenn» può stare anche all'inizio. Allora occupa da sola il primo posto, e la principale comincia subito col verbo: «Wenn ich Zeit habe, male ich gern». Il verbo viene prima del soggetto, come dopo «heute» o «am Samstag». In italiano si dice «se ho tempo, io dipingo» (soggetto prima del verbo), in tedesco «male ich». Tra le due frasi c'è la virgola.",
+      "grammarTag": "subordinate-first",
+      "intro": {
+        "text": "Rimani sempre sul principio: due verbi coniugati si toccano in mezzo alla frase: «..., habe, male ...». La virgola li separa: il primo chiude la subordinata, il secondo apre la principale.",
+        "examples": [
+          {
+            "text": "Wenn ich Zeit habe, male ich gern.",
+            "translation": "Se ho tempo, dipingo volentieri."
+          },
+          {
+            "text": "Ich male gern, wenn ich Zeit habe.",
+            "translation": "Dipingo volentieri se ho tempo."
+          },
+          {
+            "text": "Wenn es regnet, bleibe ich zu Hause.",
+            "translation": "Se piove, resto a casa."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hobby",
+          "term": "Hobby",
+          "meaning": "hobby, passatempo",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Hobbys",
+          "examples": [
+            {
+              "text": "Mein Hobby ist Musik.",
+              "translation": "Il mio hobby è la musica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "malen",
+          "term": "malen",
+          "meaning": "dipingere",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gemalt",
+          "preterite": "malte",
+          "examples": [
+            {
+              "text": "Ich male gern Bilder.",
+              "translation": "Mi piace dipingere quadri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zeichnen",
+          "term": "zeichnen",
+          "meaning": "disegnare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gezeichnet",
+          "preterite": "zeichnete",
+          "examples": [
+            {
+              "text": "Lena zeichnet gern.",
+              "translation": "A Lena piace disegnare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "basteln",
+          "term": "basteln",
+          "meaning": "fare lavoretti, fare bricolage",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gebastelt",
+          "preterite": "bastelte",
+          "examples": [
+            {
+              "text": "Wir basteln ein Geschenk.",
+              "translation": "Facciamo un regalo con le nostre mani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "sammeln",
+          "term": "sammeln",
+          "meaning": "collezionare, raccogliere",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gesammelt",
+          "preterite": "sammelte",
+          "examples": [
+            {
+              "text": "Er sammelt Bücher.",
+              "translation": "Colleziona libri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ueben",
+          "term": "üben",
+          "meaning": "esercitarsi, fare pratica",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geübt",
+          "preterite": "übte",
+          "examples": [
+            {
+              "text": "Ich übe am Abend.",
+              "translation": "Mi esercito la sera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "trainieren",
+          "term": "trainieren",
+          "meaning": "allenarsi, allenare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "trainiert",
+          "preterite": "trainierte",
+          "examples": [
+            {
+              "text": "Wir trainieren am Samstag.",
+              "translation": "Ci alleniamo il sabato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "instrument",
+          "term": "Instrument",
+          "meaning": "strumento musicale",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Instrumente",
+          "examples": [
+            {
+              "text": "Welches Instrument spielst du?",
+              "translation": "Che strumento suoni?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "chor",
+          "term": "Chor",
+          "meaning": "coro",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Chöre",
+          "examples": [
+            {
+              "text": "Sie singt in einem Chor.",
+              "translation": "Canta in un coro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mannschaft",
+          "term": "Mannschaft",
+          "meaning": "squadra",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Mannschaften",
+          "examples": [
+            {
+              "text": "Unsere Mannschaft spielt gut.",
+              "translation": "La nostra squadra gioca bene."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "training",
+          "term": "Training",
+          "meaning": "allenamento",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Trainings",
+          "examples": [
+            {
+              "text": "Das Training beginnt um sechs.",
+              "translation": "L'allenamento comincia alle sei."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gruppe",
+          "term": "Gruppe",
+          "meaning": "gruppo",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Gruppen",
+          "examples": [
+            {
+              "text": "Die Gruppe ist klein.",
+              "translation": "Il gruppo è piccolo."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "malen"
+          ],
+          "explanation": "La frase con «wenn» occupa il primo posto, quindi dopo la virgola viene SUBITO il verbo «male», poi il soggetto «ich».",
+          "prompt": "Se ho tempo, dipingo volentieri.",
+          "options": [
+            "Wenn ich Zeit habe, ich male gern.",
+            "Wenn ich Zeit habe, male ich gern.",
+            "Wenn ich habe Zeit, male ich gern.",
+            "Wenn ich Zeit habe, gern male ich."
+          ],
+          "answer": 1,
+          "id": "wenn-ich-zeit-habe-c-first",
+          "grammarTag": "subordinate-first",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "zeichnen"
+          ],
+          "explanation": "«lieber» è il comparativo di «gern»: preferisco fare una cosa. Non si dice «mehr gern» né «gerner».",
+          "prompt": "Preferisco disegnare quando ho tempo.",
+          "options": [
+            "Ich zeichne mehr gern, wenn ich Zeit habe.",
+            "Ich zeichne besser gern, wenn ich Zeit habe.",
+            "Ich zeichne lieber, wenn ich Zeit habe.",
+            "Ich zeichne gerner, wenn ich Zeit habe."
+          ],
+          "answer": 2,
+          "id": "wenn-ich-zeit-habe-c-lieber",
+          "grammarTag": "gern-lieber",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "trainieren"
+          ],
+          "explanation": "Dopo «will» il verbo è all'infinito: «trainieren». Dopo «wenn» il verbo «habe» va in fondo.",
+          "prompt": "Voglio allenarmi quando ho tempo.",
+          "options": [
+            "Ich will trainieren, wenn ich Zeit habe.",
+            "Ich will trainiere, wenn ich Zeit habe.",
+            "Ich will trainieren, wenn ich habe Zeit.",
+            "Ich willst trainieren, wenn ich Zeit habe."
+          ],
+          "answer": 0,
+          "id": "wenn-ich-zeit-habe-c-wollen",
+          "grammarTag": "modal-wollen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "basteln"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo la virgola viene subito il verbo: «bastelt sie». Il soggetto passa dopo.",
+          "prompt": "Wenn Mia Zeit hat, ___ sie gern. (basteln)",
+          "answers": [
+            "bastelt"
+          ],
+          "full": "Wenn Mia Zeit hat, bastelt sie gern.",
+          "id": "wenn-ich-zeit-habe-f-bastelt",
+          "grammarTag": "subordinate-first"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "hobby",
+            "sammeln"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«will» richiede l'infinito in fondo alla frase: «sammeln».",
+          "prompt": "Mein Hobby: Ich will Bücher ___. (collezionare)",
+          "answers": [
+            "sammeln"
+          ],
+          "full": "Mein Hobby: Ich will Bücher sammeln.",
+          "id": "wenn-ich-zeit-habe-f-sammeln",
+          "grammarTag": "modal-wollen"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gitarre"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«lieber» è il comparativo di «gern»: preferisco la chitarra. Non si dice «mehr gern».",
+          "prompt": "Klavier ist schwer. Ich spiele ___ Gitarre. (preferisco)",
+          "answers": [
+            "lieber"
+          ],
+          "full": "Klavier ist schwer. Ich spiele lieber Gitarre.",
+          "id": "wenn-ich-zeit-habe-f-lieber",
+          "grammarTag": "gern-lieber"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ueben",
+            "instrument"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «wenn» all'inizio, dopo la virgola viene il verbo «muss» e poi «ich». L'infinito «üben» va in fondo.",
+          "prompt": "Se suono uno strumento, devo esercitarmi.",
+          "answers": [
+            "Wenn ich ein Instrument spiele, muss ich üben.",
+            "Ich muss üben, wenn ich ein Instrument spiele."
+          ],
+          "full": "Wenn ich ein Instrument spiele, muss ich üben.",
+          "id": "wenn-ich-zeit-habe-t-ueben",
+          "grammarTag": "subordinate-first"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "chor"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«wenn» = quando. Con la subordinata davanti: «Wenn ich Zeit habe, singe ich». «im Chor» = nel coro.",
+          "prompt": "Quando ho tempo canto nel coro.",
+          "answers": [
+            "Wenn ich Zeit habe, singe ich im Chor.",
+            "Ich singe im Chor, wenn ich Zeit habe."
+          ],
+          "full": "Wenn ich Zeit habe, singe ich im Chor.",
+          "id": "wenn-ich-zeit-habe-t-chor",
+          "grammarTag": "subordinate-wenn"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "mannschaft",
+            "trainieren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Am Samstag» davanti: il verbo resta secondo e il soggetto lo segue.",
+          "prompt": "Il sabato la squadra si allena.",
+          "words": [
+            "Am",
+            "Mannschaft",
+            "trainiert",
+            "die",
+            "Samstag"
+          ],
+          "answer": [
+            "Am",
+            "Samstag",
+            "trainiert",
+            "die",
+            "Mannschaft"
+          ],
+          "orders": [
+            [
+              "Die",
+              "Mannschaft",
+              "trainiert",
+              "am",
+              "Samstag"
+            ]
+          ],
+          "id": "wenn-ich-zeit-habe-r-samstag",
+          "grammarTag": "inversion-after-time"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "training"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo «Heute Abend» viene subito il verbo «ist», poi il soggetto.",
+          "prompt": "Stasera c'è l'allenamento.",
+          "words": [
+            "Heute",
+            "Training",
+            "Abend",
+            "ist"
+          ],
+          "answer": [
+            "Heute",
+            "Abend",
+            "ist",
+            "Training"
+          ],
+          "orders": [
+            [
+              "Training",
+              "ist",
+              "heute",
+              "Abend"
+            ]
+          ],
+          "id": "wenn-ich-zeit-habe-r-training",
+          "grammarTag": "inversion-after-time"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "gruppe"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «die Gruppe», femminile. Il plurale è «die Gruppen».",
+          "noun": "Gruppe",
+          "answer": "feminine",
+          "id": "wenn-ich-zeit-habe-g-gruppe"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "ueben"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Si sente un'unica pausa prima di «wenn». «üben» si scrive con la dieresi.",
+          "spoken": "Wir üben, wenn wir Zeit haben.",
+          "answers": [
+            "Wir üben, wenn wir Zeit haben."
+          ],
+          "id": "wenn-ich-zeit-habe-d-wenn",
+          "grammarTag": "subordinate-wenn"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "gruppe",
+            "zeichnen",
+            "mannschaft",
+            "trainieren",
+            "basteln",
+            "wenn",
+            "weil",
+            "dass",
+            "freundschaft",
+            "gluecklich"
+          ],
+          "skill": "reading",
+          "activity": "reading",
+          "explanation": "Leggi con calma: ci sono solo parole che conosci. Lena disegna, Max suona, Mia si allena; stanno insieme nel parco e cantano perché è divertente.",
+          "passage": "Wir sind eine Gruppe und wir sind Freunde. Lena zeichnet gern. Max spielt Gitarre und übt oft. Mia trainiert in der Mannschaft. Wenn wir Zeit haben, sind wir im Park. Im Park singen wir zusammen, weil das Spaß macht. Manchmal bastelt Lena ein Geschenk für uns. Ich glaube, dass unsere Freundschaft sehr wichtig ist. Wir sind glücklich, wenn wir zusammen sind.",
+          "questions": [
+            {
+              "prompt": "Che cosa fa volentieri Lena?",
+              "options": [
+                "Suona la chitarra.",
+                "Si allena in una squadra.",
+                "Disegna."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Dove sono gli amici quando hanno tempo?",
+              "options": [
+                "Nel parco",
+                "Al lago",
+                "Allo stadio"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Perché cantano insieme?",
+              "options": [
+                "Perché devono esercitarsi.",
+                "Perché è divertente.",
+                "Perché fanno parte di un coro."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "wenn-ich-zeit-habe-reading"
+        }
+      ]
+    }
+  ]
+}
