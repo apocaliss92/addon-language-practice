@@ -5,6 +5,7 @@
  *   entry(id, key, head, fold, pos, genders, forms, senses, rank)   one row per headword and part of speech
  *   entry_fold(fold, rank DESC)                                     exact, accent-forgiving and prefix search
  *   form(fold, entry)                                               an inflected form to its headwords
+ *   form_entry(entry)                                               the forms of one headword, for its page
  *   meta(key, value)                                                format, languages, source date, credit, licence
  *
  * The same entries give the same bytes (rows go in sorted, nothing reads the clock), so the checksum in the
@@ -66,6 +67,7 @@ export function writePack(path: string, entries: readonly PackEntry[], info: Pac
     for (const [key, value] of values) meta.run(key, value)
     db.exec('COMMIT')
     db.exec('CREATE INDEX entry_fold ON entry(fold, rank DESC)')
+    db.exec('CREATE INDEX form_entry ON form(entry)')
     db.exec('VACUUM')
   } finally {
     db.close()

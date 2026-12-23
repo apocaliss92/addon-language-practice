@@ -41,6 +41,7 @@ describe('writing a pack', () => {
     expect(plan("SELECT * FROM entry WHERE fold IN ('a', 'b')")).toMatch(/USING INDEX entry_fold/)
     expect(plan("SELECT * FROM entry WHERE fold >= 'a' AND fold < 'b' ORDER BY rank DESC")).toMatch(/USING INDEX entry_fold/)
     expect(plan("SELECT e.* FROM form f JOIN entry e ON e.id = f.entry WHERE f.fold IN ('a', 'b')")).toMatch(/SEARCH f USING PRIMARY KEY/)
+    expect(plan('SELECT fold FROM form WHERE entry = 1 ORDER BY fold')).toMatch(/USING (COVERING )?INDEX form_entry/)
     db.close()
   })
 })

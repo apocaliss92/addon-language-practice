@@ -243,7 +243,6 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
   const rows = readRows(input.bilingual)
   const dropped: Record<DropRule, number> = { vulgar: 0, affix: 0, 'name-only': 0, headword: 0, duplicate: 0 }
   const monoEntry = input.mono?.prepare('SELECT part_of_speech AS pos FROM entry WHERE lexentry = ?') ?? null
-  const monoGender = input.mono?.prepare('SELECT DISTINCT gender FROM gender WHERE lexentry = ?') ?? null
   const monoForms = input.mono?.prepare('SELECT other_written_full AS "full", other_written AS written, rank, number, mood, tense, "case" AS kase FROM form WHERE lexentry = ? ORDER BY rowid') ?? null
   const vulgar = VULGAR[language]
   const taken = new Set<string>()
@@ -265,6 +264,14 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
   const said = new Map<string, Set<string>>()
 
   const withEntry = rows.filter((row): row is Row & { readonly lexentry: string } => row.lexentry !== null)
+  // The source has no index on the gender table: one pass over it, keeping the entries this pack has.
+  const wanted = new Set(withEntry.map((row) => row.lexentry))
+  const gendersOf = new Map<string, Gender[]>()
+  for (const row of input.mono?.prepare('SELECT lexentry, gender FROM gender').iterate() ?? []) {
+    const lexentry = row['lexentry']
+    const gender = row['gender']
+    if (typeof lexentry === 'string' && wanted.has(lexentry) && isGender(gender)) gendersOf.set(lexentry, [...(gendersOf.get(lexentry) ?? []), gender])
+  }
   for (const [lexentry, group] of [...groupBy(withEntry, (row) => row.lexentry)].toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     const head = group[0]?.head
     if (head === undefined) continue
@@ -293,7 +300,7 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
     }
     const forms = monoForms === null ? [] : singleForms(monoForms.all(lexentry), head, language)
     const fold = foldWord(head)
-    const genders = (monoGender?.all(lexentry) ?? []).map((row) => row['gender']).filter(isGender)
+    const genders = gendersOf.get(lexentry) ?? []
     entries.push({
       key: keyFor(head, pos, parts.number),
       head,

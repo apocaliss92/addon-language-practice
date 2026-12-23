@@ -1,0 +1,67 @@
+/**
+ * Builds the dictionary packs from the WikDict SQLite files (https://www.wikdict.com/page/download), which
+ * are not in this repository: download them into a folder of their own and name it here. The packs are data
+ * under CC BY-SA 4.0, so they are written OUTSIDE the package, with their licence text and a manifest of
+ * checksums; the hub opens a pack only when its checksum is the manifest's.
+ *
+ *   tsx scripts/build-dictionary.ts --source <folder of the WikDict files> --out <folder> --date <YYYY-MM-DD> [--packs de-it,it-de,en-it,it-en]
+ *
+ * `--date` is the date of the source files (their Last-Modified on the download server): it is written in
+ * every pack and shown on the app's sources page. A pack `de-it` needs `de-it.sqlite3` and `de.sqlite3`.
+ * The same source files give the same bytes, so a rebuild can be checked against a published checksum.
+ * Install on a hub by copying the output folder to `<addon data folder>/dictionary`.
+ */
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import { writePack } from '../src/dictionary-build/pack.js'
+import { DROP_RULES, readWikdict } from '../src/dictionary-build/wikdict.js'
+import { splitPair } from '../src/shared/content/common.js'
+import { LICENCE_FILE, MANIFEST_FILE, packFile, type PackManifest, type PackStamp } from '../src/shared/dictionary/manifest.js'
+import { PACK_FORMAT, WIKDICT_SOURCE, packLicenceText } from '../src/shared/dictionary/sources.js'
+
+const DEFAULT_PACKS = 'de-it,it-de,en-it,it-en'
+
+function argOf(name: string): string | null {
+  const index = process.argv.indexOf(`--${name}`)
+  return index === -1 ? null : (process.argv[index + 1] ?? null)
+}
+
+function fail(message: string): never {
+  console.error(message)
+  process.exit(1)
+}
+
+const source = argOf('source') ?? fail('--source <folder of the WikDict files> is required')
+const out = argOf('out') ?? fail('--out <folder> is required')
+const date = argOf('date') ?? fail('--date <YYYY-MM-DD> (the date of the source files) is required')
+if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail('--date is YYYY-MM-DD')
+const names = (argOf('packs') ?? DEFAULT_PACKS).split(',')
+
+mkdirSync(out, { recursive: true })
+const stamps: PackStamp[] = []
+for (const name of names) {
+  const parts = splitPair(name)
+  if (parts === null) fail(`${name} is not a pack name (<language of the headwords>-<language of the translations>)`)
+  const { from: head, to: target } = parts
+  const bilingualPath = join(source, `${name}.sqlite3`)
+  const monoPath = join(source, `${head}.sqlite3`)
+  if (!existsSync(bilingualPath)) fail(`${bilingualPath} is missing`)
+  if (!existsSync(monoPath)) console.warn(`${monoPath} is missing: ${name} is built without parts of speech from the entries, genders and forms`)
+  const started = Date.now()
+  const bilingual = new DatabaseSync(bilingualPath, { readOnly: true })
+  const mono = existsSync(monoPath) ? new DatabaseSync(monoPath, { readOnly: true }) : null
+  const { entries, report } = readWikdict({ bilingual, mono, head, target })
+  bilingual.close()
+  mono?.close()
+  const stamp = writePack(join(out, packFile(head, target)), entries, { head, target, sourceDate: date })
+  stamps.push(stamp)
+  const dropped = DROP_RULES.map((rule) => `${rule} ${report.dropped[rule]}`).join(', ')
+  console.log(
+    `${name}: ${report.entries} entries from ${report.rows} rows, ${report.senses} senses, ${stamp.forms} form keys, ${report.withGender} with gender, ${report.withForms} with principal forms; dropped: ${dropped}; key collisions ${report.keyCollisions}; ${(stamp.bytes / 1024 / 1024).toFixed(1)} MB, sha256 ${stamp.sha256}, ${((Date.now() - started) / 1000).toFixed(1)} s`,
+  )
+}
+const manifest: PackManifest = { format: PACK_FORMAT, source: WIKDICT_SOURCE.id, sourceDate: date, licence: WIKDICT_SOURCE.licence, packs: stamps }
+writeFileSync(join(out, MANIFEST_FILE), `${JSON.stringify(manifest, null, 2)}\n`)
+writeFileSync(join(out, LICENCE_FILE), packLicenceText(names.join(', '), date))
+console.log(`wrote ${stamps.length} packs, ${MANIFEST_FILE} and ${LICENCE_FILE} to ${out}`)
