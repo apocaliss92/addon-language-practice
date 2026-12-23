@@ -19,9 +19,9 @@ import { mkdirSync, readdirSync, rmSync } from 'node:fs'
 import { open, statfs } from 'node:fs/promises'
 import { join } from 'node:path'
 import { splitPair, type Language } from '../../shared/content/common.js'
-import type { PackAction, PackFailure, PackJob, PackStatus } from '../../shared/dictionary/download.js'
+import type { PackAction, PackFailure, PackJob, PackProgress } from '../../shared/dictionary/download.js'
 import type { PackStamp, PinnedPacks } from '../../shared/dictionary/manifest.js'
-import { Cancelled, createPackFetcher, Failure, httpsOnly, said } from './fetch.js'
+import { Cancelled, createPackFetcher, Failure, releaseOnly, type Refusal, said } from './fetch.js'
 import { PART_SUFFIX } from './folder.js'
 import type { InstalledPacks, InstallLog, PackPlacement } from './install.js'
 import { packMatches } from './pack.js'
@@ -41,7 +41,7 @@ export interface PackDownloadsDeps {
   /** The packs the hub holds: which answer now, and the way to put files in place and to delete them. */
   readonly packs: Pick<InstalledPacks, 'stamp' | 'install' | 'remove'>
   /** The addresses that may be asked; https only unless a spec says otherwise. */
-  readonly permits?: (url: URL) => boolean
+  readonly permits?: (url: URL) => Refusal | null
   /** The bytes free where the packs are, or null when that cannot be known (then the download is tried). */
   readonly freeBytes?: (dir: string) => Promise<number | null>
   /** How long the place of the packs may send nothing, headers or bytes, before it is given up. */
@@ -49,9 +49,9 @@ export interface PackDownloadsDeps {
 }
 
 export interface PackDownloads {
-  status(pair: string): PackStatus
+  status(pair: string): PackProgress
   /** What a person asked; the answer is the state after it. */
-  ask(pair: string, action: PackAction): PackStatus
+  ask(pair: string, action: PackAction): PackProgress
   /** Resolves when no job is at work: what a spec waits for. */
   idle(): Promise<void>
   /** Gives up every job and removes its partial files. */
@@ -111,7 +111,7 @@ interface PairKey {
 const bytesOf = (stamps: readonly PackStamp[]): number => stamps.reduce((sum, stamp) => sum + stamp.bytes, 0)
 
 export function createPackDownloads(deps: PackDownloadsDeps): PackDownloads {
-  const fetcher = createPackFetcher({ permits: deps.permits ?? httpsOnly, stallMs: deps.stallMs ?? STALL_MS })
+  const fetcher = createPackFetcher({ permits: deps.permits ?? releaseOnly(deps.baseUrl), stallMs: deps.stallMs ?? STALL_MS })
   const freeBytes = deps.freeBytes ?? freeBytesOf
   const jobs = new Map<string, Job>()
   sweepParts(deps.dir, deps.log)
@@ -240,7 +240,7 @@ export function createPackDownloads(deps: PackDownloadsDeps): PackDownloads {
     return { key: `${a}-${b}`, a, b }
   }
 
-  const status = (pair: string): PackStatus => {
+  const status = (pair: string): PackProgress => {
     const found = keyOf(pair)
     if (found === null) return { pair, installed: false, update: false, job: { kind: 'idle' } }
     const held = [deps.packs.stamp(found.a, found.b), deps.packs.stamp(found.b, found.a)]
@@ -255,7 +255,7 @@ export function createPackDownloads(deps: PackDownloadsDeps): PackDownloads {
       job.state = { kind: 'idle' }
       deps.log.info(`the dictionary packs of ${found.key} are removed`)
     } catch (error) {
-      job.state = { kind: 'failed', reason: 'disk' }
+      job.state = { kind: 'failed', reason: onDisk(error).reason }
       deps.log.warn(`the dictionary packs of ${found.key} were not removed: ${said(error)}`)
     }
     job.offer = null

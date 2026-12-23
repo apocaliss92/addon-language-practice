@@ -21,7 +21,7 @@ import type { Language } from '../../shared/content/common.js'
 import type { PackManifest, PackStamp, PinnedPacks } from '../../shared/dictionary/manifest.js'
 import { DICTIONARY_SOURCES } from '../../shared/dictionary/sources.js'
 import type { PackState, SourcesReply } from '../../shared/dictionary/schema.js'
-import { readManifest, writeFolderTexts } from './folder.js'
+import { readManifest, sweepOrphans, writeFolderTexts } from './folder.js'
 import { guarded, type GuardOptions } from './guard.js'
 import { openPack, stampedAs, type PackHandle } from './pack.js'
 import { PINNED_PACKS } from './pinned.js'
@@ -169,6 +169,20 @@ export async function openInstalledPacks(dir: string, log: InstallLog, options: 
     }
   }
 
+  /**
+   * A pack file nothing names is deleted: neither open nor stamped, it answers nothing and no removal would
+   * find it (a hub killed between the manifest and the deletion of a removed pack leaves one). Not while the
+   * manifest cannot be read: what was installed is then not known. At start every pack name is looked at (each
+   * was just checked against the manifest and the pinned list); a removal looks only at the names it was asked
+   * to remove, so a pinned file somebody placed for another pair while the hub runs is left to be installed.
+   */
+  const sweep = (only?: ReadonlySet<string>): void => {
+    if (unreadable) return
+    const kept = new Set([...[...open.values()].map((held) => held.stamp.file), ...[...stamped.values()].map((stamp) => stamp.file)])
+    for (const name of sweepOrphans(dir, kept, only)) log.info(`dictionary pack ${name} is named by nothing (not in the manifest, not the pinned file) and is deleted`)
+  }
+  sweep()
+
   const stateOf = (head: Language, target: Language): PackState => {
     const name = `${head}-${target}`
     if (open.has(name)) return 'ready'
@@ -209,18 +223,30 @@ export async function openInstalledPacks(dir: string, log: InstallLog, options: 
       if (failures.length > 0) throw failures[0]
     },
     remove: (directions) => {
-      const files: string[] = []
-      for (const [head, target] of directions) {
-        const name = `${head}-${target}`
-        const file = open.get(name)?.stamp.file ?? stamped.get(name)?.file
+      const names = directions.map(([head, target]) => `${head}-${target}`)
+      // What is there now, kept so a removal that cannot be written down leaves everything as it was.
+      const were = names.map((name) => ({ name, held: open.get(name)?.stamp, stamp: stamped.get(name), damaged: damaged.has(name) }))
+      for (const name of names) {
         shut(name)
         damaged.delete(name)
         stamped.delete(name)
-        if (file !== undefined) files.push(file)
       }
       // The manifest first: a process killed before the files go never finds a stamp with no file. A pinned file it finds is opened again at the next start, and the removal is asked again.
-      writeTexts()
-      for (const file of files) rmSync(join(dir, file), { force: true })
+      try {
+        writeTexts()
+      } catch (error) {
+        for (const was of were) {
+          if (was.stamp !== undefined) stamped.set(was.name, was.stamp)
+          if (was.damaged) damaged.add(was.name)
+          if (was.held !== undefined) openOne(was.held)
+        }
+        throw error
+      }
+      for (const was of were) {
+        const file = was.held?.file ?? was.stamp?.file
+        if (file !== undefined) rmSync(join(dir, file), { force: true })
+      }
+      sweep(new Set(names.map((name) => `${name}.sqlite`)))
     },
     idle,
     close: () => {

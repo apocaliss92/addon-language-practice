@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { MANIFEST_FILE, type PackManifest, type PackStamp, type PinnedPacks } from '../../../shared/dictionary/manifest.js'
 import { PACK_FORMAT } from '../../../shared/dictionary/sources.js'
 import { createPackDownloads, type PackDownloads, type PackDownloadsDeps } from '../download.js'
+import type { Refusal } from '../fetch.js'
 import { PART_SUFFIX } from '../folder.js'
 import { openInstalledPacks, type InstalledPacks } from '../install.js'
 import { packDir, stampOf } from './fixture.js'
@@ -74,7 +75,7 @@ export async function release(): Promise<Release> {
   return { url: `http://127.0.0.1:${address.port}/release`, dir, pinned: { release: 'dictionary-packs-spec', ...header, packs }, stamp, asked, handlers }
 }
 
-export const loopback = (url: URL): boolean => url.hostname === '127.0.0.1'
+export const loopback = (url: URL): Refusal | null => (url.hostname === '127.0.0.1' ? null : 'host')
 export const newDir = (): string => mkdtempSync(join(tmpdir(), 'dict-hub-'))
 
 /** A hub on a data folder: the packs it holds and the downloads, wired as the addon wires them. */

@@ -3,7 +3,7 @@ import { PACK_FAILURES, type PackJob, type PackStatus } from '../../../../shared
 import { translatorFor } from '../../../i18n/index.js'
 import { installedCardOf, megabytes, packCardOf, packPolls, packRemoveConfirmOf } from '../pack-card.js'
 
-const status = (job: PackJob, installed = false, update = false): PackStatus => ({ pair: 'it-de', installed, update, job })
+const status = (job: PackJob, installed = false, update = false, canRemove = true): PackStatus => ({ pair: 'it-de', installed, update, job, canRemove })
 
 describe('the card of the full dictionary', () => {
   it('is not there when the packs answer or the hub has not said, and asks first when they do not', () => {
@@ -38,8 +38,10 @@ describe('the card of the full dictionary', () => {
   it('has a card of the installed dictionary only while the hub is not busy with it, and asks before it is removed', () => {
     expect(installedCardOf(null)).toBeNull()
     expect(installedCardOf(status({ kind: 'idle' }))).toBeNull()
-    expect(installedCardOf(status({ kind: 'idle' }, true))).toEqual({ kind: 'installed' })
-    expect(installedCardOf(status({ kind: 'idle' }, true, true))).toEqual({ kind: 'installed' })
+    expect(installedCardOf(status({ kind: 'idle' }, true))).toEqual({ kind: 'installed', canRemove: true })
+    expect(installedCardOf(status({ kind: 'idle' }, true, true))).toEqual({ kind: 'installed', canRemove: true })
+    // Whether it may be removed is the hub's word, carried as it came.
+    expect(installedCardOf(status({ kind: 'idle' }, true, false, false))).toEqual({ kind: 'installed', canRemove: false })
     expect(installedCardOf(status({ kind: 'running', received: 0, bytes: 1 }, true, true))).toBeNull()
     expect(packRemoveConfirmOf(translatorFor('it'))).toEqual({ title: 'Rimuovere il dizionario completo?', message: translatorFor('it')('dict.pack.removeBody'), confirmLabel: 'Rimuovi dal server', cancelLabel: 'Annulla', destructive: true })
     expect(packRemoveConfirmOf(translatorFor('en')).confirmLabel).toBe('Remove from the server')

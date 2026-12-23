@@ -76,7 +76,8 @@ describe('the packs installed on the hub', () => {
     expect(packs.get('de', 'it')).toBeNull()
     expect(packs.state('it', 'de')).toBe('damaged')
     expect(packs.sources().packs).toEqual([])
-    expect(lines).toEqual(['warn dictionary pack it-de.sqlite is de-it, not what its name says: not opened'])
+    // The copy left under the other name is named by nothing any more, and goes.
+    expect(lines).toEqual(['warn dictionary pack it-de.sqlite is de-it, not what its name says: not opened', 'info dictionary pack de-it.sqlite is named by nothing (not in the manifest, not the pinned file) and is deleted'])
   })
 
   it('refuses whole a manifest that points a direction at the file of another', async () => {

@@ -11,7 +11,7 @@ import { openInstalledPacks } from '../dictionary/install.js'
 import { FalseFriendsReplySchema, SearchReplySchema, SourcesReplySchema, WordReplySchema } from '../../shared/dictionary/schema.js'
 import { DICTIONARY_SOURCES } from '../../shared/dictionary/sources.js'
 import { PackStatusSchema } from '../../shared/dictionary/download.js'
-import { CALLER_USER_ID_HEADER } from '@dominevo/types'
+import { CALLER_IS_ADMIN_HEADER, CALLER_USER_ID_HEADER } from '@dominevo/types'
 import { emptyProgress } from '../../shared/progress.js'
 import { ackOf } from '../../shared/progress-ops.js'
 
@@ -124,7 +124,7 @@ describe('dictionary routes', () => {
 
   it('tells the state of the pack download to anyone, and takes a request for it only from a signed-in person', async () => {
     const url = await start(false)
-    expect(PackStatusSchema.parse(await (await fetch(`${url}/dictionary/pack?pair=it-de`)).json())).toEqual({ pair: 'it-de', installed: false, update: false, job: { kind: 'idle' } })
+    expect(PackStatusSchema.parse(await (await fetch(`${url}/dictionary/pack?pair=it-de`)).json())).toEqual({ pair: 'it-de', installed: false, update: false, job: { kind: 'idle' }, canRemove: false })
     expect((await fetch(`${url}/dictionary/pack`)).status).toBe(400)
     const post = (body: unknown, headers: Record<string, string> = { [CALLER_USER_ID_HEADER]: 'u1' }): Promise<Response> => fetch(`${url}/dictionary/pack`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) })
     expect((await post({ pair: 'it-de', action: 'offer' }, {})).status).toBe(401)
@@ -133,6 +133,26 @@ describe('dictionary routes', () => {
     expect(asked).toEqual([])
     expect(PackStatusSchema.parse(await (await post({ pair: 'it-de', action: 'offer' })).json()).job).toEqual({ kind: 'looking' })
     expect(asked).toEqual(['it-de offer'])
+  })
+
+  it('lets only an administrator remove the packs, and tells each caller whether they may', async () => {
+    const url = await start(true)
+    const as = (admin: string | null): Record<string, string> => ({ 'content-type': 'application/json', [CALLER_USER_ID_HEADER]: 'u1', ...(admin === null ? {} : { [CALLER_IS_ADMIN_HEADER]: admin }) })
+    const post = (action: string, admin: string | null): Promise<Response> => fetch(`${url}/dictionary/pack`, { method: 'POST', headers: as(admin), body: JSON.stringify({ pair: 'it-de', action }) })
+    const read = async (admin: string | null): Promise<boolean> => PackStatusSchema.parse(await (await fetch(`${url}/dictionary/pack?pair=it-de`, { headers: as(admin) })).json()).canRemove
+    expect([await read(null), await read('0'), await read('true'), await read('1')]).toEqual([false, false, false, true])
+
+    // A learner, and a caller the hub said nothing about: refused before the packs are touched.
+    for (const admin of [null, '0']) {
+      const refused = await post('remove', admin)
+      expect(refused.status).toBe(403)
+      expect(await refused.json()).toEqual({ error: 'administrator-only' })
+    }
+    expect(asked).toEqual([])
+    // A learner still starts a download, and is told again that removing is not theirs.
+    expect(PackStatusSchema.parse(await (await post('offer', '0')).json())).toMatchObject({ job: { kind: 'looking' }, canRemove: false })
+    expect(PackStatusSchema.parse(await (await post('remove', '1')).json())).toMatchObject({ job: { kind: 'idle' }, canRemove: true })
+    expect(asked).toEqual(['it-de offer', 'it-de remove'])
   })
 
   it('answers nothing else under dictionary, and only to GET', async () => {

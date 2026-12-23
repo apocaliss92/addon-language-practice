@@ -5,7 +5,7 @@
  * route trusts only that.
  */
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { CALLER_USER_ID_HEADER, type DataPlaneHandler } from '@dominevo/types'
+import { CALLER_IS_ADMIN_HEADER, CALLER_USER_ID_HEADER, type DataPlaneHandler } from '@dominevo/types'
 import { z } from 'zod'
 import { LanguageSchema, LevelSchema, TopicSchema } from '../shared/content-schema.js'
 import { PairSchema, type Progress } from '../shared/progress.js'
@@ -14,7 +14,7 @@ import { NewerDocument, TooManyIds } from './progress-store.js'
 import type { ExtraLessonRequest } from './extra-lesson.js'
 import type { Exercise } from '../shared/content-schema.js'
 import { PairIdSchema } from '../shared/content/common.js'
-import { PackAskSchema, type PackAction, type PackStatus } from '../shared/dictionary/download.js'
+import { PackAskSchema, type PackAction, type PackProgress, type PackStatus } from '../shared/dictionary/download.js'
 import { SearchQuerySchema, WordQuerySchema, type FalseFriendEntry, type SearchQuery, type SearchReply, type SourcesReply, type WordQuery, type WordReply } from '../shared/dictionary/schema.js'
 
 /** Where the built content lives; a path is `catalog.json`, `<pair>/<level>/index.json`, `<pair>/<level>/<unit>.json`, `<pair>/<level>/idioms.json` or `<pair>/placement.json`. */
@@ -35,8 +35,8 @@ export interface DictionaryRoutes {
   sources(): SourcesReply
   /** The download of the packs of a pair (`src/hub/dictionary/download.ts`): its state, and what a person asks of it. */
   readonly pack: {
-    status(pair: string): PackStatus
-    ask(pair: string, action: PackAction): PackStatus
+    status(pair: string): PackProgress
+    ask(pair: string, action: PackAction): PackProgress
   }
 }
 
@@ -83,6 +83,15 @@ function callerId(req: IncomingMessage): string | null {
   const value = Array.isArray(raw) ? raw[0] : raw
   return value === undefined || value === '' ? null : value
 }
+
+/** Whether the hub says the caller is an administrator: its header, set by the hub from the session and never by the caller. */
+function callerIsAdmin(req: IncomingMessage): boolean {
+  const raw = req.headers[CALLER_IS_ADMIN_HEADER]
+  return (Array.isArray(raw) ? raw[0] : raw) === '1'
+}
+
+/** The progress of a pair as this caller is told it. */
+const packStatusFor = (req: IncomingMessage, progress: PackProgress): PackStatus => ({ ...progress, canRemove: callerIsAdmin(req) })
 
 async function readJson(req: IncomingMessage): Promise<unknown> {
   const chunks: Buffer[] = []
@@ -177,7 +186,7 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
             return sendJson(res, 200, deps.dictionary.sources())
           case 'pack': {
             const parsed = PairIdSchema.safeParse(query['pair'])
-            return parsed.success ? sendJson(res, 200, deps.dictionary.pack.status(parsed.data)) : sendJson(res, 400, { error: 'pair required' })
+            return parsed.success ? sendJson(res, 200, packStatusFor(req, deps.dictionary.pack.status(parsed.data))) : sendJson(res, 400, { error: 'pair required' })
           }
           default:
             return sendJson(res, 404, { error: 'not-found' })
@@ -187,7 +196,10 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
       if (head === 'dictionary' && req.method === 'POST' && segments.length === 2 && segments[1] === 'pack') {
         if (callerId(req) === null) return sendJson(res, 401, { error: 'unauthenticated' })
         const parsed = PackAskSchema.safeParse(await readJson(req))
-        return parsed.success ? sendJson(res, 200, deps.dictionary.pack.ask(parsed.data.pair, parsed.data.action)) : sendJson(res, 400, { error: 'invalid request' })
+        if (!parsed.success) return sendJson(res, 400, { error: 'invalid request' })
+        // Deleting the dictionary of everyone is an administrator's: any signed-in learner may still start a download.
+        if (parsed.data.action === 'remove' && !callerIsAdmin(req)) return sendJson(res, 403, { error: 'administrator-only' })
+        return sendJson(res, 200, packStatusFor(req, deps.dictionary.pack.ask(parsed.data.pair, parsed.data.action)))
       }
       if (head === 'progress' || head === 'extra-lesson' || head === 'choice') {
         const userId = callerId(req)

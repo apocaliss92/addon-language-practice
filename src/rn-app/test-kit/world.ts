@@ -41,7 +41,7 @@ export interface World {
   decks: FakeDecks
 }
 
-export const packStatus = (job: PackJob, installed = false, pair = 'it-de', update = false): PackStatus => ({ pair, installed, update, job })
+export const packStatus = (job: PackJob, installed = false, pair = 'it-de', update = false, canRemove = true): PackStatus => ({ pair, installed, update, job, canRemove })
 
 export const emptyReply = (over: Partial<SearchReply> = {}): SearchReply => ({ hits: [], nextOffset: null, full: true, pack: 'ready', inflected: true, ...over })
 

@@ -14,8 +14,8 @@ export type PackCard =
   | { readonly kind: 'ask' }
   /** The packs answer and this version of the addon has newer ones: the person can ask what a download would be. */
   | { readonly kind: 'update' }
-  /** The packs answer and nothing is under way: shown where they are listed, with the way to remove them. */
-  | { readonly kind: 'installed' }
+  /** The packs answer and nothing is under way: shown where they are listed, with the way to remove them when the hub says this person may (`canRemove`: an administrator). */
+  | { readonly kind: 'installed'; readonly canRemove: boolean }
   | { readonly kind: 'looking' }
   /** What would be downloaded; `size` null when the files are on the hub and only need installing. `update`: over packs that answer. */
   | { readonly kind: 'confirm'; readonly size: string | null; readonly update: boolean }
@@ -50,7 +50,7 @@ export function packCardOf(status: PackStatus | null, language: string): PackCar
 
 /** The card of packs that answer, for the page that lists them: null while the hub is busy with them or has none. */
 export function installedCardOf(status: PackStatus | null): PackCard | null {
-  return status !== null && status.installed && status.job.kind === 'idle' ? { kind: 'installed' } : null
+  return status !== null && status.installed && status.job.kind === 'idle' ? { kind: 'installed', canRemove: status.canRemove } : null
 }
 
 /** Whether the hub is at work, so its state is worth reading again. */

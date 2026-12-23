@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -157,5 +157,29 @@ describe('removing installed packs', () => {
     expect(again.state('de', 'it')).toBe('absent')
     expect(again.state('it', 'de')).toBe('ready')
     again.close()
+  })
+  it('deletes at start a pack file that neither the manifest nor the pinned list names, and nothing else', async () => {
+    const w = world()
+    // What a hub killed between the manifest and the deletion of a removed pack leaves, beside files that are not packs.
+    writeFileSync(join(w.dir, 'it-de.sqlite'), 'a removed pack')
+    writeFileSync(join(w.dir, 'fr-it.sqlite'), 'a pack of a pair nothing names')
+    writeFileSync(join(w.dir, 'notes.sqlite'), 'not a pack name')
+    writeFileSync(join(w.dir, `en-it.sqlite${PART_SUFFIX}`), 'a download under way')
+    const lines: string[] = []
+    const packs = await openInstalledPacks(w.dir, { info: (m) => void lines.push(m), warn: () => undefined }, { pinned: w.pinned })
+    expect(readdirSync(w.dir).sort()).toEqual(['de-it.sqlite', `en-it.sqlite${PART_SUFFIX}`, MANIFEST_FILE, 'notes.sqlite'].sort())
+    expect(lines.filter((line) => line.includes('is named by nothing')).map((line) => line.split(' ')[2]).sort()).toEqual(['fr-it.sqlite', 'it-de.sqlite'])
+    expect(packs.state('de', 'it')).toBe('ready')
+    expect(packs.state('it', 'de')).toBe('absent')
+    packs.close()
+  })
+
+  it('deletes nothing at start while the manifest cannot be read: what was installed is not known', async () => {
+    const w = world()
+    writeFileSync(join(w.dir, 'fr-it.sqlite'), 'maybe an installed pack')
+    writeFileSync(join(w.dir, MANIFEST_FILE), '{not json')
+    const packs = await openInstalledPacks(w.dir, log, { pinned: w.pinned })
+    expect(existsSync(join(w.dir, 'fr-it.sqlite')) && existsSync(join(w.dir, 'de-it.sqlite'))).toBe(true)
+    packs.close()
   })
 })

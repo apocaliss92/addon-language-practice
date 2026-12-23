@@ -344,6 +344,19 @@ describe('the Dictionary screen', () => {
       expect(world.dictionary.search.mock.calls.length).toBe(searched + 1)
     })
 
+    it('does not offer the removal to a person the hub says is not an administrator, and says who can', async () => {
+      const { world, screen } = open((w) => {
+        w.dictionary.pack.mockImplementation(async (asked) => packStatus({ kind: 'idle' }, true, asked, false, false))
+      })
+      await screen.settle()
+      fire(screen.get('dictionary-sources'), 'onPress')
+      await screen.settle()
+      expect(screen.find('dict-pack-installed')).not.toBeNull()
+      expect(screen.find('dict-pack-remove')).toBeNull()
+      expect(screen.text()).toContain('Solo un amministratore può rimuoverlo dal server.')
+      expect(world.dictionary.packAsk).not.toHaveBeenCalled()
+    })
+
     it('says when the request did not reach the hub, and is not offered offline', async () => {
       const { world, screen } = open((w) => {
         w.dictionary.pack.mockResolvedValue(packStatus({ kind: 'idle' }))

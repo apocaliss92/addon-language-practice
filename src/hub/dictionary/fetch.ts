@@ -1,6 +1,6 @@
 /**
  * The requests of a pack download. Redirects are followed here, one address at a time, so each is checked
- * before it is asked (`permits`: https only unless a spec says otherwise), and one limit covers every wait:
+ * before it is asked (`permits`: https, and only the hosts a download needs), and one limit covers every wait:
  * a place that sends nothing for `stallMs` is given up, whether it is the answer's headers or the next
  * bytes of a body that do not arrive.
  */
@@ -16,7 +16,30 @@ export class Failure extends Error {
 export class Cancelled extends Error {}
 
 export const said = (error: unknown): string => (error instanceof Error ? error.message : String(error))
-export const httpsOnly = (url: URL): boolean => url.protocol === 'https:'
+/** Why an address is not asked: it is not https, or it is a host a download has no business with. */
+export type Refusal = 'insecure' | 'host'
+
+/** The hosts a release asset is served from besides the host of the release address: where it redirects. */
+const ASSET_HOSTS = ['github.com', 'githubusercontent.com'] as const
+const within = (host: string, domain: string): boolean => host === domain || host.endsWith(`.${domain}`)
+
+/**
+ * What a download may ask: https only, and only the host of the release address or a host the release
+ * redirects its files to. A redirect anywhere else is refused, so the hub is never sent to an address
+ * somebody else chose.
+ */
+export function releaseOnly(baseUrl: string): (url: URL) => Refusal | null {
+  let base: string | null = null
+  try {
+    base = new URL(baseUrl).hostname
+  } catch {
+    // An address that is none permits nothing but the asset hosts; the request for it fails by itself.
+  }
+  return (url) => {
+    if (url.protocol !== 'https:') return 'insecure'
+    return url.hostname === base || ASSET_HOSTS.some((domain) => within(url.hostname, domain)) ? null : 'host'
+  }
+}
 
 export interface PackFetcher {
   /** A GET that ends on an answer 200; every other end is a `Failure`, and an aborted signal a `Cancelled`. */
@@ -26,7 +49,7 @@ export interface PackFetcher {
 }
 
 export interface PackFetcherOptions {
-  readonly permits: (url: URL) => boolean
+  readonly permits: (url: URL) => Refusal | null
   readonly stallMs: number
 }
 
@@ -52,7 +75,9 @@ export function createPackFetcher({ permits, stallMs }: PackFetcherOptions): Pac
   async function get(address: string, signal: AbortSignal): Promise<Response> {
     let url = new URL(address)
     for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
-      if (!permits(url)) throw new Failure('insecure', `${url.protocol}//${url.host} is not an https address`)
+      const refused = permits(url)
+      if (refused === 'insecure') throw new Failure('insecure', `${url.protocol}//${url.host} is not an https address`)
+      if (refused === 'host') throw new Failure('host', `${url.host} is not a host the packs are served from`)
       const response = await answerOf(url, signal)
       if (response.status >= 300 && response.status < 400) {
         const location = response.headers.get('location')

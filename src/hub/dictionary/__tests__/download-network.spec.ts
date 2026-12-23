@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs'
 import { afterEach, describe, expect, it } from 'vitest'
 import { K } from '../../../dictionary-build/__tests__/wikdict-fixture.js'
 import { PinnedPacksSchema } from '../../../shared/dictionary/manifest.js'
+import { releaseOnly } from '../fetch.js'
 import { PACK_RELEASE_URL, PINNED_PACKS } from '../pinned.js'
 import { closeAll, fetchAll, hub, packAsks, parts, release, withGerman, type Release } from './download-fixture.js'
 
@@ -35,8 +36,28 @@ describe('the place the packs are downloaded from', () => {
     from.handlers.set('it-de.sqlite', (_req, res) => void res.writeHead(302, { location: from.url.replace('127.0.0.1', 'localhost') + '/it-de.sqlite' }).end())
     await fetchAll(at)
     expect(from.asked.get('moved.sqlite')).toBe(1)
-    expect(at.downloads.status('it-de').job).toEqual({ kind: 'failed', reason: 'insecure' })
+    expect(at.downloads.status('it-de').job).toEqual({ kind: 'failed', reason: 'host' })
     expect(from.asked.get('it-de.sqlite')).toBe(1)
+    expect(parts(at.dir)).toEqual([])
+  })
+
+  it('follows a redirect only to a host the packs are served from, and names a refused host in the log', async () => {
+    const from = await release()
+    const permits = releaseOnly('https://github.com/someone/some-addon/releases/download/tag')
+    const allowed = ['https://github.com/a', 'https://release-assets.githubusercontent.com/a', 'https://objects.githubusercontent.com/a']
+    for (const url of allowed) expect(permits(new URL(url))).toBeNull()
+    for (const url of ['https://example.org/a', 'https://github.com.example.org/a', 'https://notgithub.com/a', 'https://evilgithubusercontent.com/a', 'https://127.0.0.1/a']) expect(permits(new URL(url))).toBe('host')
+    expect(permits(new URL('http://github.com/a'))).toBe('insecure')
+    // A mirror named as the place of the packs is itself allowed, and nothing else beside the hosts above.
+    expect(releaseOnly('https://packs.example.org/release')(new URL('https://packs.example.org/x'))).toBeNull()
+
+    // The hub with the real rule over a spec place it accepts: only the redirect is judged.
+    const real = releaseOnly(PACK_RELEASE_URL)
+    const at = await hub(from, { permits: (url) => (url.hostname === '127.0.0.1' ? null : real(url)) })
+    from.handlers.set('de-it.sqlite', (_req, res) => void res.writeHead(302, { location: 'https://packs.example.org/de-it.sqlite' }).end())
+    await fetchAll(at)
+    expect(at.downloads.status('it-de').job).toEqual({ kind: 'failed', reason: 'host' })
+    expect(at.lines.some((line) => line.startsWith('warn') && line.includes('packs.example.org is not a host the packs are served from'))).toBe(true)
     expect(parts(at.dir)).toEqual([])
   })
 

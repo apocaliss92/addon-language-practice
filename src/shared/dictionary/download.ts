@@ -9,11 +9,11 @@ import { PairIdSchema } from '../content/common.js'
  * Why a download did not end with the packs installed. `network`: the place of the packs could not be
  * reached, did not answer in time, or the connection broke; `not-published`: the file is not there;
  * `not-offered`: this version of the addon has no pack for the pair; `insecure`: an address that is not
- * https; `too-large` / `truncated` / `checksum`: the file is not the one the addon pins; `no-space`: the
+ * https; `host`: a redirect to a host the packs are not served from; `too-large` / `truncated` / `checksum`: the file is not the one the addon pins; `no-space`: the
  * disk of the hub is full; `disk`: a file could not be written or deleted; `unreadable`: the files are in
  * place and the hub cannot open them.
  */
-export const PACK_FAILURES = ['network', 'not-published', 'not-offered', 'insecure', 'too-large', 'truncated', 'checksum', 'no-space', 'disk', 'unreadable'] as const
+export const PACK_FAILURES = ['network', 'not-published', 'not-offered', 'insecure', 'host', 'too-large', 'truncated', 'checksum', 'no-space', 'disk', 'unreadable'] as const
 export const PackFailureSchema = z.enum(PACK_FAILURES)
 export type PackFailure = z.infer<typeof PackFailureSchema>
 
@@ -30,7 +30,8 @@ export const PackJobSchema = z.discriminatedUnion('kind', [
 ])
 export type PackJob = z.infer<typeof PackJobSchema>
 
-export const PackStatusSchema = z.object({
+/** What the hub holds and does for a pair, the same for whoever asks. */
+export const PackProgressSchema = z.object({
   pair: z.string(),
   /** Both directions of the pair answer from a pack. */
   installed: z.boolean(),
@@ -38,9 +39,13 @@ export const PackStatusSchema = z.object({
   update: z.boolean(),
   job: PackJobSchema,
 })
+export type PackProgress = z.infer<typeof PackProgressSchema>
+
+/** `dictionary/pack` as it answers one caller: the progress, and whether this caller may remove the packs (an administrator). */
+export const PackStatusSchema = PackProgressSchema.extend({ canRemove: z.boolean() })
 export type PackStatus = z.infer<typeof PackStatusSchema>
 
-/** `remove` deletes the installed packs of the pair. */
+/** `remove` deletes the installed packs of the pair: an administrator's, refused to anyone else. Every other step is any signed-in person's. */
 export const PACK_ACTIONS = ['offer', 'download', 'cancel', 'remove'] as const
 export const PackAskSchema = z.object({ pair: PairIdSchema, action: z.enum(PACK_ACTIONS) })
 export type PackAsk = z.infer<typeof PackAskSchema>

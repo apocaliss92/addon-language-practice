@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { LICENCE_FILE, MANIFEST_FILE, PackManifestSchema } from '../../../shared/dictionary/manifest.js'
@@ -222,5 +222,41 @@ describe('the download of the dictionary packs', () => {
     expect(manifestOf(at.dir)).toMatchObject({ packs: [] })
     await fetchAll(at)
     expect(at.downloads.status('it-de').installed).toBe(true)
+  })
+
+  it('leaves the packs answering when the removal cannot be written down, says so, and a second removal deletes the files', async () => {
+    const from = await release()
+    const at = await hub(from)
+    await fetchAll(at)
+    const before = manifestOf(at.dir)
+    // The manifest is written through this name: a folder there makes the write fail, as a full disk would.
+    const blocker = join(at.dir, `${LICENCE_FILE}${PART_SUFFIX}`)
+    mkdirSync(blocker)
+    expect(at.downloads.ask('it-de', 'remove')).toEqual({ pair: 'it-de', installed: true, update: false, job: { kind: 'failed', reason: 'disk' } })
+    expect(at.lines.some((line) => line.startsWith('warn the dictionary packs of de-it were not removed'))).toBe(true)
+    expect(at.packs.state('de', 'it')).toBe('ready')
+    expect(at.packs.state('it', 'de')).toBe('ready')
+    expect(at.packs.get('de', 'it')?.byKey(K.fahrt)?.head).toBe('Fahrt')
+    expect(manifestOf(at.dir)).toEqual(before)
+    expect(existsSync(join(at.dir, 'de-it.sqlite')) && existsSync(join(at.dir, 'it-de.sqlite'))).toBe(true)
+
+    rmdirSync(blocker)
+    expect(at.downloads.ask('it-de', 'remove')).toEqual({ pair: 'it-de', installed: false, update: false, job: idle })
+    expect(readdirSync(at.dir).sort()).toEqual([LICENCE_FILE, MANIFEST_FILE])
+    expect(manifestOf(at.dir)).toMatchObject({ packs: [] })
+  })
+
+  it('deletes on a removal a file left under a name of the pair that nothing names, and no other file', async () => {
+    const from = await release()
+    const at = await hub(from)
+    await fetchAll(at)
+    at.downloads.ask('it-de', 'remove')
+    // What a hub killed between the manifest and the deletion leaves: the file, named by nothing.
+    writeFileSync(join(at.dir, 'de-it.sqlite'), 'an older pack')
+    writeFileSync(join(at.dir, 'en-it.sqlite'), 'a pack of another pair, placed by hand')
+    writeFileSync(join(at.dir, 'notes.sqlite'), 'not a pack name')
+    expect(at.downloads.ask('it-de', 'remove').job).toEqual(idle)
+    expect(readdirSync(at.dir).sort()).toEqual([LICENCE_FILE, 'en-it.sqlite', MANIFEST_FILE, 'notes.sqlite'].sort())
+    expect(at.lines.some((line) => line.includes('de-it.sqlite is named by nothing'))).toBe(true)
   })
 })

@@ -11,7 +11,8 @@ import type { PackDownload } from './use-pack-download.js'
  * The full dictionary of a pair on the hub: what it is, then one step at a time, each asked by the person
  * (what would be downloaded, the download, stopping it, trying again from the start or putting a failure
  * away, a newer dictionary, removing the installed one after a question). Everything runs on the hub; this
- * card only shows the hub's state (`packCardOf`, `installedCardOf`).
+ * card only shows the hub's state (`packCardOf`, `installedCardOf`), and removing is offered only when the
+ * hub says this person may: the app never works out who is an administrator.
  */
 export function PackCard({ card, download }: { readonly card: PackCardView; readonly download: PackDownload }): React.JSX.Element {
   const t = useAppT()
@@ -41,7 +42,7 @@ export function PackCard({ card, download }: { readonly card: PackCardView; read
       {card.kind === 'installed' ? (
         <>
           {line(t('dict.pack.installed'), 'dict-pack-installed')}
-          <Button label={t('dict.pack.remove')} kind="secondary" busy={download.asking} onPress={remove} testID="dict-pack-remove" />
+          {card.canRemove ? <Button label={t('dict.pack.remove')} kind="secondary" busy={download.asking} onPress={remove} testID="dict-pack-remove" /> : line(t('dict.pack.adminRemoves'), 'dict-pack-admin-removes')}
         </>
       ) : null}
       {card.kind === 'looking' ? (
