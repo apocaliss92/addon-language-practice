@@ -578,6 +578,88 @@
       "dependsOn": [
         "present-endings"
       ]
+    },
+    {
+      "tag": "dative-pronouns-plural",
+      "label": "uns, euch, ihnen",
+      "dependsOn": [
+        "dative-pronouns"
+      ]
+    },
+    {
+      "tag": "konjunktiv-haette",
+      "label": "Ich hätte gern ...",
+      "dependsOn": [
+        "preterite-war-hatte",
+        "gern-lieber"
+      ]
+    },
+    {
+      "tag": "konjunktiv-koennte",
+      "label": "Könnten Sie ...?",
+      "dependsOn": [
+        "modal-koennen",
+        "modal-preterite"
+      ]
+    },
+    {
+      "tag": "pronoun-order",
+      "label": "Ich bringe es Ihnen",
+      "dependsOn": [
+        "dative-indirect-object",
+        "dative-pronouns-plural",
+        "accusative-pronouns"
+      ]
+    },
+    {
+      "tag": "konjunktiv-wuerde",
+      "label": "Ich würde gern kochen",
+      "dependsOn": [
+        "konjunktiv-haette",
+        "moechten-bracket"
+      ]
+    },
+    {
+      "tag": "adjective-endings-definite",
+      "label": "der neue, die neuen",
+      "dependsOn": [
+        "adjective-after-sein",
+        "definite-article-gender",
+        "demonstrative-dieser"
+      ]
+    },
+    {
+      "tag": "adjective-endings-indefinite",
+      "label": "ein neuer, eine neue, ein neues",
+      "dependsOn": [
+        "adjective-endings-definite",
+        "indefinite-article"
+      ]
+    },
+    {
+      "tag": "adjective-endings-accusative",
+      "label": "den neuen, einen neuen",
+      "dependsOn": [
+        "adjective-endings-indefinite",
+        "accusative-masculine"
+      ]
+    },
+    {
+      "tag": "adjective-endings-dative",
+      "label": "mit dem neuen, mit einer neuen",
+      "dependsOn": [
+        "adjective-endings-accusative",
+        "dative-plural",
+        "dative-prepositions"
+      ]
+    },
+    {
+      "tag": "adjective-endings-no-article",
+      "label": "frisches Brot, neue Schuhe",
+      "dependsOn": [
+        "adjective-endings-accusative",
+        "noun-plurals"
+      ]
     }
   ]
 }
