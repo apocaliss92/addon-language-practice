@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
+### Fixed
+
+- Progress saved on the hub is read back on a new phone or a fresh session: it was stored correctly but never returned, so every new device started from zero. Nothing already saved is lost (planning#1396).
+
 ### Added
 
 - I miei errori are grouped by topic, in two sections: Grammar (the grammar point of the exercise, else of its lesson, labelled from the pair's grammar spine) and Words (articles, matching words, how a word is written). Topics with the most mistakes come first and show the latest mistake under their name; a topic opens with the rule of its lesson and each mistake with what you answered, the right form and why, and trains only that topic; the top button trains all. A mistake still leaves after two right answers in a row, and one with no topic is listed under «Other mistakes» (planning#1396).
