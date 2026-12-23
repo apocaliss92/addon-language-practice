@@ -54,10 +54,7 @@ function italianArticle(term: string, gender: Gender): string | null {
 }
 
 /** Italian attaches `si` to the infinitive: lavare > lavarsi, porre > porsi. */
-const ITALIAN_REFLEXIVE: ReflexiveRule = {
-  attach: (lemma) => (lemma.endsWith('si') ? lemma : lemma.endsWith('rre') ? `${lemma.slice(0, -3)}rsi` : lemma.endsWith('e') ? `${lemma.slice(0, -1)}si` : `${lemma}si`),
-  detach: (lemma) => (lemma.endsWith('rsi') ? `${lemma.slice(0, -3)}re` : lemma.endsWith('si') ? lemma.slice(0, -2) : lemma),
-}
+const ITALIAN_REFLEXIVE: ReflexiveRule = (lemma) => (lemma.endsWith('si') ? lemma : lemma.endsWith('rre') ? `${lemma.slice(0, -3)}rsi` : lemma.endsWith('e') ? `${lemma.slice(0, -1)}si` : `${lemma}si`)
 
 const ITALIAN_GENDERS: LanguageProfile['genders'] = [
   { gender: 'masculine', article: 'il' },

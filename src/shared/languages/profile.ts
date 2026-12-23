@@ -20,21 +20,15 @@ export const VERB_FIELDS = ['separable', 'auxiliary', 'participle', 'preterite']
 export type VerbField = (typeof VERB_FIELDS)[number]
 
 /**
- * How a language writes the reflexive pronoun of a verb lemma. `attach` is idempotent: a lemma that already
- * carries the pronoun comes back unchanged. `detach` gives the lemma without it.
+ * Writes the reflexive pronoun of a verb lemma the way the language joins it. A lemma that already carries the
+ * pronoun comes back unchanged.
  */
-export interface ReflexiveRule {
-  readonly attach: (lemma: string) => string
-  readonly detach: (lemma: string) => string
-}
+export type ReflexiveRule = (lemma: string) => string
 
 /** A pronoun written before the lemma, as its own word (German sich, Dutch zich). */
 export function pronounBefore(pronoun: string): ReflexiveRule {
   const prefix = `${pronoun} `
-  return {
-    attach: (lemma) => (lemma.startsWith(prefix) ? lemma : `${prefix}${lemma}`),
-    detach: (lemma) => (lemma.startsWith(prefix) ? lemma.slice(prefix.length) : lemma),
-  }
+  return (lemma) => (lemma.startsWith(prefix) ? lemma : `${prefix}${lemma}`)
 }
 
 export interface LanguageProfile {

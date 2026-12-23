@@ -37,11 +37,6 @@ export function cardIndex(levels: readonly LevelContent[]): ReadonlyMap<string, 
   return cards
 }
 
-/** The word as it is written on a card: a noun with its article (`der Hund`, `l'acqua`), from the language's rule or the noun's own. */
-export function termShown(item: LessonItem, language: Language): string {
-  return shownTerm(profileOf(language), item)
-}
-
 /** The word as the card and the words list name it: a noun with an article keeps its bare term (the gender box carries the article), anything else is the term as shown. */
 export function labelTerm(item: LessonItem, language: Language): string {
   const profile = profileOf(language)
