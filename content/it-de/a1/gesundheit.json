@@ -4,6 +4,12 @@
   "level": "A1",
   "id": "gesundheit",
   "title": "Salute e appuntamenti",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 33,
+    "dropped": 1
+  },
   "lessons": [
     {
       "id": "mein-kopf-tut-weh",
@@ -13,7 +19,7 @@
       "grammar": "«wehtun» e le parti del corpo: Mein Kopf tut weh",
       "grammarTag": "dative-pronouns",
       "intro": {
-        "text": "Per dire che una parte del corpo fa male si usa «wehtun», che si separa: Mein Kopf tut weh. Se la parte è plurale il verbo fa «tun»: Meine Füße tun weh. Si può dire anche chi sente il dolore, al dativo: Mir tut der Kopf weh. Der Arm tut mir weh. Tutti questi nomi sono maschili, femminili o neutri: der Kopf, die Hand, das Bein.",
+        "text": "Per dire che una parte del corpo fa male si usa «wehtun», che si separa: Mein Kopf tut weh. Se la parte è plurale il verbo fa «tun»: Meine Füße tun weh. Si può dire anche chi sente il dolore, al dativo: Mir tut der Kopf weh. Der Arm tut mir weh. Impara ogni nome con il suo articolo, perché spesso il genere non è quello italiano: der Kopf, die Hand, das Bein.",
         "examples": [
           {
             "text": "Mein Kopf tut weh.",
@@ -96,7 +102,7 @@
           "illustrable": true,
           "examples": [
             {
-              "text": "Der Rücken tut weh.",
+              "text": "Der Rücken tut mir weh.",
               "translation": "Mi fa male la schiena."
             }
           ]
@@ -130,8 +136,8 @@
           "illustrable": true,
           "examples": [
             {
-              "text": "Die Hand ist kalt.",
-              "translation": "La mano è fredda."
+              "text": "Die Hand ist klein.",
+              "translation": "La mano è piccola."
             }
           ]
         },
@@ -304,7 +310,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«der Bauch» è maschile: con «der». «mir» è la persona che sente il dolore.",
+          "explanation": "«der Bauch» è maschile ed è il soggetto: «der». «mir» è la persona che sente il dolore.",
           "type": "fill",
           "prompt": "Mir tut der ___ weh. (la pancia)",
           "answers": [
@@ -356,7 +362,8 @@
           "answers": [
             "Mir tut der Arm weh",
             "Mein Arm tut weh",
-            "Der Arm tut mir weh"
+            "Der Arm tut mir weh",
+            "Mein Arm tut mir weh"
           ],
           "full": "Mir tut der Arm weh."
         },
@@ -368,7 +375,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "La domanda comincia con il verbo. «der Zahn» è maschile; con «dir» si dice a chi dai del tu.",
+          "explanation": "La domanda comincia con il verbo. «der Zahn» è maschile; «dir» vuol dire «a te».",
           "type": "translate",
           "prompt": "Ti fa male il dente?",
           "answers": [
@@ -533,8 +540,8 @@
           "level": "A1",
           "examples": [
             {
-              "text": "Ich war gestern müde.",
-              "translation": "Ieri ero stanco."
+              "text": "Ich bin seit gestern müde.",
+              "translation": "Sono stanco da ieri."
             }
           ]
         },
@@ -561,8 +568,8 @@
           "level": "A1",
           "examples": [
             {
-              "text": "Ich bin heute gesund.",
-              "translation": "Oggi sto bene."
+              "text": "Das Kind ist gesund.",
+              "translation": "Il bambino è sano."
             }
           ]
         },
@@ -757,7 +764,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«der Husten» non ha l'articolo con «haben» quando si dice un sintomo.",
+          "explanation": "Con «haben», «Husten» sta di solito senza articolo, come «Fieber» e «Schnupfen».",
           "type": "fill",
           "prompt": "Ich habe seit gestern ___. (la tosse)",
           "answers": [
@@ -823,12 +830,16 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«seit einer Woche» è un blocco fisso. «die Erkältung» è femminile: «eine Erkältung».",
+          "explanation": "«seit einer Woche» è un blocco fisso. «die Erkältung» è femminile: «eine Erkältung». Va bene anche «Schnupfen» (senza articolo), e si dice spesso «Ich bin erkältet».",
           "type": "translate",
           "prompt": "Ho il raffreddore da una settimana.",
           "answers": [
             "Ich habe seit einer Woche eine Erkältung",
-            "Seit einer Woche habe ich eine Erkältung"
+            "Seit einer Woche habe ich eine Erkältung",
+            "Ich habe seit einer Woche Schnupfen",
+            "Seit einer Woche habe ich Schnupfen",
+            "Ich bin seit einer Woche erkältet",
+            "Seit einer Woche bin ich erkältet"
           ],
           "full": "Ich habe seit einer Woche eine Erkältung."
         },
@@ -840,7 +851,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «haben» e un sintomo non si usa l'articolo. La domanda comincia con il verbo.",
+          "explanation": "«Husten» e «Schnupfen» stanno di solito senza articolo; «eine Erkältung» invece lo vuole. La domanda comincia con il verbo.",
           "type": "translate",
           "prompt": "Hai la tosse e il naso che cola?",
           "answers": [
@@ -940,7 +951,7 @@
       "grammar": "L'imperativo con «du» e con «ihr»: Trink viel Tee!",
       "grammarTag": "imperative-du-ihr",
       "intro": {
-        "text": "A un amico si dà un consiglio con l'imperativo «du»: l'infinito senza «-en» e senza pronome. Trink viel Tee! Bleib zu Hause! Con «nehmen» il verbo mantiene la «i»: Nimm eine Tablette! Con «schlafen» la vocale non cambia: Schlaf viel! Con un verbo separabile il prefisso va in fondo: Pass auf! A più amici: Trinkt viel Tee! Bleibt zu Hause! Una formula da ricordare: an die frische Luft gehen è un blocco fisso.",
+        "text": "A un amico si dà un consiglio con l'imperativo «du»: l'infinito senza «-en» e senza pronome. Trink viel Tee! Bleib zu Hause! Se con «du» la «e» diventa «i», la «i» resta: du nimmst → Nimm! du vergisst → Vergiss! La «ä» invece non resta: du schläfst → Schlaf! Con un verbo separabile il prefisso va in fondo: Pass auf! A più amici: Trinkt viel Tee! Bleibt zu Hause! «an die frische Luft gehen» (uscire all'aria aperta) è un blocco fisso.",
         "examples": [
           {
             "text": "Trink viel Tee!",
@@ -1064,8 +1075,8 @@
           "plural": null,
           "examples": [
             {
-              "text": "Die Luft ist kalt.",
-              "translation": "L'aria è fredda."
+              "text": "Die Luft ist hier sehr gut.",
+              "translation": "L'aria qui è molto buona."
             }
           ]
         },
@@ -1192,19 +1203,19 @@
           "answer": 2
         },
         {
-          "id": "trink-viel-tee-nimm-tablette",
+          "id": "trink-viel-tee-vergiss",
           "items": [
-            "tablette"
+            "schluessel"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "L'imperativo di «nehmen» è «Nimm», con la «i».",
+          "explanation": "«du vergisst» perde la «-t» e il pronome: «Vergiss!». La «i» resta.",
           "type": "fill",
-          "prompt": "___ eine Tablette! (Prendi)",
+          "prompt": "___ den Schlüssel nicht! (non dimenticare)",
           "answers": [
-            "Nimm"
+            "Vergiss"
           ],
-          "full": "Nimm eine Tablette!"
+          "full": "Vergiss den Schlüssel nicht!"
         },
         {
           "id": "trink-viel-tee-schlaf",
@@ -1213,14 +1224,14 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«schlafen» non cambia vocale nell'imperativo: «Schlaf!».",
+          "explanation": "«schlafen» non cambia vocale nell'imperativo: «Schlaf!». «Schlafe!» è corretto ma meno comune.",
           "type": "fill",
-          "prompt": "___ bitte viel! (Dormi)",
+          "prompt": "___ gut! (Dormi)",
           "answers": [
             "Schlaf",
             "Schlafe"
           ],
-          "full": "Schlaf bitte viel!"
+          "full": "Schlaf gut!"
         },
         {
           "id": "trink-viel-tee-pass",
@@ -1278,14 +1289,18 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«bleiben» è regolare: «Bleib!». «zu Hause» dice dove resti.",
+          "explanation": "«bleiben» è regolare: «Bleib!». «zu Hause» dice dove resti; si scrive anche «zuhause».",
           "type": "translate",
           "prompt": "Resta a casa, per favore!",
           "answers": [
             "Bleib bitte zu Hause",
             "Bleib zu Hause, bitte",
             "Bleibe bitte zu Hause",
-            "Bleib zu Hause bitte"
+            "Bitte bleib zu Hause",
+            "Bleibe zu Hause, bitte",
+            "Bleib bitte zuhause",
+            "Bleib zuhause, bitte",
+            "Bitte bleib zuhause"
           ],
           "full": "Bleib bitte zu Hause!"
         },
@@ -1299,7 +1314,7 @@
           "activity": "writing",
           "explanation": "«an die frische Luft gehen» è un blocco fisso: lo impari così com'è.",
           "type": "reorder",
-          "prompt": "Vai all'aria aperta!",
+          "prompt": "Esci all'aria aperta!",
           "words": [
             "die",
             "Luft",
@@ -1371,7 +1386,7 @@
       "grammar": "«sollen»: un consiglio o un ordine di un'altra persona",
       "grammarTag": "modal-sollen",
       "intro": {
-        "text": "«sollen» si usa quando un'altra persona ti dice che cosa fare. Der Arzt sagt: Ich soll mehr schlafen. Come gli altri modali, l'infinito va in fondo alla frase: Du sollst die Tablette einmal täglich nehmen. Le forme: ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen. «sagen» introduce quello che dice il medico. «Gesundheit!» si dice a chi starnutisce.",
+        "text": "«sollen» si usa quando un'altra persona ti dice che cosa fare. Der Arzt sagt, ich soll mehr schlafen. Dopo la virgola la frase ha il suo ordine normale. Con i due punti, invece, riporti le parole esatte del medico. Come gli altri modali, l'infinito va in fondo alla frase: Du sollst die Tablette einmal täglich nehmen. Le forme: ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen. «sagen» introduce quello che dice il medico. «Gesundheit!» si dice a chi starnutisce.",
         "examples": [
           {
             "text": "Ich soll mehr schlafen.",
@@ -1431,8 +1446,8 @@
           "preterite": "sagte",
           "examples": [
             {
-              "text": "Der Arzt sagt nichts.",
-              "translation": "Il medico non dice niente."
+              "text": "Was sagt der Arzt?",
+              "translation": "Che cosa dice il medico?"
             }
           ]
         },
@@ -1559,8 +1574,8 @@
           "level": "A1",
           "examples": [
             {
-              "text": "Ich komme einmal pro Woche.",
-              "translation": "Vengo una volta alla settimana."
+              "text": "Ich esse nur einmal am Tag.",
+              "translation": "Mangio solo una volta al giorno."
             }
           ]
         },
@@ -1587,8 +1602,8 @@
           "level": "A1",
           "examples": [
             {
-              "text": "Der Termin ist wichtig.",
-              "translation": "L'appuntamento è importante."
+              "text": "Die Frage ist wichtig.",
+              "translation": "La domanda è importante."
             }
           ]
         }
@@ -1603,7 +1618,7 @@
           "activity": "cards",
           "explanation": "Con «du» il verbo fa «sollst». «soll» è per «ich», «er», «sie», «es».",
           "type": "choice",
-          "prompt": "Der Arzt sagt: Du ___ mehr schlafen. Quale forma?",
+          "prompt": "Der Arzt sagt, du ___ mehr schlafen. Quale forma?",
           "options": [
             "soll",
             "sollt",
@@ -1623,9 +1638,9 @@
           "type": "choice",
           "prompt": "Come dici «Il medico mi dice di fare sport»?",
           "options": [
-            "Der Arzt sagt: Ich soll Sport machen.",
-            "Der Arzt sagt: Ich sollen Sport machen.",
-            "Der Arzt sagt: Ich soll machen Sport."
+            "Der Arzt sagt, ich soll Sport machen.",
+            "Der Arzt sagt, ich sollen Sport machen.",
+            "Der Arzt sagt, ich soll machen Sport."
           ],
           "answer": 0
         },
@@ -1672,11 +1687,11 @@
           "activity": "writing",
           "explanation": "«sagen» è regolare: con «der Arzt» fa «sagt».",
           "type": "fill",
-          "prompt": "Der Arzt ___: Ich soll im Bett bleiben. (dice)",
+          "prompt": "Der Arzt ___, ich soll im Bett bleiben. (dice)",
           "answers": [
             "sagt"
           ],
-          "full": "Der Arzt sagt: Ich soll im Bett bleiben."
+          "full": "Der Arzt sagt, ich soll im Bett bleiben."
         },
         {
           "id": "der-arzt-sagt-gesundheit",
@@ -1686,11 +1701,12 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«die Gesundheit» è la salute e di solito non ha plurale. Si dice «Gesundheit!» anche a chi starnutisce.",
+          "explanation": "«die Gesundheit» è la salute e non ha plurale. In una frase generale come questa si può dire con o senza articolo. Si dice «Gesundheit!» anche a chi starnutisce.",
           "type": "fill",
           "prompt": "___ ist wichtig. (La salute)",
           "answers": [
-            "Gesundheit"
+            "Gesundheit",
+            "Die Gesundheit"
           ],
           "full": "Gesundheit ist wichtig."
         },
@@ -1703,13 +1719,16 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Quando riferisci quello che ti dice il medico si usa «sollen». L'infinito va in fondo.",
+          "explanation": "Quando riferisci quello che ti dice il medico si usa «sollen». L'infinito va in fondo. È giusto anche «dass ich mehr schlafen soll», che imparerai più avanti.",
           "type": "translate",
           "prompt": "Il medico mi dice di dormire di più.",
           "answers": [
-            "Der Arzt sagt: Ich soll mehr schlafen"
+            "Der Arzt sagt, ich soll mehr schlafen",
+            "Der Arzt sagt mir, ich soll mehr schlafen",
+            "Der Arzt sagt, dass ich mehr schlafen soll",
+            "Der Arzt sagt mir, dass ich mehr schlafen soll"
           ],
-          "full": "Der Arzt sagt: Ich soll mehr schlafen."
+          "full": "Der Arzt sagt, ich soll mehr schlafen."
         },
         {
           "id": "der-arzt-sagt-krankenhaus",
@@ -1723,9 +1742,12 @@
           "type": "translate",
           "prompt": "Il medico dice alla paziente di restare in ospedale.",
           "answers": [
-            "Der Arzt sagt: Die Patientin soll im Krankenhaus bleiben"
+            "Der Arzt sagt, die Patientin soll im Krankenhaus bleiben",
+            "Der Arzt sagt der Patientin, sie soll im Krankenhaus bleiben",
+            "Der Arzt sagt, dass die Patientin im Krankenhaus bleiben soll",
+            "Der Arzt sagt der Patientin, dass sie im Krankenhaus bleiben soll"
           ],
-          "full": "Der Arzt sagt: Die Patientin soll im Krankenhaus bleiben."
+          "full": "Der Arzt sagt, die Patientin soll im Krankenhaus bleiben."
         },
         {
           "id": "der-arzt-sagt-stress",
@@ -1739,9 +1761,12 @@
           "type": "translate",
           "prompt": "Il medico mi dice di avere meno stress.",
           "answers": [
-            "Der Arzt sagt: Ich soll weniger Stress haben"
+            "Der Arzt sagt, ich soll weniger Stress haben",
+            "Der Arzt sagt mir, ich soll weniger Stress haben",
+            "Der Arzt sagt, dass ich weniger Stress haben soll",
+            "Der Arzt sagt mir, dass ich weniger Stress haben soll"
           ],
-          "full": "Der Arzt sagt: Ich soll weniger Stress haben."
+          "full": "Der Arzt sagt, ich soll weniger Stress haben."
         },
         {
           "id": "der-arzt-sagt-tablette",
@@ -1791,6 +1816,15 @@
               "die",
               "Tablette",
               "nehmen"
+            ],
+            [
+              "Du",
+              "sollst",
+              "einmal",
+              "täglich",
+              "die",
+              "Tablette",
+              "nehmen"
             ]
           ]
         },
@@ -1823,8 +1857,7 @@
           "type": "dictation",
           "spoken": "Meine Nase tut weh, aber ich habe kein Fieber.",
           "answers": [
-            "Meine Nase tut weh, aber ich habe kein Fieber",
-            "Meine Nase tut weh aber ich habe kein Fieber"
+            "Meine Nase tut weh, aber ich habe kein Fieber"
           ]
         },
         {
@@ -1914,8 +1947,8 @@
           "plural": "Uhrzeiten",
           "examples": [
             {
-              "text": "Die Uhrzeit ist spät.",
-              "translation": "L'orario è tardi."
+              "text": "Welche Uhrzeit passt Ihnen?",
+              "translation": "Che orario Le va bene?"
             }
           ]
         },
@@ -2149,8 +2182,7 @@
           "type": "fill",
           "prompt": "Ist der Dienstag ___? (possibile)",
           "answers": [
-            "möglich",
-            "moeglich"
+            "möglich"
           ],
           "full": "Ist der Dienstag möglich?"
         },
@@ -2172,7 +2204,9 @@
             "Ich habe einen Termin am Montag um zehn Uhr",
             "Ich habe am Montag um zehn einen Termin",
             "Am Montag um zehn habe ich einen Termin",
-            "Ich habe einen Termin am Montag um zehn"
+            "Ich habe einen Termin am Montag um zehn",
+            "Am Montag habe ich um zehn Uhr einen Termin",
+            "Am Montag habe ich um zehn einen Termin"
           ],
           "full": "Ich habe am Montag um zehn Uhr einen Termin."
         },
@@ -2205,7 +2239,8 @@
           "prompt": "Il calendario è sul tavolo.",
           "answers": [
             "Der Kalender ist auf dem Tisch",
-            "Der Kalender liegt auf dem Tisch"
+            "Der Kalender liegt auf dem Tisch",
+            "Der Kalender steht auf dem Tisch"
           ],
           "full": "Der Kalender ist auf dem Tisch."
         },

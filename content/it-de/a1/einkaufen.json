@@ -4,6 +4,12 @@
   "level": "A1",
   "id": "einkaufen",
   "title": "Vestiti e regali",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 26,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "was-traegst-du",
@@ -390,7 +396,7 @@
           "answers": [
             "Ich ziehe die Jacke an",
             "Ich ziehe meine Jacke an",
-            "Ich ziehe eine Jacke an"
+            "Ich ziehe mir die Jacke an"
           ],
           "full": "Ich ziehe die Jacke an."
         },
@@ -459,8 +465,7 @@
           "type": "dictation",
           "spoken": "Das T-Shirt ist neu, aber der Rock ist alt.",
           "answers": [
-            "Das T-Shirt ist neu, aber der Rock ist alt",
-            "Das T-Shirt ist neu aber der Rock ist alt"
+            "Das T-Shirt ist neu, aber der Rock ist alt"
           ]
         },
         {
@@ -485,7 +490,7 @@
       "grammar": "I colori dopo «sein»: Das Hemd ist blau",
       "grammarTag": "adjective-after-sein",
       "intro": {
-        "text": "Per chiedere il colore: Welche Farbe hat dein Auto? Si risponde con «sein» e il colore, senza desinenze: Mein Auto ist blau. Il colore resta uguale con der, die e das: Der Rock ist rot, die Hose ist rot, das Hemd ist rot. «rosa» e «orange» non cambiano mai. «bunt» vuol dire con molti colori. Con «finden» dai un'opinione: Ich finde die Jacke bunt.",
+        "text": "Per chiedere il colore: Welche Farbe hat dein Auto? Si risponde con «sein» e il colore, senza desinenze: Mein Auto ist blau. Il colore resta uguale con der, die e das: Der Rock ist rot, die Hose ist rot, das Hemd ist rot. «bunt» vuol dire con molti colori. Con «finden» dai un'opinione: Ich finde die Jacke bunt.",
         "examples": [
           {
             "text": "Welche Farbe hat dein Auto?",
@@ -685,7 +690,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "Una tomate matura è rossa: «rot». «blau» è blu e «schwarz» è nero.",
+          "explanation": "Un pomodoro maturo è rosso: «rot». «blau» è blu e «schwarz» è nero.",
           "type": "choice",
           "prompt": "Die Tomate ist ___. Quale colore?",
           "options": [
@@ -752,12 +757,11 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«weiß» è bianco. In tedesco la lettera «ß» si può scrivere anche «ss».",
+          "explanation": "«weiß» è bianco. Si scrive con «ß»; se la tastiera non ha questa lettera si usa «ss», come si fa sempre in Svizzera.",
           "type": "fill",
           "prompt": "Das Hemd ist ___. (bianco)",
           "answers": [
-            "weiß",
-            "weiss"
+            "weiß"
           ],
           "full": "Das Hemd ist weiß."
         },
@@ -862,7 +866,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«rosa» e «orange» non cambiano mai, neanche con nomi diversi.",
+          "explanation": "«rosa» si scrive come in italiano, «orange» come in francese. Dopo «sein» nessun colore cambia.",
           "type": "dictation",
           "spoken": "Mein Rock ist rosa und orange.",
           "answers": [
@@ -927,13 +931,13 @@
     },
     {
       "id": "das-gefaellt-mir",
-      "title": "Mi piace, mi sta bene",
+      "title": "Mi piace, mi va bene",
       "canDo": "So dire se un vestito mi piace, se mi va bene e chiedere aiuto.",
       "topic": "public",
       "grammar": "I pronomi al dativo: mir, dir, ihm, ihr, Ihnen",
       "grammarTag": "dative-pronouns",
       "intro": {
-        "text": "Con alcuni verbi la persona è al dativo: mir (a me), dir (a te), ihm (a lui), ihr (a lei), Ihnen (a Lei). «gefallen»: la cosa è il soggetto, la persona il dativo. Die Jacke gefällt mir vuol dire: mi piace la giacca. «passen» dice se un capo va bene: Die Hose passt mir. «gehören» dice di chi è: Der Mantel gehört ihm. «helfen» vuole il dativo: Ich helfe dir. Kannst du mir helfen? Per «Lei» si usa «Ihnen»: Kann ich Ihnen helfen? «lang» è la lunghezza di una cosa; il tempo che dura è «lange».",
+        "text": "Con alcuni verbi la persona è al dativo: mir (a me), dir (a te), ihm (a lui), ihr (a lei), Ihnen (a Lei). «gefallen»: la cosa è il soggetto, la persona il dativo. Die Jacke gefällt mir vuol dire: mi piace la giacca. «passen» dice se un capo va bene di misura: Die Hose passt mir. «gehören» dice di chi è: Der Mantel gehört ihm. «helfen» vuole il dativo: Ich helfe dir. Kannst du mir helfen? Per «Lei» si usa «Ihnen»: Kann ich Ihnen helfen? «lang» è la lunghezza di una cosa; il tempo che dura è «lange».",
         "examples": [
           {
             "text": "Die Jacke gefällt mir.",
@@ -941,7 +945,7 @@
           },
           {
             "text": "Die Schuhe passen ihm nicht.",
-            "translation": "Le scarpe non gli stanno bene."
+            "translation": "Le scarpe non gli vanno bene."
           },
           {
             "text": "Ich helfe dir.",
@@ -1044,14 +1048,17 @@
               "text": "Die Jacke gefällt mir.",
               "translation": "Mi piace la giacca."
             }
-          ]
+          ],
+          "governs": {
+            "case": "dative"
+          }
         },
         {
           "kind": "word",
           "pos": "verb",
           "id": "passen",
           "term": "passen",
-          "meaning": "andare bene, stare bene",
+          "meaning": "andare bene (di misura)",
           "level": "A1",
           "separable": false,
           "auxiliary": "hat",
@@ -1060,9 +1067,12 @@
           "examples": [
             {
               "text": "Die Schuhe passen mir nicht.",
-              "translation": "Le scarpe non mi stanno bene."
+              "translation": "Le scarpe non mi vanno bene."
             }
-          ]
+          ],
+          "governs": {
+            "case": "dative"
+          }
         },
         {
           "kind": "word",
@@ -1080,7 +1090,10 @@
               "text": "Das Buch gehört mir.",
               "translation": "Il libro è mio."
             }
-          ]
+          ],
+          "governs": {
+            "case": "dative"
+          }
         },
         {
           "kind": "word",
@@ -1182,7 +1195,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "A una persona a cui dai del Lei si dice «Ihnen». «dir» è per chi dai del tu. «helfen» vuole il dativo, non «Sie».",
+          "explanation": "A una persona a cui dai del Lei si dice «Ihnen». «dir» è per una persona a cui dai del tu. «helfen» vuole il dativo, e «Sie» non lo è.",
           "type": "choice",
           "prompt": "Una signora che non conosci. Come le chiedi «Posso aiutarla?»",
           "options": [
@@ -1205,7 +1218,7 @@
           "options": [
             "I pantaloni non mi piacciono.",
             "I pantaloni non sono miei.",
-            "I pantaloni non mi stanno bene."
+            "I pantaloni non mi vanno bene."
           ],
           "answer": 2
         },
@@ -1268,8 +1281,7 @@
           "type": "fill",
           "prompt": "Welche ___ haben Sie? (taglia)",
           "answers": [
-            "Größe",
-            "Groesse"
+            "Größe"
           ],
           "full": "Welche Größe haben Sie?"
         },
@@ -1284,7 +1296,7 @@
           "activity": "writing",
           "explanation": "«die Jacke» è il soggetto e «mir» la persona a cui piace: il verbo fa «gefällt».",
           "type": "translate",
-          "prompt": "Mi piace la giacca.",
+          "prompt": "Mi piace la giacca. (con «gefallen»)",
           "answers": [
             "Die Jacke gefällt mir",
             "Mir gefällt die Jacke"
@@ -1302,7 +1314,7 @@
           "activity": "writing",
           "explanation": "Con «die Schuhe» al plurale il verbo fa «passen». «nicht» sta dopo il dativo.",
           "type": "translate",
-          "prompt": "Le scarpe non ti stanno bene.",
+          "prompt": "Le scarpe non ti vanno bene. (la misura)",
           "answers": [
             "Die Schuhe passen dir nicht",
             "Dir passen die Schuhe nicht"
@@ -1318,13 +1330,10 @@
           "activity": "writing",
           "explanation": "Con «können» l'infinito va in fondo. «mir» è il dativo: «helfen» vuole il dativo.",
           "type": "translate",
-          "prompt": "Può aiutarmi, per favore?",
+          "prompt": "(dando del Lei) Può aiutarmi, per favore?",
           "answers": [
             "Können Sie mir bitte helfen",
-            "Können Sie mir helfen, bitte",
-            "Können Sie mir helfen bitte",
-            "Können Sie mir helfen",
-            "Können Sie mir bitte helfen"
+            "Können Sie mir helfen, bitte"
           ],
           "full": "Können Sie mir bitte helfen?"
         },
@@ -1503,8 +1512,8 @@
           "illustrable": true,
           "examples": [
             {
-              "text": "Die Kasse ist dort.",
-              "translation": "La cassa è lì."
+              "text": "Die Kasse ist hier.",
+              "translation": "La cassa è qui."
             }
           ]
         },
@@ -1683,7 +1692,7 @@
           "activity": "writing",
           "explanation": "Con «möchte» l'infinito va in fondo, e «anprobieren» resta intero.",
           "type": "fill",
-          "prompt": "Ich möchte diesen Pullover ___. (provare)",
+          "prompt": "Ich möchte diesen Pullover ___. (provare un capo)",
           "answers": [
             "anprobieren"
           ],
@@ -1699,7 +1708,7 @@
           "activity": "writing",
           "explanation": "Con «können» l'infinito va in fondo: «umtauschen».",
           "type": "fill",
-          "prompt": "Kann ich das Hemd ___? (cambiare)",
+          "prompt": "Kann ich das Hemd ___? (cambiare un acquisto)",
           "answers": [
             "umtauschen"
           ],
@@ -1714,11 +1723,11 @@
           "activity": "writing",
           "explanation": "«die Kasse» è la cassa del negozio, femminile.",
           "type": "fill",
-          "prompt": "Dort ist die ___. (cassa)",
+          "prompt": "Wo ist die ___? (cassa)",
           "answers": [
             "Kasse"
           ],
-          "full": "Dort ist die Kasse."
+          "full": "Wo ist die Kasse?"
         },
         {
           "id": "im-geschaeft-angebot",
@@ -1743,12 +1752,15 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«das Geschäft» è neutro. Nel parlato si dice anche «ist zu».",
+          "explanation": "«das Geschäft» è neutro. Nel parlato si dice anche «ist zu»; un negozio è anche «der Laden».",
           "type": "translate",
           "prompt": "Il negozio è chiuso.",
           "answers": [
             "Das Geschäft ist geschlossen",
-            "Das Geschäft ist zu"
+            "Das Geschäft ist zu",
+            "Das Geschäft hat geschlossen",
+            "Der Laden ist geschlossen",
+            "Der Laden ist zu"
           ],
           "full": "Das Geschäft ist geschlossen."
         },
@@ -1765,7 +1777,9 @@
           "prompt": "Il grande magazzino è aperto.",
           "answers": [
             "Das Kaufhaus ist geöffnet",
-            "Das Kaufhaus ist offen"
+            "Das Kaufhaus ist offen",
+            "Das Kaufhaus hat geöffnet",
+            "Das Kaufhaus ist auf"
           ],
           "full": "Das Kaufhaus ist geöffnet."
         },
@@ -1872,8 +1886,8 @@
             "translation": "Do un giocattolo al bambino."
           },
           {
-            "text": "Was schenkst du zum Geburtstag?",
-            "translation": "Che cosa regali per il compleanno?"
+            "text": "Was schenkst du Anna zum Geburtstag?",
+            "translation": "Che cosa regali ad Anna per il compleanno?"
           }
         ]
       },
@@ -2205,7 +2219,9 @@
           "type": "translate",
           "prompt": "Regalo dei fiori a mia madre.",
           "answers": [
-            "Ich schenke meiner Mutter Blumen"
+            "Ich schenke meiner Mutter Blumen",
+            "Meiner Mutter schenke ich Blumen",
+            "Ich schenke meiner Mutter ein paar Blumen"
           ],
           "full": "Ich schenke meiner Mutter Blumen."
         },
@@ -2217,11 +2233,12 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Il nome proprio non cambia al dativo. «der Brief» è maschile: «einen Brief».",
+          "explanation": "Il nome proprio non cambia al dativo. «der Brief» è maschile: «einen Brief». Si dice anche «einen Brief an Anna».",
           "type": "translate",
           "prompt": "Paul manda una lettera ad Anna.",
           "answers": [
-            "Paul schickt Anna einen Brief"
+            "Paul schickt Anna einen Brief",
+            "Paul schickt einen Brief an Anna"
           ],
           "full": "Paul schickt Anna einen Brief."
         },
@@ -2276,6 +2293,14 @@
               "ich",
               "einen",
               "Ring"
+            ],
+            [
+              "Einen",
+              "Ring",
+              "schenke",
+              "ich",
+              "meinem",
+              "Vater"
             ]
           ]
         },
