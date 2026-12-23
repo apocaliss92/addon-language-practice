@@ -2,6 +2,25 @@ import type { StoreDoor } from '../progress-store.js'
 
 type Row = Record<string, unknown>
 
+/**
+ * What the real engine answers for a TEXT column whose text is a JSON object or array: the parsed value, not the
+ * text that was written. A door that returned the text would hide every reader that insists on a string.
+ */
+function engineRead(row: Row): Row {
+  const out: Row = {}
+  for (const [key, value] of Object.entries(row)) out[key] = typeof value === 'string' ? parsedIfStructured(value) : value
+  return out
+}
+
+function parsedIfStructured(text: string): unknown {
+  if (!/^\s*[[{]/.test(text)) return text
+  try {
+    return JSON.parse(text)
+  } catch {
+    return text
+  }
+}
+
 /** An in-memory door that honours the composite key like the real store: an upsert on the conflict columns replaces the row. */
 export function memoryDoor(): StoreDoor & { readonly rows: Row[]; readonly declared: string[] } {
   const rows: Row[] = []
@@ -18,7 +37,7 @@ export function memoryDoor(): StoreDoor & { readonly rows: Row[]; readonly decla
     query: async (collection, where, page) => {
       const found = rows.filter((row) => own(row) === collection && Object.entries(where ?? {}).every(([key, value]) => row[key] === value))
       const window = page === undefined ? found : found.slice(page.offset, page.offset + page.limit)
-      return window.map((row) => ({ ...row }))
+      return window.map((row) => engineRead(row))
     },
     upsert: async (collection, conflict, batch) => {
       for (const incoming of batch) {

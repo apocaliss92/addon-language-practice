@@ -93,6 +93,17 @@ function asString(value: unknown): string | null {
   return typeof value === 'string' ? value : null
 }
 
+/**
+ * A TEXT column that holds JSON text comes back from the settings engine already parsed (an object or an array),
+ * so a reader that insisted on a string saw no shard at all and every learner looked new. The shard readers
+ * take the text back by serialising what came; the order of keys is the one stored.
+ */
+function textOf(value: unknown): string | null {
+  if (typeof value === 'string') return value
+  if (value === null || value === undefined) return null
+  return typeof value === 'object' ? JSON.stringify(value) : null
+}
+
 function parseIds(text: string | undefined): readonly string[] {
   if (text === undefined) return []
   try {
@@ -263,7 +274,7 @@ export class ProgressStore {
     const values = new Map<string, string>()
     for (const row of rows) {
       const shard = asString(row['shard'])
-      const value = asString(row['value'])
+      const value = textOf(row['value'])
       if (shard !== null && value !== null) values.set(shard, value)
     }
     const head = values.get(HEAD)
