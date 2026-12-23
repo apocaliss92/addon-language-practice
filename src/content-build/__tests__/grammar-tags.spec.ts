@@ -76,6 +76,33 @@ describe('writing is strict for a pair with a spine', () => {
     expect(codes(out.findings)).toContain('grammar-tag-order')
   })
 
+  it('follows the level index for what comes first, not the file names', () => {
+    // `alpha.json` sorts before `tiere.json`, but the level index lists `tiere` first: `article` is introduced before `plural`.
+    const first = unitWith('article')
+    const second = unitWith('plural')
+    const lesson = second.lessons[0]
+    if (lesson === undefined) throw new Error('lesson')
+    const alpha: UnitFile = { ...second, id: 'alpha', lessons: [{ ...lesson, id: 'alpha-lesson', exercises: lesson.exercises.map((e) => ({ ...e, id: `alpha-lesson-${e.id}` })) }] }
+    const base = sampleTree().pairs[0] as PairTree
+    const level = base.levels[0]
+    if (level === undefined) throw new Error('level')
+    const pair: PairTree = {
+      ...base,
+      grammar: { file: 'it-de/grammar.json', json: spine() },
+      levels: [
+        {
+          ...level,
+          index: { ...level.index, json: { ...(level.index.json as object), units: [{ id: 'tiere', title: 'Tiere' }, { id: 'alpha', title: 'Alpha' }] } },
+          units: [
+            { file: 'it-de/a1/alpha.json', json: alpha },
+            { file: 'it-de/a1/tiere.json', json: first },
+          ],
+        },
+      ],
+    }
+    expect(codes(buildContent({ pairs: [pair] }, NOW).findings)).not.toContain('grammar-tag-order')
+  })
+
   it('refuses a spine that lists a tag twice, depends on an unknown tag, or on a later one', () => {
     const twice = { ...spine(), points: [...spine().points, { tag: 'article', label: 'Ancora', dependsOn: [] }] }
     expect(codes(build(unitWith('article'), twice).findings)).toContain('grammar-spine-duplicate')

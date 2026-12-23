@@ -140,6 +140,12 @@ export function modelOf(tree: PairTree, findings: Finding[]): PairModel | null {
         incomplete = true
       }
     }
+    // The order of the units is the level index's, never the file names': what a lesson may rely on is what comes before it.
+    const position = (file: string): number => {
+      const at = index.units.findIndex((u) => u.id === file.replace(/^.*\//, '').replace(/\.json$/, ''))
+      return at === -1 ? Number.MAX_SAFE_INTEGER : at
+    }
+    units.sort((a, b) => position(a.file) - position(b.file))
     const deck = lt.idioms === null ? null : parseFile(IdiomDeckSchema, lt.idioms, findings)
     if (lt.idioms !== null && deck === null) incomplete = true
     levels.push({ level: level.data, index, indexFile: lt.index.file, units, deck: deck === null || lt.idioms === null ? null : { file: lt.idioms.file, deck } })

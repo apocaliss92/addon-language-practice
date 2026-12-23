@@ -1,0 +1,2341 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A1",
+  "id": "meine-sachen",
+  "title": "Le cose intorno a me",
+  "lessons": [
+    {
+      "id": "was-ist-das",
+      "title": "Che cos'è?",
+      "canDo": "So chiedere che cos'è un oggetto e dirne il nome con der, die o das.",
+      "topic": "personal",
+      "grammar": "der, die, das: ogni nome ha un genere da imparare con l'articolo",
+      "grammarTag": "definite-article-gender",
+      "intro": {
+        "text": "Per chiedere che cos'è una cosa si dice «Was ist das?» e si risponde «Das ist der Tisch» o «Das ist die Lampe». I nomi tedeschi hanno tre generi: «der» (maschile), «die» (femminile) e «das» (neutro). Il genere non segue l'italiano: «la sedia» è «der Stuhl» e «il libro» è «das Buch». Per questo si impara sempre il nome insieme all'articolo. Per riprendere un nome si usa «er» (maschile), «sie» (femminile), «es» (neutro): «Der Stuhl ist gut. Er ist hier.»",
+        "examples": [
+          {
+            "text": "Was ist das?",
+            "translation": "Che cos'è?"
+          },
+          {
+            "text": "Das ist der Tisch.",
+            "translation": "Questo è il tavolo."
+          },
+          {
+            "text": "Das ist die Lampe.",
+            "translation": "Questa è la lampada."
+          },
+          {
+            "text": "Das ist das Buch.",
+            "translation": "Questo è il libro."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "das",
+          "term": "das",
+          "meaning": "questo, ciò",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Was ist das?",
+              "translation": "Che cos'è?"
+            },
+            {
+              "text": "Das ist der Tisch.",
+              "translation": "Questo è il tavolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "es",
+          "term": "es",
+          "meaning": "esso (soggetto neutro)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Es ist hier.",
+              "translation": "È qui."
+            },
+            {
+              "text": "Es ist super.",
+              "translation": "È bellissimo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tisch",
+          "term": "Tisch",
+          "meaning": "tavolo",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Tische",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist der Tisch.",
+              "translation": "Questo è il tavolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stuhl",
+          "term": "Stuhl",
+          "meaning": "sedia",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Stühle",
+          "illustrable": true,
+          "contrast": [
+            "genere: der Stuhl"
+          ],
+          "examples": [
+            {
+              "text": "Der Stuhl ist hier.",
+              "translation": "La sedia è qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lampe",
+          "term": "Lampe",
+          "meaning": "lampada",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Lampen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist die Lampe.",
+              "translation": "Questa è la lampada."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "buch",
+          "term": "Buch",
+          "meaning": "libro",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Bücher",
+          "illustrable": true,
+          "contrast": [
+            "genere: das Buch"
+          ],
+          "examples": [
+            {
+              "text": "Das ist das Buch.",
+              "translation": "Questo è il libro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tuer",
+          "term": "Tür",
+          "meaning": "porta",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Türen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist die Tür.",
+              "translation": "Questa è la porta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fenster",
+          "term": "Fenster",
+          "meaning": "finestra",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Fenster",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist das Fenster.",
+              "translation": "Questa è la finestra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "computer",
+          "term": "Computer",
+          "meaning": "computer",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Computer",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist der Computer.",
+              "translation": "Questo è il computer."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bild",
+          "term": "Bild",
+          "meaning": "immagine, quadro",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Bilder",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist das Bild.",
+              "translation": "Questa è l'immagine."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "ich-weiss-nicht",
+          "term": "Ich weiß nicht.",
+          "meaning": "non lo so",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Was ist das? Ich weiß nicht.",
+              "translation": "Che cos'è? Non lo so."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "ich-verstehe-nicht",
+          "term": "Ich verstehe nicht.",
+          "meaning": "non capisco",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Wie bitte? Ich verstehe nicht.",
+              "translation": "Come? Non capisco."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "was-ist-das-match",
+          "items": [
+            "tisch",
+            "stuhl",
+            "lampe",
+            "buch",
+            "tuer",
+            "fenster"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Sono sei oggetti di casa. Ricordali con l'articolo: der Tisch, der Stuhl, die Lampe, das Buch, die Tür, das Fenster.",
+          "type": "match",
+          "pairs": [
+            {
+              "left": "Tisch",
+              "right": "tavolo"
+            },
+            {
+              "left": "Stuhl",
+              "right": "sedia"
+            },
+            {
+              "left": "Lampe",
+              "right": "lampada"
+            },
+            {
+              "left": "Buch",
+              "right": "libro"
+            },
+            {
+              "left": "Tür",
+              "right": "porta"
+            },
+            {
+              "left": "Fenster",
+              "right": "finestra"
+            }
+          ]
+        },
+        {
+          "id": "was-ist-das-chair",
+          "items": [
+            "stuhl"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Stuhl» è maschile: «der Stuhl», anche se in italiano «la sedia» è femminile. Il genere non segue l'italiano e va imparato con il nome.",
+          "type": "choice",
+          "prompt": "Come dici «la sedia»?",
+          "options": [
+            "die Stuhl",
+            "der Stuhl",
+            "das Stuhl"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "was-ist-das-book",
+          "items": [
+            "buch"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Buch» è neutro: «das Buch». Il neutro non esiste in italiano, quindi per ogni nome conviene imparare subito l'articolo.",
+          "type": "choice",
+          "prompt": "Quale articolo ha «Buch» (libro)?",
+          "options": [
+            "das Buch",
+            "der Buch",
+            "die Buch"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "was-ist-das-dont-understand",
+          "items": [
+            "ich-verstehe-nicht",
+            "ich-weiss-nicht"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Ich verstehe nicht» vuol dire non capisco. «Ich weiß nicht» vuol dire non lo so, ed è un'altra cosa.",
+          "type": "choice",
+          "prompt": "Non hai capito. Che cosa dici?",
+          "options": [
+            "Ich weiß nicht.",
+            "Ich bin müde.",
+            "Ich verstehe nicht."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "was-ist-das-hear-what",
+          "items": [
+            "was",
+            "das",
+            "sein"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Was ist das?» chiede il nome di un oggetto. «Was» è che cosa e «das» è questo.",
+          "type": "listening",
+          "spoken": "Was ist das?",
+          "options": [
+            "Dov'è?",
+            "Che cos'è?",
+            "Chi è?"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "was-ist-das-hear-lamp",
+          "items": [
+            "das",
+            "lampe"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«die Lampe» è la lampada: «Lampe» è femminile. «die Tür» è la porta e «das Fenster» è la finestra.",
+          "type": "listening",
+          "spoken": "Das ist die Lampe.",
+          "options": [
+            "È la lampada.",
+            "È la porta.",
+            "È la finestra."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "was-ist-das-gender-computer",
+          "items": [
+            "computer"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«der Computer» è maschile, anche se le parole che escono in «-er» non sono sempre maschili. Il genere si impara con il nome.",
+          "type": "gender",
+          "noun": "Computer",
+          "answer": "masculine"
+        },
+        {
+          "id": "was-ist-das-gender-bild",
+          "items": [
+            "bild"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«das Bild» è neutro. In italiano «il quadro» è maschile e «l'immagine» è femminile: il tedesco non segue né l'uno né l'altro.",
+          "type": "gender",
+          "noun": "Bild",
+          "answer": "neuter"
+        },
+        {
+          "id": "was-ist-das-fill-lampe",
+          "items": [
+            "lampe",
+            "das"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Lampe» è femminile e vuole «die». Con «der» o «das» la frase sarebbe sbagliata.",
+          "type": "fill",
+          "prompt": "Das ist ___ Lampe. (la)",
+          "answers": [
+            "die"
+          ],
+          "full": "Das ist die Lampe.",
+          "others": [
+            "der",
+            "das"
+          ]
+        },
+        {
+          "id": "was-ist-das-fill-er",
+          "items": [
+            "stuhl",
+            "es"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Un nome maschile si riprende con «er», uno femminile con «sie» e uno neutro con «es». Qui «Stuhl» è maschile, quindi «er».",
+          "type": "fill",
+          "prompt": "Der Stuhl ist gut. ___ ist hier. (esso)",
+          "answers": [
+            "Er"
+          ],
+          "full": "Der Stuhl ist gut. Er ist hier.",
+          "others": [
+            "Sie",
+            "Es"
+          ]
+        },
+        {
+          "id": "was-ist-das-tr-door",
+          "items": [
+            "tuer",
+            "das",
+            "sein"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Tür» è femminile e vuole «die». Con «das» si indica la cosa: «Das ist ...» (questo è ...).",
+          "type": "translate",
+          "prompt": "Questa è la porta.",
+          "answers": [
+            "Das ist die Tür",
+            "Es ist die Tür"
+          ],
+          "full": "Das ist die Tür."
+        },
+        {
+          "id": "was-ist-das-tr-dontknow",
+          "items": [
+            "ich-weiss-nicht"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Ich weiß nicht» vuol dire non lo so. «weiß» ha la «ß», che si può scrivere anche «ss».",
+          "type": "translate",
+          "prompt": "Non lo so.",
+          "answers": [
+            "Ich weiß nicht",
+            "Ich weiss nicht"
+          ],
+          "full": "Ich weiß nicht."
+        },
+        {
+          "id": "was-ist-das-order-computer",
+          "items": [
+            "computer",
+            "das",
+            "sein"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "In tedesco la frase segue l'ordine soggetto, verbo, complemento: «Das ist der Computer». Il verbo «ist» è al secondo posto.",
+          "type": "reorder",
+          "prompt": "Questo è il computer.",
+          "words": [
+            "Computer.",
+            "der",
+            "ist",
+            "Das"
+          ],
+          "answer": [
+            "Das",
+            "ist",
+            "der",
+            "Computer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ein-stift-eine-tasche",
+      "title": "Un e una",
+      "canDo": "So nominare gli oggetti che ho in borsa usando un e una.",
+      "topic": "personal",
+      "grammar": "l'articolo indeterminativo: ein (maschile e neutro), eine (femminile)",
+      "grammarTag": "indefinite-article",
+      "intro": {
+        "text": "L'articolo indeterminativo ha due forme: «ein» per il maschile e il neutro (ein Stift, ein Heft, ein Handy) e «eine» per il femminile (eine Tasche, eine Brille, eine Uhr). Non confonderlo con «eins», che è solo il numero. Il genere resta quello del nome: «ein Schlüssel» (chiave, maschile) e «eine Uhr» (orologio, femminile). Con un numero «Uhr» indica le ore: «Es ist zwei Uhr». Pronuncia: all'inizio di parola «st» e «sp» si leggono «scht» e «schp».",
+        "examples": [
+          {
+            "text": "Das ist ein Stift.",
+            "translation": "Questa è una penna."
+          },
+          {
+            "text": "Das ist eine Tasche.",
+            "translation": "Questa è una borsa."
+          },
+          {
+            "text": "Es ist zwei Uhr.",
+            "translation": "Sono le due."
+          },
+          {
+            "text": "Wie heißt das auf Deutsch?",
+            "translation": "Come si dice in tedesco?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "other",
+          "id": "ein",
+          "term": "ein",
+          "meaning": "un, uno, una (ein / eine)",
+          "level": "A1",
+          "contrast": [
+            "ein/eine"
+          ],
+          "examples": [
+            {
+              "text": "Das ist ein Stift.",
+              "translation": "Questo è una penna."
+            },
+            {
+              "text": "Das ist eine Tasche.",
+              "translation": "Questa è una borsa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stift",
+          "term": "Stift",
+          "meaning": "penna, matita",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Stifte",
+          "illustrable": true,
+          "contrast": [
+            "st=scht"
+          ],
+          "examples": [
+            {
+              "text": "Das ist ein Stift.",
+              "translation": "Questa è una penna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "heft",
+          "term": "Heft",
+          "meaning": "quaderno",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Hefte",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist ein Heft.",
+              "translation": "Questo è un quaderno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tasche",
+          "term": "Tasche",
+          "meaning": "borsa, tasca",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Taschen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist eine Tasche.",
+              "translation": "Questa è una borsa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schluessel",
+          "term": "Schlüssel",
+          "meaning": "chiave",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Schlüssel",
+          "illustrable": true,
+          "contrast": [
+            "genere: der Schlüssel"
+          ],
+          "examples": [
+            {
+              "text": "Das ist ein Schlüssel.",
+              "translation": "Questa è una chiave."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rucksack",
+          "term": "Rucksack",
+          "meaning": "zaino",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Rucksäcke",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist ein Rucksack.",
+              "translation": "Questo è uno zaino."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "brille",
+          "term": "Brille",
+          "meaning": "occhiali (al singolare: un paio)",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Brillen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist eine Brille.",
+              "translation": "Questi sono occhiali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "handy",
+          "term": "Handy",
+          "meaning": "cellulare",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Handys",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist ein Handy.",
+              "translation": "Questo è un cellulare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "uhr",
+          "term": "Uhr",
+          "meaning": "orologio; con un numero: le ore",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Uhren",
+          "illustrable": true,
+          "contrast": [
+            "genere: die Uhr"
+          ],
+          "examples": [
+            {
+              "text": "Das ist eine Uhr.",
+              "translation": "Questo è un orologio."
+            },
+            {
+              "text": "Es ist zwei Uhr.",
+              "translation": "Sono le due."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "woerterbuch",
+          "term": "Wörterbuch",
+          "meaning": "dizionario",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Wörterbücher",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist ein Wörterbuch.",
+              "translation": "Questo è un dizionario."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "flasche",
+          "term": "Flasche",
+          "meaning": "bottiglia",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Flaschen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das ist eine Flasche.",
+              "translation": "Questa è una bottiglia."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "wie-heisst-das-auf-deutsch",
+          "term": "Wie heißt das auf Deutsch?",
+          "meaning": "come si dice in tedesco?",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Wie heißt das auf Deutsch?",
+              "translation": "Come si dice in tedesco?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ein-stift-eine-tasche-a-bag",
+          "items": [
+            "ein",
+            "tasche"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Tasche» è femminile e prende «eine». «eins» è il numero uno da solo (eins, zwei, drei): davanti a un nome si usa «ein» o «eine».",
+          "type": "choice",
+          "prompt": "Come dici «una borsa»?",
+          "options": [
+            "ein Tasche",
+            "eins Tasche",
+            "eine Tasche"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ein-stift-eine-tasche-a-key",
+          "items": [
+            "ein",
+            "schluessel"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Schlüssel» è maschile, anche se «chiave» in italiano è femminile: perciò «ein Schlüssel», non «eine». Il genere non segue l'italiano.",
+          "type": "choice",
+          "prompt": "Come dici «una chiave»?",
+          "options": [
+            "eine Schlüssel",
+            "ein Schlüssel",
+            "eins Schlüssel"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ein-stift-eine-tasche-st-sound",
+          "items": [
+            "stift"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "All'inizio di una parola «st» si legge «scht»: «Stift» suona «scht-ift». Anche «sp» diventa «schp».",
+          "type": "choice",
+          "prompt": "Come si legge «st» all'inizio di «Stift»?",
+          "options": [
+            "«scht»: la «s» suona come in «scena»",
+            "«st», come in «stella»",
+            "«zt», come in «zero»"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ein-stift-eine-tasche-hear-pen",
+          "items": [
+            "ein",
+            "stift"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Stift» è la penna o la matita. È maschile: «ein Stift», con «ein» e non «eine».",
+          "type": "listening",
+          "spoken": "Das ist ein Stift.",
+          "options": [
+            "È un quaderno.",
+            "È un orologio.",
+            "È una penna."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ein-stift-eine-tasche-hear-time",
+          "items": [
+            "uhr",
+            "es"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Con un numero «Uhr» sono le ore: «Es ist zwei Uhr» vuol dire sono le due. Senza numero è l'orologio: «die Uhr».",
+          "type": "listening",
+          "spoken": "Es ist zwei Uhr.",
+          "options": [
+            "Sono le tre.",
+            "Sono le due.",
+            "È un orologio."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ein-stift-eine-tasche-gender-glasses",
+          "items": [
+            "brille"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«die Brille» è femminile e al singolare indica un paio di occhiali. In italiano gli occhiali sono sempre plurali, in tedesco no.",
+          "type": "gender",
+          "noun": "Brille",
+          "answer": "feminine"
+        },
+        {
+          "id": "ein-stift-eine-tasche-gender-watch",
+          "items": [
+            "uhr"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«die Uhr» è femminile. L'errore tipico è «der Uhr», perché in italiano «l'orologio» è maschile.",
+          "type": "gender",
+          "noun": "Uhr",
+          "answer": "feminine"
+        },
+        {
+          "id": "ein-stift-eine-tasche-fill-handy",
+          "items": [
+            "ein",
+            "handy"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Handy» è neutro e prende «ein». Con una parola neutra e una maschile si usa lo stesso «ein».",
+          "type": "fill",
+          "prompt": "Das ist ___ Handy. (un)",
+          "answers": [
+            "ein"
+          ],
+          "full": "Das ist ein Handy.",
+          "others": [
+            "eine"
+          ]
+        },
+        {
+          "id": "ein-stift-eine-tasche-fill-flasche",
+          "items": [
+            "ein",
+            "flasche"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Flasche» è femminile e prende «eine». Davanti a una parola femminile «ein» non va bene.",
+          "type": "fill",
+          "prompt": "Das ist ___ Flasche. (una)",
+          "answers": [
+            "eine"
+          ],
+          "full": "Das ist eine Flasche.",
+          "others": [
+            "ein"
+          ]
+        },
+        {
+          "id": "ein-stift-eine-tasche-tr-bag",
+          "items": [
+            "tasche",
+            "ein"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Tasche» è femminile: «eine Tasche». La frase è uguale a quella dell'italiano.",
+          "type": "translate",
+          "prompt": "Questa è una borsa.",
+          "answers": [
+            "Das ist eine Tasche",
+            "Es ist eine Tasche"
+          ],
+          "full": "Das ist eine Tasche."
+        },
+        {
+          "id": "ein-stift-eine-tasche-tr-watch",
+          "items": [
+            "uhr",
+            "ein"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Uhr» è femminile: «eine Uhr», non «ein Uhr». In italiano «orologio» è maschile, in tedesco no.",
+          "type": "translate",
+          "prompt": "Questo è un orologio.",
+          "answers": [
+            "Das ist eine Uhr",
+            "Es ist eine Uhr"
+          ],
+          "full": "Das ist eine Uhr."
+        },
+        {
+          "id": "ein-stift-eine-tasche-order-dictionary",
+          "items": [
+            "woerterbuch",
+            "ein"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Wörterbuch» è neutro, quindi «ein Wörterbuch». Il verbo «ist» sta al secondo posto.",
+          "type": "reorder",
+          "prompt": "Questo è un dizionario.",
+          "words": [
+            "Wörterbuch.",
+            "ein",
+            "ist",
+            "Das"
+          ],
+          "answer": [
+            "Das",
+            "ist",
+            "ein",
+            "Wörterbuch."
+          ]
+        },
+        {
+          "id": "ein-stift-eine-tasche-dict-ask",
+          "items": [
+            "wie-heisst-das-auf-deutsch",
+            "schluessel",
+            "ein"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "La domanda «Wie heißt das auf Deutsch?» serve per chiedere una parola. La risposta ha «ein Schlüssel», maschile.",
+          "type": "dictation",
+          "spoken": "Wie heißt das auf Deutsch? Das ist ein Schlüssel.",
+          "answers": [
+            "Wie heißt das auf Deutsch? Das ist ein Schlüssel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ich-habe-hunger",
+      "title": "Ho fame, ho tempo",
+      "canDo": "So dire che ho fame, sete, tempo o una domanda.",
+      "topic": "personal",
+      "grammar": "haben al presente; espressioni con haben senza articolo",
+      "grammarTag": "haben-present",
+      "intro": {
+        "text": "«haben» (avere) al presente: ich habe, du hast, er/sie hat, wir haben, ihr habt, sie/Sie haben. Si usa per fame, sete, tempo, paura e fortuna, senza articolo: «Ich habe Hunger», «Ich habe Angst». Non si dice «Ich bin Hunger». Per le cose si usa l'articolo indeterminativo: «Ich habe eine Frage», «Ich habe ein Problem». La «h» all'inizio di una parola si pronuncia con un leggero soffio: «Hunger», «habe», «heute».",
+        "examples": [
+          {
+            "text": "Ich habe Hunger.",
+            "translation": "Ho fame."
+          },
+          {
+            "text": "Hast du Zeit?",
+            "translation": "Hai tempo?"
+          },
+          {
+            "text": "Ich habe eine Frage.",
+            "translation": "Ho una domanda."
+          },
+          {
+            "text": "Heute habe ich Zeit.",
+            "translation": "Oggi ho tempo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "haben",
+          "term": "haben",
+          "meaning": "avere",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gehabt",
+          "preterite": "hatte",
+          "present": {
+            "du": "hast",
+            "er": "hat"
+          },
+          "examples": [
+            {
+              "text": "Ich habe Zeit.",
+              "translation": "Ho tempo."
+            },
+            {
+              "text": "Du hast Geld.",
+              "translation": "Hai soldi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hunger",
+          "term": "Hunger",
+          "meaning": "fame",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe Hunger.",
+              "translation": "Ho fame."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "durst",
+          "term": "Durst",
+          "meaning": "sete",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe Durst.",
+              "translation": "Ho sete."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zeit",
+          "term": "Zeit",
+          "meaning": "tempo",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Zeiten",
+          "examples": [
+            {
+              "text": "Hast du heute Zeit?",
+              "translation": "Hai tempo oggi?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geld",
+          "term": "Geld",
+          "meaning": "soldi, denaro",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Hast du Geld?",
+              "translation": "Hai soldi?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "frage",
+          "term": "Frage",
+          "meaning": "domanda",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Fragen",
+          "examples": [
+            {
+              "text": "Ich habe eine Frage.",
+              "translation": "Ho una domanda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "idee",
+          "term": "Idee",
+          "meaning": "idea",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Ideen",
+          "examples": [
+            {
+              "text": "Ich habe eine Idee.",
+              "translation": "Ho un'idea."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "problem",
+          "term": "Problem",
+          "meaning": "problema",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Probleme",
+          "examples": [
+            {
+              "text": "Ich habe ein Problem.",
+              "translation": "Ho un problema."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "glueck",
+          "term": "Glück",
+          "meaning": "fortuna, fortunato",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Du hast Glück.",
+              "translation": "Sei fortunato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "angst",
+          "term": "Angst",
+          "meaning": "paura",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Ängste",
+          "examples": [
+            {
+              "text": "Ich habe Angst.",
+              "translation": "Ho paura."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "heute",
+          "term": "heute",
+          "meaning": "oggi",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Heute habe ich Zeit.",
+              "translation": "Oggi ho tempo."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ich-habe-hunger-hungry",
+          "items": [
+            "haben",
+            "hunger"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "In tedesco si dice come in italiano: «Ich habe Hunger», con «haben» (avere) e senza articolo. «Ich bin Hunger» è l'errore di chi usa «essere».",
+          "type": "choice",
+          "prompt": "Come dici «Ho fame»?",
+          "options": [
+            "Ich habe Hunger.",
+            "Ich bin Hunger.",
+            "Ich habe der Hunger."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ich-habe-hunger-time-question",
+          "items": [
+            "haben",
+            "zeit",
+            "du"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «du» il verbo è «hast»: haben è irregolare. In una domanda sì/no il verbo viene per primo.",
+          "type": "choice",
+          "prompt": "Come chiedi a un amico «Hai tempo?»",
+          "options": [
+            "Habst du Zeit?",
+            "Bist du Zeit?",
+            "Hast du Zeit?"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-habe-hunger-one-question",
+          "items": [
+            "frage",
+            "haben"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Frage» è femminile e vuole «eine»: «Ich habe eine Frage». Si usa «haben» (avere), non «sein».",
+          "type": "choice",
+          "prompt": "Come dici «Ho una domanda»?",
+          "options": [
+            "Ich bin eine Frage.",
+            "Ich habe eine Frage.",
+            "Ich habe ein Frage."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-habe-hunger-hear-fear",
+          "items": [
+            "angst",
+            "haben"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Angst» è la paura. Si dice «Ich habe Angst», con «haben» e senza articolo, come «Ich habe Hunger».",
+          "type": "listening",
+          "spoken": "Ich habe Angst.",
+          "options": [
+            "Ho fame.",
+            "Ho sete.",
+            "Ho paura."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ich-habe-hunger-hear-luck",
+          "items": [
+            "glueck",
+            "heute"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Glück» è la fortuna. Dopo «heute» il verbo resta al secondo posto: «habe», poi «ich».",
+          "type": "listening",
+          "spoken": "Heute habe ich Glück.",
+          "options": [
+            "Oggi ho fame.",
+            "Oggi ho tempo.",
+            "Oggi ho fortuna."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-habe-hunger-fill-habe",
+          "items": [
+            "haben",
+            "hunger"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «ich» il verbo finisce in «-e»: ich habe. Non si dice «ich bin» come per l'età o per i mestieri.",
+          "type": "fill",
+          "prompt": "Ich ___ Hunger. (ho)",
+          "answers": [
+            "habe"
+          ],
+          "full": "Ich habe Hunger.",
+          "others": [
+            "hat"
+          ]
+        },
+        {
+          "id": "ich-habe-hunger-fill-geld",
+          "items": [
+            "haben",
+            "geld"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «du» il verbo è «hast». «Geld» è neutro e non ha plurale.",
+          "type": "fill",
+          "prompt": "___ du Geld? (hai)",
+          "answers": [
+            "Hast"
+          ],
+          "full": "Hast du Geld?",
+          "others": [
+            "Habe",
+            "Habt"
+          ]
+        },
+        {
+          "id": "ich-habe-hunger-fill-hat",
+          "items": [
+            "haben",
+            "problem"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «er» il verbo è «hat». «Problem» è neutro e prende «ein».",
+          "type": "fill",
+          "prompt": "Er ___ ein Problem. (lui ha)",
+          "answers": [
+            "hat"
+          ],
+          "full": "Er hat ein Problem.",
+          "others": [
+            "hast",
+            "habe"
+          ]
+        },
+        {
+          "id": "ich-habe-hunger-tr-hungry-thirsty",
+          "items": [
+            "hunger",
+            "durst",
+            "und"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Hunger» e «Durst» non vogliono l'articolo con «haben». Si uniscono con «und».",
+          "type": "translate",
+          "prompt": "Ho fame e sete.",
+          "answers": [
+            "Ich habe Hunger und Durst"
+          ],
+          "full": "Ich habe Hunger und Durst."
+        },
+        {
+          "id": "ich-habe-hunger-tr-time",
+          "items": [
+            "haben",
+            "heute",
+            "zeit"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «wir» il verbo è «haben». Il verbo resta al secondo posto: «Wir haben heute Zeit» oppure «Heute haben wir Zeit».",
+          "type": "translate",
+          "prompt": "Oggi abbiamo tempo.",
+          "answers": [
+            "Wir haben heute Zeit",
+            "Heute haben wir Zeit"
+          ],
+          "full": "Wir haben heute Zeit."
+        },
+        {
+          "id": "ich-habe-hunger-order-idea",
+          "items": [
+            "idee",
+            "haben",
+            "ein"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Idee» è femminile e vuole «eine». Il verbo «habe» sta al secondo posto.",
+          "type": "reorder",
+          "prompt": "Ho un'idea.",
+          "words": [
+            "Idee.",
+            "habe",
+            "eine",
+            "Ich"
+          ],
+          "answer": [
+            "Ich",
+            "habe",
+            "eine",
+            "Idee."
+          ]
+        },
+        {
+          "id": "ich-habe-hunger-dict-ihr",
+          "items": [
+            "haben",
+            "ihr",
+            "muede"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Con «ihr» il verbo è «habt». La seconda frase usa «sein»: «Ich bin müde».",
+          "type": "dictation",
+          "spoken": "Habt ihr Hunger? Ich bin müde.",
+          "answers": [
+            "Habt ihr Hunger? Ich bin müde"
+          ]
+        },
+        {
+          "id": "ich-habe-hunger-pron-h",
+          "items": [
+            "hunger",
+            "durst",
+            "haben"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "La «h» di «habe» e «Hunger» è aspirata, come un soffio. Non si fa muta come in italiano: «Hunger» non suona «unger».",
+          "type": "pronunciation",
+          "phrase": "Ich habe Hunger und Durst.",
+          "meaning": "Ho fame e sete."
+        }
+      ]
+    },
+    {
+      "id": "nicht-und-kein",
+      "title": "Non e nessuno",
+      "canDo": "So negare una frase e dire che non ho o non è una cosa.",
+      "topic": "personal",
+      "grammar": "nicht e kein: la negazione di un nome e del resto della frase",
+      "grammarTag": "negation-nicht-kein",
+      "intro": {
+        "text": "Per negare un nome si usa «kein» (come «ein» ma negativo): «Ich habe keine Zeit», «Das ist kein Problem». Per negare un verbo o un aggettivo si usa «nicht», che sta dopo il verbo: «Ich komme nicht», «Das ist nicht gut». Non si usano insieme: «nicht kein» è sbagliato. Aggettivi nuovi: neu, groß, klein, kaputt, richtig, falsch, leicht, schwer. La «ch» di «nicht» e «richtig» è morbida, un soffio dopo la «i».",
+        "examples": [
+          {
+            "text": "Ich habe keine Zeit.",
+            "translation": "Non ho tempo."
+          },
+          {
+            "text": "Ich komme nicht.",
+            "translation": "Non vengo."
+          },
+          {
+            "text": "Das ist kein Problem.",
+            "translation": "Non è un problema."
+          },
+          {
+            "text": "Das ist nicht gut.",
+            "translation": "Non va bene."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "other",
+          "id": "kein",
+          "term": "kein",
+          "meaning": "nessuno, non ... (davanti a un nome)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich habe keine Zeit.",
+              "translation": "Non ho tempo."
+            },
+            {
+              "text": "Das ist kein Problem.",
+              "translation": "Non è un problema."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "nicht",
+          "term": "nicht",
+          "meaning": "non",
+          "level": "A1",
+          "contrast": [
+            "nicht dopo il verbo"
+          ],
+          "examples": [
+            {
+              "text": "Ich komme nicht.",
+              "translation": "Non vengo."
+            },
+            {
+              "text": "Das ist nicht gut.",
+              "translation": "Non va bene."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "aber",
+          "term": "aber",
+          "meaning": "ma",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich habe Hunger, aber ich habe keine Zeit.",
+              "translation": "Ho fame, ma non ho tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "neu",
+          "term": "neu",
+          "meaning": "nuovo",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Handy ist neu.",
+              "translation": "Il cellulare è nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gross",
+          "term": "groß",
+          "meaning": "grande",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Tisch ist groß.",
+              "translation": "Il tavolo è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "klein",
+          "term": "klein",
+          "meaning": "piccolo",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Handy ist klein.",
+              "translation": "Il cellulare è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "kaputt",
+          "term": "kaputt",
+          "meaning": "rotto",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Fenster ist kaputt.",
+              "translation": "La finestra è rotta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "richtig",
+          "term": "richtig",
+          "meaning": "giusto",
+          "level": "A1",
+          "contrast": [
+            "ch=ich"
+          ],
+          "examples": [
+            {
+              "text": "Das ist richtig.",
+              "translation": "È giusto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "falsch",
+          "term": "falsch",
+          "meaning": "sbagliato",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das ist falsch.",
+              "translation": "È sbagliato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "leicht",
+          "term": "leicht",
+          "meaning": "facile; leggero",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Die Frage ist leicht.",
+              "translation": "La domanda è facile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "schwer",
+          "term": "schwer",
+          "meaning": "difficile; pesante",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Rucksack ist schwer.",
+              "translation": "Lo zaino è pesante."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "nicht-und-kein-no-time",
+          "items": [
+            "kein",
+            "zeit"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Davanti a un nome si nega con «kein»: «keine Zeit». «Ich habe nicht Zeit» è l'errore tipico di chi traduce «non» con «nicht».",
+          "type": "choice",
+          "prompt": "Come dici «Non ho tempo»?",
+          "options": [
+            "Ich habe nicht Zeit.",
+            "Ich habe keine Zeit.",
+            "Ich nicht habe Zeit."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "nicht-und-kein-no-money",
+          "items": [
+            "kein",
+            "geld"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Geld» è neutro, quindi «kein Geld». Una sola negazione basta: «nicht kein» non esiste.",
+          "type": "choice",
+          "prompt": "Come dici «Non ho soldi»?",
+          "options": [
+            "Ich habe kein Geld.",
+            "Ich habe keine Geld.",
+            "Ich habe nicht kein Geld."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "nicht-und-kein-not-coming",
+          "items": [
+            "nicht",
+            "kommen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«nicht» sta dopo il verbo: «Ich komme nicht». In italiano il «non» viene prima, in tedesco no.",
+          "type": "choice",
+          "prompt": "Come dici «Non vengo»?",
+          "options": [
+            "Ich nicht komme.",
+            "Nicht ich komme.",
+            "Ich komme nicht."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "nicht-und-kein-hear-broken",
+          "items": [
+            "kaputt",
+            "fenster"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«kaputt» vuol dire rotto. «neu» è nuovo e «groß» è grande.",
+          "type": "listening",
+          "spoken": "Das Fenster ist kaputt.",
+          "options": [
+            "La finestra è rotta.",
+            "La finestra è nuova.",
+            "La finestra è grande."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "nicht-und-kein-hear-hard",
+          "items": [
+            "leicht",
+            "frage",
+            "nicht"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«nicht leicht» vuol dire non facile. La «ch» di «nicht» e di «leicht» è morbida, come un soffio.",
+          "type": "listening",
+          "spoken": "Die Frage ist nicht leicht.",
+          "options": [
+            "La domanda è facile.",
+            "La domanda non è giusta.",
+            "La domanda non è facile."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "nicht-und-kein-fill-keine",
+          "items": [
+            "kein",
+            "zeit"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Zeit» è femminile: «keine Zeit». Con «nicht» la frase non è corretta.",
+          "type": "fill",
+          "prompt": "Ich habe ___ Zeit. (nessuna)",
+          "answers": [
+            "keine"
+          ],
+          "full": "Ich habe keine Zeit.",
+          "others": [
+            "kein",
+            "nicht"
+          ]
+        },
+        {
+          "id": "nicht-und-kein-fill-nicht",
+          "items": [
+            "nicht",
+            "gut"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Per negare un aggettivo si usa «nicht»: «nicht gut». «kein» si usa solo davanti a un nome.",
+          "type": "fill",
+          "prompt": "Das ist ___ gut. (non)",
+          "answers": [
+            "nicht"
+          ],
+          "full": "Das ist nicht gut.",
+          "others": [
+            "kein"
+          ]
+        },
+        {
+          "id": "nicht-und-kein-fill-kein",
+          "items": [
+            "kein",
+            "problem"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Problem» è neutro, quindi «kein». Davanti a un nome si usa «kein», non «nicht».",
+          "type": "fill",
+          "prompt": "Das ist ___ Problem. (nessun)",
+          "answers": [
+            "kein"
+          ],
+          "full": "Das ist kein Problem.",
+          "others": [
+            "keine",
+            "nicht"
+          ]
+        },
+        {
+          "id": "nicht-und-kein-tr-but",
+          "items": [
+            "nicht",
+            "aber",
+            "kommen",
+            "zeit"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«aber» è ma. «nicht» sta dopo il verbo, mentre «Zeit» è senza articolo perché si usa con «haben».",
+          "type": "translate",
+          "prompt": "Non vengo, ma ho tempo.",
+          "answers": [
+            "Ich komme nicht, aber ich habe Zeit"
+          ],
+          "full": "Ich komme nicht, aber ich habe Zeit."
+        },
+        {
+          "id": "nicht-und-kein-tr-new-heavy",
+          "items": [
+            "rucksack",
+            "neu",
+            "schwer",
+            "aber"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«schwer» vuol dire pesante e anche difficile. «Rucksack» è maschile e prende «der».",
+          "type": "translate",
+          "prompt": "Lo zaino è nuovo, ma pesante.",
+          "answers": [
+            "Der Rucksack ist neu, aber schwer"
+          ],
+          "full": "Der Rucksack ist neu, aber schwer."
+        },
+        {
+          "id": "nicht-und-kein-order-handy",
+          "items": [
+            "handy",
+            "nicht",
+            "gross"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«nicht» sta dopo il verbo e davanti all'aggettivo: «ist nicht groß». Il verbo «ist» è al secondo posto.",
+          "type": "reorder",
+          "prompt": "Il cellulare non è grande.",
+          "words": [
+            "groß.",
+            "nicht",
+            "ist",
+            "Handy",
+            "Das"
+          ],
+          "answer": [
+            "Das",
+            "Handy",
+            "ist",
+            "nicht",
+            "groß."
+          ]
+        },
+        {
+          "id": "nicht-und-kein-dict-right",
+          "items": [
+            "falsch",
+            "richtig",
+            "nicht"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«richtig» è giusto e «falsch» è sbagliato. La «ch» di «nicht» e «richtig» è morbida.",
+          "type": "dictation",
+          "spoken": "Das ist nicht richtig, das ist falsch.",
+          "answers": [
+            "Das ist nicht richtig, das ist falsch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zwei-hunde",
+      "title": "Uno, due, tanti",
+      "canDo": "So parlare di più cose e chiedere quante sono.",
+      "topic": "personal",
+      "grammar": "il plurale dei nomi: -e, -en, umlaut, -er, -s",
+      "grammarTag": "noun-plurals",
+      "intro": {
+        "text": "Il plurale tedesco ha molte forme, e l'articolo diventa sempre «die»: der Hund, die Hunde; das Buch, die Bücher; die Katze, die Katzen; das Foto, die Fotos. A volte la vocale prende l'umlaut: Mann, Männer; Haus, Häuser. Per questo si impara ogni nome con il suo plurale. Dopo un numero il nome è al plurale e si dice «Das sind zwei Hunde», non «Das ist zwei Hunde». Si chiede «Wie viele?» (quanti?).",
+        "examples": [
+          {
+            "text": "Das ist ein Hund.",
+            "translation": "Questo è un cane."
+          },
+          {
+            "text": "Das sind zwei Hunde.",
+            "translation": "Questi sono due cani."
+          },
+          {
+            "text": "Wie viele Hunde hast du?",
+            "translation": "Quanti cani hai?"
+          },
+          {
+            "text": "Ich habe viele Fotos.",
+            "translation": "Ho molte foto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kind",
+          "term": "Kind",
+          "meaning": "bambino",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Kinder",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Kind ist hier.",
+              "translation": "Il bambino è qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mann",
+          "term": "Mann",
+          "meaning": "uomo; marito",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Männer",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Mann ist Arzt.",
+              "translation": "L'uomo è medico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "haus",
+          "term": "Haus",
+          "meaning": "casa",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Häuser",
+          "illustrable": true,
+          "contrast": [
+            "h iniziale aspirata"
+          ],
+          "examples": [
+            {
+              "text": "Das Haus ist groß.",
+              "translation": "La casa è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "auto",
+          "term": "Auto",
+          "meaning": "auto",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Autos",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Auto ist neu.",
+              "translation": "L'auto è nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hund",
+          "term": "Hund",
+          "meaning": "cane",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Hunde",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Hund ist klein.",
+              "translation": "Il cane è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "katze",
+          "term": "Katze",
+          "meaning": "gatto, gatta",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Katzen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Katze ist müde.",
+              "translation": "Il gatto è stanco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "foto",
+          "term": "Foto",
+          "meaning": "foto",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Fotos",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Foto ist gut.",
+              "translation": "La foto è bella."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wort",
+          "term": "Wort",
+          "meaning": "parola",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Wörter",
+          "examples": [
+            {
+              "text": "Das Wort ist leicht.",
+              "translation": "La parola è facile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ball",
+          "term": "Ball",
+          "meaning": "palla, pallone",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Bälle",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Ball ist kaputt.",
+              "translation": "Il pallone è rotto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "other",
+          "id": "viele",
+          "term": "viele",
+          "meaning": "molti, tanti",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich habe viele Fragen.",
+              "translation": "Ho molte domande."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "wie-viele",
+          "term": "Wie viele?",
+          "meaning": "quanti? quante?",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Wie viele Hunde hast du?",
+              "translation": "Quanti cani hai?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "zwei-hunde-plural-book",
+          "items": [
+            "buch"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Il plurale di «Buch» è «Bücher»: la «u» diventa «ü» e si aggiunge «-er». L'umlaut cambia la parola e va imparato con il plurale.",
+          "type": "choice",
+          "prompt": "Qual è il plurale di «das Buch»?",
+          "options": [
+            "die Bucher",
+            "die Buchs",
+            "die Bücher"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "zwei-hunde-plural-man",
+          "items": [
+            "mann"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Il plurale di «Mann» è «Männer»: la «a» diventa «ä» e si aggiunge «-er». Senza l'umlaut il plurale è sbagliato.",
+          "type": "choice",
+          "prompt": "Qual è il plurale di «der Mann»?",
+          "options": [
+            "die Manne",
+            "die Männer",
+            "die Mann"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "zwei-hunde-these-are",
+          "items": [
+            "hund",
+            "viele"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con più di una cosa il verbo è «sind»: «Das sind zwei Hunde». «Das ist» va bene solo con una cosa sola.",
+          "type": "choice",
+          "prompt": "Come dici «Sono due cani»?",
+          "options": [
+            "Das sind zwei Hunde.",
+            "Das ist zwei Hunde.",
+            "Das bin zwei Hunde."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "zwei-hunde-hear-cats",
+          "items": [
+            "katze"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Katze» è il gatto e il plurale «Katzen» finisce in «-n». «Hunde» è il plurale di «Hund» (cane).",
+          "type": "listening",
+          "spoken": "Das sind zwei Katzen.",
+          "options": [
+            "Sono due gatti.",
+            "Sono due bambini.",
+            "Sono due cani."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "zwei-hunde-hear-how-many",
+          "items": [
+            "wie-viele",
+            "kind"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Wie viele» chiede un numero: quanti? Dopo si mette il plurale, qui «Kinder».",
+          "type": "listening",
+          "spoken": "Wie viele Kinder?",
+          "options": [
+            "Quante case?",
+            "Quanti bambini?",
+            "Quanti uomini?"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "zwei-hunde-fill-hunde",
+          "items": [
+            "hund",
+            "zwei"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il plurale di «Hund» si forma con «-e»: Hunde. Dopo un numero il nome è sempre al plurale.",
+          "type": "fill",
+          "prompt": "Das sind zwei ___. (cani)",
+          "answers": [
+            "Hunde"
+          ],
+          "full": "Das sind zwei Hunde.",
+          "others": [
+            "Hund"
+          ]
+        },
+        {
+          "id": "zwei-hunde-fill-haeuser",
+          "items": [
+            "haus",
+            "drei"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il plurale di «Haus» è «Häuser»: la «au» diventa «äu» e si aggiunge «-er». La «äu» si legge «oi».",
+          "type": "fill",
+          "prompt": "Das sind drei ___. (case)",
+          "answers": [
+            "Häuser"
+          ],
+          "full": "Das sind drei Häuser.",
+          "others": [
+            "Hause"
+          ],
+          "distinct": [
+            "Hauser"
+          ]
+        },
+        {
+          "id": "zwei-hunde-tr-dogs",
+          "items": [
+            "hund",
+            "haben",
+            "zwei"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo il numero si usa il plurale: «zwei Hunde», senza articolo. «haben» è il verbo giusto.",
+          "type": "translate",
+          "prompt": "Ho due cani.",
+          "answers": [
+            "Ich habe zwei Hunde"
+          ],
+          "full": "Ich habe zwei Hunde."
+        },
+        {
+          "id": "zwei-hunde-tr-child-balls",
+          "items": [
+            "kind",
+            "ball",
+            "haben",
+            "zwei"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Ball» fa «Bälle» al plurale, con la «ä». Con «das Kind» il verbo è «hat».",
+          "type": "translate",
+          "prompt": "Il bambino ha due palloni.",
+          "answers": [
+            "Das Kind hat zwei Bälle"
+          ],
+          "full": "Das Kind hat zwei Bälle."
+        },
+        {
+          "id": "zwei-hunde-order-how-many",
+          "items": [
+            "wie-viele",
+            "hund",
+            "haben"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Wie viele» apre la frase e il verbo «hast» è al secondo posto dopo l'espressione: Wie viele Hunde hast du?",
+          "type": "reorder",
+          "prompt": "Quanti cani hai?",
+          "words": [
+            "Hunde",
+            "du?",
+            "hast",
+            "viele",
+            "Wie"
+          ],
+          "answer": [
+            "Wie",
+            "viele",
+            "Hunde",
+            "hast",
+            "du?"
+          ]
+        },
+        {
+          "id": "zwei-hunde-dict-photos",
+          "items": [
+            "foto",
+            "viele",
+            "haben"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Il plurale di «Foto» è «Fotos», con «-s». È tipico delle parole straniere.",
+          "type": "dictation",
+          "spoken": "Ich habe viele Fotos.",
+          "answers": [
+            "Ich habe viele Fotos"
+          ]
+        },
+        {
+          "id": "zwei-hunde-pron-umlaut",
+          "items": [
+            "mann",
+            "haus",
+            "wort"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "Gli umlaut cambiano il suono: «ä» è una «e» aperta, «äu» suona «oi» e «ö» si legge con la bocca a «o» e la lingua a «e».",
+          "type": "pronunciation",
+          "phrase": "Die Männer, die Häuser, die Wörter.",
+          "meaning": "Gli uomini, le case, le parole."
+        },
+        {
+          "id": "zwei-hunde-reading",
+          "items": [
+            "kind",
+            "hund",
+            "katze",
+            "viele",
+            "haus",
+            "foto"
+          ],
+          "skill": "reading",
+          "activity": "reading",
+          "explanation": "Leggi con calma: ci sono solo parole che conosci. Anna ha due gatti piccoli e Paul ha due cani grandi.",
+          "type": "reading",
+          "passage": "Hallo! Ich heiße Anna. Ich bin Studentin und ich habe zwei Katzen. Die Katzen sind klein, aber sie sind super. Paul ist Student. Paul hat zwei Hunde. Die Hunde sind groß. Heute haben wir Zeit. Wir sind zusammen hier.",
+          "questions": [
+            {
+              "prompt": "Wie viele Katzen hat Anna?",
+              "options": [
+                "Tre",
+                "Due",
+                "Una"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Wie viele Hunde hat Paul?",
+              "options": [
+                "Due",
+                "Uno",
+                "Tre"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Come sono i cani?",
+              "options": [
+                "Piccoli",
+                "Grandi",
+                "Stanchi"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
