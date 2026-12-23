@@ -26,8 +26,11 @@ export interface BuiltContent {
   readonly failed: boolean
 }
 
-/** One unit file is read whole by a phone: it stays under 64 KB, and the catalog the hub lists first under 100 KB. */
-export const UNIT_MAX_BYTES = 64_000
+/**
+ * One unit file is read whole by a phone: it stays under 90 kB of minified JSON, and the catalog the hub lists first
+ * under 100 KB. A unit is never split to fit: a B1 unit has 5 lessons of 15 items and is about 65 to 85 kB.
+ */
+export const UNIT_MAX_BYTES = 90_000
 export const CATALOG_MAX_BYTES = 100_000
 
 /** The size limits, for the units of a catalog and the catalog itself. */
@@ -36,7 +39,7 @@ export function sizeFindings(catalog: Catalog): Finding[] {
   for (const level of catalog.levels) {
     for (const unit of level.units) {
       if (unit.bytes > UNIT_MAX_BYTES) {
-        findings.push(error('unit-size', `${level.pair}/${level.level.toLowerCase()}/${unit.id}.json`, `unit ${unit.id} is ${unit.bytes} bytes, over the ${UNIT_MAX_BYTES} a unit may take; split it`, [unit.id]))
+        findings.push(error('unit-size', `${level.pair}/${level.level.toLowerCase()}/${unit.id}.json`, `unit ${unit.id} is ${unit.bytes} bytes, over the ${UNIT_MAX_BYTES} bytes a unit may take; shorten its explanations or examples, a unit is not split`, [unit.id]))
       }
     }
   }

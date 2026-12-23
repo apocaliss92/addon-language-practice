@@ -966,6 +966,260 @@
         "yes-no-questions",
         "negation-nicht-kein"
       ]
+    },
+    {
+      "tag": "preterite-narration",
+      "label": "Raccontare al Präteritum",
+      "dependsOn": [
+        "preterite-regular",
+        "preterite-strong",
+        "preterite-or-perfect"
+      ]
+    },
+    {
+      "tag": "preterite-strong-groups",
+      "label": "blieb, fuhr, nahm: i gruppi",
+      "dependsOn": [
+        "preterite-narration",
+        "stem-change-e-i"
+      ]
+    },
+    {
+      "tag": "pluperfect",
+      "label": "hatte gemacht, war gegangen",
+      "dependsOn": [
+        "preterite-war-hatte",
+        "perfect-haben-or-sein"
+      ]
+    },
+    {
+      "tag": "conjunction-nachdem",
+      "label": "nachdem: dopo che",
+      "dependsOn": [
+        "pluperfect",
+        "subordinate-first"
+      ]
+    },
+    {
+      "tag": "conjunction-bevor-waehrend",
+      "label": "bevor, während: prima che, mentre",
+      "dependsOn": [
+        "conjunction-nachdem",
+        "conjunction-als"
+      ]
+    },
+    {
+      "tag": "infinitive-zu-verbs",
+      "label": "versuchen zu, aufhören zu, Lust haben zu",
+      "dependsOn": [
+        "infinitive-zu",
+        "separable-verbs"
+      ]
+    },
+    {
+      "tag": "final-um-zu",
+      "label": "um ... zu: per + infinito",
+      "dependsOn": [
+        "infinitive-zu-verbs"
+      ]
+    },
+    {
+      "tag": "final-damit",
+      "label": "damit: affinché",
+      "dependsOn": [
+        "final-um-zu",
+        "subordinate-verb-cluster",
+        "da-compounds"
+      ]
+    },
+    {
+      "tag": "conjunction-obwohl",
+      "label": "obwohl: anche se, benché",
+      "dependsOn": [
+        "connector-trotzdem",
+        "subordinate-first"
+      ]
+    },
+    {
+      "tag": "conjunction-seitdem-bis",
+      "label": "seitdem, bis: da quando, finché",
+      "dependsOn": [
+        "seit-present",
+        "conjunction-bevor-waehrend"
+      ]
+    },
+    {
+      "tag": "genitive-articles",
+      "label": "Il genitivo: des, der, eines",
+      "dependsOn": [
+        "name-genitive-s",
+        "possessive-mein-dein",
+        "definite-article-gender"
+      ]
+    },
+    {
+      "tag": "genitive-or-von",
+      "label": "des Vaters o vom Vater?",
+      "dependsOn": [
+        "genitive-articles",
+        "dative-prepositions-bei-von"
+      ]
+    },
+    {
+      "tag": "n-declension",
+      "label": "Herr, Herrn: la declinazione in -n",
+      "dependsOn": [
+        "weak-nouns",
+        "genitive-articles"
+      ]
+    },
+    {
+      "tag": "adjective-endings-genitive",
+      "label": "des neuen, einer neuen",
+      "dependsOn": [
+        "adjective-endings-dative",
+        "genitive-articles"
+      ]
+    },
+    {
+      "tag": "genitive-prepositions",
+      "label": "wegen, trotz, während, statt",
+      "dependsOn": [
+        "adjective-endings-genitive",
+        "conjunction-obwohl",
+        "conjunction-bevor-waehrend"
+      ]
+    },
+    {
+      "tag": "relative-dative",
+      "label": "der Mann, dem ich helfe",
+      "dependsOn": [
+        "relative-accusative",
+        "dative-pronouns",
+        "dative-plural"
+      ]
+    },
+    {
+      "tag": "relative-preposition",
+      "label": "die Stadt, in der ich wohne",
+      "dependsOn": [
+        "relative-dative",
+        "two-way-prepositions-wo",
+        "verb-preposition-dative"
+      ]
+    },
+    {
+      "tag": "pronoun-jemand-irgend",
+      "label": "jemand, niemand, irgendwo",
+      "dependsOn": [
+        "pronoun-einer-keiner",
+        "negation-nicht-kein"
+      ]
+    },
+    {
+      "tag": "adjective-after-etwas",
+      "label": "etwas Neues, nichts Besonderes",
+      "dependsOn": [
+        "adjective-endings-no-article",
+        "pronoun-jemand-irgend",
+        "noun-capitals"
+      ]
+    },
+    {
+      "tag": "relative-was-wo",
+      "label": "alles, was ...; dort, wo ...",
+      "dependsOn": [
+        "relative-preposition",
+        "adjective-after-etwas",
+        "wo-compounds"
+      ]
+    },
+    {
+      "tag": "passive-present",
+      "label": "Das Brot wird gebacken",
+      "dependsOn": [
+        "werden-present",
+        "perfect-strong-participles",
+        "pronoun-man"
+      ]
+    },
+    {
+      "tag": "passive-agent",
+      "label": "vom Bäcker, durch den Sturm",
+      "dependsOn": [
+        "passive-present",
+        "dative-prepositions-bei-von",
+        "accusative-prepositions"
+      ]
+    },
+    {
+      "tag": "passive-preterite",
+      "label": "Das Haus wurde gebaut",
+      "dependsOn": [
+        "passive-present",
+        "preterite-regular"
+      ]
+    },
+    {
+      "tag": "passive-modal",
+      "label": "Das muss gemacht werden",
+      "dependsOn": [
+        "passive-present",
+        "modal-muessen",
+        "subordinate-verb-cluster"
+      ]
+    },
+    {
+      "tag": "passive-state",
+      "label": "Der Laden ist geschlossen",
+      "dependsOn": [
+        "passive-preterite",
+        "adjective-after-sein"
+      ]
+    },
+    {
+      "tag": "conditional-unreal",
+      "label": "Wenn ich Zeit hätte, würde ich ...",
+      "dependsOn": [
+        "konjunktiv-haette",
+        "konjunktiv-wuerde",
+        "subordinate-wenn",
+        "subordinate-first"
+      ]
+    },
+    {
+      "tag": "konjunktiv-strong-forms",
+      "label": "käme, ginge, wüsste, gäbe",
+      "dependsOn": [
+        "conditional-unreal",
+        "preterite-strong",
+        "preterite-mixed",
+        "modal-preterite"
+      ]
+    },
+    {
+      "tag": "konjunktiv-advice",
+      "label": "An deiner Stelle würde ich ...",
+      "dependsOn": [
+        "konjunktiv-sollte",
+        "konjunktiv-strong-forms"
+      ]
+    },
+    {
+      "tag": "konjunktiv-wishes",
+      "label": "Wenn ich doch ... könnte!",
+      "dependsOn": [
+        "konjunktiv-strong-forms",
+        "conditional-unreal"
+      ]
+    },
+    {
+      "tag": "konjunktiv-past",
+      "label": "hätte gemacht, wäre gekommen",
+      "dependsOn": [
+        "pluperfect",
+        "konjunktiv-wishes"
+      ]
     }
   ]
 }

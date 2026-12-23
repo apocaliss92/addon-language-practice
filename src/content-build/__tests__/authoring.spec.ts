@@ -69,6 +69,48 @@ describe('item-not-in-exercise: the items an exercise names occur in its text', 
     const unit = plus({ ...base, id: 'hund-und-katze-forms', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'I cani si alzano.', answers: ['Die Hunde stehen auf'], full: 'Die Hunde stehen auf.' })
     expect(findingsOf(unit)).not.toContain('item-not-in-exercise')
   })
+
+  it('knows the preterite of a separable verb written in one word at the end of a subordinate clause', () => {
+    /** The sample, with the preterite "stand auf" stored on aufstehen. */
+    const withPreterite = (unit: UnitFile): UnitFile => ({
+      ...unit,
+      lessons: unit.lessons.map((l) => ({ ...l, items: l.items.map((i) => (i.kind === 'word' && i.pos === 'verb' && i.id === 'aufstehen' ? { ...i, preterite: 'stand auf' } : i)) })),
+    })
+    const joined = plus({ ...base, id: 'hund-und-katze-joined', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'Quando il cane si alzò, era buio.', answers: ['Als der Hund aufstand, war es dunkel'], full: 'Als der Hund aufstand, war es dunkel.' })
+    expect(findingsOf(withPreterite(joined))).not.toContain('item-not-in-exercise')
+    const other = plus({ ...base, id: 'hund-und-katze-joined', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'Quando il cane capì, era buio.', answers: ['Als der Hund verstand, war es dunkel'], full: 'Als der Hund verstand, war es dunkel.' })
+    expect(findingsOf(withPreterite(other))).toContain('item-not-in-exercise')
+  })
+
+  it('knows the infinitive of a separable verb with zu inside it', () => {
+    const infix = plus({ ...base, id: 'hund-und-katze-zu', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'Il cane prova ad alzarsi.', answers: ['Der Hund versucht aufzustehen'], full: 'Der Hund versucht aufzustehen.' })
+    expect(findingsOf(infix)).not.toContain('item-not-in-exercise')
+    const other = plus({ ...base, id: 'hund-und-katze-zu', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'Il cane prova ad ascoltare.', answers: ['Der Hund versucht zuzuhören'], full: 'Der Hund versucht zuzuhören.' })
+    expect(findingsOf(other)).toContain('item-not-in-exercise')
+  })
+
+  it('takes zu only after the prefix once the preterite of the verb names it', () => {
+    const withPreterite = (unit: UnitFile): UnitFile => ({
+      ...unit,
+      lessons: unit.lessons.map((l) => ({ ...l, items: l.items.map((i) => (i.kind === 'word' && i.pos === 'verb' && i.id === 'aufstehen' ? { ...i, preterite: 'stand auf' } : i)) })),
+    })
+    const of = (word: string): UnitFile => plus({ ...base, id: 'hund-und-katze-zu', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'Il cane prova ad alzarsi.', answers: [`Der Hund versucht ${word}`], full: `Der Hund versucht ${word}.` })
+    expect(findingsOf(withPreterite(of('aufzustehen')))).not.toContain('item-not-in-exercise')
+    expect(findingsOf(withPreterite(of('aufstzuehen')))).toContain('item-not-in-exercise')
+  })
+
+  it('knows a reflexive phrase when it is conjugated: the pronoun follows the person, the verb its subject', () => {
+    /** The sample, with the phrase "sich Sorgen machen" among the items of its lesson. */
+    const withPhrase = (unit: UnitFile): UnitFile => ({
+      ...unit,
+      lessons: unit.lessons.map((l) => ({ ...l, items: [...l.items, { kind: 'phrase', id: 'sich-sorgen-machen', term: 'sich Sorgen machen', meaning: 'preoccuparsi', level: 'A1', examples: [{ text: 'Ich mache mir Sorgen.', translation: 'Sono preoccupato.' }, { text: 'Mach dir keine Sorgen!', translation: 'Non preoccuparti!' }] }] })),
+    })
+    const of = (text: string): UnitFile => withPhrase(plus({ ...base, id: 'hund-und-katze-sorgen', items: ['hund', 'sich-sorgen-machen'], type: 'translate', prompt: 'Frase sul cane.', answers: [text], full: `${text}.` }))
+    expect(findingsOf(of('Ich mache mir Sorgen um den Hund'))).not.toContain('item-not-in-exercise')
+    expect(findingsOf(of('Der Hund muss sich keine Sorgen machen'))).not.toContain('item-not-in-exercise')
+    expect(findingsOf(of('Der Hund macht mir Freude'))).toContain('item-not-in-exercise')
+    expect(findingsOf(of('Der Hund macht viele Sorgen'))).toContain('item-not-in-exercise')
+  })
 })
 
 describe('reorder-tile-punctuation: a tile carries no final punctuation', () => {

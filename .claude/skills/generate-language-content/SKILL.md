@@ -137,7 +137,7 @@ checker accepts; `full` that does not match; the answer inside its own prompt; a
 gender exercise on a non-noun; an activity not valid for the type; a choice whose right answer sits in one
 position in more than half of a unit's choices; a duplicate exercise or item; an item above its level; a `distinct` entry equal to a choice's own options
 (without the other form listed); a dictation whose `spoken` is not an accepted answer; a missing
-`ids.lock.json`; an id not in the id format; a unit over 60 KB or a catalog over 100 KB; a plural-only noun with
+`ids.lock.json`; an id not in the id format; a unit over 90,000 bytes of minified JSON (`unit-size`) or a catalog over 100 KB; a plural-only noun with
 a gender exercise; a `governs` case, article form or present person the profile does not know; the answer
 inside its prompt as two or more whole words (accents compared exactly); a real person's name;
 a sentence over the level's word limit; a real-looking name, an address, an e-mail or a number string; a
@@ -174,7 +174,10 @@ Not checked yet: that a tag is recycled by the lessons the syllabus names, and c
 
 ## 6. Size
 
-An `en-it` unit of two lessons is about 8 KB; keep a unit under 60 KB and the catalog (a few dozen bytes per
+An `en-it` unit of two lessons is about 8 KB; an `it-de` A2 unit of 5 lessons and 59 items is about 54 KB and a B1
+unit of 5 lessons and 75 items about 65 to 85 KB. A unit may take 90,000 bytes of minified JSON (`UNIT_MAX_BYTES`
+in `src/content-build/build.ts`); a unit is never split to fit, so shorten explanations before anything else and
+leave about 1,500 bytes free for the `review` record and the second read. Keep the catalog (a few dozen bytes per
 unit, listed with its hash) far under 100 KB. Never inline audio or images in a unit.
 
 ## 7. Quality rules

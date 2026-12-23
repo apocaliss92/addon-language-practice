@@ -49,6 +49,12 @@ function formsOf(item: Item): readonly string[] {
     forms.push(...Object.values(item.present ?? {}), ...[item.participle, item.preterite].filter((f): f is string => f !== undefined))
     // a separable verb shows its base apart from the prefix: stehe ... auf
     if (item.separable === true) for (let k = 1; k + 4 <= item.term.length; k += 1) forms.push(item.term.slice(k))
+    // and its preterite in one word at the end of a subordinate clause: "zog ein" is "einzog" after als
+    const [stem, prefix] = (item.preterite ?? '').split(' ')
+    if (item.separable === true && stem !== undefined && prefix !== undefined) forms.push(prefix + stem)
+    // and its infinitive with zu between the prefix and the base: "aufzustehen". The stored preterite names the prefix; without one every cut is tried
+    const cuts = prefix !== undefined && item.term.startsWith(prefix) ? [prefix.length] : Array.from({ length: Math.max(0, item.term.length - 5) }, (_, i) => i + 2)
+    if (item.separable === true) forms.push(...cuts.map((k) => `${item.term.slice(0, k)}zu${item.term.slice(k)}`))
   }
   if (item.kind === 'word' && item.pos === 'adjective') forms.push(...[item.comparative, item.superlative].filter((f): f is string => f !== undefined))
   return forms
@@ -71,10 +77,17 @@ export function germanTextOf(e: Exercise): readonly string[] {
   }
 }
 
+const REFLEXIVE: ReadonlySet<string> = new Set(['sich', 'mich', 'mir', 'dich', 'dir', 'uns', 'euch'])
+
 function occurs(item: Item, words: ReadonlySet<string>): boolean {
   const verb = item.kind === 'word' && item.pos === 'verb'
   const parts = (term: string): readonly string[] => wordsIn(term).map(foldWord)
-  if (item.kind === 'phrase') return parts(item.term).every((p) => [...words].some((w) => formMatches(w, p, false)))
+  if (item.kind === 'phrase') {
+    // a phrase cited with "sich" is conjugated in a sentence: the pronoun follows the person (ich mache mir Sorgen) and the last word is its verb
+    const cited = parts(item.term)
+    const reflexive = cited[0] === 'sich'
+    return cited.every((p, k) => [...words].some((w) => (reflexive && k === 0 ? REFLEXIVE.has(w) : formMatches(w, p, reflexive && k === cited.length - 1))))
+  }
   return formsOf(item).some((form) => parts(form).every((p) => [...words].some((w) => formMatches(w, p, verb))))
 }
 

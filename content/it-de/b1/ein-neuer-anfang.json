@@ -1,0 +1,3189 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B1",
+  "id": "ein-neuer-anfang",
+  "title": "Un nuovo inizio",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns, verbs and adjectives compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 5,
+    "dropped": 0
+  },
+  "lessons": [
+    {
+      "id": "so-fing-alles-an",
+      "title": "Così è cominciato tutto",
+      "canDo": "So raccontare per iscritto come è cominciata la mia vita in un altro paese.",
+      "topic": "personal",
+      "grammar": "Una storia scritta (una lettera lunga, un racconto, una biografia) si racconta al Präteritum dall'inizio alla fine. I verbi regolari prendono «-te»: «wohnte, lernte, gewöhnte». Se la radice finisce in «-t» o «-d» serve una «e» in più: «arbeitete, wartete, verabschiedete» (mai «wartte»). I verbi forti cambiano vocale e non hanno desinenza in «ich» e «er»: «ging, kam, fand, verließ, beschloss». In tutti «ich» e «er/sie/es» sono uguali: «ich wohnte, sie wohnte; ich ging, er ging». I verbi separabili si dividono come al presente: «Wir zogen im Mai ein», «Er wanderte aus»; restano uniti solo in fondo a una frase secondaria: «Als wir einzogen, ...». Attenzione: il Präteritum non è l'imperfetto. «Er wohnte dort» vale sia «abitava» sia «abitò»: il tedesco non sceglie secondo la durata, ma secondo il tipo di testo. Nel dialogo, a voce, si resta al Perfekt: «Wann bist du eingezogen?» Solo «war», «hatte» e i verbi modali si usano al Präteritum anche parlando.",
+      "grammarTag": "preterite-narration",
+      "intro": {
+        "text": "Racconto scritto: tutto al Präteritum («wohnte, wartete, ging, zog ein»). «ich» = «er». A voce: Perfekt.",
+        "examples": [
+          {
+            "text": "Mit zwanzig Jahren verließ sie ihr Dorf.",
+            "translation": "A vent'anni lasciò il suo paese."
+          },
+          {
+            "text": "Wir zogen im Mai in die Wohnung ein.",
+            "translation": "A maggio andammo ad abitare nell'appartamento."
+          },
+          {
+            "text": "Als ich ankam, kannte ich niemanden.",
+            "translation": "Quando arrivai, non conoscevo nessuno."
+          },
+          {
+            "text": "Wann bist du eingezogen?",
+            "translation": "Quando sei andato ad abitare lì?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "auswandern",
+          "term": "auswandern",
+          "meaning": "emigrare",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "ausgewandert",
+          "preterite": "wanderte aus",
+          "examples": [
+            {
+              "text": "Viele Menschen wandern ins Ausland aus.",
+              "translation": "Molte persone emigrano all'estero."
+            },
+            {
+              "text": "Mein Großvater wanderte damals nach Deutschland aus.",
+              "translation": "Mio nonno emigrò allora in Germania."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verlassen",
+          "term": "verlassen",
+          "meaning": "lasciare (un luogo, una persona)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verlassen",
+          "preterite": "verließ",
+          "present": {
+            "du": "verlässt",
+            "er": "verlässt"
+          },
+          "examples": [
+            {
+              "text": "Ich verlasse das Haus um acht Uhr.",
+              "translation": "Esco di casa alle otto."
+            },
+            {
+              "text": "Sie verließ ihr Dorf mit einem Koffer.",
+              "translation": "Lasciò il suo paese con una valigia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beschliessen",
+          "term": "beschließen",
+          "meaning": "decidere, stabilire",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beschlossen",
+          "preterite": "beschloss",
+          "examples": [
+            {
+              "text": "Was habt ihr beschlossen?",
+              "translation": "Che cosa avete deciso?"
+            },
+            {
+              "text": "Er beschloss, in Berlin zu bleiben.",
+              "translation": "Decise di restare a Berlino."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gewoehnen",
+          "term": "gewöhnen",
+          "meaning": "sich gewöhnen (an + acc.): abituarsi (a)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gewöhnt",
+          "preterite": "gewöhnte",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "an"
+          },
+          "examples": [
+            {
+              "text": "Ich gewöhne mich langsam an das Wetter.",
+              "translation": "Mi abituo piano piano al tempo."
+            },
+            {
+              "text": "Er gewöhnte sich schnell an die neue Stadt.",
+              "translation": "Si abituò in fretta alla nuova città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verabschieden",
+          "term": "verabschieden",
+          "meaning": "sich verabschieden (von + dat.): salutare qualcuno prima di andare via, congedarsi (da)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verabschiedet",
+          "preterite": "verabschiedete",
+          "reflexive": true,
+          "governs": {
+            "case": "dative",
+            "preposition": "von"
+          },
+          "examples": [
+            {
+              "text": "Ich verabschiede mich von meinen Kollegen.",
+              "translation": "Saluto i miei colleghi prima di andare via."
+            },
+            {
+              "text": "Sie verabschiedete sich von ihrer Familie.",
+              "translation": "Si congedò dalla sua famiglia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einziehen",
+          "term": "einziehen",
+          "meaning": "andare ad abitare (in una casa)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "eingezogen",
+          "preterite": "zog ein",
+          "examples": [
+            {
+              "text": "Wann zieht ihr in die neue Wohnung ein?",
+              "translation": "Quando andate ad abitare nella casa nuova?"
+            },
+            {
+              "text": "Im Mai zogen wir in ein kleines Haus ein.",
+              "translation": "A maggio andammo ad abitare in una casa piccola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "heimat",
+          "term": "Heimat",
+          "meaning": "terra d'origine, patria (il posto dove ci si sente a casa)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Italien ist meine Heimat.",
+              "translation": "L'Italia è la mia terra."
+            },
+            {
+              "text": "Er vermisste seine Heimat sehr.",
+              "translation": "Gli mancava molto la sua terra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "heimweh",
+          "term": "Heimweh",
+          "meaning": "nostalgia di casa (Heimweh nach + dat.)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe Heimweh nach Italien.",
+              "translation": "Ho nostalgia dell'Italia."
+            },
+            {
+              "text": "Am Anfang hatte sie großes Heimweh.",
+              "translation": "All'inizio aveva una grande nostalgia di casa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ort",
+          "term": "Ort",
+          "meaning": "luogo, posto; località",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Orte",
+          "examples": [
+            {
+              "text": "Das ist ein schöner Ort.",
+              "translation": "È un bel posto."
+            },
+            {
+              "text": "Sie wohnte in einem kleinen Ort im Norden.",
+              "translation": "Abitava in una piccola località del nord."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "andere",
+          "term": "andere",
+          "meaning": "altro, diverso (ein anderes Land, die anderen Leute)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich möchte ein anderes Land sehen.",
+              "translation": "Vorrei vedere un altro paese."
+            },
+            {
+              "text": "Die anderen Bewohner waren sehr freundlich.",
+              "translation": "Gli altri inquilini erano molto gentili."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verbringen",
+          "term": "verbringen",
+          "meaning": "passare, trascorrere (il tempo)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verbracht",
+          "preterite": "verbrachte",
+          "examples": [
+            {
+              "text": "Wir verbringen den Sommer am Meer.",
+              "translation": "Passiamo l'estate al mare."
+            },
+            {
+              "text": "Er verbrachte die ersten Wochen allein.",
+              "translation": "Passò le prime settimane da solo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "fremd",
+          "term": "fremd",
+          "meaning": "straniero, estraneo, sconosciuto",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Die Stadt ist mir noch fremd.",
+              "translation": "La città mi è ancora estranea."
+            },
+            {
+              "text": "Sie zog in ein fremdes Land.",
+              "translation": "Si trasferì in un paese straniero."
+            }
+          ],
+          "comparative": "fremder",
+          "superlative": "am fremdesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "einsam",
+          "term": "einsam",
+          "meaning": "solo (che soffre la solitudine), solitario",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Im Winter fühle ich mich oft einsam.",
+              "translation": "D'inverno mi sento spesso solo."
+            },
+            {
+              "text": "Er war einsam, weil er niemanden kannte.",
+              "translation": "Si sentiva solo perché non conosceva nessuno."
+            }
+          ],
+          "comparative": "einsamer",
+          "superlative": "am einsamsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "zunaechst",
+          "term": "zunächst",
+          "meaning": "dapprima, in un primo momento",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Zunächst wohnte ich bei einem Freund.",
+              "translation": "In un primo momento abitai da un amico."
+            },
+            {
+              "text": "Zunächst verstand sie fast nichts.",
+              "translation": "Dapprima non capiva quasi niente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "schliesslich",
+          "term": "schließlich",
+          "meaning": "alla fine, infine",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Schließlich fand er eine Wohnung.",
+              "translation": "Alla fine trovò una casa."
+            },
+            {
+              "text": "Wir warteten lange, und schließlich kam der Bus.",
+              "translation": "Aspettammo a lungo e alla fine arrivò l'autobus."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "heimweh"
+          ],
+          "explanation": "«Heimweh» vuole «nach» + dativo: «Heimweh nach Italien», «nach meiner Familie». L'italiano «nostalgia di» porta a «von», che qui è sbagliato.",
+          "prompt": "All'inizio avevo nostalgia dell'Italia.",
+          "optionsIn": "learned",
+          "options": [
+            "Am Anfang hatte ich Heimweh von Italien.",
+            "Am Anfang hatte ich Heimweh für Italien.",
+            "Am Anfang hatte ich Heimweh nach Italien.",
+            "Am Anfang hatte ich Heimweh auf Italien."
+          ],
+          "answer": 2,
+          "id": "so-fing-alles-an-c-heimweh",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "einziehen"
+          ],
+          "explanation": "Dopo «als» il verbo va in fondo e il verbo separabile resta unito: «einzog». La frase principale che segue comincia con il verbo: «kannte ich». In una frase principale invece si divide: «Ich zog in die Wohnung ein.»",
+          "prompt": "Quando andai ad abitare nell'appartamento, non conoscevo nessuno.",
+          "optionsIn": "learned",
+          "options": [
+            "Als ich in die Wohnung einzog, kannte ich niemanden.",
+            "Als ich in die Wohnung zog ein, kannte ich niemanden.",
+            "Als ich zog in die Wohnung ein, kannte ich niemanden.",
+            "Als ich in die Wohnung einzog, ich kannte niemanden."
+          ],
+          "answer": 0,
+          "id": "so-fing-alles-an-c-einzog",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "gewoehnen"
+          ],
+          "explanation": "«sich gewöhnen an» vuole l'accusativo: «an die neue Arbeit», non «an der». Il pronome riflessivo («mich») non si può togliere. «gewöhnen» è regolare: «gewöhnte».",
+          "prompt": "Mi abituai in fretta al nuovo lavoro.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich gewöhnte mich schnell an der neuen Arbeit.",
+            "Ich gewöhnte schnell an die neue Arbeit.",
+            "Ich gewöhnte mich schnell zu der neuen Arbeit.",
+            "Ich gewöhnte mich schnell an die neue Arbeit."
+          ],
+          "answer": 3,
+          "id": "so-fing-alles-an-c-gewoehnte",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verabschieden"
+          ],
+          "explanation": "La radice «verabschied-» finisce in «-d»: tra la radice e «-te» serve una «e», «verabschiedete». Lo stesso in «arbeitete» e «wartete». Con «von» + dativo: «von seinen Eltern».",
+          "prompt": "Am Bahnhof ___ er sich von seinen Eltern. (congedarsi, Präteritum)",
+          "answers": [
+            "verabschiedete"
+          ],
+          "full": "Am Bahnhof verabschiedete er sich von seinen Eltern.",
+          "id": "so-fing-alles-an-f-verabschiedete",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "verabschiedet",
+            "verabschiedeten",
+            "verabschiedte"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "auswandern"
+          ],
+          "explanation": "È una domanda in un dialogo: a voce si usa il Perfekt. «auswandern» indica uno spostamento e vuole «sein»: «Ich bin ausgewandert», non «Ich habe ausgewandert».",
+          "prompt": "«Warum ___ du damals ausgewandert?» «Weil ich hier Arbeit hatte.» (ausiliare del Perfekt)",
+          "answers": [
+            "bist"
+          ],
+          "full": "«Warum bist du damals ausgewandert?» «Weil ich hier Arbeit hatte.»",
+          "id": "so-fing-alles-an-f-bist",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hast",
+            "wirst",
+            "hattest"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ort",
+            "verlassen"
+          ],
+          "explanation": "«der Ort» è maschile e nella frase relativa è l'oggetto di «verließ»: accusativo, «den». Il verbo va in fondo.",
+          "prompt": "Das ist der Ort, ___ ich damals verließ. (che; riferito a «Ort»)",
+          "answers": [
+            "den"
+          ],
+          "full": "Das ist der Ort, den ich damals verließ.",
+          "id": "so-fing-alles-an-f-den",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "der",
+            "das",
+            "dem",
+            "dass"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verlassen",
+            "heimat"
+          ],
+          "explanation": "«verlassen» è forte: «verließ» (non «verlasste»). «die Heimat» è il posto da cui si viene e dove ci si sente a casa. In un racconto scritto si usa il Präteritum; a voce si direbbe «hat ... verlassen».",
+          "prompt": "Mia nonna lasciò la sua terra con una valigia.",
+          "answers": [
+            "Meine Großmutter verließ ihre Heimat mit einem Koffer.",
+            "Meine Oma verließ ihre Heimat mit einem Koffer.",
+            "Meine Großmutter hat ihre Heimat mit einem Koffer verlassen.",
+            "Meine Oma hat ihre Heimat mit einem Koffer verlassen."
+          ],
+          "full": "Meine Großmutter verließ ihre Heimat mit einem Koffer.",
+          "id": "so-fing-alles-an-t-heimat",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "beschliessen",
+            "ort"
+          ],
+          "explanation": "«beschließen» è forte: «beschloss, beschlossen». Dopo la virgola viene «zu» + infinito in fondo: «zu bleiben». «der Ort» al dativo: «in diesem kleinen Ort».",
+          "prompt": "Decidemmo di restare in questa piccola località. (decidere: beschließen)",
+          "answers": [
+            "Wir beschlossen, in diesem kleinen Ort zu bleiben.",
+            "Wir beschlossen, an diesem kleinen Ort zu bleiben.",
+            "Wir haben beschlossen, in diesem kleinen Ort zu bleiben.",
+            "Wir haben beschlossen, an diesem kleinen Ort zu bleiben."
+          ],
+          "full": "Wir beschlossen, in diesem kleinen Ort zu bleiben.",
+          "id": "so-fing-alles-an-t-beschloss",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verbringen",
+            "fremd"
+          ],
+          "explanation": "«verbringen» fa come «bringen»: «verbrachte, verbracht». «fremd» davanti al nome prende la desinenza: «in einer fremden Stadt» (dativo). «allein» = da solo, senza altre persone.",
+          "prompt": "Passai i primi mesi da solo in una città straniera.",
+          "answers": [
+            "Ich verbrachte die ersten Monate allein in einer fremden Stadt.",
+            "Die ersten Monate verbrachte ich allein in einer fremden Stadt.",
+            "Ich habe die ersten Monate allein in einer fremden Stadt verbracht.",
+            "Die ersten Monate habe ich allein in einer fremden Stadt verbracht.",
+            "Ich verbrachte die ersten Monate alleine in einer fremden Stadt.",
+            "Die ersten Monate verbrachte ich alleine in einer fremden Stadt.",
+            "Ich habe die ersten Monate alleine in einer fremden Stadt verbracht.",
+            "Die ersten Monate habe ich alleine in einer fremden Stadt verbracht."
+          ],
+          "full": "Ich verbrachte die ersten Monate allein in einer fremden Stadt.",
+          "id": "so-fing-alles-an-t-fremd",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "schliesslich",
+            "einziehen"
+          ],
+          "explanation": "Frase completa: «Schließlich zogen wir in eine kleine Wohnung ein.» Con «schließlich» al primo posto il verbo resta secondo e il soggetto lo segue. Il prefisso «ein» va in fondo. «in» + accusativo, perché è un movimento.",
+          "prompt": "Alla fine andammo ad abitare in un appartamento piccolo.",
+          "words": [
+            "in",
+            "Schließlich",
+            "Wohnung",
+            "ein",
+            "zogen",
+            "kleine",
+            "wir",
+            "eine"
+          ],
+          "answer": [
+            "Schließlich",
+            "zogen",
+            "wir",
+            "in",
+            "eine",
+            "kleine",
+            "Wohnung",
+            "ein"
+          ],
+          "orders": [
+            [
+              "Wir",
+              "zogen",
+              "schließlich",
+              "in",
+              "eine",
+              "kleine",
+              "Wohnung",
+              "ein"
+            ],
+            [
+              "In",
+              "eine",
+              "kleine",
+              "Wohnung",
+              "zogen",
+              "wir",
+              "schließlich",
+              "ein"
+            ]
+          ],
+          "id": "so-fing-alles-an-r-schliesslich",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "zunaechst",
+            "einsam",
+            "schliesslich"
+          ],
+          "explanation": "«zunächst» = in un primo momento; «schließlich» = alla fine. «einsam» è chi si sente solo; «allein» dice soltanto che non ci sono altre persone.",
+          "spoken": "Zunächst war ich einsam, aber schließlich fand ich Freunde.",
+          "options": [
+            "In un primo momento avevo degli amici, ma alla fine rimasi solo.",
+            "In un primo momento mi sentivo solo, ma alla fine trovai degli amici.",
+            "Mi sentivo sempre solo e non trovai amici.",
+            "In un primo momento ero stanco, ma alla fine trovai un lavoro."
+          ],
+          "answer": 1,
+          "id": "so-fing-alles-an-h-zunaechst",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "heimweh"
+          ],
+          "explanation": "È «das Heimweh», neutro, senza plurale: la parola finisce con «das Weh» (il dolore). «die Heimat» invece è femminile.",
+          "noun": "Heimweh",
+          "answer": "neuter",
+          "id": "so-fing-alles-an-g-heimweh",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "andere"
+          ],
+          "explanation": "«die wir kennenlernten» è una frase relativa: il verbo separabile resta unito in fondo. «aus» vuole il dativo: «aus anderen Ländern».",
+          "spoken": "Die Leute, die wir kennenlernten, kamen aus anderen Ländern.",
+          "answers": [
+            "Die Leute, die wir kennenlernten, kamen aus anderen Ländern."
+          ],
+          "id": "so-fing-alles-an-d-anderen",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "sie-blieb-und-schrieb",
+      "title": "Rimase, scrisse, salì",
+      "canDo": "So leggere e scrivere un breve racconto con i verbi forti al passato.",
+      "topic": "personal",
+      "grammar": "I verbi forti al Präteritum cambiano la vocale della radice, e la cambiano a gruppi: chi impara un gruppo ne impara dieci. «ei» diventa «ie»: «bleiben, blieb; schreiben, schrieb; steigen, stieg; schweigen, schwieg». «ei» diventa «i» breve con doppia consonante: «greifen, griff; schneiden, schnitt». «ie» diventa «o»: «fliegen, flog; verlieren, verlor; frieren, fror; riechen, roch; bieten, bot; genießen, genoss». «i» diventa «a»: «finden, fand; sinken, sank; beginnen, begann». «e» diventa «a»: «nehmen, nahm; sprechen, sprach; helfen, half». «a» diventa «u»: «fahren, fuhr; tragen, trug; wachsen, wuchs». «a» diventa «ie»: «schlafen, schlief; fallen, fiel; lassen, ließ; halten, hielt». «rufen, rief» va da solo. Le desinenze sono sempre le stesse: niente in «ich» e «er» («ich blieb, sie blieb»), «-st» in «du», «-en» in «wir» e «sie», «-t» in «ihr». Mai «-te»: «bleibte» e «steigte» non esistono, e nemmeno «bliebte».",
+      "grammarTag": "preterite-strong-groups",
+      "intro": {
+        "text": "Verbi forti a gruppi: ei–ie («blieb, stieg»), ie–o («fror, roch, bot»), i–a («fand, sank»), a–u («fuhr, wuchs»), a–ie («hielt, fiel»). «ich» e «er» senza desinenza.",
+        "examples": [
+          {
+            "text": "Sie blieb stehen und schwieg.",
+            "translation": "Si fermò e tacque."
+          },
+          {
+            "text": "Die Küche roch nach Kaffee.",
+            "translation": "La cucina odorava di caffè."
+          },
+          {
+            "text": "Der Zug hielt, und wir stiegen aus.",
+            "translation": "Il treno si fermò e scendemmo."
+          },
+          {
+            "text": "Das Dorf wuchs schnell.",
+            "translation": "Il paese crebbe in fretta."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "steigen",
+          "term": "steigen",
+          "meaning": "salire; aumentare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gestiegen",
+          "preterite": "stieg",
+          "examples": [
+            {
+              "text": "Die Preise steigen jedes Jahr.",
+              "translation": "I prezzi aumentano ogni anno."
+            },
+            {
+              "text": "Sie stieg langsam auf den Berg.",
+              "translation": "Salì piano sulla montagna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "sinken",
+          "term": "sinken",
+          "meaning": "calare, scendere; affondare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gesunken",
+          "preterite": "sank",
+          "examples": [
+            {
+              "text": "Im Winter sinken die Preise für Hotels am Meer.",
+              "translation": "D'inverno calano i prezzi degli alberghi al mare."
+            },
+            {
+              "text": "Die Sonne sank, und es wurde kalt.",
+              "translation": "Il sole calò e si fece freddo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "frieren",
+          "term": "frieren",
+          "meaning": "avere freddo; gelare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gefroren",
+          "preterite": "fror",
+          "examples": [
+            {
+              "text": "Ich friere, mach bitte das Fenster zu!",
+              "translation": "Ho freddo, chiudi la finestra per favore!"
+            },
+            {
+              "text": "Wir froren, weil die Heizung kaputt war.",
+              "translation": "Avevamo freddo perché il riscaldamento era rotto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "riechen",
+          "term": "riechen",
+          "meaning": "sentire (un odore); avere odore (riechen nach + dat.: odorare di)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gerochen",
+          "preterite": "roch",
+          "examples": [
+            {
+              "text": "Hier riecht es nach Kaffee.",
+              "translation": "Qui c'è odore di caffè."
+            },
+            {
+              "text": "Die ganze Wohnung roch nach frischem Brot.",
+              "translation": "Tutta la casa odorava di pane fresco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "rufen",
+          "term": "rufen",
+          "meaning": "chiamare (a voce), gridare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gerufen",
+          "preterite": "rief",
+          "examples": [
+            {
+              "text": "Ruf bitte die Kinder zum Essen!",
+              "translation": "Chiama i bambini a tavola, per favore!"
+            },
+            {
+              "text": "Er rief ihren Namen, aber sie hörte ihn nicht.",
+              "translation": "Gridò il suo nome, ma lei non lo sentì."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schweigen",
+          "term": "schweigen",
+          "meaning": "tacere, stare zitto",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschwiegen",
+          "preterite": "schwieg",
+          "examples": [
+            {
+              "text": "Warum schweigst du?",
+              "translation": "Perché stai zitto?"
+            },
+            {
+              "text": "Alle schwiegen, als sie die Nachricht hörten.",
+              "translation": "Tutti tacquero quando sentirono la notizia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "greifen",
+          "term": "greifen",
+          "meaning": "afferrare; greifen nach + dat.: allungare la mano verso",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gegriffen",
+          "preterite": "griff",
+          "examples": [
+            {
+              "text": "Das Kind greift nach dem Ball.",
+              "translation": "Il bambino allunga la mano verso la palla."
+            },
+            {
+              "text": "Sie griff nach ihrer Tasche und ging.",
+              "translation": "Prese la sua borsa e se ne andò."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "geniessen",
+          "term": "genießen",
+          "meaning": "godersi, gustare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "genossen",
+          "preterite": "genoss",
+          "examples": [
+            {
+              "text": "Wir genießen die Ruhe im Garten.",
+              "translation": "Ci godiamo la tranquillità in giardino."
+            },
+            {
+              "text": "Er genoss jeden Tag am Meer.",
+              "translation": "Si godeva ogni giorno al mare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "wachsen",
+          "term": "wachsen",
+          "meaning": "crescere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gewachsen",
+          "preterite": "wuchs",
+          "present": {
+            "du": "wächst",
+            "er": "wächst"
+          },
+          "examples": [
+            {
+              "text": "Das Kind wächst sehr schnell.",
+              "translation": "Il bambino cresce molto in fretta."
+            },
+            {
+              "text": "Die Stadt wuchs in wenigen Jahren.",
+              "translation": "La città crebbe in pochi anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schritt",
+          "term": "Schritt",
+          "meaning": "passo",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Schritte",
+          "examples": [
+            {
+              "text": "Das ist ein wichtiger Schritt für mich.",
+              "translation": "È un passo importante per me."
+            },
+            {
+              "text": "Sie hörte Schritte vor der Tür.",
+              "translation": "Sentì dei passi davanti alla porta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stimme",
+          "term": "Stimme",
+          "meaning": "voce; voto (alle elezioni)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Stimmen",
+          "examples": [
+            {
+              "text": "Du hast eine schöne Stimme.",
+              "translation": "Hai una bella voce."
+            },
+            {
+              "text": "Er sprach mit leiser Stimme.",
+              "translation": "Parlava a voce bassa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geruch",
+          "term": "Geruch",
+          "meaning": "odore",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Gerüche",
+          "examples": [
+            {
+              "text": "Der Geruch von frischem Brot macht mich glücklich.",
+              "translation": "L'odore del pane fresco mi rende felice."
+            },
+            {
+              "text": "Ein süßer Geruch kam aus der Küche.",
+              "translation": "Un odore dolce veniva dalla cucina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "halten",
+          "term": "halten",
+          "meaning": "tenere; fermarsi (di un mezzo)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gehalten",
+          "preterite": "hielt",
+          "present": {
+            "du": "hältst",
+            "er": "hält"
+          },
+          "examples": [
+            {
+              "text": "Der Bus hält vor dem Bahnhof.",
+              "translation": "L'autobus si ferma davanti alla stazione."
+            },
+            {
+              "text": "Sie hielt das Kind an der Hand.",
+              "translation": "Teneva il bambino per mano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bieten",
+          "term": "bieten",
+          "meaning": "offrire (una possibilità, un servizio)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geboten",
+          "preterite": "bot",
+          "examples": [
+            {
+              "text": "Die Stadt bietet viele Möglichkeiten.",
+              "translation": "La città offre molte possibilità."
+            },
+            {
+              "text": "Die Firma bot ihm eine gute Stelle.",
+              "translation": "La ditta gli offrì un buon posto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "allmaehlich",
+          "term": "allmählich",
+          "meaning": "a poco a poco, gradualmente",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Allmählich wird es dunkel.",
+              "translation": "A poco a poco si fa buio."
+            },
+            {
+              "text": "Allmählich verstand sie die Leute im Dorf.",
+              "translation": "A poco a poco capiva la gente del paese."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "steigen"
+          ],
+          "explanation": "«steigen» è del gruppo ei–ie, come «bleiben, blieb»: «stieg», senza «-te». «in den Zug» è accusativo perché si entra nel treno.",
+          "prompt": "Lei salì sul treno per Amburgo.",
+          "optionsIn": "learned",
+          "options": [
+            "Sie steigte in den Zug nach Hamburg.",
+            "Sie stieg in den Zug nach Hamburg.",
+            "Sie stiegte in den Zug nach Hamburg.",
+            "Sie stieg in dem Zug nach Hamburg."
+          ],
+          "answer": 1,
+          "id": "sie-blieb-und-schrieb-c-stieg",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "riechen"
+          ],
+          "explanation": "«riechen» è del gruppo ie–o: «roch, gerochen». «odorare di» è «riechen nach» + dativo: «nach frischem Brot». L'italiano «di» porta a «von», che qui è sbagliato.",
+          "prompt": "Tutta la casa odorava di pane fresco.",
+          "optionsIn": "learned",
+          "options": [
+            "Das ganze Haus riechte nach frischem Brot.",
+            "Das ganze Haus roch von frischem Brot.",
+            "Das ganze Haus roch nach frisches Brot.",
+            "Das ganze Haus roch nach frischem Brot."
+          ],
+          "answer": 3,
+          "id": "sie-blieb-und-schrieb-c-roch",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "halten"
+          ],
+          "explanation": "«halten» è del gruppo a–ie, come «schlafen, schlief»: «hielt». Per un mezzo che si ferma «halten» non è riflessivo. «vor dem Bahnhof»: dativo, perché si dice dove.",
+          "prompt": "L'autobus si fermò davanti alla stazione.",
+          "optionsIn": "learned",
+          "options": [
+            "Der Bus hielt vor dem Bahnhof.",
+            "Der Bus haltete vor dem Bahnhof.",
+            "Der Bus hielt sich vor dem Bahnhof.",
+            "Der Bus hielt vor den Bahnhof."
+          ],
+          "answer": 0,
+          "id": "sie-blieb-und-schrieb-c-hielt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schweigen"
+          ],
+          "explanation": "«schweigen» fa come «bleiben»: «ei» diventa «ie», «schwieg, geschwiegen». Con «er» il verbo forte non ha desinenza.",
+          "prompt": "Er sagte nichts mehr. Er ___ den ganzen Abend. (tacere, Präteritum)",
+          "answers": [
+            "schwieg"
+          ],
+          "full": "Er sagte nichts mehr. Er schwieg den ganzen Abend.",
+          "id": "sie-blieb-und-schrieb-f-schwieg",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "schweigte",
+            "schwiegt",
+            "schwiegte",
+            "schweigt"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wachsen"
+          ],
+          "explanation": "«wachsen» è del gruppo a–u, come «fahren, fuhr» e «tragen, trug»: «wuchs». Al presente cambia vocale: «es wächst». Il Perfekt vuole «sein»: «ist gewachsen».",
+          "prompt": "Das Dorf ___ in wenigen Jahren und wurde eine Stadt. (crescere, Präteritum)",
+          "answers": [
+            "wuchs"
+          ],
+          "full": "Das Dorf wuchs in wenigen Jahren und wurde eine Stadt.",
+          "id": "sie-blieb-und-schrieb-f-wuchs",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wachste",
+            "wächst",
+            "wuchste",
+            "wachs"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "bieten"
+          ],
+          "explanation": "«bieten» è del gruppo ie–o: «bot, geboten». Attenzione a non confonderlo con «bat», che viene da «bitten» (chiedere per favore).",
+          "prompt": "Die neue Stelle ___ ihm viele Möglichkeiten. (offrire, Präteritum)",
+          "answers": [
+            "bot"
+          ],
+          "full": "Die neue Stelle bot ihm viele Möglichkeiten.",
+          "id": "sie-blieb-und-schrieb-f-bot",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "bietete",
+            "bat",
+            "botete",
+            "bietet"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "frieren"
+          ],
+          "explanation": "«frieren» è del gruppo ie–o: «fror, gefroren». Il tedesco ha un verbo solo dove l'italiano dice «avere freddo». In un racconto scritto si usa il Präteritum; a voce «haben gefroren».",
+          "prompt": "D'inverno avevamo sempre freddo. (avere freddo: frieren)",
+          "answers": [
+            "Im Winter froren wir immer.",
+            "Wir froren im Winter immer.",
+            "Im Winter haben wir immer gefroren.",
+            "Wir haben im Winter immer gefroren."
+          ],
+          "full": "Im Winter froren wir immer.",
+          "id": "sie-blieb-und-schrieb-t-fror",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "geniessen"
+          ],
+          "explanation": "«genießen» è del gruppo ie–o: «genoss, genossen». In tedesco non è riflessivo: «Sie genoss die Ruhe», senza «sich».",
+          "prompt": "La mattina si godeva la tranquillità. (lei)",
+          "answers": [
+            "Am Morgen genoss sie die Ruhe.",
+            "Sie genoss am Morgen die Ruhe.",
+            "Sie genoss die Ruhe am Morgen.",
+            "Morgens genoss sie die Ruhe.",
+            "Sie genoss morgens die Ruhe.",
+            "Am Morgen hat sie die Ruhe genossen.",
+            "Sie hat am Morgen die Ruhe genossen.",
+            "Sie hat die Ruhe am Morgen genossen.",
+            "Morgens hat sie die Ruhe genossen.",
+            "Sie hat morgens die Ruhe genossen."
+          ],
+          "full": "Am Morgen genoss sie die Ruhe.",
+          "id": "sie-blieb-und-schrieb-t-genoss",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "rufen",
+            "stimme"
+          ],
+          "explanation": "«rufen» fa «rief, gerufen»: è l'unico del suo gruppo. «der Name» all'accusativo prende «-n»: «meinen Namen».",
+          "prompt": "Una voce chiamò il mio nome.",
+          "answers": [
+            "Eine Stimme rief meinen Namen.",
+            "Eine Stimme hat meinen Namen gerufen."
+          ],
+          "full": "Eine Stimme rief meinen Namen.",
+          "id": "sie-blieb-und-schrieb-t-rief",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "greifen",
+            "schritt"
+          ],
+          "explanation": "Frase completa: «Sie hörte Schritte und griff nach ihrer Tasche.» «hören» è regolare («hörte»), «greifen» è forte: «ei» diventa «i» breve e la consonante raddoppia, «griff». «greifen nach» vuole il dativo: «nach ihrer Tasche».",
+          "prompt": "Sentì dei passi e prese la sua borsa. (lei)",
+          "words": [
+            "nach",
+            "Tasche",
+            "ihrer",
+            "griff",
+            "Sie",
+            "Schritte",
+            "und",
+            "hörte"
+          ],
+          "answer": [
+            "Sie",
+            "hörte",
+            "Schritte",
+            "und",
+            "griff",
+            "nach",
+            "ihrer",
+            "Tasche"
+          ],
+          "id": "sie-blieb-und-schrieb-r-griff",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "sinken",
+            "allmaehlich"
+          ],
+          "explanation": "«allmählich» = a poco a poco. «sinken» è del gruppo i–a, come «finden, fand»: «sank». Il contrario è «steigen, stieg».",
+          "spoken": "Allmählich sank die Sonne, und es wurde kalt.",
+          "options": [
+            "A poco a poco il sole salì e si fece caldo.",
+            "All'improvviso il sole calò e si fece buio.",
+            "A poco a poco il sole calò e si fece freddo.",
+            "A poco a poco cadde la neve e si fece freddo."
+          ],
+          "answer": 2,
+          "id": "sie-blieb-und-schrieb-h-sank",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "geruch"
+          ],
+          "explanation": "«der Geruch» viene da «riechen». «kam» e «blieb» sono verbi forti al Präteritum: «kommen, kam», «bleiben, blieb». «stehen bleiben» = fermarsi.",
+          "spoken": "Ein süßer Geruch kam aus der Küche, und ich blieb stehen.",
+          "answers": [
+            "Ein süßer Geruch kam aus der Küche, und ich blieb stehen."
+          ],
+          "id": "sie-blieb-und-schrieb-d-geruch",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "schweigen"
+          ],
+          "explanation": "In tedesco «ie» si legge come una «i» lunga: «blieb, schrieb, schwieg». «ei» invece si legge «ai»: «bleiben, schreiben, schweigen». Non confonderli quando leggi ad alta voce.",
+          "phrase": "Er blieb, schrieb und schwieg.",
+          "meaning": "Rimase, scrisse e tacque.",
+          "id": "sie-blieb-und-schrieb-p-blieb",
+          "skill": "speaking",
+          "activity": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "ich-hatte-es-vergessen",
+      "title": "Lo avevo dimenticato",
+      "canDo": "So dire che cosa era già successo prima di un altro fatto passato.",
+      "topic": "personal",
+      "grammar": "Il Plusquamperfekt dice che cosa era già successo prima di un altro momento del passato. Si forma come il Perfekt, ma con l'ausiliare al Präteritum: «hatte» o «war» + participio in fondo. «Ich hatte den Schlüssel vergessen», «Der Zug war schon abgefahren». L'ausiliare è lo stesso del Perfekt: chi dice «ich bin gegangen» dice «ich war gegangen», mai «ich hatte gegangen». Corrisponde al trapassato prossimo italiano («avevo dimenticato, era partito»), e si usa quasi allo stesso modo. Spesso accompagna un Präteritum o un Perfekt: «Als ich ankam, hatten sie schon gegessen». Nella frase secondaria l'ausiliare va in fondo, dopo il participio: «..., weil ich den Wecker nicht gehört hatte». Parole che lo accompagnano spesso: «schon», «bereits» (già), «vorher» (prima), «noch nie» (mai prima).",
+      "grammarTag": "pluperfect",
+      "intro": {
+        "text": "Plusquamperfekt: «hatte» o «war» + participio. Stesso ausiliare del Perfekt: «war gegangen», mai «hatte gegangen».",
+        "examples": [
+          {
+            "text": "Ich hatte den Schlüssel vergessen.",
+            "translation": "Avevo dimenticato la chiave."
+          },
+          {
+            "text": "Der Zug war bereits abgefahren.",
+            "translation": "Il treno era già partito."
+          },
+          {
+            "text": "Als ich ankam, hatten sie schon gegessen.",
+            "translation": "Quando arrivai, avevano già mangiato."
+          },
+          {
+            "text": "Sie war noch nie im Ausland gewesen.",
+            "translation": "Non era mai stata all'estero."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zufall",
+          "term": "Zufall",
+          "meaning": "caso, coincidenza (durch Zufall: per caso)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Zufälle",
+          "examples": [
+            {
+              "text": "Das war ein schöner Zufall.",
+              "translation": "È stata una bella coincidenza."
+            },
+            {
+              "text": "Durch Zufall hatte ich ihre Adresse gefunden.",
+              "translation": "Per caso avevo trovato il suo indirizzo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "moment",
+          "term": "Moment",
+          "meaning": "momento, attimo",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Momente",
+          "examples": [
+            {
+              "text": "Einen Moment, bitte!",
+              "translation": "Un momento, per favore!"
+            },
+            {
+              "text": "In diesem Moment hatte ich alles vergessen.",
+              "translation": "In quel momento avevo dimenticato tutto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "enttaeuschung",
+          "term": "Enttäuschung",
+          "meaning": "delusione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Enttäuschungen",
+          "examples": [
+            {
+              "text": "Das Spiel war eine große Enttäuschung.",
+              "translation": "La partita è stata una grande delusione."
+            },
+            {
+              "text": "Nach der Prüfung war die Enttäuschung groß.",
+              "translation": "Dopo l'esame la delusione fu grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "enttaeuscht",
+          "term": "enttäuscht",
+          "meaning": "deluso (enttäuscht von + dat.: deluso da)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich bin von dem Film enttäuscht.",
+              "translation": "Sono deluso dal film."
+            },
+            {
+              "text": "Sie war enttäuscht, weil niemand gekommen war.",
+              "translation": "Era delusa perché non era venuto nessuno."
+            }
+          ],
+          "comparative": "enttäuschter",
+          "superlative": "am enttäuschtesten",
+          "governs": {
+            "case": "dative",
+            "preposition": "von"
+          }
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "erleichtert",
+          "term": "erleichtert",
+          "meaning": "sollevato (dopo una preoccupazione)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich bin erleichtert, dass du da bist.",
+              "translation": "Sono sollevato che tu sia qui."
+            },
+            {
+              "text": "Sie war erleichtert, als sie den Schlüssel fand.",
+              "translation": "Fu sollevata quando trovò la chiave."
+            }
+          ],
+          "comparative": "erleichterter",
+          "superlative": "am erleichtertsten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "situation",
+          "term": "Situation",
+          "meaning": "situazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Situationen",
+          "examples": [
+            {
+              "text": "Das ist eine schwierige Situation.",
+              "translation": "È una situazione difficile."
+            },
+            {
+              "text": "So eine Situation hatte ich noch nie erlebt.",
+              "translation": "Non avevo mai vissuto una situazione così."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bemerken",
+          "term": "bemerken",
+          "meaning": "accorgersi di, notare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bemerkt",
+          "preterite": "bemerkte",
+          "examples": [
+            {
+              "text": "Ich bemerke jeden Fehler.",
+              "translation": "Noto ogni errore."
+            },
+            {
+              "text": "Er bemerkte zu spät, dass er den Schlüssel vergessen hatte.",
+              "translation": "Si accorse troppo tardi di aver dimenticato la chiave."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "auffallen",
+          "term": "auffallen",
+          "meaning": "saltare all'occhio, colpire (mir fällt auf: noto)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "aufgefallen",
+          "preterite": "fiel auf",
+          "present": {
+            "du": "fällst auf",
+            "er": "fällt auf"
+          },
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Fällt dir etwas auf?",
+              "translation": "Noti qualcosa?"
+            },
+            {
+              "text": "Mir fiel auf, dass er sehr müde war.",
+              "translation": "Notai che era molto stanco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "nachdenken",
+          "term": "nachdenken",
+          "meaning": "riflettere (nachdenken über + acc.: riflettere su)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "nachgedacht",
+          "preterite": "dachte nach",
+          "governs": {
+            "case": "accusative",
+            "preposition": "über"
+          },
+          "examples": [
+            {
+              "text": "Ich denke über deine Frage nach.",
+              "translation": "Rifletto sulla tua domanda."
+            },
+            {
+              "text": "Sie dachte lange über ihr Leben nach.",
+              "translation": "Rifletté a lungo sulla sua vita."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erleben",
+          "term": "erleben",
+          "meaning": "vivere (un'esperienza), provare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erlebt",
+          "preterite": "erlebte",
+          "examples": [
+            {
+              "text": "In dieser Stadt erlebt man viel.",
+              "translation": "In questa città si vivono molte esperienze."
+            },
+            {
+              "text": "So etwas hatte er noch nie erlebt.",
+              "translation": "Non aveva mai vissuto una cosa simile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abschliessen",
+          "term": "abschließen",
+          "meaning": "chiudere a chiave; concludere",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgeschlossen",
+          "preterite": "schloss ab",
+          "examples": [
+            {
+              "text": "Schließ bitte die Tür ab!",
+              "translation": "Chiudi la porta a chiave, per favore!"
+            },
+            {
+              "text": "Ich hatte die Wohnung nicht abgeschlossen.",
+              "translation": "Non avevo chiuso a chiave l'appartamento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erwarten",
+          "term": "erwarten",
+          "meaning": "aspettarsi; aspettare (una visita, un bambino)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erwartet",
+          "preterite": "erwartete",
+          "examples": [
+            {
+              "text": "Ich erwarte heute Besuch.",
+              "translation": "Oggi aspetto visite."
+            },
+            {
+              "text": "Das hatte niemand erwartet.",
+              "translation": "Nessuno se lo era aspettato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "bereits",
+          "term": "bereits",
+          "meaning": "già (più formale di «schon»)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Kurs hat bereits begonnen.",
+              "translation": "Il corso è già cominciato."
+            },
+            {
+              "text": "Als wir ankamen, war der Film bereits zu Ende.",
+              "translation": "Quando arrivammo, il film era già finito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "vorher",
+          "term": "vorher",
+          "meaning": "prima (di quel momento)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ruf mich bitte vorher an!",
+              "translation": "Chiamami prima, per favore!"
+            },
+            {
+              "text": "Am Tag vorher hatte ich nicht viel geschlafen.",
+              "translation": "Il giorno prima non avevo dormito molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "zufaellig",
+          "term": "zufällig",
+          "meaning": "casuale; per caso",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich habe ihn zufällig in der Stadt getroffen.",
+              "translation": "L'ho incontrato per caso in città."
+            },
+            {
+              "text": "Zufällig hatte sie den gleichen Zug genommen.",
+              "translation": "Per caso aveva preso lo stesso treno."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "bereits"
+          ],
+          "explanation": "«gehen» vuole «sein» al Perfekt («ist gegangen») e quindi «war» al Plusquamperfekt: «war gegangen», mai «hatte gegangen». Dopo la frase con «als» la principale comincia con il verbo: «war sie».",
+          "prompt": "Quando telefonai, lei era già andata via.",
+          "optionsIn": "learned",
+          "options": [
+            "Als ich anrief, hatte sie bereits gegangen.",
+            "Als ich anrief, war sie bereits gehen.",
+            "Als ich anrief, sie war bereits gegangen.",
+            "Als ich anrief, war sie bereits gegangen."
+          ],
+          "answer": 3,
+          "id": "ich-hatte-es-vergessen-c-war-gegangen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "auffallen"
+          ],
+          "explanation": "Con «auffallen» la persona che nota va al dativo: «mir fällt auf», «mir war aufgefallen». Il verbo viene da «fallen» e vuole «sein»: «ist aufgefallen, war aufgefallen».",
+          "prompt": "Non avevo notato che lei era triste.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich war nicht aufgefallen, dass sie traurig war.",
+            "Mir war nicht aufgefallen, dass sie traurig war.",
+            "Mir hatte nicht aufgefallen, dass sie traurig war.",
+            "Mich war nicht aufgefallen, dass sie traurig war."
+          ],
+          "answer": 1,
+          "id": "ich-hatte-es-vergessen-c-aufgefallen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "enttaeuscht",
+            "erwarten"
+          ],
+          "explanation": "Dopo «weil» l'ausiliare va in fondo, dopo il participio: «erwartet hatte». «erwarten» comincia con «er-» e non prende «ge-»: «erwartet». In tedesco non è riflessivo.",
+          "prompt": "Era delusa perché si era aspettata di più.",
+          "optionsIn": "learned",
+          "options": [
+            "Sie war enttäuscht, weil sie hatte mehr erwartet.",
+            "Sie war enttäuscht, weil sie mehr erwartet war.",
+            "Sie war enttäuscht, weil sie mehr erwartet hatte.",
+            "Sie war enttäuscht, weil sie mehr geerwartet hatte."
+          ],
+          "answer": 2,
+          "id": "ich-hatte-es-vergessen-c-enttaeuscht",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "abschliessen"
+          ],
+          "explanation": "«abschließen» vuole «haben»: «ich hatte abgeschlossen». A una domanda con «nicht» si risponde «doch» quando la risposta è sì.",
+          "prompt": "«Hattest du die Tür nicht abgeschlossen?» «Doch, ich ___ sie abgeschlossen.» (Plusquamperfekt)",
+          "answers": [
+            "hatte"
+          ],
+          "full": "«Hattest du die Tür nicht abgeschlossen?» «Doch, ich hatte sie abgeschlossen.»",
+          "id": "ich-hatte-es-vergessen-f-hatte",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "war",
+            "habe",
+            "hattest",
+            "hat"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "vorher"
+          ],
+          "explanation": "«sein» forma il Perfekt con «sein» («wir sind gewesen») e il Plusquamperfekt con «war»: «wir waren gewesen». «vorher» = prima di quel momento.",
+          "prompt": "Wir kannten das Dorf schon: Wir ___ vorher schon einmal hier gewesen. (Plusquamperfekt)",
+          "answers": [
+            "waren"
+          ],
+          "full": "Wir kannten das Dorf schon: Wir waren vorher schon einmal hier gewesen.",
+          "id": "ich-hatte-es-vergessen-f-waren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hatten",
+            "sind",
+            "wart",
+            "war"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "nachdenken"
+          ],
+          "explanation": "«nachdenken» fa come «denken»: «dachte nach, nachgedacht». Nel participio «ge» sta tra il prefisso e il verbo. Con «über» + accusativo: «über die Frage».",
+          "prompt": "Er antwortete sofort. Er hatte vorher lange über die Frage ___. (riflettere, participio)",
+          "answers": [
+            "nachgedacht"
+          ],
+          "full": "Er antwortete sofort. Er hatte vorher lange über die Frage nachgedacht.",
+          "id": "ich-hatte-es-vergessen-f-nachgedacht",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "nachgedenkt",
+            "nachdenken",
+            "gedacht",
+            "nachdachte"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "zufall",
+            "zufaellig"
+          ],
+          "explanation": "«per caso» si dice «zufällig» oppure «durch Zufall». «nehmen» vuole «haben»: «hatte genommen». «lo stesso» = «den gleichen»; anche «denselben». Con «zufällig» al primo posto il verbo resta secondo: «hatte ich».",
+          "prompt": "Per caso avevo preso lo stesso treno.",
+          "answers": [
+            "Zufällig hatte ich den gleichen Zug genommen.",
+            "Ich hatte zufällig den gleichen Zug genommen.",
+            "Durch Zufall hatte ich den gleichen Zug genommen.",
+            "Ich hatte durch Zufall den gleichen Zug genommen.",
+            "Zufällig hatte ich denselben Zug genommen.",
+            "Ich hatte zufällig denselben Zug genommen.",
+            "Durch Zufall hatte ich denselben Zug genommen.",
+            "Ich hatte durch Zufall denselben Zug genommen."
+          ],
+          "full": "Zufällig hatte ich den gleichen Zug genommen.",
+          "id": "ich-hatte-es-vergessen-t-zufall",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bemerken"
+          ],
+          "explanation": "«bemerken» è regolare e non prende «ge-»: «bemerkte, bemerkt». In tedesco non è riflessivo. La chiave era già persa prima: Plusquamperfekt, con «hatte» in fondo dopo «dass».",
+          "prompt": "Mi accorsi che avevo perso la chiave.",
+          "answers": [
+            "Ich bemerkte, dass ich den Schlüssel verloren hatte.",
+            "Ich habe bemerkt, dass ich den Schlüssel verloren hatte.",
+            "Ich merkte, dass ich den Schlüssel verloren hatte.",
+            "Ich habe gemerkt, dass ich den Schlüssel verloren hatte."
+          ],
+          "full": "Ich bemerkte, dass ich den Schlüssel verloren hatte.",
+          "id": "ich-hatte-es-vergessen-t-bemerkte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "situation",
+            "erleben"
+          ],
+          "explanation": "«erleben» = vivere un'esperienza (non «leben», abitare o essere vivi). Non prende «ge-»: «erlebt». «noch nie» = mai prima di allora.",
+          "prompt": "Non avevo mai vissuto una situazione così. (vivere: erleben)",
+          "answers": [
+            "So eine Situation hatte ich noch nie erlebt.",
+            "Ich hatte noch nie so eine Situation erlebt.",
+            "Ich hatte so eine Situation noch nie erlebt."
+          ],
+          "full": "So eine Situation hatte ich noch nie erlebt.",
+          "id": "ich-hatte-es-vergessen-t-situation",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "moment"
+          ],
+          "explanation": "Frase completa: «In diesem Moment hatte ich alles vergessen.» «hatte» resta al secondo posto, il participio va in fondo. «vergessen» ha il participio uguale all'infinito.",
+          "prompt": "In quel momento avevo dimenticato tutto.",
+          "words": [
+            "alles",
+            "vergessen",
+            "ich",
+            "In",
+            "hatte",
+            "diesem",
+            "Moment"
+          ],
+          "answer": [
+            "In",
+            "diesem",
+            "Moment",
+            "hatte",
+            "ich",
+            "alles",
+            "vergessen"
+          ],
+          "orders": [
+            [
+              "Ich",
+              "hatte",
+              "in",
+              "diesem",
+              "Moment",
+              "alles",
+              "vergessen"
+            ],
+            [
+              "Alles",
+              "hatte",
+              "ich",
+              "in",
+              "diesem",
+              "Moment",
+              "vergessen"
+            ]
+          ],
+          "id": "ich-hatte-es-vergessen-r-moment",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "erleichtert",
+            "enttaeuschung"
+          ],
+          "explanation": "«die Enttäuschung» = la delusione; «erleichtert» = sollevato. «hatte erwartet» è Plusquamperfekt: l'attesa viene prima del sollievo.",
+          "spoken": "Ich hatte eine Enttäuschung erwartet, aber am Ende war ich erleichtert.",
+          "options": [
+            "Mi ero aspettato una delusione, ma alla fine ero sollevato.",
+            "Mi ero aspettato una bella sorpresa, ma alla fine ero deluso.",
+            "Non mi ero aspettato niente, e alla fine ero stanco.",
+            "Ero sollevato, ma alla fine ebbi una delusione."
+          ],
+          "answer": 0,
+          "id": "ich-hatte-es-vergessen-h-erleichtert",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "situation"
+          ],
+          "explanation": "È «die Situation»: i nomi in «-tion» sono sempre femminili, come «die Information» e «die Station». Plurale in «-en»: «die Situationen».",
+          "noun": "Situation",
+          "answer": "feminine",
+          "id": "ich-hatte-es-vergessen-g-situation",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "vorher"
+          ],
+          "explanation": "«am Tag vorher» = il giorno prima. «schlafen» vuole «haben»: «hatte geschlafen».",
+          "spoken": "Am Tag vorher hatte ich schlecht geschlafen.",
+          "answers": [
+            "Am Tag vorher hatte ich schlecht geschlafen."
+          ],
+          "id": "ich-hatte-es-vergessen-d-vorher",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "nachdem-ich-angekommen-war",
+      "title": "Dopo l'arrivo",
+      "canDo": "So raccontare in che ordine ho sbrigato le pratiche dopo il mio arrivo.",
+      "topic": "public",
+      "grammar": "«nachdem» vuol dire «dopo che» e apre una frase secondaria: il verbo coniugato va in fondo. La cosa importante è il tempo: quello che dice «nachdem» è successo prima, quindi il verbo fa un passo indietro. Se la frase principale è al passato, dopo «nachdem» serve il Plusquamperfekt: «Nachdem ich angekommen war, meldete ich mich an». Mai «Nachdem ich angekommen bin, meldete ich mich an». Se la principale è al presente, dopo «nachdem» basta il Perfekt: «Nachdem ich gegessen habe, rufe ich dich an». L'italiano dice spesso «dopo aver mangiato», con l'infinito: in tedesco questo non esiste. Serve sempre una frase intera con il soggetto: «Nachdem ich gegessen hatte», mai «Nach gegessen zu haben» e mai «Nach essen». Il soggetto si ripete anche quando è lo stesso. Se la frase con «nachdem» sta al primo posto, la principale comincia con il verbo: «..., ging ich zum Amt». Con un nome si usa invece la preposizione «nach» + dativo: «nach dem Essen», «nach der Arbeit».",
+      "grammarTag": "conjunction-nachdem",
+      "intro": {
+        "text": "«nachdem» + Plusquamperfekt, principale al passato: «Nachdem ich angekommen war, ging ich zum Amt». Mai l'infinito: «dopo aver mangiato» = «nachdem ich gegessen hatte».",
+        "examples": [
+          {
+            "text": "Nachdem ich angekommen war, meldete ich mich an.",
+            "translation": "Dopo essere arrivato, mi registrai."
+          },
+          {
+            "text": "Nachdem sie den Antrag abgegeben hatte, wartete sie lange.",
+            "translation": "Dopo aver consegnato la domanda, aspettò a lungo."
+          },
+          {
+            "text": "Nachdem ich gegessen habe, rufe ich dich an.",
+            "translation": "Dopo aver mangiato ti chiamo."
+          },
+          {
+            "text": "Was hast du gemacht, nachdem du angekommen warst?",
+            "translation": "Che cosa hai fatto dopo essere arrivato?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "nachdem",
+          "term": "nachdem",
+          "meaning": "dopo che, dopo (+ infinito passato)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Nachdem ich gegessen habe, rufe ich dich an.",
+              "translation": "Dopo aver mangiato ti chiamo."
+            },
+            {
+              "text": "Nachdem er angekommen war, rief er seine Eltern an.",
+              "translation": "Dopo essere arrivato, telefonò ai suoi genitori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "behoerde",
+          "term": "Behörde",
+          "meaning": "ufficio pubblico, autorità",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Behörden",
+          "examples": [
+            {
+              "text": "Die Behörde ist nur am Vormittag geöffnet.",
+              "translation": "L'ufficio è aperto solo la mattina."
+            },
+            {
+              "text": "Er schrieb einen Brief an die Behörde.",
+              "translation": "Scrisse una lettera all'ufficio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "krankenkasse",
+          "term": "Krankenkasse",
+          "meaning": "cassa malattia (assicurazione sanitaria)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Krankenkassen",
+          "examples": [
+            {
+              "text": "Meine Krankenkasse bezahlt den Arzt.",
+              "translation": "La mia cassa malattia paga il medico."
+            },
+            {
+              "text": "Sie meldete sich bei einer Krankenkasse an.",
+              "translation": "Si iscrisse a una cassa malattia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bescheinigung",
+          "term": "Bescheinigung",
+          "meaning": "attestato, certificato",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Bescheinigungen",
+          "examples": [
+            {
+              "text": "Ich brauche eine Bescheinigung von der Schule.",
+              "translation": "Mi serve un attestato della scuola."
+            },
+            {
+              "text": "Die Bescheinigung kam nach zwei Wochen.",
+              "translation": "L'attestato arrivò dopo due settimane."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nummer",
+          "term": "Nummer",
+          "meaning": "numero",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Nummern",
+          "examples": [
+            {
+              "text": "Wie ist Ihre Nummer?",
+              "translation": "Qual è il Suo numero?"
+            },
+            {
+              "text": "Ich zog eine Nummer und wartete eine Stunde.",
+              "translation": "Presi un numero e aspettai un'ora."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "zurueck",
+          "term": "zurück",
+          "meaning": "indietro, di ritorno",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich bin um sechs Uhr zurück.",
+              "translation": "Sono di ritorno alle sei."
+            },
+            {
+              "text": "Nach der Arbeit fuhr sie nach Hause zurück.",
+              "translation": "Dopo il lavoro tornò a casa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bestaetigen",
+          "term": "bestätigen",
+          "meaning": "confermare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bestätigt",
+          "preterite": "bestätigte",
+          "examples": [
+            {
+              "text": "Können Sie den Termin bitte bestätigen?",
+              "translation": "Può confermare l'appuntamento, per favore?"
+            },
+            {
+              "text": "Die Behörde bestätigte meine Adresse.",
+              "translation": "L'ufficio confermò il mio indirizzo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abgeben",
+          "term": "abgeben",
+          "meaning": "consegnare",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgegeben",
+          "preterite": "gab ab",
+          "present": {
+            "du": "gibst ab",
+            "er": "gibt ab"
+          },
+          "examples": [
+            {
+              "text": "Wo gebe ich das Formular ab?",
+              "translation": "Dove consegno il modulo?"
+            },
+            {
+              "text": "Sie gab den Antrag am Montag ab.",
+              "translation": "Consegnò la domanda lunedì."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erhalten",
+          "term": "erhalten",
+          "meaning": "ricevere (più formale di «bekommen»)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erhalten",
+          "preterite": "erhielt",
+          "present": {
+            "du": "erhältst",
+            "er": "erhält"
+          },
+          "examples": [
+            {
+              "text": "Sie erhalten bald eine Antwort.",
+              "translation": "Riceverà presto una risposta."
+            },
+            {
+              "text": "Nach zwei Wochen erhielt ich den Ausweis.",
+              "translation": "Dopo due settimane ricevetti il documento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einreichen",
+          "term": "einreichen",
+          "meaning": "presentare (una domanda, dei documenti)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingereicht",
+          "preterite": "reichte ein",
+          "examples": [
+            {
+              "text": "Sie müssen den Antrag bis Freitag einreichen.",
+              "translation": "Deve presentare la domanda entro venerdì."
+            },
+            {
+              "text": "Er reichte alle Dokumente beim Amt ein.",
+              "translation": "Presentò tutti i documenti all'ufficio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erkundigen",
+          "term": "erkundigen",
+          "meaning": "sich erkundigen (nach + dat.): informarsi (su), chiedere informazioni",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erkundigt",
+          "preterite": "erkundigte",
+          "reflexive": true,
+          "governs": {
+            "case": "dative",
+            "preposition": "nach"
+          },
+          "examples": [
+            {
+              "text": "Ich erkundige mich nach dem Preis.",
+              "translation": "Mi informo sul prezzo."
+            },
+            {
+              "text": "Sie erkundigte sich nach dem Weg zum Amt.",
+              "translation": "Chiese informazioni sulla strada per l'ufficio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "voraussetzung",
+          "term": "Voraussetzung",
+          "meaning": "requisito, condizione necessaria",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Voraussetzungen",
+          "examples": [
+            {
+              "text": "Welche Voraussetzungen gibt es für diese Stelle?",
+              "translation": "Quali requisiti ci sono per questo posto?"
+            },
+            {
+              "text": "Die wichtigste Voraussetzung war ein gültiger Ausweis.",
+              "translation": "Il requisito più importante era un documento valido."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gueltig",
+          "term": "gültig",
+          "meaning": "valido",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ist dieser Ausweis noch gültig?",
+              "translation": "Questo documento è ancora valido?"
+            },
+            {
+              "text": "Die Fahrkarte war nur einen Tag gültig.",
+              "translation": "Il biglietto era valido solo un giorno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "notwendig",
+          "term": "notwendig",
+          "meaning": "necessario",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ist ein Termin notwendig?",
+              "translation": "È necessario un appuntamento?"
+            },
+            {
+              "text": "Für den Antrag waren drei Dokumente notwendig.",
+              "translation": "Per la domanda erano necessari tre documenti."
+            }
+          ],
+          "comparative": "notwendiger",
+          "superlative": "am notwendigsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "anschliessend",
+          "term": "anschließend",
+          "meaning": "in seguito, subito dopo",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Wir essen und gehen anschließend ins Kino.",
+              "translation": "Mangiamo e subito dopo andiamo al cinema."
+            },
+            {
+              "text": "Anschließend musste ich lange warten.",
+              "translation": "In seguito dovetti aspettare a lungo."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "nachdem"
+          ],
+          "explanation": "La principale è al Präteritum («meldete ... an»), quindi dopo «nachdem» serve il Plusquamperfekt: «angekommen war», non «angekommen bin». «dopo essere arrivato» non si traduce con l'infinito: serve una frase con «ich» e il verbo in fondo.",
+          "prompt": "Dopo essere arrivato, mi registrai all'ufficio.",
+          "optionsIn": "learned",
+          "options": [
+            "Nachdem ich angekommen bin, meldete ich mich beim Amt an.",
+            "Nach angekommen zu sein, meldete ich mich beim Amt an.",
+            "Nachdem ich angekommen war, meldete ich mich beim Amt an.",
+            "Nachdem ich war angekommen, meldete ich mich beim Amt an."
+          ],
+          "answer": 2,
+          "id": "nachdem-ich-angekommen-war-c-angekommen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "abgeben",
+            "erhalten",
+            "nummer"
+          ],
+          "explanation": "«abgeben» vuole «haben»: «abgegeben hatte». Dopo la frase con «nachdem» la principale comincia con il verbo: «erhielt ich». «erhalten» è forte come «halten»: «erhielt».",
+          "prompt": "Dopo aver consegnato il modulo, ricevetti un numero.",
+          "optionsIn": "learned",
+          "options": [
+            "Nachdem ich das Formular abgegeben hatte, erhielt ich eine Nummer.",
+            "Nachdem ich das Formular abgegeben hatte, ich erhielt eine Nummer.",
+            "Nachdem ich das Formular abgegeben war, erhielt ich eine Nummer.",
+            "Nach das Formular abgegeben zu haben, erhielt ich eine Nummer."
+          ],
+          "answer": 0,
+          "id": "nachdem-ich-angekommen-war-c-abgegeben",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "erkundigen",
+            "voraussetzung"
+          ],
+          "explanation": "«sich erkundigen» è riflessivo e vuole «nach» + dativo: «nach den Voraussetzungen». È regolare e non prende «ge-»: «erkundigte, erkundigt».",
+          "prompt": "Lei chiese informazioni sui requisiti.",
+          "optionsIn": "learned",
+          "options": [
+            "Sie erkundigte nach den Voraussetzungen.",
+            "Sie erkundigte sich nach die Voraussetzungen.",
+            "Sie erkundigte sich für die Voraussetzungen.",
+            "Sie erkundigte sich nach den Voraussetzungen."
+          ],
+          "answer": 3,
+          "id": "nachdem-ich-angekommen-war-c-erkundigte",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "gueltig"
+          ],
+          "explanation": "«gültig» = valido. «notwendig» vuol dire necessario e «günstig» conveniente. «non più» con un aggettivo è «nicht mehr».",
+          "prompt": "Questo documento non è più valido.",
+          "optionsIn": "learned",
+          "options": [
+            "Dieser Ausweis ist nicht mehr notwendig.",
+            "Dieser Ausweis ist nicht mehr gültig.",
+            "Dieser Ausweis ist kein mehr gültig.",
+            "Dieser Ausweis ist nicht mehr günstig."
+          ],
+          "answer": 1,
+          "id": "nachdem-ich-angekommen-war-c-gueltig",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "einreichen"
+          ],
+          "explanation": "La principale è al Präteritum («wartete»): dopo «nachdem» serve il Plusquamperfekt. «einreichen» vuole «haben»: «eingereicht hatte», con l'ausiliare in fondo.",
+          "prompt": "Nachdem er den Antrag eingereicht ___, wartete er drei Wochen. (ausiliare)",
+          "answers": [
+            "hatte"
+          ],
+          "full": "Nachdem er den Antrag eingereicht hatte, wartete er drei Wochen.",
+          "id": "nachdem-ich-angekommen-war-f-hatte",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hat",
+            "war",
+            "hatten",
+            "habe"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "behoerde"
+          ],
+          "explanation": "«umziehen» indica uno spostamento e vuole «sein»: «ich bin umgezogen», quindi «ich war umgezogen». «hatte umgezogen» è sbagliato.",
+          "prompt": "Nachdem ich umgezogen ___, meldete ich mich bei der Behörde an. (ausiliare)",
+          "answers": [
+            "war"
+          ],
+          "full": "Nachdem ich umgezogen war, meldete ich mich bei der Behörde an.",
+          "id": "nachdem-ich-angekommen-war-f-war",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hatte",
+            "bin",
+            "wurde",
+            "waren"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "erhalten",
+            "bescheinigung"
+          ],
+          "explanation": "«erhalten» fa come «halten, hielt»: «erhielt». Il participio è uguale all'infinito: «hat erhalten». È la parola delle lettere ufficiali; a voce si dice «bekommen».",
+          "prompt": "Zwei Wochen später ___ sie endlich die Bescheinigung. (ricevere: erhalten, Präteritum)",
+          "answers": [
+            "erhielt"
+          ],
+          "full": "Zwei Wochen später erhielt sie endlich die Bescheinigung.",
+          "id": "nachdem-ich-angekommen-war-f-erhielt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "erhaltete",
+            "erhält",
+            "erhielte",
+            "erhalt"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "krankenkasse",
+            "anschliessend"
+          ],
+          "explanation": "«anschließend» al primo posto: il verbo resta secondo e il soggetto lo segue. «sich anmelden» è separabile: «meldete mich ... an». «bei» vuole il dativo: «bei einer Krankenkasse».",
+          "prompt": "In seguito mi iscrissi a una cassa malattia. (iscriversi: sich anmelden bei)",
+          "answers": [
+            "Anschließend meldete ich mich bei einer Krankenkasse an.",
+            "Ich meldete mich anschließend bei einer Krankenkasse an.",
+            "Anschließend habe ich mich bei einer Krankenkasse angemeldet.",
+            "Ich habe mich anschließend bei einer Krankenkasse angemeldet.",
+            "Danach meldete ich mich bei einer Krankenkasse an.",
+            "Danach habe ich mich bei einer Krankenkasse angemeldet."
+          ],
+          "full": "Anschließend meldete ich mich bei einer Krankenkasse an.",
+          "id": "nachdem-ich-angekommen-war-t-krankenkasse",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bestaetigen",
+            "behoerde"
+          ],
+          "explanation": "«bestätigen» è regolare e non prende «ge-»: «bestätigte, bestätigt». La radice finisce in «-ig», quindi basta «-te».",
+          "prompt": "L'ufficio pubblico confermò il mio indirizzo.",
+          "answers": [
+            "Die Behörde bestätigte meine Adresse.",
+            "Die Behörde hat meine Adresse bestätigt.",
+            "Das Amt bestätigte meine Adresse.",
+            "Das Amt hat meine Adresse bestätigt."
+          ],
+          "full": "Die Behörde bestätigte meine Adresse.",
+          "id": "nachdem-ich-angekommen-war-t-bestaetigte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "notwendig"
+          ],
+          "explanation": "«notwendig» dopo «sein» non prende desinenza. «für» vuole l'accusativo: «für den Antrag». «waren» si usa al Präteritum anche a voce.",
+          "prompt": "Per la domanda erano necessari tre documenti.",
+          "answers": [
+            "Für den Antrag waren drei Dokumente notwendig.",
+            "Drei Dokumente waren für den Antrag notwendig."
+          ],
+          "full": "Für den Antrag waren drei Dokumente notwendig.",
+          "id": "nachdem-ich-angekommen-war-t-notwendig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "zurueck",
+            "nachdem"
+          ],
+          "explanation": "Frase completa: «Nachdem ich alles abgegeben hatte, fuhr ich nach Hause zurück.» Nella frase con «nachdem» l'ausiliare va in fondo; la principale comincia con il verbo. «zurück» va di solito in fondo alla frase; è giusto anche «zurück nach Hause». Anche: «Ich fuhr nach Hause zurück, nachdem ich alles abgegeben hatte.»",
+          "prompt": "Dopo aver consegnato tutto, tornai a casa.",
+          "words": [
+            "ich",
+            "zurück",
+            "alles",
+            "Nachdem",
+            "abgegeben",
+            "Hause",
+            "nach",
+            "ich",
+            "hatte",
+            "fuhr"
+          ],
+          "answer": [
+            "Nachdem",
+            "ich",
+            "alles",
+            "abgegeben",
+            "hatte",
+            "fuhr",
+            "ich",
+            "nach",
+            "Hause",
+            "zurück"
+          ],
+          "orders": [
+            [
+              "Ich",
+              "fuhr",
+              "nach",
+              "Hause",
+              "zurück",
+              "nachdem",
+              "ich",
+              "alles",
+              "abgegeben",
+              "hatte"
+            ],
+            [
+              "Nachdem",
+              "ich",
+              "alles",
+              "abgegeben",
+              "hatte",
+              "fuhr",
+              "ich",
+              "zurück",
+              "nach",
+              "Hause"
+            ],
+            [
+              "Ich",
+              "fuhr",
+              "zurück",
+              "nach",
+              "Hause",
+              "nachdem",
+              "ich",
+              "alles",
+              "abgegeben",
+              "hatte"
+            ]
+          ],
+          "id": "nachdem-ich-angekommen-war-r-zurueck",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "einreichen",
+            "anschliessend"
+          ],
+          "explanation": "«einreichen» = presentare (una domanda): al Präteritum si divide, «reichte ... ein». «anschließend» = subito dopo.",
+          "spoken": "Zuerst reichte sie den Antrag ein, anschließend erhielt sie eine Nummer.",
+          "options": [
+            "Prima ricevette un numero, poi presentò la domanda.",
+            "Prima presentò la domanda, poi ricevette un numero.",
+            "Prima compilò il modulo, poi tornò a casa.",
+            "Prima chiese informazioni, poi presentò la domanda."
+          ],
+          "answer": 1,
+          "id": "nachdem-ich-angekommen-war-h-einreichen",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "nummer"
+          ],
+          "explanation": "È «die Nummer», femminile, anche se in italiano «il numero» è maschile. Plurale: «die Nummern».",
+          "noun": "Nummer",
+          "answer": "feminine",
+          "id": "nachdem-ich-angekommen-war-g-nummer",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "bevor-ich-deutsch-konnte",
+      "title": "Prima di sapere il tedesco",
+      "canDo": "So dire che cosa succedeva prima, durante e dopo, quando imparavo la lingua.",
+      "topic": "education",
+      "grammar": "«bevor» vuol dire «prima che» o «prima di», «während» vuol dire «mentre». Tutti e due aprono una frase secondaria con il verbo in fondo: «Bevor ich nach Deutschland kam, konnte ich kein Wort Deutsch», «Während ich arbeitete, lernte ich abends Deutsch». L'italiano dice «prima di partire», con l'infinito: in tedesco non si può. Serve sempre una frase intera con il soggetto e il verbo coniugato: «bevor ich abfuhr», mai «bevor zu fahren» e mai «vor fahren». Dopo «bevor» non c'è il congiuntivo: il tempo è di solito lo stesso della frase principale. Tre parole da non confondere: «vor» è una preposizione e vuole un nome («vor dem Kurs»); «vorher» è un avverbio e sta da solo («Vorher lernte ich allein»); «bevor» è una congiunzione e vuole una frase. Con «nachdem» il verbo fa un passo indietro nel tempo, con «bevor» e «während» no. Se la frase secondaria sta al primo posto, la principale comincia con il verbo.",
+      "grammarTag": "conjunction-bevor-waehrend",
+      "intro": {
+        "text": "«bevor» = prima che, prima di; «während» = mentre. Sempre una frase intera con il verbo in fondo: «bevor ich ging», mai «bevor zu gehen».",
+        "examples": [
+          {
+            "text": "Bevor ich nach Deutschland kam, konnte ich kein Wort Deutsch.",
+            "translation": "Prima di venire in Germania non sapevo una parola di tedesco."
+          },
+          {
+            "text": "Während ich arbeitete, lernte ich abends Deutsch.",
+            "translation": "Mentre lavoravo, la sera studiavo il tedesco."
+          },
+          {
+            "text": "Ich lese den Text noch einmal, bevor ich antworte.",
+            "translation": "Rileggo il testo prima di rispondere."
+          },
+          {
+            "text": "Nachdem ich den Kurs gemacht hatte, verstand ich viel mehr.",
+            "translation": "Dopo aver fatto il corso capivo molto di più."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "bevor",
+          "term": "bevor",
+          "meaning": "prima che, prima di (+ frase)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Bevor ich gehe, rufe ich dich an.",
+              "translation": "Prima di andare ti chiamo."
+            },
+            {
+              "text": "Bevor sie nach Deutschland kam, sprach sie kein Deutsch.",
+              "translation": "Prima di venire in Germania non parlava tedesco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "waehrend",
+          "term": "während",
+          "meaning": "mentre",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Während ich koche, höre ich Radio.",
+              "translation": "Mentre cucino ascolto la radio."
+            },
+            {
+              "text": "Während die anderen schliefen, lernte er Wörter.",
+              "translation": "Mentre gli altri dormivano, lui studiava le parole."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "muttersprache",
+          "term": "Muttersprache",
+          "meaning": "lingua madre",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Muttersprachen",
+          "examples": [
+            {
+              "text": "Meine Muttersprache ist Italienisch.",
+              "translation": "La mia lingua madre è l'italiano."
+            },
+            {
+              "text": "In ihrer Muttersprache schrieb sie lange Briefe.",
+              "translation": "Nella sua lingua madre scriveva lunghe lettere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fremdsprache",
+          "term": "Fremdsprache",
+          "meaning": "lingua straniera",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Fremdsprachen",
+          "examples": [
+            {
+              "text": "Deutsch ist meine erste Fremdsprache.",
+              "translation": "Il tedesco è la mia prima lingua straniera."
+            },
+            {
+              "text": "In der Schule lernte er zwei Fremdsprachen.",
+              "translation": "A scuola studiò due lingue straniere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "satz",
+          "term": "Satz",
+          "meaning": "frase",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Sätze",
+          "examples": [
+            {
+              "text": "Ich verstehe diesen Satz nicht.",
+              "translation": "Non capisco questa frase."
+            },
+            {
+              "text": "Am Anfang sprach sie nur kurze Sätze.",
+              "translation": "All'inizio diceva solo frasi brevi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "aussprache",
+          "term": "Aussprache",
+          "meaning": "pronuncia",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Deine Aussprache ist sehr gut.",
+              "translation": "La tua pronuncia è molto buona."
+            },
+            {
+              "text": "Die Aussprache war für ihn am schwierigsten.",
+              "translation": "Per lui la pronuncia era la cosa più difficile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "text",
+          "term": "Text",
+          "meaning": "testo",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Texte",
+          "examples": [
+            {
+              "text": "Der Text ist zu lang.",
+              "translation": "Il testo è troppo lungo."
+            },
+            {
+              "text": "Jeden Abend las sie einen kurzen Text.",
+              "translation": "Ogni sera leggeva un testo breve."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wortschatz",
+          "term": "Wortschatz",
+          "meaning": "lessico, vocabolario (le parole che si conoscono)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Mein Wortschatz ist noch klein.",
+              "translation": "Il mio lessico è ancora ridotto."
+            },
+            {
+              "text": "Jeden Monat wuchs ihr Wortschatz.",
+              "translation": "Ogni mese il suo lessico cresceva."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bedeuten",
+          "term": "bedeuten",
+          "meaning": "significare, voler dire",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bedeutet",
+          "preterite": "bedeutete",
+          "examples": [
+            {
+              "text": "Was bedeutet dieses Wort?",
+              "translation": "Che cosa significa questa parola?"
+            },
+            {
+              "text": "Die Prüfung bedeutete ihm sehr viel.",
+              "translation": "L'esame significava moltissimo per lui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fortschritt",
+          "term": "Fortschritt",
+          "meaning": "progresso",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Fortschritte",
+          "examples": [
+            {
+              "text": "Du machst große Fortschritte.",
+              "translation": "Fai grandi progressi."
+            },
+            {
+              "text": "Nach einem Jahr sah man die ersten Fortschritte.",
+              "translation": "Dopo un anno si vedevano i primi progressi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "uebersetzen",
+          "term": "übersetzen",
+          "meaning": "tradurre",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "übersetzt",
+          "preterite": "übersetzte",
+          "examples": [
+            {
+              "text": "Kannst du mir den Brief übersetzen?",
+              "translation": "Mi puoi tradurre la lettera?"
+            },
+            {
+              "text": "Zuerst übersetzte er jedes Wort ins Italienische.",
+              "translation": "All'inizio traduceva ogni parola in italiano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "wiederholen",
+          "term": "wiederholen",
+          "meaning": "ripetere; ripassare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "wiederholt",
+          "preterite": "wiederholte",
+          "examples": [
+            {
+              "text": "Können Sie das bitte wiederholen?",
+              "translation": "Può ripetere, per favore?"
+            },
+            {
+              "text": "Sie wiederholte jeden Satz am Abend.",
+              "translation": "La sera ripeteva ogni frase."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aussprechen",
+          "term": "aussprechen",
+          "meaning": "pronunciare",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgesprochen",
+          "preterite": "sprach aus",
+          "present": {
+            "du": "sprichst aus",
+            "er": "spricht aus"
+          },
+          "examples": [
+            {
+              "text": "Wie spricht man dieses Wort aus?",
+              "translation": "Come si pronuncia questa parola?"
+            },
+            {
+              "text": "Er sprach ihren Namen falsch aus.",
+              "translation": "Pronunciò male il suo nome."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "fliessend",
+          "term": "fließend",
+          "meaning": "fluente; correntemente",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Sie spricht fließend Deutsch.",
+              "translation": "Parla tedesco correntemente."
+            },
+            {
+              "text": "Nach drei Jahren sprach er fließend Deutsch.",
+              "translation": "Dopo tre anni parlava tedesco correntemente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "inzwischen",
+          "term": "inzwischen",
+          "meaning": "nel frattempo; ormai",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Inzwischen verstehe ich fast alles.",
+              "translation": "Ormai capisco quasi tutto."
+            },
+            {
+              "text": "Inzwischen hatte sie viele Freunde gefunden.",
+              "translation": "Nel frattempo aveva trovato molti amici."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "bevor"
+          ],
+          "explanation": "«prima di venire» non si traduce con l'infinito: «bevor» vuole una frase intera, con il soggetto («ich») e il verbo coniugato in fondo («kam»). «vor» va solo davanti a un nome: «vor dem Kurs».",
+          "prompt": "Prima di venire in Germania non sapevo una parola di tedesco.",
+          "optionsIn": "learned",
+          "options": [
+            "Bevor nach Deutschland zu kommen, konnte ich kein Wort Deutsch.",
+            "Vor nach Deutschland kommen, konnte ich kein Wort Deutsch.",
+            "Bevor ich kam nach Deutschland, konnte ich kein Wort Deutsch.",
+            "Bevor ich nach Deutschland kam, konnte ich kein Wort Deutsch."
+          ],
+          "answer": 3,
+          "id": "bevor-ich-deutsch-konnte-c-bevor",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "waehrend",
+            "wiederholen"
+          ],
+          "explanation": "«während» = mentre: le due azioni succedono insieme, e il tempo è lo stesso. «schlafen» è forte: «schlief». Dopo la frase secondaria la principale comincia con il verbo: «wiederholte er». «bevor» vorrebbe dire «prima che».",
+          "prompt": "Mentre gli altri dormivano, lui ripassava le parole nuove.",
+          "optionsIn": "learned",
+          "options": [
+            "Während die anderen schliefen, wiederholte er die neuen Wörter.",
+            "Während die anderen schliefen, er wiederholte die neuen Wörter.",
+            "Während die anderen schlaften, wiederholte er die neuen Wörter.",
+            "Bevor die anderen schliefen, wiederholte er die neuen Wörter."
+          ],
+          "answer": 0,
+          "id": "bevor-ich-deutsch-konnte-c-waehrend",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "aussprechen"
+          ],
+          "explanation": "È una domanda a voce: si usa il Perfekt. «aussprechen» fa come «sprechen»: «ausgesprochen», con «ge» tra il prefisso e il verbo, e vuole «haben».",
+          "prompt": "Ho pronunciato male il tuo nome?",
+          "optionsIn": "learned",
+          "options": [
+            "Habe ich deinen Namen falsch ausgesprecht?",
+            "Bin ich deinen Namen falsch ausgesprochen?",
+            "Habe ich deinen Namen falsch ausgesprochen?",
+            "Habe ich deinen Namen falsch aussprochen?"
+          ],
+          "answer": 2,
+          "id": "bevor-ich-deutsch-konnte-c-ausgesprochen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "bevor",
+            "fliessend"
+          ],
+          "explanation": "Qui segue una frase intera con il verbo in fondo («konnte»): serve la congiunzione «bevor». «vor» vuole un nome («vor dem Kurs») e «vorher» sta da solo.",
+          "prompt": "___ ich fließend sprechen konnte, hatte ich drei Jahre gelernt. (prima che)",
+          "answers": [
+            "Bevor"
+          ],
+          "full": "Bevor ich fließend sprechen konnte, hatte ich drei Jahre gelernt.",
+          "id": "bevor-ich-deutsch-konnte-f-bevor",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Vor",
+            "Vorher",
+            "Nachdem",
+            "Während"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "uebersetzen",
+            "satz"
+          ],
+          "explanation": "«übersetzen» (tradurre) non è separabile: «ich übersetzte», participio «übersetzt» senza «ge-». La radice finisce in «-tz», quindi basta «-te».",
+          "prompt": "Am Anfang ___ ich jeden Satz ins Italienische. (tradurre, Präteritum)",
+          "answers": [
+            "übersetzte"
+          ],
+          "full": "Am Anfang übersetzte ich jeden Satz ins Italienische.",
+          "id": "bevor-ich-deutsch-konnte-f-uebersetzte",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "übersetzt",
+            "übersetzete",
+            "übergesetzt",
+            "übersetze"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "bedeuten"
+          ],
+          "explanation": "La radice «bedeut-» finisce in «-t»: serve una «e» in più, «bedeutete», come «wartete» e «arbeitete». Dopo «was» il verbo va in fondo.",
+          "prompt": "Ich wusste nicht, was das Wort ___. (significare, Präteritum)",
+          "answers": [
+            "bedeutete"
+          ],
+          "full": "Ich wusste nicht, was das Wort bedeutete.",
+          "id": "bevor-ich-deutsch-konnte-f-bedeutete",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "bedeutet",
+            "bedeutte",
+            "bedeuteten",
+            "bedeute"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "muttersprache",
+            "fremdsprache"
+          ],
+          "explanation": "«die Muttersprache» = la lingua della madre; «die Fremdsprache» = la lingua «fremd», straniera. I nomi delle lingue non vogliono l'articolo: «Italienisch», «Deutsch».",
+          "prompt": "La mia lingua madre è l'italiano, il tedesco è una lingua straniera.",
+          "answers": [
+            "Meine Muttersprache ist Italienisch, Deutsch ist eine Fremdsprache.",
+            "Meine Muttersprache ist Italienisch, und Deutsch ist eine Fremdsprache.",
+            "Meine Muttersprache ist Italienisch und Deutsch ist eine Fremdsprache."
+          ],
+          "full": "Meine Muttersprache ist Italienisch, Deutsch ist eine Fremdsprache.",
+          "id": "bevor-ich-deutsch-konnte-t-muttersprache",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "fortschritt",
+            "inzwischen"
+          ],
+          "explanation": "«Fortschritte machen» = fare progressi, quasi sempre al plurale. «hatte gemacht» è Plusquamperfekt. Con «inzwischen» al primo posto il verbo resta secondo: «hatte ich».",
+          "prompt": "Nel frattempo avevo fatto grandi progressi.",
+          "answers": [
+            "Inzwischen hatte ich große Fortschritte gemacht.",
+            "Ich hatte inzwischen große Fortschritte gemacht."
+          ],
+          "full": "Inzwischen hatte ich große Fortschritte gemacht.",
+          "id": "bevor-ich-deutsch-konnte-t-fortschritt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "aussprache",
+            "wortschatz"
+          ],
+          "explanation": "«die Aussprache» viene da «aussprechen»; «der Wortschatz» è il «tesoro di parole». Tutti e due si usano quasi sempre al singolare. Il comparativo: «schwieriger als».",
+          "prompt": "La pronuncia era più difficile del lessico.",
+          "answers": [
+            "Die Aussprache war schwieriger als der Wortschatz.",
+            "Die Aussprache war schwerer als der Wortschatz."
+          ],
+          "full": "Die Aussprache war schwieriger als der Wortschatz.",
+          "id": "bevor-ich-deutsch-konnte-t-aussprache",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "waehrend"
+          ],
+          "explanation": "Frase completa: «Während die Kinder spielten, lernte ich Deutsch.» Dopo «während» il verbo va in fondo («spielten»); la principale comincia con il verbo («lernte ich»). Si può anche cominciare dalla principale: «Ich lernte Deutsch, während die Kinder spielten.»",
+          "prompt": "Mentre i bambini giocavano, io studiavo il tedesco.",
+          "words": [
+            "ich",
+            "spielten",
+            "Deutsch",
+            "Während",
+            "Kinder",
+            "lernte",
+            "die"
+          ],
+          "answer": [
+            "Während",
+            "die",
+            "Kinder",
+            "spielten",
+            "lernte",
+            "ich",
+            "Deutsch"
+          ],
+          "orders": [
+            [
+              "Ich",
+              "lernte",
+              "Deutsch",
+              "während",
+              "die",
+              "Kinder",
+              "spielten"
+            ],
+            [
+              "Deutsch",
+              "lernte",
+              "ich",
+              "während",
+              "die",
+              "Kinder",
+              "spielten"
+            ]
+          ],
+          "id": "bevor-ich-deutsch-konnte-r-waehrend",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "inzwischen",
+            "fliessend"
+          ],
+          "explanation": "«inzwischen» = nel frattempo, ormai. «fließend sprechen» = parlare correntemente, senza fermarsi a cercare le parole.",
+          "spoken": "Am Anfang verstand ich fast nichts, aber inzwischen spreche ich fließend.",
+          "options": [
+            "All'inizio capivo tutto, ma ormai ho dimenticato molto.",
+            "All'inizio non capivo quasi niente, e ancora oggi parlo poco.",
+            "All'inizio parlavo correntemente, ma ormai non capisco quasi niente.",
+            "All'inizio non capivo quasi niente, ma ormai parlo correntemente."
+          ],
+          "answer": 3,
+          "id": "bevor-ich-deutsch-konnte-h-inzwischen",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "text",
+            "bevor"
+          ],
+          "explanation": "«lesen» è forte: «las». Dopo «bevor» il verbo coniugato va in fondo: «schlafen ging». «der Text» all'accusativo: «einen kurzen Text».",
+          "spoken": "Jeden Abend las ich einen kurzen Text, bevor ich schlafen ging.",
+          "answers": [
+            "Jeden Abend las ich einen kurzen Text, bevor ich schlafen ging."
+          ],
+          "id": "bevor-ich-deutsch-konnte-d-text",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "heimweh",
+            "frieren",
+            "schweigen",
+            "riechen",
+            "nachdem",
+            "bevor",
+            "waehrend",
+            "allmaehlich"
+          ],
+          "explanation": "Il racconto è al Präteritum («kam, wartete, fror, schwieg»). Due fatti sono successi prima e vanno al Plusquamperfekt: «gefunden hatte», «hatte gelernt». «nachdem», «bevor» e «während» mettono i fatti in ordine.",
+          "passage": "Im November kam Marta in einer kleinen Stadt im Norden an. Am Bahnhof wartete niemand auf sie. Es war dunkel, und sie fror. Nachdem sie ihre Wohnung gefunden hatte, schlief sie zwölf Stunden. Zunächst fühlte sie sich einsam und hatte Heimweh. Bevor sie zur Arbeit ging, wiederholte sie jeden Morgen neue Wörter. Während die Kollegen sprachen, schwieg sie oft, weil sie nicht alles verstand. Im Januar hatte sie bereits viel gelernt. An einem Abend rief eine Nachbarin ihren Namen und lud sie zum Essen ein. Die Wohnung roch nach Suppe, und sie sprachen bis in die Nacht. Allmählich wurde der fremde Ort ihre Heimat. Die Nachbarin war ihre erste Freundin.",
+          "questions": [
+            {
+              "prompt": "Che cosa fece Marta dopo aver trovato il suo appartamento?",
+              "options": [
+                "Telefonò alla sua famiglia.",
+                "Dormì dodici ore.",
+                "Andò subito al lavoro."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Perché Marta taceva spesso con i colleghi?",
+              "options": [
+                "Perché non capiva tutto.",
+                "Perché i colleghi non le parlavano.",
+                "Perché era sempre stanca."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Come conobbe la sua prima amica?",
+              "options": [
+                "A un corso di tedesco.",
+                "Alla stazione, la sera dell'arrivo.",
+                "Una vicina la invitò a cena."
+              ],
+              "answer": 2
+            }
+          ],
+          "id": "bevor-ich-deutsch-konnte-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
