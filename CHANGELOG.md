@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
+### For the learner
+
+- **Dictionary.** A Dictionary section searches in either language of the course, also from a conjugated or declined form, and opens a page for each word with its translations, forms and idioms. A word of the dictionary can be added to review and taken out again. German-Italian false friends have their own list, and a review card warns about a false friend after the answer, never before it. Out of the box the dictionary holds the words of the course; the full dictionary is free and is downloaded once, on the server, when a person asks for it from the Dictionary. The former Idioms section is now a filter of the Dictionary.
+- **Letters under a typed answer.** When an answer is typed, in lessons and in the review, the letters of the word are shown mixed under the field and can be tapped instead of the keyboard, which stays usable. Two words add a space key; a whole sentence shows only the letters the keyboard hides (ä ö ü ß, the accented vowels).
+- **German B1 for Italian speakers, first part.** Six units, 27 to 32 of the course: Un nuovo inizio, Cercare lavoro, Storie di famiglia, Soldi e acquisti, Come si fa, E se...? (30 lessons, with a reading passage and idioms in each unit). B1 is not complete: the units from 33 on come with later versions, and the course page says "published so far" when these six are done. The placement test has questions for A1 and A2 only: who passes both starts at B1, from unit 27. The B1 texts were written and then read a second time by another language model; no native speaker checked them yet.
+- **For administrators.** The full dictionary is kept on the server, outside the backups, and can be downloaded by any learner. Only an administrator can remove it, from the Sources page; a removal that cannot be completed leaves the dictionary installed and answering.
+
 ### Added
 
 - Dictionary, hub half: search in either language of the pair (exact, accent-forgiving, inflected forms, prefix) and a word page that merge our own words with a free dictionary pack built from WikDict (CC BY-SA 4.0, credited on the sources route), the German-Italian false friends, and a dictionary word can be stored in review; the packs are installed apart from the package and without them our own words still answer (planning#1514).
