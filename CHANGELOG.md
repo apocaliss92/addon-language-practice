@@ -8,6 +8,7 @@
 - The dictionary packs are left out of the system backup (they are rebuilt or downloaded again), the README says how to replace them safely, and a pack that is damaged or changed while the addon runs closes its direction with one warning: the searches keep answering from our own words and say `pack: damaged`, instead of failing each time (planning#1514).
 - A dictionary word can be taken out of review (hub and shared half; the button comes with the app half): the removal is kept as a marker so another phone cannot bring the word back, a slow clock cannot undo it, the limit of 400 counts only the words in review, and adding the word again continues the history of its card (planning#1514).
 - Dictionary search and data: a form typed with its umlaut or without a capital finds its verb first (`fährt`, `fahrt` give `fahren`), a guessed umlaut no longer lists unrelated words (`Poet`, `due`), senses no longer in use are marked, listed last and cannot be put in review, an article is an article and no pronoun carries a gender or a list of idioms, translations in a third language and a reviewed list of wrong or vulgar entries are left out of the packs, and a search says when the language has no inflected forms so a form that finds nothing is not read as a missing word. The pack format is 2: packs built before must be rebuilt (planning#1514).
+- False friends: `Karte` / `carta` is shown as a doubtful pair with a note, since the two words share most of their meanings
 
 ## [0.3.0] - 2026-12-23
 

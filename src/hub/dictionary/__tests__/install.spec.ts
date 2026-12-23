@@ -1,5 +1,6 @@
-import { appendFileSync, copyFileSync, mkdtempSync, readFileSync, truncateSync, writeFileSync } from 'node:fs'
+import { appendFileSync, copyFileSync, existsSync, mkdtempSync, readFileSync, truncateSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
+import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { writePack } from '../../../dictionary-build/pack.js'
@@ -11,6 +12,10 @@ import { PACK_FORMAT } from '../../../shared/dictionary/sources.js'
 import { MANIFEST_FILE, type PackManifest } from '../../../shared/dictionary/manifest.js'
 import { falseFriendsOf } from '../false-friends.js'
 import { PACK_RECHECK_MS, openInstalledPacks } from '../install.js'
+import { openPack } from '../pack.js'
+import { loadOwn } from '../own.js'
+import { buildContent } from '../../../content-build/build.js'
+import { readTree } from '../../../content-build/read-tree.js'
 import { createDictionary } from '../service.js'
 import { SearchQuerySchema, type SearchReply } from '../../../shared/dictionary/schema.js'
 import { installedWithBadRow, packDir, sampleContent } from './fixture.js'
@@ -58,6 +63,25 @@ describe('the packs installed on the hub', () => {
     writeFileSync(join(dir, 'de-it.sqlite'), bytes)
     const packs = await openInstalledPacks(dir, logs().log)
     expect(packs.get('de', 'it')).toBeNull()
+  })
+
+  it('leaves closed a pack stamped under another direction than the one it holds: a search never reads the wrong language', async () => {
+    const { dir, manifest } = installed()
+    const swapped: PackManifest = { ...manifest, packs: manifest.packs.map((stamp) => ({ ...stamp, head: 'it', target: 'de' })) }
+    writeFileSync(join(dir, MANIFEST_FILE), JSON.stringify(swapped))
+    const { lines, log } = logs()
+    const packs = await openInstalledPacks(dir, log)
+    expect(packs.get('it', 'de')).toBeNull()
+    expect(packs.get('de', 'it')).toBeNull()
+    expect(packs.state('it', 'de')).toBe('damaged')
+    expect(packs.sources().packs).toEqual([])
+    expect(lines).toEqual(['warn dictionary pack de-it.sqlite is de-it, not what its manifest says: not opened'])
+  })
+
+  it('opens a pack to read only: a path with no file is refused and no file is made there', () => {
+    const path = join(mkdtempSync(join(tmpdir(), 'dict-nofile-')), 'de-it.sqlite')
+    expect(() => openPack(path)).toThrow(/cannot open/)
+    expect(existsSync(path)).toBe(false)
   })
 
   it('with no manifest opens nothing and says the dictionary is ours only', async () => {
@@ -162,6 +186,8 @@ describe('the false friends of it-de', () => {
     expect(FalseFriendsFileSchema.safeParse(file).success).toBe(true)
     expect(file.entries.filter((entry) => entry.doubt !== true).length).toBeGreaterThanOrEqual(40)
     for (const entry of file.entries.filter((e) => e.doubt === true)) expect(entry.note, entry.id).toBeDefined()
+    // Karte and carta share most of their meanings: told as a pair to watch, never as a plain false friend.
+    expect(file.entries.find((entry) => entry.id === 'karte-carta')?.doubt).toBe(true)
   })
 
   it('names each word once, on either side', () => {
@@ -174,5 +200,22 @@ describe('the false friends of it-de', () => {
 
   it('a pair with no list has none', () => {
     expect(falseFriendsOf('en-it')).toBeNull()
+  })
+})
+
+describe('our own words, read from the content as it is built', () => {
+  const built = buildContent(readTree(fileURLToPath(new URL('../../../../content', import.meta.url))), new Date('2026-12-23T00:00:00Z'))
+  const files = new Map(built.files.map((file) => [file.path, Buffer.from(file.content)]))
+
+  it('every unit of every pair reads: an exercise field the dictionary does not know would drop all our words with only a warning', () => {
+    expect(built.failed).toBe(false)
+    const pairs = [...new Set(built.catalog.levels.map((level) => level.pair))]
+    expect(pairs.length).toBeGreaterThan(0)
+    expect([...files.values()].some((file) => file.includes('"optionsIn"'))).toBe(true)
+    for (const pair of pairs) {
+      const own = loadOwn({ read: (path) => files.get(path) ?? null }, pair)
+      expect(own?.unreadable, pair).toEqual([])
+      expect(own?.byId.size, pair).toBeGreaterThan(0)
+    }
   })
 })

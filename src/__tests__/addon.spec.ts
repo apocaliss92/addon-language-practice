@@ -129,3 +129,19 @@ describe('the phone', () => {
     expect(readFileSync(new URL('../rn-app/practice.tsx', import.meta.url), 'utf8')).toContain('setCatalogAsk(catalogAskOf(error))')
   })
 })
+
+describe('the dictionary', () => {
+  const source = readFileSync(new URL('../language-practice.addon.ts', import.meta.url), 'utf8')
+  it('opens its packs under the data folder of the addon, the one the manifest keeps out of the backup', () => {
+    expect(source).toContain('openInstalledPacks(join(ctx.dataDir, DICTIONARY_DIR)')
+  })
+
+  it('answers from the same served content as the lessons and the same packs it credits, and says what it could not read', () => {
+    expect(source).toMatch(/createDictionary\(\{ content: contentSource, packs, falseFriends: falseFriendsOf, log: \(message\) => ctx\.logger\.warn\(message\) \}\)/)
+    expect(source).toMatch(/dictionary: \{ search: dictionary\.search, word: dictionary\.word, [^\n]*sources: \(\) => packs\.sources\(\) \}/)
+  })
+
+  it('closes the packs when the addon stops, so a replaced file is not held open', () => {
+    expect(source).toMatch(/onShutdown\(\)[\s\S]{0,200}this\.packs\?\.close\(\)/)
+  })
+})
