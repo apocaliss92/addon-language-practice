@@ -21,6 +21,7 @@ function world() {
   let next = 0
   const runner = createSearchRunner({
     search: (request, offset) => new Promise<SearchReply>((resolve, reject) => calls.push({ request, offset, resolve, reject })),
+    refused: (error) => error instanceof Error && error.message === 'refused',
     delayMs: SEARCH_DELAY_MS,
     setTimer: (run, ms) => {
       next += 1
@@ -93,10 +94,21 @@ describe('the search asks the hub once the typing has paused', () => {
     w.elapse()
     w.calls[0]?.reject(new Error('network'))
     await w.settle()
-    expect(w.last()).toEqual({ kind: 'failed', request: ask('fahren') })
+    expect(w.last()).toEqual({ kind: 'failed', request: ask('fahren'), why: 'unreachable' })
     w.runner.retry()
     expect(w.calls).toHaveLength(2)
     expect(w.timers.size).toBe(0)
+  })
+
+  it('says the hub refused the query, which is not "the hub does not answer", and does not ask the same thing again', async () => {
+    const w = world()
+    w.runner.ask(ask('fahren'))
+    w.elapse()
+    w.calls[0]?.reject(new Error('refused'))
+    await w.settle()
+    expect(w.last()).toEqual({ kind: 'failed', request: ask('fahren'), why: 'refused' })
+    w.runner.retry()
+    expect(w.calls).toHaveLength(1)
   })
 
   it('adds the next page to the list, once, and keeps the list when that page fails', async () => {

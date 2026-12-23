@@ -5,7 +5,7 @@ import { wordCardOf } from '../../../../shared/dictionary/review-words.js'
 import { loadPair, persistPair, type KeyValues } from '../../phone-store.js'
 import { cardTurns } from '../../review/training.js'
 import { buildPlan } from '../../today/plan.js'
-import { dictionaryCards, dictionaryWordRows } from '../word-cards.js'
+import { dictionaryCards, dictionaryWordRows, planCards } from '../word-cards.js'
 
 const ZONE = 'UTC'
 const DAY = '2030-03-10'
@@ -25,6 +25,20 @@ function withWords(): Progress {
 
 const planOf = (progress: Progress, cards: ReadonlyMap<string, unknown>) => buildPlan({ progress, pool: [], cardIds: new Set(cards.keys()), day: DAY, zone: ZONE, minutes: 10, activities: ['cards'] })
 const dueIds = (progress: Progress, cards: ReadonlyMap<string, unknown>): readonly string[] => planOf(progress, cards).groups.flatMap((g) => g.entries.map((e) => e.id))
+
+describe('the cards of the daily plan', () => {
+  const lesson = new Map(dictionaryCards(withWords(), 'de', 'A1').entries()).get(wordCardOf(FAHREN))
+  const lessons = new Map(lesson === undefined ? [] : [['hund:recognise', lesson]])
+
+  it('are the lessons’ cards and the cards of the dictionary words in review', () => {
+    expect([...planCards(lessons, withWords(), 'de', 'A1').keys()].sort()).toEqual(['hund:recognise', wordCardOf(BAHNHOF), wordCardOf(FAHREN)].sort())
+  })
+
+  it('are the lessons’ cards alone while the progress or the learned language is not known', () => {
+    expect(planCards(lessons, null, 'de', 'A1')).toBe(lessons)
+    expect(planCards(lessons, withWords(), null, 'A1')).toBe(lessons)
+  })
+})
 
 describe('the cards of the dictionary words in review', () => {
   it('are built from what the progress keeps of each word: the term, the meaning, the gender of a noun', () => {

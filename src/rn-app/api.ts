@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react'
 import { z } from 'zod'
 import { logger, useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
 import { CatalogSchema, ExerciseSchema, GrammarSpineSchema, IdiomDeckSchema, LevelIndexSchema, contentOrThrow, readContent, readPlacement, readUnit, type Catalog, type CatalogLevel, type Exercise, type GrammarSpine, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
-import { FalseFriendsReplySchema, SearchReplySchema, SourcesReplySchema, WordReplySchema, type FalseFriend, type SearchReply, type SourcesReply, type WordReply } from '../shared/dictionary/schema.js'
+import { FalseFriendsReplySchema, SearchReplySchema, SourcesReplySchema, WordReplySchema, type FalseFriendEntry, type SearchReply, type SourcesReply, type WordReply } from '../shared/dictionary/schema.js'
 import { dictionaryPaths } from './model/dictionary/paths.js'
 import type { SearchRequest } from './model/dictionary/search.js'
 import type { LevelFetchers } from './model/level-loader.js'
@@ -44,7 +44,7 @@ export interface ExtraLessonInput {
 export interface DictionaryApi {
   search(request: SearchRequest, offset: number): Promise<SearchReply>
   word(pair: string, id: string): Promise<WordReply>
-  falseFriends(pair: string): Promise<readonly FalseFriend[]>
+  falseFriends(pair: string): Promise<readonly FalseFriendEntry[]>
   sources(): Promise<SourcesReply>
 }
 

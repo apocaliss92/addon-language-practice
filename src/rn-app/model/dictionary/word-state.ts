@@ -1,6 +1,6 @@
 /** What a word page says about the review, the false friend of a word, and the page the phone can draw alone. */
 import { foldWord } from '../../../shared/dictionary/fold.js'
-import { FORM_KEYS, FalseFriendSchema, type FalseFriend, type Forms, type ReviewWord, type WordPage } from '../../../shared/dictionary/schema.js'
+import { FORM_KEYS, FalseFriendEntrySchema, type FalseFriend, type FalseFriendEntry, type Forms, type ReviewWord, type WordPage } from '../../../shared/dictionary/schema.js'
 import { isDictionaryId } from '../../../shared/dictionary/ids.js'
 import { wordCardOf } from '../../../shared/dictionary/review-words.js'
 import { recogniseCard } from '../../../shared/id-maps.js'
@@ -36,7 +36,7 @@ export function addToReview(progress: Progress, page: WordPage, now: Date): AddT
 }
 
 /** The false friend of a word of the learned language (capitals and accents aside), or null. */
-export function falseFriendOf(entries: readonly FalseFriend[], term: string): FalseFriend | null {
+export function falseFriendOf<F extends { readonly word: string }>(entries: readonly F[], term: string): F | null {
   const fold = foldWord(term)
   return entries.find((entry) => foldWord(entry.word) === fold) ?? null
 }
@@ -46,12 +46,13 @@ export interface FalseFriendWarning {
   readonly looksLike: string
   readonly means: string
   readonly said: string
-  /** Only for a doubtful one: where the two words do overlap. */
+  /** Only for a doubtful one: where the two words do overlap, in the language of the screen (English when the screen's is neither). */
   readonly note: string | null
 }
 
-export function warningOf(entry: FalseFriend): FalseFriendWarning {
-  return { word: entry.word, looksLike: entry.looksLike, means: entry.means, said: entry.said, note: entry.doubt === true ? (entry.note ?? null) : null }
+export function warningOf(entry: FalseFriend, uiLang: string): FalseFriendWarning {
+  const note = entry.doubt === true ? entry.note : undefined
+  return { word: entry.word, looksLike: entry.looksLike, means: entry.means, said: entry.said, note: note === undefined ? null : uiLang === 'it' ? note.it : note.en }
 }
 
 export interface FormLine {
@@ -80,13 +81,13 @@ export function phonePage(words: readonly PhoneWord[], id: string): WordPage | n
   return { id, source: word.source, lang: word.lang, head: word.head, pos: word.pos, genders: [...word.genders], forms: {}, senses: [{ gloss: null, translations: [word.gloss] }], item: null, level: word.level, examples: [...word.examples], reviewKeys: [kept ? wordCardOf(id) : recogniseCard(id)], reviewWord, more: [], idioms: [], falseFriend: null, credit: null }
 }
 
-const StoredFriendsSchema = z.object({ pair: z.string(), entries: z.array(FalseFriendSchema) })
+const StoredFriendsSchema = z.object({ pair: z.string(), entries: z.array(FalseFriendEntrySchema) })
 
 /** The false friends of a pair as the phone keeps them (one value, the active pair's): a review card warns without the hub. */
-export const friendsText = (pair: string, entries: readonly FalseFriend[]): string => JSON.stringify({ pair, entries })
+export const friendsText = (pair: string, entries: readonly FalseFriendEntry[]): string => JSON.stringify({ pair, entries })
 
 /** The kept list, or null when there is none for this pair or it cannot be read. */
-export function storedFriendsOf(text: string | null, pair: string): readonly FalseFriend[] | null {
+export function storedFriendsOf(text: string | null, pair: string): readonly FalseFriendEntry[] | null {
   if (text === null) return null
   try {
     const read = StoredFriendsSchema.safeParse(JSON.parse(text))
@@ -102,7 +103,7 @@ export function isHitInReview(progress: Progress, hit: { readonly id: string; re
 }
 
 /** The false friends that answer what is typed (capitals and accents aside): in the word, its look-alike or its meaning. Everything when nothing is typed. */
-export function filterFriends(entries: readonly FalseFriend[], query: string): readonly FalseFriend[] {
+export function filterFriends<F extends FalseFriend>(entries: readonly F[], query: string): readonly F[] {
   const needle = foldWord(query)
   if (needle === '') return entries
   return entries.filter((entry) => [entry.word, entry.looksLike, entry.means].some((text) => foldWord(text).includes(needle)))

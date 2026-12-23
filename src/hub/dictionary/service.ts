@@ -22,7 +22,8 @@
 import { splitPair, type Language } from '../../shared/content/common.js'
 import { foldWord } from '../../shared/dictionary/fold.js'
 import { isDictionaryId } from '../../shared/dictionary/ids.js'
-import { MAX_OFFSET, MAX_REVIEW_MEANING, MAX_REVIEW_TERM, type FalseFriend, type FalseFriendsFile, type Match, type PackState, type SearchHit, type SearchQuery, type SearchReply, type Sense, type WordPage, type WordQuery, type WordReply } from '../../shared/dictionary/schema.js'
+import { wordCardOf } from '../../shared/dictionary/review-words.js'
+import { MAX_OFFSET, MAX_REVIEW_MEANING, MAX_REVIEW_TERM, type FalseFriend, type FalseFriendEntry, type FalseFriendsFile, type Match, type PackState, type SearchHit, type SearchQuery, type SearchReply, type Sense, type WordPage, type WordQuery, type WordReply } from '../../shared/dictionary/schema.js'
 import { WIKDICT_SOURCE } from '../../shared/dictionary/sources.js'
 import { facetsOf, profileOf } from '../../shared/languages/index.js'
 import type { ContentSource } from '../routes.js'
@@ -60,6 +61,8 @@ export interface DictionaryDeps {
 export interface Dictionary {
   search(query: SearchQuery): SearchReply
   word(query: WordQuery): WordReply
+  /** The false friends of a pair, each with the id of its word's page; empty for a pair with no list. */
+  falseFriends(pair: string): readonly FalseFriendEntry[]
 }
 
 /** The most rows one tier takes from the pack: a word has a handful of homographs, never this many. */
@@ -218,7 +221,7 @@ export function createDictionary(deps: DictionaryDeps): Dictionary {
       item: null,
       level: null,
       examples: [],
-      reviewKeys: reviewable ? [`${row.key}:recognise`, `${row.key}:produce`] : [],
+      reviewKeys: reviewable ? [wordCardOf(row.key)] : [],
       reviewWord: reviewable && meaning !== '' ? { term: cut(row.head, MAX_REVIEW_TERM), meaning: cut(meaning, MAX_REVIEW_MEANING), pos: row.pos, ...(gender !== undefined ? { gender } : {}) } : null,
       more: [],
       idioms: idioms.map((idiom) => ({ id: idiom.id, term: idiom.term, meaning: idiom.meaning, level: idiom.level })),
@@ -248,5 +251,27 @@ export function createDictionary(deps: DictionaryDeps): Dictionary {
     return row === null ? { found: false, full: true, pack: state } : { found: true, word: packPage(query.pair, own, row, pack, learned), full: true, pack: state }
   }
 
-  return { search: (query) => withoutDamaged(() => search(query)), word: (query) => withoutDamaged(() => word(query)) }
+  /** The list of a pair with its page ids, kept while the pack stays in the state it was read in: one statement per word, once. */
+  const listed = new Map<string, { readonly state: PackState; readonly entries: readonly FalseFriendEntry[] }>()
+  function falseFriends(pair: string): readonly FalseFriendEntry[] {
+    const parts = splitPair(pair)
+    const entries = deps.falseFriends(pair)?.entries ?? []
+    if (parts === null || entries.length === 0) return []
+    const { from: known, to: learned } = parts
+    const state = deps.packs.state(learned, known)
+    const kept = listed.get(pair)
+    if (kept !== undefined && kept.state === state) return kept.entries
+    const pack = deps.packs.get(learned, known)
+    const own = ownOf(pair)
+    const built = entries.map((entry): FalseFriendEntry => {
+      const mine = own?.byTerm(entry.word).find((found) => found.word.item.term === entry.word)?.word.item.id
+      const fold = foldWord(entry.word)
+      const wordId = mine ?? pack?.byFolds([fold, fold], TIER_ROWS).find((row) => row.head === entry.word)?.key ?? null
+      return { ...entry, wordId }
+    })
+    listed.set(pair, { state, entries: built })
+    return built
+  }
+
+  return { search: (query) => withoutDamaged(() => search(query)), word: (query) => withoutDamaged(() => word(query)), falseFriends: (pair) => withoutDamaged(() => falseFriends(pair)) }
 }

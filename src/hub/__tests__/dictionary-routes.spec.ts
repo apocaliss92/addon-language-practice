@@ -33,7 +33,7 @@ async function start(withPack: boolean): Promise<string> {
     dictionary: {
       search: dictionary.search,
       word: dictionary.word,
-      falseFriends: (pair) => falseFriendsOf(pair)?.entries ?? [],
+      falseFriends: dictionary.falseFriends,
       sources: () => ({ sources: [...DICTIONARY_SOURCES], packs: pack === null ? [] : [{ source: 'wikdict', head: pack.head, target: pack.target, sourceDate: pack.sourceDate, entries: 1 }] }),
     },
   })
@@ -96,7 +96,9 @@ describe('dictionary routes', () => {
   it('lists the false friends of a pair, and none for a pair without a list', async () => {
     const url = await start(false)
     const list = FalseFriendsReplySchema.parse(await (await fetch(`${url}/dictionary/false-friends?pair=it-de`)).json())
-    expect(list.entries.find((entry) => entry.id === 'kalt-caldo')).toMatchObject({ word: 'kalt', looksLike: 'caldo', means: 'freddo' })
+    // No pack here and kalt is not a word of the sample course: the entry says no page exists for it.
+    expect(list.entries.find((entry) => entry.id === 'kalt-caldo')).toMatchObject({ word: 'kalt', looksLike: 'caldo', means: 'freddo', wordId: null })
+    expect(list.entries.find((entry) => entry.id === 'karte-carta')?.note).toEqual({ it: expect.stringContaining('Papier'), en: expect.stringContaining('Papier') })
     expect(FalseFriendsReplySchema.parse(await (await fetch(`${url}/dictionary/false-friends?pair=en-it`)).json())).toEqual({ entries: [] })
     expect((await fetch(`${url}/dictionary/false-friends`)).status).toBe(400)
   })
@@ -104,7 +106,7 @@ describe('dictionary routes', () => {
   it('gives the sources page its credit, licence and the date of the files', async () => {
     const url = await start(true)
     const reply = SourcesReplySchema.parse(await (await fetch(`${url}/dictionary/sources`)).json())
-    expect(reply.sources[0]).toMatchObject({ id: 'wikdict', licence: 'CC BY-SA 4.0' })
+    expect(reply.sources[0]).toMatchObject({ id: 'wikdict', licence: 'CC BY-SA 4.0', originLinks: [{ name: 'Wiktionary', url: 'https://www.wiktionary.org' }, { name: 'DBnary', url: 'https://kaiko.getalp.org/about-dbnary/' }] })
     expect(reply.packs[0]).toMatchObject({ head: 'de', target: 'it', sourceDate: '2026-11-25' })
   })
 

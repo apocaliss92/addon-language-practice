@@ -2,10 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { logger, useKitStorage } from '@dominevo/viewer-kit'
 import { splitPair } from '../../shared/content/common.js'
 import type { Language } from '../../shared/content-schema.js'
-import type { FalseFriend, PackState, SourcesReply, WordPage } from '../../shared/dictionary/schema.js'
+import type { FalseFriendEntry, PackState, SourcesReply, WordPage } from '../../shared/dictionary/schema.js'
+import { ApiError } from '../api.js'
 import { useKitNetwork } from '../kit.js'
 import { createSearchRunner, lessonWordOf, phoneWords, SEARCH_DELAY_MS, type PhoneWord, type SearchRequest, type SearchState } from '../model/dictionary/search.js'
-import { falseFriendOf, friendsText, phonePage, storedFriendsOf } from '../model/dictionary/word-state.js'
+import { createFriendsKeeper } from '../model/dictionary/view.js'
+import { friendsText, phonePage, storedFriendsOf } from '../model/dictionary/word-state.js'
 import { wordCatalog } from '../model/review/words.js'
 import { usePractice } from '../practice.js'
 
@@ -52,7 +54,7 @@ export interface DictionarySearch {
 export function useDictionarySearch(request: SearchRequest | null, online: boolean): DictionarySearch {
   const { api } = usePractice()
   const [state, setState] = useState<SearchState>({ kind: 'idle' })
-  const runner = useMemo(() => createSearchRunner({ search: api.dictionary.search, delayMs: SEARCH_DELAY_MS, setTimer: (run, ms) => setTimeout(run, ms), clearTimer: (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer), publish: setState }), [api])
+  const runner = useMemo(() => createSearchRunner({ search: api.dictionary.search, refused: (error) => error instanceof ApiError && error.status === 400, delayMs: SEARCH_DELAY_MS, setTimer: (run, ms) => setTimeout(run, ms), clearTimer: (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer), publish: setState }), [api])
   useEffect(() => () => runner.stop(), [runner])
   const pair = request?.pair
   const lang = request?.lang
@@ -107,18 +109,24 @@ export function useWordPage(id: string, words: readonly PhoneWord[], online: boo
   return { load, retry: () => setAttempt((n) => n + 1) }
 }
 
-const friendsInMemory = new Map<string, readonly FalseFriend[]>()
+const friendsInMemory = new Map<string, readonly FalseFriendEntry[]>()
+/** The phone's storage once it is ready, and the keeper that writes the hub's list to it: one for the app run, like the list in memory, so an answer is saved whichever screen is open when the storage becomes ready. */
+let phoneStore: ReturnType<typeof useKitStorage> | null = null
+const keeper = createFriendsKeeper<FalseFriendEntry>((pair, entries) => {
+  phoneStore?.setItem(FRIENDS_KEY, friendsText(pair, entries)).catch((error: unknown) => logger.warn(NAMESPACE, 'the false friends could not be kept on the phone', { error: said(error) }))
+})
 
 export interface FalseFriends {
   /** `ready` from the hub, `kept` from the phone's copy (the hub was not reached), `failed` with neither. */
   readonly state: 'loading' | 'ready' | 'kept' | 'failed'
-  readonly entries: readonly FalseFriend[]
+  readonly entries: readonly FalseFriendEntry[]
   readonly retry: () => void
 }
 
 /**
  * The false friends of the active pair. Asked of the hub once per pair and app run, and kept on the phone
  * (one value) so the warning of a review card needs no hub; the kept copy answers while the hub does not.
+ * The hub's answer is kept whenever the storage is ready, also when it became ready after the answer.
  */
 export function useFalseFriends(): FalseFriends {
   const { api, pair } = usePractice()
@@ -126,8 +134,13 @@ export function useFalseFriends(): FalseFriends {
   const store = useRef(storage)
   store.current = storage
   const [attempt, setAttempt] = useState(0)
-  const [seen, setSeen] = useState<{ readonly pair: string | null; readonly state: FalseFriends['state']; readonly entries: readonly FalseFriend[] }>({ pair: null, state: 'loading', entries: [] })
+  const [seen, setSeen] = useState<{ readonly pair: string | null; readonly state: FalseFriends['state']; readonly entries: readonly FalseFriendEntry[] }>({ pair: null, state: 'loading', entries: [] })
   const ready = storage.ready
+  useEffect(() => {
+    if (!ready) return
+    phoneStore = store.current
+    keeper.storage(true)
+  }, [ready])
   useEffect(() => {
     if (pair === null) return
     const known = friendsInMemory.get(pair)
@@ -138,7 +151,8 @@ export function useFalseFriends(): FalseFriends {
       (entries) => {
         friendsInMemory.set(pair, entries)
         if (current) setSeen({ pair, state: 'ready', entries })
-        if (store.current.ready) store.current.setItem(FRIENDS_KEY, friendsText(pair, entries)).catch((error: unknown) => logger.warn(NAMESPACE, 'the false friends could not be kept on the phone', { error: said(error) }))
+        // Offered also when this screen is gone, and before the storage is ready: the keeper saves it as soon as it is.
+        keeper.offer(pair, entries)
       },
       async (error: unknown) => {
         logger.warn(NAMESPACE, `the false friends of ${pair} could not be read from the hub`, { error: said(error) })
@@ -154,10 +168,9 @@ export function useFalseFriends(): FalseFriends {
   return { state: mine ? seen.state : 'loading', entries: mine ? seen.entries : [], retry: () => setAttempt((n) => n + 1) }
 }
 
-/** The false friend of a word of the learned language, as a review card warns of it; null while the list is not known. */
-export function useCardFriend(term: string): FalseFriend | null {
-  const { entries } = useFalseFriends()
-  return useMemo(() => falseFriendOf(entries, term), [entries, term])
+/** The false friends a review card looks its word up in (`friendOnCard`); empty while the list is not known. */
+export function useCardFriends(): readonly FalseFriendEntry[] {
+  return useFalseFriends().entries
 }
 
 export type SourcesLoad = { readonly kind: 'loading' } | { readonly kind: 'ready'; readonly reply: SourcesReply } | { readonly kind: 'failed' }

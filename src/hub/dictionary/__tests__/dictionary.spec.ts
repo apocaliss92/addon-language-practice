@@ -9,6 +9,7 @@ import { idOf, K } from '../../../dictionary-build/__tests__/wikdict-fixture.js'
 import { orderContent, packDir, sampleContent } from './fixture.js'
 import type { ContentSource } from '../../routes.js'
 import type { PackState } from '../../../shared/dictionary/schema.js'
+import { wordCardOf } from '../../../shared/dictionary/review-words.js'
 
 const FRIENDS = { schemaVersion: 1 as const, pair: 'it-de', entries: [{ id: 'kalt-caldo', word: 'kalt', looksLike: 'caldo', means: 'freddo', said: 'warm, heiß' }] }
 
@@ -60,11 +61,13 @@ describe('searching the dictionary', () => {
     // A form typed without its capital stays after the headword typed without its own.
     expect(search(dict, 'de', 'hunde').hits[0]).toMatchObject({ id: 'hund', match: 'form' })
     // A form that only looks like the query (`führe` typed without its umlaut) is still found.
-    expect(ids(search(dict, 'de', 'fuhre'))).toEqual([`${K.fuhre} exact`, `${K.fahren} form`])
+    expect(ids(search(dict, 'de', 'fuhre'))).toEqual([`${K.fuhre} exact`, `${K.fahren} form-accent`])
+    // ... and it is not said to be a form: `fuhre` is not written among the forms of fahren, `führe` is.
+    expect(search(dict, 'de', 'fuhr').hits[0]).toMatchObject({ id: K.fahren, match: 'form' })
     // A form but for its capital comes before a headword that differs by an accent, whatever its importance.
     expect(ids(search(dict, 'de', 'Führe'))).toEqual([`${K.fahren} form`, `${K.fuhre} accent`])
     // A headword that differs by an accent comes before a form that does, whatever its importance.
-    expect(ids(search(dict, 'de', 'fallen'))).toEqual([`${K.fallen} exact`, `${K.faellen} accent`, `${K.fall} form`])
+    expect(ids(search(dict, 'de', 'fallen'))).toEqual([`${K.fallen} exact`, `${K.faellen} accent`, `${K.fall} form-accent`])
   })
 
   it('an umlaut is guessed only for a word that is the query spelled out, or that starts with it once spelled out', () => {
@@ -94,7 +97,7 @@ describe('searching the dictionary', () => {
     expect(ids(search(dict, 'de', 'Äpfel'))).toEqual([`${K.apfel} form`, `${K.aepfeln} form`])
     // Typed small it is the verb form as written, then the plural but for its capital.
     expect(ids(search(dict, 'de', 'äpfel'))).toEqual([`${K.aepfeln} form`, `${K.apfel} form`])
-    expect(ids(search(dict, 'de', 'Apfel'))).toEqual([`${K.apfel} exact`, `${K.aepfeln} form`])
+    expect(ids(search(dict, 'de', 'Apfel'))).toEqual([`${K.apfel} exact`, `${K.aepfeln} form-accent`])
   })
 
   it('a word whose every sense is no longer in use comes after its homograph and is marked', () => {
@@ -217,7 +220,9 @@ describe('the order of a search is one rule, with the pack ready, absent or dama
   })
 
   it('a form typed without its umlaut finds our verb in all three states, after the noun it is but for a capital', () => {
-    for (const state of ['ready', 'absent', 'damaged'] as const) expect(own(search(inState(state), 'de', 'fahrt')), state).toEqual(['Fahrt exact', 'fahren form'])
+    // The pack writes `ihr fahrt` among the forms; our content only `fährt`, which `fahrt` is but for the umlaut: found either way, and never called a form when it is not written so.
+    expect(own(search(inState('ready'), 'de', 'fahrt'))).toEqual(['Fahrt exact', 'fahren form'])
+    for (const state of ['absent', 'damaged'] as const) expect(own(search(inState(state), 'de', 'fahrt')), state).toEqual(['Fahrt exact', 'fahren form-accent'])
   })
 
   it('a regular form our content does not carry is found only with the pack', () => {
@@ -256,7 +261,8 @@ describe('the page of a word', () => {
     const reply = dictionary().dict.word({ pair: 'it-de', id: K.fahrt })
     if (!reply.found) throw new Error('not found')
     expect(reply.word).toMatchObject({ source: 'wikdict', lang: 'de', head: 'Fahrt', pos: 'noun', genders: ['feminine'], item: null, level: null, credit: 'wikdict' })
-    expect(reply.word.reviewKeys).toEqual([`${K.fahrt}:recognise`, `${K.fahrt}:produce`])
+    // Only the card the phone builds for a dictionary word (`wordCardOf`): there is no produce card.
+    expect(reply.word.reviewKeys).toEqual([wordCardOf(K.fahrt)])
     expect(reply.word.reviewWord).toEqual({ term: 'Fahrt', meaning: 'viaggio, corsa', pos: 'noun', gender: 'feminine' })
     const fahren = dictionary().dict.word({ pair: 'it-de', id: K.fahren })
     expect(fahren).toMatchObject({ found: true, word: { forms: { present: 'fährt', preterite: 'fuhr', participle: 'gefahren' } } })
@@ -288,6 +294,27 @@ describe('the page of a word', () => {
     expect(dict.word({ pair: 'it-de', id: idOf('de', 'kalt', 'deu/kalt__Adjektiv__1') })).toMatchObject({ found: true, word: { falseFriend: { id: 'kalt-caldo', means: 'freddo' } } })
     expect(dict.word({ pair: 'it-de', id: idOf('it', 'caldo', 'ita/caldo__agg__1') })).toMatchObject({ found: true, word: { falseFriend: { id: 'kalt-caldo', said: 'warm, heiß' } } })
     expect(dict.word({ pair: 'it-de', id: K.fahrt })).toMatchObject({ found: true, word: { falseFriend: null } })
+  })
+
+  it('lists the false friends with the id of the page of each word: the dictionary entry, null when no page exists', () => {
+    const kalt = idOf('de', 'kalt', 'deu/kalt__Adjektiv__1')
+    expect(dictionary().dict.falseFriends('it-de')).toEqual([{ ...FRIENDS.entries[0], wordId: kalt }])
+    expect(dictionary(false).dict.falseFriends('it-de')).toEqual([{ ...FRIENDS.entries[0], wordId: null }])
+    expect(dictionary().dict.falseFriends('en-it')).toEqual([])
+  })
+
+  it('a short start of a word is sorted once: asked again, the pack runs no statement', () => {
+    const pack = dictionary().packs.get('de-it')
+    if (pack === undefined) throw new Error('no pack')
+    const before = pack.statementsRun()
+    const first = pack.byPrefix('f', 5, 0)
+    expect(pack.byPrefix('f', 5, 0)).toEqual(first)
+    expect(pack.statementsRun()).toBe(before + 1)
+    // Another page, and a longer start (a narrow index range), are questions of their own.
+    pack.byPrefix('f', 5, 5)
+    pack.byPrefix('fah', 5, 0)
+    pack.byPrefix('fah', 5, 0)
+    expect(pack.statementsRun()).toBe(before + 4)
   })
 
   it('a word in neither source is not found; without the pack the reply says so', () => {

@@ -13,6 +13,8 @@ export const DictionarySourceSchema = z.object({
   url: z.string(),
   /** Where the source itself takes its data from. */
   origin: z.string(),
+  /** The pages of that origin, to link. */
+  originLinks: z.array(z.object({ name: z.string(), url: z.string() })),
   licence: z.string(),
   licenceName: z.string(),
   licenceUrl: z.string(),
@@ -28,6 +30,10 @@ export const WIKDICT_SOURCE: DictionarySource = {
   name: 'WikDict',
   url: 'https://www.wikdict.com',
   origin: 'Wiktionary (https://www.wiktionary.org), via DBnary (https://kaiko.getalp.org/about-dbnary/)',
+  originLinks: [
+    { name: 'Wiktionary', url: 'https://www.wiktionary.org' },
+    { name: 'DBnary', url: 'https://kaiko.getalp.org/about-dbnary/' },
+  ],
   licence: 'CC BY-SA 4.0',
   licenceName: 'Creative Commons Attribution-ShareAlike 4.0 International',
   licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',

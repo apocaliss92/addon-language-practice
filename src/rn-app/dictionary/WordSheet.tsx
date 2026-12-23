@@ -7,7 +7,7 @@ import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
 import { useDictionaryPair, useFalseFriends, useOnline, usePhoneWords, useWordPage, type DictionaryPair } from './use-dictionary.js'
 import { friendOfPage } from './WordPage.js'
-import { FalseFriendNotice, Meanings, ReviewControl, WordFacts, WordHead } from './WordParts.js'
+import { FalseFriendNotice, Meanings, MissingWord, ReviewControl, WordFacts, WordHead } from './WordParts.js'
 
 function SheetBody({ id, course, onOpen }: { readonly id: string; readonly course: DictionaryPair; readonly onOpen: () => void }): React.JSX.Element {
   const t = useAppT()
@@ -15,22 +15,27 @@ function SheetBody({ id, course, onOpen }: { readonly id: string; readonly cours
   const online = useOnline()
   const words = usePhoneWords(course.learned)
   const friends = useFalseFriends()
-  const { load } = useWordPage(id, words, online)
+  const { load, retry } = useWordPage(id, words, online)
   if (load.kind === 'loading') return <EmptyState icon="book-a" title={t('word.loadingTitle')} />
-  if (load.kind === 'missing') return <EmptyState icon="book-a" title={t('word.missing.title')} body={t(`word.missing.${load.why}`)} />
+  if (load.kind === 'missing') return <MissingWord why={load.why} onRetry={retry} />
   const page = load.page
   const friend = friendOfPage(page, course.learned, friends.entries)
   const pills = [page.level ?? '', page.pos === null ? '' : t(`pos.${page.pos}`)].filter((label) => label !== '')
   return (
     <View style={{ gap: spacing.xl }}>
-      {load.from === 'hub' ? null : <Notice icon="wifi-off" text={t(`word.phone.${load.from}`)} testID="sheet-phone" />}
+      {load.from === 'hub' ? null : (
+        <View style={{ gap: spacing.md }}>
+          <Notice icon="wifi-off" text={t(`word.phone.${load.from}`)} testID="sheet-phone" />
+          {load.from === 'failed' ? <Button label={t('common.retry')} kind="secondary" onPress={retry} testID="sheet-retry" /> : null}
+        </View>
+      )}
       <View style={{ gap: spacing.md }}>
         <WordHead page={page} learned={course.learned} compact />
         <WordFacts page={page} />
         <Pills labels={pills} />
       </View>
       {friend === null ? null : <FalseFriendNotice entry={friend} testID="sheet-false-friend" />}
-      <Meanings senses={page.senses.slice(0, 2)} language={page.lang === course.learned ? course.known : course.learned} testID="sheet-meanings" />
+      <Meanings senses={page.senses.slice(0, 2)} of={page.lang} language={page.lang === course.learned ? course.known : course.learned} testID="sheet-meanings" />
       <ReviewControl page={page} canRemove={false} />
       <Button label={t('sheet.open')} kind="secondary" onPress={onOpen} testID="sheet-open" />
     </View>

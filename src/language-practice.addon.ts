@@ -106,7 +106,7 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
         content: contentSource,
         store,
         extra: { run: (request) => this.runExtraLesson(request) },
-        dictionary: { search: dictionary.search, word: dictionary.word, falseFriends: (pair) => falseFriendsOf(pair)?.entries ?? [], sources: () => packs.sources() },
+        dictionary: { search: dictionary.search, word: dictionary.word, falseFriends: dictionary.falseFriends, sources: () => packs.sources() },
         log: (message) => ctx.logger.error(message),
       }),
     })

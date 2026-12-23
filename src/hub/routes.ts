@@ -14,7 +14,7 @@ import { NewerDocument, TooManyIds } from './progress-store.js'
 import type { ExtraLessonRequest } from './extra-lesson.js'
 import type { Exercise } from '../shared/content-schema.js'
 import { PairIdSchema } from '../shared/content/common.js'
-import { SearchQuerySchema, WordQuerySchema, type FalseFriend, type SearchQuery, type SearchReply, type SourcesReply, type WordQuery, type WordReply } from '../shared/dictionary/schema.js'
+import { SearchQuerySchema, WordQuerySchema, type FalseFriendEntry, type SearchQuery, type SearchReply, type SourcesReply, type WordQuery, type WordReply } from '../shared/dictionary/schema.js'
 
 /** Where the built content lives; a path is `catalog.json`, `<pair>/<level>/index.json`, `<pair>/<level>/<unit>.json`, `<pair>/<level>/idioms.json` or `<pair>/placement.json`. */
 export interface ContentSource {
@@ -30,7 +30,7 @@ export interface DictionaryRoutes {
   search(query: SearchQuery): SearchReply
   word(query: WordQuery): WordReply
   /** The false friends of a pair; empty for a pair with no list. */
-  falseFriends(pair: string): readonly FalseFriend[]
+  falseFriends(pair: string): readonly FalseFriendEntry[]
   sources(): SourcesReply
 }
 

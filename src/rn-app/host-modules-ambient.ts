@@ -290,6 +290,8 @@ declare module 'react-native' {
   }
   export const KeyboardAvoidingView: ComponentType<KeyboardAvoidingViewProps>
   export const Platform: { readonly OS: string }
+  /** Opens an address outside the app (the browser, for an https one). Rejects when nothing can open it. */
+  export const Linking: { readonly openURL: (url: string) => Promise<unknown> }
   export const AppState: {
     readonly addEventListener: (
       type: 'change',

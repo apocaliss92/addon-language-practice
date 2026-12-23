@@ -5,12 +5,14 @@
  *
  * The stamp is checked once, at start. After that a pack is watched two ways, and either one closes its
  * direction for good (until the addon restarts), with one warning, while the searches go on from our own
- * words: a statement or a row that fails, and the file's size, date or inode changing on disk (looked at
- * before every question: one `stat`, far cheaper than the question). A pack overwritten in place would
- * otherwise go on answering under the old name with the other file's words. What a `stat` cannot see, a
- * file rewritten with the same size and date, is left to the first statement that fails.
+ * words: a statement or a row that fails, and the file's size, date or inode changing on disk. The file is
+ * looked at off the question's path: a question starts one `stat` when the last look is older than
+ * `checkEveryMs` and is answered without waiting for it, so no keystroke waits for the disk; a pack
+ * overwritten in place answers for that interval at most, then closes. What a `stat` cannot see, a file
+ * rewritten with the same size and date, is left to the first statement that fails.
  */
 import { readFileSync, statSync } from 'node:fs'
+import { stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { Language } from '../../shared/content/common.js'
 import { MANIFEST_FILE, PackManifestSchema, type PackManifest } from '../../shared/dictionary/manifest.js'
@@ -21,6 +23,8 @@ import type { PackSet } from './service.js'
 
 export interface InstalledPacks extends PackSet {
   sources(): SourcesReply
+  /** Resolves when no look at a pack file is under way: what a spec waits for. */
+  idle(): Promise<void>
   close(): void
 }
 
@@ -28,6 +32,15 @@ export interface InstallLog {
   info(message: string): void
   warn(message: string): void
 }
+
+export interface InstallOptions {
+  /** The least time between two looks at one pack file. */
+  readonly checkEveryMs?: number
+  /** Told at every look: what a spec counts. */
+  readonly onCheck?: () => void
+}
+
+const CHECK_EVERY_MS = 2000
 
 interface FileMark {
   readonly size: number
@@ -48,20 +61,41 @@ function markOf(path: string): FileMark | null {
  * A pack that closes itself the first time it cannot be trusted: `onDamage` is told why once, and that
  * call and every later one throw `PackDamaged`.
  */
-function guarded(inner: PackHandle, path: string, onDamage: (reason: string) => void): PackHandle {
+function guarded(inner: PackHandle, path: string, onDamage: (reason: string) => void, options: InstallOptions, track: (look: Promise<void>) => void): PackHandle {
+  // Once, when the pack is opened: the only look that is waited for.
   const opened = markOf(path)
+  const every = options.checkEveryMs ?? CHECK_EVERY_MS
   let broken = false
+  let looking = false
+  let looked = Number.NEGATIVE_INFINITY
+  const damage = (reason: string): void => {
+    if (broken) return
+    broken = true
+    onDamage(reason)
+  }
   const fail = (reason: string): never => {
-    if (!broken) {
-      broken = true
-      onDamage(reason)
-    }
+    damage(reason)
     throw new PackDamaged(reason)
+  }
+  const look = (): void => {
+    const now = Date.now()
+    if (looking || now - looked < every) return
+    looked = now
+    looking = true
+    options.onCheck?.()
+    track(
+      stat(path).then(
+        (found): FileMark | null => ({ size: found.size, mtimeMs: found.mtimeMs, ino: found.ino }),
+        () => null,
+      ).then((mark) => {
+        looking = false
+        if (opened === null || mark === null || mark.size !== opened.size || mark.mtimeMs !== opened.mtimeMs || mark.ino !== opened.ino) damage('the file changed on disk while it was open')
+      }),
+    )
   }
   const ask = <T>(run: () => T): T => {
     if (broken) return fail('closed')
-    const mark = markOf(path)
-    if (opened === null || mark === null || mark.size !== opened.size || mark.mtimeMs !== opened.mtimeMs || mark.ino !== opened.ino) return fail('the file changed on disk while it was open')
+    look()
     try {
       return run()
     } catch (error) {
@@ -103,7 +137,12 @@ function readManifest(dir: string, log: InstallLog): ManifestRead {
   return { kind: 'unreadable' }
 }
 
-export async function openInstalledPacks(dir: string, log: InstallLog): Promise<InstalledPacks> {
+export async function openInstalledPacks(dir: string, log: InstallLog, options: InstallOptions = {}): Promise<InstalledPacks> {
+  const looks = new Set<Promise<void>>()
+  const track = (look: Promise<void>): void => {
+    looks.add(look)
+    void look.finally(() => looks.delete(look))
+  }
   const read = readManifest(dir, log)
   const manifest = read.kind === 'read' ? read.manifest : null
   const open = new Map<string, PackHandle>()
@@ -137,7 +176,7 @@ export async function openInstalledPacks(dir: string, log: InstallLog): Promise<
         }
         log.warn(`dictionary pack ${stamp.file} is closed (${reason}): ${name} answers from our own words until the addon is restarted. Replace the packs as the README says (never overwrite an open pack), then restart the addon`)
       }
-      open.set(name, guarded(pack, path, onDamage))
+      open.set(name, guarded(pack, path, onDamage, options, track))
       listed.push({ source: manifest?.source ?? '', head: pack.head, target: pack.target, sourceDate: pack.sourceDate, entries: stamp.entries })
       log.info(`dictionary pack ${stamp.file} opened (${stamp.entries} entries, source files of ${pack.sourceDate})`)
     } catch (error) {
@@ -154,6 +193,9 @@ export async function openInstalledPacks(dir: string, log: InstallLog): Promise<
     get: (head: Language, target: Language) => open.get(`${head}-${target}`) ?? null,
     state: stateOf,
     sources: () => ({ sources: [...DICTIONARY_SOURCES], packs: [...listed] }),
+    idle: async () => {
+      while (looks.size > 0) await Promise.all(looks)
+    },
     close: () => {
       for (const pack of open.values()) pack.close()
       open.clear()

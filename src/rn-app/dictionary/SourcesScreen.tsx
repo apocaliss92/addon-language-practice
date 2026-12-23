@@ -1,7 +1,8 @@
-import { Text, View } from 'react-native'
-import { EmptyState, KitScreenScroll, ScreenToolbar } from '@dominevo/viewer-kit'
+import { Linking, Text, View } from 'react-native'
+import { EmptyState, Icon, KitScreenScroll, ScreenToolbar, Section, useNotice } from '@dominevo/viewer-kit'
 import { DICTIONARY_SOURCES, type DictionarySource } from '../../shared/dictionary/sources.js'
 import { Button, Row } from '../kit.js'
+import { sourceLinksOf, sourceTextOf } from '../model/dictionary/view.js'
 import { Notice } from '../path/Notice.js'
 import { ListGroup } from '../review/ListGroup.js'
 import { usePushedScreen } from '../pushed-screen.js'
@@ -19,17 +20,36 @@ function Fact({ title, text }: { readonly title: string; readonly text: string }
   )
 }
 
+/**
+ * A source: its credit, where its data comes from, its licence and what was changed, in the language of the
+ * screen (`sourceTextOf`; the licence keeps its own name), then its pages as rows that open them in the
+ * browser, each with its address written out.
+ */
 function SourceCard({ source }: { readonly source: DictionarySource }): React.JSX.Element {
   const t = useAppT()
+  const notice = useNotice()
   const { colors, spacing, radius, typography } = useTheme()
+  const text = sourceTextOf(source, t)
+  const links = sourceLinksOf(source, t)
+  const open = (url: string): void => {
+    Linking.openURL(url).catch(() => notice({ title: t('sources.linkFailed'), message: url }))
+  }
   return (
-    <View testID={`source-${source.id}`} style={{ gap: spacing.xl, padding: spacing.xl, borderRadius: radius.xl, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}>
-      <Text style={{ color: colors.foreground, fontSize: typography.size.lg, fontWeight: typography.weight.bold }}>{source.name}</Text>
-      <Text selectable style={{ color: colors.foreground, fontSize: typography.size.lg }}>{source.credit}</Text>
-      <Fact title={t('sources.site')} text={source.url} />
-      <Fact title={t('sources.origin')} text={source.origin} />
-      <Fact title={t('sources.licence')} text={`${source.licenceName} (${source.licence})\n${source.licenceUrl}`} />
-      <Fact title={t('sources.changes')} text={source.changes} />
+    <View style={{ gap: spacing.md }}>
+      <View testID={`source-${source.id}`} style={{ gap: spacing.xl, padding: spacing.xl, borderRadius: radius.xl, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}>
+        <Text style={{ color: colors.foreground, fontSize: typography.size.lg, fontWeight: typography.weight.bold }}>{source.name}</Text>
+        <Text selectable style={{ color: colors.foreground, fontSize: typography.size.lg }}>{text.credit}</Text>
+        <Fact title={t('sources.origin')} text={text.origin} />
+        <Fact title={t('sources.licence')} text={text.licence} />
+        <Fact title={t('sources.changes')} text={text.changes} />
+      </View>
+      <View testID={`source-links-${source.id}`}>
+        <Section>
+          {links.map((link, i) => (
+            <Row key={link.id} label={link.label} description={link.url} right={<Icon name="external-link" size={18} color={colors.foregroundMuted} />} onPress={() => open(link.url)} last={i === links.length - 1} testID={`source-link-${link.id}`} />
+          ))}
+        </Section>
+      </View>
     </View>
   )
 }

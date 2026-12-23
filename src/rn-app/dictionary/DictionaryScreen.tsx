@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react'
 import { Text, View } from 'react-native'
 import { EmptyState, FilterChips, KitScreenScroll, ScreenToolbar, SearchField, SegmentedTabs } from '@dominevo/viewer-kit'
-import type { Idiom, Language } from '../../shared/content-schema.js'
-import type { FalseFriend, SearchHit } from '../../shared/dictionary/schema.js'
+import type { Idiom, Language, Level } from '../../shared/content-schema.js'
+import type { FalseFriendEntry, SearchHit } from '../../shared/dictionary/schema.js'
 import { profileOf } from '../../shared/languages/index.js'
 import type { Progress } from '../../shared/progress.js'
 import { Button, Row } from '../kit.js'
-import { emptyReasonOf, normaliseQuery, searchPhone, studiedWords, type PhoneWord } from '../model/dictionary/search.js'
+import { normaliseQuery, searchPhone, studiedWords, type PhoneWord } from '../model/dictionary/search.js'
+import { allViewOf, friendTargetOf, hitDescriptionOf, idiomsViewOf } from '../model/dictionary/view.js'
 import { filterFriends, isHitInReview } from '../model/dictionary/word-state.js'
-import { filterIdioms, idiomRows } from '../model/review/idiom-list.js'
+import { filterIdioms, idiomLevels, idiomRows } from '../model/review/idiom-list.js'
 import { Notice } from '../path/Notice.js'
 import { plural } from '../plural.js'
 import { GenderBox } from '../review/GenderBox.js'
@@ -53,7 +54,7 @@ interface HitRowsProps {
   readonly onOpen: (id: string) => void
 }
 
-/** The rows of a list of words: the article of a noun in its gender box, the word, what it means (and why it was found, for a form), its level and review mark. */
+/** The rows of a list of words: the article of a noun in its gender box, the word, what it means and why it was found (`hitDescriptionOf`), its level and review mark. */
 function HitRows({ hits, typed, progress, onOpen }: HitRowsProps): React.JSX.Element {
   const t = useAppT()
   return (
@@ -61,8 +62,7 @@ function HitRows({ hits, typed, progress, onOpen }: HitRowsProps): React.JSX.Ele
       {hits.map((hit, i) => {
         const gender = hit.genders[0]
         const article = hit.pos === 'noun' && gender !== undefined ? profileOf(hit.lang).articleFor(hit.head, gender) : null
-        const description = hit.match === 'form' ? t('dict.hit.form', { typed, gloss: hit.gloss }) : hit.archaic === true ? t('dict.hit.archaic', { gloss: hit.gloss }) : hit.gloss
-        return <Row key={hit.id} label={hit.head} description={description} leading={article === null ? undefined : <GenderBox small article={article} gender={gender} language={hit.lang} />} right={<HitRight hit={hit} progress={progress} />} onPress={() => onOpen(hit.id)} last={i === hits.length - 1} testID={`dict-hit-${hit.id}`} />
+        return <Row key={hit.id} label={hit.head} description={hitDescriptionOf(hit, typed, t)} leading={article === null ? undefined : <GenderBox small article={article} gender={gender} language={hit.lang} />} right={<HitRight hit={hit} progress={progress} />} onPress={() => onOpen(hit.id)} last={i === hits.length - 1} testID={`dict-hit-${hit.id}`} />
       })}
     </>
   )
@@ -76,8 +76,9 @@ export interface DictionaryScreenProps {
 /**
  * The Dictionary: one field, the language typed in chosen by the learner, over the hub's dictionary (our
  * reviewed words first, then the installed one) and our idioms and false friends. What the hub could not
- * search is said: a dictionary not installed or unreadable, a form it does not know, no connection (then
- * the words of the phone answer).
+ * search is said: a dictionary not installed or unreadable, a form it does not know, no connection, a hub
+ * that does not answer or refuses the query (then the words of the phone answer), idioms that could not be
+ * read (`allViewOf`, `idiomsViewOf`). The way to the sources is at the foot of every list.
  */
 export function DictionaryScreen({ today, course }: DictionaryScreenProps): React.JSX.Element {
   const t = useAppT()
@@ -88,6 +89,7 @@ export function DictionaryScreen({ today, course }: DictionaryScreenProps): Reac
   const [lang, setLang] = useState<Language>(course.learned)
   const [filter, setFilter] = useState<Filter>('all')
   const [limit, setLimit] = useState(PAGE)
+  const [level, setLevel] = useState<Level | null>(null)
   const [opened, setOpened] = useState<Opened | null>(null)
   const query = normaliseQuery(text)
   const typing = lang === course.known ? course.known : course.learned
@@ -111,8 +113,8 @@ export function DictionaryScreen({ today, course }: DictionaryScreenProps): Reac
   if (opened?.kind === 'sources') return <SourcesScreen onBack={() => setOpened(null)} />
 
   const language = t(`lang.${typing}`)
-  const idiomList = (q: string): React.JSX.Element[] =>
-    filterIdioms(idioms, null, q).groups.map((group) => (
+  const idiomList = (q: string, of: Level | null): React.JSX.Element[] =>
+    filterIdioms(idioms, of, q).groups.map((group) => (
       <ListGroup key={group.title} title={filter === 'idioms' ? group.title : `${t('dict.group.idioms')} · ${group.title}`} count={String(group.rows.length)}>
         {group.rows.map((row, i) => (
           <Row key={row.id} label={row.idiom.term} description={row.idiom.meaning} last={i === group.rows.length - 1} right={<IdiomRight row={row} />} onPress={() => setOpened({ kind: 'idiom', idiom: row.idiom })} testID={`dict-idiom-${row.id}`} />
@@ -133,40 +135,46 @@ export function DictionaryScreen({ today, course }: DictionaryScreenProps): Reac
     )
   }
 
+  const viaPhone = filter === 'all' && query !== null && (!online || search.state.kind === 'failed')
+  const phoneHits = viaPhone ? searchPhone(words, typing, course.learned, query) : []
+  const found = filter === 'all' && query !== null ? idiomList(query, null) : []
+  const view = allViewOf({ query, typing, online, search: search.state, phoneHits: phoneHits.length, idioms: { state: decks.state, failed: decks.failed, found: found.length } })
+  const credited = filter === 'all' && view.kind === 'results' && view.credited
+
   const all = (): React.JSX.Element => {
-    if (query === null) return <EmptyState icon="search" title={t('dict.emptyTitle')} body={t(course.learned === 'de' ? 'dict.emptyBody.de' : 'dict.emptyBody', { a: t(`lang.${course.learned}`), b: t(`lang.${course.known}`) })} />
+    if (view.kind === 'prompt') return <EmptyState icon="search" title={t('dict.emptyTitle')} body={t(course.learned === 'de' ? 'dict.emptyBody.de' : 'dict.emptyBody', { a: t(`lang.${course.learned}`), b: t(`lang.${course.known}`) })} />
+    if (view.kind === 'searching') return <EmptyState icon="search" title={t('dict.searching')} />
     const state = search.state
-    const found = idiomList(query)
-    if (!online || state.kind === 'failed') {
-      const hits = searchPhone(words, typing, course.learned, query)
-      return (
-        <>
-          <Notice icon="wifi-off" text={t(online ? 'dict.failed' : 'dict.offline')} testID="dict-phone-only" />
-          {online ? <Button label={t('common.retry')} kind="secondary" onPress={search.retry} testID="dict-retry" /> : null}
-          {phoneList(hits, found.length > 0 ? <></> : <EmptyState icon="wifi-off" title={t('dict.phoneNoneTitle')} body={t('dict.phoneNoneBody')} />)}
-          {found}
-        </>
-      )
-    }
-    if (state.kind !== 'answered' || state.request.q !== query || state.request.lang !== typing) return <EmptyState icon="search" title={t('dict.searching')} />
-    const reason = emptyReasonOf(state.pack, state.inflected)
-    const credited = state.hits.some((hit) => hit.source === 'wikdict')
+    const empty = view.empty
     return (
       <>
-        {state.pack !== 'ready' && (state.hits.length > 0 || found.length > 0) ? <Notice icon="info" text={t(`dict.notice.pack-${state.pack}`, { language })} testID={`dict-pack-${state.pack}`} /> : null}
-        {state.hits.length === 0 ? (
-          found.length > 0 ? null : (
-            <EmptyState icon={reason === 'pack-damaged' ? 'triangle-alert' : 'search'} title={t(`dict.none.${reason}.title`)} body={t(`dict.none.${reason}.body`, { language })} />
-          )
+        {view.from === 'hub' ? null : <Notice icon="wifi-off" text={t(`dict.from.${view.from}`)} testID={`dict-phone-${view.from}`} />}
+        {view.retry ? <Button label={t('common.retry')} kind="secondary" onPress={search.retry} testID="dict-retry" /> : null}
+        {view.pack === null ? null : <Notice icon="info" text={t(`dict.notice.pack-${view.pack}`, { language })} testID={`dict-pack-${view.pack}`} />}
+        {view.idioms?.kind === 'failed' ? (
+          <View style={{ gap: spacing.md }}>
+            <Notice icon="wifi-off" text={t('dict.idioms.failed')} testID="dict-idioms-failed" />
+            <Button label={t('common.retry')} kind="secondary" onPress={decks.retry} testID="dict-idioms-retry" />
+          </View>
+        ) : null}
+        {view.idioms?.kind === 'partial' ? <Notice icon="wifi-off" text={t('dict.idioms.partial', { levels: view.idioms.levels.join(', ') })} testID="dict-idioms-partial" /> : null}
+        {empty === null ? null : empty === 'phone' ? (
+          <EmptyState icon="wifi-off" title={t('dict.phoneNoneTitle')} body={t('dict.phoneNoneBody')} />
         ) : (
-          <ListGroup title={t('dict.group.words')} testID="dict-words">
-            <HitRows hits={state.hits} typed={query} progress={progress} onOpen={openWord} />
-          </ListGroup>
+          <EmptyState icon={empty === 'pack-damaged' ? 'triangle-alert' : 'search'} title={t(`dict.none.${empty}.title`)} body={t(`dict.none.${empty}.body`, { language })} />
         )}
-        {state.more === 'failed' ? <Notice icon="wifi-off" text={t('dict.moreFailed')} testID="dict-more-failed" /> : null}
-        {state.nextOffset === null ? null : <Button label={t('dict.more')} kind="secondary" busy={state.more === 'loading'} onPress={search.more} testID="dict-more" />}
+        {!view.words ? null : state.kind !== 'answered' || view.from !== 'hub' ? (
+          phoneList(phoneHits, <></>)
+        ) : (
+          <>
+            <ListGroup title={t('dict.group.words')} testID="dict-words">
+              <HitRows hits={state.hits} typed={query ?? ''} progress={progress} onOpen={openWord} />
+            </ListGroup>
+            {state.more === 'failed' ? <Notice icon="wifi-off" text={t('dict.moreFailed')} testID="dict-more-failed" /> : null}
+            {state.nextOffset === null ? null : <Button label={t('dict.more')} kind="secondary" busy={state.more === 'loading'} onPress={search.more} testID="dict-more" />}
+          </>
+        )}
         {found}
-        {credited ? <CreditLine source="wikdict" onSources={() => setOpened({ kind: 'sources' })} /> : null}
       </>
     )
   }
@@ -179,21 +187,35 @@ export function DictionaryScreen({ today, course }: DictionaryScreenProps): Reac
   }
 
   const idiomsOnly = (): React.JSX.Element => {
-    if (decks.state === 'loading') return <EmptyState icon="quote" title={t('idioms.loadingTitle')} body={t('idioms.loadingBody')} />
-    if (decks.state === 'failed') return <EmptyState icon="wifi-off" tone="danger" title={t('idioms.failedTitle')} body={t('idioms.failedBody')} action={{ label: t('common.retry'), onPress: decks.retry }} />
-    if (decks.state === 'empty') return <EmptyState icon="quote" title={t('idioms.emptyTitle')} body={t('idioms.emptyBody')} />
-    const found = idiomList(query ?? '')
-    return found.length === 0 ? <EmptyState icon="search" title={t('idioms.noMatchTitle')} body={t('idioms.noMatchBody')} /> : <>{found}</>
+    const list = idiomList(query ?? '', level)
+    const shown = idiomsViewOf({ state: decks.state, failed: decks.failed, found: list.length }, idiomLevels(idioms))
+    if (shown.kind === 'loading') return <EmptyState icon="quote" title={t('idioms.loadingTitle')} body={t('idioms.loadingBody')} />
+    if (shown.kind === 'failed') return <EmptyState icon="wifi-off" tone="danger" title={t('idioms.failedTitle')} body={t('idioms.failedBody')} action={{ label: t('common.retry'), onPress: decks.retry }} />
+    if (shown.kind === 'empty') return <EmptyState icon="quote" title={t('idioms.emptyTitle')} body={t('idioms.emptyBody')} />
+    const levels = shown.levels
+    return (
+      <>
+        {shown.partial === null ? null : <Notice icon="wifi-off" text={t('idioms.partial', { levels: shown.partial.join(', ') })} testID="idioms-partial" />}
+        {levels.length === 0 ? null : (
+          <View style={{ flexGrow: 0 }}>
+            <FilterChips mode="single" options={[{ id: 'all', label: t('idioms.filter.all') }, ...levels.map((l) => ({ id: l, label: l }))]} selected={[level ?? 'all']} onChange={(next) => change(() => setLevel(levels.find((l) => l === next[0]) ?? null))} />
+          </View>
+        )}
+        {shown.none ? <EmptyState icon="search" title={t('idioms.noMatchTitle')} body={t('idioms.noMatchBody')} /> : list}
+      </>
+    )
   }
 
-  const friendRow = (entry: FalseFriend, last: boolean): React.JSX.Element => (
+  const friendRow = (entry: FalseFriendEntry, last: boolean): React.JSX.Element => (
     <Row
       key={entry.id}
       label={entry.word}
       description={t(entry.doubt === true ? 'dict.friends.rowDoubt' : 'dict.friends.row', { means: entry.means, looksLike: entry.looksLike })}
       last={last}
       onPress={() => {
-        // A false friend carries no word id: its word is looked up, in the learned language.
+        const target = friendTargetOf(entry)
+        if (target.kind === 'word') return openWord(target.id)
+        // No dictionary on this hub has a page for the word: it is looked up, in the learned language.
         change(() => {
           setLang(course.learned)
           setFilter('all')
@@ -235,6 +257,7 @@ export function DictionaryScreen({ today, course }: DictionaryScreenProps): Reac
           <FilterChips mode="single" options={FILTERS.map((id) => ({ id, label: t(`dict.filter.${id}`) }))} selected={[filter]} onChange={(next) => change(() => setFilter(FILTERS.find((f) => f === next[0]) ?? 'all'))} />
         </View>
         {body}
+        <CreditLine source={credited ? 'wikdict' : null} onSources={() => setOpened({ kind: 'sources' })} />
       </KitScreenScroll>
     </View>
   )

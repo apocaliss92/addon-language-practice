@@ -25,8 +25,10 @@ export type SearchState =
   /** The typing has not paused yet, or the hub has not answered yet. */
   | { readonly kind: 'waiting'; readonly request: SearchRequest }
   | { readonly kind: 'answered'; readonly request: SearchRequest; readonly hits: readonly SearchHit[]; readonly nextOffset: number | null; readonly pack: PackState; readonly inflected: boolean; readonly more: 'idle' | 'loading' | 'failed' }
-  /** The hub did not answer: the screen falls back on the words of the phone and says so. */
-  | { readonly kind: 'failed'; readonly request: SearchRequest }
+  /** The hub gave no answer to show: it did not answer (`unreachable`), or it refused the query (`refused`, its 400). The screen falls back on the words of the phone and says which. */
+  | { readonly kind: 'failed'; readonly request: SearchRequest; readonly why: SearchFailure }
+
+export type SearchFailure = 'unreachable' | 'refused'
 
 /** What the field holds as a query: trimmed, cut at what the hub accepts, null when nothing was typed. */
 export function normaliseQuery(text: string): string | null {
@@ -36,6 +38,8 @@ export function normaliseQuery(text: string): string | null {
 
 export interface SearchRunnerDeps<Timer> {
   readonly search: (request: SearchRequest, offset: number) => Promise<SearchReply>
+  /** Whether a failed search is the hub refusing the query (its 400), which asking again cannot change. */
+  readonly refused: (error: unknown) => boolean
   readonly delayMs: number
   readonly setTimer: (run: () => void, ms: number) => Timer
   readonly clearTimer: (timer: Timer) => void
@@ -81,8 +85,8 @@ export function createSearchRunner<Timer>(deps: SearchRunnerDeps<Timer>): Search
       (reply) => {
         if (mine === ticket) publish({ kind: 'answered', request, hits: reply.hits, nextOffset: reply.nextOffset, pack: reply.pack, inflected: reply.inflected, more: 'idle' })
       },
-      () => {
-        if (mine === ticket) publish({ kind: 'failed', request })
+      (error: unknown) => {
+        if (mine === ticket) publish({ kind: 'failed', request, why: deps.refused(error) ? 'refused' : 'unreachable' })
       },
     )
   }
@@ -112,7 +116,7 @@ export function createSearchRunner<Timer>(deps: SearchRunnerDeps<Timer>): Search
       )
     },
     retry: () => {
-      if (state.kind !== 'failed') return
+      if (state.kind !== 'failed' || state.why === 'refused') return
       const { request } = state
       cancel()
       publish({ kind: 'waiting', request })
@@ -169,7 +173,7 @@ export function phoneWords(lessons: readonly LessonWord[], progress: Progress | 
   return [...own, ...kept]
 }
 
-const RANK: Readonly<Record<Match, number>> = { exact: 0, accent: 1, form: 2, prefix: 3 }
+const RANK: Readonly<Record<Match, number>> = { exact: 0, accent: 1, form: 2, 'form-accent': 3, prefix: 4 }
 
 function matchOf(texts: readonly string[], typed: string, folded: string): Match | null {
   if (texts.some((text) => text.toLowerCase() === typed)) return 'exact'

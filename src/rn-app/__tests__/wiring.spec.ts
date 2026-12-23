@@ -69,49 +69,9 @@ describe('the voice screen says "no speech" once', () => {
   })
 })
 
-describe('the dictionary is wired as the operator decided', () => {
-  const card = source('../today/CardStep.tsx')
-  const sheet = source('../dictionary/WordSheet.tsx')
-  const page = source('../dictionary/WordPage.tsx')
-  const parts = source('../dictionary/WordParts.tsx')
-  const screen = source('../dictionary/DictionaryScreen.tsx')
-  const today = source('../today/use-today.ts')
-
-  it('warns of a false friend on a review card after the answer only', () => {
-    const turned = card.indexOf('{shown ? (\n            <View style={{ gap: spacing.lg }}>')
-    const front = card.indexOf("t('card.front'")
-    const warning = card.indexOf('<FalseFriendNotice')
-    expect(turned).toBeGreaterThan(-1)
-    expect(warning).toBeGreaterThan(turned)
-    expect(warning).toBeLessThan(front)
-    expect(card.match(/<FalseFriendNotice/g)).toHaveLength(1)
-  })
-
-  it('takes a word out of review on the full page only, after a confirmation', () => {
-    expect(page).toContain('<ReviewControl page={page} canRemove />')
-    expect(sheet).toContain('<ReviewControl page={page} canRemove={false} />')
-    expect(parts).toMatch(/canRemove && state\.removable \?/)
-    const asked = parts.indexOf('void confirm(')
-    const removed = parts.indexOf('removeDictionaryWord(p, page.id, now)')
-    expect(asked).toBeGreaterThan(-1)
-    expect(removed).toBeGreaterThan(asked)
-  })
-
-  it('offers to add a word only where the hub gave a card for it', () => {
-    expect(parts).toContain("if (state.kind === 'none') return null")
-  })
-
-  it('credits the source under every list and page that shows its data', () => {
-    expect(page).toContain('<CreditLine source={page.credit}')
-    expect(screen).toMatch(/credited \? <CreditLine source="wikdict"/)
-  })
-
-  it('asks the hub nothing while offline and searches the phone instead, saying so', () => {
-    expect(screen).toContain("t(online ? 'dict.failed' : 'dict.offline')")
-    expect(screen).toContain('searchPhone(words, typing, course.learned, query)')
-  })
-
-  it('gives the dictionary words in review their cards in the daily plan', () => {
-    expect(today).toContain('...dictionaryCards(progress, learned, wordLevel)')
-  })
-})
+// The dictionary's rules (the false-friend warning after the answer only, the removal on the full page only and
+// after a confirmation, the credit where the source's data is shown, the phone answering while offline, the
+// dictionary words in the daily plan) are tested as behaviour, on the functions the components draw from:
+// `model/dictionary/__tests__/view.spec.ts`, `word-state.spec.ts`, `search.spec.ts` and `review-cards.spec.ts`.
+// This suite runs in node with no renderer (no react-native, no DOM), so that a component draws what those
+// functions return is checked on the screenshots, not here.

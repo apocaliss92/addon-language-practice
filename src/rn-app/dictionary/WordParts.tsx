@@ -1,18 +1,18 @@
-import { Pressable, Text, View } from 'react-native'
-import { Icon, Section, useConfirm } from '@dominevo/viewer-kit'
+import { Text, View } from 'react-native'
+import { EmptyState, Icon, Section, useConfirm } from '@dominevo/viewer-kit'
 import type { Language } from '../../shared/content-schema.js'
 import { MAX_REVIEW_WORDS } from '../../shared/dictionary/review-words.js'
-import type { FalseFriend, Sense, WordPage } from '../../shared/dictionary/schema.js'
-import { DICTIONARY_SOURCES } from '../../shared/dictionary/sources.js'
+import type { FalseFriend, PackState, Sense, WordPage } from '../../shared/dictionary/schema.js'
 import { profileOf } from '../../shared/languages/index.js'
 import { removeDictionaryWord } from '../../shared/progress.js'
+import { creditOf, missingViewOf, removeConfirmOf, removeOffered, senseLinesOf, type SenseLine } from '../model/dictionary/view.js'
 import { Button, Row } from '../kit.js'
 import { addToReview, reviewStateOf, warningOf } from '../model/dictionary/word-state.js'
 import { usePractice } from '../practice.js'
 import { GenderBox } from '../review/GenderBox.js'
 import { StrengthMark } from '../review/StrengthMark.js'
 import { largeText, useTheme } from '../theme.js'
-import { useAppT } from '../use-t.js'
+import { useAppLanguage, useAppT } from '../use-t.js'
 import { ListenButton } from '../voice/ListenButton.js'
 
 const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1)
@@ -47,7 +47,7 @@ export function WordFacts({ page }: { readonly page: WordPage }): React.JSX.Elem
 export function FalseFriendNotice({ entry, testID = 'false-friend' }: { readonly entry: FalseFriend; readonly testID?: string }): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, radius, typography } = useTheme()
-  const warning = warningOf(entry)
+  const warning = warningOf(entry, useAppLanguage())
   return (
     <View testID={testID} accessibilityRole="alert" style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, borderWidth: 1, borderColor: colors.warning, backgroundColor: colors.warningFill }}>
       <Icon name="triangle-alert" size={20} color={colors.warningOn} />
@@ -60,30 +60,38 @@ export function FalseFriendNotice({ entry, testID = 'false-friend' }: { readonly
   )
 }
 
-/** One meaning: what it is about (or the language it is in), then the translations. */
-function SenseBlock({ sense, fallback }: { readonly sense: Sense; readonly fallback: string }): React.JSX.Element {
-  const t = useAppT()
+/** One meaning: what it is about (the source's definition, marked when it is not in the language of the screen, or the language of the translations), then the translations. */
+function SenseBlock({ line }: { readonly line: SenseLine }): React.JSX.Element {
   const { colors, spacing, typography } = useTheme()
   const large = largeText(typography)
-  const title = [sense.gloss ?? fallback, sense.archaic === true ? t('word.archaic') : ''].filter((part) => part !== '').join(' · ')
   return (
     <View style={{ gap: spacing.sm }}>
-      <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{title}</Text>
-      <Text style={{ color: colors.foreground, fontSize: large.xl }}>{sense.translations.join(', ')}</Text>
+      <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{line.label}</Text>
+      <Text style={{ color: colors.foreground, fontSize: large.xl }}>{line.translations}</Text>
     </View>
   )
 }
 
-/** The meanings of the word, in the other language of the pair, in one card. */
-export function Meanings({ senses, language, testID }: { readonly senses: readonly Sense[]; readonly language: Language; readonly testID?: string }): React.JSX.Element | null {
+export interface MeaningsProps {
+  readonly senses: readonly Sense[]
+  /** The language of the word, which the source's definitions are in. */
+  readonly of: Language
+  /** The language of the translations. */
+  readonly language: Language
+  readonly testID?: string
+}
+
+/** The meanings of the word, in the other language of the pair, in one card (`senseLinesOf`). */
+export function Meanings({ senses, of, language, testID }: MeaningsProps): React.JSX.Element | null {
   const t = useAppT()
+  const uiLang = useAppLanguage()
   const { colors, spacing, radius } = useTheme()
-  const shown = senses.filter((sense) => sense.translations.length > 0)
-  if (shown.length === 0) return null
+  const lines = senseLinesOf(senses, { glossLang: of, uiLang, fallback: capital(t(`lang.${language}`)) }, t)
+  if (lines.length === 0) return null
   return (
     <View testID={testID} style={{ gap: spacing.xl, padding: spacing.xl, borderRadius: radius.xl, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}>
-      {shown.map((sense, i) => (
-        <SenseBlock key={`${i}:${sense.translations[0] ?? ''}`} sense={sense} fallback={capital(t(`lang.${language}`))} />
+      {lines.map((line, i) => (
+        <SenseBlock key={`${i}:${line.translations}`} line={line} />
       ))}
     </View>
   )
@@ -112,7 +120,7 @@ export function ReviewControl({ page, canRemove }: { readonly page: WordPage; re
     )
   }
   const remove = (): void => {
-    void confirm({ title: t('word.removeTitle', { word: page.head }), message: t('word.removeBody'), confirmLabel: t('word.remove'), destructive: true }).then((yes) => {
+    void confirm(removeConfirmOf(t, page.head)).then((yes) => {
       if (yes) update((p, now) => removeDictionaryWord(p, page.id, now))
     })
   }
@@ -123,23 +131,33 @@ export function ReviewControl({ page, canRemove }: { readonly page: WordPage; re
           <Row label={t('word.inReview')} description={t('word.inReviewBody')} leading={<Icon name="check" size={20} color={colors.success} />} right={<StrengthMark strength={state.strength} />} last />
         </Section>
       </View>
-      {canRemove && state.removable ? <Button label={t('word.remove')} kind="secondary" onPress={remove} testID="word-remove" /> : null}
+      {removeOffered(state, canRemove) ? <Button label={t('word.remove')} kind="secondary" onPress={remove} testID="word-remove" /> : null}
     </View>
   )
 }
 
-/** The credit of the source whose data is on screen (the licence asks for it), with the way to the sources page. Null when everything shown is ours. */
-export function CreditLine({ source, onSources }: { readonly source: string | null; readonly onSources: () => void }): React.JSX.Element | null {
+/**
+ * The way to the sources page, and above it the credit of the source whose data is on screen (the licence
+ * asks for it; `creditOf`, in the language of the screen). The way is always there, also when everything
+ * shown is ours and when no dictionary is installed: only the credit depends on what is shown.
+ */
+export function CreditLine({ source, onSources }: { readonly source: string | null; readonly onSources: () => void }): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
-  const credit = DICTIONARY_SOURCES.find((s) => s.id === source)?.credit
-  if (credit === undefined) return null
+  const credit = creditOf(source, t)
   return (
-    <View testID="dictionary-credit" style={{ gap: spacing.sm }}>
-      <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{credit}</Text>
-      <Pressable accessibilityRole="button" onPress={onSources} testID="dictionary-sources" style={{ alignSelf: 'flex-start', paddingVertical: spacing.sm }}>
-        <Text style={{ color: colors.primary, fontSize: typography.size.md, fontWeight: typography.weight.medium }}>{t('word.credit.link')}</Text>
-      </Pressable>
+    <View style={{ gap: spacing.md }}>
+      {credit === null ? null : <Text testID="dictionary-credit" style={{ paddingHorizontal: spacing.md, color: colors.foregroundMuted, fontSize: typography.size.md }}>{credit}</Text>}
+      <Section>
+        <Row label={t('word.credit.link')} leading={<Icon name="scale" size={20} color={colors.foregroundMuted} />} onPress={onSources} last testID="dictionary-sources" />
+      </Section>
     </View>
   )
+}
+
+/** A word neither the hub nor the phone can show, on its page and in its sheet: why, and a way to ask again when the hub did not answer (`missingViewOf`). */
+export function MissingWord({ why, onRetry }: { readonly why: 'offline' | 'failed' | PackState; readonly onRetry: () => void }): React.JSX.Element {
+  const t = useAppT()
+  const view = missingViewOf(why)
+  return <EmptyState icon={view.icon} title={t('word.missing.title')} body={t(view.body)} {...(view.retry ? { action: { label: t('common.retry'), onPress: onRetry } } : {})} />
 }

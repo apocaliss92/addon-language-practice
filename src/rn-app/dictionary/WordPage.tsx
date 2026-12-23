@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { EmptyState, KitScreenScroll, ScreenToolbar } from '@dominevo/viewer-kit'
 import type { FalseFriend, WordPage as WordPageData } from '../../shared/dictionary/schema.js'
-import { Row } from '../kit.js'
+import { Button, Row } from '../kit.js'
 import { falseFriendOf, formLinesOf } from '../model/dictionary/word-state.js'
 import { Notice } from '../path/Notice.js'
 import { Pills } from '../path/Pills.js'
@@ -13,7 +13,7 @@ import { useAppT } from '../use-t.js'
 import { ListenButton } from '../voice/ListenButton.js'
 import { SourcesScreen } from './SourcesScreen.js'
 import { useDictionaryPair, useFalseFriends, useOnline, usePhoneWords, useWordPage, type DictionaryPair } from './use-dictionary.js'
-import { CreditLine, FalseFriendNotice, Meanings, ReviewControl, WordFacts, WordHead } from './WordParts.js'
+import { CreditLine, FalseFriendNotice, Meanings, MissingWord, ReviewControl, WordFacts, WordHead } from './WordParts.js'
 
 /** The false friend of a page: the hub's, or for a page drawn from the phone the one of the kept list. Only a word of the learned language has one. */
 export function friendOfPage(page: WordPageData, learned: string, entries: readonly FalseFriend[]): FalseFriend | null {
@@ -27,9 +27,11 @@ interface BodyProps {
   readonly course: DictionaryPair
   readonly onSources: () => void
   readonly onIdiom?: (id: string) => void
+  /** Asks the hub again: given when the page is the phone's because the hub did not answer. */
+  readonly onRetry?: () => void
 }
 
-function WordBody({ page, from, course, onSources, onIdiom }: BodyProps): React.JSX.Element {
+function WordBody({ page, from, course, onSources, onIdiom, onRetry }: BodyProps): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
   const friends = useFalseFriends()
@@ -40,14 +42,19 @@ function WordBody({ page, from, course, onSources, onIdiom }: BodyProps): React.
   const spoken = page.lang === course.learned
   return (
     <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
-      {from === 'hub' ? null : <Notice icon="wifi-off" text={t(`word.phone.${from}`)} testID="word-phone" />}
+      {from === 'hub' ? null : (
+        <View style={{ gap: spacing.md }}>
+          <Notice icon="wifi-off" text={t(`word.phone.${from}`)} testID="word-phone" />
+          {onRetry === undefined ? null : <Button label={t('common.retry')} kind="secondary" onPress={onRetry} testID="word-retry" />}
+        </View>
+      )}
       <View style={{ gap: spacing.md }}>
         <WordHead page={page} learned={course.learned} />
         <WordFacts page={page} />
         <Pills labels={pills} />
       </View>
       {friend === null ? null : <FalseFriendNotice entry={friend} />}
-      <Meanings senses={page.senses} language={other} testID="word-meanings" />
+      <Meanings senses={page.senses} of={page.lang} language={other} testID="word-meanings" />
       <ReviewControl page={page} canRemove />
       {forms.length === 0 ? null : (
         <ListGroup title={t('word.forms')} testID="word-forms">
@@ -73,7 +80,7 @@ function WordBody({ page, from, course, onSources, onIdiom }: BodyProps): React.
       {page.more.length === 0 ? null : (
         <View style={{ gap: spacing.md }}>
           <Text style={{ paddingHorizontal: spacing.md, color: colors.foregroundMuted, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>{t('word.more')}</Text>
-          <Meanings senses={page.more} language={other} testID="word-more" />
+          <Meanings senses={page.more} of={page.lang} language={other} testID="word-more" />
         </View>
       )}
       <CreditLine source={page.credit} onSources={onSources} />
@@ -108,9 +115,9 @@ export function WordPage({ id, onBack, onIdiom }: WordPageProps): React.JSX.Elem
       {course === null || load.kind === 'loading' ? (
         <EmptyState icon="book-a" title={t('word.loadingTitle')} />
       ) : load.kind === 'missing' ? (
-        <EmptyState icon={load.why === 'offline' || load.why === 'failed' ? 'wifi-off' : 'book-a'} title={t('word.missing.title')} body={t(`word.missing.${load.why}`)} {...(load.why === 'failed' ? { action: { label: t('common.retry'), onPress: retry } } : {})} />
+        <MissingWord why={load.why} onRetry={retry} />
       ) : (
-        <WordBody page={load.page} from={load.from} course={course} onSources={() => setSources(true)} {...(onIdiom === undefined ? {} : { onIdiom })} />
+        <WordBody page={load.page} from={load.from} course={course} onSources={() => setSources(true)} {...(onIdiom === undefined ? {} : { onIdiom })} {...(load.from === 'failed' ? { onRetry: retry } : {})} />
       )}
     </View>
   )

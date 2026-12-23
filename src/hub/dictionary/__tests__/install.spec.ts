@@ -1,4 +1,4 @@
-import { appendFileSync, copyFileSync, existsSync, mkdtempSync, readFileSync, truncateSync, writeFileSync } from 'node:fs'
+import { appendFileSync, copyFileSync, existsSync, mkdtempSync, readFileSync, truncateSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
@@ -163,18 +163,49 @@ describe('a pack that goes bad while the hub runs', () => {
     expect(dict.word({ pair: 'it-de', id: K.fahrt })).toEqual({ found: false, full: false, pack: 'damaged' })
   })
 
-  it('a pack overwritten in place is closed at the very next question: it never serves the other file under its name', async () => {
+  it('a pack changed on disk is closed by the look its next question starts: no question waits for the disk', async () => {
     const { dir } = installed()
     const { lines, log } = logs()
-    const packs = await openInstalledPacks(dir, log)
+    const packs = await openInstalledPacks(dir, log, { checkEveryMs: 0 })
     const dict = createDictionary({ content: sampleContent(), packs, falseFriends: () => null })
     expect(search(dict, 'machen').pack).toBe('ready')
-    copyFileSync(join(packDir(), 'it-de.sqlite'), join(dir, 'de-it.sqlite'))
-    // No time passes: the file is looked at before every question, not every so often.
+    await packs.idle()
+    // Only the date of the file changes: every statement still reads, so nothing but the look at the file can notice.
+    utimesSync(join(dir, 'de-it.sqlite'), new Date(), new Date(Date.now() + 60_000))
+    // The question that follows is answered without waiting for the disk; the look it started closes the pack.
+    expect(search(dict, 'machen').pack).toBe('ready')
+    await packs.idle()
     const reply = search(dict, 'cane')
     expect(reply).toMatchObject({ full: false, pack: 'damaged' })
     expect(reply.hits.filter((found) => found.source === 'wikdict')).toEqual([])
     expect(lines.filter((line) => line.startsWith('warn'))).toEqual([expect.stringMatching(/de-it\.sqlite .*changed on disk/)])
+  })
+
+  it('the file is looked at once per interval however many questions come, and never inside a question', async () => {
+    const { dir } = installed()
+    let looks = 0
+    const packs = await openInstalledPacks(dir, logs().log, { checkEveryMs: 60_000, onCheck: () => (looks += 1) })
+    const dict = createDictionary({ content: sampleContent(), packs, falseFriends: () => null })
+    for (const q of ['m', 'ma', 'mac', 'mach', 'mache', 'machen']) {
+      search(dict, q)
+      await packs.idle()
+    }
+    // One look per direction asked (de-it), not one per statement or per keystroke.
+    expect(looks).toBe(1)
+  })
+
+  it('a pack overwritten in place stops answering: by a statement that fails or by the look at the file, whichever comes first', async () => {
+    const { dir } = installed()
+    const { lines, log } = logs()
+    const packs = await openInstalledPacks(dir, log, { checkEveryMs: 0 })
+    const dict = createDictionary({ content: sampleContent(), packs, falseFriends: () => null })
+    expect(search(dict, 'machen').pack).toBe('ready')
+    await packs.idle()
+    copyFileSync(join(packDir(), 'it-de.sqlite'), join(dir, 'de-it.sqlite'))
+    search(dict, 'cane')
+    await packs.idle()
+    expect(search(dict, 'cane')).toMatchObject({ full: false, pack: 'damaged' })
+    expect(lines.filter((line) => line.startsWith('warn'))).toEqual([expect.stringMatching(/de-it\.sqlite .*(changed on disk|cannot be read)/)])
   })
 
   it('a truncated pack never makes a search throw', async () => {
@@ -193,7 +224,12 @@ describe('the false friends of it-de', () => {
     if (file === null) throw new Error('the list does not read')
     expect(FalseFriendsFileSchema.safeParse(file).success).toBe(true)
     expect(file.entries.filter((entry) => entry.doubt !== true).length).toBeGreaterThanOrEqual(40)
-    for (const entry of file.entries.filter((e) => e.doubt === true)) expect(entry.note, entry.id).toBeDefined()
+    for (const entry of file.entries.filter((e) => e.doubt === true)) {
+      // Each note is written in both languages of the app, and the Italian one is not the English one left as it was.
+      expect(entry.note?.it, entry.id).toBeTruthy()
+      expect(entry.note?.en, entry.id).toBeTruthy()
+      expect(entry.note?.it, entry.id).not.toBe(entry.note?.en)
+    }
     // Karte and carta share most of their meanings: told as a pair to watch, never as a plain false friend.
     expect(file.entries.find((entry) => entry.id === 'karte-carta')?.doubt).toBe(true)
   })

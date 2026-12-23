@@ -40,7 +40,8 @@ export type WordQuery = z.infer<typeof WordQuerySchema>
 export const DictPosSchema = z.enum(DICT_POS)
 export const SourceIdSchema = z.enum(['own', 'wikdict'])
 /** How a result was found: the word as typed (case aside), the word but for accents, one of its inflected forms, or a word that starts with what was typed. */
-export const MATCHES = ['exact', 'accent', 'form', 'prefix'] as const
+/** `form-accent`: what was typed is one of the word's forms only once accents are set aside (`fuhre` for `führe`), so it is not said to BE a form. */
+export const MATCHES = ['exact', 'accent', 'form', 'form-accent', 'prefix'] as const
 export const MatchSchema = z.enum(MATCHES)
 export type Match = z.infer<typeof MatchSchema>
 
@@ -110,9 +111,14 @@ export const FalseFriendSchema = z.strictObject({
   said: z.string().min(1),
   /** True when the two words overlap in some sense, so the warning is not the whole truth: to be checked by a native speaker before it is shown as certain. */
   doubt: z.boolean().optional(),
-  note: z.string().min(1).optional(),
+  /** Where the two words do overlap, in each language the app speaks: shown in the language of the screen. */
+  note: z.strictObject({ it: z.string().min(1), en: z.string().min(1) }).optional(),
 })
 export type FalseFriend = z.infer<typeof FalseFriendSchema>
+
+/** A false friend as the list gives it: with the id of the page of its word (one of our items, else the dictionary entry), null when the hub has no page for it. */
+export const FalseFriendEntrySchema = FalseFriendSchema.extend({ wordId: z.string().nullable() })
+export type FalseFriendEntry = z.infer<typeof FalseFriendEntrySchema>
 
 export const FalseFriendsFileSchema = z.strictObject({ schemaVersion: z.literal(1), pair: PairIdSchema, entries: z.array(FalseFriendSchema) })
 export type FalseFriendsFile = z.infer<typeof FalseFriendsFileSchema>
@@ -162,7 +168,7 @@ export const WordReplySchema = z.discriminatedUnion('found', [
 export type WordReply = z.infer<typeof WordReplySchema>
 
 /** `GET dictionary/false-friends?pair=it-de`: the whole list of the pair, small enough to keep on the phone, so a review card can warn after the answer without the hub. */
-export const FalseFriendsReplySchema = z.object({ entries: z.array(FalseFriendSchema) })
+export const FalseFriendsReplySchema = z.object({ entries: z.array(FalseFriendEntrySchema) })
 export type FalseFriendsReply = z.infer<typeof FalseFriendsReplySchema>
 
 /** `GET dictionary/sources`: what the "Fonti" page shows. `packs` are the dictionaries installed on this hub, with the date of the source files each was built from. */

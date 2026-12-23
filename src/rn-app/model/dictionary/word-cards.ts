@@ -26,6 +26,11 @@ export function dictionaryCards(progress: Progress, language: Language, level: L
   return new Map(Object.entries(liveWords(progress.words)).map(([id, word]): [string, CardView] => [wordCardOf(id), { item: itemOf(id, word, level), language }]))
 }
 
+/** The cards of the daily plan: the lessons', and the dictionary words in review once the progress and the learned language are known (no module holds those). */
+export function planCards(lessonCards: ReadonlyMap<string, CardView>, progress: Progress | null, learned: Language | null, level: Level): ReadonlyMap<string, CardView> {
+  return progress === null || learned === null ? lessonCards : new Map([...lessonCards, ...dictionaryCards(progress, learned, level)])
+}
+
 /** The dictionary words in review as rows of the learner's word list, under one heading (`unit`), with how well each is known. */
 export function dictionaryWordRows(progress: Progress, language: Language, level: Level, unit: string): readonly WordRow[] {
   return [...dictionaryCards(progress, language, level)].map(([cardId, card]): WordRow => ({ id: card.item.id, cardId, item: card.item, language, unit, strength: strengthOf(progress.cards[cardId]) }))

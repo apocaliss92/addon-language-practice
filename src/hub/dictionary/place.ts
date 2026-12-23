@@ -22,7 +22,7 @@ export const MATCH_OF: Readonly<Record<Place, Match>> = {
   'form-typed': 'form',
   'form-near': 'form',
   'head-accent': 'accent',
-  'form-accent': 'form',
+  'form-accent': 'form-accent',
   prefix: 'prefix',
   'prefix-guess': 'prefix',
 }

@@ -78,6 +78,14 @@ const MetaSchema = z.object({ format: z.literal(String(PACK_FORMAT)), head: Lang
 const FormSchema = z.object({ form_fold: z.string(), spelled: z.string().nullable() })
 
 const COLUMNS = 'e.id, e.key, e.head, e.fold, e.pos, e.genders, e.forms, e.senses, e.rank'
+/**
+ * A start of one or two letters matches thousands of headwords, and the answer is their best few by
+ * importance: a scan and a sort of all of them, which no index avoids. It is done once per start and page
+ * and kept (the pack never changes while open); a longer start is a narrow index range and is asked each time.
+ */
+const SHORT_PREFIX = 2
+const SHORT_PREFIX_KEPT = 256
+
 /** Above every character a key can hold: the end of a prefix range. */
 const LAST = '\u{10FFFF}'
 
@@ -106,6 +114,7 @@ export function openPack(path: string): PackHandle {
     const key = db.prepare(`SELECT ${COLUMNS} FROM entry e WHERE e.key = ?`)
     const formsOf = db.prepare('SELECT fold FROM form WHERE entry = ? ORDER BY fold')
     let run = 0
+    const short = new Map<string, readonly PackRow[]>()
     const rows = (raw: readonly unknown[]): PackRow[] => {
       run += 1
       return raw.map((row) => RowSchema.parse(row))
@@ -123,7 +132,18 @@ export function openPack(path: string): PackHandle {
           return { row, fold: form.form_fold, spellings: form.spelled === null ? [form.form_fold] : form.spelled.split(' ') }
         })
       },
-      byPrefix: (fold, limit, offset) => rows(prefix.all(fold, fold + LAST, fold, fold + LAST, fold, fold + LAST, limit, offset)),
+      byPrefix: (fold, limit, offset) => {
+        const ask = (): PackRow[] => rows(prefix.all(fold, fold + LAST, fold, fold + LAST, fold, fold + LAST, limit, offset))
+        if ([...fold].length > SHORT_PREFIX) return ask()
+        const name = `${fold}\n${limit}\n${offset}`
+        const kept = short.get(name)
+        if (kept !== undefined) return kept
+        const found = ask()
+        // The oldest goes first: a Map keeps the order its keys were added in.
+        if (short.size >= SHORT_PREFIX_KEPT) for (const first of short.keys()) { short.delete(first); break }
+        short.set(name, found)
+        return found
+      },
       byKey: (value) => rows(key.all(value))[0] ?? null,
       formFolds: (id) => {
         run += 1

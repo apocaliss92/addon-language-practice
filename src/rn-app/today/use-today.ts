@@ -1,5 +1,5 @@
 import { splitPair } from '../../shared/content/common.js'
-import { dictionaryCards } from '../model/dictionary/word-cards.js'
+import { planCards } from '../model/dictionary/word-cards.js'
 import { useMemo } from 'react'
 import type { Level } from '../../shared/content-schema.js'
 import { currentStreak, type Progress } from '../../shared/progress.js'
@@ -54,7 +54,7 @@ export function useToday(): TodayData | null {
   const wordLevel: Level = progress?.level ?? mine[0]?.level ?? 'A1'
   // The dictionary words in review have cards of their own, built from what the progress keeps: no module holds them.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const cards = useMemo(() => (progress === null || learned === null ? lessonCards : new Map([...lessonCards, ...dictionaryCards(progress, learned, wordLevel)])), [lessonCards, kept, learned, wordLevel])
+  const cards = useMemo(() => planCards(lessonCards, progress, learned, wordLevel), [lessonCards, kept, learned, wordLevel])
   if (progress === null || pair === null) return null
 
   const length = effectiveLength(progress.reviewMinutes, phone.length, day)

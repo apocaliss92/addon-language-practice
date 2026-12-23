@@ -49,7 +49,7 @@ describe('what the word page offers for the review', () => {
 
 describe('the false friend of a word', () => {
   const kalt: FalseFriend = { id: 'kalt', word: 'kalt', looksLike: 'caldo', means: 'freddo', said: 'warm, heiß' }
-  const doubtful: FalseFriend = { id: 'firma', word: 'Firma', looksLike: 'firma', means: 'ditta', said: 'Unterschrift', doubt: true, note: 'In banca «Firma» è anche la ragione sociale.' }
+  const doubtful: FalseFriend = { id: 'firma', word: 'Firma', looksLike: 'firma', means: 'ditta', said: 'Unterschrift', doubt: true, note: { it: 'In banca «Firma» è anche la ragione sociale.', en: 'At a bank «Firma» is also the company name.' } }
 
   it('is found by the word of the learned language, capitals and accents aside, and by nothing else', () => {
     expect(falseFriendOf([kalt, doubtful], 'Kalt')).toBe(kalt)
@@ -59,14 +59,19 @@ describe('the false friend of a word', () => {
   })
 
   it('a doubtful one carries its note, a certain one none', () => {
-    expect(warningOf(kalt)).toEqual({ word: 'kalt', looksLike: 'caldo', means: 'freddo', said: 'warm, heiß', note: null })
-    expect(warningOf(doubtful).note).toBe('In banca «Firma» è anche la ragione sociale.')
-    expect(warningOf({ ...doubtful, doubt: false }).note).toBeNull()
+    expect(warningOf(kalt, 'it')).toEqual({ word: 'kalt', looksLike: 'caldo', means: 'freddo', said: 'warm, heiß', note: null })
+    expect(warningOf({ ...doubtful, doubt: false }, 'it').note).toBeNull()
+  })
+
+  it('the note is read in the language of the screen, in English for a language it is not written in', () => {
+    expect(warningOf(doubtful, 'it').note).toBe('In banca «Firma» è anche la ragione sociale.')
+    expect(warningOf(doubtful, 'en').note).toBe('At a bank «Firma» is also the company name.')
+    expect(warningOf(doubtful, 'fr').note).toBe('At a bank «Firma» is also the company name.')
   })
 })
 
 describe('the false friends kept on the phone', () => {
-  const kalt: FalseFriend = { id: 'kalt', word: 'kalt', looksLike: 'caldo', means: 'freddo', said: 'warm, heiß' }
+  const kalt = { id: 'kalt', word: 'kalt', looksLike: 'caldo', means: 'freddo', said: 'warm, heiß', wordId: 'kalt' }
   it('are read back for the pair they were kept for, and for no other', () => {
     expect(storedFriendsOf(friendsText('it-de', [kalt]), 'it-de')).toEqual([kalt])
     expect(storedFriendsOf(friendsText('it-de', [kalt]), 'en-it')).toBeNull()
