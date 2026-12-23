@@ -1,4 +1,5 @@
-import { Row, Section } from '@dominevo/viewer-kit'
+import { Section } from '@dominevo/viewer-kit'
+import { Row } from '../kit.js'
 import type { GroupStats } from '../model/today/stats.js'
 import { plural } from '../plural.js'
 import { useAppT } from '../use-t.js'

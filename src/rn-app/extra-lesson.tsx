@@ -1,6 +1,7 @@
 import { useState, type ReactElement } from 'react'
 import { View } from 'react-native'
-import { Button, EmptyState, SelectRow, Section } from '@dominevo/viewer-kit'
+import { EmptyState, SelectRow, Section } from '@dominevo/viewer-kit'
+import { Button } from './kit.js'
 import { LANGUAGES, TOPICS, type Exercise, type Language, type Topic } from '../shared/content-schema.js'
 import { ExercisePlayer } from './player/ExercisePlayer.js'
 import { pairLabel } from './pair-label.js'

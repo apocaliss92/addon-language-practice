@@ -1,5 +1,5 @@
 import { Text, View } from 'react-native'
-import { Button } from '@dominevo/viewer-kit'
+import { Button } from '../kit.js'
 import { useTheme } from '../theme.js'
 import { Bar } from './Bar.js'
 

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Text, View } from 'react-native'
-import { EmptyState, FilterChips, KitScreenScroll, Row, ScreenToolbar, SearchField } from '@dominevo/viewer-kit'
+import { EmptyState, FilterChips, KitScreenScroll, ScreenToolbar, SearchField } from '@dominevo/viewer-kit'
+import { Row } from '../kit.js'
 import { LEVELS, type Idiom, type Level } from '../../shared/content-schema.js'
 import { filterIdioms, idiomLevels, idiomRows, type IdiomRow } from '../model/review/idiom-list.js'
 import { Notice } from '../path/Notice.js'

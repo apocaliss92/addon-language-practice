@@ -1,5 +1,5 @@
 import { useMemo, useRef } from 'react'
-import { useKitFiles } from '@dominevo/viewer-kit'
+import { useKitFiles } from './kit.js'
 import { fileStoreOf, type FileStore } from './model/file-store.js'
 
 /** The app's file store; null on a host without files. Stable for as long as that availability does not change. */

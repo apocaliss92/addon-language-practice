@@ -1,5 +1,5 @@
 import { View } from 'react-native'
-import { OptionRow } from '@dominevo/viewer-kit'
+import { OptionRow } from '../kit.js'
 import { useTheme } from '../theme.js'
 
 export interface PickBodyProps {

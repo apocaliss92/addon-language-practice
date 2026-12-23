@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
-import { Button, Icon, KitScreenScroll } from '@dominevo/viewer-kit'
+import { Icon, KitScreenScroll } from '@dominevo/viewer-kit'
+import { Button } from '../kit.js'
 import { RATING, type Rating } from '../../shared/fsrs.js'
 import { articleOf, profileOf } from '../../shared/languages/index.js'
 import { labelTerm, type CardView } from '../model/level-flow.js'

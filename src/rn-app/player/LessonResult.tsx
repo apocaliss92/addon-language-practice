@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native'
-import { Button, EmptyState, KitScreenScroll, Row, ScreenToolbar, Section } from '@dominevo/viewer-kit'
+import { EmptyState, KitScreenScroll, ScreenToolbar, Section } from '@dominevo/viewer-kit'
+import { Button, Row } from '../kit.js'
 import type { Gender, Lesson } from '../../shared/content-schema.js'
 import { percent } from '../model/format.js'
 import { reviewLine } from '../model/review-line.js'

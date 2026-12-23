@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Text, View } from 'react-native'
-import { Button, KitScreenScroll } from '@dominevo/viewer-kit'
+import { KitScreenScroll } from '@dominevo/viewer-kit'
+import { Button } from '../kit.js'
 import type { Exercise, Language } from '../../shared/content-schema.js'
 import { checkStep } from '../model/check-answer.js'
 import { choiceOrder, shuffledOrder } from '../model/choice-order.js'

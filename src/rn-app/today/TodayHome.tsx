@@ -1,5 +1,6 @@
 import { View } from 'react-native'
-import { Button, KitScreenScroll, Row, ScreenToolbar, Section, useKitNetwork } from '@dominevo/viewer-kit'
+import { KitScreenScroll, ScreenToolbar, Section } from '@dominevo/viewer-kit'
+import { Button, Row, useKitNetwork } from '../kit.js'
 import type { Idiom } from '../../shared/content-schema.js'
 import { ACTIVITIES } from '../../shared/progress.js'
 import { usableActivities } from '../model/today/activities.js'

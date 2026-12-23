@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { View } from 'react-native'
-import { EmptyState, KitScreenScroll, Row, SaveDiscardBar, ScreenToolbar, SelectRow, Section, ToggleRow, useKitLanguage, useKitTheme } from '@dominevo/viewer-kit'
+import { EmptyState, KitScreenScroll, ScreenToolbar, SelectRow, Section, ToggleRow, useKitLanguage, useKitTheme } from '@dominevo/viewer-kit'
+import { Row, SaveDiscardBar } from './kit.js'
 import { setReminder } from '../shared/progress.js'
 import { reminderTimes } from './model/stored.js'
 import { deviceTimeZone } from '../shared/time-zone.js'

@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native'
-import { Icon, ProgressRing } from '@dominevo/viewer-kit'
+import { Icon } from '@dominevo/viewer-kit'
+import { ProgressRing } from '../kit.js'
 import type { WeekCell } from '../model/today/week.js'
 import { plural } from '../plural.js'
 import { useTheme } from '../theme.js'

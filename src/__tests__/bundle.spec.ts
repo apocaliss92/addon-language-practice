@@ -24,7 +24,7 @@ interface Evaluated {
   readonly asked: readonly string[]
 }
 
-function evaluate(source: string): Evaluated {
+function evaluate(source: string, without: readonly string[] = []): Evaluated {
   const asked: string[] = []
   const react = {
     createElement: (type: unknown, props: Readonly<Record<string, unknown>> | null, ...children: unknown[]): Element => ({
@@ -50,7 +50,15 @@ function evaluate(source: string): Evaluated {
     advanceJob: (state: unknown) => state,
     JOB_QUEUED: { kind: 'queued' },
     logger: { warn: () => undefined },
+    Button: 'Button',
+    OptionRow: 'OptionRow',
+    ProgressRing: 'ProgressRing',
+    Row: 'Row',
+    SaveDiscardBar: 'SaveDiscardBar',
+    useKitFiles: () => null,
+    useKitNetwork: () => null,
   }
+  for (const name of without) delete (kit as Record<string, unknown>)[name]
   const hostModules: Readonly<Record<string, unknown>> = {
     react,
     'react-native': { View: 'View', Text: 'Text', ScrollView: 'ScrollView', Pressable: 'Pressable', TextInput: 'TextInput', StyleSheet: { create: (s: unknown) => s } },
@@ -88,6 +96,10 @@ describe('the built native app', () => {
     expect(exports.hostApi).toBe(PLUGIN_HOST_API)
     expect(Number(exports.hostApi)).toBeLessThanOrEqual(HOST_API)
     expect([...new Set(asked)].sort()).toEqual(['@dominevo/viewer-kit', 'react', 'react-native'])
+  })
+
+  it('refuses to load on a host that lacks a kit piece it needs, and names it', () => {
+    expect(() => evaluate(source, ['Button'])).toThrow(/"Button".*host API 22/)
   })
 
   it('has no top-level import, no import() and no jsx runtime: the phone evaluates a plain function body', () => {

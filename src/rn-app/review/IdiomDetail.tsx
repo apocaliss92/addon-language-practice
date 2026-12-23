@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { Button, KitScreenScroll, Row, ScreenToolbar, Section } from '@dominevo/viewer-kit'
+import { KitScreenScroll, ScreenToolbar, Section } from '@dominevo/viewer-kit'
+import { Button, Row } from '../kit.js'
 import type { Idiom } from '../../shared/content-schema.js'
 import { practiceFor, practiceTurns } from '../model/review/idiom-list.js'
 import { Notice } from '../path/Notice.js'

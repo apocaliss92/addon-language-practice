@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
-import { logger, useKitNetwork } from '@dominevo/viewer-kit'
+import { logger } from '@dominevo/viewer-kit'
+import { useKitNetwork } from './kit.js'
 import type { UnitFile } from '../shared/content-schema.js'
 import type { ContentCache } from './model/content-cache.js'
 import { INITIAL, queueStep, startable, wantsFile, type UnitStatus } from './model/download-queue.js'

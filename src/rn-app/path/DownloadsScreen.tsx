@@ -1,5 +1,6 @@
 import { Pressable, Text, View } from 'react-native'
-import { Button, EmptyState, Icon, KitScreenScroll, Row, ScreenToolbar, Section, useKitLanguage } from '@dominevo/viewer-kit'
+import { EmptyState, Icon, KitScreenScroll, ScreenToolbar, Section, useKitLanguage } from '@dominevo/viewer-kit'
+import { Button, Row } from '../kit.js'
 import { formatMegabytes, missingOf, type UnitRef } from '../model/downloads.js'
 import { plural } from '../plural.js'
 import { useTheme } from '../theme.js'

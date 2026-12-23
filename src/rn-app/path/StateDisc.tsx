@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native'
-import { Icon, ProgressRing } from '@dominevo/viewer-kit'
+import { Icon } from '@dominevo/viewer-kit'
+import { ProgressRing } from '../kit.js'
 import { useTheme } from '../theme.js'
 
 const DISC = 44

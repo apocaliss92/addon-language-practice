@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { View } from 'react-native'
-import { Button, EmptyState, KitScreenScroll, ScreenToolbar } from '@dominevo/viewer-kit'
+import { EmptyState, KitScreenScroll, ScreenToolbar } from '@dominevo/viewer-kit'
+import { Button } from '../kit.js'
 import { DEVICE_CAPABILITIES } from '../capabilities.js'
 import { estimateMinutes, mistakeTurns, mistakesOf, unitTitles } from '../model/review/errors.js'
 import type { Turn } from '../model/today/run.js'

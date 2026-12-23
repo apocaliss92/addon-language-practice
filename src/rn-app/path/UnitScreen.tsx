@@ -1,5 +1,6 @@
 import { View } from 'react-native'
-import { Button, KitScreenScroll, Row, ScreenToolbar, Section } from '@dominevo/viewer-kit'
+import { KitScreenScroll, ScreenToolbar, Section } from '@dominevo/viewer-kit'
+import { Button, Row } from '../kit.js'
 import type { Level } from '../../shared/content-schema.js'
 import type { LessonRow, ReadyUnitRow } from '../model/path.js'
 import { plural } from '../plural.js'

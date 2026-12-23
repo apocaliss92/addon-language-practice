@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { EmptyState, useHostBack, useKitNetwork } from '@dominevo/viewer-kit'
+import { EmptyState, useHostBack } from '@dominevo/viewer-kit'
+import { useKitNetwork } from './kit.js'
 import { LEVELS, type Language, type Lesson, type Level, type LevelContent, type PlacementTest } from '../shared/content-schema.js'
 import { lessonScoreOf, setLevel, startRepeat, type LessonRecord, type Progress } from '../shared/progress.js'
 import { placeLevel } from '../shared/placement.js'

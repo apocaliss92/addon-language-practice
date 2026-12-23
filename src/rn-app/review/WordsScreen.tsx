@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { View } from 'react-native'
-import { Button, EmptyState, FilterChips, KitScreenScroll, Row, ScreenToolbar, SearchField } from '@dominevo/viewer-kit'
+import { EmptyState, FilterChips, KitScreenScroll, ScreenToolbar, SearchField } from '@dominevo/viewer-kit'
+import { Button, Row } from '../kit.js'
 import { articleOf, profileOf } from '../../shared/languages/index.js'
 import { labelTerm } from '../model/level-flow.js'
 import { pageOf, type RowGroup } from '../model/review/paging.js'

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { Button, EmptyState, Icon, ScreenToolbar } from '@dominevo/viewer-kit'
+import { EmptyState, Icon, ScreenToolbar } from '@dominevo/viewer-kit'
+import { Button } from '../kit.js'
 import { useTheme } from '../theme.js'
 import { CourseGate } from '../CourseGate.js'
 import { LearnSection } from '../LearnSection.js'

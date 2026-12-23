@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Text, View } from 'react-native'
-import { EmptyState, FilterChips, Icon, KitScreenScroll, Row, ScreenToolbar, Section } from '@dominevo/viewer-kit'
+import { EmptyState, FilterChips, Icon, KitScreenScroll, ScreenToolbar, Section } from '@dominevo/viewer-kit'
+import { Row } from '../kit.js'
 import type { Level } from '../../shared/content-schema.js'
 import type { ContinueTarget, GapUnitRow, ReadyUnitRow, UnitRow } from '../model/path.js'
 import { plural } from '../plural.js'
