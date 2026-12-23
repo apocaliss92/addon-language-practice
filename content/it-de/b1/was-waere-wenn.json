@@ -4,6 +4,12 @@
   "level": "B1",
   "id": "was-waere-wenn",
   "title": "E se...?",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages, genders, plurals and other forms judged by the reader; the register of «alles auf eine Karte setzen» and «Luftschlösser bauen» compared with the cached DWDS pages, «alles auf eine Karte setzen» with the Duden entry «Karte», «magari» with Treccani; not checked by a native speaker",
+    "fixed": 29,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "wenn-ich-mehr-zeit-haette",
@@ -270,7 +276,7 @@
           "examples": [
             {
               "text": "Sie wagt einen neuen Anfang.",
-              "translation": "Osa un nuovo inizio."
+              "translation": "Ha il coraggio di ricominciare da capo."
             },
             {
               "text": "Er wagt es nicht, den Chef zu fragen.",
@@ -476,7 +482,9 @@
             "Würde ich viel Geld gewinnen, würde ich ein Haus kaufen.",
             "Würde ich viel Geld gewinnen, würde ich mir ein Haus kaufen.",
             "Würde ich viel Geld gewinnen, dann würde ich ein Haus kaufen.",
-            "Würde ich viel Geld gewinnen, dann würde ich mir ein Haus kaufen."
+            "Würde ich viel Geld gewinnen, dann würde ich mir ein Haus kaufen.",
+            "Wenn ich viel Geld gewänne, würde ich ein Haus kaufen.",
+            "Wenn ich viel Geld gewönne, würde ich ein Haus kaufen."
           ],
           "full": "Wenn ich viel Geld gewinnen würde, würde ich ein Haus kaufen.",
           "id": "wenn-ich-mehr-zeit-haette-t-gewinnen",
@@ -545,6 +553,18 @@
               "würde",
               "am",
               "Meer",
+              "wohnen",
+              "wenn",
+              "mein",
+              "Traum",
+              "Wirklichkeit",
+              "wäre"
+            ],
+            [
+              "Am",
+              "Meer",
+              "würde",
+              "ich",
               "wohnen",
               "wenn",
               "mein",
@@ -663,7 +683,7 @@
       "title": "Verrei volentieri",
       "canDo": "So capire e usare käme, ginge, wüsste, gäbe e müsste nelle ipotesi.",
       "topic": "personal",
-      "grammar": "Alcuni verbi molto frequenti hanno una forma propria di Konjunktiv II. Nasce dal Präteritum: si aggiunge «-e» e, dove si può, l'Umlaut. kam → käme, ging → ginge, gab → gäbe, wusste → wüsste, musste → müsste, durfte → dürfte, blieb → bliebe. Le desinenze sono quelle del Präteritum: ich käme, er käme, wir kämen, sie kämen. «Ich käme gern mit» (verrei volentieri), «Wenn ich das wüsste, ...» (se lo sapessi), «Es gäbe eine Alternative» (ci sarebbe un'alternativa), «Du müsstest dich entscheiden» (dovresti deciderti). «käme» e «ginge» si trovano soprattutto nello scritto; parlando si sente più spesso «würde» + infinito: «Ich würde gern mitkommen». Vanno bene tutte e due. Con «wäre», «hätte», «wüsste» e i modali, invece, la forma propria è quella normale anche nel parlato. Con tutti gli altri verbi usa tranquillamente «würde». Attento all'Umlaut: «musste» è dovevo, «müsste» è dovrei; «wusste» è sapevo, «wüsste» è saprei. «sollte» e «wollte» non lo prendono mai: la stessa forma vale per il passato e per l'ipotesi.",
+      "grammar": "Alcuni verbi molto frequenti hanno una forma propria di Konjunktiv II. Nasce dal Präteritum: si aggiunge «-e», se non c'è già, e, dove si può, l'Umlaut. kam → käme, ging → ginge, gab → gäbe, wusste → wüsste, musste → müsste, durfte → dürfte, blieb → bliebe. Come nel Präteritum, «ich» e «er» hanno la stessa forma: ich käme, du kämst, er käme, wir kämen, ihr kämt, sie kämen. «Ich käme gern mit» (verrei volentieri), «Wenn ich das wüsste, ...» (se lo sapessi), «Es gäbe eine Alternative» (ci sarebbe un'alternativa), «Du müsstest dich entscheiden» (dovresti deciderti). «käme» e «ginge» si trovano soprattutto nello scritto; parlando si sente più spesso «würde» + infinito: «Ich würde gern mitkommen». Vanno bene tutte e due. Con «wäre», «hätte», «wüsste» e i modali, invece, la forma propria è quella normale anche nel parlato. Con tutti gli altri verbi usa tranquillamente «würde». Attento all'Umlaut: «musste» è dovevo, «müsste» è dovrei; «wusste» è sapevo, «wüsste» è saprei. «sollte» e «wollte» non lo prendono mai: la stessa forma vale per il passato e per l'ipotesi.",
       "grammarTag": "konjunktiv-strong-forms",
       "intro": {
         "text": "«käme», «ginge», «gäbe», «wüsste», «müsste»: forme proprie del Konjunktiv II, dal Präteritum più l'Umlaut. Nel parlato va bene anche «würde» + infinito.",
@@ -699,7 +719,7 @@
           "examples": [
             {
               "text": "Du hast die Wahl: Kino oder Theater?",
-              "translation": "Hai la scelta: cinema o teatro?"
+              "translation": "A te la scelta: cinema o teatro?"
             },
             {
               "text": "Die nächste Wahl ist im Herbst.",
@@ -1168,7 +1188,9 @@
           "answers": [
             "Es gibt auf jeden Fall ein Risiko.",
             "Auf jeden Fall gibt es ein Risiko.",
-            "Ein Risiko gibt es auf jeden Fall."
+            "Ein Risiko gibt es auf jeden Fall.",
+            "In jedem Fall gibt es ein Risiko.",
+            "Es gibt in jedem Fall ein Risiko."
           ],
           "full": "Es gibt auf jeden Fall ein Risiko.",
           "id": "ich-kaeme-gern-mit-t-risiko",
@@ -1304,7 +1326,7 @@
       "title": "Al posto tuo",
       "canDo": "So dare un consiglio gentile a un amico che deve prendere una decisione.",
       "topic": "personal",
-      "grammar": "Un consiglio detto all'indicativo suona come un ordine; con il Konjunktiv II diventa gentile. Hai più modi. «An deiner Stelle würde ich warten» (al posto tuo aspetterei): si dice «Stelle», non «Platz», e subito dopo viene il verbo. «Wenn ich du wäre, würde ich warten» (se fossi in te): proprio «ich du», senza preposizione. «Du könntest mit ihr sprechen» (potresti parlarle) è una proposta, la più leggera. «Du solltest mit ihr sprechen» (dovresti) è un consiglio più deciso; «sollte» non prende l'Umlaut. «Es wäre besser, wenn du mit ihr sprechen würdest» (sarebbe meglio se le parlassi): dopo «wenn» il verbo va in fondo. Con «raten» la persona va al dativo e l'azione all'infinito con «zu»: «Ich rate dir, noch zu warten.» «raten» è forte: du rätst, er rät, riet, geraten. Per sconsigliare c'è «abraten», con «von» + dativo: «Ich rate dir von dieser Reise ab.» «Ich würde dir raten ...» è ancora più cauto. Un consiglio resta un'opinione: per le questioni serie si chiede a chi è del mestiere.",
+      "grammar": "Un consiglio detto all'indicativo può suonare come un ordine; con il Konjunktiv II diventa gentile. Hai più modi. «An deiner Stelle würde ich warten» (al posto tuo aspetterei): si dice «Stelle», non «Platz», e subito dopo viene il verbo. «Wenn ich du wäre, würde ich warten» (se fossi in te): proprio «ich du», senza preposizione. «Du könntest mit ihr sprechen» (potresti parlarle) è una proposta, la più leggera. «Du solltest mit ihr sprechen» (dovresti) è un consiglio più deciso; «sollte» non prende l'Umlaut. «Es wäre besser, wenn du mit ihr sprechen würdest» (sarebbe meglio se le parlassi): dopo «wenn» il verbo va in fondo. Con «raten» la persona va al dativo e l'azione all'infinito con «zu»: «Ich rate dir, noch zu warten.» «raten» è forte: du rätst, er rät, riet, geraten. Per sconsigliare c'è «abraten», con «von» + dativo: «Ich rate dir von dieser Reise ab.» «Ich würde dir raten ...» è ancora più cauto. Un consiglio resta un'opinione: per le questioni serie si chiede a chi è del mestiere.",
       "grammarTag": "konjunktiv-advice",
       "intro": {
         "text": "Consiglio gentile: «An deiner Stelle würde ich ...», «Wenn ich du wäre, ...», «Du könntest ...», «Du solltest ...», «Es wäre besser, wenn ...».",
@@ -1590,7 +1612,7 @@
           "examples": [
             {
               "text": "Er hat Schwierigkeiten mit der neuen Chefin.",
-              "translation": "Ha delle difficoltà con la nuova capa."
+              "translation": "Ha delle difficoltà con la nuova direttrice."
             },
             {
               "text": "Wir haben das Haus ohne Schwierigkeiten gefunden.",
@@ -1790,7 +1812,9 @@
             "Du solltest das gut überlegen.",
             "Du solltest es gut überlegen.",
             "Du solltest gut überlegen.",
-            "Du solltest gut nachdenken."
+            "Du solltest gut nachdenken.",
+            "Du solltest gut darüber nachdenken.",
+            "Du solltest darüber gut nachdenken."
           ],
           "full": "Du solltest es dir gut überlegen.",
           "id": "an-deiner-stelle-t-ueberlegen",
@@ -1812,7 +1836,10 @@
             "An deiner Stelle würde ich es nicht wagen.",
             "An deiner Stelle würde ich das nicht wagen.",
             "Ich würde es an deiner Stelle nicht wagen.",
-            "Ich würde das an deiner Stelle nicht wagen."
+            "Ich würde das an deiner Stelle nicht wagen.",
+            "An deiner Stelle würde ich mich das nicht trauen.",
+            "Wenn ich du wäre, würde ich mich nicht trauen.",
+            "Wenn ich du wäre, würde ich es nicht wagen."
           ],
           "full": "An deiner Stelle würde ich mich nicht trauen.",
           "id": "an-deiner-stelle-t-trauen",
@@ -1831,7 +1858,9 @@
             "Danke für den Tipp!",
             "Danke für den Rat!",
             "Danke für den Ratschlag!",
-            "Danke für die Empfehlung!"
+            "Danke für die Empfehlung!",
+            "Vielen Dank für den Tipp!",
+            "Danke für den Hinweis!"
           ],
           "full": "Danke für den Tipp!",
           "id": "an-deiner-stelle-t-tipp",
@@ -1948,6 +1977,15 @@
               "Krise",
               "sehe",
               "ich"
+            ],
+            [
+              "Ich",
+              "sehe",
+              "aus",
+              "dieser",
+              "Krise",
+              "keinen",
+              "Ausweg"
             ]
           ],
           "id": "an-deiner-stelle-r-ausweg",
@@ -1994,7 +2032,7 @@
       "title": "Magari potessi volare!",
       "canDo": "So esprimere un desiderio irrealizzabile o che non si è realizzato.",
       "topic": "personal",
-      "grammar": "Per un desiderio che non si può realizzare l'italiano dice «magari!» o «se solo ...». Il tedesco non ha una parola sola per «magari»: usa «wenn» + Konjunktiv II con una particella, «doch», «nur» o «bloß». «Wenn ich doch fliegen könnte!» (magari potessi volare!), «Wenn ich nur mehr Zeit hätte!» (se solo avessi più tempo!), «Wenn es bloß schon Sommer wäre!». La particella viene dopo il soggetto e i pronomi; il verbo resta in fondo, perché è una frase con «wenn» rimasta senza la principale. Le particelle si possono anche unire: «doch nur», «doch bloß». Senza «wenn» il verbo passa al primo posto: «Hätte ich doch mehr Zeit!», «Wäre ich nur schon zu Hause!». Un altro modo è «Ich wünschte, ...»: «Ich wünschte, ich hätte mehr Geduld» (vorrei avere più pazienza), dove anche la seconda metà è al Konjunktiv II. Come risposta, al nostro «Magari!» corrisponde più o meno «Schön wär's!» (sarebbe bello!). Per un desiderio che può avverarsi non serve il Konjunktiv II: basta «hoffentlich» o «ich hoffe»: «Hoffentlich kommt sie bald!»",
+      "grammar": "Per un desiderio che non si può realizzare l'italiano dice «magari!» o «se solo ...». Il tedesco non ha una parola sola per «magari»: usa «wenn» + Konjunktiv II con una particella, «doch», «nur» o «bloß». «Wenn ich doch fliegen könnte!» (magari potessi volare!), «Wenn ich nur mehr Zeit hätte!» (se solo avessi più tempo!), «Wenn es bloß schon Sommer wäre!». La particella viene di solito dopo il pronome soggetto e gli altri pronomi; il verbo resta in fondo, perché è una frase con «wenn» rimasta senza la principale. Le particelle si possono anche unire: «doch nur», «doch bloß». Senza «wenn» il verbo passa al primo posto: «Hätte ich doch mehr Zeit!», «Wäre ich nur schon zu Hause!». Un altro modo è «Ich wünschte, ...»: «Ich wünschte, ich hätte mehr Geduld» (vorrei avere più pazienza), dove anche la seconda metà è al Konjunktiv II. Come risposta, al nostro «Magari!» corrisponde più o meno «Schön wär's!» (sarebbe bello!). Per un desiderio che può avverarsi non serve il Konjunktiv II: basta «hoffentlich» o «ich hoffe»: «Hoffentlich kommt sie bald!»",
       "grammarTag": "konjunktiv-wishes",
       "intro": {
         "text": "Desiderio irreale: «Wenn ... doch / nur / bloß» + Konjunktiv II in fondo, oppure «Ich wünschte, ...». Senza «wenn» il verbo va al primo posto: «Hätte ich doch ...!»",
@@ -2093,8 +2131,8 @@
               "translation": "È un miracolo che non sia successo niente."
             },
             {
-              "text": "Mein Wunsch ist kein Wunder: Ich möchte nur Ruhe.",
-              "translation": "Il mio desiderio non è un miracolo: vorrei solo tranquillità."
+              "text": "Kein Wunder, dass du müde bist.",
+              "translation": "Non c'è da stupirsi che tu sia stanco."
             }
           ]
         },
@@ -2136,7 +2174,7 @@
           "examples": [
             {
               "text": "Ich beneide dich um deine Ruhe.",
-              "translation": "Ti invidio la tua calma."
+              "translation": "Ti invidio per la tua calma."
             },
             {
               "text": "Viele beneiden ihn um seinen Garten.",
@@ -2449,7 +2487,8 @@
             "Hätte ich bloß mehr Zeit!",
             "Hätte ich doch mehr Zeit!",
             "Hätte ich doch nur mehr Zeit!",
-            "Hätte ich doch bloß mehr Zeit!"
+            "Hätte ich doch bloß mehr Zeit!",
+            "Ich wünschte, ich hätte mehr Zeit!"
           ],
           "full": "Wenn ich nur mehr Zeit hätte!",
           "id": "wenn-ich-doch-fliegen-koennte-t-bloss",
@@ -2467,7 +2506,8 @@
             "Verlier die Hoffnung nicht!",
             "Verliere die Hoffnung nicht!",
             "Verlier nicht die Hoffnung!",
-            "Verliere nicht die Hoffnung!"
+            "Verliere nicht die Hoffnung!",
+            "Gib die Hoffnung nicht auf!"
           ],
           "full": "Verlier die Hoffnung nicht!",
           "id": "wenn-ich-doch-fliegen-koennte-t-hoffnung",
@@ -2484,7 +2524,9 @@
           "answers": [
             "Ich habe Sehnsucht nach dem Meer.",
             "Ich sehne mich nach dem Meer.",
-            "Ich vermisse das Meer."
+            "Ich vermisse das Meer.",
+            "Mir fehlt das Meer.",
+            "Das Meer fehlt mir."
           ],
           "full": "Ich habe Sehnsucht nach dem Meer.",
           "id": "wenn-ich-doch-fliegen-koennte-t-sehnsucht",
@@ -2601,7 +2643,7 @@
       "title": "Non l'avrei mai detto",
       "canDo": "So dire che cosa avrei fatto diversamente nel passato.",
       "topic": "personal",
-      "grammar": "Per dire che cosa sarebbe successo in un passato che non c'è stato, il tedesco ha una sola forma: «hätte» o «wäre» + participio. «Ich hätte angerufen» (avrei telefonato), «Ich wäre gekommen» (sarei venuto). L'ausiliare è quello del Perfekt: «hat gemacht» → «hätte gemacht», «ist geblieben» → «wäre geblieben». Nell'ipotesi la forma sta in tutte e due le metà, mentre l'italiano ne vuole due diverse: «Wenn ich das gewusst hätte, wäre ich gekommen» (se l'avessi saputo, sarei venuto). Dopo «wenn» l'ausiliare va in fondo, dopo il participio. Per «avrei fatto» non si usa «würde»: si dice semplicemente «hätte gemacht». Vale anche per i rimpianti: «Wenn ich doch nur früher angefangen hätte!», «Hätte ich bloß nichts gesagt!». Due frasi da imparare così come sono: «Das hättest du sagen sollen» (avresti dovuto dirlo) e «Das hättest du sagen können» (avresti potuto dirlo). E per la sorpresa: «Das hätte ich nicht gedacht!» Con «beinahe» e «fast» questa forma dice che una cosa stava per succedere, ma non è successa: «Beinahe hätte ich den Zug verpasst» (per poco non perdevo il treno).",
+      "grammar": "Per dire che cosa sarebbe successo in un passato che non c'è stato, il tedesco ha una sola forma: «hätte» o «wäre» + participio. «Ich hätte angerufen» (avrei telefonato), «Ich wäre gekommen» (sarei venuto). L'ausiliare è quello del Perfekt: «hat gemacht» → «hätte gemacht», «ist geblieben» → «wäre geblieben». Nell'ipotesi la forma sta in tutte e due le metà, mentre l'italiano ne vuole due diverse: «Wenn ich das gewusst hätte, wäre ich gekommen» (se l'avessi saputo, sarei venuto). Dopo «wenn» l'ausiliare va in fondo, dopo il participio. Per «avrei fatto» di solito non si usa «würde»: si dice semplicemente «hätte gemacht». Vale anche per i rimpianti: «Wenn ich doch nur früher angefangen hätte!», «Hätte ich bloß nichts gesagt!». Due frasi da imparare così come sono: «Das hättest du sagen sollen» (avresti dovuto dirlo) e «Das hättest du sagen können» (avresti potuto dirlo). E per la sorpresa: «Das hätte ich nicht gedacht!» Con «beinahe» e «fast» questa forma dice che una cosa stava per succedere, ma non è successa: «Beinahe hätte ich den Zug verpasst» (per poco non perdevo il treno).",
       "grammarTag": "konjunktiv-past",
       "intro": {
         "text": "Ipotesi nel passato: «hätte» / «wäre» + participio, in tutte e due le metà. «Wenn ich das gewusst hätte, wäre ich gekommen.»",
@@ -2734,7 +2776,7 @@
           "examples": [
             {
               "text": "Der Plan ist am Geld gescheitert.",
-              "translation": "Il piano è fallito per i soldi."
+              "translation": "Il piano è fallito per una questione di soldi."
             },
             {
               "text": "Ohne Hilfe wären wir gescheitert.",
@@ -3106,7 +3148,8 @@
             "Leider war alles umsonst.",
             "Es war leider alles umsonst.",
             "Alles war leider umsonst.",
-            "Leider ist alles umsonst gewesen."
+            "Leider ist alles umsonst gewesen.",
+            "Es ist leider alles umsonst gewesen."
           ],
           "full": "Leider war alles umsonst.",
           "id": "das-haette-ich-nicht-gedacht-t-umsonst",
@@ -3124,7 +3167,8 @@
           "answers": [
             "An deiner Stelle hätte ich nicht nachgegeben.",
             "Ich hätte an deiner Stelle nicht nachgegeben.",
-            "Ich an deiner Stelle hätte nicht nachgegeben."
+            "Ich an deiner Stelle hätte nicht nachgegeben.",
+            "Wenn ich du gewesen wäre, hätte ich nicht nachgegeben."
           ],
           "full": "An deiner Stelle hätte ich nicht nachgegeben.",
           "id": "das-haette-ich-nicht-gedacht-t-nachgeben",
@@ -3278,7 +3322,7 @@
           "items": [
             "ausprobieren",
             "mut",
-            "ungeduldig",
+            "vorsichtig",
             "risiko",
             "nutzen",
             "rat",
@@ -3289,8 +3333,8 @@
             "dankbar",
             "chance"
           ],
-          "explanation": "Nella lettera trovi l'ipotesi sul presente («was würdest du tun, wenn ...»), le forme proprie «wüsste», «ginge», «käme», un desiderio («Wenn ich doch nur ...!») e l'ipotesi sul passato: «hätte genutzt», «wäre gegangen».",
-          "passage": "Lieber Paul, was würdest du tun, wenn du ein Jahr frei hättest? Ich wüsste es sofort. Ich ginge zuerst zu Fuß über die Berge bis ans Meer. Im Sommer käme mein Bruder mit, und wir würden jeden Tag etwas Neues ausprobieren. Wenn ich doch nur mehr Mut hätte! Vor zehn Jahren war ich oft ungeduldig. Ich habe ein gutes Angebot im Ausland abgelehnt, weil ich kein Risiko wollte. Das war ein Fehler. Ich hätte die Chance genutzt und wäre für zwei Jahre weggegangen. Ich hätte auch auf den Rat meiner Schwester gehört. Aber ich bereue nicht alles. Ohne die Umwege hätte ich meine Frau nie getroffen. Die Vergangenheit kann ich nicht ändern, aber jeder Fehler war mir eine Lehre. Dafür bin ich dankbar. Dein Paul",
+          "explanation": "Nella lettera trovi l'ipotesi sul presente («was würdest du tun, wenn ...»), le forme proprie «wüsste», «ginge», «käme», un desiderio («Wenn ich doch nur ...!») e l'ipotesi sul passato: «hätte genutzt», «wäre weggegangen».",
+          "passage": "Lieber Markus, was würdest du tun, wenn du ein Jahr frei hättest? Ich wüsste es sofort. Ich ginge zuerst zu Fuß über die Berge bis ans Meer. Im Sommer käme mein Bruder mit, und wir würden jeden Tag etwas Neues ausprobieren. Wenn ich doch nur mehr Mut hätte! Vor zehn Jahren war ich zu vorsichtig. Ich habe ein gutes Angebot im Ausland abgelehnt, weil ich kein Risiko wollte. Das war ein Fehler. Mit mehr Mut hätte ich die Chance genutzt und wäre für zwei Jahre weggegangen. Ich hätte auch auf den Rat meiner Schwester gehört. Aber ich bereue nicht alles. Ohne die Umwege hätte ich meine Frau nie kennengelernt. Die Vergangenheit kann ich nicht ändern, aber jeder Fehler war mir eine Lehre. Dafür bin ich dankbar. Dein Paul",
           "questions": [
             {
               "prompt": "Che cosa farebbe Paul con un anno libero?",
@@ -3315,7 +3359,7 @@
               "options": [
                 "Perché all'estero ha guadagnato molto e ha trovato buoni amici.",
                 "Perché suo fratello lo ha aiutato.",
-                "Perché senza quei giri non avrebbe mai incontrato sua moglie."
+                "Perché senza quelle deviazioni non avrebbe mai conosciuto sua moglie."
               ],
               "answer": 2
             }
