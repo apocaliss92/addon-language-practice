@@ -3,9 +3,12 @@
  *
  * - Our item wins over the pack's entry of the same headword and part of speech: the hit and the page are
  *   ours (level, forms, examples), and what the pack says about the word is listed under it.
- * - A search answers in places (`PLACE` below): the word as typed, a form as typed, the word but for
- *   capitals, a form but for capitals, the word but for accents, a form that only looks like the query,
- *   then the words that start with it; within a place ours come first, then the pack's by importance.
+ * - A search answers in places (`place.ts`): the headword as typed, the headword but for capitals or `ß`,
+ *   a form as typed, a form but for capitals, the headword but for accents, a form but for accents, then
+ *   the words that start with what was typed and last those that start with it once an umlaut is spelled
+ *   out. The rule is the same for our words and the pack's, so our words stand in the same order with a
+ *   pack ready, absent or damaged; within a place ours come first, then the pack's by importance. The
+ *   pack's words that only start with the query always follow every word of ours.
  * - A word all of whose senses are no longer in use is shown and marked, and cannot be put in review; the
  *   card of any other word asks only the senses in use.
  * - A search runs at most three statements on the pack whatever it finds, and a word page a fixed handful.
@@ -17,7 +20,7 @@
  *   on every search.
  */
 import { splitPair, type Language } from '../../shared/content/common.js'
-import { foldWord, queryFolds, spelledOut } from '../../shared/dictionary/fold.js'
+import { foldWord } from '../../shared/dictionary/fold.js'
 import { isDictionaryId } from '../../shared/dictionary/ids.js'
 import { MAX_OFFSET, MAX_REVIEW_MEANING, MAX_REVIEW_TERM, type FalseFriend, type FalseFriendsFile, type Match, type PackState, type SearchHit, type SearchQuery, type SearchReply, type Sense, type WordPage, type WordQuery, type WordReply } from '../../shared/dictionary/schema.js'
 import { WIKDICT_SOURCE } from '../../shared/dictionary/sources.js'
@@ -25,6 +28,7 @@ import { facetsOf, profileOf } from '../../shared/languages/index.js'
 import type { ContentSource } from '../routes.js'
 import { loadOwn, type OwnIndex, type OwnWord } from './own.js'
 import { PackDamaged, type PackHandle, type PackRow } from './pack.js'
+import { MATCH_OF, PLACE, askedOf, keyOf, placeOf, type Place } from './place.js'
 
 export interface PackSet {
   /** The pack whose headwords are in `head`, translated into `target`; null when it is not installed. */
@@ -61,15 +65,6 @@ export interface Dictionary {
 /** The most rows one tier takes from the pack: a word has a handful of homographs, never this many. */
 const TIER_ROWS = 50
 const GLOSS_TRANSLATIONS = 3
-/**
- * Where a hit stands, the best first: the headword exactly as typed, capitals included; a form exactly as
- * typed (`fährt` and `fahrt` find `fahren` first; `reise` finds `reisen`, not the dative of `Reis`); the
- * headword but for capitals; a form but for capitals; the headword but for accents; a form that only looks
- * like the query; the words that start with it.
- */
-const PLACE = { 'head-typed': 0, 'form-typed': 1, head: 2, 'form-spelled': 3, accent: 4, form: 5, prefix: 6 } as const
-type Place = keyof typeof PLACE
-const MATCH_OF: Readonly<Record<Place, Match>> = { 'head-typed': 'exact', 'form-typed': 'form', head: 'exact', 'form-spelled': 'form', accent: 'accent', form: 'form', prefix: 'prefix' }
 /** The parts of speech that are in nearly every sentence: listing the idioms that contain one says nothing. */
 const FUNCTION_WORDS: ReadonlySet<string> = new Set(['article', 'pronoun', 'preposition', 'conjunction'])
 
@@ -84,12 +79,13 @@ const pair2 = (folds: readonly string[]): readonly [string, string] => {
   const first = folds[0] ?? ''
   return [first, folds[1] ?? first]
 }
+/** The places of the words that only start with the query: the last part of an answer. */
+const startsOnly = (place: Place): boolean => PLACE[place] >= PLACE.prefix
 const cut = (text: string, max: number): string => (text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`)
 const inUse = (senses: readonly Sense[]): readonly Sense[] => senses.filter((sense) => sense.archaic !== true)
 const allArchaic = (senses: readonly Sense[]): boolean => senses.length > 0 && inUse(senses).length === 0
 /** The first translations as one line, from the senses in use when there is one. */
 const glossOf = (senses: readonly Sense[]): string => [...new Set((allArchaic(senses) ? senses : inUse(senses)).flatMap((sense) => sense.translations))].slice(0, GLOSS_TRANSLATIONS).join(', ')
-const lowerOf = (text: string): string => text.normalize('NFC').trim().toLowerCase()
 
 const ownHit = (word: OwnWord, lang: Language, match: Match): SearchHit => ({ id: word.item.id, source: 'own', lang, head: word.item.term, pos: word.pos, genders: [...word.genders], gloss: word.item.meaning, level: word.item.level, match })
 const packHit = (row: PackRow, lang: Language, match: Match): SearchHit => ({ id: row.key, source: 'wikdict', lang, head: row.head, pos: row.pos, genders: [...row.genders], gloss: glossOf(row.senses), level: null, match, ...(allArchaic(row.senses) ? { archaic: true as const } : {}) })
@@ -127,16 +123,11 @@ export function createDictionary(deps: DictionaryDeps): Dictionary {
     const pack = deps.packs.get(query.lang, inLearned ? known : learned)
     const state = deps.packs.state(query.lang, inLearned ? known : learned)
     const own = ownOf(query.pair)
-    const typed = query.q.normalize('NFC').trim()
-    const lower = typed.toLowerCase()
-    const folds = queryFolds(query.q, query.lang)
-    const first = folds[0] ?? ''
-    const two = pair2(folds)
-    /** Under the second fold (an umlaut typed as two letters) a word counts only when it is the query spelled that way: `Poet` is not `Pot`. */
-    const meant = (fold: string, written: string): boolean => fold === first || spelledOut(written) === first
-    const headPlace = (head: string): Place => (head.normalize('NFC') === typed ? 'head-typed' : lowerOf(head) === lower ? 'head' : 'accent')
+    const asked = askedOf(query.q, query.lang)
+    const { first } = asked
+    const two = pair2(asked.folds)
 
-    // The fixed part: everything but the pack's prefix tier. It is the same on every page of a query.
+    // The fixed part: everything but the pack's words that only start with the query. It is the same on every page of a query.
     const fixed = new Map<string, Placed>()
     const put = (hit: SearchHit, place: Place, rank: number): void => {
       const seen = fixed.get(hit.id)
@@ -147,15 +138,15 @@ export function createDictionary(deps: DictionaryDeps): Dictionary {
       const mine = ours(row)
       put(mine === null ? packHit(row, query.lang, MATCH_OF[place]) : ownHit(mine, learned, MATCH_OF[place]), place, row.rank)
     }
-    for (const found of inLearned ? (own?.byTerm(lower, folds) ?? []) : (own?.byMeaning(lower, folds) ?? [])) {
-      const place: Place = found.match === 'exact' ? (inLearned ? headPlace(found.word.item.term) : 'head-typed') : found.match
-      put(ownHit(found.word, learned, found.match), place, 0)
-    }
+    for (const found of inLearned ? (own?.byTerm(query.q) ?? []) : (own?.byMeaning(query.q) ?? [])) put(ownHit(found.word, learned, MATCH_OF[found.place]), found.place, 0)
     if (pack !== null && first !== '') {
-      for (const row of pack.byFolds(two, TIER_ROWS)) if (meant(row.fold, row.head)) putRow(row, headPlace(row.head))
+      for (const row of pack.byFolds(two, TIER_ROWS)) {
+        const place = placeOf(asked, [keyOf(row.head)], [])
+        if (place !== null && !startsOnly(place)) putRow(row, place)
+      }
       for (const found of pack.byForms(two, TIER_ROWS)) {
-        if (!found.spellings.some((spelling) => meant(found.fold, spelling))) continue
-        putRow(found.row, found.spellings.includes(typed) ? 'form-typed' : found.spellings.some((spelling) => spelling.toLowerCase() === lower) ? 'form-spelled' : 'form')
+        const place = placeOf(asked, [], found.spellings.map(keyOf))
+        if (place !== null) putRow(found.row, place)
       }
     }
     // Within a place ours first, in the order they came (by level), then the pack's by importance.
@@ -167,9 +158,10 @@ export function createDictionary(deps: DictionaryDeps): Dictionary {
     const room = query.limit - page.length
     let more = query.offset + query.limit < ordered.length
     if (pack !== null && first !== '') {
-      // Only what starts with the query as typed: the umlaut guess would list `Pott` under `Poet`.
+      // What starts with the query as typed, then what starts with it once an umlaut is spelled out (`maedch`):
+      // never what starts with the guessed fold, which would list `Pott` under `Poet`.
       // One row more than the page takes says whether another page exists.
-      const rows = pack.byPrefix([first, first], room + 1, Math.max(0, query.offset - ordered.length))
+      const rows = pack.byPrefix(first, room + 1, Math.max(0, query.offset - ordered.length))
       more = more || rows.length > room
       for (const row of rows.slice(0, room)) {
         const mine = ours(row)

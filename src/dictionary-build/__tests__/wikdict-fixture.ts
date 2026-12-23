@@ -33,6 +33,19 @@ export const K = {
   reise: idOf('de', 'Reise', 'noun', 'deu/Reise__Substantiv__1'),
   reis: idOf('de', 'Reis', 'noun', 'deu/Reis__Substantiv__1'),
   reisen: idOf('de', 'reisen', 'verb', 'deu/reisen__Verb__1'),
+  haus: idOf('de', 'Haus', 'noun', 'deu/Haus__Substantiv__1'),
+  hausen: idOf('de', 'hausen', 'verb', 'deu/hausen__Verb__1'),
+  apfel: idOf('de', 'Apfel', 'noun', 'deu/Apfel__Substantiv__1'),
+  aepfeln: idOf('de', 'äpfeln', 'verb', 'deu/äpfeln__Verb__1'),
+  strasse: idOf('de', 'Straße', 'noun', 'deu/Straße__Substantiv__1'),
+  strass: idOf('de', 'Strass', 'noun', 'deu/Strass__Substantiv__1'),
+  maedchen: idOf('de', 'Mädchen', 'noun', 'deu/Mädchen__Substantiv__1'),
+  maedchenname: idOf('de', 'Mädchenname', 'noun', 'deu/Mädchenname__Substantiv__1'),
+  maestro: idOf('de', 'Maestro', 'noun', 'deu/Maestro__Substantiv__1'),
+  fuhre: idOf('de', 'Fuhre', 'noun', 'deu/Fuhre__Substantiv__1'),
+  fallen: idOf('de', 'fallen', 'verb', 'deu/fallen__Verb__1'),
+  faellen: idOf('de', 'fällen', 'verb', 'deu/fällen__Verb__1'),
+  fall: idOf('de', 'Fall', 'noun', 'deu/Fall__Substantiv__1'),
 } as const
 
 export type TranslationRow = readonly [lexentry: string | null, senseNum: string | null, sense: string | null, writtenRep: string, transList: string, score: number, importance: number]
@@ -210,4 +223,52 @@ export const GERMAN_FORMS: readonly FormRow[] = [
   ['deu/machen__Verb__1', 'gemacht', 'gemacht', { mood: 'Participle', tense: 'Perfect' }],
   ['deu/schön__Adjektiv__1', 'schöner', 'schöner'],
   ['deu/schön__Adjektiv__1', 'schönsten', 'schönsten'],
+]
+
+/**
+ * Rows for the order of a search: in each pair the word a learner means is the LESS important one in the
+ * source, so only the rule can put it first. `haus` is also a form of `hausen`, `Äpfel` folds like `Apfel`
+ * and is a form of `äpfeln` but for its capital, `Strasse` is a form of `Strass`; `Maestro` starts with
+ * `mae` as written, `Mädchen` only once its umlaut is spelled out.
+ */
+export const GERMAN_ORDER: readonly TranslationRow[] = [
+  ['deu/Haus__Substantiv__1', '01', 'Gebäude', 'Haus', 'casa', 200, 1.0],
+  ['deu/hausen__Verb__1', '01', 'unter schlechten Bedingungen wohnen', 'hausen', 'albergare', 100, 2.0],
+  ['deu/Apfel__Substantiv__1', '01', 'Frucht', 'Apfel', 'mela', 200, 1.0],
+  ['deu/äpfeln__Verb__1', '01', 'Kot absetzen (Pferd)', 'äpfeln', 'sterco', 50, 2.0],
+  ['deu/Straße__Substantiv__1', '01', 'Verkehrsweg', 'Straße', 'strada', 200, 1.0],
+  ['deu/Strass__Substantiv__1', '01', 'Glasschmuck', 'Strass', 'strass', 50, 2.0],
+  ['deu/Mädchen__Substantiv__1', '01', 'Kind weiblichen Geschlechts', 'Mädchen', 'ragazza', 200, 2.0],
+  ['deu/Mädchenname__Substantiv__1', '01', 'Vorname', 'Mädchenname', 'nome da ragazza', 50, 1.0],
+  ['deu/Maestro__Substantiv__1', '01', 'Meister', 'Maestro', 'maestro', 50, 0.5],
+  // More important than `fahren`, and `führe` is a form of `fahren`.
+  ['deu/Fuhre__Substantiv__1', '01', 'Wagenladung', 'Fuhre', 'carico', 50, 3.0],
+  // `Fällen` is the dative plural of the most important of the three.
+  ['deu/fallen__Verb__1', '01', 'sich abwärts bewegen', 'fallen', 'cadere', 100, 2.0],
+  ['deu/fällen__Verb__1', '01', 'einen Baum umhauen', 'fällen', 'abbattere', 100, 0.5],
+  ['deu/Fall__Substantiv__1', '01', 'Sturz', 'Fall', 'caduta', 100, 3.0],
+]
+
+export const ORDER_ENTRIES: readonly EntryRow[] = [
+  ['deu/Haus__Substantiv__1', 'Haus', 'noun'],
+  ['deu/hausen__Verb__1', 'hausen', 'verb'],
+  ['deu/Apfel__Substantiv__1', 'Apfel', 'noun'],
+  ['deu/äpfeln__Verb__1', 'äpfeln', 'verb'],
+  ['deu/Straße__Substantiv__1', 'Straße', 'noun'],
+  ['deu/Strass__Substantiv__1', 'Strass', 'noun'],
+  ['deu/Mädchen__Substantiv__1', 'Mädchen', 'noun'],
+  ['deu/Mädchenname__Substantiv__1', 'Mädchenname', 'noun'],
+  ['deu/Maestro__Substantiv__1', 'Maestro', 'noun'],
+  ['deu/Fuhre__Substantiv__1', 'Fuhre', 'noun'],
+  ['deu/fallen__Verb__1', 'fallen', 'verb'],
+  ['deu/fällen__Verb__1', 'fällen', 'verb'],
+  ['deu/Fall__Substantiv__1', 'Fall', 'noun'],
+]
+
+export const ORDER_FORMS: readonly FormRow[] = [
+  ['deu/hausen__Verb__1', 'haus!', 'haus', { mood: 'ImperativeMood' }],
+  ['deu/Apfel__Substantiv__1', 'die Äpfel', 'Äpfel', { rank: 2, number: 'Plural', case: 'Nominative' }],
+  ['deu/äpfeln__Verb__1', 'äpfel!', 'äpfel', { mood: 'ImperativeMood' }],
+  ['deu/Strass__Substantiv__1', 'dem Strasse', 'dem Strasse', { number: 'Singular', case: 'DativeCase' }],
+  ['deu/Fall__Substantiv__1', 'den Fällen', 'den Fällen', { number: 'Plural', case: 'DativeCase' }],
 ]

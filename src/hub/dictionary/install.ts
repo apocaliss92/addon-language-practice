@@ -86,7 +86,7 @@ function guarded(inner: PackHandle, path: string, now: () => number, onDamage: (
     inflected: inner.inflected,
     byFolds: (folds, limit) => ask(() => inner.byFolds(folds, limit)),
     byForms: (folds, limit) => ask(() => inner.byForms(folds, limit)),
-    byPrefix: (folds, limit, offset) => ask(() => inner.byPrefix(folds, limit, offset)),
+    byPrefix: (fold, limit, offset) => ask(() => inner.byPrefix(fold, limit, offset)),
     byKey: (key) => ask(() => inner.byKey(key)),
     formFolds: (id) => ask(() => inner.formFolds(id)),
     statementsRun: () => inner.statementsRun(),

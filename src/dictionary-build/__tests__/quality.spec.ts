@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { readWikdict, type PackEntry, type WikdictInput } from '../wikdict.js'
 import { ReviewedFileSchema, reviewedFor } from '../reviewed.js'
-import { bilingual, GERMAN_ENTRIES, GERMAN_FORMS, GERMAN_GENDERS, GERMAN_ITALIAN, GERMAN_ODD, ITALIAN_KNOWN, K, mono, ODD_ENTRIES, ODD_GENDERS, REVIEWED_FIXTURE } from './wikdict-fixture.js'
+import { bilingual, GERMAN_ENTRIES, GERMAN_FORMS, GERMAN_GENDERS, GERMAN_ITALIAN, GERMAN_ODD, GERMAN_ORDER, ITALIAN_KNOWN, K, mono, ODD_ENTRIES, ODD_GENDERS, ORDER_ENTRIES, ORDER_FORMS, REVIEWED_FIXTURE } from './wikdict-fixture.js'
 
 const german = (more: Partial<WikdictInput> = {}) =>
   readWikdict({
@@ -116,5 +116,31 @@ describe('how the forms under a key are written', () => {
     expect(fahren.formSpelled['fuhre']).toBe('führe')
     expect(fahren.formSpelled['fuhr']).toBeUndefined()
     expect(one(german().entries, K.hund).formSpelled).toEqual({ hunde: 'Hunde', hunden: 'Hunden', hundes: 'Hundes' })
+  })
+})
+
+describe('what a search needs written in the pack', () => {
+  const { entries } = readWikdict({ bilingual: bilingual(GERMAN_ORDER), mono: mono(ORDER_ENTRIES, [], ORDER_FORMS), head: 'de', target: 'it' })
+
+  it('a plural that folds like its noun is a form of it, with how it is written', () => {
+    const apfel = one(entries, K.apfel)
+    expect(apfel.formFolds).toEqual(['apfel'])
+    expect(apfel.formSpelled).toEqual({ apfel: 'Äpfel' })
+    expect(apfel.forms).toEqual({ plural: 'Äpfel' })
+  })
+
+  it('the headword itself, with or without its capital or its ß, is never a form of it', () => {
+    const rows = [['deu/Straße__Substantiv__1', '01', 'Verkehrsweg', 'Straße', 'strada', 200, 1.0]] as const
+    const forms = [['deu/Straße__Substantiv__1', 'die Straße', 'die Straße'], ['deu/Straße__Substantiv__1', 'die Strasse', 'die Strasse'], ['deu/Straße__Substantiv__1', 'die Straßen', 'die Straßen']] as const
+    const built = readWikdict({ bilingual: bilingual(rows), mono: mono([['deu/Straße__Substantiv__1', 'Straße', 'noun']], [], forms), head: 'de', target: 'it' })
+    expect(built.entries[0]?.formFolds).toEqual(['strassen'])
+  })
+
+  it('a headword with an umlaut carries its spelled-out form, in a language that spells umlauts out and nowhere else', () => {
+    expect(one(entries, K.maedchen).spelled).toBe('maedchen')
+    expect(one(entries, K.haus).spelled).toBeNull()
+    expect(one(entries, K.strasse).spelled).toBeNull()
+    const italian = readWikdict({ bilingual: bilingual([['ita/würstel__sost__1', null, 'salsiccia', 'würstel', 'Würstchen', 100, 1]]), mono: null, head: 'it', target: 'de' })
+    expect(italian.entries[0]?.spelled).toBeNull()
   })
 })

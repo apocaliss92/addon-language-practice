@@ -4,10 +4,11 @@ import { mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
+import { z } from 'zod'
 import { buildContent } from '../../../content-build/build.js'
 import { writePack } from '../../../dictionary-build/pack.js'
 import { readWikdict } from '../../../dictionary-build/wikdict.js'
-import { bilingual, GERMAN_ENTRIES, GERMAN_FORMS, GERMAN_GENDERS, GERMAN_ITALIAN, GERMAN_ODD, ITALIAN_KNOWN, mono, ODD_ENTRIES, ODD_FORMS, ODD_GENDERS, type TranslationRow } from '../../../dictionary-build/__tests__/wikdict-fixture.js'
+import { bilingual, GERMAN_ENTRIES, GERMAN_FORMS, GERMAN_GENDERS, GERMAN_ITALIAN, GERMAN_ODD, GERMAN_ORDER, ITALIAN_KNOWN, mono, ODD_ENTRIES, ODD_FORMS, ODD_GENDERS, ORDER_ENTRIES, ORDER_FORMS, type TranslationRow } from '../../../dictionary-build/__tests__/wikdict-fixture.js'
 import { sampleTree } from '../../../shared/content/__tests__/sample.js'
 import { MANIFEST_FILE, type PackManifest, type PackStamp } from '../../../shared/dictionary/manifest.js'
 import { PACK_FORMAT } from '../../../shared/dictionary/sources.js'
@@ -26,8 +27,8 @@ const ITALIAN_GERMAN: readonly TranslationRow[] = [
 export function packDir(): string {
   const dir = mkdtempSync(join(tmpdir(), 'dict-packs-'))
   const german = readWikdict({
-    bilingual: bilingual([...GERMAN_ITALIAN, ...GERMAN_ODD, ...EXTRA_GERMAN]),
-    mono: mono([...GERMAN_ENTRIES, ...ODD_ENTRIES, ['deu/kalt__Adjektiv__1', 'kalt', 'adjective']], [...GERMAN_GENDERS, ...ODD_GENDERS], [...GERMAN_FORMS, ...ODD_FORMS]),
+    bilingual: bilingual([...GERMAN_ITALIAN, ...GERMAN_ODD, ...GERMAN_ORDER, ...EXTRA_GERMAN]),
+    mono: mono([...GERMAN_ENTRIES, ...ODD_ENTRIES, ...ORDER_ENTRIES, ['deu/kalt__Adjektiv__1', 'kalt', 'adjective']], [...GERMAN_GENDERS, ...ODD_GENDERS], [...GERMAN_FORMS, ...ODD_FORMS, ...ORDER_FORMS]),
     targetMono: mono(ITALIAN_KNOWN, [], []),
     head: 'de',
     target: 'it',
@@ -43,6 +44,32 @@ export function sampleContent(): ContentSource {
   if (built.failed) throw new Error('the sample content does not build')
   const files = new Map(built.files.map((file) => [file.path, Buffer.from(file.content, 'utf8')]))
   return { read: (path) => files.get(path) ?? null }
+}
+
+const example = { text: 'Das ist ein Beispiel.', translation: 'Questo è un esempio.' }
+const ORDER_ITEMS: readonly unknown[] = [
+  { kind: 'word', pos: 'noun', id: 'fahrt', term: 'Fahrt', meaning: 'viaggio, tragitto', level: 'A1', gender: 'feminine', plural: 'Fahrten', examples: [example] },
+  { kind: 'word', pos: 'verb', id: 'fahren', term: 'fahren', meaning: 'andare con un mezzo', level: 'A1', separable: false, participle: 'gefahren', preterite: 'fuhr', present: { du: 'fährst', er: 'fährt' }, examples: [example] },
+  { kind: 'word', pos: 'noun', id: 'haus', term: 'Haus', meaning: 'casa', level: 'A1', gender: 'neuter', plural: 'Häuser', examples: [example] },
+  { kind: 'word', pos: 'noun', id: 'apfel', term: 'Apfel', meaning: 'mela', level: 'A1', gender: 'masculine', plural: 'Äpfel', examples: [example] },
+  { kind: 'word', pos: 'noun', id: 'strasse', term: 'Straße', meaning: 'strada', level: 'A1', gender: 'feminine', plural: 'Straßen', examples: [example] },
+  { kind: 'word', pos: 'noun', id: 'wurst', term: 'Wurst', meaning: 'würstel', level: 'A1', gender: 'feminine', plural: 'Würste', examples: [example] },
+  { kind: 'word', pos: 'noun', id: 'maedchen', term: 'Mädchen', meaning: 'ragazza', level: 'A1', gender: 'neuter', plural: 'Mädchen', examples: [example] },
+]
+
+/**
+ * The sample course with a few more of our own words in its unit, as the hub would serve them: the words
+ * the order of a search is judged on (`Fahrt` and `fahren`, `Haus`, `Apfel`, `Straße`, `Mädchen`), with
+ * the forms our content carries for them.
+ */
+export function orderContent(): ContentSource {
+  const base = sampleContent()
+  const unit = 'it-de/a1/tiere.json'
+  const UnitShape = z.looseObject({ lessons: z.array(z.looseObject({ items: z.array(z.unknown()) })) })
+  const parsed = UnitShape.parse(JSON.parse(base.read(unit)?.toString('utf8') ?? 'null'))
+  const patched = { ...parsed, lessons: parsed.lessons.map((lesson, index) => (index === 0 ? { ...lesson, items: [...lesson.items, ...ORDER_ITEMS] } : lesson)) }
+  const bytes = Buffer.from(JSON.stringify(patched), 'utf8')
+  return { read: (path) => (path === unit ? bytes : base.read(path)) }
 }
 
 /** The stamp of a pack file as it is on disk now. */

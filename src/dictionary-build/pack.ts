@@ -2,8 +2,9 @@
  * Writes one pack: a SQLite file the hub opens read-only and queries by index, so it never holds the
  * dictionary in memory.
  *
- *   entry(id, key, head, fold, pos, genders, forms, senses, rank)   one row per headword and part of speech
+ *   entry(id, key, head, fold, spelled, pos, genders, forms, senses, rank)   one row per headword and part of speech
  *   entry_fold(fold, rank DESC)                                     exact, accent-forgiving and prefix search
+ *   entry_spelled(spelled)                                          a headword by its start with the umlauts spelled out (`maedch`)
  *   form(fold, entry, spelled)                                      an inflected form to its headwords; `spelled` when the forms
  *                                                                   under the key are not all written like it (`fahrt fährt`)
  *   form_entry(entry)                                               the forms of one headword, for its page
@@ -32,7 +33,7 @@ const SCHEMA = `
   PRAGMA journal_mode = OFF;
   PRAGMA synchronous = OFF;
   CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID;
-  CREATE TABLE entry(id INTEGER PRIMARY KEY, key TEXT NOT NULL UNIQUE, head TEXT NOT NULL, fold TEXT NOT NULL, pos TEXT NOT NULL, genders TEXT NOT NULL, forms TEXT NOT NULL, senses TEXT NOT NULL, rank REAL NOT NULL);
+  CREATE TABLE entry(id INTEGER PRIMARY KEY, key TEXT NOT NULL UNIQUE, head TEXT NOT NULL, fold TEXT NOT NULL, spelled TEXT, pos TEXT NOT NULL, genders TEXT NOT NULL, forms TEXT NOT NULL, senses TEXT NOT NULL, rank REAL NOT NULL);
   CREATE TABLE form(fold TEXT NOT NULL, entry INTEGER NOT NULL, spelled TEXT, PRIMARY KEY(fold, entry)) WITHOUT ROWID;
 `
 
@@ -43,11 +44,11 @@ export function writePack(path: string, entries: readonly PackEntry[], info: Pac
   try {
     db.exec(SCHEMA)
     db.exec('BEGIN')
-    const entry = db.prepare('INSERT INTO entry(id, key, head, fold, pos, genders, forms, senses, rank) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    const entry = db.prepare('INSERT INTO entry(id, key, head, fold, spelled, pos, genders, forms, senses, rank) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
     const form = db.prepare('INSERT OR IGNORE INTO form(fold, entry, spelled) VALUES (?, ?, ?)')
     entries.forEach((item, index) => {
       const id = index + 1
-      entry.run(id, item.key, item.head, item.fold, item.pos, item.genders.join(','), JSON.stringify(item.forms), JSON.stringify(item.senses), item.rank)
+      entry.run(id, item.key, item.head, item.fold, item.spelled, item.pos, item.genders.join(','), JSON.stringify(item.forms), JSON.stringify(item.senses), item.rank)
       for (const fold of item.formFolds) {
         form.run(fold, id, item.formSpelled[fold] ?? null)
         forms += 1
@@ -69,6 +70,7 @@ export function writePack(path: string, entries: readonly PackEntry[], info: Pac
     for (const [key, value] of values) meta.run(key, value)
     db.exec('COMMIT')
     db.exec('CREATE INDEX entry_fold ON entry(fold, rank DESC)')
+    db.exec('CREATE INDEX entry_spelled ON entry(spelled) WHERE spelled IS NOT NULL')
     db.exec('CREATE INDEX form_entry ON form(entry)')
     db.exec('VACUUM')
   } finally {

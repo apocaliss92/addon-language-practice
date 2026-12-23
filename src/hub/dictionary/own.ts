@@ -7,34 +7,36 @@ import { CatalogSchema } from '../../shared/content/catalog.js'
 import { gendersOf, isNoun, isVerb, type Gender, type Idiom, type LessonItem } from '../../shared/content/item.js'
 import { IdiomDeckSchema } from '../../shared/content/lesson.js'
 import { readUnit } from '../../shared/content/read.js'
-import { foldWord, spelledOut } from '../../shared/dictionary/fold.js'
+import { foldWord, nearWord } from '../../shared/dictionary/fold.js'
 import type { DictPos } from '../../shared/dictionary/ids.js'
-import type { Forms, Match } from '../../shared/dictionary/schema.js'
+import type { Forms } from '../../shared/dictionary/schema.js'
 import { profileOf } from '../../shared/languages/index.js'
 import type { ContentSource } from '../routes.js'
+import { PLACE, askedOf, keyOf, placeOf, type Place, type WordKey } from './place.js'
 
 export interface OwnWord {
   readonly item: LessonItem
   readonly pos: DictPos
   readonly fold: string
-  readonly lower: string
+  /** The headword as the search rule reads it. */
+  readonly head: WordKey
   readonly genders: readonly Gender[]
   readonly forms: Forms
   readonly formFolds: readonly string[]
-  /** The forms as written, lower case, each with its fold. */
-  readonly formKeys: readonly OwnKey[]
+  /**
+   * The forms our content carries, as written: the plural and the genitive of a noun; of a verb the
+   * present forms that are written out (the irregular ones), the preterite and the participle; the
+   * comparative and superlative of an adjective. A regular form is not written in the content, so without
+   * a pack it is not found (`ihr fahrt`).
+   */
+  readonly formKeys: readonly WordKey[]
   /** The meaning, part by part (`gatto, micio` is two), without a leading article. */
-  readonly meanings: readonly OwnKey[]
-}
-
-export interface OwnKey {
-  readonly lower: string
-  readonly fold: string
+  readonly meanings: readonly WordKey[]
 }
 
 export interface OwnMatch {
   readonly word: OwnWord
-  readonly match: Match
+  readonly place: Place
 }
 
 export interface OwnIndex {
@@ -44,9 +46,9 @@ export interface OwnIndex {
   /** The item of a headword and part of speech, when we have it: what replaces the dictionary's entry. */
   same(fold: string, pos: DictPos, head: string): OwnWord | null
   /** By the word, in the learned language. */
-  byTerm(lower: string, folds: readonly string[]): readonly OwnMatch[]
+  byTerm(query: string): readonly OwnMatch[]
   /** By the meaning, in the known language. */
-  byMeaning(lower: string, folds: readonly string[]): readonly OwnMatch[]
+  byMeaning(query: string): readonly OwnMatch[]
   /** Our idioms with one of these words in them. */
   idiomsWith(folds: readonly string[]): readonly Idiom[]
   /** Parts of the content that could not be read: logged by the caller, never fatal. */
@@ -56,7 +58,6 @@ export interface OwnIndex {
 const MAX_PREFIX_OWN = 100
 const MAX_IDIOMS = 12
 const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
-const TIER: Readonly<Record<Match, number>> = { exact: 0, accent: 1, form: 2, prefix: 3 }
 
 const posOf = (item: LessonItem): DictPos => (item.kind === 'phrase' ? 'phrase' : item.pos)
 
@@ -89,11 +90,11 @@ function meaningParts(meaning: string, known: Language): OwnWord['meanings'] {
       return first !== undefined && rest.length > 0 && articles.has(first.toLowerCase()) ? rest.join(' ') : part
     })
     .filter((part) => part !== '')
-    .map((part) => ({ lower: part.normalize('NFC').toLowerCase(), fold: foldWord(part) }))
+    .map(keyOf)
 }
 
 const byLevelThenTerm = (a: OwnMatch, b: OwnMatch): number =>
-  TIER[a.match] - TIER[b.match] || LEVEL_ORDER.indexOf(a.word.item.level) - LEVEL_ORDER.indexOf(b.word.item.level) || (a.word.fold < b.word.fold ? -1 : a.word.fold > b.word.fold ? 1 : 0)
+  PLACE[a.place] - PLACE[b.place] || LEVEL_ORDER.indexOf(a.word.item.level) - LEVEL_ORDER.indexOf(b.word.item.level) || (a.word.fold < b.word.fold ? -1 : a.word.fold > b.word.fold ? 1 : 0)
 
 function parse(content: ContentSource, path: string): unknown {
   const bytes = content.read(path)
@@ -134,11 +135,11 @@ export function loadOwn(content: ContentSource, pair: string): OwnIndex | null {
           item,
           pos: posOf(item),
           fold,
-          lower: item.term.normalize('NFC').toLowerCase(),
+          head: keyOf(item.term),
           genders: isNoun(item) ? gendersOf(item) : [],
           forms,
           formFolds: [...new Set(all.map(foldWord))].filter((form) => form !== fold),
-          formKeys: all.map((form) => ({ lower: form.normalize('NFC').toLowerCase(), fold: foldWord(form) })).filter((form) => form.fold !== fold),
+          formKeys: all.map(keyOf).filter((form) => form.near !== nearWord(item.term)),
           meanings: meaningParts(item.meaning, known),
         })
       }
@@ -156,26 +157,15 @@ export function loadOwn(content: ContentSource, pair: string): OwnIndex | null {
   const idiomsByToken = new Map<string, Idiom[]>()
   for (const idiom of idioms) for (const token of new Set(tokens(idiom.term))) idiomsByToken.set(token, [...(idiomsByToken.get(token) ?? []), idiom])
 
-  const collect = (lower: string, folds: readonly string[], keysOf: (word: OwnWord) => readonly OwnKey[], withForms: boolean): OwnMatch[] => {
-    const first = folds[0] ?? ''
-    // Under the second fold (an umlaut typed as two letters) a word counts only when it is the query spelled that way.
-    const meant = (key: OwnKey): boolean => key.fold === first || (folds.includes(key.fold) && spelledOut(key.lower) === first)
+  const collect = (query: string, language: Language, headsOf: (word: OwnWord) => readonly WordKey[], withForms: boolean): OwnMatch[] => {
+    const asked = askedOf(query, language)
     const found: OwnMatch[] = []
     let prefixes = 0
     for (const word of words) {
-      const keys = keysOf(word)
-      const match: Match | null = keys.some((key) => key.lower === lower)
-        ? 'exact'
-        : keys.some(meant)
-          ? 'accent'
-          : withForms && word.formKeys.some(meant)
-            ? 'form'
-            : first !== '' && keys.some((key) => key.fold.startsWith(first))
-              ? 'prefix'
-              : null
-      if (match === null) continue
-      if (match === 'prefix') prefixes += 1
-      found.push({ word, match })
+      const place = placeOf(asked, headsOf(word), withForms ? word.formKeys : [])
+      if (place === null) continue
+      if (PLACE[place] >= PLACE.prefix) prefixes += 1
+      found.push({ word, place })
     }
     const sorted = found.toSorted(byLevelThenTerm)
     return prefixes <= MAX_PREFIX_OWN ? sorted : sorted.slice(0, sorted.length - (prefixes - MAX_PREFIX_OWN))
@@ -186,8 +176,8 @@ export function loadOwn(content: ContentSource, pair: string): OwnIndex | null {
     known,
     byId,
     same: (fold, pos, head) => bySame.get(sameKey(fold, pos, head)) ?? null,
-    byTerm: (lower, folds) => collect(lower, folds, (word) => [word], true),
-    byMeaning: (lower, folds) => collect(lower, folds, (word) => word.meanings, false),
+    byTerm: (query) => collect(query, learned, (word) => [word.head], true),
+    byMeaning: (query) => collect(query, known, (word) => word.meanings, false),
     idiomsWith: (folds) => [...new Set(folds.flatMap((fold) => idiomsByToken.get(fold) ?? []))].slice(0, MAX_IDIOMS),
     unreadable,
   }

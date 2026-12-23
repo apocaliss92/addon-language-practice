@@ -57,4 +57,4 @@ export function packLicenceText(pack: string, sourceDate: string): string {
 }
 
 /** The version of the pack format: the tables and columns of `src/dictionary-build/pack.ts`. */
-export const PACK_FORMAT = 2
+export const PACK_FORMAT = 3

@@ -20,6 +20,16 @@ export function foldWord(word: string): string {
 const SPELLS_UMLAUTS: ReadonlySet<string> = new Set(['de'])
 const UMLAUTS: Readonly<Record<string, string>> = { ä: 'ae', ö: 'oe', ü: 'ue' }
 
+export const spellsUmlauts = (language: string): boolean => SPELLS_UMLAUTS.has(language)
+
+/**
+ * A word but for its capitals and for `ß` written `ss`: what a person types on a keyboard without a shift
+ * key or without the letter (`haus` for `Haus`, `strasse` for `Straße`). Accents and umlauts stay.
+ */
+export function nearWord(word: string): string {
+  return word.normalize('NFC').toLowerCase().replace(/ß/g, 'ss').replace(/\s+/g, ' ').trim()
+}
+
 /** A word the way it is typed without umlauts, folded: `schön` as `schoen`, `Mädchen` as `maedchen`. */
 export function spelledOut(word: string): string {
   return foldWord(word.normalize('NFC').toLowerCase().replace(/[äöü]/g, (c) => UMLAUTS[c] ?? c))
@@ -29,8 +39,8 @@ export function spelledOut(word: string): string {
  * The folds a typed query is looked up under, in order: the query itself, then, in a language that spells
  * umlauts out and when the query has such a spelling (`schoen`, `Maedchen`), the same with the vowel alone,
  * which is how `schön` and `Mädchen` are folded. The second fold is a guess: a word found under it counts
- * only when `spelledOut` of the word is the first fold (`Poet` is not `Pot`), and it is never used for the
- * words that merely start with the query.
+ * only when `spelledOut` of the word is the first fold (`Poet` is not `Pot`). The words that merely start
+ * with the query are found the same way: by what they start with once spelled out (`place.ts`).
  */
 export function queryFolds(query: string, language: string): readonly string[] {
   const fold = foldWord(query)

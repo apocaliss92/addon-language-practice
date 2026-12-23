@@ -42,6 +42,11 @@ describe('writing a pack', () => {
     expect(plan("SELECT * FROM entry WHERE fold >= 'a' AND fold < 'b' ORDER BY rank DESC")).toMatch(/USING INDEX entry_fold/)
     expect(plan("SELECT e.* FROM form f JOIN entry e ON e.id = f.entry WHERE f.fold IN ('a', 'b')")).toMatch(/SEARCH f USING PRIMARY KEY/)
     expect(plan('SELECT fold FROM form WHERE entry = 1 ORDER BY fold')).toMatch(/USING (COVERING )?INDEX form_entry/)
+    // The words that start with a query, as written or once an umlaut is spelled out: two index ranges, never the table.
+    const starts = plan("SELECT * FROM entry e WHERE (e.fold > 'a' AND e.fold < 'b') OR (e.spelled > 'a' AND e.spelled < 'b') ORDER BY (e.fold > 'a' AND e.fold < 'b') DESC, e.rank DESC")
+    expect(starts).toMatch(/INDEX entry_fold/)
+    expect(starts).toMatch(/INDEX entry_spelled/)
+    expect(starts).not.toMatch(/SCAN e\b/)
     db.close()
   })
 })

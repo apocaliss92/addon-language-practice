@@ -47,8 +47,11 @@ export interface PackHandle {
   byFolds(folds: readonly [string, string], limit: number): readonly PackRow[]
   /** The headwords one of the two keys is an inflected form of. */
   byForms(folds: readonly [string, string], limit: number): readonly PackFormHit[]
-  /** The headwords that start with one of the two keys and are not the key itself, the most important first. */
-  byPrefix(folds: readonly [string, string], limit: number, offset: number): readonly PackRow[]
+  /**
+   * The headwords that start with the key and are not the key itself, the most important first; after
+   * them those that start with it only once their umlauts are spelled out (`maedch` for `Mädchen`).
+   */
+  byPrefix(fold: string, limit: number, offset: number): readonly PackRow[]
   byKey(key: string): PackRow | null
   /** The inflected forms of an entry, folded. */
   formFolds(id: number): readonly string[]
@@ -93,13 +96,12 @@ export function openPack(path: string): PackHandle {
   }
   try {
     db.exec(`PRAGMA cache_size = -${PACK_CACHE_KIB}`)
-    db.exec('PRAGMA query_only = ON')
     const meta = MetaSchema.safeParse(Object.fromEntries(db.prepare('SELECT key, value FROM meta').all().map((row) => [String(row['key']), row['value']])))
     if (!meta.success) throw new PackUnreadable(`${path} is not a dictionary pack of format ${PACK_FORMAT}`)
     const folds = db.prepare(`SELECT ${COLUMNS} FROM entry e WHERE e.fold IN (?, ?) ORDER BY e.rank DESC, e.key LIMIT ?`)
     const forms = db.prepare(`SELECT ${COLUMNS}, f.fold AS form_fold, f.spelled FROM form f JOIN entry e ON e.id = f.entry WHERE f.fold IN (?, ?) ORDER BY e.rank DESC, e.key, f.fold LIMIT ?`)
     const prefix = db.prepare(
-      `SELECT ${COLUMNS} FROM entry e WHERE ((e.fold >= ? AND e.fold < ?) OR (e.fold >= ? AND e.fold < ?)) AND e.fold NOT IN (?, ?) ORDER BY e.rank DESC, e.fold, e.key LIMIT ? OFFSET ?`,
+      `SELECT ${COLUMNS} FROM entry e WHERE (e.fold > ? AND e.fold < ?) OR (e.spelled > ? AND e.spelled < ?) ORDER BY (e.fold > ? AND e.fold < ?) DESC, e.rank DESC, e.fold, e.key LIMIT ? OFFSET ?`,
     )
     const key = db.prepare(`SELECT ${COLUMNS} FROM entry e WHERE e.key = ?`)
     const formsOf = db.prepare('SELECT fold FROM form WHERE entry = ? ORDER BY fold')
@@ -121,7 +123,7 @@ export function openPack(path: string): PackHandle {
           return { row, fold: form.form_fold, spellings: form.spelled === null ? [form.form_fold] : form.spelled.split(' ') }
         })
       },
-      byPrefix: ([a, b], limit, offset) => rows(prefix.all(a, a + LAST, b, b + LAST, a, b, limit, offset)),
+      byPrefix: (fold, limit, offset) => rows(prefix.all(fold, fold + LAST, fold, fold + LAST, fold, fold + LAST, limit, offset)),
       byKey: (value) => rows(key.all(value))[0] ?? null,
       formFolds: (id) => {
         run += 1

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { foldWord, queryFolds, spelledOut } from '../fold.js'
+import { foldWord, nearWord, queryFolds, spelledOut } from '../fold.js'
 import { DICTIONARY_ID_PREFIX, isDictionaryId, wikdictKey } from '../ids.js'
 import { ContentIdSchema } from '../../content/common.js'
 import { IdSchema } from '../../progress.js'
@@ -32,6 +32,17 @@ describe('folding a word for lookup', () => {
     expect(spelledOut('schön')).toBe('schoen')
     expect(spelledOut('Mädchen')).toBe('maedchen')
     expect(spelledOut('Pot')).toBe('pot')
+  })
+})
+
+describe('a word but for what a keyboard makes hard', () => {
+  it('drops capitals and writes ß as ss, and keeps accents and umlauts', () => {
+    expect(nearWord('Haus')).toBe('haus')
+    expect(nearWord('Straße')).toBe('strasse')
+    expect(nearWord('STRASSE')).toBe('strasse')
+    expect(nearWord('Äpfel')).toBe('äpfel')
+    expect(nearWord('Äpfel')).not.toBe(nearWord('Apfel'))
+    expect(nearWord('città')).toBe('città')
   })
 })
 

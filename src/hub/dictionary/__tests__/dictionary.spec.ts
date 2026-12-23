@@ -1,12 +1,14 @@
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createDictionary, type Dictionary } from '../service.js'
-import { openPack, type PackHandle } from '../pack.js'
+import { openPack, PackDamaged, type PackHandle } from '../pack.js'
 import { SearchQuerySchema, type SearchReply } from '../../../shared/dictionary/schema.js'
 import { WIKDICT_SOURCE } from '../../../shared/dictionary/sources.js'
 import type { Language } from '../../../shared/content/common.js'
 import { idOf, K } from '../../../dictionary-build/__tests__/wikdict-fixture.js'
-import { packDir, sampleContent } from './fixture.js'
+import { orderContent, packDir, sampleContent } from './fixture.js'
+import type { ContentSource } from '../../routes.js'
+import type { PackState } from '../../../shared/dictionary/schema.js'
 
 const FRIENDS = { schemaVersion: 1 as const, pair: 'it-de', entries: [{ id: 'kalt-caldo', word: 'kalt', looksLike: 'caldo', means: 'freddo', said: 'warm, heiß' }] }
 
@@ -42,30 +44,57 @@ describe('searching the dictionary', () => {
   })
 
   it('an inflected form finds its headword', () => {
-    expect(ids(search(dictionary().dict, 'de', 'fuhr'))).toEqual([`${K.fahren} form`])
+    expect(ids(search(dictionary().dict, 'de', 'fuhr'))).toEqual([`${K.fahren} form`, `${K.fuhre} prefix`])
     expect(search(dictionary().dict, 'de', 'Hunden').hits[0]).toMatchObject({ id: 'hund', match: 'form' })
   })
 
-  it('a form written as typed comes before a headword that only looks like it; the headword typed with its capital comes first', () => {
+  it('a form written as typed comes before a headword that differs by an accent; the headword, with or without its capital, comes first', () => {
     const { dict } = dictionary()
     expect(ids(search(dict, 'de', 'fährt'))).toEqual([`${K.fahren} form`, `${K.fahrt} accent`])
-    expect(ids(search(dict, 'de', 'fahrt'))).toEqual([`${K.fahren} form`, `${K.fahrt} exact`])
+    // Without its capital the headword is still the word typed: it comes before a form, even a form written exactly so.
+    expect(ids(search(dict, 'de', 'fahrt'))).toEqual([`${K.fahrt} exact`, `${K.fahren} form`])
     expect(ids(search(dict, 'de', 'Fahrt'))).toEqual([`${K.fahrt} exact`, `${K.fahren} form`])
-    // Typed small it is the verb form; the dative of another noun, written with a capital, comes last whatever its importance.
-    expect(ids(search(dict, 'de', 'reise'))).toEqual([`${K.reisen} form`, `${K.reise} exact`, `${K.reis} form`])
+    // Then the form as typed, then the dative of another noun, written with a capital, whatever its importance.
+    expect(ids(search(dict, 'de', 'reise'))).toEqual([`${K.reise} exact`, `${K.reisen} form`, `${K.reis} form`])
     expect(ids(search(dict, 'de', 'Reise'))).toEqual([`${K.reise} exact`, `${K.reis} form`, `${K.reisen} form`])
     // A form typed without its capital stays after the headword typed without its own.
     expect(search(dict, 'de', 'hunde').hits[0]).toMatchObject({ id: 'hund', match: 'form' })
     // A form that only looks like the query (`führe` typed without its umlaut) is still found.
-    expect(ids(search(dict, 'de', 'fuhre'))).toEqual([`${K.fahren} form`])
+    expect(ids(search(dict, 'de', 'fuhre'))).toEqual([`${K.fuhre} exact`, `${K.fahren} form`])
+    // A form but for its capital comes before a headword that differs by an accent, whatever its importance.
+    expect(ids(search(dict, 'de', 'Führe'))).toEqual([`${K.fahren} form`, `${K.fuhre} accent`])
+    // A headword that differs by an accent comes before a form that does, whatever its importance.
+    expect(ids(search(dict, 'de', 'fallen'))).toEqual([`${K.fallen} exact`, `${K.faellen} accent`, `${K.fall} form`])
   })
 
-  it('an umlaut is guessed only for a word that is the query spelled out, and never for the words that start with it', () => {
+  it('an umlaut is guessed only for a word that is the query spelled out, or that starts with it once spelled out', () => {
     const { dict } = dictionary()
     // `Poet` is not `Pot`, and `Pott` does not start with it.
     expect(ids(search(dict, 'de', 'Poet'))).toEqual([`${K.poet} exact`])
     expect(ids(search(dict, 'de', 'Pot'))).toEqual([`${K.pot} exact`, `${K.pott} prefix`])
-    expect(ids(search(dict, 'de', 'schoe'))).toEqual([])
+    // A word half typed with `oe` or `ae` still lists the word it is the start of.
+    expect(ids(search(dict, 'de', 'schoe'))).toEqual([`${K.schoen} prefix`])
+    expect(ids(search(dict, 'de', 'maedch'))).toEqual([`${K.maedchen} prefix`, `${K.maedchenname} prefix`])
+    // What starts with the letters as typed comes before what starts with them only once an umlaut is spelled out, whatever its importance.
+    expect(ids(search(dict, 'de', 'mae'))).toEqual([`${K.maestro} prefix`, `${K.maedchen} prefix`, `${K.maedchenname} prefix`])
+    expect(ids(search(dict, 'de', 'mae', { limit: 1, offset: 1 }))).toEqual([`${K.maedchen} prefix`])
+    // Italian spells nothing out: `ae` there is two letters.
+    expect(ids(search(dict, 'it', 'citt'))).toEqual([`${K.citta} prefix`])
+  })
+
+  it('the headword but for a capital or for ß typed ss comes before the form of a more important word', () => {
+    const { dict } = dictionary()
+    expect(ids(search(dict, 'de', 'haus'))).toEqual([`${K.haus} exact`, `${K.hausen} form`])
+    expect(ids(search(dict, 'de', 'strasse'))).toEqual([`${K.strasse} exact`, `${K.strass} form`])
+    expect(ids(search(dict, 'de', 'Strasse'))).toEqual([`${K.strasse} exact`, `${K.strass} form`])
+  })
+
+  it('a plural that differs from its noun by an umlaut alone is a form of it: typed as written it comes before a verb form that only looks like it', () => {
+    const { dict } = dictionary()
+    expect(ids(search(dict, 'de', 'Äpfel'))).toEqual([`${K.apfel} form`, `${K.aepfeln} form`])
+    // Typed small it is the verb form as written, then the plural but for its capital.
+    expect(ids(search(dict, 'de', 'äpfel'))).toEqual([`${K.aepfeln} form`, `${K.apfel} form`])
+    expect(ids(search(dict, 'de', 'Apfel'))).toEqual([`${K.apfel} exact`, `${K.aepfeln} form`])
   })
 
   it('a word whose every sense is no longer in use comes after its homograph and is marked', () => {
@@ -132,6 +161,77 @@ describe('searching the dictionary', () => {
     expect(parse({ pair: 'it-de', lang: 'de', q: 'a', offset: '501' })).toBe(false)
     expect(parse({ pair: 'it-de', lang: 'de', q: 'a', limit: '51' })).toBe(false)
     expect(parse({ pair: 'nope', lang: 'de', q: 'a' })).toBe(false)
+  })
+})
+
+describe('the order of a search is one rule, with the pack ready, absent or damaged', () => {
+  type State = 'ready' | 'absent' | 'damaged'
+  /** `damaged` is a pack that fails at the first question and is closed, as `install.ts` does it. */
+  function inState(state: State): Dictionary {
+    const packs = new Map<string, PackHandle>()
+    let broken = false
+    if (state !== 'absent') {
+      const dir = packDir()
+      for (const name of ['de-it', 'it-de']) {
+        const pack = openPack(join(dir, `${name}.sqlite`))
+        open.push(pack)
+        const fail = (): never => {
+          broken = true
+          throw new PackDamaged('test')
+        }
+        packs.set(name, state === 'ready' ? pack : { ...pack, byFolds: fail, byForms: fail, byPrefix: fail, byKey: fail, formFolds: fail })
+      }
+    }
+    const content: ContentSource = orderContent()
+    const get = (head: Language, target: Language): PackHandle | null => (broken ? null : (packs.get(`${head}-${target}`) ?? null))
+    const stateOf = (head: Language, target: Language): PackState => (get(head, target) !== null ? 'ready' : state === 'absent' ? 'absent' : 'damaged')
+    return createDictionary({ content, packs: { get, state: stateOf }, falseFriends: () => FRIENDS })
+  }
+  const own = (reply: SearchReply): string[] => reply.hits.filter((hit) => hit.source === 'own').map((hit) => `${hit.head} ${hit.match}`)
+
+  it.each(['ready', 'absent', 'damaged'] as const)('our own words stand in the same order with the pack %s', (state) => {
+    const dict = inState(state)
+    const asks = (q: string): string[] => own(search(dict, 'de', q))
+    expect(search(dict, 'de', 'haus').pack).toBe(state)
+    expect(asks('haus')).toEqual(['Haus exact'])
+    expect(asks('fährt')).toEqual(['fahren form', 'Fahrt accent'])
+    expect(asks('fuhr')).toEqual(['fahren form'])
+    expect(asks('gefahren')).toEqual(['fahren form'])
+    expect(asks('strasse')).toEqual(['Straße exact'])
+    expect(asks('Äpfel')).toEqual(['Apfel form'])
+    expect(asks('apfel')).toEqual(['Apfel exact'])
+    expect(asks('hunde')).toEqual(['Hund form'])
+    expect(asks('Maedchen')).toEqual(['Mädchen accent'])
+    expect(asks('maedch')).toEqual(['Mädchen prefix'])
+    expect(asks('fah')).toEqual(['fahren prefix', 'Fahrt prefix'])
+    // Italian spells no umlaut out: `wue` is not the start of `würstel`.
+    expect(own(search(dict, 'it', 'wue'))).toEqual([])
+    expect(own(search(dict, 'it', 'wur'))).toEqual(['Wurst prefix'])
+  })
+
+  it('the first hit is the same word in all three states, and it is ours', () => {
+    for (const q of ['haus', 'Fahrt', 'fahrt', 'fährt', 'fuhr', 'strasse', 'Äpfel', 'maedch']) {
+      const first = (['ready', 'absent', 'damaged'] as const).map((state) => search(inState(state), 'de', q).hits[0])
+      expect(first.map((hit) => `${hit?.source} ${hit?.head} ${hit?.match}`), q).toEqual(Array.from({ length: 3 }, () => `own ${first[0]?.head} ${first[0]?.match}`))
+    }
+  })
+
+  it('a form typed without its umlaut finds our verb in all three states, after the noun it is but for a capital', () => {
+    for (const state of ['ready', 'absent', 'damaged'] as const) expect(own(search(inState(state), 'de', 'fahrt')), state).toEqual(['Fahrt exact', 'fahren form'])
+  })
+
+  it('a regular form our content does not carry is found only with the pack', () => {
+    // `ich fahre` is regular: our item carries the irregular present forms (`fährst`, `fährt`), the preterite and the participle.
+    expect(own(search(inState('ready'), 'de', 'fahre'))).toEqual(['fahren form'])
+    // Without it the verb is still listed, as a word that starts with what was typed.
+    expect(own(search(inState('absent'), 'de', 'fahre'))).toEqual(['fahren prefix'])
+    expect(own(search(inState('damaged'), 'de', 'fahre'))).toEqual(['fahren prefix'])
+  })
+
+  it('with the pack, ours come first within a place and the pack fills in the rest', () => {
+    const reply = search(inState('ready'), 'de', 'haus')
+    expect(reply.hits.map((hit) => `${hit.source} ${hit.head} ${hit.match}`)).toEqual(['own Haus exact', 'wikdict hausen form'])
+    expect(search(inState('ready'), 'de', 'Äpfel').hits.map((hit) => `${hit.source} ${hit.head} ${hit.match}`)).toEqual(['own Apfel form', 'wikdict äpfeln form'])
   })
 })
 

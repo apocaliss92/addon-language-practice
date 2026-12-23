@@ -31,7 +31,7 @@ import type { DatabaseSync } from 'node:sqlite'
 import type { Gender } from '../shared/content/item.js'
 import { GENDERS } from '../shared/content/item.js'
 import type { Language } from '../shared/content/common.js'
-import { foldWord } from '../shared/dictionary/fold.js'
+import { foldWord, nearWord, spelledOut, spellsUmlauts } from '../shared/dictionary/fold.js'
 import { KEY_MARK_LENGTH, MAX_KEY_SLUG, wikdictKey, type DictPos } from '../shared/dictionary/ids.js'
 import { lemmaSlug } from '../shared/content/id-format.js'
 import { NOTHING_REVIEWED, type Reviewed } from './reviewed.js'
@@ -64,7 +64,9 @@ export interface PackEntry {
   readonly senses: readonly PackSense[]
   /** The source's importance of the word: what ranks two results of the same kind. */
   readonly rank: number
-  /** Every inflected form as a search key (folded), without the headword's own. */
+  /** The headword with its umlauts spelled out (`maedchen`), in a language that spells them out and when that is not its fold; else null. */
+  readonly spelled: string | null
+  /** Every inflected form as a search key (folded); the headword's own key only for a form written otherwise (`Äpfel` for `Apfel`). */
   readonly formFolds: readonly string[]
   /**
    * For a form key whose forms are not all written like the key: how they are written, capitals included,
@@ -290,11 +292,13 @@ interface FormKeys {
 }
 
 /** The search keys of the forms of an entry, and how the forms under a key are written when not all like the key. */
-function formKeys(forms: readonly FormRow[], headFold: string): FormKeys {
+function formKeys(forms: readonly FormRow[], head: string): FormKeys {
+  const headNear = nearWord(head)
   const written = new Map<string, Set<string>>()
   for (const form of forms) {
     const fold = foldWord(form.word)
-    if (fold === headFold) continue
+    // The headword itself, but for a capital, is not a form of it; a plural that differs by an umlaut alone is.
+    if (nearWord(form.word) === headNear) continue
     written.set(fold, (written.get(fold) ?? new Set<string>()).add(form.word.normalize('NFC')))
   }
   const folds = [...written.keys()].toSorted()
@@ -358,6 +362,10 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
     taken.add(key)
     return key
   }
+  const spelledFor = (head: string): string | null => {
+    const spelled = spelledOut(head)
+    return spellsUmlauts(language) && spelled !== foldWord(head) ? spelled : null
+  }
   const headwordOk = (head: string): boolean => head.length <= MAX_HEADWORD && LETTER.test(head) && lemmaSlug(head) !== ''
   const entries: PackEntry[] = []
   /** What the entries of a headword already translate it with. */
@@ -407,7 +415,7 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
     const forms = monoForms === null ? [] : singleForms(monoForms.all(lexentry), head, language)
     const fold = foldWord(head)
     const genders = GENDERED.has(pos) ? (gendersOf.get(lexentry) ?? []) : []
-    const keys = formKeys(forms, fold)
+    const keys = formKeys(forms, head)
     entries.push({
       key,
       head,
@@ -417,6 +425,7 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
       forms: principalForms(forms, head, pos),
       senses: sensesOf(kept, archaic),
       rank: round(Math.max(...kept.map((row) => row.importance))),
+      spelled: spelledFor(head),
       formFolds: keys.folds,
       formSpelled: keys.spelled,
     })
@@ -448,7 +457,7 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
     const named = [...new Set((headPos?.all(head) ?? []).map((row) => posOf(str(row['pos']))).filter((pos): pos is Exclude<DictPos, 'other'> => pos !== 'affix' && pos !== 'other'))]
     const pos = named.length === 1 ? (named[0] ?? 'other') : 'other'
     if (pos !== 'other') posRecovered += 1
-    entries.push({ key, head, fold: foldWord(head), pos, genders: [], forms: {}, senses: [{ gloss: null, translations: fresh }], rank: round(Math.max(...group.map((row) => row.importance))), formFolds: [], formSpelled: {} })
+    entries.push({ key, head, fold: foldWord(head), pos, genders: [], forms: {}, senses: [{ gloss: null, translations: fresh }], rank: round(Math.max(...group.map((row) => row.importance))), spelled: spelledFor(head), formFolds: [], formSpelled: {} })
   }
 
   const sorted = entries.toSorted((a, b) => (a.fold !== b.fold ? (a.fold < b.fold ? -1 : 1) : a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
