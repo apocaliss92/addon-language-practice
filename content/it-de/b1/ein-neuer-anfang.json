@@ -3058,44 +3058,44 @@
           "items": [
             "waehrend"
           ],
-          "explanation": "Frase completa: «Während ich arbeitete, lernte ich abends Deutsch.» Dopo «während» il verbo va in fondo («arbeitete»); la principale comincia con il verbo («lernte ich»). «arbeitete» ha la «e» in più dopo la «t».",
-          "prompt": "Mentre lavoravo, la sera studiavo il tedesco.",
+          "explanation": "Frase completa: «Während die Kinder spielten, lernte ich Deutsch.» Dopo «während» il verbo va in fondo («spielten»); la principale comincia con il verbo («lernte ich»). Si può anche cominciare dalla principale: «Ich lernte Deutsch, während die Kinder spielten.»",
+          "prompt": "Mentre i bambini giocavano, io studiavo il tedesco.",
           "words": [
             "ich",
+            "spielten",
             "Deutsch",
             "Während",
-            "abends",
-            "arbeitete",
-            "ich",
-            "lernte"
+            "Kinder",
+            "lernte",
+            "die"
           ],
           "answer": [
             "Während",
-            "ich",
-            "arbeitete",
+            "die",
+            "Kinder",
+            "spielten",
             "lernte",
             "ich",
-            "abends",
             "Deutsch"
           ],
           "orders": [
             [
               "Ich",
               "lernte",
-              "abends",
               "Deutsch",
               "während",
-              "ich",
-              "arbeitete"
+              "die",
+              "Kinder",
+              "spielten"
             ],
             [
-              "Abends",
+              "Deutsch",
               "lernte",
               "ich",
-              "Deutsch",
               "während",
-              "ich",
-              "arbeitete"
+              "die",
+              "Kinder",
+              "spielten"
             ]
           ],
           "id": "bevor-ich-deutsch-konnte-r-waehrend",
