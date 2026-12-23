@@ -79,11 +79,26 @@ export const AckSchema = z.object({
     reviewMinutes: ReviewMinutesSchema,
     activities: ActivitiesSchema,
   }),
+  /**
+   * The words of the batch as the hub holds them now, with the hub's dates. The phone takes them in place
+   * of its own: a date its clock put in the future must not outlive the answer. A hub that does not send
+   * the field leaves the phone's words as they are.
+   */
+  words: z.record(z.string(), StoredWordSchema).default({}),
 })
 export type Ack = z.infer<typeof AckSchema>
 
-export function ackOf(progress: Progress, applied: number): Ack {
+export function ackOf(progress: Progress, applied: number, ops: readonly ProgressOp[] = []): Ack {
+  const words: Record<string, StoredWord> = {}
+  for (const op of ops) {
+    if (op.op !== 'words') continue
+    for (const id of Object.keys(op.words)) {
+      const held = progress.words[id]
+      if (held !== undefined) words[id] = held
+    }
+  }
   return {
+    words,
     rev: progress.rev,
     applied,
     settings: {

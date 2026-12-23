@@ -349,7 +349,7 @@ export class ProgressStore {
         for (const name of values.keys()) if (name !== HEAD && name !== APPLIED && !rewritten.has(name)) writes.set(`${pair}:${name}`, null)
       }
       await this.write(userId, pair, writes, result.progress, result.appliedIds)
-      return ackOf(result.progress, result.applied)
+      return ackOf(result.progress, result.applied, ops)
     })
   }
 
