@@ -1,0 +1,2872 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A1",
+  "id": "unterwegs",
+  "title": "In giro per la città",
+  "lessons": [
+    {
+      "id": "mit-dem-bus",
+      "title": "Con l'autobus o a piedi",
+      "canDo": "So dire con quale mezzo vado in un posto.",
+      "topic": "public",
+      "grammar": "«mit» e «zu» + dativo: mit dem Bus, zum Bahnhof",
+      "grammarTag": "dative-prepositions",
+      "intro": {
+        "text": "«mit» (con) e «zu» (a, verso) vogliono sempre il dativo: der → dem, das → dem, die → der. Quindi: mit dem Bus, mit dem Taxi, mit der U-Bahn. «zu dem» diventa «zum» e «zu der» diventa «zur»: zum Bahnhof, zur Arbeit. Per i mezzi su ruote o su rotaia si dice di solito «fahren»; per l'aereo «fliegen»; a piedi si dice «zu Fuß gehen», un blocco fisso. Per ora solo il singolare.",
+        "examples": [
+          {
+            "text": "Ich fahre mit dem Bus zur Arbeit.",
+            "translation": "Vado al lavoro in autobus."
+          },
+          {
+            "text": "Anna geht zu Fuß zum Bahnhof.",
+            "translation": "Anna va a piedi alla stazione."
+          },
+          {
+            "text": "Er fliegt mit dem Flugzeug.",
+            "translation": "Viaggia in aereo."
+          },
+          {
+            "text": "Wir fahren mit der U-Bahn.",
+            "translation": "Andiamo in metropolitana."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "zu",
+          "term": "zu",
+          "meaning": "a, verso (persona o luogo); da (una persona)",
+          "level": "A1",
+          "governs": {
+            "case": "dative"
+          },
+          "contrast": [
+            "zu dem = zum",
+            "zu der = zur"
+          ],
+          "examples": [
+            {
+              "text": "Ich gehe zum Bahnhof.",
+              "translation": "Vado alla stazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bus",
+          "term": "Bus",
+          "meaning": "autobus",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Busse",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Bus ist groß.",
+              "translation": "L'autobus è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zug",
+          "term": "Zug",
+          "meaning": "treno",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Züge",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Zug ist schnell.",
+              "translation": "Il treno è veloce."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fahrrad",
+          "term": "Fahrrad",
+          "meaning": "bicicletta",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Fahrräder",
+          "illustrable": true,
+          "contrast": [
+            "genere: das Fahrrad"
+          ],
+          "examples": [
+            {
+              "text": "Das Fahrrad ist neu.",
+              "translation": "La bicicletta è nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "motorrad",
+          "term": "Motorrad",
+          "meaning": "moto",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Motorräder",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Motorrad ist laut.",
+              "translation": "La moto è rumorosa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "strassenbahn",
+          "term": "Straßenbahn",
+          "meaning": "tram",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Straßenbahnen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Straßenbahn ist neu.",
+              "translation": "Il tram è nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "u-bahn",
+          "term": "U-Bahn",
+          "meaning": "metropolitana",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "U-Bahnen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die U-Bahn ist schnell.",
+              "translation": "La metropolitana è veloce."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "flugzeug",
+          "term": "Flugzeug",
+          "meaning": "aereo",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Flugzeuge",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Flugzeug ist groß.",
+              "translation": "L'aereo è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "taxi",
+          "term": "Taxi",
+          "meaning": "taxi",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Taxis",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Taxi ist teuer.",
+              "translation": "Il taxi è caro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bahnhof",
+          "term": "Bahnhof",
+          "meaning": "stazione",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Bahnhöfe",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Bahnhof ist groß.",
+              "translation": "La stazione è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "fliegen",
+          "term": "fliegen",
+          "meaning": "volare; andare in aereo",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "geflogen",
+          "preterite": "flog",
+          "examples": [
+            {
+              "text": "Wir fliegen heute.",
+              "translation": "Voliamo oggi."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "zu-fuss",
+          "term": "zu Fuß",
+          "meaning": "a piedi",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich gehe zu Fuß.",
+              "translation": "Vado a piedi."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "mit-dem-bus-bus",
+          "items": [
+            "mit",
+            "bus"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«mit» vuole sempre il dativo. «der Bus» è maschile: «dem Bus». «den» è l'accusativo e dopo «mit» non va.",
+          "type": "choice",
+          "prompt": "Quale forma completa la frase? «Ich fahre mit ___ Bus.»",
+          "options": [
+            "dem",
+            "den",
+            "der"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "mit-dem-bus-ubahn",
+          "items": [
+            "mit",
+            "u-bahn"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«die U-Bahn» è femminile: dopo «mit» il dativo fa «der».",
+          "type": "choice",
+          "prompt": "Come si completa «Ich fahre mit ___ U-Bahn»?",
+          "options": [
+            "dem",
+            "der",
+            "die"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "mit-dem-bus-zu-fuss",
+          "items": [
+            "zu-fuss",
+            "gehen",
+            "bahnhof"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "A piedi si dice «zu Fuß gehen»: «fahren» è per chi usa un mezzo. «zu Fuß» è un blocco fisso, senza «mit».",
+          "type": "choice",
+          "prompt": "Come dici «Vado a piedi alla stazione»?",
+          "options": [
+            "Ich fahre zu Fuß zum Bahnhof.",
+            "Ich gehe mit Fuß zum Bahnhof.",
+            "Ich gehe zu Fuß zum Bahnhof."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "mit-dem-bus-zum",
+          "items": [
+            "bahnhof"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«zu dem» diventa «zum». «der Bahnhof» è maschile: dativo «dem». Va bene anche «zu dem», ma di solito si contrae.",
+          "type": "fill",
+          "prompt": "Ich gehe ___ Bahnhof. (alla)",
+          "answers": [
+            "zum",
+            "zu dem"
+          ],
+          "full": "Ich gehe zum Bahnhof."
+        },
+        {
+          "id": "mit-dem-bus-zur",
+          "items": [
+            "fahrrad",
+            "arbeit"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«zu der» diventa «zur». «die Arbeit» è femminile: dativo «der».",
+          "type": "fill",
+          "prompt": "Ich fahre mit dem Fahrrad ___ Arbeit. (al)",
+          "answers": [
+            "zur",
+            "zu der"
+          ],
+          "full": "Ich fahre mit dem Fahrrad zur Arbeit."
+        },
+        {
+          "id": "mit-dem-bus-fliegen",
+          "items": [
+            "fliegen",
+            "flugzeug"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«fliegen» è volare. Con «wir» il verbo ha la forma dell'infinito. «das Flugzeug» è neutro: «mit dem».",
+          "type": "fill",
+          "prompt": "Wir ___ mit dem Flugzeug. (voliamo)",
+          "answers": [
+            "fliegen"
+          ],
+          "full": "Wir fliegen mit dem Flugzeug."
+        },
+        {
+          "id": "mit-dem-bus-arbeit",
+          "items": [
+            "bus",
+            "mit",
+            "arbeit",
+            "fahren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il mezzo si dice con «mit» e il dativo: «mit dem Bus». «zu der» diventa «zur». Si può dire anche «Ich nehme den Bus».",
+          "type": "translate",
+          "prompt": "Vado al lavoro in autobus.",
+          "answers": [
+            "Ich fahre mit dem Bus zur Arbeit",
+            "Ich fahre zur Arbeit mit dem Bus",
+            "Ich nehme den Bus zur Arbeit"
+          ],
+          "full": "Ich fahre mit dem Bus zur Arbeit."
+        },
+        {
+          "id": "mit-dem-bus-fahrrad",
+          "items": [
+            "fahrrad",
+            "bahnhof",
+            "fahren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con la bicicletta si dice «fahren» e con «er/sie» il verbo fa «fährt». «das Fahrrad» è neutro: «mit dem».",
+          "type": "translate",
+          "prompt": "Anna va alla stazione in bicicletta.",
+          "answers": [
+            "Anna fährt mit dem Fahrrad zum Bahnhof",
+            "Anna fährt zum Bahnhof mit dem Fahrrad"
+          ],
+          "full": "Anna fährt mit dem Fahrrad zum Bahnhof."
+        },
+        {
+          "id": "mit-dem-bus-taxi",
+          "items": [
+            "zug",
+            "taxi"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Zug» è maschile e «das Taxi» neutro. Dopo «aber» il soggetto viene prima del verbo.",
+          "type": "translate",
+          "prompt": "Il treno è veloce, ma il taxi è caro.",
+          "answers": [
+            "Der Zug ist schnell, aber das Taxi ist teuer",
+            "Der Zug ist schnell, das Taxi ist aber teuer"
+          ],
+          "full": "Der Zug ist schnell, aber das Taxi ist teuer."
+        },
+        {
+          "id": "mit-dem-bus-motorrad",
+          "items": [
+            "motorrad",
+            "bahnhof",
+            "fahren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Prima il mezzo («mit dem Motorrad»), poi la meta («zum Bahnhof»). Il verbo «fahre» è al secondo posto.",
+          "type": "reorder",
+          "prompt": "Vado alla stazione in moto.",
+          "words": [
+            "Motorrad",
+            "zum",
+            "Ich",
+            "dem",
+            "fahre",
+            "mit",
+            "Bahnhof"
+          ],
+          "answer": [
+            "Ich",
+            "fahre",
+            "mit",
+            "dem",
+            "Motorrad",
+            "zum",
+            "Bahnhof"
+          ],
+          "orders": [
+            [
+              "Mit",
+              "dem",
+              "Motorrad",
+              "fahre",
+              "ich",
+              "zum",
+              "Bahnhof"
+            ]
+          ]
+        },
+        {
+          "id": "mit-dem-bus-anna",
+          "items": [
+            "zu"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con una persona si usa «zu» senza articolo: «zu Anna». Per un luogo con l'articolo si usa «zum» o «zur».",
+          "type": "translate",
+          "prompt": "Vado da Anna.",
+          "answers": [
+            "Ich gehe zu Anna",
+            "Ich fahre zu Anna"
+          ],
+          "full": "Ich gehe zu Anna."
+        },
+        {
+          "id": "mit-dem-bus-hear-strassenbahn",
+          "items": [
+            "strassenbahn",
+            "fahren",
+            "arbeit"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«die Straßenbahn» è il tram: «mit der Straßenbahn». «zur Arbeit» è «al lavoro».",
+          "type": "listening",
+          "spoken": "Paul fährt mit der Straßenbahn zur Arbeit.",
+          "options": [
+            "Paul va al lavoro in tram.",
+            "Paul va al lavoro in autobus.",
+            "Paul va al lavoro in treno."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "mit-dem-bus-dict-zug",
+          "items": [
+            "zug",
+            "bus"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«aber» unisce due frasi, ognuna con il suo ordine normale. Prima di «aber» ci può essere una virgola.",
+          "type": "dictation",
+          "spoken": "Der Bus ist billig, aber der Zug ist schnell.",
+          "answers": [
+            "Der Bus ist billig, aber der Zug ist schnell",
+            "Der Bus ist billig aber der Zug ist schnell"
+          ]
+        },
+        {
+          "id": "mit-dem-bus-gender-fahrrad",
+          "items": [
+            "fahrrad"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «das Fahrrad»: neutro, anche se in italiano «la bicicletta» è femminile. Il plurale è «die Fahrräder».",
+          "type": "gender",
+          "noun": "Fahrrad",
+          "answer": "neuter"
+        }
+      ]
+    },
+    {
+      "id": "in-die-stadt",
+      "title": "Dove vai?",
+      "canDo": "So dire dove vado: in centro, a scuola, al parco.",
+      "topic": "public",
+      "grammar": "«in» + accusativo (wohin?): in die Stadt, in den Park, ins Kino",
+      "grammarTag": "two-way-prepositions-wohin",
+      "intro": {
+        "text": "«in» vuol dire sia dove sei sia dove vai, ma l'articolo cambia. «Wo?» (dove sei) vuole il dativo: im Park, in der Stadt. «Wohin?» (verso dove vai) vuole l'accusativo: in den Park, in die Stadt, ins Kino. Cambia solo il maschile (den); «die» resta e «in das» diventa «ins». Con un posto in cui entri si dice di solito «in». Con «Markt», «Post» e «Bank» si dice di solito «zum Markt», «zur Post», «zur Bank», come nella lezione precedente. Per ora solo il singolare.",
+        "examples": [
+          {
+            "text": "Ich gehe in die Stadt.",
+            "translation": "Vado in città."
+          },
+          {
+            "text": "Wohin gehst du?",
+            "translation": "Dove vai?"
+          },
+          {
+            "text": "Ich bin im Park.",
+            "translation": "Sono nel parco."
+          },
+          {
+            "text": "Wir gehen ins Kino.",
+            "translation": "Andiamo al cinema."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "wohin",
+          "term": "wohin",
+          "meaning": "verso dove, dove (con movimento)",
+          "level": "A1",
+          "contrast": [
+            "wo = dove sei, wohin = dove vai"
+          ],
+          "examples": [
+            {
+              "text": "Wohin gehst du?",
+              "translation": "Dove vai?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stadt",
+          "term": "Stadt",
+          "meaning": "città",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Städte",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Stadt ist groß.",
+              "translation": "La città è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schule",
+          "term": "Schule",
+          "meaning": "scuola",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Schulen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Schule ist neu.",
+              "translation": "La scuola è nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "park",
+          "term": "Park",
+          "meaning": "parco",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Parks",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Park ist schön.",
+              "translation": "Il parco è bello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "markt",
+          "term": "Markt",
+          "meaning": "mercato",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Märkte",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Markt ist am Samstag.",
+              "translation": "Il mercato è sabato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "supermarkt",
+          "term": "Supermarkt",
+          "meaning": "supermercato",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Supermärkte",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Supermarkt ist groß.",
+              "translation": "Il supermercato è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "baeckerei",
+          "term": "Bäckerei",
+          "meaning": "panetteria",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Bäckereien",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Bäckerei ist klein.",
+              "translation": "La panetteria è piccola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "apotheke",
+          "term": "Apotheke",
+          "meaning": "farmacia",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Apotheken",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Apotheke ist neu.",
+              "translation": "La farmacia è nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bank",
+          "term": "Bank",
+          "meaning": "banca",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Banken",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Bank ist neben der Post.",
+              "translation": "La banca è accanto alla posta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "post",
+          "term": "Post",
+          "meaning": "posta, ufficio postale",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": null,
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Post ist in der Stadt.",
+              "translation": "L'ufficio postale è in città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kirche",
+          "term": "Kirche",
+          "meaning": "chiesa",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Kirchen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Kirche ist alt.",
+              "translation": "La chiesa è vecchia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bibliothek",
+          "term": "Bibliothek",
+          "meaning": "biblioteca",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Bibliotheken",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Bibliothek ist groß.",
+              "translation": "La biblioteca è grande."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "in-die-stadt-wohin-frage",
+          "items": [
+            "wohin",
+            "gehen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«wohin» chiede la meta di un movimento. «wo» chiede dove sei e «woher» da dove vieni.",
+          "type": "choice",
+          "prompt": "Quale domanda chiede verso quale luogo vai?",
+          "options": [
+            "Wohin gehst du?",
+            "Wo gehst du?",
+            "Woher gehst du?"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "in-die-stadt-park-den",
+          "items": [
+            "in",
+            "park",
+            "wohin"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «wohin?» («in» + movimento) si usa l'accusativo. «der Park» è maschile: «den Park». «dem» sarebbe il dativo («im Park»).",
+          "type": "choice",
+          "prompt": "Wohin gehst du? — Ich gehe in ___ Park. Quale forma?",
+          "options": [
+            "dem",
+            "den",
+            "der"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "in-die-stadt-stadt-wo",
+          "items": [
+            "in",
+            "stadt"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«ist» indica dove si trova: «wo?», quindi il dativo. «die Stadt» è femminile: «in der». «in die» è per chi va in città.",
+          "type": "choice",
+          "prompt": "Anna è già in città. Quale forma completa «Anna ist ___ Stadt»?",
+          "options": [
+            "in die",
+            "in der",
+            "in den"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "in-die-stadt-wohin",
+          "items": [
+            "wohin",
+            "schule"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«wohin» chiede la meta del movimento. «wo» chiede dove sei fermo.",
+          "type": "fill",
+          "prompt": "___ gehst du? Ich gehe in die Schule. (verso dove)",
+          "answers": [
+            "Wohin"
+          ],
+          "full": "Wohin gehst du? Ich gehe in die Schule."
+        },
+        {
+          "id": "in-die-stadt-apotheke",
+          "items": [
+            "in",
+            "apotheke"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «wohin?» l'accusativo. «die Apotheke» è femminile: l'articolo non cambia, resta «die».",
+          "type": "fill",
+          "prompt": "Ich gehe in ___ Apotheke. (la)",
+          "answers": [
+            "die"
+          ],
+          "full": "Ich gehe in die Apotheke."
+        },
+        {
+          "id": "in-die-stadt-kino",
+          "items": [
+            "in",
+            "kino"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«in das» diventa «ins»: «ins Kino». Con «im Kino» si dice invece dove si è già.",
+          "type": "fill",
+          "prompt": "Wir gehen ___ Kino. (al)",
+          "answers": [
+            "ins",
+            "in das"
+          ],
+          "full": "Wir gehen ins Kino."
+        },
+        {
+          "id": "in-die-stadt-stadt",
+          "items": [
+            "stadt",
+            "in",
+            "gehen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Stadt» è femminile: all'accusativo resta «die». Va bene «gehen» o «fahren», secondo come ci vai.",
+          "type": "translate",
+          "prompt": "Vado in città.",
+          "answers": [
+            "Ich gehe in die Stadt",
+            "Ich fahre in die Stadt"
+          ],
+          "full": "Ich gehe in die Stadt."
+        },
+        {
+          "id": "in-die-stadt-park",
+          "items": [
+            "park",
+            "in",
+            "gehen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Park» è maschile: all'accusativo «den Park». Si può dire anche «zum Park»: si va verso il parco.",
+          "type": "translate",
+          "prompt": "Andiamo al parco.",
+          "answers": [
+            "Wir gehen in den Park",
+            "Wir gehen zum Park",
+            "Wir fahren in den Park",
+            "Wir fahren zum Park"
+          ],
+          "full": "Wir gehen in den Park."
+        },
+        {
+          "id": "in-die-stadt-bibliothek",
+          "items": [
+            "bibliothek",
+            "in",
+            "gehen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Bibliothek» è femminile: «in die Bibliothek». Con «er» il verbo fa «geht».",
+          "type": "translate",
+          "prompt": "Max va in biblioteca.",
+          "answers": [
+            "Max geht in die Bibliothek",
+            "Max geht zur Bibliothek",
+            "Max fährt in die Bibliothek",
+            "Max fährt zur Bibliothek"
+          ],
+          "full": "Max geht in die Bibliothek."
+        },
+        {
+          "id": "in-die-stadt-post",
+          "items": [
+            "post",
+            "kirche",
+            "neben"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Qui si dice dove si trova la posta (wo?), quindi il dativo: «neben der Kirche». «die Kirche» è femminile.",
+          "type": "reorder",
+          "prompt": "L'ufficio postale è accanto alla chiesa.",
+          "words": [
+            "der",
+            "ist",
+            "neben",
+            "Kirche",
+            "Die",
+            "Post"
+          ],
+          "answer": [
+            "Die",
+            "Post",
+            "ist",
+            "neben",
+            "der",
+            "Kirche"
+          ],
+          "orders": [
+            [
+              "Neben",
+              "der",
+              "Kirche",
+              "ist",
+              "die",
+              "Post"
+            ]
+          ]
+        },
+        {
+          "id": "in-die-stadt-hear-baeckerei",
+          "items": [
+            "baeckerei",
+            "in",
+            "gehen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«geht in die Bäckerei» è un movimento (wohin?): Anna va in panetteria. Se fosse già dentro, si direbbe «ist in der Bäckerei».",
+          "type": "listening",
+          "spoken": "Anna geht in die Bäckerei.",
+          "options": [
+            "Anna va in panetteria.",
+            "Anna è in panetteria.",
+            "Anna va in farmacia."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "in-die-stadt-dict-apotheke",
+          "items": [
+            "apotheke",
+            "bank",
+            "neben"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«die Bank» è femminile e dopo «neben» (wo?) c'è il dativo: «der Bank». Qui «Bank» è la banca.",
+          "type": "dictation",
+          "spoken": "Die Apotheke ist neben der Bank.",
+          "answers": [
+            "Die Apotheke ist neben der Bank"
+          ]
+        },
+        {
+          "id": "in-die-stadt-gender-supermarkt",
+          "items": [
+            "supermarkt"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «der Supermarkt»: il genere è quello di «der Markt», l'ultima parola.",
+          "type": "gender",
+          "noun": "Supermarkt",
+          "answer": "masculine"
+        },
+        {
+          "id": "in-die-stadt-match-orte",
+          "items": [
+            "markt",
+            "post",
+            "bibliothek",
+            "kirche",
+            "bank",
+            "park"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«die Post» è l'ufficio postale, non la firma. «die Bank» qui è la banca.",
+          "type": "match",
+          "pairs": [
+            {
+              "left": "der Markt",
+              "right": "il mercato"
+            },
+            {
+              "left": "die Post",
+              "right": "l'ufficio postale"
+            },
+            {
+              "left": "die Bibliothek",
+              "right": "la biblioteca"
+            },
+            {
+              "left": "die Kirche",
+              "right": "la chiesa"
+            },
+            {
+              "left": "die Bank",
+              "right": "la banca"
+            },
+            {
+              "left": "der Park",
+              "right": "il parco"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nach-dem-weg-fragen",
+      "title": "Scusi, dov'è la stazione?",
+      "canDo": "So chiedere la strada a un passante e capire la risposta.",
+      "topic": "public",
+      "grammar": "L'imperativo con «Sie»: Gehen Sie geradeaus!",
+      "grammarTag": "imperative-sie",
+      "intro": {
+        "text": "A una persona a cui dai del Lei dici le indicazioni con l'imperativo: l'infinito, poi «Sie». Il verbo sta al primo posto: Gehen Sie geradeaus. Nehmen Sie den Bus. Con un verbo separabile il prefisso va in fondo: Biegen Sie links ab. Si può aggiungere «bitte»: Gehen Sie bitte geradeaus. «Entschuldigung» attira l'attenzione di chi passa. «in der Nähe» vuol dire qui vicino: per ora è un blocco fisso. Per chiedere: Entschuldigung, wo ist der Bahnhof?",
+        "examples": [
+          {
+            "text": "Gehen Sie geradeaus.",
+            "translation": "Vada dritto."
+          },
+          {
+            "text": "Biegen Sie links ab.",
+            "translation": "Giri a sinistra."
+          },
+          {
+            "text": "Nehmen Sie den Bus.",
+            "translation": "Prenda l'autobus."
+          },
+          {
+            "text": "Ist es weit?",
+            "translation": "È lontano?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "entschuldigung",
+          "term": "Entschuldigung",
+          "meaning": "Scusi; scusa",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Entschuldigung, wo ist die Post?",
+              "translation": "Scusi, dov'è la posta?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "weg",
+          "term": "Weg",
+          "meaning": "strada, cammino",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Wege",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Weg ist nicht weit.",
+              "translation": "La strada non è lunga."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "rechts",
+          "term": "rechts",
+          "meaning": "a destra",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Bahnhof ist rechts.",
+              "translation": "La stazione è a destra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "links",
+          "term": "links",
+          "meaning": "a sinistra",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Die Bank ist links.",
+              "translation": "La banca è a sinistra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "geradeaus",
+          "term": "geradeaus",
+          "meaning": "dritto, sempre dritto",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Gehen Sie geradeaus.",
+              "translation": "Vada dritto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abbiegen",
+          "term": "abbiegen",
+          "meaning": "girare, svoltare",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "abgebogen",
+          "preterite": "bog ab",
+          "examples": [
+            {
+              "text": "Biegen Sie links ab.",
+              "translation": "Giri a sinistra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ampel",
+          "term": "Ampel",
+          "meaning": "semaforo",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Ampeln",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Ampel ist rot.",
+              "translation": "Il semaforo è rosso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kreuzung",
+          "term": "Kreuzung",
+          "meaning": "incrocio",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Kreuzungen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Kreuzung ist groß.",
+              "translation": "L'incrocio è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "weit",
+          "term": "weit",
+          "meaning": "lontano",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Bahnhof ist nicht weit.",
+              "translation": "La stazione non è lontana."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "nah",
+          "term": "nah",
+          "meaning": "vicino",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Die Schule ist nah.",
+              "translation": "La scuola è vicina."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "in-der-naehe",
+          "term": "in der Nähe",
+          "meaning": "qui vicino, nei dintorni",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Gibt es hier eine Bank in der Nähe?",
+              "translation": "C'è una banca qui vicino?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "nach-dem-weg-fragen-geradeaus",
+          "items": [
+            "geradeaus"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«geradeaus» vuol dire dritto, senza girare. Per girare si usa «abbiegen» con «links» o «rechts».",
+          "type": "choice",
+          "prompt": "Il passante dice: «Gehen Sie geradeaus.» Che cosa devi fare?",
+          "options": [
+            "Girare a sinistra",
+            "Andare sempre dritto",
+            "Girare a destra"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "nach-dem-weg-fragen-ampel",
+          "items": [
+            "ampel",
+            "abbiegen",
+            "links"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«an der Ampel» è il luogo (il semaforo), «links» la direzione: a sinistra. «ab» in fondo fa parte di «abbiegen».",
+          "type": "choice",
+          "prompt": "«Biegen Sie an der Ampel links ab.» Dove giri?",
+          "options": [
+            "Al semaforo, a sinistra",
+            "All'incrocio, a destra",
+            "Al semaforo, a destra"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "nach-dem-weg-fragen-rechts",
+          "items": [
+            "rechts"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«rechts» è destra, «links» è sinistra. Il prefisso «ab» va in fondo alla frase.",
+          "type": "choice",
+          "prompt": "Quale frase vuol dire «Giri a destra»?",
+          "options": [
+            "Biegen Sie links ab.",
+            "Gehen Sie geradeaus.",
+            "Biegen Sie rechts ab."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "nach-dem-weg-fragen-nehmen",
+          "items": [
+            "bus"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «Sie» l'imperativo è l'infinito più «Sie»: «Nehmen Sie». Il verbo sta al primo posto.",
+          "type": "fill",
+          "prompt": "___ Sie den Bus! (Prenda)",
+          "answers": [
+            "Nehmen"
+          ],
+          "full": "Nehmen Sie den Bus!"
+        },
+        {
+          "id": "nach-dem-weg-fragen-ab",
+          "items": [
+            "abbiegen",
+            "rechts"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«abbiegen» è separabile: nell'imperativo «ab» va in fondo alla frase.",
+          "type": "fill",
+          "prompt": "Biegen Sie rechts ___. (svolti)",
+          "answers": [
+            "ab"
+          ],
+          "full": "Biegen Sie rechts ab."
+        },
+        {
+          "id": "nach-dem-weg-fragen-kreuzung",
+          "items": [
+            "kreuzung",
+            "links"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Kreuzung» è l'incrocio. Dopo «an der» il dativo femminile. Il verbo resta in seconda posizione.",
+          "type": "fill",
+          "prompt": "An der ___ biegen Sie links ab. (incrocio)",
+          "answers": [
+            "Kreuzung"
+          ],
+          "full": "An der Kreuzung biegen Sie links ab."
+        },
+        {
+          "id": "nach-dem-weg-fragen-nah",
+          "items": [
+            "nah",
+            "bank"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«nah» vuol dire vicino, il contrario di «weit». Con «ist» l'aggettivo resta senza desinenza.",
+          "type": "fill",
+          "prompt": "Die Bank ist nicht weit, sie ist ___. (vicina)",
+          "answers": [
+            "nah",
+            "nahe"
+          ],
+          "full": "Die Bank ist nicht weit, sie ist nah."
+        },
+        {
+          "id": "nach-dem-weg-fragen-bahnhof",
+          "items": [
+            "entschuldigung",
+            "bahnhof"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Entschuldigung» attira l'attenzione. «wo ist» chiede dove si trova: «der Bahnhof» è maschile.",
+          "type": "translate",
+          "prompt": "Scusi, dov'è la stazione?",
+          "answers": [
+            "Entschuldigung, wo ist der Bahnhof"
+          ],
+          "full": "Entschuldigung, wo ist der Bahnhof?"
+        },
+        {
+          "id": "nach-dem-weg-fragen-weg",
+          "items": [
+            "geradeaus",
+            "abbiegen",
+            "rechts"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Due imperativi con «Sie». In «Biegen Sie rechts ab» il prefisso «ab» va in fondo alla frase.",
+          "type": "translate",
+          "prompt": "Vada dritto e poi giri a destra.",
+          "answers": [
+            "Gehen Sie geradeaus und biegen Sie dann rechts ab",
+            "Gehen Sie geradeaus und dann biegen Sie rechts ab"
+          ],
+          "full": "Gehen Sie geradeaus und biegen Sie dann rechts ab."
+        },
+        {
+          "id": "nach-dem-weg-fragen-naehe",
+          "items": [
+            "in-der-naehe",
+            "bank"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«in der Nähe» è un blocco fisso: vuol dire qui vicino. «die Bank» è la banca.",
+          "type": "translate",
+          "prompt": "La banca è qui vicino.",
+          "answers": [
+            "Die Bank ist hier in der Nähe",
+            "Die Bank ist in der Nähe"
+          ],
+          "full": "Die Bank ist hier in der Nähe."
+        },
+        {
+          "id": "nach-dem-weg-fragen-kreuzung-order",
+          "items": [
+            "kreuzung",
+            "abbiegen",
+            "links"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il verbo sta al primo posto con «Sie». Il prefisso «ab» va in fondo alla frase.",
+          "type": "reorder",
+          "prompt": "Giri a sinistra all'incrocio.",
+          "words": [
+            "links",
+            "Sie",
+            "der",
+            "Kreuzung",
+            "Biegen",
+            "ab",
+            "an"
+          ],
+          "answer": [
+            "Biegen",
+            "Sie",
+            "an",
+            "der",
+            "Kreuzung",
+            "links",
+            "ab"
+          ]
+        },
+        {
+          "id": "nach-dem-weg-fragen-hear-geradeaus",
+          "items": [
+            "geradeaus",
+            "gehen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«geradeaus» vuol dire dritto. «links» è sinistra e «Bus» è l'autobus: nella frase non ci sono.",
+          "type": "listening",
+          "spoken": "Gehen Sie hier geradeaus.",
+          "options": [
+            "Vada dritto da qui.",
+            "Giri a sinistra qui.",
+            "Prenda l'autobus qui."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "nach-dem-weg-fragen-dict-weg",
+          "items": [
+            "weg",
+            "weit"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«zum» è «zu dem»: «der Bahnhof» è maschile. «weit» vuol dire lontano, «nicht weit» non lontano.",
+          "type": "dictation",
+          "spoken": "Der Weg zum Bahnhof ist nicht weit.",
+          "answers": [
+            "Der Weg zum Bahnhof ist nicht weit"
+          ]
+        },
+        {
+          "id": "nach-dem-weg-fragen-pron-bahnhof",
+          "items": [
+            "entschuldigung",
+            "bahnhof"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "Dillo con calma. «Entschuldigung» ha l'accento sulla seconda sillaba.",
+          "type": "pronunciation",
+          "phrase": "Entschuldigung, wo ist der Bahnhof?",
+          "meaning": "Scusi, dov'è la stazione?"
+        }
+      ]
+    },
+    {
+      "id": "am-bahnhof",
+      "title": "Alla stazione",
+      "canDo": "So dire dove vai, quando parte il treno e dove cambi.",
+      "topic": "public",
+      "grammar": "«nach», «zu» e «zu Hause / nach Hause»",
+      "grammarTag": "nach-zu-in-destinations",
+      "intro": {
+        "text": "Per città e paesi senza articolo si usa «nach»: Ich fahre nach Berlin. Per le persone e molti luoghi con articolo si usa «zu»: Ich gehe zum Arzt. A casa: «zu Hause» dice dove sei, «nach Hause» dove vai. «abfahren», «ankommen», «umsteigen», «einsteigen» e «aussteigen» sono verbi separabili: il prefisso va in fondo. Der Zug fährt um zehn Uhr ab. Wir kommen um acht Uhr an.",
+        "examples": [
+          {
+            "text": "Der Zug fährt ab.",
+            "translation": "Il treno parte."
+          },
+          {
+            "text": "Ich fahre nach Wien.",
+            "translation": "Vado a Vienna."
+          },
+          {
+            "text": "Wir steigen in Köln um.",
+            "translation": "Cambiamo a Colonia."
+          },
+          {
+            "text": "Er ist zu Hause.",
+            "translation": "Lui è a casa."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "nach-place",
+          "term": "nach",
+          "meaning": "a, verso (città, paese)",
+          "level": "A1",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Wir fahren nach Italien.",
+              "translation": "Andiamo in Italia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abfahren",
+          "term": "abfahren",
+          "meaning": "partire (mezzo)",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "abgefahren",
+          "preterite": "fuhr ab",
+          "present": {
+            "du": "fährst ab",
+            "er": "fährt ab"
+          },
+          "examples": [
+            {
+              "text": "Der Zug fährt um zehn Uhr ab.",
+              "translation": "Il treno parte alle dieci."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ankommen",
+          "term": "ankommen",
+          "meaning": "arrivare",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "angekommen",
+          "preterite": "kam an",
+          "examples": [
+            {
+              "text": "Wir kommen um acht Uhr an.",
+              "translation": "Arriviamo alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "umsteigen",
+          "term": "umsteigen",
+          "meaning": "cambiare (mezzo)",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "umgestiegen",
+          "preterite": "stieg um",
+          "examples": [
+            {
+              "text": "Wir steigen in Köln um.",
+              "translation": "Cambiamo a Colonia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einsteigen",
+          "term": "einsteigen",
+          "meaning": "salire",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "eingestiegen",
+          "preterite": "stieg ein",
+          "examples": [
+            {
+              "text": "Er steigt in den Bus ein.",
+              "translation": "Sale sull'autobus."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aussteigen",
+          "term": "aussteigen",
+          "meaning": "scendere",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "ausgestiegen",
+          "preterite": "stieg aus",
+          "examples": [
+            {
+              "text": "Sie steigt am Bahnhof aus.",
+              "translation": "Lei scende alla stazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fahrkarte",
+          "term": "Fahrkarte",
+          "meaning": "biglietto",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Fahrkarten",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Fahrkarte ist teuer.",
+              "translation": "Il biglietto è caro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gleis",
+          "term": "Gleis",
+          "meaning": "binario",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Gleise",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Zug fährt auf Gleis drei ab.",
+              "translation": "Il treno parte dal binario tre."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verspaetung",
+          "term": "Verspätung",
+          "meaning": "ritardo",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Verspätungen",
+          "examples": [
+            {
+              "text": "Der Zug hat Verspätung.",
+              "translation": "Il treno è in ritardo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "flughafen",
+          "term": "Flughafen",
+          "meaning": "aeroporto",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Flughäfen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Flughafen ist groß.",
+              "translation": "L'aeroporto è grande."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "nach-hause",
+          "term": "nach Hause",
+          "meaning": "a casa (verso)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich gehe jetzt nach Hause.",
+              "translation": "Adesso vado a casa."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "zu-hause",
+          "term": "zu Hause",
+          "meaning": "a casa (dove sei)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Mein Bruder ist zu Hause.",
+              "translation": "Mio fratello è a casa."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "am-bahnhof-nach",
+          "items": [
+            "nach-place"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con città e paesi senza articolo si usa «nach»: «nach Italien», «nach Berlin». «zum» serve con un nome con articolo.",
+          "type": "choice",
+          "prompt": "Wir fahren ___ Italien. Quale parola?",
+          "options": [
+            "zum",
+            "nach",
+            "in der"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "am-bahnhof-zum-flughafen",
+          "items": [
+            "flughafen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«der Flughafen» è maschile e ha l'articolo: si usa «zu» → «zum». «nach» è per città e paesi senza articolo.",
+          "type": "choice",
+          "prompt": "Anna fährt ___ Flughafen. Quale forma?",
+          "options": [
+            "nach",
+            "zur",
+            "zum"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "am-bahnhof-zu-hause",
+          "items": [
+            "zu-hause"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«zu Hause» dice dove sei. «nach Hause» dice dove vai: «Ich gehe nach Hause».",
+          "type": "choice",
+          "prompt": "Ich bin ___ Hause. (Sono a casa: dove sei)",
+          "options": [
+            "zu",
+            "nach",
+            "in"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "am-bahnhof-gleis",
+          "items": [
+            "gleis",
+            "abfahren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Gleis» è il binario. «abfahren» è separabile: «ab» va in fondo.",
+          "type": "fill",
+          "prompt": "Der Zug fährt auf ___ drei ab. (binario)",
+          "answers": [
+            "Gleis"
+          ],
+          "full": "Der Zug fährt auf Gleis drei ab."
+        },
+        {
+          "id": "am-bahnhof-fahrkarte",
+          "items": [
+            "fahrkarte"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Fahrkarte» è femminile e vuol dire biglietto del treno o dell'autobus.",
+          "type": "fill",
+          "prompt": "Die ___ ist sehr teuer. (il biglietto)",
+          "answers": [
+            "Fahrkarte"
+          ],
+          "full": "Die Fahrkarte ist sehr teuer."
+        },
+        {
+          "id": "am-bahnhof-aussteigen",
+          "items": [
+            "aussteigen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«aussteigen» è separabile: «steigt» sta al secondo posto e «aus» va in fondo.",
+          "type": "fill",
+          "prompt": "Er steigt hier ___. (scende)",
+          "answers": [
+            "aus"
+          ],
+          "full": "Er steigt hier aus."
+        },
+        {
+          "id": "am-bahnhof-abfahren",
+          "items": [
+            "abfahren",
+            "zug"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«abfahren» è separabile: «fährt» al secondo posto, «ab» in fondo. Con «um zehn Uhr» in prima posizione il verbo resta secondo.",
+          "type": "translate",
+          "prompt": "Il treno parte alle dieci.",
+          "answers": [
+            "Der Zug fährt um zehn Uhr ab",
+            "Um zehn Uhr fährt der Zug ab"
+          ],
+          "full": "Der Zug fährt um zehn Uhr ab."
+        },
+        {
+          "id": "am-bahnhof-umsteigen",
+          "items": [
+            "umsteigen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«umsteigen» è separabile: «steige» dopo «ich», «um» in fondo. «in Wien» dice dove cambi.",
+          "type": "translate",
+          "prompt": "Cambio a Vienna.",
+          "answers": [
+            "Ich steige in Wien um"
+          ],
+          "full": "Ich steige in Wien um."
+        },
+        {
+          "id": "am-bahnhof-ankommen",
+          "items": [
+            "ankommen",
+            "zug",
+            "nach-place"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Per una città si usa «nach»: «nach Wien». «ankommen» è separabile: «an» va in fondo.",
+          "type": "translate",
+          "prompt": "Il treno per Vienna arriva alle otto.",
+          "answers": [
+            "Der Zug nach Wien kommt um acht Uhr an",
+            "Um acht Uhr kommt der Zug nach Wien an"
+          ],
+          "full": "Der Zug nach Wien kommt um acht Uhr an."
+        },
+        {
+          "id": "am-bahnhof-einsteigen",
+          "items": [
+            "einsteigen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«einsteigen» è separabile: «steigt» al secondo posto e «ein» in fondo. Si può anche iniziare con «In Köln».",
+          "type": "reorder",
+          "prompt": "Lui sale a Colonia.",
+          "words": [
+            "ein",
+            "Er",
+            "in",
+            "steigt",
+            "Köln"
+          ],
+          "answer": [
+            "Er",
+            "steigt",
+            "in",
+            "Köln",
+            "ein"
+          ],
+          "orders": [
+            [
+              "In",
+              "Köln",
+              "steigt",
+              "er",
+              "ein"
+            ]
+          ]
+        },
+        {
+          "id": "am-bahnhof-hear-nach-hause",
+          "items": [
+            "nach-hause"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«nach Hause» dice dove vai: andiamo a casa. Per «siamo a casa» si direbbe «zu Hause». «morgen» è domani.",
+          "type": "listening",
+          "spoken": "Wir fahren morgen nach Hause.",
+          "options": [
+            "Domani siamo a casa.",
+            "Domani andiamo a casa.",
+            "Oggi andiamo a casa."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "am-bahnhof-dict-verspaetung",
+          "items": [
+            "verspaetung",
+            "zug"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«die Verspätung» è il ritardo. «Der Zug hat Verspätung» vuol dire che il treno è in ritardo.",
+          "type": "dictation",
+          "spoken": "Der Zug nach Wien hat Verspätung.",
+          "answers": [
+            "Der Zug nach Wien hat Verspätung"
+          ]
+        },
+        {
+          "id": "am-bahnhof-gender-flughafen",
+          "items": [
+            "flughafen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «der Flughafen», maschile: «Der Flughafen ist groß».",
+          "type": "gender",
+          "noun": "Flughafen",
+          "answer": "masculine"
+        }
+      ]
+    },
+    {
+      "id": "welcher-bus",
+      "title": "Quale autobus?",
+      "canDo": "So chiedere quale mezzo o quale luogo e capire che cosa cerca un turista.",
+      "topic": "public",
+      "grammar": "«welcher / welche / welches» all'accusativo",
+      "grammarTag": "question-welcher",
+      "intro": {
+        "text": "«welcher» vuol dire quale e segue il genere come «der»: welcher Bus (m), welche Linie (f), welches Schiff (n), welche Busse (plurale). All'accusativo cambia solo il maschile: welchen Bus? Welche Linie fährt zum Rathaus? Welchen Stadtplan suchst du? Il turista cerca qualcosa: Der Tourist sucht das Rathaus.",
+        "examples": [
+          {
+            "text": "Welcher Bus fährt zum Markt?",
+            "translation": "Quale autobus va al mercato?"
+          },
+          {
+            "text": "Welche Linie nehme ich?",
+            "translation": "Quale linea prendo?"
+          },
+          {
+            "text": "Welches Schiff ist das?",
+            "translation": "Che nave è questa?"
+          },
+          {
+            "text": "Welchen Bus nimmst du?",
+            "translation": "Quale autobus prendi?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "welcher",
+          "term": "welcher",
+          "meaning": "quale",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Welcher Bus fährt zum Markt?",
+              "translation": "Quale autobus va al mercato?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "linie",
+          "term": "Linie",
+          "meaning": "linea",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Linien",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Linie fünf fährt zum Bahnhof.",
+              "translation": "La linea cinque va alla stazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "haltestelle",
+          "term": "Haltestelle",
+          "meaning": "fermata",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Haltestellen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Haltestelle ist hier.",
+              "translation": "La fermata è qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stadtplan",
+          "term": "Stadtplan",
+          "meaning": "piantina della città",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Stadtpläne",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich suche den Stadtplan.",
+              "translation": "Cerco la piantina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "platz",
+          "term": "Platz",
+          "meaning": "piazza; posto",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Plätze",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Rathaus ist am Platz.",
+              "translation": "Il municipio è in piazza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rathaus",
+          "term": "Rathaus",
+          "meaning": "municipio",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Rathäuser",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Rathaus ist alt.",
+              "translation": "Il municipio è antico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "turm",
+          "term": "Turm",
+          "meaning": "torre",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Türme",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Turm ist sehr hoch.",
+              "translation": "La torre è molto alta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bruecke",
+          "term": "Brücke",
+          "meaning": "ponte",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Brücken",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Brücke ist neu.",
+              "translation": "Il ponte è nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schiff",
+          "term": "Schiff",
+          "meaning": "nave",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Schiffe",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Schiff ist groß.",
+              "translation": "La nave è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tourist",
+          "term": "Tourist",
+          "meaning": "turista (uomo)",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Touristen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Tourist ist müde.",
+              "translation": "Il turista è stanco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "suchen",
+          "term": "suchen",
+          "meaning": "cercare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gesucht",
+          "preterite": "suchte",
+          "examples": [
+            {
+              "text": "Ich suche den Bahnhof.",
+              "translation": "Cerco la stazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zeigen",
+          "term": "zeigen",
+          "meaning": "mostrare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gezeigt",
+          "preterite": "zeigte",
+          "examples": [
+            {
+              "text": "Sie zeigt den Weg.",
+              "translation": "Lei mostra la strada."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "welcher-bus-linie",
+          "items": [
+            "linie"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«die Linie» è femminile: «welche Linie». «welcher» è per i maschili, «welches» per i neutri.",
+          "type": "choice",
+          "prompt": "___ Linie fährt zum Rathaus? Quale forma?",
+          "options": [
+            "Welcher",
+            "Welche",
+            "Welches"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "welcher-bus-welchen",
+          "items": [
+            "bus"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«der Bus» è maschile e qui è complemento oggetto: all'accusativo «welchen Bus». «welcher Bus» sarebbe il soggetto.",
+          "type": "choice",
+          "prompt": "___ Bus nehme ich? (accusativo)",
+          "options": [
+            "Welcher",
+            "Welches",
+            "Welchen"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "welcher-bus-platz",
+          "items": [
+            "platz",
+            "rathaus"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Qui «der Platz» è la piazza. In altri contesti vuol dire anche posto. «am» è «an dem».",
+          "type": "choice",
+          "prompt": "Che cosa vuol dire «Platz» in «Das Rathaus ist am Platz»?",
+          "options": [
+            "piazza",
+            "ponte",
+            "torre"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "welcher-bus-schiff",
+          "items": [
+            "schiff"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Schiff» è neutro: «welches Schiff». Soggetto e neutro: la forma è «welches».",
+          "type": "fill",
+          "prompt": "___ Schiff fährt nach Italien? (quale)",
+          "answers": [
+            "Welches"
+          ],
+          "full": "Welches Schiff fährt nach Italien?"
+        },
+        {
+          "id": "welcher-bus-stadtplan",
+          "items": [
+            "stadtplan"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Stadtplan» è maschile e complemento oggetto di «suchen»: «welchen Stadtplan».",
+          "type": "fill",
+          "prompt": "___ Stadtplan suchst du? (quale)",
+          "answers": [
+            "Welchen"
+          ],
+          "full": "Welchen Stadtplan suchst du?"
+        },
+        {
+          "id": "welcher-bus-haltestelle",
+          "items": [
+            "haltestelle"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Haltestelle» è la fermata dell'autobus o del tram, femminile.",
+          "type": "fill",
+          "prompt": "Ich suche die ___. (la fermata)",
+          "answers": [
+            "Haltestelle"
+          ],
+          "full": "Ich suche die Haltestelle."
+        },
+        {
+          "id": "welcher-bus-rathaus",
+          "items": [
+            "linie",
+            "rathaus"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Linie» è femminile: «welche Linie». «das Rathaus» è neutro: con «zu» diventa «zum Rathaus».",
+          "type": "translate",
+          "prompt": "Quale linea va al municipio?",
+          "answers": [
+            "Welche Linie fährt zum Rathaus"
+          ],
+          "full": "Welche Linie fährt zum Rathaus?"
+        },
+        {
+          "id": "welcher-bus-zug",
+          "items": [
+            "welcher"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Zug» è maschile e soggetto: «welcher Zug». Per una città si usa «nach».",
+          "type": "translate",
+          "prompt": "Quale treno va a Vienna?",
+          "answers": [
+            "Welcher Zug fährt nach Wien"
+          ],
+          "full": "Welcher Zug fährt nach Wien?"
+        },
+        {
+          "id": "welcher-bus-bruecke",
+          "items": [
+            "tourist",
+            "bruecke",
+            "suchen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Tourist» è maschile; «suchen» al singolare fa «sucht». «die Brücke» è femminile.",
+          "type": "translate",
+          "prompt": "Il turista cerca il ponte.",
+          "answers": [
+            "Der Tourist sucht die Brücke"
+          ],
+          "full": "Der Tourist sucht die Brücke."
+        },
+        {
+          "id": "welcher-bus-zeigen",
+          "items": [
+            "zeigen",
+            "stadtplan"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «Sie» l'imperativo è l'infinito più «Sie». «der Stadtplan» è maschile e complemento oggetto: «den Stadtplan». Qui «mi» non si traduce.",
+          "type": "translate",
+          "prompt": "Mi mostri la piantina, per favore.",
+          "answers": [
+            "Zeigen Sie bitte den Stadtplan",
+            "Zeigen Sie den Stadtplan bitte",
+            "Bitte zeigen Sie den Stadtplan"
+          ],
+          "full": "Zeigen Sie bitte den Stadtplan."
+        },
+        {
+          "id": "welcher-bus-turm",
+          "items": [
+            "turm",
+            "platz"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«am» è «an dem» e dice dove si trova la torre: «am Platz».",
+          "type": "reorder",
+          "prompt": "La torre è in piazza.",
+          "words": [
+            "am",
+            "Der",
+            "Turm",
+            "Platz",
+            "ist"
+          ],
+          "answer": [
+            "Der",
+            "Turm",
+            "ist",
+            "am",
+            "Platz"
+          ]
+        },
+        {
+          "id": "welcher-bus-hear-touristen",
+          "items": [
+            "tourist",
+            "haltestelle",
+            "suchen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Touristen» è il plurale, «suchen» vuol dire cercare. «Der Tourist sucht» sarebbe il singolare.",
+          "type": "listening",
+          "spoken": "Die Touristen suchen die Haltestelle.",
+          "options": [
+            "I turisti trovano la fermata.",
+            "Il turista cerca la fermata.",
+            "I turisti cercano la fermata."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "welcher-bus-dict-rathaus",
+          "items": [
+            "rathaus",
+            "turm"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Il soggetto è doppio («das Rathaus» e «der Turm»), quindi il verbo è al plurale: «sind».",
+          "type": "dictation",
+          "spoken": "Das Rathaus und der Turm sind sehr alt.",
+          "answers": [
+            "Das Rathaus und der Turm sind sehr alt"
+          ]
+        },
+        {
+          "id": "welcher-bus-gender-turm",
+          "items": [
+            "turm"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «der Turm», maschile: «der Turm ist hoch».",
+          "type": "gender",
+          "noun": "Turm",
+          "answer": "masculine"
+        }
+      ]
+    },
+    {
+      "id": "im-buero",
+      "title": "In ufficio",
+      "canDo": "So raccontare che cosa succede in ufficio durante la giornata.",
+      "topic": "work",
+      "grammar": "L'ordine tempo-modo-luogo: Ich fahre jeden Tag mit dem Bus ins Büro.",
+      "grammarTag": "time-manner-place",
+      "intro": {
+        "text": "Nella frase tedesca l'ordine di solito è: prima il tempo, poi il modo, poi il luogo. Ich fahre jeden Tag mit dem Bus ins Büro. Tempo: jeden Tag. Modo: mit dem Bus. Luogo: ins Büro. Si può mettere il tempo in prima posizione: Jeden Tag fahre ich mit dem Bus ins Büro. Il verbo resta secondo. «beginnen» e «dauern» parlano di quando qualcosa comincia e quanto dura.",
+        "examples": [
+          {
+            "text": "Die Besprechung beginnt um neun Uhr.",
+            "translation": "La riunione comincia alle nove."
+          },
+          {
+            "text": "Ich fahre jeden Tag mit dem Bus ins Büro.",
+            "translation": "Vado in ufficio in autobus ogni giorno."
+          },
+          {
+            "text": "Die Pause dauert eine Stunde.",
+            "translation": "La pausa dura un'ora."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "firma",
+          "term": "Firma",
+          "meaning": "azienda, ditta",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Firmen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Meine Firma ist in der Stadt.",
+              "translation": "La mia azienda è in città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "chef",
+          "term": "Chef",
+          "meaning": "capo",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Chefs",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Chef ist nett.",
+              "translation": "Il capo è simpatico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "chefin",
+          "term": "Chefin",
+          "meaning": "capa",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Chefinnen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Chefin ist heute im Büro.",
+              "translation": "La capa oggi è in ufficio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kollege",
+          "term": "Kollege",
+          "meaning": "collega (uomo)",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Kollegen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Mein Kollege ist müde.",
+              "translation": "Il mio collega è stanco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kollegin",
+          "term": "Kollegin",
+          "meaning": "collega (donna)",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Kolleginnen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Meine Kollegin ist sehr nett.",
+              "translation": "La mia collega è molto simpatica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "besprechung",
+          "term": "Besprechung",
+          "meaning": "riunione",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Besprechungen",
+          "examples": [
+            {
+              "text": "Die Besprechung ist wichtig.",
+              "translation": "La riunione è importante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "pause",
+          "term": "Pause",
+          "meaning": "pausa",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Pausen",
+          "examples": [
+            {
+              "text": "Wir machen jetzt Pause.",
+              "translation": "Adesso facciamo pausa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beginnen",
+          "term": "beginnen",
+          "meaning": "cominciare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "begonnen",
+          "preterite": "begann",
+          "examples": [
+            {
+              "text": "Die Arbeit beginnt um acht Uhr.",
+              "translation": "Il lavoro comincia alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "dauern",
+          "term": "dauern",
+          "meaning": "durare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gedauert",
+          "preterite": "dauerte",
+          "examples": [
+            {
+              "text": "Die Pause dauert eine Stunde.",
+              "translation": "La pausa dura un'ora."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "jeden-tag",
+          "term": "jeden Tag",
+          "meaning": "ogni giorno",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich arbeite jeden Tag.",
+              "translation": "Lavoro ogni giorno."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "im-buero-firma",
+          "items": [
+            "firma"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«die Firma» è l'azienda. Per la firma sotto un documento si dice «die Unterschrift»: attenzione al falso amico.",
+          "type": "choice",
+          "prompt": "Anna arbeitet in der Firma. Dove lavora Anna?",
+          "options": [
+            "In un'azienda",
+            "Sotto una firma",
+            "In un negozio"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "im-buero-ordnung",
+          "items": [
+            "jeden-tag"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Il verbo sta sempre al secondo posto. Se «Jeden Tag» è al primo, il soggetto viene dopo il verbo: «fahre ich».",
+          "type": "choice",
+          "prompt": "Quale frase ha l'ordine giusto?",
+          "options": [
+            "Jeden Tag ich fahre ins Büro.",
+            "Jeden Tag fahre ich ins Büro.",
+            "Ich jeden Tag fahre ins Büro."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "im-buero-beginnt",
+          "items": [
+            "beginnen",
+            "pause"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«beginnen» è regolare nel presente: con «die Pause» il verbo fa «beginnt».",
+          "type": "fill",
+          "prompt": "Die Pause ___ um zwölf Uhr. (comincia)",
+          "answers": [
+            "beginnt"
+          ],
+          "full": "Die Pause beginnt um zwölf Uhr."
+        },
+        {
+          "id": "im-buero-dauert",
+          "items": [
+            "dauern",
+            "besprechung"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«dauern» vuol dire durare. Con un soggetto singolare fa «dauert».",
+          "type": "fill",
+          "prompt": "Die Besprechung ___ nicht lange. (dura)",
+          "answers": [
+            "dauert"
+          ],
+          "full": "Die Besprechung dauert nicht lange."
+        },
+        {
+          "id": "im-buero-kollegin",
+          "items": [
+            "kollegin"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "La donna è «die Kollegin», con «-in». L'uomo è «der Kollege».",
+          "type": "fill",
+          "prompt": "Meine ___ heißt Anna. (la collega)",
+          "answers": [
+            "Kollegin"
+          ],
+          "full": "Meine Kollegin heißt Anna."
+        },
+        {
+          "id": "im-buero-strassenbahn",
+          "items": [
+            "jeden-tag",
+            "strassenbahn"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "L'ordine è tempo, modo, luogo: «jeden Tag», «mit der Straßenbahn», «ins Büro». Con «Jeden Tag» in prima posizione il verbo resta secondo.",
+          "type": "translate",
+          "prompt": "Vado in ufficio ogni giorno in tram.",
+          "answers": [
+            "Ich fahre jeden Tag mit der Straßenbahn ins Büro",
+            "Jeden Tag fahre ich mit der Straßenbahn ins Büro",
+            "Ich fahre jeden Tag mit der Straßenbahn zur Arbeit",
+            "Jeden Tag fahre ich mit der Straßenbahn zur Arbeit"
+          ],
+          "full": "Ich fahre jeden Tag mit der Straßenbahn ins Büro."
+        },
+        {
+          "id": "im-buero-chef",
+          "items": [
+            "chef",
+            "besprechung",
+            "beginnen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Besprechung» è femminile e complemento oggetto: resta «die». Il tempo «um neun Uhr» può stare in prima posizione.",
+          "type": "translate",
+          "prompt": "Il capo comincia la riunione alle nove.",
+          "answers": [
+            "Der Chef beginnt die Besprechung um neun Uhr",
+            "Um neun Uhr beginnt der Chef die Besprechung",
+            "Der Chef fängt die Besprechung um neun Uhr an"
+          ],
+          "full": "Der Chef beginnt die Besprechung um neun Uhr."
+        },
+        {
+          "id": "im-buero-kollegin-anruf",
+          "items": [
+            "kollegin",
+            "chef"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«anrufen» è separabile: «ruft» al secondo posto e «an» in fondo. «der Chef» all'accusativo diventa «den Chef».",
+          "type": "translate",
+          "prompt": "La mia collega chiama il capo.",
+          "answers": [
+            "Meine Kollegin ruft den Chef an"
+          ],
+          "full": "Meine Kollegin ruft den Chef an."
+        },
+        {
+          "id": "im-buero-pause",
+          "items": [
+            "pause"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Pause machen» vuol dire fare una pausa. Il verbo sta al secondo posto; il tempo può anche aprire la frase.",
+          "type": "reorder",
+          "prompt": "Faccio pausa alle dodici.",
+          "words": [
+            "Pause",
+            "mache",
+            "Uhr",
+            "Ich",
+            "zwölf",
+            "um"
+          ],
+          "answer": [
+            "Ich",
+            "mache",
+            "um",
+            "zwölf",
+            "Uhr",
+            "Pause"
+          ],
+          "orders": [
+            [
+              "Um",
+              "zwölf",
+              "Uhr",
+              "mache",
+              "ich",
+              "Pause"
+            ]
+          ]
+        },
+        {
+          "id": "im-buero-hear-chefin",
+          "items": [
+            "chefin",
+            "besprechung"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«die Chefin» è la capa (donna). Il capo uomo è «der Chef». «Besprechung» è la riunione.",
+          "type": "listening",
+          "spoken": "Die Chefin hat eine Besprechung.",
+          "options": [
+            "Il capo ha una riunione.",
+            "La capa ha una riunione.",
+            "La capa ha una pausa."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "im-buero-dict-kollegen",
+          "items": [
+            "kollege"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Kollegen» è il plurale di «der Kollege». Con «meine» e il plurale il verbo fa «sind».",
+          "type": "dictation",
+          "spoken": "Meine Kollegen sind sehr nett.",
+          "answers": [
+            "Meine Kollegen sind sehr nett"
+          ]
+        },
+        {
+          "id": "im-buero-gender-besprechung",
+          "items": [
+            "besprechung"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «die Besprechung», femminile: «die Besprechung beginnt».",
+          "type": "gender",
+          "noun": "Besprechung",
+          "answer": "feminine"
+        },
+        {
+          "id": "im-buero-reading",
+          "items": [
+            "jeden-tag",
+            "besprechung",
+            "beginnen",
+            "dauern",
+            "pause",
+            "chefin"
+          ],
+          "skill": "reading",
+          "activity": "reading",
+          "explanation": "Leggi il testo con calma: Paul prende il tram, la riunione dura un'ora e a chiamare è la capa.",
+          "type": "reading",
+          "passage": "Paul fährt jeden Tag mit der Straßenbahn ins Büro. Er kommt früh an. Um neun Uhr beginnt die Besprechung. Sie dauert eine Stunde. Dann macht Paul Pause. Die Chefin ruft Paul an.",
+          "questions": [
+            {
+              "prompt": "Come va Paul in ufficio?",
+              "options": [
+                "In tram",
+                "In autobus",
+                "In bicicletta"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Quanto dura la riunione?",
+              "options": [
+                "Un'ora",
+                "Due ore",
+                "Mezz'ora"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Chi chiama Paul?",
+              "options": [
+                "Il capo",
+                "La capa",
+                "Una collega"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

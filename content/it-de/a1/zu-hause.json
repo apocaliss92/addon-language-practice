@@ -1,0 +1,2369 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A1",
+  "id": "zu-hause",
+  "title": "A casa",
+  "lessons": [
+    {
+      "id": "meine-wohnung",
+      "title": "C'è un balcone?",
+      "canDo": "So dire quali stanze ci sono nella mia casa e com'è.",
+      "topic": "personal",
+      "grammar": "«es gibt» + accusativo: c'è, ci sono (Es gibt einen Balkon)",
+      "grammarTag": "es-gibt",
+      "intro": {
+        "text": "«es gibt» vuol dire c'è e ci sono, e non cambia mai. Quello che c'è va all'accusativo: il maschile fa «einen» o «keinen» (Es gibt einen Balkon. Es gibt keinen Keller.); femminile, neutro e plurale restano uguali (Es gibt eine Küche. Es gibt ein Bad. Es gibt zwei Zimmer.). Non dire «Es ist ein Balkon»: vuol dire «è un balcone». Per ora impara «es gibt» come un blocco unico; il verbo «geben» arriva più avanti. «die Miete» è l'affitto, «der Keller» è la cantina.",
+        "examples": [
+          {
+            "text": "Es gibt einen Balkon.",
+            "translation": "C'è un balcone."
+          },
+          {
+            "text": "Gibt es einen Garten?",
+            "translation": "C'è un giardino?"
+          },
+          {
+            "text": "Es gibt keinen Keller.",
+            "translation": "Non c'è la cantina."
+          },
+          {
+            "text": "Es gibt zwei Zimmer.",
+            "translation": "Ci sono due stanze."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "es-gibt",
+          "term": "es gibt",
+          "meaning": "c'è, ci sono",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Es gibt einen Balkon.",
+              "translation": "C'è un balcone."
+            },
+            {
+              "text": "Es gibt zwei Zimmer.",
+              "translation": "Ci sono due stanze."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wohnung",
+          "term": "Wohnung",
+          "meaning": "appartamento",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Wohnungen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Wohnung ist hell.",
+              "translation": "L'appartamento è luminoso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kueche",
+          "term": "Küche",
+          "meaning": "cucina (la stanza)",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Küchen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Küche ist klein.",
+              "translation": "La cucina è piccola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bad",
+          "term": "Bad",
+          "meaning": "bagno",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Bäder",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Bad ist dunkel.",
+              "translation": "Il bagno è buio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schlafzimmer",
+          "term": "Schlafzimmer",
+          "meaning": "camera da letto",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Schlafzimmer",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Schlafzimmer ist groß.",
+              "translation": "La camera da letto è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wohnzimmer",
+          "term": "Wohnzimmer",
+          "meaning": "soggiorno",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Wohnzimmer",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Wohnzimmer ist hell.",
+              "translation": "Il soggiorno è luminoso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "balkon",
+          "term": "Balkon",
+          "meaning": "balcone",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Balkone",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Balkon ist klein.",
+              "translation": "Il balcone è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "garten",
+          "term": "Garten",
+          "meaning": "giardino",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Gärten",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Garten ist groß.",
+              "translation": "Il giardino è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "keller",
+          "term": "Keller",
+          "meaning": "cantina",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Keller",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Keller ist dunkel.",
+              "translation": "La cantina è buia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "miete",
+          "term": "Miete",
+          "meaning": "affitto (da pagare)",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Mieten",
+          "examples": [
+            {
+              "text": "Die Miete ist teuer.",
+              "translation": "L'affitto è caro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "hell",
+          "term": "hell",
+          "meaning": "chiaro, luminoso",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Zimmer ist sehr hell.",
+              "translation": "La stanza è molto luminosa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "dunkel",
+          "term": "dunkel",
+          "meaning": "buio, scuro",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Keller ist dunkel.",
+              "translation": "La cantina è buia."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "meine-wohnung-balkon",
+          "items": [
+            "es-gibt",
+            "balkon"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«es gibt» vuol dire c'è e ci sono. Dopo viene l'accusativo: il maschile fa «einen». «Es ist ein Balkon» vuol dire «è un balcone», non «c'è».",
+          "type": "choice",
+          "prompt": "Come dici in tedesco «C'è un balcone»?",
+          "options": [
+            "Es ist ein Balkon.",
+            "Es gibt einen Balkon.",
+            "Es gibt ein Balkon."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "meine-wohnung-garten",
+          "items": [
+            "es-gibt",
+            "garten",
+            "kein"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «es gibt» il maschile all'accusativo fa «keinen». Per il femminile e il neutro non cambia: «keine Küche», «kein Bad».",
+          "type": "choice",
+          "prompt": "Come dici «Non c'è un giardino»?",
+          "options": [
+            "Es gibt keinen Garten.",
+            "Es gibt kein Garten.",
+            "Es gibt nicht Garten."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "meine-wohnung-miete",
+          "items": [
+            "miete"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«die Miete» è l'affitto che si paga ogni mese. La stanza si dice «das Zimmer».",
+          "type": "choice",
+          "prompt": "Che cosa vuol dire «die Miete»?",
+          "options": [
+            "la stanza",
+            "il mutuo",
+            "l'affitto"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "meine-wohnung-gibt",
+          "items": [
+            "es-gibt",
+            "garten"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«es gibt» non cambia: vale per una cosa sola e per più cose. Quello che c'è va all'accusativo: «einen Garten».",
+          "type": "fill",
+          "prompt": "Es ___ einen Garten. (c'è)",
+          "answers": [
+            "gibt"
+          ],
+          "full": "Es gibt einen Garten."
+        },
+        {
+          "id": "meine-wohnung-keller",
+          "items": [
+            "keller",
+            "kein"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Keller» è maschile e qui è la cosa che c'è (o non c'è), quindi all'accusativo: «keinen».",
+          "type": "fill",
+          "prompt": "Es gibt ___ Keller. (nessuno)",
+          "answers": [
+            "keinen"
+          ],
+          "full": "Es gibt keinen Keller."
+        },
+        {
+          "id": "meine-wohnung-bad",
+          "items": [
+            "bad",
+            "dunkel"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Bad» è il bagno e «dunkel» vuol dire buio. Il plurale di «Bad» è «Bäder».",
+          "type": "fill",
+          "prompt": "Das ___ ist dunkel. (il bagno)",
+          "answers": [
+            "Bad"
+          ],
+          "full": "Das Bad ist dunkel."
+        },
+        {
+          "id": "meine-wohnung-wohnung-miete",
+          "items": [
+            "wohnung",
+            "hell",
+            "miete"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«aber» non conta come primo posto: dopo di lui viene il soggetto e poi il verbo. «hell» vuol dire luminoso, chiaro.",
+          "type": "translate",
+          "prompt": "L'appartamento è luminoso, ma l'affitto è caro.",
+          "answers": [
+            "Die Wohnung ist hell, aber die Miete ist teuer",
+            "Die Wohnung ist hell, die Miete ist aber teuer"
+          ],
+          "full": "Die Wohnung ist hell, aber die Miete ist teuer."
+        },
+        {
+          "id": "meine-wohnung-kueche-bad",
+          "items": [
+            "kueche",
+            "bad",
+            "hell",
+            "dunkel"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Küche» è femminile e «das Bad» neutro: l'articolo non segue l'italiano («il bagno» è maschile). «dunkel» è il contrario di «hell».",
+          "type": "translate",
+          "prompt": "La cucina è luminosa, ma il bagno è buio.",
+          "answers": [
+            "Die Küche ist hell, aber das Bad ist dunkel",
+            "Die Küche ist hell, das Bad ist aber dunkel"
+          ],
+          "full": "Die Küche ist hell, aber das Bad ist dunkel."
+        },
+        {
+          "id": "meine-wohnung-garten-order",
+          "items": [
+            "es-gibt",
+            "garten"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "In una domanda il verbo sta al primo posto: «Gibt es ...?». L'oggetto «einen Garten» è all'accusativo. «hier» può stare prima o dopo.",
+          "type": "reorder",
+          "prompt": "C'è un giardino qui?",
+          "words": [
+            "einen",
+            "Gibt",
+            "Garten",
+            "hier",
+            "es"
+          ],
+          "answer": [
+            "Gibt",
+            "es",
+            "hier",
+            "einen",
+            "Garten"
+          ],
+          "orders": [
+            [
+              "Gibt",
+              "es",
+              "einen",
+              "Garten",
+              "hier"
+            ]
+          ]
+        },
+        {
+          "id": "meine-wohnung-hear-wohnzimmer",
+          "items": [
+            "es-gibt",
+            "wohnzimmer",
+            "balkon",
+            "kein"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«ein Wohnzimmer» c'è; «keinen Balkon» non c'è. «aber» vuol dire ma.",
+          "type": "listening",
+          "spoken": "Es gibt ein Wohnzimmer, aber keinen Balkon.",
+          "options": [
+            "C'è un balcone, ma non c'è un soggiorno.",
+            "C'è un soggiorno, ma non c'è un balcone.",
+            "Non ci sono né il soggiorno né il balcone."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "meine-wohnung-dict-schlafzimmer",
+          "items": [
+            "wohnung",
+            "schlafzimmer",
+            "kueche"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«das Schlafzimmer» è neutro (ein), «die Küche» è femminile (eine). Anche «hat» si scrive con una sola «t».",
+          "type": "dictation",
+          "spoken": "Die Wohnung hat ein Schlafzimmer und eine Küche.",
+          "answers": [
+            "Die Wohnung hat ein Schlafzimmer und eine Küche"
+          ]
+        },
+        {
+          "id": "meine-wohnung-gender-bad",
+          "items": [
+            "bad"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «das Bad»: neutro, anche se in italiano «il bagno» è maschile. Il genere va imparato insieme al nome.",
+          "type": "gender",
+          "noun": "Bad",
+          "answer": "neuter"
+        }
+      ]
+    },
+    {
+      "id": "im-wohnzimmer",
+      "title": "Nel soggiorno",
+      "canDo": "So dire in quale stanza si trova una cosa.",
+      "topic": "personal",
+      "grammar": "«in» + dativo (wo?): im Wohnzimmer, in der Küche",
+      "grammarTag": "dative-in-location",
+      "intro": {
+        "text": "Per dire dove si trova una cosa si usa «in» con il dativo: der → dem, das → dem, die → der. «in dem» si contrae in «im»: im Wohnzimmer, im Bad, im Garten (maschile e neutro); per il femminile si dice «in der»: in der Küche. Per ora solo il singolare. La domanda è «Wo ...?». I verbi «stehen» (stare in piedi) e «liegen» (stare disteso) dicono anche com'è la cosa: l'armadio «steht», il tappeto «liegt». Il movimento («in die Küche gehen») arriva nell'unità dopo.",
+        "examples": [
+          {
+            "text": "Das Sofa steht im Wohnzimmer.",
+            "translation": "Il divano sta in soggiorno."
+          },
+          {
+            "text": "Der Herd steht in der Küche.",
+            "translation": "I fornelli sono in cucina."
+          },
+          {
+            "text": "Die Milch ist im Kühlschrank.",
+            "translation": "Il latte è nel frigorifero."
+          },
+          {
+            "text": "Der Teppich liegt im Wohnzimmer.",
+            "translation": "Il tappeto è in soggiorno."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "in",
+          "term": "in",
+          "meaning": "in; (luogo) a, in",
+          "level": "A1",
+          "contrast": [
+            "wo? + dativo"
+          ],
+          "examples": [
+            {
+              "text": "Das Regal ist in der Küche.",
+              "translation": "Lo scaffale è in cucina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "im",
+          "term": "im",
+          "meaning": "nel, nello (= in dem)",
+          "level": "A1",
+          "contrast": [
+            "im = in dem"
+          ],
+          "examples": [
+            {
+              "text": "Die Milch ist im Kühlschrank.",
+              "translation": "Il latte è nel frigorifero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sofa",
+          "term": "Sofa",
+          "meaning": "divano",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Sofas",
+          "illustrable": true,
+          "contrast": [
+            "genere: das Sofa"
+          ],
+          "examples": [
+            {
+              "text": "Das Sofa ist neu.",
+              "translation": "Il divano è nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schrank",
+          "term": "Schrank",
+          "meaning": "armadio",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Schränke",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Schrank ist groß.",
+              "translation": "L'armadio è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "regal",
+          "term": "Regal",
+          "meaning": "scaffale, libreria",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Regale",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Regal ist klein.",
+              "translation": "Lo scaffale è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "spiegel",
+          "term": "Spiegel",
+          "meaning": "specchio",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Spiegel",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Spiegel ist sehr schön.",
+              "translation": "Lo specchio è molto bello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "teppich",
+          "term": "Teppich",
+          "meaning": "tappeto",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Teppiche",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Teppich ist neu.",
+              "translation": "Il tappeto è nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "herd",
+          "term": "Herd",
+          "meaning": "fornelli, cucina (l'apparecchio)",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Herde",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Herd ist kaputt.",
+              "translation": "I fornelli sono rotti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kuehlschrank",
+          "term": "Kühlschrank",
+          "meaning": "frigorifero",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Kühlschränke",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Kühlschrank ist groß.",
+              "translation": "Il frigorifero è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "waschmaschine",
+          "term": "Waschmaschine",
+          "meaning": "lavatrice",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Waschmaschinen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Waschmaschine ist neu.",
+              "translation": "La lavatrice è nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "stehen",
+          "term": "stehen",
+          "meaning": "stare in piedi; essere (in verticale)",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gestanden",
+          "preterite": "stand",
+          "examples": [
+            {
+              "text": "Der Schrank steht hier.",
+              "translation": "L'armadio sta qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "liegen",
+          "term": "liegen",
+          "meaning": "stare disteso; essere (in orizzontale)",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gelegen",
+          "preterite": "lag",
+          "examples": [
+            {
+              "text": "Der Teppich liegt hier.",
+              "translation": "Il tappeto sta qui."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "im-wohnzimmer-sofa",
+          "items": [
+            "im",
+            "sofa",
+            "wohnzimmer"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«das Wohnzimmer» è neutro: «in dem» diventa «im». «in der» è per il femminile.",
+          "type": "choice",
+          "prompt": "Quale forma completa la frase? «Das Sofa steht ___ Wohnzimmer.»",
+          "options": [
+            "in der",
+            "im",
+            "in den"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "im-wohnzimmer-herd",
+          "items": [
+            "in",
+            "herd",
+            "kueche"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«die Küche» è femminile: «in der». «in die» è l'accusativo e vale per chi va in cucina, non per un posto fisso.",
+          "type": "choice",
+          "prompt": "Quale forma completa la frase? «Der Herd steht ___ Küche.»",
+          "options": [
+            "im",
+            "in die",
+            "in der"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "im-wohnzimmer-teppich",
+          "items": [
+            "liegen",
+            "teppich",
+            "wohnzimmer"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Una cosa distesa «liegt»; una cosa in piedi «steht». Il tappeto sta steso, quindi «liegt».",
+          "type": "choice",
+          "prompt": "Il tappeto è steso a terra. Quale verbo completa «Der Teppich ___ im Wohnzimmer»?",
+          "options": [
+            "liegt",
+            "steht",
+            "geht"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "im-wohnzimmer-bad",
+          "items": [
+            "im",
+            "waschmaschine"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Bad» è neutro: «in dem» diventa «im». Si dice di solito «im»; «in dem» è corretto ma più marcato.",
+          "type": "fill",
+          "prompt": "Die Waschmaschine steht ___ Bad. (nel)",
+          "answers": [
+            "im",
+            "in dem"
+          ],
+          "full": "Die Waschmaschine steht im Bad."
+        },
+        {
+          "id": "im-wohnzimmer-wohnung",
+          "items": [
+            "in",
+            "wohnung"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Wohnung» è femminile: dopo «in» (wo?) si dice «in der».",
+          "type": "fill",
+          "prompt": "Die Katze ist in ___ Wohnung. (la)",
+          "answers": [
+            "der"
+          ],
+          "full": "Die Katze ist in der Wohnung."
+        },
+        {
+          "id": "im-wohnzimmer-kuehlschrank",
+          "items": [
+            "stehen",
+            "kuehlschrank"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il frigorifero è alto e sta in piedi: «steht». Va bene anche «ist», ma qui esercitiamo «stehen».",
+          "type": "fill",
+          "prompt": "Der Kühlschrank ___ in der Küche. (sta in piedi)",
+          "answers": [
+            "steht",
+            "ist"
+          ],
+          "full": "Der Kühlschrank steht in der Küche."
+        },
+        {
+          "id": "im-wohnzimmer-milch",
+          "items": [
+            "milch",
+            "im",
+            "kuehlschrank"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Kühlschrank» è maschile: «in dem» diventa «im». Va bene anche «steht», perché la bottiglia sta in piedi.",
+          "type": "translate",
+          "prompt": "Il latte è nel frigorifero.",
+          "answers": [
+            "Die Milch ist im Kühlschrank",
+            "Die Milch steht im Kühlschrank",
+            "Die Milch ist in dem Kühlschrank"
+          ],
+          "full": "Die Milch ist im Kühlschrank."
+        },
+        {
+          "id": "im-wohnzimmer-spiegel",
+          "items": [
+            "spiegel",
+            "im"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "In tedesco si dice «im Bad» (nel bagno) con l'articolo contratto: «in dem Bad» è corretto ma meno comune.",
+          "type": "translate",
+          "prompt": "Lo specchio è in bagno.",
+          "answers": [
+            "Der Spiegel ist im Bad",
+            "Der Spiegel ist in dem Bad"
+          ],
+          "full": "Der Spiegel ist im Bad."
+        },
+        {
+          "id": "im-wohnzimmer-sofa-teppich",
+          "items": [
+            "sofa",
+            "teppich",
+            "im"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il soggetto è plurale, quindi «sind». «das Sofa» è neutro e «der Teppich» è maschile. «das Wohnzimmer» è neutro: «im».",
+          "type": "translate",
+          "prompt": "Il divano e il tappeto sono in soggiorno.",
+          "answers": [
+            "Das Sofa und der Teppich sind im Wohnzimmer",
+            "Das Sofa und der Teppich sind in dem Wohnzimmer"
+          ],
+          "full": "Das Sofa und der Teppich sind im Wohnzimmer."
+        },
+        {
+          "id": "im-wohnzimmer-schrank-order",
+          "items": [
+            "schrank",
+            "stehen",
+            "schlafzimmer"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«steht» è al secondo posto. «das Schlafzimmer» è neutro: «im». Puoi anche cominciare con il luogo: «Im Schlafzimmer steht der Schrank».",
+          "type": "reorder",
+          "prompt": "L'armadio (in piedi) sta in camera da letto.",
+          "words": [
+            "steht",
+            "Schlafzimmer",
+            "Der",
+            "im",
+            "Schrank"
+          ],
+          "answer": [
+            "Der",
+            "Schrank",
+            "steht",
+            "im",
+            "Schlafzimmer"
+          ],
+          "orders": [
+            [
+              "Im",
+              "Schlafzimmer",
+              "steht",
+              "der",
+              "Schrank"
+            ]
+          ]
+        },
+        {
+          "id": "im-wohnzimmer-hear-regal",
+          "items": [
+            "regal"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«das Regal» è lo scaffale o la libreria. «im Regal» è «nello scaffale».",
+          "type": "listening",
+          "spoken": "Das Buch ist im Regal.",
+          "options": [
+            "Il libro è nello scaffale.",
+            "Il libro è sul tavolo.",
+            "Il libro è nell'armadio."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "im-wohnzimmer-dict-schrank",
+          "items": [
+            "schrank",
+            "schlafzimmer"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«im» è «in dem» ed è di una sola parola. «das Schlafzimmer» si scrive con la maiuscola.",
+          "type": "dictation",
+          "spoken": "Der Schrank steht im Schlafzimmer.",
+          "answers": [
+            "Der Schrank steht im Schlafzimmer"
+          ]
+        },
+        {
+          "id": "im-wohnzimmer-gender-sofa",
+          "items": [
+            "sofa"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «das Sofa»: neutro, anche se in italiano «il divano» è maschile.",
+          "type": "gender",
+          "noun": "Sofa",
+          "answer": "neuter"
+        }
+      ]
+    },
+    {
+      "id": "wo-ist-die-katze",
+      "title": "Dov'è il gatto?",
+      "canDo": "So dire dove si trova una cosa: sopra, sotto, accanto, dietro.",
+      "topic": "personal",
+      "grammar": "«auf», «unter», «neben», «hinter», «über», «zwischen», «an» + dativo (wo?)",
+      "grammarTag": "two-way-prepositions-wo",
+      "intro": {
+        "text": "Con queste preposizioni si risponde a «Wo?» e il nome va al dativo: der → dem, das → dem, die → der. «auf» è sopra con contatto (auf dem Tisch), «über» è sopra senza toccare (über dem Sofa), «unter» è sotto, «neben» accanto, «hinter» dietro, «vor» davanti, «zwischen» tra, «an» contro una superficie verticale (an der Wand). «an dem» diventa «am». Con «zwischen» servono due cose: zwischen dem Sofa und dem Schrank. «sitzen», «liegen», «stehen» e «hängen» dicono anche come sta la cosa. Per ora solo il singolare.",
+        "examples": [
+          {
+            "text": "Der Schlüssel liegt auf dem Tisch.",
+            "translation": "La chiave è sul tavolo."
+          },
+          {
+            "text": "Das Bild hängt über dem Sofa.",
+            "translation": "Il quadro è sopra il divano."
+          },
+          {
+            "text": "Die Katze sitzt unter dem Tisch.",
+            "translation": "Il gatto è seduto sotto il tavolo."
+          },
+          {
+            "text": "Das Foto hängt an der Wand.",
+            "translation": "La foto è appesa alla parete."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "auf",
+          "term": "auf",
+          "meaning": "su (sopra, a contatto)",
+          "level": "A1",
+          "contrast": [
+            "wo? + dativo"
+          ],
+          "examples": [
+            {
+              "text": "Das Buch liegt auf dem Tisch.",
+              "translation": "Il libro è sul tavolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "unter",
+          "term": "unter",
+          "meaning": "sotto",
+          "level": "A1",
+          "contrast": [
+            "wo? + dativo"
+          ],
+          "examples": [
+            {
+              "text": "Der Ball liegt unter dem Tisch.",
+              "translation": "La palla è sotto il tavolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "neben",
+          "term": "neben",
+          "meaning": "accanto a",
+          "level": "A1",
+          "contrast": [
+            "wo? + dativo"
+          ],
+          "examples": [
+            {
+              "text": "Der Stuhl steht neben dem Tisch.",
+              "translation": "La sedia è accanto al tavolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "hinter",
+          "term": "hinter",
+          "meaning": "dietro",
+          "level": "A1",
+          "contrast": [
+            "wo? + dativo"
+          ],
+          "examples": [
+            {
+              "text": "Die Katze sitzt hinter dem Sofa.",
+              "translation": "Il gatto è seduto dietro il divano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "ueber",
+          "term": "über",
+          "meaning": "sopra (senza contatto)",
+          "level": "A1",
+          "contrast": [
+            "wo? + dativo"
+          ],
+          "examples": [
+            {
+              "text": "Die Lampe hängt über dem Tisch.",
+              "translation": "La lampada è appesa sopra il tavolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "zwischen",
+          "term": "zwischen",
+          "meaning": "tra, in mezzo a",
+          "level": "A1",
+          "contrast": [
+            "wo? + dativo"
+          ],
+          "examples": [
+            {
+              "text": "Der Tisch steht zwischen dem Sofa und dem Schrank.",
+              "translation": "Il tavolo sta tra il divano e l'armadio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "an",
+          "term": "an",
+          "meaning": "a, contro (una superficie verticale)",
+          "level": "A1",
+          "contrast": [
+            "wo? + dativo",
+            "an dem = am"
+          ],
+          "examples": [
+            {
+              "text": "Das Bild hängt an der Wand.",
+              "translation": "Il quadro è appeso alla parete."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "vor-place",
+          "term": "vor",
+          "meaning": "davanti a (luogo)",
+          "level": "A1",
+          "contrast": [
+            "wo? + dativo"
+          ],
+          "examples": [
+            {
+              "text": "Der Hund liegt vor der Tür.",
+              "translation": "Il cane è sdraiato davanti alla porta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "boden",
+          "term": "Boden",
+          "meaning": "pavimento, terra",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Böden",
+          "examples": [
+            {
+              "text": "Das Buch liegt auf dem Boden.",
+              "translation": "Il libro è sul pavimento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wand",
+          "term": "Wand",
+          "meaning": "parete, muro (all'interno)",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Wände",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Wand ist hell.",
+              "translation": "La parete è chiara."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ecke",
+          "term": "Ecke",
+          "meaning": "angolo",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Ecken",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Stuhl steht in der Ecke.",
+              "translation": "La sedia è nell'angolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "sitzen",
+          "term": "sitzen",
+          "meaning": "stare seduto",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gesessen",
+          "preterite": "saß",
+          "present": {
+            "du": "sitzt"
+          },
+          "examples": [
+            {
+              "text": "Die Katze sitzt auf dem Sofa.",
+              "translation": "Il gatto è seduto sul divano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "haengen",
+          "term": "hängen",
+          "meaning": "essere appeso",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gehangen",
+          "preterite": "hing",
+          "examples": [
+            {
+              "text": "Das Bild hängt an der Wand.",
+              "translation": "Il quadro è appeso alla parete."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "wo-ist-die-katze-tisch",
+          "items": [
+            "auf",
+            "tisch",
+            "schluessel"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«der Tisch» è maschile e qui risponde a «Wo?»: dativo, «dem». «auf den» sarebbe l'accusativo.",
+          "type": "choice",
+          "prompt": "Dove è la chiave? «Der Schlüssel liegt ___ Tisch.»",
+          "options": [
+            "auf dem",
+            "auf den",
+            "auf der"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "wo-ist-die-katze-wand",
+          "items": [
+            "an",
+            "wand",
+            "bild",
+            "haengen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«an» è contro una superficie verticale. «die Wand» è femminile: dativo «der», e «an der».",
+          "type": "choice",
+          "prompt": "Il quadro tocca la parete. Quale forma completa «Das Bild hängt ___ Wand»?",
+          "options": [
+            "über der",
+            "an der",
+            "unter der"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "wo-ist-die-katze-sofa",
+          "items": [
+            "ueber",
+            "sofa",
+            "bild",
+            "haengen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«über» vuol dire sopra, senza contatto. «das Sofa» è neutro: dativo «dem».",
+          "type": "choice",
+          "prompt": "Il quadro sta sopra il divano, senza toccarlo. Quale forma completa «Das Bild hängt ___ Sofa»?",
+          "options": [
+            "auf dem",
+            "neben dem",
+            "über dem"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "wo-ist-die-katze-hinter",
+          "items": [
+            "hinter",
+            "sitzen",
+            "tuer",
+            "katze"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«hinter» è dietro. «die Tür» è femminile: dativo «der».",
+          "type": "fill",
+          "prompt": "Die Katze sitzt ___ der Tür. (dietro)",
+          "answers": [
+            "hinter"
+          ],
+          "full": "Die Katze sitzt hinter der Tür."
+        },
+        {
+          "id": "wo-ist-die-katze-vor",
+          "items": [
+            "vor-place",
+            "auto",
+            "haus"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Qui «vor» è un luogo: davanti a. Con l'orologio «vor» vuol dire meno (zehn vor neun). «das Haus» è neutro: dativo «dem».",
+          "type": "fill",
+          "prompt": "Das Auto steht ___ dem Haus. (davanti a)",
+          "answers": [
+            "vor"
+          ],
+          "full": "Das Auto steht vor dem Haus."
+        },
+        {
+          "id": "wo-ist-die-katze-neben",
+          "items": [
+            "neben",
+            "schrank",
+            "sofa"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«neben» vuol dire accanto a, e dopo di lui il dativo: «dem Sofa».",
+          "type": "fill",
+          "prompt": "Der Schrank steht ___ dem Sofa. (accanto a)",
+          "answers": [
+            "neben"
+          ],
+          "full": "Der Schrank steht neben dem Sofa."
+        },
+        {
+          "id": "wo-ist-die-katze-katze",
+          "items": [
+            "katze",
+            "unter",
+            "tisch",
+            "sitzen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«unter» è sotto e vuole il dativo. Il verbo può essere «ist», «sitzt» o «liegt», secondo come sta il gatto.",
+          "type": "translate",
+          "prompt": "Il gatto è sotto il tavolo.",
+          "answers": [
+            "Die Katze ist unter dem Tisch",
+            "Die Katze sitzt unter dem Tisch",
+            "Die Katze liegt unter dem Tisch"
+          ],
+          "full": "Die Katze sitzt unter dem Tisch."
+        },
+        {
+          "id": "wo-ist-die-katze-bild",
+          "items": [
+            "bild",
+            "haengen",
+            "an",
+            "wand"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«hängen» vuol dire essere appeso. «an der Wand» è «alla parete», contro la superficie.",
+          "type": "translate",
+          "prompt": "Il quadro è appeso alla parete.",
+          "answers": [
+            "Das Bild hängt an der Wand",
+            "Das Bild ist an der Wand"
+          ],
+          "full": "Das Bild hängt an der Wand."
+        },
+        {
+          "id": "wo-ist-die-katze-buch",
+          "items": [
+            "boden",
+            "ecke",
+            "auf"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Boden» è maschile: «auf dem Boden». «die Ecke» è femminile: «in der Ecke».",
+          "type": "translate",
+          "prompt": "Il libro è sul pavimento, nell'angolo.",
+          "answers": [
+            "Das Buch liegt auf dem Boden in der Ecke",
+            "Das Buch liegt in der Ecke auf dem Boden",
+            "Das Buch ist auf dem Boden in der Ecke",
+            "Das Buch ist in der Ecke auf dem Boden"
+          ],
+          "full": "Das Buch liegt auf dem Boden in der Ecke."
+        },
+        {
+          "id": "wo-ist-die-katze-zwischen-order",
+          "items": [
+            "zwischen",
+            "sitzen",
+            "katze",
+            "sofa",
+            "schrank"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«zwischen» vuole due cose, unite da «und», entrambe al dativo: «dem Sofa und dem Schrank». L'ordine delle due cose può cambiare.",
+          "type": "reorder",
+          "prompt": "Il gatto è seduto tra il divano e l'armadio.",
+          "words": [
+            "Schrank",
+            "sitzt",
+            "dem",
+            "Die",
+            "Sofa",
+            "und",
+            "zwischen",
+            "Katze",
+            "dem"
+          ],
+          "answer": [
+            "Die",
+            "Katze",
+            "sitzt",
+            "zwischen",
+            "dem",
+            "Sofa",
+            "und",
+            "dem",
+            "Schrank"
+          ],
+          "orders": [
+            [
+              "Die",
+              "Katze",
+              "sitzt",
+              "zwischen",
+              "dem",
+              "Schrank",
+              "und",
+              "dem",
+              "Sofa"
+            ]
+          ]
+        },
+        {
+          "id": "wo-ist-die-katze-hear-hinter",
+          "items": [
+            "katze",
+            "sitzen",
+            "hinter",
+            "sofa"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«hinter» vuol dire dietro; «auf» sarebbe sopra e «vor» davanti.",
+          "type": "listening",
+          "spoken": "Die Katze sitzt hinter dem Sofa.",
+          "options": [
+            "Il gatto è seduto dietro il divano.",
+            "Il gatto è seduto sul divano.",
+            "Il gatto è seduto davanti al divano."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "wo-ist-die-katze-dict-bild",
+          "items": [
+            "bild",
+            "haengen",
+            "ueber",
+            "tisch"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«hängt» ha la dieresi e «über» pure. Dopo «über» (wo?) il dativo: «dem Tisch».",
+          "type": "dictation",
+          "spoken": "Das Bild hängt über dem Tisch.",
+          "answers": [
+            "Das Bild hängt über dem Tisch"
+          ]
+        },
+        {
+          "id": "wo-ist-die-katze-match-praep",
+          "items": [
+            "auf",
+            "unter",
+            "neben",
+            "hinter",
+            "ueber",
+            "zwischen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«auf» tocca la superficie, «über» no. «hinter» è dietro e «neben» accanto.",
+          "type": "match",
+          "pairs": [
+            {
+              "left": "auf",
+              "right": "su, sopra (a contatto)"
+            },
+            {
+              "left": "unter",
+              "right": "sotto"
+            },
+            {
+              "left": "neben",
+              "right": "accanto a"
+            },
+            {
+              "left": "hinter",
+              "right": "dietro"
+            },
+            {
+              "left": "über",
+              "right": "sopra (senza toccare)"
+            },
+            {
+              "left": "zwischen",
+              "right": "tra"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "der-schreibtisch",
+      "title": "Due parole in una",
+      "canDo": "So capire una parola composta e trovarne il genere.",
+      "topic": "personal",
+      "grammar": "Parole composte: l'articolo è quello dell'ultima parola",
+      "grammarTag": "compound-nouns",
+      "intro": {
+        "text": "In tedesco due nomi si uniscono in una sola parola: Schreib + Tisch = Schreibtisch. L'ultima parola dice che cosa è e dà il genere: der Tisch → der Schreibtisch, die Tür → die Haustür, das Zimmer → das Badezimmer. La prima parola dice di che tipo è (la scrivania, la porta di casa). A volte tra le due parole c'è una -s: der Wohnungsschlüssel. Di solito l'accento cade sulla prima parte: SCHREIBtisch, KAFfeemaschine. Per il genere non guardare la prima parola, e nemmeno l'italiano.",
+        "examples": [
+          {
+            "text": "Der Schreibtisch steht im Kinderzimmer.",
+            "translation": "La scrivania è nella camera dei bambini."
+          },
+          {
+            "text": "Die Haustür ist neu.",
+            "translation": "La porta di casa è nuova."
+          },
+          {
+            "text": "Das Kochbuch liegt in der Küche.",
+            "translation": "Il libro di cucina è in cucina."
+          },
+          {
+            "text": "Die Kaffeemaschine ist kaputt.",
+            "translation": "La macchina del caffè è rotta."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schreibtisch",
+          "term": "Schreibtisch",
+          "meaning": "scrivania",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Schreibtische",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Schreibtisch ist groß.",
+              "translation": "La scrivania è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kleiderschrank",
+          "term": "Kleiderschrank",
+          "meaning": "armadio (per i vestiti)",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Kleiderschränke",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Kleiderschrank ist alt.",
+              "translation": "L'armadio è vecchio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wohnungsschluessel",
+          "term": "Wohnungsschlüssel",
+          "meaning": "chiave di casa (dell'appartamento)",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Wohnungsschlüssel",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Wo ist der Wohnungsschlüssel?",
+              "translation": "Dov'è la chiave di casa?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "haustuer",
+          "term": "Haustür",
+          "meaning": "porta d'ingresso (di casa)",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Haustüren",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Haustür ist neu.",
+              "translation": "La porta di casa è nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tischlampe",
+          "term": "Tischlampe",
+          "meaning": "lampada da tavolo",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Tischlampen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Tischlampe ist praktisch.",
+              "translation": "La lampada da tavolo è pratica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kaffeemaschine",
+          "term": "Kaffeemaschine",
+          "meaning": "macchina del caffè",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Kaffeemaschinen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Kaffeemaschine ist neu.",
+              "translation": "La macchina del caffè è nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "teetasse",
+          "term": "Teetasse",
+          "meaning": "tazza da tè",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Teetassen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Teetasse ist klein.",
+              "translation": "La tazza da tè è piccola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "badezimmer",
+          "term": "Badezimmer",
+          "meaning": "bagno (la stanza)",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Badezimmer",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Badezimmer ist klein.",
+              "translation": "Il bagno è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kinderzimmer",
+          "term": "Kinderzimmer",
+          "meaning": "camera dei bambini",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Kinderzimmer",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Kinderzimmer ist sehr hell.",
+              "translation": "La camera dei bambini è molto luminosa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "buecherregal",
+          "term": "Bücherregal",
+          "meaning": "libreria (il mobile)",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Bücherregale",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Bücherregal ist alt.",
+              "translation": "La libreria è vecchia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kochbuch",
+          "term": "Kochbuch",
+          "meaning": "libro di cucina",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Kochbücher",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Kochbuch ist neu.",
+              "translation": "Il libro di cucina è nuovo."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "der-schreibtisch-teetasse",
+          "items": [
+            "teetasse"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«der Tee» (il tè) + «die Tasse» (la tazza): una tazza da tè. L'ultima parola dà il genere: «die Tasse» → «die Teetasse».",
+          "type": "choice",
+          "prompt": "Da quali parole nasce «Teetasse»?",
+          "options": [
+            "Tee + Tisch",
+            "Tee + Tasse",
+            "Tasse + Tee"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "der-schreibtisch-kaffeemaschine",
+          "items": [
+            "kaffeemaschine"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Il genere è quello dell'ultima parola: «die Maschine» è femminile, quindi anche «die Kaffeemaschine», anche se «der Kaffee» è maschile.",
+          "type": "choice",
+          "prompt": "Quale frase sulla macchina del caffè è giusta?",
+          "options": [
+            "Die Kaffeemaschine ist kaputt.",
+            "Der Kaffeemaschine ist kaputt.",
+            "Das Kaffeemaschine ist kaputt."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "der-schreibtisch-kinderzimmer",
+          "items": [
+            "kinderzimmer"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Kinderzimmer» è neutro, come «das Zimmer»: «im Kinderzimmer». «das Kind» + «das Zimmer».",
+          "type": "fill",
+          "prompt": "Mein Sohn ist im ___. (nella camera dei bambini)",
+          "answers": [
+            "Kinderzimmer"
+          ],
+          "full": "Mein Sohn ist im Kinderzimmer."
+        },
+        {
+          "id": "der-schreibtisch-tischlampe",
+          "items": [
+            "tischlampe",
+            "schreibtisch"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Tisch» + «die Lampe» = «die Tischlampe», femminile come l'ultima parola. «auf dem Schreibtisch» è al dativo.",
+          "type": "fill",
+          "prompt": "Die ___ steht auf dem Schreibtisch. (la lampada da tavolo)",
+          "answers": [
+            "Tischlampe"
+          ],
+          "full": "Die Tischlampe steht auf dem Schreibtisch."
+        },
+        {
+          "id": "der-schreibtisch-buecherregal",
+          "items": [
+            "buecherregal"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Regal» è neutro, quindi «das Bücherregal» e «im Bücherregal». «Bücher» è il plurale di «Buch».",
+          "type": "fill",
+          "prompt": "Im ___ stehen viele Bücher. (libreria)",
+          "answers": [
+            "Bücherregal"
+          ],
+          "full": "Im Bücherregal stehen viele Bücher."
+        },
+        {
+          "id": "der-schreibtisch-schluessel",
+          "items": [
+            "wohnungsschluessel",
+            "schreibtisch"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Wohnung» + «s» + «Schlüssel»: la -s tiene unite le due parole. Il genere è quello di «der Schlüssel»: maschile.",
+          "type": "translate",
+          "prompt": "La chiave di casa è sulla scrivania.",
+          "answers": [
+            "Der Wohnungsschlüssel liegt auf dem Schreibtisch",
+            "Der Wohnungsschlüssel ist auf dem Schreibtisch"
+          ],
+          "full": "Der Wohnungsschlüssel liegt auf dem Schreibtisch."
+        },
+        {
+          "id": "der-schreibtisch-kaffee-in-kueche",
+          "items": [
+            "kaffeemaschine"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Kaffeemaschine» è femminile. «die Küche» è femminile: dopo «in» (wo?) il dativo, «in der Küche».",
+          "type": "translate",
+          "prompt": "La macchina del caffè è in cucina.",
+          "answers": [
+            "Die Kaffeemaschine ist in der Küche",
+            "Die Kaffeemaschine steht in der Küche"
+          ],
+          "full": "Die Kaffeemaschine steht in der Küche."
+        },
+        {
+          "id": "der-schreibtisch-kochbuch",
+          "items": [
+            "kochbuch",
+            "buecherregal"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Buch» è neutro, quindi «das Kochbuch». «das Bücherregal» è neutro: «im». Va bene anche «im Regal».",
+          "type": "translate",
+          "prompt": "Il libro di cucina è nella libreria.",
+          "answers": [
+            "Das Kochbuch steht im Bücherregal",
+            "Das Kochbuch ist im Bücherregal",
+            "Das Kochbuch liegt im Bücherregal",
+            "Das Kochbuch steht im Regal",
+            "Das Kochbuch ist im Regal"
+          ],
+          "full": "Das Kochbuch steht im Bücherregal."
+        },
+        {
+          "id": "der-schreibtisch-hear-badezimmer",
+          "items": [
+            "badezimmer",
+            "waschmaschine",
+            "es-gibt"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«das Badezimmer» è il bagno. «es gibt» vuol dire c'è. «die Waschmaschine» è la lavatrice.",
+          "type": "listening",
+          "spoken": "Im Badezimmer gibt es eine Waschmaschine.",
+          "options": [
+            "In cucina c'è una lavatrice.",
+            "In bagno c'è un frigorifero.",
+            "In bagno c'è una lavatrice."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "der-schreibtisch-dict-kleiderschrank",
+          "items": [
+            "kleiderschrank"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Una parola sola, scritta senza spazi: «Kleiderschrank». «groß» ha la «ß»; si accetta anche «gross».",
+          "type": "dictation",
+          "spoken": "Der Kleiderschrank ist sehr groß.",
+          "answers": [
+            "Der Kleiderschrank ist sehr groß"
+          ]
+        },
+        {
+          "id": "der-schreibtisch-gender-haustuer",
+          "items": [
+            "haustuer"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «die Haustür»: il genere è quello di «die Tür», non quello di «das Haus».",
+          "type": "gender",
+          "noun": "Haustür",
+          "answer": "feminine"
+        },
+        {
+          "id": "der-schreibtisch-pron-schreibtisch",
+          "items": [
+            "schreibtisch"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "In una parola composta l'accento è di solito sulla prima parte: SCHREIBtisch, KINderzimmer. «sch» si legge come la «sc» di «scena», «ei» come «ai».",
+          "type": "pronunciation",
+          "phrase": "Der Schreibtisch steht im Kinderzimmer.",
+          "meaning": "La scrivania è nella camera dei bambini."
+        }
+      ]
+    },
+    {
+      "id": "ich-finde-ihn-schoen",
+      "title": "Lo trovo bello",
+      "canDo": "So dire che cosa penso di un mobile senza ripeterne il nome.",
+      "topic": "personal",
+      "grammar": "«mich», «dich», «ihn», «uns», «euch»: l'accusativo dei pronomi",
+      "grammarTag": "accusative-pronouns",
+      "intro": {
+        "text": "Quando una persona o una cosa è l'oggetto, il pronome cambia: ich → mich, du → dich, er → ihn, wir → uns, ihr → euch; «sie» e «es» restano uguali. Anche per le cose: dipende dal genere del nome, non dal fatto che sia una cosa. Il tappeto (der Teppich) è «er», quindi «ihn»; la lampada (die Lampe) è «sie»; il divano (das Sofa) è «es». «finden» vuol dire trovare e anche pensare di: Wie findest du den Teppich? Ich finde ihn schön. L'aggettivo dopo l'oggetto non cambia. «die Möbel» è solo plurale: sie.",
+        "examples": [
+          {
+            "text": "Ich finde den Teppich schön.",
+            "translation": "Trovo bello il tappeto."
+          },
+          {
+            "text": "Ich finde ihn sehr schön.",
+            "translation": "Lo trovo molto bello."
+          },
+          {
+            "text": "Ich liebe dich.",
+            "translation": "Ti amo."
+          },
+          {
+            "text": "Er besucht uns am Sonntag.",
+            "translation": "Ci viene a trovare domenica."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "finden",
+          "term": "finden",
+          "meaning": "trovare; (opinione) pensare di",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gefunden",
+          "preterite": "fand",
+          "present": {
+            "du": "findest",
+            "er": "findet"
+          },
+          "examples": [
+            {
+              "text": "Wie findest du das Sofa?",
+              "translation": "Che cosa pensi del divano?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "mich",
+          "term": "mich",
+          "meaning": "mi, me (accusativo)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Anna ruft mich an.",
+              "translation": "Anna mi chiama."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "dich",
+          "term": "dich",
+          "meaning": "ti, te (accusativo)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich höre dich nicht.",
+              "translation": "Non ti sento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "ihn",
+          "term": "ihn",
+          "meaning": "lo (accusativo di er)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich finde ihn praktisch.",
+              "translation": "Lo trovo pratico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "uns",
+          "term": "uns",
+          "meaning": "ci, noi (accusativo)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Paul besucht uns am Sonntag.",
+              "translation": "Paul ci viene a trovare domenica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "euch",
+          "term": "euch",
+          "meaning": "vi, voi (accusativo)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich besuche euch am Samstag.",
+              "translation": "Vengo a trovarvi sabato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "moebel",
+          "term": "Möbel",
+          "meaning": "mobili",
+          "level": "A1",
+          "pluralOnly": true,
+          "examples": [
+            {
+              "text": "Die Möbel sind neu.",
+              "translation": "I mobili sono nuovi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "bequem",
+          "term": "bequem",
+          "meaning": "comodo",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Sofa ist sehr bequem.",
+              "translation": "Il divano è molto comodo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "praktisch",
+          "term": "praktisch",
+          "meaning": "pratico",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Die Tischlampe ist praktisch.",
+              "translation": "La lampada da tavolo è pratica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "modern",
+          "term": "modern",
+          "meaning": "moderno",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Bad ist modern.",
+              "translation": "Il bagno è moderno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "haesslich",
+          "term": "hässlich",
+          "meaning": "brutto",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Teppich ist hässlich.",
+              "translation": "Il tappeto è brutto."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ich-finde-ihn-schoen-teppich",
+          "items": [
+            "ihn",
+            "teppich",
+            "finden"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«der Teppich» è maschile e qui è l'oggetto di «finden»: il pronome è «ihn». «er» sarebbe il soggetto.",
+          "type": "choice",
+          "prompt": "Wie findest du den Teppich? — Ich finde ___ schön. Quale pronome?",
+          "options": [
+            "er",
+            "ihn",
+            "es"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-finde-ihn-schoen-sofa",
+          "items": [
+            "es",
+            "sofa",
+            "bequem"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«das Sofa» è neutro: «es». Anche se in italiano «il divano» è maschile, in tedesco conta il genere tedesco.",
+          "type": "choice",
+          "prompt": "Wie findest du das Sofa? — Ich finde ___ bequem. Quale pronome?",
+          "options": [
+            "es",
+            "ihn",
+            "sie"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ich-finde-ihn-schoen-euch",
+          "items": [
+            "euch",
+            "besuchen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«ihr» (voi) all'accusativo fa «euch». «dich» è per una persona sola; «uns» è «noi».",
+          "type": "choice",
+          "prompt": "Dici a due amici: «Vengo a trovarvi sabato». Quale pronome completa «Ich besuche ___ am Samstag»?",
+          "options": [
+            "dich",
+            "uns",
+            "euch"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-finde-ihn-schoen-mich",
+          "items": [
+            "mich"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«ich» all'accusativo fa «mich». «anrufen» è separabile: «ruft ... an».",
+          "type": "fill",
+          "prompt": "Anna ruft ___ an. (mi)",
+          "answers": [
+            "mich"
+          ],
+          "full": "Anna ruft mich an."
+        },
+        {
+          "id": "ich-finde-ihn-schoen-dich",
+          "items": [
+            "dich"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«du» all'accusativo fa «dich». «nicht» sta dopo l'oggetto.",
+          "type": "fill",
+          "prompt": "Ich höre ___ nicht. (ti)",
+          "answers": [
+            "dich"
+          ],
+          "full": "Ich höre dich nicht."
+        },
+        {
+          "id": "ich-finde-ihn-schoen-uns",
+          "items": [
+            "uns"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«wir» all'accusativo fa «uns». «besuchen» vuol dire andare a trovare qualcuno.",
+          "type": "fill",
+          "prompt": "Paul besucht ___ am Sonntag. (noi)",
+          "answers": [
+            "uns"
+          ],
+          "full": "Paul besucht uns am Sonntag."
+        },
+        {
+          "id": "ich-finde-ihn-schoen-teppich-neu",
+          "items": [
+            "ihn",
+            "haesslich"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Teppich» è maschile: il pronome oggetto è «ihn». Dopo «aber» il soggetto «ich» viene prima del verbo.",
+          "type": "translate",
+          "prompt": "Il tappeto è nuovo, ma lo trovo brutto.",
+          "answers": [
+            "Der Teppich ist neu, aber ich finde ihn hässlich",
+            "Der Teppich ist neu, ich finde ihn aber hässlich"
+          ],
+          "full": "Der Teppich ist neu, aber ich finde ihn hässlich."
+        },
+        {
+          "id": "ich-finde-ihn-schoen-lampe",
+          "items": [
+            "praktisch",
+            "finden"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "L'aggettivo dopo «finden» non cambia: «praktisch». Puoi anche mettere l'oggetto all'inizio: il verbo resta secondo.",
+          "type": "translate",
+          "prompt": "Trovo la lampada molto pratica.",
+          "answers": [
+            "Ich finde die Lampe sehr praktisch",
+            "Die Lampe finde ich sehr praktisch"
+          ],
+          "full": "Ich finde die Lampe sehr praktisch."
+        },
+        {
+          "id": "ich-finde-ihn-schoen-euch-nett",
+          "items": [
+            "euch",
+            "finden"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«euch» è l'accusativo di «ihr». «nett» vuol dire gentile, simpatico, e non prende desinenza.",
+          "type": "translate",
+          "prompt": "Vi trovo molto simpatici.",
+          "answers": [
+            "Ich finde euch sehr nett"
+          ],
+          "full": "Ich finde euch sehr nett."
+        },
+        {
+          "id": "ich-finde-ihn-schoen-mich-nett",
+          "items": [
+            "finden",
+            "mich"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«findet» è al secondo posto e «mich» è l'oggetto. «nicht» sta davanti all'aggettivo «nett».",
+          "type": "reorder",
+          "prompt": "Non mi trova simpatico.",
+          "words": [
+            "nicht",
+            "mich",
+            "findet",
+            "Er",
+            "nett"
+          ],
+          "answer": [
+            "Er",
+            "findet",
+            "mich",
+            "nicht",
+            "nett"
+          ]
+        },
+        {
+          "id": "ich-finde-ihn-schoen-hear-ihn",
+          "items": [
+            "ihn",
+            "haesslich",
+            "praktisch"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«hässlich» è brutto e «praktisch» è pratico. «ihn» è il pronome per una cosa maschile.",
+          "type": "listening",
+          "spoken": "Ich finde ihn hässlich, aber praktisch.",
+          "options": [
+            "Lo trovo bello e pratico.",
+            "Lo trovo brutto, ma pratico.",
+            "Non lo trovo né brutto né pratico."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-finde-ihn-schoen-dict-moebel",
+          "items": [
+            "moebel",
+            "modern",
+            "finden"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«die Möbel» è un plurale, scritto con «ö». Dopo «finden» l'aggettivo non cambia: «modern».",
+          "type": "dictation",
+          "spoken": "Wir finden die Möbel modern.",
+          "answers": [
+            "Wir finden die Möbel modern"
+          ]
+        },
+        {
+          "id": "ich-finde-ihn-schoen-reading",
+          "items": [
+            "wohnung",
+            "hell",
+            "balkon",
+            "sofa",
+            "bequem",
+            "teppich",
+            "boden",
+            "modern",
+            "haesslich",
+            "ihn",
+            "moebel"
+          ],
+          "skill": "reading",
+          "activity": "reading",
+          "explanation": "Leggi con calma: ci sono solo parole che conosci. Anna trova il divano comodo, Paul trova il tappeto brutto.",
+          "type": "reading",
+          "passage": "Anna hat eine Wohnung. Sie ist neu und hell, und es gibt einen Balkon. Im Wohnzimmer steht ein Sofa. Anna findet es sehr bequem. Der Teppich liegt auf dem Boden. Er ist modern, aber Paul findet ihn hässlich. Die Möbel sind praktisch.",
+          "questions": [
+            {
+              "prompt": "Com'è l'appartamento di Anna?",
+              "options": [
+                "Luminoso",
+                "Buio",
+                "Molto caro"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Dove sta il tappeto?",
+              "options": [
+                "Sul balcone",
+                "Sul pavimento",
+                "Nell'armadio"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Chi trova il tappeto brutto?",
+              "options": [
+                "Anna",
+                "Paul",
+                "Nessuno"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
