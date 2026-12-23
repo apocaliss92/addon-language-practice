@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- A unit of content may take 90,000 bytes (it was 64,000) and is never split; five German A2 adjectives for Italian speakers now store their fixed preposition (zufrieden mit, böse auf, traurig über, glücklich über, verliebt in). No sentence, id or answer changed (planning#1396).
+
 ## [0.3.0] - 2026-12-23
 
 ### Added
