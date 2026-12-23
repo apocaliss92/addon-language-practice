@@ -4,6 +4,12 @@
   "level": "A1",
   "id": "wer-bist-du",
   "title": "Chi sei e che cosa fai",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 54,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "zahlen-bis-zwoelf",
@@ -264,15 +270,15 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«neun» è il numero nove. «nein» vuol dire no e si pronuncia diverso: ha la «ei» come «ai».",
+          "explanation": "«neun» è il numero nove. «nein» vuol dire no e si pronuncia in modo diverso: la «ei» suona «ai», la «eu» di «neun» suona «oi».",
           "type": "choice",
           "prompt": "Come si scrive in tedesco il numero 9?",
           "options": [
-            "nein",
             "neun",
+            "nein",
             "acht"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "id": "zahlen-bis-zwoelf-which-twelve",
@@ -281,15 +287,15 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«zwölf» è dodici. «zehn» è dieci e «elf» è undici: sono tre parole diverse.",
+          "explanation": "«zwölf» è dodici. Non confonderlo con «zwei», che è due: iniziano allo stesso modo, ma sono due parole diverse.",
           "type": "choice",
           "prompt": "Quale numero è «zwölf»?",
           "options": [
+            "2",
             "12",
-            "10",
-            "11"
+            "20"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "id": "zahlen-bis-zwoelf-z-sound",
@@ -299,7 +305,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "In tedesco la «z» è sempre «ts»: «zehn» si legge «tsen» e «zwei» «tsvai». La «z» di «zero» (dz) non esiste in tedesco.",
+          "explanation": "In tedesco la «z» è sempre «ts»: «zehn» si legge «tsen» e «zwei» «tsvai». La «z» tedesca non suona mai «dz», come in «zero».",
           "type": "choice",
           "prompt": "Come si legge la «z» di «zehn» e «zwei»?",
           "options": [
@@ -336,7 +342,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Zehn und zwei» è dieci più due e «ist zwölf» vuol dire fa dodici. In tedesco la somma si dice con «und» e «ist».",
+          "explanation": "«Zehn und zwei» è dieci più due e «ist zwölf» vuol dire «fa dodici». In tedesco la somma si dice con «und» e «ist».",
           "type": "listening",
           "spoken": "Zehn und zwei ist zwölf.",
           "options": [
@@ -372,7 +378,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Quattro più otto fa dodici. «acht» si legge con il suono duro «ch» di «Bach», non come «accat».",
+          "explanation": "Quattro più otto fa dodici. La «ch» di «acht» è dura, in fondo alla gola, come in «Bach»: non è una «c» italiana.",
           "type": "fill",
           "prompt": "Vier und ___ ist zwölf. (8)",
           "answers": [
@@ -393,12 +399,13 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Si dice «Fünf und sechs ist elf»: «und» è «e» e «ist» è «fa». Anche «sind» si sente, ma «ist» è la forma più semplice.",
+          "explanation": "Si dice «Fünf und sechs ist elf»: «und» è «e», qui «più», e «ist» è «fa». Si sente anche «sind», ma «ist» è la forma più comune. A scuola si dice anche «plus».",
           "type": "translate",
-          "prompt": "Cinque e sei fa undici.",
+          "prompt": "Cinque più sei fa undici. (con «und»)",
           "answers": [
             "Fünf und sechs ist elf",
-            "Fünf und sechs sind elf"
+            "Fünf und sechs sind elf",
+            "Fünf plus sechs ist elf"
           ],
           "full": "Fünf und sechs ist elf."
         },
@@ -415,7 +422,8 @@
           "type": "translate",
           "prompt": "Ciao! Tre, per favore.",
           "answers": [
-            "Hallo! Drei, bitte"
+            "Hallo! Drei, bitte",
+            "Hallo! Bitte drei"
           ],
           "full": "Hallo! Drei, bitte."
         },
@@ -428,7 +436,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Senti i primi tre numeri. Nota che «zwei» ha un suono diverso da «drei»: «zw» e «dr».",
+          "explanation": "Senti i primi tre numeri. «zwei» e «drei» fanno rima: cambia solo l'inizio, «tsv» e «dr».",
           "type": "dictation",
           "spoken": "Eins, zwei, drei.",
           "answers": [
@@ -476,7 +484,7 @@
       "grammar": "i numeri fino a 100: le unità vengono prima delle decine; l'età con «sein»",
       "grammarTag": "numbers-units-first",
       "intro": {
-        "text": "Per dire l'età il tedesco usa «sein» (essere), non «haben»: «Ich bin zwanzig Jahre alt», alla lettera «sono venti anni vecchio». Si chiede con «Wie alt bist du?». Da 21 in poi si dice prima l'unità: 21 è «einundzwanzig» (uno-e-venti), tutto in una parola. Altri numeri utili: null (0), dreizehn (13), sechzehn (16), siebzehn (17), zwanzig (20), dreißig (30), hundert (100). Pronuncia: «ei» suona «ai» (dreizehn), «ie» è una «i» lunga (siebzehn).",
+        "text": "Per dire l'età il tedesco usa «sein» (essere), non «haben»: «Ich bin zwanzig Jahre alt», alla lettera «sono venti anni vecchio». Si chiede con «Wie alt bist du?». Da 21 in poi si dice prima l'unità: 21 è «einundzwanzig» (uno-e-venti), tutto in una parola. Da 13 a 19 si aggiunge «zehn» all'unità: dreizehn (3 + 10). Due numeri perdono un pezzo: sechzehn (non «sechszehn») e siebzehn (non «siebenzehn»). Numeri utili: null (0), dreizehn (13), sechzehn (16), siebzehn (17), zwanzig (20), dreißig (30), hundert (100). Pronuncia: «ei» suona «ai» (dreizehn), «ie» è una «i» lunga (siebzehn).",
         "examples": [
           {
             "text": "Wie alt bist du?",
@@ -653,7 +661,7 @@
           "pos": "noun",
           "id": "zahl",
           "term": "Zahl",
-          "meaning": "numero (la cifra)",
+          "meaning": "numero",
           "level": "A1",
           "gender": "feminine",
           "plural": "Zahlen",
@@ -703,6 +711,42 @@
           "answer": 2
         },
         {
+          "id": "wie-alt-bist-du-match",
+          "type": "match",
+          "items": [
+            "null",
+            "hundert",
+            "zahl",
+            "jahr",
+            "dreissig"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«null» è zero e «hundert» è cento: i numeri si scrivono con la minuscola. «Zahl» e «Jahr» sono nomi e hanno la maiuscola.",
+          "pairs": [
+            {
+              "left": "null",
+              "right": "zero"
+            },
+            {
+              "left": "hundert",
+              "right": "cento"
+            },
+            {
+              "left": "dreißig",
+              "right": "trenta"
+            },
+            {
+              "left": "die Zahl",
+              "right": "il numero"
+            },
+            {
+              "left": "das Jahr",
+              "right": "l'anno"
+            }
+          ]
+        },
+        {
           "id": "wie-alt-bist-du-twenty-one",
           "items": [
             "einundzwanzig",
@@ -710,7 +754,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "In tedesco si dice prima l'unità e poi la decina: «ein-und-zwanzig», alla lettera «uno e venti». Si scrive tutto in una parola.",
+          "explanation": "In tedesco si dice prima l'unità e poi la decina: «ein-und-zwanzig», alla lettera «uno e venti». Si scrive tutto in una parola e «eins» perde la «-s».",
           "type": "choice",
           "prompt": "Come si scrive 21?",
           "options": [
@@ -728,15 +772,15 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«dreißig» è trenta, mentre «dreizehn» è tredici. La fine «-ßig» è «-sig» e la «ß» si legge come una «s» dura.",
+          "explanation": "«dreißig» è trenta, mentre «dreizehn» è tredici. Le altre decine finiscono in «-zig» (zwanzig), solo «dreißig» ha la «ß», che si legge come una «s» sorda.",
           "type": "choice",
           "prompt": "Quale numero è «dreißig»?",
           "options": [
-            "30",
+            "3",
             "13",
-            "3"
+            "30"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "id": "wie-alt-bist-du-ie-sound",
@@ -746,15 +790,15 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "In tedesco «ie» è una «i» lunga: «siebzehn» si legge «sibtsen». «ei», invece, suona «ai», come in «dreizehn» (draitsen): chi li scambia dice «dreizehn» per «siebzehn».",
+          "explanation": "In tedesco «ie» è una «i» lunga: la prima parte di «siebzehn» si legge «siip». «ei», invece, suona «ai», come in «dreizehn» («draitsen»).",
           "type": "choice",
           "prompt": "Come si legge «ie» in «siebzehn»?",
           "options": [
-            "come «ie» di «piede»",
+            "come una «i» lunga",
             "come «ai» di «mai»",
-            "come una «i» lunga"
+            "come «ie» di «piede»"
           ],
-          "answer": 2
+          "answer": 0
         },
         {
           "id": "wie-alt-bist-du-hear-age",
@@ -765,7 +809,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«siebzehn» è diciassette: «sieben» (7) più «zehn» (10). «dreizehn» e «sechzehn» finiscono allo stesso modo ma iniziano diversamente.",
+          "explanation": "«siebzehn» è diciassette: «sieben» (7) perde «-en» e si unisce a «zehn» (10). «dreizehn» e «sechzehn» finiscono allo stesso modo ma iniziano diversamente.",
           "type": "listening",
           "spoken": "Ich bin siebzehn Jahre alt.",
           "options": [
@@ -839,9 +883,9 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Serve «ich bin» (sono), il numero e «Jahre alt». Si può omettere «Jahre alt» e dire solo «Ich bin sechzehn».",
+          "explanation": "Servono «ich bin» (sono), il numero e «Jahre alt». «sechzehn» si scrive senza la «-s» di «sechs». Si può omettere «Jahre alt» e dire solo «Ich bin sechzehn».",
           "type": "translate",
-          "prompt": "Ho sedici anni.",
+          "prompt": "Ho sedici anni. (scrivi il numero in lettere)",
           "answers": [
             "Ich bin sechzehn Jahre alt",
             "Ich bin sechzehn"
@@ -881,7 +925,7 @@
           "type": "reorder",
           "prompt": "Ho vent'anni.",
           "words": [
-            "alt.",
+            "alt",
             "bin",
             "Jahre",
             "Ich",
@@ -892,7 +936,7 @@
             "bin",
             "zwanzig",
             "Jahre",
-            "alt."
+            "alt"
           ],
           "orders": [
             [
@@ -901,6 +945,13 @@
               "alt",
               "bin",
               "ich"
+            ],
+            [
+              "Zwanzig",
+              "Jahre",
+              "bin",
+              "ich",
+              "alt"
             ]
           ]
         },
@@ -1011,8 +1062,8 @@
           "level": "A1",
           "examples": [
             {
-              "text": "Paul kommt aus Deutschland.",
-              "translation": "Paul viene dalla Germania."
+              "text": "Frau Keller kommt aus Deutschland.",
+              "translation": "La signora Keller viene dalla Germania."
             }
           ]
         },
@@ -1025,8 +1076,8 @@
           "level": "A1",
           "examples": [
             {
-              "text": "Anna kommt aus Österreich.",
-              "translation": "Anna viene dall'Austria."
+              "text": "Herr Braun kommt aus Österreich.",
+              "translation": "Il signor Braun viene dall'Austria."
             }
           ]
         },
@@ -1157,13 +1208,13 @@
             "italien",
             "deutschland",
             "oesterreich",
-            "deutsch",
-            "englisch",
+            "schweiz",
+            "land",
             "italienisch"
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "Paesi e lingue in tedesco hanno la maiuscola, come tutti i nomi, e non vogliono l'articolo: «Ich lerne Deutsch».",
+          "explanation": "«Italien» è il paese, «Italienisch» è la lingua. Quasi tutti i paesi stanno senza articolo; «die Schweiz» invece lo vuole sempre.",
           "type": "match",
           "pairs": [
             {
@@ -1179,12 +1230,12 @@
               "right": "Austria"
             },
             {
-              "left": "Deutsch",
-              "right": "tedesco"
+              "left": "die Schweiz",
+              "right": "Svizzera"
             },
             {
-              "left": "Englisch",
-              "right": "inglese"
+              "left": "das Land",
+              "right": "paese"
             },
             {
               "left": "Italienisch",
@@ -1274,13 +1325,13 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Österreich» è l'Austria e «Deutschland» la Germania. Con «er» il verbo prende la «-t»: Paul kommt.",
+          "explanation": "«Österreich» è l'Austria e «Deutschland» la Germania. Con una sola persona («er», «sie» o un nome) il verbo prende la «-t»: Mia kommt.",
           "type": "listening",
-          "spoken": "Paul kommt aus Österreich.",
+          "spoken": "Mia kommt aus Österreich.",
           "options": [
-            "Paul viene dalla Germania.",
-            "Paul viene dall'Austria.",
-            "Paul abita in Austria."
+            "Mia viene dalla Germania.",
+            "Mia viene dall'Austria.",
+            "Mia abita in Austria."
           ],
           "answer": 1
         },
@@ -1331,7 +1382,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«oder» è la «o» che scegli fra due possibilità, come in «Deutsch oder Englisch».",
+          "explanation": "«oder» vuol dire «o» e serve a scegliere fra due possibilità, come in «Deutsch oder Englisch».",
           "type": "fill",
           "prompt": "Kommst du aus Italien ___ aus Österreich? (o)",
           "answers": [
@@ -1366,11 +1417,12 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«auch» sta prima della cosa a cui si riferisce: «auch Italienisch». Il verbo «lerne» resta al secondo posto.",
+          "explanation": "«auch» sta di solito prima della cosa a cui si riferisce: «auch Italienisch». Il verbo «lerne» resta al secondo posto.",
           "type": "translate",
           "prompt": "Imparo anche l'italiano.",
           "answers": [
-            "Ich lerne auch Italienisch"
+            "Ich lerne auch Italienisch",
+            "Italienisch lerne ich auch"
           ],
           "full": "Ich lerne auch Italienisch."
         },
@@ -1389,7 +1441,7 @@
           "type": "reorder",
           "prompt": "Impari il tedesco o l'inglese?",
           "words": [
-            "Englisch?",
+            "Englisch",
             "oder",
             "Lernst",
             "Deutsch",
@@ -1400,7 +1452,7 @@
             "du",
             "Deutsch",
             "oder",
-            "Englisch?"
+            "Englisch"
           ]
         },
         {
@@ -1431,7 +1483,7 @@
       "grammar": "la professione senza articolo; la forma femminile in «-in»",
       "grammarTag": "profession-no-article",
       "intro": {
-        "text": "Per dire che lavoro fai si usa «sein» e il nome della professione, senza articolo: «Ich bin Lehrer», non «Ich bin ein Lehrer». Si chiede «Was machst du?» (che cosa fai?). Per una donna si aggiunge «-in»: Lehrer, Lehrerin; Arzt, Ärztin; Student, Studentin; Verkäufer, Verkäuferin. Il verbo «arbeiten» (lavorare) ha una «e» in più con «du» e «er»: du arbeitest, er arbeitet.",
+        "text": "Per dire che lavoro fai si usa «sein» e il nome della professione, senza articolo: «Ich bin Lehrer», non «Ich bin ein Lehrer». Si chiede «Was machst du?», alla lettera «che cosa fai?»: come in italiano può voler dire anche «che cosa stai facendo?». Per una donna si aggiunge «-in»: Lehrer, Lehrerin; Arzt, Ärztin; Student, Studentin; Verkäufer, Verkäuferin. Il verbo «arbeiten» (lavorare) ha una «e» in più con «du» e «er»: du arbeitest, er arbeitet.",
         "examples": [
           {
             "text": "Was machst du?",
@@ -1600,7 +1652,7 @@
           "pos": "noun",
           "id": "student",
           "term": "Student",
-          "meaning": "studente",
+          "meaning": "studente (universitario)",
           "level": "A1",
           "gender": "masculine",
           "plural": "Studenten",
@@ -1610,6 +1662,9 @@
               "text": "Paul ist Student.",
               "translation": "Paul è studente."
             }
+          ],
+          "contrast": [
+            "solo università, non scuola"
           ]
         },
         {
@@ -1617,7 +1672,7 @@
           "pos": "noun",
           "id": "studentin",
           "term": "Studentin",
-          "meaning": "studentessa",
+          "meaning": "studentessa (universitaria)",
           "level": "A1",
           "gender": "feminine",
           "plural": "Studentinnen",
@@ -1627,6 +1682,9 @@
               "text": "Lena ist Studentin.",
               "translation": "Lena è studentessa."
             }
+          ],
+          "contrast": [
+            "solo università, non scuola"
           ]
         },
         {
@@ -1673,7 +1731,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "Con la professione non si usa l'articolo: «Ich bin Lehrer», non «Ich bin ein Lehrer». In italiano non c'è «un» e in tedesco non c'è nemmeno.",
+          "explanation": "Con la professione non si usa l'articolo: «Ich bin Lehrer», non «Ich bin ein Lehrer». In italiano puoi dire anche «sono un insegnante», in tedesco l'articolo non si mette.",
           "type": "choice",
           "prompt": "Come dici «Sono insegnante» (sei un uomo)?",
           "options": [
@@ -1682,6 +1740,42 @@
             "Ich arbeite Lehrer."
           ],
           "answer": 0
+        },
+        {
+          "id": "was-machst-du-match",
+          "type": "match",
+          "items": [
+            "beruf",
+            "student",
+            "verkaeufer",
+            "lehrer",
+            "arbeiten"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Student» è solo chi studia all'università. «arbeiten» è un verbo e ha la minuscola; gli altri sono nomi e hanno la maiuscola.",
+          "pairs": [
+            {
+              "left": "der Beruf",
+              "right": "la professione"
+            },
+            {
+              "left": "der Student",
+              "right": "lo studente"
+            },
+            {
+              "left": "der Verkäufer",
+              "right": "il commesso"
+            },
+            {
+              "left": "der Lehrer",
+              "right": "l'insegnante"
+            },
+            {
+              "left": "arbeiten",
+              "right": "lavorare"
+            }
+          ]
         },
         {
           "id": "was-machst-du-which-doctor",
@@ -1709,7 +1803,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«Was machst du?» vuol dire «che cosa fai?» e chiede il lavoro. «Wie» chiede il modo e «woher» la provenienza.",
+          "explanation": "«Was machst du?» vuol dire «che cosa fai?» e si usa anche per chiedere il lavoro. «Wie» chiede il modo e «woher» la provenienza.",
           "type": "choice",
           "prompt": "Come chiedi a un amico che lavoro fa?",
           "options": [
@@ -1825,9 +1919,9 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Per la professione non c'è l'articolo. La donna prende la «-in»: Student, Studentin.",
+          "explanation": "Anche per chi studia non c'è l'articolo, come per le professioni. La donna prende la «-in»: Student, Studentin.",
           "type": "translate",
-          "prompt": "Sono una studentessa.",
+          "prompt": "Sono studentessa. (all'università)",
           "answers": [
             "Ich bin Studentin"
           ],
@@ -1850,7 +1944,7 @@
           "prompt": "Signor Braun, lavora qui? (Lei, forma formale)",
           "answers": [
             "Arbeiten Sie hier, Herr Braun",
-            "Arbeiten Sie hier"
+            "Herr Braun, arbeiten Sie hier"
           ],
           "full": "Arbeiten Sie hier, Herr Braun?"
         },
@@ -1867,7 +1961,7 @@
           "type": "reorder",
           "prompt": "Il signor Braun è insegnante.",
           "words": [
-            "Lehrer.",
+            "Lehrer",
             "Braun",
             "ist",
             "Herr"
@@ -1876,7 +1970,7 @@
             "Herr",
             "Braun",
             "ist",
-            "Lehrer."
+            "Lehrer"
           ]
         },
         {
@@ -1900,7 +1994,7 @@
           ],
           "skill": "speaking",
           "activity": "speaking",
-          "explanation": "La «h» di «Lehrerin» non si pronuncia: serve solo ad allungare la «e». «Lehrerin» si legge «lèrerin».",
+          "explanation": "La «h» di «Lehrerin» non si pronuncia: serve solo ad allungare la «e», che è chiusa come in «sera»: «léererin».",
           "type": "pronunciation",
           "phrase": "Ich bin Lehrerin und arbeite hier.",
           "meaning": "Sono insegnante e lavoro qui."
@@ -1915,7 +2009,7 @@
       "grammar": "le desinenze del presente: wir -en, ihr -t, sie -en",
       "grammarTag": "present-endings",
       "intro": {
-        "text": "Le desinenze del presente di «lernen»: ich lerne, du lernst, er/sie lernt, wir lernen, ihr lernt, sie/Sie lernen. «wir» è noi, «ihr» è voi (più amici) e «sie» è loro (più persone). Attenzione: «Sie» con la maiuscola è il «Lei» di cortesia e il verbo si comporta come con «loro»; «sie» con il verbo in «-t» è lei, con il verbo in «-en» è loro. In italiano si usa il «voi» in ogni caso, in tedesco per due amici è «ihr», non «Sie».",
+        "text": "Le desinenze del presente di «lernen»: ich lerne, du lernst, er/sie lernt, wir lernen, ihr lernt, sie/Sie lernen. «wir» è noi, «ihr» è voi (più amici) e «sie» è loro (più persone). Attenzione: «Sie» con la maiuscola è il «Lei» di cortesia e il verbo si comporta come con «loro»; per capire se «sie» è lei o loro guarda il verbo: «sie lernt» è lei, «sie lernen» è loro. Per due amici si usa «ihr»; se dai del Lei a più persone, il tedesco usa ancora «Sie».",
         "examples": [
           {
             "text": "Wir lernen Deutsch.",
@@ -1997,7 +2091,7 @@
           "pos": "noun",
           "id": "freund",
           "term": "Freund",
-          "meaning": "amico",
+          "meaning": "amico; anche: ragazzo (fidanzato)",
           "level": "A1",
           "gender": "masculine",
           "plural": "Freunde",
@@ -2014,7 +2108,7 @@
           "pos": "noun",
           "id": "freundin",
           "term": "Freundin",
-          "meaning": "amica",
+          "meaning": "amica; anche: ragazza (fidanzata)",
           "level": "A1",
           "gender": "feminine",
           "plural": "Freundinnen",
@@ -2072,8 +2166,8 @@
           "preterite": "studierte",
           "examples": [
             {
-              "text": "Paul studiert Deutsch.",
-              "translation": "Paul studia tedesco all'università."
+              "text": "Paul studiert in Berlin.",
+              "translation": "Paul studia a Berlino, all'università."
             }
           ]
         },
@@ -2117,7 +2211,7 @@
           "examples": [
             {
               "text": "Der Kurs ist super.",
-              "translation": "Il corso è bellissimo."
+              "translation": "Il corso è fantastico."
             }
           ]
         }
@@ -2140,6 +2234,42 @@
             "Wo wohnst ihr?"
           ],
           "answer": 1
+        },
+        {
+          "id": "wir-und-ihr-match",
+          "type": "match",
+          "items": [
+            "freundin",
+            "leute",
+            "leben",
+            "kurs",
+            "jetzt"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Leute» è sempre plurale, a differenza di «la gente»: «Die Leute lernen», con il verbo in «-en».",
+          "pairs": [
+            {
+              "left": "die Freundin",
+              "right": "l'amica"
+            },
+            {
+              "left": "die Leute",
+              "right": "la gente"
+            },
+            {
+              "left": "der Kurs",
+              "right": "il corso"
+            },
+            {
+              "left": "leben",
+              "right": "vivere"
+            },
+            {
+              "left": "jetzt",
+              "right": "adesso"
+            }
+          ]
         },
         {
           "id": "wir-und-ihr-which-formal",
@@ -2170,7 +2300,7 @@
           "activity": "cards",
           "explanation": "Con «sie» al plurale (loro) il verbo finisce in «-en»: sie studieren. «Sie studiert» vuol dire lei studia (una persona).",
           "type": "choice",
-          "prompt": "Anna e Paul (loro, due persone): come dici «Loro studiano insieme»?",
+          "prompt": "Anna e Paul (loro, due persone): come dici «Loro studiano insieme all'università»?",
           "options": [
             "Sie studiert zusammen.",
             "Sie studierst zusammen.",
@@ -2209,9 +2339,9 @@
           "type": "listening",
           "spoken": "Ihr wohnt jetzt hier.",
           "options": [
-            "Voi abitate ora qui.",
-            "Noi abitiamo ora qui.",
-            "Loro abitano ora qui."
+            "Voi adesso abitate qui.",
+            "Noi adesso abitiamo qui.",
+            "Loro adesso abitano qui."
           ],
           "answer": 0
         },
@@ -2223,9 +2353,9 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «wir» (noi) il verbo resta all'infinito: wir lernen. Lo stesso vale per «sie» (loro) e «Sie» (Lei).",
+          "explanation": "Con «wir» (noi) il verbo finisce in «-en» e ha la stessa forma dell'infinito: wir lernen. Lo stesso vale per «sie» (loro) e «Sie» (Lei).",
           "type": "fill",
-          "prompt": "Wir ___ zusammen Deutsch. (lernen)",
+          "prompt": "Wir ___ zusammen Deutsch. (impariamo)",
           "answers": [
             "lernen"
           ],
@@ -2265,11 +2395,11 @@
           "activity": "writing",
           "explanation": "Paul è una persona sola, come «er»: il verbo prende la «-t». «studieren» è lo studio all'università e «lernen» è imparare.",
           "type": "fill",
-          "prompt": "Paul ___ jetzt Deutsch. (studieren, lui)",
+          "prompt": "Paul ___ jetzt in Berlin. (studieren, lui)",
           "answers": [
             "studiert"
           ],
-          "full": "Paul studiert jetzt Deutsch.",
+          "full": "Paul studiert jetzt in Berlin.",
           "others": [
             "studieren",
             "studierst"
@@ -2286,11 +2416,15 @@
           "activity": "writing",
           "explanation": "«ihr» è il «voi» e il verbo finisce in «-t»: ihr wohnt. Il «Lei» di cortesia sarebbe «Sie wohnen».",
           "type": "translate",
-          "prompt": "Voi abitate qui.",
+          "prompt": "Voi abitate qui. (a due amici)",
           "answers": [
-            "Ihr wohnt hier"
+            "Ihr wohnt hier",
+            "Hier wohnt ihr"
           ],
-          "full": "Ihr wohnt hier."
+          "full": "Ihr wohnt hier.",
+          "others": [
+            "Sie wohnen hier"
+          ]
         },
         {
           "id": "wir-und-ihr-tr-wir",
@@ -2304,7 +2438,7 @@
           "activity": "writing",
           "explanation": "Il verbo resta al secondo posto: «Wir arbeiten» oppure «Jetzt arbeiten wir». «jetzt» e «zusammen» sono avverbi e non cambiano.",
           "type": "translate",
-          "prompt": "Noi lavoriamo adesso insieme.",
+          "prompt": "Adesso lavoriamo insieme.",
           "answers": [
             "Wir arbeiten jetzt zusammen",
             "Jetzt arbeiten wir zusammen"
@@ -2324,7 +2458,7 @@
           "type": "reorder",
           "prompt": "Anna e Paul sono amici.",
           "words": [
-            "Freunde.",
+            "Freunde",
             "sind",
             "Paul",
             "Anna",
@@ -2335,7 +2469,7 @@
             "und",
             "Paul",
             "sind",
-            "Freunde."
+            "Freunde"
           ]
         },
         {
@@ -2349,7 +2483,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Una frase con due verbi: «sind» e «lernen». Entrambi hanno la desinenza «-en» del soggetto «wir» e il secondo resta all'infinito.",
+          "explanation": "Una frase con due verbi: «sind» e «lernen». Il soggetto «wir» si dice una volta sola. «sind» viene da «sein», che è irregolare; «lernen» ha la desinenza normale «-en».",
           "type": "dictation",
           "spoken": "Wir sind Freunde und lernen zusammen.",
           "answers": [
@@ -2366,7 +2500,7 @@
       "grammar": "l'alfabeto e lo spelling; i campi di un modulo",
       "grammarTag": "alphabet-spelling",
       "intro": {
-        "text": "Per dire il tuo nome lettera per lettera si usano i nomi delle lettere: A «a», B «be», C «tse», D «de», E «e», F «ef», G «ghe», H «ha», I «i», J «iot», K «ka», L «el», M «em», N «en», O «o», P «pe», Q «ku», R «er», S «es», T «te», U «u», V «fau», W «ve», X «iks», Y «ipsilon», Z «tset». Oltre a queste ci sono ä, ö, ü e ß. Attenzione: V si dice «fau» e W si dice «ve». In un modulo si trovano Vorname (nome), Nachname (cognome), Adresse, Straße, Hausnummer, Wohnort, Telefonnummer e E-Mail.",
+        "text": "Per dire il tuo nome lettera per lettera si usano i nomi delle lettere: A «a», B «be», C «tse», D «de», E «e», F «ef», G «ghe», H «ha», I «i», J «iot», K «ka», L «el», M «em», N «en», O «o», P «pe», Q «ku», R «er», S «es», T «te», U «u», V «fau», W «ve», X «iks», Y «ipsilon», Z «tset». Oltre a queste ci sono ä, ö, ü e ß, che si chiama «Eszett». Attenzione: V si dice «fau» e W si dice «ve». In un modulo si trovano Vorname (nome), Nachname (cognome), Adresse, Straße, Hausnummer, Wohnort, Telefonnummer e E-Mail.",
         "examples": [
           {
             "text": "Wie bitte? Buchstabieren Sie bitte.",
@@ -2510,7 +2644,8 @@
               "text": "Die E-Mail ist hier.",
               "translation": "L'e-mail è qui."
             }
-          ]
+          ],
+          "alsoGender": "neuter"
         },
         {
           "kind": "word",
@@ -2606,20 +2741,56 @@
           "answer": 2
         },
         {
-          "id": "ein-formular-which-firstname",
+          "id": "ein-formular-match",
+          "type": "match",
           "items": [
-            "vorname",
-            "nachname"
+            "adresse",
+            "strasse",
+            "wohnort",
+            "e-mail",
+            "vorname"
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«Anna» è il nome di battesimo, il «Vorname». Il cognome (Nachname) si scrive nell'altro campo.",
-          "type": "choice",
-          "prompt": "In un modulo, dove scrivi «Anna»?",
+          "explanation": "Sono i campi di un modulo. «Wohnort» viene da «wohnen» (abitare) e «Ort» (luogo). «E-Mail» si scrive con due maiuscole e il trattino.",
+          "pairs": [
+            {
+              "left": "die Adresse",
+              "right": "l'indirizzo"
+            },
+            {
+              "left": "die Straße",
+              "right": "la via"
+            },
+            {
+              "left": "der Wohnort",
+              "right": "il luogo di residenza"
+            },
+            {
+              "left": "die E-Mail",
+              "right": "l'e-mail"
+            },
+            {
+              "left": "der Vorname",
+              "right": "il nome"
+            }
+          ]
+        },
+        {
+          "id": "ein-formular-which-firstname",
+          "type": "listening",
+          "items": [
+            "vorname",
+            "buchstabieren"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Senti le lettere L «el», E «e», N «en», A «a»: il nome è Lena. La «E» tedesca è una «e» chiusa, la «I» suona come in italiano.",
+          "spoken": "Ich buchstabiere: L, E, N, A.",
           "options": [
-            "Nachname",
-            "Vorname",
-            "Straße"
+            "Lina",
+            "Lena",
+            "Lea"
           ],
           "answer": 1
         },
@@ -2647,7 +2818,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«das Formular» è neutro, come molti nomi che finiscono in «-ar» e «-um». Non ha lo stesso genere di «il modulo» in italiano, che è maschile.",
+          "explanation": "«das Formular» è neutro. In italiano «il modulo» è maschile: il genere non passa da una lingua all'altra, quindi impara «das Formular» tutto insieme.",
           "type": "gender",
           "noun": "Formular",
           "answer": "neuter"
@@ -2678,7 +2849,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Wie bitte?» è come? e «Buchstabieren Sie bitte» chiede di fare lo spelling. Qui «Sie» è il «Lei» di cortesia.",
+          "explanation": "«Wie bitte?» vuol dire «come?» e «Buchstabieren Sie bitte» chiede di fare lo spelling. Qui «Sie» è il «Lei» di cortesia.",
           "type": "listening",
           "spoken": "Wie bitte? Buchstabieren Sie bitte.",
           "options": [
@@ -2731,7 +2902,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «Sie» (Lei) il verbo è all'infinito e viene per primo: è un invito gentile. Il «bitte» lo rende cortese.",
+          "explanation": "Con «Sie» (Lei) il verbo ha la stessa forma dell'infinito e viene per primo: è un invito gentile. Il «bitte» lo rende cortese.",
           "type": "fill",
           "prompt": "___ Sie bitte! (fare lo spelling)",
           "answers": [
@@ -2770,7 +2941,8 @@
           "prompt": "Scriva qui, per favore.",
           "answers": [
             "Schreiben Sie bitte hier",
-            "Bitte schreiben Sie hier"
+            "Bitte schreiben Sie hier",
+            "Schreiben Sie hier bitte"
           ],
           "full": "Schreiben Sie bitte hier."
         },
@@ -2782,7 +2954,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "Il numero di telefono si dice cifra per cifra: null, eins, zwei, drei. Si scrive tutto in lettere.",
+          "explanation": "Il numero di telefono si dice cifra per cifra: null, eins, zwei, drei. Di solito un numero si scrive in cifre: qui lo scriviamo in lettere per esercizio.",
           "type": "dictation",
           "spoken": "Die Telefonnummer ist null, eins, zwei, drei.",
           "answers": [
@@ -2797,7 +2969,7 @@
           ],
           "skill": "speaking",
           "activity": "speaking",
-          "explanation": "Le lettere hanno nomi propri: A «a», N «en». La «ie» di «buchstabieren» è una «i» lunga e la «ch» è «ch» di «Bach».",
+          "explanation": "Le lettere hanno nomi propri: A «a», N «en». La «ie» di «buchstabieren» è una «i» lunga e la «ch» è dura, come in «Bach».",
           "type": "pronunciation",
           "phrase": "Ich buchstabiere: A, N, N, A.",
           "meaning": "Faccio lo spelling: A, N, N, A."
