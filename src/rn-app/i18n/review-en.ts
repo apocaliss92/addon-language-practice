@@ -54,6 +54,8 @@ export const REVIEW_EN: Readonly<Record<string, string>> = {
   'words.noMatchTitle': 'No word found',
   'words.noMatchBody': 'Change the search or the filter.',
   'errors.title': 'My mistakes',
+  'errors.spineFailed': 'The topic names could not be read. Your mistakes are still here, under the lesson title.',
+  'errors.spineRetry': 'Retry',
   'errors.train.one': 'Train {{n}} mistake · {{m}} min',
   'errors.train.other': 'Train {{n}} mistakes · {{m}} min',
   'errors.blocked.one': 'One mistake is in an exercise this phone cannot do yet. It stays saved.',

@@ -122,7 +122,8 @@ export const IT: AppCatalog = {
     'result.skippedNote': 'Non contano come errori.',
     'result.reviewWords.one': '1 parola entra nel ripasso',
     'result.reviewWords.other': '{{n}} parole entrano nel ripasso',
-    'result.reviewWordsNote': 'Le trovi in Ripasso.',
+    'result.reviewWordsNote': 'Le prime tornano domani, in Oggi.',
+    'result.chose': 'Avevi scelto «{{answer}}».',
     'result.done': 'Fine',
     'result.next': 'Prossima lezione: {{title}}',
 
@@ -158,7 +159,6 @@ export const IT: AppCatalog = {
     'more.syncSection': 'Progressi',
     'more.synced': 'I tuoi progressi sono salvati sul telefono e sull\'hub.',
     'more.syncPending': 'I tuoi progressi sono salvati sul telefono. Arrivano all\'hub appena è raggiungibile.',
-    'more.gaps': 'Non in questa versione: frasi lette ad alta voce e ascolto della tua pronuncia.',
 
     'settings.title': 'Impostazioni',
     'settings.noPairTitle': 'Scarica prima una lingua',

@@ -54,6 +54,8 @@ export const REVIEW_IT: Readonly<Record<string, string>> = {
   'words.noMatchTitle': 'Nessuna parola trovata',
   'words.noMatchBody': 'Cambia la ricerca o il filtro.',
   'errors.title': 'I miei errori',
+  'errors.spineFailed': 'Non riesco a leggere i nomi degli argomenti. Gli errori restano qui, con il titolo della lezione.',
+  'errors.spineRetry': 'Riprova',
   'errors.train.one': 'Allena {{n}} errore · {{m}} min',
   'errors.train.other': 'Allena {{n}} errori · {{m}} min',
   'errors.blocked.one': 'Un errore è in un esercizio che questo telefono non può ancora fare. Resta salvato.',

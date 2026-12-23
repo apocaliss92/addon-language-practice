@@ -97,7 +97,6 @@ export function useExtraLesson(): ExtraLesson {
           <Note>{saveFailed ? t('more.notSaved') : syncPending ? t('more.syncPending') : t('more.synced')}</Note>
         </View>
       </Section>
-      <Note>{t('more.gaps')}</Note>
     </View>
   )
   return { screen: null, sections }

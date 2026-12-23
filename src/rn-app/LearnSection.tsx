@@ -185,6 +185,7 @@ function LearnLoaded({ open }: LearnSectionProps): React.JSX.Element {
         words={words}
         score={score}
         recovered={view.recovered}
+        mistakes={progress.mistakes}
         next={nextLesson(mine, done.id)}
         saving={saving}
         onBack={() => goBack(origin)}

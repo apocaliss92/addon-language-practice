@@ -15,7 +15,7 @@ import { useAppT } from '../use-t.js'
 import { useLearnedLanguage } from '../voice-texts.js'
 import { ListGroup } from './ListGroup.js'
 import { MistakeLine } from './MistakeLine.js'
-import { useGrammarLabels } from './use-grammar-spine.js'
+import { useGrammarSpine } from './use-grammar-spine.js'
 
 export interface ErrorsScreenProps {
   readonly today: TodayData
@@ -77,7 +77,7 @@ export function ErrorsScreen({ today, onBack, onTrain }: ErrorsScreenProps): Rea
   const { spacing } = useTheme()
   const { modules } = usePractice()
   const language = useLearnedLanguage()
-  const spine = useGrammarLabels()
+  const { labels: spine, failed: spineFailed, retry: retrySpine } = useGrammarSpine()
   const [open, setOpen] = useState<string | null>(null)
   usePushedScreen(true, open === null ? onBack : () => setOpen(null))
   const mistakes = useMemo(() => mistakesOf(today.progress, today.pool, today.day, today.voice, (g) => t(`gender.${g}`)), [today.progress, today.pool, today.day, today.voice, t])
@@ -100,6 +100,12 @@ export function ErrorsScreen({ today, onBack, onTrain }: ErrorsScreenProps): Rea
         <EmptyState icon="check" title={t('errors.emptyTitle')} body={t('errors.emptyBody')} />
       ) : (
         <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
+          {spineFailed ? (
+            <View style={{ gap: spacing.lg }}>
+              <Notice icon="triangle-alert" text={t('errors.spineFailed')} testID="errors-spine-failed" />
+              <Button label={t('errors.spineRetry')} kind="secondary" onPress={retrySpine} testID="errors-spine-retry" />
+            </View>
+          ) : null}
           {n === 0 ? null : <TrainButton rows={mistakes.rows} onTrain={onTrain} />}
           {(['grammar', 'words'] as const).map((id) => {
             const topics = sections[id]

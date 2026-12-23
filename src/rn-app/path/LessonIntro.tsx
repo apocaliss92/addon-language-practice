@@ -4,6 +4,8 @@ import { Button, Row } from '../kit.js'
 import type { Lesson } from '../../shared/content-schema.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
+import { lessonHeading } from '../model/lesson-heading.js'
+import { useGrammarLabels } from '../review/use-grammar-spine.js'
 import type { SaveNotice } from '../model/save-notice.js'
 import { Bar } from './Bar.js'
 import { SaveNoticeLine } from './SaveNoticeLine.js'
@@ -21,6 +23,7 @@ export function LessonIntro({ lesson, done, saving, onBack, onStart }: LessonInt
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
   const total = lesson.exercises.length
+  const spine = useGrammarLabels()
   return (
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={lesson.title} subtitle={t('path.exercisesDone', { done, total })} onBack={onBack} />
@@ -31,7 +34,7 @@ export function LessonIntro({ lesson, done, saving, onBack, onStart }: LessonInt
         <SaveNoticeLine notice={saving} />
         <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.xl, fontWeight: typography.weight.medium }}>{t('intro.rule')}</Text>
         <Text accessibilityRole="header" style={{ color: colors.foreground, fontSize: typography.size.xxxl, fontWeight: typography.weight.bold }}>
-          {lesson.grammar}
+          {lessonHeading(lesson, spine)}
         </Text>
         <Text style={{ color: colors.foreground, fontSize: typography.size.xl, lineHeight: typography.size.xxl + spacing.sm }}>{lesson.intro.text}</Text>
         <Section title={t('intro.examples')}>
