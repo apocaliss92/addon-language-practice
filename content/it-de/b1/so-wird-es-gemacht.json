@@ -1,0 +1,3333 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B1",
+  "id": "so-wird-es-gemacht",
+  "title": "Come si fa",
+  "lessons": [
+    {
+      "id": "hier-wird-brot-gebacken",
+      "title": "Qui si fa il pane",
+      "canDo": "So descrivere come si produce un alimento, passo per passo.",
+      "topic": "work",
+      "grammar": "Finora hai detto chi fa una cosa: «Die Fabrik verpackt die Nudeln.» Quando conta l'azione e non chi la compie, il tedesco usa il passivo: «werden» coniugato al secondo posto e il participio passato in fondo. «Die Nudeln werden verpackt» = la pasta viene confezionata. L'oggetto della frase attiva diventa il soggetto, e «werden» si accorda con lui: «das Brot wird», «die Brote werden». L'ausiliare è «werden»: non «kommen», come l'italiano «viene», e non «sein», che indica uno stato (lo vedrai alla fine dell'unità). Il participio lo conosci dal Perfekt: «gemischt», «gebacken»; senza «ge-» con «-ieren» e con i prefissi «ver-», «be-», «er-» («produziert», «verpackt»); con «ge-» in mezzo nei verbi separabili («hergestellt»). L'italiano dice spesso «si»: «qui si fa il pane» è «Hier wird Brot gebacken». Resta possibile anche «man», con il verbo all'attivo: «Man mischt die Zutaten.»",
+      "grammarTag": "passive-present",
+      "intro": {
+        "text": "Passivo presente: «werden» al secondo posto + participio in fondo. «Das Brot wird gebacken»; «Die Nudeln werden verpackt». Con «man» il verbo resta attivo.",
+        "examples": [
+          {
+            "text": "Hier wird Brot gebacken.",
+            "translation": "Qui si fa il pane."
+          },
+          {
+            "text": "Die Brote werden jeden Morgen frisch gebacken.",
+            "translation": "Il pane viene cotto fresco ogni mattina."
+          },
+          {
+            "text": "In dieser Fabrik werden Nudeln hergestellt.",
+            "translation": "In questa fabbrica si fa la pasta."
+          },
+          {
+            "text": "Man mischt die Zutaten und wartet eine Stunde.",
+            "translation": "Si mescolano gli ingredienti e si aspetta un'ora."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "herstellen",
+          "term": "herstellen",
+          "meaning": "fabbricare, fare (un prodotto)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "hergestellt",
+          "preterite": "stellte her",
+          "examples": [
+            {
+              "text": "Die Firma stellt Möbel her.",
+              "translation": "La ditta fabbrica mobili."
+            },
+            {
+              "text": "Wo wird dieser Käse hergestellt?",
+              "translation": "Dove si fa questo formaggio?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "produzieren",
+          "term": "produzieren",
+          "meaning": "produrre",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "produziert",
+          "preterite": "produzierte",
+          "examples": [
+            {
+              "text": "Die Fabrik produziert Autos.",
+              "translation": "La fabbrica produce automobili."
+            },
+            {
+              "text": "In Italien wird viel Wein produziert.",
+              "translation": "In Italia si produce molto vino."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verarbeiten",
+          "term": "verarbeiten",
+          "meaning": "lavorare, trasformare (il latte in formaggio, per esempio)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verarbeitet",
+          "preterite": "verarbeitete",
+          "examples": [
+            {
+              "text": "Der Betrieb verarbeitet Milch zu Käse.",
+              "translation": "L'azienda trasforma il latte in formaggio."
+            },
+            {
+              "text": "Das Obst wird sofort verarbeitet.",
+              "translation": "La frutta viene lavorata subito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verpacken",
+          "term": "verpacken",
+          "meaning": "confezionare, imballare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verpackt",
+          "preterite": "verpackte",
+          "examples": [
+            {
+              "text": "Die Nudeln werden in Kartons verpackt.",
+              "translation": "La pasta viene confezionata in scatole di cartone."
+            },
+            {
+              "text": "Wir verpacken die Gläser gut, bevor wir sie schicken.",
+              "translation": "Imballiamo bene i bicchieri prima di spedirli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bestehen-consist",
+          "term": "bestehen",
+          "meaning": "essere composto di, essere fatto di (aus + dativo)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bestanden",
+          "preterite": "bestand",
+          "governs": {
+            "case": "dative",
+            "preposition": "aus"
+          },
+          "examples": [
+            {
+              "text": "Brot besteht aus Mehl, Wasser und Salz.",
+              "translation": "Il pane è fatto di farina, acqua e sale."
+            },
+            {
+              "text": "Das Frühstück bestand nur aus Kaffee und Obst.",
+              "translation": "La colazione era fatta solo di caffè e frutta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "lagern",
+          "term": "lagern",
+          "meaning": "immagazzinare, conservare (merce)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gelagert",
+          "preterite": "lagerte",
+          "present": {
+            "ich": "lagere"
+          },
+          "examples": [
+            {
+              "text": "Wir lagern das Mehl an einem trockenen Ort.",
+              "translation": "Conserviamo la farina in un luogo asciutto."
+            },
+            {
+              "text": "Der Käse wird drei Monate im Keller gelagert.",
+              "translation": "Il formaggio viene tenuto tre mesi in cantina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ernten",
+          "term": "ernten",
+          "meaning": "raccogliere (i frutti dei campi)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geerntet",
+          "preterite": "erntete",
+          "examples": [
+            {
+              "text": "Im Sommer ernten die Bauern das Getreide.",
+              "translation": "In estate i contadini raccolgono il grano."
+            },
+            {
+              "text": "Die Tomaten werden im August geerntet.",
+              "translation": "I pomodori si raccolgono in agosto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "herstellung",
+          "term": "Herstellung",
+          "meaning": "fabbricazione, lavorazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Herstellung von gutem Käse dauert lange.",
+              "translation": "La lavorazione di un buon formaggio richiede molto tempo."
+            },
+            {
+              "text": "Bei der Herstellung wird kein Zucker benutzt.",
+              "translation": "Nella lavorazione non si usa zucchero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "produktion",
+          "term": "Produktion",
+          "meaning": "produzione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Produktionen",
+          "examples": [
+            {
+              "text": "Die Produktion beginnt um sechs Uhr.",
+              "translation": "La produzione comincia alle sei."
+            },
+            {
+              "text": "Wegen der kaputten Maschine steht die Produktion.",
+              "translation": "Per via della macchina rotta la produzione è ferma."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ernte",
+          "term": "Ernte",
+          "meaning": "raccolto",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Ernten",
+          "examples": [
+            {
+              "text": "Die Ernte war dieses Jahr gut.",
+              "translation": "Quest'anno il raccolto è stato buono."
+            },
+            {
+              "text": "Nach der Ernte haben die Bauern mehr Zeit.",
+              "translation": "Dopo il raccolto i contadini hanno più tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "getreide",
+          "term": "Getreide",
+          "meaning": "cereali, grano",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Aus Getreide wird Mehl gemacht.",
+              "translation": "Dai cereali si fa la farina."
+            },
+            {
+              "text": "Auf diesem Feld wächst Getreide.",
+              "translation": "In questo campo crescono cereali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "teig",
+          "term": "Teig",
+          "meaning": "impasto",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Teige",
+          "examples": [
+            {
+              "text": "Der Teig für das Brot ist fertig.",
+              "translation": "L'impasto per il pane è pronto."
+            },
+            {
+              "text": "Aus dem Teig werden kleine Brote gemacht.",
+              "translation": "Con l'impasto si fanno piccoli pani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "maschine",
+          "term": "Maschine",
+          "meaning": "macchina, macchinario (non l'automobile)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Maschinen",
+          "examples": [
+            {
+              "text": "Die Maschine mischt Mehl und Wasser.",
+              "translation": "La macchina mescola farina e acqua."
+            },
+            {
+              "text": "Die neue Maschine arbeitet Tag und Nacht.",
+              "translation": "La macchina nuova lavora giorno e notte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lager",
+          "term": "Lager",
+          "meaning": "magazzino, deposito",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Lager",
+          "examples": [
+            {
+              "text": "Die Kartons stehen im Lager.",
+              "translation": "Le scatole sono in magazzino."
+            },
+            {
+              "text": "Das Lager der Firma ist voll.",
+              "translation": "Il magazzino della ditta è pieno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rohstoff",
+          "term": "Rohstoff",
+          "meaning": "materia prima",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Rohstoffe",
+          "examples": [
+            {
+              "text": "Getreide ist der Rohstoff für Mehl.",
+              "translation": "I cereali sono la materia prima della farina."
+            },
+            {
+              "text": "Die Rohstoffe kommen aus Italien.",
+              "translation": "Le materie prime vengono dall'Italia."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "backen",
+            "brot"
+          ],
+          "explanation": "L'italiano «viene» qui è «werden», mai «kommen». «das Brot» è singolare: «wird». «backen» ha il participio forte: «gebacken».",
+          "prompt": "Il pane viene cotto di notte.",
+          "optionsIn": "learned",
+          "options": [
+            "Das Brot kommt in der Nacht gebacken.",
+            "Das Brot werden in der Nacht gebacken.",
+            "Das Brot wird in der Nacht gebacken.",
+            "Das Brot wird in der Nacht gebackt."
+          ],
+          "answer": 2,
+          "id": "hier-wird-brot-gebacken-c-wird",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "maschine",
+            "mischen",
+            "zutat"
+          ],
+          "explanation": "L'oggetto «die Zutaten» diventa il soggetto: è plurale, quindi «werden». «man» sparisce: nel passivo non si dice chi fa l'azione.",
+          "prompt": "«Man mischt die Zutaten in einer großen Maschine.» Quale frase dice la stessa cosa al passivo?",
+          "optionsIn": "learned",
+          "options": [
+            "Die Zutaten werden in einer großen Maschine gemischt.",
+            "Die Zutaten wird in einer großen Maschine gemischt.",
+            "Man werden die Zutaten in einer großen Maschine gemischt.",
+            "Die Zutaten werden in einer großen Maschine mischen."
+          ],
+          "answer": 0,
+          "id": "hier-wird-brot-gebacken-c-man",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "teig",
+            "bestehen-consist",
+            "herstellung"
+          ],
+          "explanation": "«bestehen aus» + dativo = essere fatto di. Lo stesso verbo, senza «aus», lo conosci come «superare» un esame: «die Prüfung bestehen».",
+          "prompt": "«Der Teig besteht aus wenigen Zutaten, aber die Herstellung dauert lange.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "L'impasto richiede molti ingredienti, ma la lavorazione è veloce.",
+            "L'impasto è fatto di pochi ingredienti e la lavorazione è veloce.",
+            "L'impasto supera la prova con pochi ingredienti, ma dura poco.",
+            "L'impasto è fatto di pochi ingredienti, ma la lavorazione richiede molto tempo."
+          ],
+          "answer": 3,
+          "id": "hier-wird-brot-gebacken-c-besteht",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "lagern"
+          ],
+          "explanation": "«der Käse» è singolare: «wird ... gelagert». Con un soggetto plurale sarebbe «werden»: «Die Käse werden gelagert».",
+          "prompt": "Der Käse ___ drei Monate im Keller gelagert. (passivo, presente)",
+          "answers": [
+            "wird"
+          ],
+          "full": "Der Käse wird drei Monate im Keller gelagert.",
+          "id": "hier-wird-brot-gebacken-f-wird",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "werden",
+            "wirst",
+            "werde"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "produzieren",
+            "produktion",
+            "fabrik"
+          ],
+          "explanation": "I verbi in «-ieren» formano il participio senza «ge-»: «produziert», «repariert», «kontrolliert».",
+          "prompt": "In dieser Fabrik werden Autos ___, aber die Produktion ist teuer. (produzieren)",
+          "answers": [
+            "produziert"
+          ],
+          "full": "In dieser Fabrik werden Autos produziert, aber die Produktion ist teuer.",
+          "id": "hier-wird-brot-gebacken-f-produziert",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "produzieren",
+            "produzierte"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "herstellen"
+          ],
+          "explanation": "«herstellen» è separabile: nel participio «ge-» va in mezzo, fra «her-» e il verbo: «hergestellt».",
+          "prompt": "Hier werden seit hundert Jahren Möbel ___. (herstellen)",
+          "answers": [
+            "hergestellt"
+          ],
+          "full": "Hier werden seit hundert Jahren Möbel hergestellt.",
+          "id": "hier-wird-brot-gebacken-f-hergestellt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "herstellen",
+            "herstellt"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "getreide",
+            "ernten"
+          ],
+          "explanation": "«wird» al secondo posto, «geerntet» in fondo. Il participio di «ernten» ha una «-e-» in più, come «gearbeitet»: «geerntet».",
+          "prompt": "Il grano viene raccolto in estate.",
+          "answers": [
+            "Das Getreide wird im Sommer geerntet.",
+            "Im Sommer wird das Getreide geerntet.",
+            "Getreide wird im Sommer geerntet.",
+            "Im Sommer wird Getreide geerntet."
+          ],
+          "full": "Das Getreide wird im Sommer geerntet.",
+          "id": "hier-wird-brot-gebacken-t-ernte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "herstellen"
+          ],
+          "explanation": "Il «si» italiano ha due strade: il passivo («Wie wird dieser Käse hergestellt?») o «man» con il verbo attivo («Wie stellt man diesen Käse her?»). Con «man» il formaggio è oggetto: «diesen Käse».",
+          "prompt": "Come si fa questo formaggio?",
+          "answers": [
+            "Wie wird dieser Käse hergestellt?",
+            "Wie stellt man diesen Käse her?",
+            "Wie wird dieser Käse gemacht?",
+            "Wie macht man diesen Käse?",
+            "Wie wird dieser Käse produziert?",
+            "Wie produziert man diesen Käse?"
+          ],
+          "full": "Wie wird dieser Käse hergestellt?",
+          "id": "hier-wird-brot-gebacken-t-wie",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "mischen",
+            "zutat"
+          ],
+          "explanation": "Se la frase comincia con «zuerst», «werden» resta al secondo posto e il soggetto lo segue: «Zuerst werden die Zutaten gemischt.»",
+          "prompt": "Prima si mescolano gli ingredienti.",
+          "words": [
+            "gemischt",
+            "Zuerst",
+            "Zutaten",
+            "werden",
+            "die"
+          ],
+          "answer": [
+            "Zuerst",
+            "werden",
+            "die",
+            "Zutaten",
+            "gemischt"
+          ],
+          "orders": [
+            [
+              "Die",
+              "Zutaten",
+              "werden",
+              "zuerst",
+              "gemischt"
+            ]
+          ],
+          "id": "hier-wird-brot-gebacken-r-zuerst",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "verpacken",
+            "brot"
+          ],
+          "explanation": "Un solo «wird» regge due participi. «schneiden» è forte: «geschnitten»; «verpacken» ha il prefisso «ver-» e non prende «ge-»: «verpackt». Dopo «dann» viene subito il verbo.",
+          "prompt": "Poi il pane viene tagliato e confezionato.",
+          "words": [
+            "verpackt",
+            "Brot",
+            "wird",
+            "Dann",
+            "und",
+            "das",
+            "geschnitten"
+          ],
+          "answer": [
+            "Dann",
+            "wird",
+            "das",
+            "Brot",
+            "geschnitten",
+            "und",
+            "verpackt"
+          ],
+          "orders": [
+            [
+              "Das",
+              "Brot",
+              "wird",
+              "dann",
+              "geschnitten",
+              "und",
+              "verpackt"
+            ]
+          ],
+          "id": "hier-wird-brot-gebacken-r-dann",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "ernte",
+            "rohstoff",
+            "lager",
+            "verarbeiten"
+          ],
+          "explanation": "«die Rohstoffe» è plurale: «werden». L'ordine dei lavori lo dà «dann»: prima «kontrolliert», poi «verarbeitet».",
+          "spoken": "Nach der Ernte werden die Rohstoffe im Lager kontrolliert und dann verarbeitet.",
+          "options": [
+            "Prima del raccolto le materie prime vengono lavorate e poi controllate in magazzino.",
+            "Dopo il raccolto le materie prime vengono controllate in magazzino e poi lavorate.",
+            "Dopo il raccolto le materie prime vengono vendute e portate in magazzino.",
+            "Dopo il raccolto il magazzino viene controllato e poi riempito di materie prime."
+          ],
+          "answer": 1,
+          "id": "hier-wird-brot-gebacken-h-rohstoffe",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "getreide"
+          ],
+          "explanation": "È «das Getreide». Molti nomi collettivi con «Ge-» sono neutri: «das Gemüse», «das Gebäude», «das Getreide». Si usa al singolare.",
+          "noun": "Getreide",
+          "answer": "neuter",
+          "id": "hier-wird-brot-gebacken-g-getreide",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "produktion",
+            "maschine",
+            "verpacken"
+          ],
+          "explanation": "Dopo «am Morgen» il verbo «verpackt» viene prima del soggetto «eine Maschine». Qui la frase è attiva: si dice chi confeziona.",
+          "spoken": "Die Produktion beginnt in der Nacht, und am Morgen verpackt eine Maschine die Brote.",
+          "answers": [
+            "Die Produktion beginnt in der Nacht, und am Morgen verpackt eine Maschine die Brote."
+          ],
+          "id": "hier-wird-brot-gebacken-d-produktion",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "von-wem-wird-das-gemacht",
+      "title": "Da chi viene fatto?",
+      "canDo": "So dire chi fa un lavoro e con quale mezzo, usando von e durch.",
+      "topic": "work",
+      "grammar": "Nel passivo di solito non si dice chi fa l'azione. Se vuoi dirlo, usi «von» + dativo: «Das Brot wird vom Bäcker gebacken», «Das Hemd wird von einem Schneider genäht». «von» indica chi agisce: una persona, una ditta, un ufficio. Con «durch» + accusativo indichi invece il mezzo o la causa, ciò attraverso cui succede qualcosa: «Die Nachbarn werden durch den Lärm gestört», «Durch einen Fehler wird viel Zeit verloren». L'italiano ha un solo «da», il tedesco sceglie; con le forze della natura si trovano tutti e due («vom Sturm», «durch den Sturm»). La domanda sulla persona è «Von wem?»: «Von wem wird das Auto repariert?» Attenzione ai casi: «von» vuole il dativo («vom», «von der», «von einem»), «durch» l'accusativo («durch den», «durch einen»). In questa lezione impari i nomi di molti mestieri: ricorda che dopo «sein» e «werden» il mestiere sta senza articolo, «Er ist Bäcker».",
+      "grammarTag": "passive-agent",
+      "intro": {
+        "text": "Chi agisce: «von» + dativo («vom Bäcker», «von einer Firma»). Mezzo o causa: «durch» + accusativo («durch den Lärm»). Domanda: «Von wem?»",
+        "examples": [
+          {
+            "text": "Das Brot wird vom Bäcker gebacken.",
+            "translation": "Il pane viene fatto dal panettiere."
+          },
+          {
+            "text": "Von wem wird das Auto repariert? – Von einem Mechaniker.",
+            "translation": "Da chi viene riparata la macchina? – Da un meccanico."
+          },
+          {
+            "text": "Die Nachbarn werden durch den Lärm gestört.",
+            "translation": "I vicini vengono disturbati dal rumore."
+          },
+          {
+            "text": "Mein Bruder ist Elektriker.",
+            "translation": "Mio fratello fa l'elettricista."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "baecker",
+          "term": "Bäcker",
+          "meaning": "panettiere, fornaio",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Bäcker",
+          "examples": [
+            {
+              "text": "Der Bäcker steht um drei Uhr auf.",
+              "translation": "Il panettiere si alza alle tre."
+            },
+            {
+              "text": "Ich kaufe das Brot immer beim Bäcker.",
+              "translation": "Compro il pane sempre dal panettiere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "metzger",
+          "term": "Metzger",
+          "meaning": "macellaio (parola del sud e dell'ovest; al nord e al centro si dice anche «Fleischer»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Metzger",
+          "examples": [
+            {
+              "text": "Beim Metzger kaufe ich Fleisch.",
+              "translation": "Dal macellaio compro la carne."
+            },
+            {
+              "text": "Die Wurst wird vom Metzger selbst gemacht.",
+              "translation": "Le salsicce le fa il macellaio stesso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zahlen",
+          "term": "zahlen",
+          "meaning": "pagare (come «bezahlen»)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gezahlt",
+          "preterite": "zahlte",
+          "examples": [
+            {
+              "text": "Kann ich mit Karte zahlen?",
+              "translation": "Posso pagare con la carta?"
+            },
+            {
+              "text": "Für die Reparatur zahlten wir zweihundert Euro.",
+              "translation": "Per la riparazione pagammo duecento euro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "maler",
+          "term": "Maler",
+          "meaning": "imbianchino; pittore",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Maler",
+          "examples": [
+            {
+              "text": "Für die Wände brauchen wir einen Maler.",
+              "translation": "Per le pareti ci serve un imbianchino."
+            },
+            {
+              "text": "Unser Maler arbeitet sauber und schnell.",
+              "translation": "Il nostro imbianchino lavora in modo pulito e veloce."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "elektriker",
+          "term": "Elektriker",
+          "meaning": "elettricista",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Elektriker",
+          "examples": [
+            {
+              "text": "Der Elektriker repariert die Steckdose.",
+              "translation": "L'elettricista ripara la presa."
+            },
+            {
+              "text": "Das Kabel wird von einem Elektriker kontrolliert.",
+              "translation": "Il cavo viene controllato da un elettricista."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mechaniker",
+          "term": "Mechaniker",
+          "meaning": "meccanico",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Mechaniker",
+          "examples": [
+            {
+              "text": "Der Mechaniker arbeitet in einer Werkstatt.",
+              "translation": "Il meccanico lavora in un'officina."
+            },
+            {
+              "text": "Das Auto wird vom Mechaniker repariert.",
+              "translation": "La macchina viene riparata dal meccanico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "friseur",
+          "term": "Friseur",
+          "meaning": "parrucchiere",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Friseure",
+          "examples": [
+            {
+              "text": "Ich gehe einmal im Monat zum Friseur.",
+              "translation": "Vado dal parrucchiere una volta al mese."
+            },
+            {
+              "text": "Mein Friseur schneidet gut und ist nicht teuer.",
+              "translation": "Il mio parrucchiere taglia bene e non è caro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schneider",
+          "term": "Schneider",
+          "meaning": "sarto",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Schneider",
+          "examples": [
+            {
+              "text": "Die Hose ist zu lang, ich bringe sie zum Schneider.",
+              "translation": "I pantaloni sono troppo lunghi, li porto dal sarto."
+            },
+            {
+              "text": "Der Schneider braucht eine Woche für das Kleid.",
+              "translation": "Al sarto serve una settimana per il vestito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gaertner",
+          "term": "Gärtner",
+          "meaning": "giardiniere",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Gärtner",
+          "examples": [
+            {
+              "text": "Der Gärtner schneidet die Bäume im Park.",
+              "translation": "Il giardiniere pota gli alberi del parco."
+            },
+            {
+              "text": "Im Sommer hat ein Gärtner viel Arbeit.",
+              "translation": "In estate un giardiniere ha molto lavoro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "handwerk",
+          "term": "Handwerk",
+          "meaning": "mestiere manuale, artigianato",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ein Handwerker lernt sein Handwerk in drei Jahren.",
+              "translation": "Un artigiano impara il suo mestiere in tre anni."
+            },
+            {
+              "text": "Bäcker ist ein altes Handwerk.",
+              "translation": "Quello del panettiere è un mestiere antico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausbildung",
+          "term": "Ausbildung",
+          "meaning": "formazione professionale, apprendistato",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Ausbildungen",
+          "examples": [
+            {
+              "text": "Die Ausbildung zum Bäcker dauert drei Jahre.",
+              "translation": "La formazione da panettiere dura tre anni."
+            },
+            {
+              "text": "Sie macht eine Ausbildung in einem kleinen Betrieb.",
+              "translation": "Fa l'apprendistato in una piccola azienda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "meister",
+          "term": "Meister",
+          "meaning": "maestro artigiano (il titolo più alto per un artigiano); campione",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Meister",
+          "examples": [
+            {
+              "text": "Der Meister erklärt dem jungen Kollegen die Maschine.",
+              "translation": "Il maestro spiega la macchina al giovane collega."
+            },
+            {
+              "text": "Nach der Ausbildung will er Meister werden.",
+              "translation": "Dopo l'apprendistato vuole diventare maestro artigiano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zaehlen",
+          "term": "zählen",
+          "meaning": "contare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gezählt",
+          "preterite": "zählte",
+          "examples": [
+            {
+              "text": "Das Kind zählt schon bis hundert.",
+              "translation": "Il bambino conta già fino a cento."
+            },
+            {
+              "text": "Am Abend wird das Geld in der Kasse gezählt.",
+              "translation": "La sera si contano i soldi in cassa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bauen",
+          "term": "bauen",
+          "meaning": "costruire",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gebaut",
+          "preterite": "baute",
+          "examples": [
+            {
+              "text": "Hier wird eine neue Schule gebaut.",
+              "translation": "Qui si costruisce una scuola nuova."
+            },
+            {
+              "text": "Mit Hammer und Nägeln baut er den Kindern ein kleines Haus im Garten.",
+              "translation": "Con martello e chiodi costruisce ai bambini una casetta in giardino."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "naehen",
+          "term": "nähen",
+          "meaning": "cucire",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "genäht",
+          "preterite": "nähte",
+          "examples": [
+            {
+              "text": "Meine Großmutter näht gern.",
+              "translation": "A mia nonna piace cucire."
+            },
+            {
+              "text": "Dieses Kleid wird von einem Schneider genäht.",
+              "translation": "Questo vestito viene cucito da un sarto."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "reparieren",
+            "werkstatt"
+          ],
+          "explanation": "«da chi?» è «von wem?»: dopo «von» c'è il dativo, quindi «wem» e non «wen». Il soggetto è «die Autos», plurale: «werden».",
+          "prompt": "Da chi vengono riparate le macchine in questa officina?",
+          "optionsIn": "learned",
+          "options": [
+            "Von wen werden die Autos in dieser Werkstatt repariert?",
+            "Von wem werden die Autos in dieser Werkstatt repariert?",
+            "Wer werden die Autos in dieser Werkstatt repariert?",
+            "Von wem wird die Autos in dieser Werkstatt repariert?"
+          ],
+          "answer": 1,
+          "id": "von-wem-wird-das-gemacht-c-vonwem",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "elektriker"
+          ],
+          "explanation": "Il mestiere si dice con «sein» e senza articolo: «Er ist Elektriker». «fare l'elettricista» non si traduce con «machen»; con «arbeiten» si dice «als Elektriker», non «wie».",
+          "prompt": "Mio fratello fa l'elettricista.",
+          "optionsIn": "learned",
+          "options": [
+            "Mein Bruder macht den Elektriker.",
+            "Mein Bruder arbeitet wie Elektriker.",
+            "Mein Bruder arbeitet Elektriker.",
+            "Mein Bruder ist Elektriker."
+          ],
+          "answer": 3,
+          "id": "von-wem-wird-das-gemacht-c-beruf",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ausbildung",
+            "gaertner",
+            "meister"
+          ],
+          "explanation": "«die Ausbildung zum ...» è la formazione per un mestiere. «Meister» è il titolo che un artigiano può prendere dopo: anche qui senza articolo, «Meister werden».",
+          "prompt": "«Die Ausbildung zum Gärtner dauert drei Jahre; danach kann man Meister werden.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "La formazione da giardiniere dura tre anni; poi si può diventare maestro artigiano.",
+            "Il giardiniere insegna per tre anni; poi diventa capo dell'azienda.",
+            "La formazione da giardiniere dura tre anni e si fa insieme a un maestro artigiano.",
+            "Per diventare giardiniere bisogna prima lavorare tre anni come maestro artigiano."
+          ],
+          "answer": 0,
+          "id": "von-wem-wird-das-gemacht-c-ausbildung",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "baecker"
+          ],
+          "explanation": "Chi fa l'azione: «von» + dativo. «von dem» si unisce in «vom»: «vom Bäcker».",
+          "prompt": "Unser Brot wird noch ___ Bäcker selbst gebacken. (da + articolo determinativo)",
+          "answers": [
+            "vom",
+            "von dem"
+          ],
+          "full": "Unser Brot wird noch vom Bäcker selbst gebacken.",
+          "id": "von-wem-wird-das-gemacht-f-vom",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "von",
+            "von den",
+            "von der"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "werkstatt"
+          ],
+          "explanation": "Il rumore è la causa, non una persona che agisce, e l'articolo «den» è accusativo: «durch den Lärm». Con «von» sarebbe dativo: «vom Lärm».",
+          "prompt": "___ den Lärm aus der Werkstatt werden die Nachbarn oft gestört. (da: la causa)",
+          "answers": [
+            "Durch"
+          ],
+          "full": "Durch den Lärm aus der Werkstatt werden die Nachbarn oft gestört.",
+          "id": "von-wem-wird-das-gemacht-f-durch",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Von",
+            "Für"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "schneider",
+            "naehen"
+          ],
+          "explanation": "«von» + dativo: «von einem Schneider». Il participio «genäht» va in fondo.",
+          "prompt": "La camicia viene cucita da un sarto.",
+          "answers": [
+            "Das Hemd wird von einem Schneider genäht.",
+            "Von einem Schneider wird das Hemd genäht."
+          ],
+          "full": "Das Hemd wird von einem Schneider genäht.",
+          "id": "von-wem-wird-das-gemacht-t-genaeht",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "friseur"
+          ],
+          "explanation": "Qui «werden» è il verbo «diventare», non il passivo: non c'è un participio. Il mestiere sta senza articolo: «Friseur werden».",
+          "prompt": "Mio figlio vuole diventare parrucchiere.",
+          "answers": [
+            "Mein Sohn will Friseur werden.",
+            "Mein Sohn möchte Friseur werden.",
+            "Mein Sohn will Frisör werden.",
+            "Mein Sohn möchte Frisör werden."
+          ],
+          "full": "Mein Sohn will Friseur werden.",
+          "id": "von-wem-wird-das-gemacht-t-friseur",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "zahlen",
+            "reparatur"
+          ],
+          "explanation": "«zahlen» e «bezahlen» vogliono dire tutti e due «pagare». Non confondere «zahlen» con «zählen», con la dieresi: contare.",
+          "prompt": "Chi paga la riparazione?",
+          "answers": [
+            "Wer zahlt die Reparatur?",
+            "Wer bezahlt die Reparatur?",
+            "Wer zahlt für die Reparatur?",
+            "Wer bezahlt für die Reparatur?"
+          ],
+          "full": "Wer zahlt die Reparatur?",
+          "id": "von-wem-wird-das-gemacht-t-zahlt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "bauen"
+          ],
+          "explanation": "«von» + dativo femminile: «von einer kleinen Firma». Anche una ditta è «chi agisce», quindi «von».",
+          "prompt": "La casa viene costruita da una piccola ditta.",
+          "words": [
+            "Firma",
+            "gebaut",
+            "wird",
+            "einer",
+            "Das",
+            "von",
+            "Haus",
+            "kleinen"
+          ],
+          "answer": [
+            "Das",
+            "Haus",
+            "wird",
+            "von",
+            "einer",
+            "kleinen",
+            "Firma",
+            "gebaut"
+          ],
+          "orders": [
+            [
+              "Von",
+              "einer",
+              "kleinen",
+              "Firma",
+              "wird",
+              "das",
+              "Haus",
+              "gebaut"
+            ]
+          ],
+          "id": "von-wem-wird-das-gemacht-r-gebaut",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "werkzeug"
+          ],
+          "explanation": "Gli attrezzi sono il mezzo, non chi agisce: «durch» + accusativo, «durch die neuen Werkzeuge». Il soggetto è «viel Zeit», singolare: «wird».",
+          "prompt": "Grazie agli attrezzi nuovi si risparmia molto tempo.",
+          "words": [
+            "neuen",
+            "die",
+            "viel",
+            "gespart",
+            "wird",
+            "Zeit",
+            "Werkzeuge",
+            "Durch"
+          ],
+          "answer": [
+            "Durch",
+            "die",
+            "neuen",
+            "Werkzeuge",
+            "wird",
+            "viel",
+            "Zeit",
+            "gespart"
+          ],
+          "orders": [
+            [
+              "Viel",
+              "Zeit",
+              "wird",
+              "durch",
+              "die",
+              "neuen",
+              "Werkzeuge",
+              "gespart"
+            ]
+          ],
+          "id": "von-wem-wird-das-gemacht-r-werkzeuge",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "zaehlen",
+            "metzger",
+            "zahlen"
+          ],
+          "explanation": "«zählt», con la dieresi, viene da «zählen», contare; «gezahlt», senza, da «zahlen», pagare. La differenza si sente: «ä» suona come una «e» aperta.",
+          "spoken": "Am Abend zählt der Metzger das Geld, das die Kunden gezahlt haben.",
+          "options": [
+            "La sera il macellaio paga i soldi che i clienti hanno contato.",
+            "La sera i clienti contano i soldi che hanno pagato al macellaio.",
+            "La sera il macellaio conta i soldi che i clienti hanno pagato.",
+            "La sera il macellaio paga i clienti che hanno contato i soldi."
+          ],
+          "answer": 2,
+          "id": "von-wem-wird-das-gemacht-h-zaehlt",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "mechaniker",
+            "maler",
+            "handwerk"
+          ],
+          "explanation": "«Mechaniker» e «Maler» sono maschili in «-er» e al plurale non cambiano. «das Handwerk» è il mestiere che si fa con le mani.",
+          "spoken": "Der Mechaniker und der Maler haben ihr Handwerk in einem kleinen Betrieb gelernt.",
+          "answers": [
+            "Der Mechaniker und der Maler haben ihr Handwerk in einem kleinen Betrieb gelernt."
+          ],
+          "id": "von-wem-wird-das-gemacht-d-handwerk",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "match",
+          "items": [
+            "baecker",
+            "metzger",
+            "maler",
+            "schneider",
+            "gaertner",
+            "friseur"
+          ],
+          "explanation": "Sei mestieri. Quelli in «-er» hanno il plurale uguale al singolare («die Bäcker»); «der Friseur» fa «die Friseure».",
+          "pairs": [
+            {
+              "left": "der Bäcker",
+              "right": "il panettiere"
+            },
+            {
+              "left": "der Metzger",
+              "right": "il macellaio"
+            },
+            {
+              "left": "der Maler",
+              "right": "l'imbianchino"
+            },
+            {
+              "left": "der Schneider",
+              "right": "il sarto"
+            },
+            {
+              "left": "der Gärtner",
+              "right": "il giardiniere"
+            },
+            {
+              "left": "der Friseur",
+              "right": "il parrucchiere"
+            }
+          ],
+          "id": "von-wem-wird-das-gemacht-m-berufe",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "das-haus-wurde-gebaut",
+      "title": "La casa fu costruita",
+      "canDo": "So raccontare quando e come è stato costruito o cambiato un edificio.",
+      "topic": "public",
+      "grammar": "Per dire che cosa è stato fatto in passato, il passivo usa il Präteritum di «werden»: «wurde» (singolare) o «wurden» (plurale) + participio in fondo. «Das Rathaus wurde 1890 gebaut», «Die Häuser wurden abgerissen». È la forma dei testi scritti, delle guide e dei cartelli, ma si usa molto anche parlando. In italiano corrisponde a «fu costruito», «è stato costruito», «veniva costruito». Attenzione: non «war gebaut». «Das Haus war gebaut» descriverebbe uno stato, non l'azione di costruire. Chi ha fatto l'azione si aggiunge con «von»: «von einem Architekten entworfen». Due verbi di questa lezione non hanno un oggetto e si usano all'attivo: «entstehen» (sorgere, nascere) ed «enden» (finire). «Die Brücke entstand 1750», «Der Krieg endete 1945». L'anno si dice senza preposizione, «1890», oppure «im Jahr 1890»: mai «in 1890».",
+      "grammarTag": "passive-preterite",
+      "intro": {
+        "text": "Passivo al passato: «wurde» / «wurden» + participio in fondo. «Das Rathaus wurde 1890 gebaut.» Non «war gebaut» per l'azione; l'anno senza «in».",
+        "examples": [
+          {
+            "text": "Das Rathaus wurde 1890 gebaut.",
+            "translation": "Il municipio fu costruito nel 1890."
+          },
+          {
+            "text": "Die Brücke wurde im Krieg zerstört.",
+            "translation": "Il ponte fu distrutto in guerra."
+          },
+          {
+            "text": "Die alten Häuser wurden vor zehn Jahren abgerissen.",
+            "translation": "Le vecchie case sono state demolite dieci anni fa."
+          },
+          {
+            "text": "Die Kirche wurde von einem Architekten aus Italien entworfen.",
+            "translation": "La chiesa fu progettata da un architetto italiano."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gruenden",
+          "term": "gründen",
+          "meaning": "fondare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gegründet",
+          "preterite": "gründete",
+          "examples": [
+            {
+              "text": "Mein Großvater gründete die Firma 1950.",
+              "translation": "Mio nonno fondò la ditta nel 1950."
+            },
+            {
+              "text": "Die Stadt wurde vor achthundert Jahren gegründet.",
+              "translation": "La città fu fondata ottocento anni fa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entstehen",
+          "term": "entstehen",
+          "meaning": "sorgere, nascere, formarsi",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "entstanden",
+          "preterite": "entstand",
+          "examples": [
+            {
+              "text": "Hier entsteht ein neuer Park.",
+              "translation": "Qui sta nascendo un nuovo parco."
+            },
+            {
+              "text": "Das Dorf entstand vor langer Zeit an einer Brücke.",
+              "translation": "Il paese sorse molto tempo fa vicino a un ponte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zerstoeren",
+          "term": "zerstören",
+          "meaning": "distruggere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "zerstört",
+          "preterite": "zerstörte",
+          "examples": [
+            {
+              "text": "Das Feuer zerstörte das ganze Gebäude.",
+              "translation": "L'incendio distrusse tutto l'edificio."
+            },
+            {
+              "text": "Im Krieg wurden viele Städte zerstört.",
+              "translation": "In guerra furono distrutte molte città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "renovieren",
+          "term": "renovieren",
+          "meaning": "ristrutturare, rimettere a nuovo",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "renoviert",
+          "preterite": "renovierte",
+          "examples": [
+            {
+              "text": "Wir renovieren gerade unsere Wohnung.",
+              "translation": "Stiamo ristrutturando il nostro appartamento."
+            },
+            {
+              "text": "Das Museum wurde zwei Jahre lang renoviert.",
+              "translation": "Il museo è stato ristrutturato per due anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "enden",
+          "term": "enden",
+          "meaning": "finire, terminare (senza oggetto)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geendet",
+          "preterite": "endete",
+          "examples": [
+            {
+              "text": "Der Krieg endete 1945.",
+              "translation": "La guerra finì nel 1945."
+            },
+            {
+              "text": "Die Straße endet am Fluss.",
+              "translation": "La strada finisce al fiume."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abreissen",
+          "term": "abreißen",
+          "meaning": "demolire, abbattere",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgerissen",
+          "preterite": "riss ab",
+          "examples": [
+            {
+              "text": "Die Stadt reißt die alte Fabrik ab.",
+              "translation": "Il comune demolisce la vecchia fabbrica."
+            },
+            {
+              "text": "Das Gebäude war sehr alt, deshalb riss man es ab.",
+              "translation": "L'edificio era molto vecchio, perciò fu demolito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erweitern",
+          "term": "erweitern",
+          "meaning": "ampliare, allargare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erweitert",
+          "preterite": "erweiterte",
+          "present": {
+            "ich": "erweitere"
+          },
+          "examples": [
+            {
+              "text": "Die Schule wird erweitert, weil sie zu klein ist.",
+              "translation": "La scuola viene ampliata perché è troppo piccola."
+            },
+            {
+              "text": "Die Firma erweiterte ihre Werkstatt.",
+              "translation": "La ditta ampliò la sua officina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entwerfen",
+          "term": "entwerfen",
+          "meaning": "progettare, ideare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "entworfen",
+          "preterite": "entwarf",
+          "present": {
+            "du": "entwirfst",
+            "er": "entwirft"
+          },
+          "examples": [
+            {
+              "text": "Der Architekt entwirft ein modernes Rathaus.",
+              "translation": "L'architetto progetta un municipio moderno."
+            },
+            {
+              "text": "Sie entwarf die Brücke, bevor sie dreißig war.",
+              "translation": "Progettò il ponte prima di avere trent'anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "denkmal",
+          "term": "Denkmal",
+          "meaning": "monumento",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Denkmäler",
+          "examples": [
+            {
+              "text": "Auf dem Platz steht ein Denkmal.",
+              "translation": "In piazza c'è un monumento."
+            },
+            {
+              "text": "Das Denkmal erinnert an den Krieg.",
+              "translation": "Il monumento ricorda la guerra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mauer",
+          "term": "Mauer",
+          "meaning": "muro (esterno, di pietra o mattoni), mura",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Mauern",
+          "examples": [
+            {
+              "text": "Die Mauer um den Garten ist zwei Meter hoch.",
+              "translation": "Il muro intorno al giardino è alto due metri."
+            },
+            {
+              "text": "Die Stadt hat noch ihre alten Mauern.",
+              "translation": "La città ha ancora le sue antiche mura."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bau",
+          "term": "Bau",
+          "meaning": "costruzione: i lavori (senza plurale) e l'edificio (plurale «Bauten»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Bauten",
+          "examples": [
+            {
+              "text": "Der Bau der Brücke dauerte fünf Jahre.",
+              "translation": "La costruzione del ponte durò cinque anni."
+            },
+            {
+              "text": "Das Museum ist ein moderner Bau aus Glas.",
+              "translation": "Il museo è una costruzione moderna di vetro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "renovierung",
+          "term": "Renovierung",
+          "meaning": "ristrutturazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Renovierungen",
+          "examples": [
+            {
+              "text": "Die Renovierung des Rathauses war teuer.",
+              "translation": "La ristrutturazione del municipio è stata cara."
+            },
+            {
+              "text": "Nach der Renovierung sieht das Haus wie neu aus.",
+              "translation": "Dopo la ristrutturazione la casa sembra nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "entwurf",
+          "term": "Entwurf",
+          "meaning": "progetto, bozza",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Entwürfe",
+          "examples": [
+            {
+              "text": "Der Entwurf für das Museum ist fertig.",
+              "translation": "Il progetto per il museo è pronto."
+            },
+            {
+              "text": "Der Architekt zeigte uns drei Entwürfe.",
+              "translation": "L'architetto ci mostrò tre progetti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gegend",
+          "term": "Gegend",
+          "meaning": "zona, dintorni",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Gegenden",
+          "examples": [
+            {
+              "text": "In dieser Gegend gibt es viele alte Kirchen.",
+              "translation": "In questa zona ci sono molte chiese antiche."
+            },
+            {
+              "text": "Wir wohnen in einer ruhigen Gegend.",
+              "translation": "Abitiamo in una zona tranquilla."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "krieg",
+          "term": "Krieg",
+          "meaning": "guerra",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Kriege",
+          "examples": [
+            {
+              "text": "Der Turm der Kirche wurde im Krieg zerstört.",
+              "translation": "Il campanile della chiesa fu distrutto in guerra."
+            },
+            {
+              "text": "Mein Großvater spricht nie über den Krieg.",
+              "translation": "Mio nonno non parla mai della guerra."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "bauen"
+          ],
+          "explanation": "L'azione al passato vuole «wurde», non «war»: «war gebaut» direbbe che nel 1925 la scuola era già lì, finita. «wird gebaut» è il presente: la costruiscono adesso.",
+          "prompt": "La scuola fu costruita nel 1925.",
+          "optionsIn": "learned",
+          "options": [
+            "Die Schule war 1925 gebaut.",
+            "Die Schule wird 1925 gebaut.",
+            "Die Schule kam 1925 gebaut.",
+            "Die Schule wurde 1925 gebaut."
+          ],
+          "answer": 3,
+          "id": "das-haus-wurde-gebaut-c-wurde",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "kirche",
+            "entwerfen"
+          ],
+          "explanation": "Chi ha fatto l'azione: «von» + dativo, «von einem berühmten Architekten». «Architekt» prende «-en» fuori dal nominativo, come «Kollege» e «Kunde».",
+          "prompt": "La chiesa fu progettata da un architetto famoso.",
+          "optionsIn": "learned",
+          "options": [
+            "Die Kirche wurde von einen berühmten Architekten entworfen.",
+            "Die Kirche wurde von einem berühmten Architekten entworfen.",
+            "Die Kirche wurde durch einem berühmten Architekten entworfen.",
+            "Die Kirche wurde von ein berühmter Architekt entworfen."
+          ],
+          "answer": 1,
+          "id": "das-haus-wurde-gebaut-c-architekt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "bruecke",
+            "entstehen",
+            "jahrhundert"
+          ],
+          "explanation": "«entstehen» non ha il passivo: il ponte «sorge» da sé, quindi «entstand», attivo. È forte come «stehen»: «stand», «entstand». Il Quattrocento è «das 15. Jahrhundert»: «im», non «in».",
+          "prompt": "Il ponte sorse nel Quattrocento.",
+          "optionsIn": "learned",
+          "options": [
+            "Die Brücke wurde im 15. Jahrhundert entstanden.",
+            "Die Brücke entstehte im 15. Jahrhundert.",
+            "Die Brücke entstand im 15. Jahrhundert.",
+            "Die Brücke entstand in 15. Jahrhundert."
+          ],
+          "answer": 2,
+          "id": "das-haus-wurde-gebaut-c-entstand",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "lager",
+            "werkstatt",
+            "erweitern"
+          ],
+          "explanation": "Il soggetto sono due cose, quindi plurale: «wurden». Al singolare: «Das Lager wurde erweitert.» «werden» è il presente: l'anno 1970 chiede il passato.",
+          "prompt": "Das Lager und die Werkstatt ___ 1970 erweitert. (passivo, preterito)",
+          "answers": [
+            "wurden"
+          ],
+          "full": "Das Lager und die Werkstatt wurden 1970 erweitert.",
+          "id": "das-haus-wurde-gebaut-f-wurden",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wurde",
+            "werden",
+            "wird"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "turm",
+            "zerstoeren"
+          ],
+          "explanation": "«durch» vuole l'accusativo: «durch den Sturm». Con «von» sarebbe dativo: «vom Sturm». Per una tempesta si usano tutti e due.",
+          "prompt": "Der Turm wurde durch ___ Sturm zerstört. (articolo determinativo)",
+          "answers": [
+            "den"
+          ],
+          "full": "Der Turm wurde durch den Sturm zerstört.",
+          "id": "das-haus-wurde-gebaut-f-den",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "dem",
+            "der"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "entwerfen",
+            "entwurf",
+            "rathaus"
+          ],
+          "explanation": "«entwerfen» è forte come «werfen»: «entwirft», «entwarf», «entworfen». Il nome è «der Entwurf».",
+          "prompt": "Ein junger Architekt ___ das Rathaus, und sein Entwurf gefiel allen. (entwerfen, preterito)",
+          "answers": [
+            "entwarf"
+          ],
+          "full": "Ein junger Architekt entwarf das Rathaus, und sein Entwurf gefiel allen.",
+          "id": "das-haus-wurde-gebaut-f-entwarf",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "entwirft",
+            "entwerfen",
+            "entworfen"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "renovieren"
+          ],
+          "explanation": "«wurde ... renoviert»: participio senza «ge-», perché il verbo finisce in «-ieren». A voce sentirai anche «ist renoviert worden»: lo impari più avanti.",
+          "prompt": "Il teatro fu ristrutturato dieci anni fa.",
+          "answers": [
+            "Das Theater wurde vor zehn Jahren renoviert.",
+            "Vor zehn Jahren wurde das Theater renoviert.",
+            "Das Theater ist vor zehn Jahren renoviert worden.",
+            "Vor zehn Jahren ist das Theater renoviert worden.",
+            "Das Theater wurde vor 10 Jahren renoviert.",
+            "Vor 10 Jahren wurde das Theater renoviert."
+          ],
+          "full": "Das Theater wurde vor zehn Jahren renoviert.",
+          "id": "das-haus-wurde-gebaut-t-renoviert",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gruenden"
+          ],
+          "explanation": "«nel 1950» è «1950» oppure «im Jahr 1950», mai «in 1950». Il participio «gegründet» va in fondo.",
+          "prompt": "La ditta fu fondata nel 1950.",
+          "answers": [
+            "Die Firma wurde 1950 gegründet.",
+            "1950 wurde die Firma gegründet.",
+            "Die Firma wurde im Jahr 1950 gegründet.",
+            "Im Jahr 1950 wurde die Firma gegründet.",
+            "Die Firma ist 1950 gegründet worden.",
+            "Die Firma ist im Jahr 1950 gegründet worden.",
+            "1950 ist die Firma gegründet worden."
+          ],
+          "full": "Die Firma wurde 1950 gegründet.",
+          "id": "das-haus-wurde-gebaut-t-gegruendet",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "zerstoeren",
+            "rathaus"
+          ],
+          "explanation": "Qui la frase è attiva: si dice che cosa distrusse il municipio. «zerstören» è regolare: «zerstörte». Il participio non ha «ge-», per il prefisso «zer-»: «zerstört».",
+          "prompt": "Il fuoco distrusse il vecchio municipio.",
+          "answers": [
+            "Das Feuer zerstörte das alte Rathaus.",
+            "Das Feuer hat das alte Rathaus zerstört.",
+            "Das alte Rathaus wurde durch das Feuer zerstört.",
+            "Das alte Rathaus wurde vom Feuer zerstört."
+          ],
+          "full": "Das Feuer zerstörte das alte Rathaus.",
+          "id": "das-haus-wurde-gebaut-t-zerstoerte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "denkmal",
+            "bauen"
+          ],
+          "explanation": "«wurde» al secondo posto, «gebaut» in fondo. «vor hundert Jahren»: «vor» + dativo plurale, con «-n».",
+          "prompt": "Il monumento fu costruito cento anni fa.",
+          "words": [
+            "hundert",
+            "Jahren",
+            "Das",
+            "gebaut",
+            "vor",
+            "wurde",
+            "Denkmal"
+          ],
+          "answer": [
+            "Das",
+            "Denkmal",
+            "wurde",
+            "vor",
+            "hundert",
+            "Jahren",
+            "gebaut"
+          ],
+          "orders": [
+            [
+              "Vor",
+              "hundert",
+              "Jahren",
+              "wurde",
+              "das",
+              "Denkmal",
+              "gebaut"
+            ]
+          ],
+          "id": "das-haus-wurde-gebaut-r-denkmal",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "krieg",
+            "mauer",
+            "abreissen"
+          ],
+          "explanation": "«die Mauern» è plurale: «wurden». «abreißen» è separabile e forte: «riss ab», «abgerissen».",
+          "prompt": "Dopo la guerra le mura furono demolite.",
+          "words": [
+            "Mauern",
+            "abgerissen",
+            "die",
+            "Nach",
+            "wurden",
+            "dem",
+            "Krieg"
+          ],
+          "answer": [
+            "Nach",
+            "dem",
+            "Krieg",
+            "wurden",
+            "die",
+            "Mauern",
+            "abgerissen"
+          ],
+          "orders": [
+            [
+              "Die",
+              "Mauern",
+              "wurden",
+              "nach",
+              "dem",
+              "Krieg",
+              "abgerissen"
+            ]
+          ],
+          "id": "das-haus-wurde-gebaut-r-mauern",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "renovierung",
+            "kirche",
+            "enden"
+          ],
+          "explanation": "«begann» ed «endete» sono attivi: i lavori cominciano e finiscono da sé. «enden» è regolare e prende una «-e-» dopo la «d»: «endete».",
+          "spoken": "Die Renovierung der alten Kirche begann 2015 und endete fünf Jahre später.",
+          "options": [
+            "La ristrutturazione della vecchia chiesa cominciò nel 2015 e finì cinque anni dopo.",
+            "La ristrutturazione della vecchia chiesa cominciò cinque anni fa e finirà nel 2015.",
+            "La costruzione della nuova chiesa cominciò nel 2015 e durò cinque mesi.",
+            "La vecchia chiesa fu demolita nel 2015 e ricostruita cinque anni dopo."
+          ],
+          "answer": 0,
+          "id": "das-haus-wurde-gebaut-h-renovierung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "gegend",
+            "krieg",
+            "entstehen",
+            "bau"
+          ],
+          "explanation": "«Bauten» è il plurale di «der Bau» quando vuol dire edificio. «entstanden» è il Präteritum plurale di «entstehen».",
+          "spoken": "In dieser Gegend entstanden nach dem Krieg viele neue Bauten.",
+          "answers": [
+            "In dieser Gegend entstanden nach dem Krieg viele neue Bauten."
+          ],
+          "id": "das-haus-wurde-gebaut-d-gegend",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "das-muss-erledigt-werden",
+      "title": "Va fatto",
+      "canDo": "So dire che cosa deve o può essere fatto in casa o in officina.",
+      "topic": "work",
+      "grammar": "Con un verbo modale il passivo ha tre pezzi: il modale coniugato al secondo posto e, in fondo, il participio seguito da «werden» all'infinito. «Die Waschmaschine muss repariert werden» = la lavatrice deve essere riparata, va riparata. «Das Kabel kann ausgetauscht werden» = il cavo si può sostituire. L'ordine in fondo è fisso: prima il participio, poi «werden»; non «muss werden repariert». Nella frase secondaria il modale coniugato va all'ultimo posto, dopo «werden»: «Ich weiß, dass die Lampe ausgetauscht werden muss.» Per il passato cambia solo il modale: «Das Licht musste repariert werden.» È la forma delle istruzioni e degli incarichi di lavoro: dice che cosa c'è da fare, senza dire chi lo fa. Chi lo fa si può aggiungere con «von»: «Das darf nur von einem Elektriker gemacht werden.» L'italiano dice «va fatto», «deve essere fatto», «si può fare».",
+      "grammarTag": "passive-modal",
+      "intro": {
+        "text": "Modale + participio + «werden»: «Das muss gemacht werden.» Nella secondaria il modale va in fondo: «..., dass das gemacht werden muss.»",
+        "examples": [
+          {
+            "text": "Die Waschmaschine muss repariert werden.",
+            "translation": "La lavatrice va riparata."
+          },
+          {
+            "text": "Das Kabel kann morgen ausgetauscht werden.",
+            "translation": "Il cavo si può sostituire domani."
+          },
+          {
+            "text": "Die Steckdose darf nur von einem Elektriker angeschlossen werden.",
+            "translation": "La presa può essere collegata solo da un elettricista."
+          },
+          {
+            "text": "Ich weiß, dass das heute erledigt werden muss.",
+            "translation": "So che questo va sbrigato oggi."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "montieren",
+          "term": "montieren",
+          "meaning": "montare (fissare al suo posto)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "montiert",
+          "preterite": "montierte",
+          "examples": [
+            {
+              "text": "Der Handwerker montiert das Regal an der Wand.",
+              "translation": "L'operaio monta lo scaffale alla parete."
+            },
+            {
+              "text": "Die neue Küche wird morgen montiert.",
+              "translation": "La cucina nuova viene montata domani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "installieren",
+          "term": "installieren",
+          "meaning": "installare (un impianto, un programma)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "installiert",
+          "preterite": "installierte",
+          "examples": [
+            {
+              "text": "Der Elektriker installiert eine neue Steckdose.",
+              "translation": "L'elettricista installa una presa nuova."
+            },
+            {
+              "text": "Ich habe das Programm selbst installiert.",
+              "translation": "Ho installato il programma da solo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "anschliessen",
+          "term": "anschließen",
+          "meaning": "collegare, allacciare",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angeschlossen",
+          "preterite": "schloss an",
+          "examples": [
+            {
+              "text": "Kannst du bitte den Drucker anschließen?",
+              "translation": "Puoi collegare la stampante, per favore?"
+            },
+            {
+              "text": "Der Hausmeister schloss die Waschmaschine an.",
+              "translation": "Il custode allacciò la lavatrice."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "austauschen",
+          "term": "austauschen",
+          "meaning": "sostituire (con uno nuovo)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgetauscht",
+          "preterite": "tauschte aus",
+          "examples": [
+            {
+              "text": "Das alte Kabel muss ausgetauscht werden.",
+              "translation": "Il vecchio cavo va sostituito."
+            },
+            {
+              "text": "Der Mechaniker tauschte zwei Teile aus.",
+              "translation": "Il meccanico sostituì due pezzi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "pruefen",
+          "term": "prüfen",
+          "meaning": "verificare, esaminare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geprüft",
+          "preterite": "prüfte",
+          "examples": [
+            {
+              "text": "Der Elektriker prüft alle Steckdosen im Haus.",
+              "translation": "L'elettricista verifica tutte le prese della casa."
+            },
+            {
+              "text": "Bitte prüfen Sie die Rechnung, bevor Sie zahlen.",
+              "translation": "La prego di verificare il conto prima di pagare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einbauen",
+          "term": "einbauen",
+          "meaning": "inserire, incassare (una finestra, una cucina)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingebaut",
+          "preterite": "baute ein",
+          "examples": [
+            {
+              "text": "Wir bauen im Bad ein neues Fenster ein.",
+              "translation": "In bagno mettiamo una finestra nuova."
+            },
+            {
+              "text": "Der Mechaniker hat das neue Teil schon eingebaut.",
+              "translation": "Il meccanico ha già inserito il pezzo nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entfernen",
+          "term": "entfernen",
+          "meaning": "togliere, rimuovere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "entfernt",
+          "preterite": "entfernte",
+          "examples": [
+            {
+              "text": "Er entfernte die Schrauben mit einem Schraubenzieher.",
+              "translation": "Tolse le viti con un cacciavite."
+            },
+            {
+              "text": "Zuerst muss die alte Farbe entfernt werden.",
+              "translation": "Prima va tolta la vecchia vernice."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "feststellen",
+          "term": "feststellen",
+          "meaning": "constatare, accertare",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "festgestellt",
+          "preterite": "stellte fest",
+          "examples": [
+            {
+              "text": "Der Mechaniker stellte fest, dass ein Teil fehlte.",
+              "translation": "Il meccanico constatò che mancava un pezzo."
+            },
+            {
+              "text": "Wir haben festgestellt, dass das Kabel kaputt ist.",
+              "translation": "Abbiamo accertato che il cavo è rotto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "reinigen",
+          "term": "reinigen",
+          "meaning": "pulire (a fondo)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gereinigt",
+          "preterite": "reinigte",
+          "examples": [
+            {
+              "text": "Die Maschine wird jeden Abend gereinigt.",
+              "translation": "La macchina viene pulita ogni sera."
+            },
+            {
+              "text": "Eine Firma reinigt die Büros in der Nacht.",
+              "translation": "Una ditta pulisce gli uffici di notte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "licht",
+          "term": "Licht",
+          "meaning": "luce",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Lichter",
+          "examples": [
+            {
+              "text": "Im Keller funktioniert das Licht nicht.",
+              "translation": "In cantina la luce non funziona."
+            },
+            {
+              "text": "Mach bitte das Licht aus, wenn du gehst.",
+              "translation": "Spegni la luce quando esci, per favore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schraube",
+          "term": "Schraube",
+          "meaning": "vite",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Schrauben",
+          "examples": [
+            {
+              "text": "Hier fehlt eine Schraube.",
+              "translation": "Qui manca una vite."
+            },
+            {
+              "text": "Die Schrauben müssen fest sein.",
+              "translation": "Le viti devono essere ben strette."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schraubenzieher",
+          "term": "Schraubenzieher",
+          "meaning": "cacciavite",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Schraubenzieher",
+          "examples": [
+            {
+              "text": "Hast du einen Schraubenzieher für mich?",
+              "translation": "Hai un cacciavite per me?"
+            },
+            {
+              "text": "Mit dem Schraubenzieher öffnete er das Gerät.",
+              "translation": "Con il cacciavite aprì l'apparecchio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zange",
+          "term": "Zange",
+          "meaning": "pinza, tenaglia",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Zangen",
+          "examples": [
+            {
+              "text": "Für das Kabel brauche ich eine Zange.",
+              "translation": "Per il cavo mi serve una pinza."
+            },
+            {
+              "text": "Die Zange liegt bei den anderen Werkzeugen.",
+              "translation": "La pinza è con gli altri attrezzi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ersatzteil",
+          "term": "Ersatzteil",
+          "meaning": "pezzo di ricambio (si trova anche «der Ersatzteil»)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Ersatzteile",
+          "examples": [
+            {
+              "text": "Das Ersatzteil kommt nächste Woche.",
+              "translation": "Il pezzo di ricambio arriva la settimana prossima."
+            },
+            {
+              "text": "Für alte Geräte gibt es oft keine Ersatzteile mehr.",
+              "translation": "Per gli apparecchi vecchi spesso non ci sono più pezzi di ricambio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "auftrag",
+          "term": "Auftrag",
+          "meaning": "incarico, commessa (un lavoro da fare per qualcuno)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Aufträge",
+          "examples": [
+            {
+              "text": "Die Firma hat im Moment viele Aufträge.",
+              "translation": "Al momento la ditta ha molte commesse."
+            },
+            {
+              "text": "Der Hausmeister bekam den Auftrag für die Reparatur.",
+              "translation": "Il custode ricevette l'incarico della riparazione."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "steckdose",
+            "reparieren"
+          ],
+          "explanation": "Il modale «muss» è coniugato e sta al secondo posto; in fondo vengono il participio e poi «werden»: «repariert werden». «Die Steckdose wird repariert» è il passivo semplice: dice che la riparano, non che si deve.",
+          "prompt": "La presa deve essere riparata.",
+          "optionsIn": "learned",
+          "options": [
+            "Die Steckdose muss werden repariert.",
+            "Die Steckdose muss reparieren werden.",
+            "Die Steckdose muss repariert werden.",
+            "Die Steckdose wird repariert."
+          ],
+          "answer": 2,
+          "id": "das-muss-erledigt-werden-c-muss",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "hausmeister",
+            "austauschen"
+          ],
+          "explanation": "Dopo «dass» il verbo coniugato va all'ultimo posto. In fondo ci sono tre verbi, in quest'ordine: participio, «werden», modale: «ausgetauscht werden muss».",
+          "prompt": "Il custode dice che la lampada deve essere sostituita.",
+          "optionsIn": "learned",
+          "options": [
+            "Der Hausmeister sagt, dass die Lampe ausgetauscht werden muss.",
+            "Der Hausmeister sagt, dass die Lampe muss ausgetauscht werden.",
+            "Der Hausmeister sagt, dass die Lampe ausgetauscht muss werden.",
+            "Der Hausmeister sagt, dass die Lampe werden ausgetauscht muss."
+          ],
+          "answer": 0,
+          "id": "das-muss-erledigt-werden-c-dass",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "elektriker",
+            "feststellen",
+            "zange",
+            "entfernen"
+          ],
+          "explanation": "«feststellen» = constatare; «entfernen» = togliere. «entfernt werden muss» dice che il lavoro è ancora da fare, non che è stato fatto.",
+          "prompt": "«Der Elektriker hat festgestellt, dass das alte Kabel mit einer Zange entfernt werden muss.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "L'elettricista ha deciso che il vecchio cavo si può lasciare dov'è.",
+            "L'elettricista ha constatato che il vecchio cavo è stato tolto con una pinza.",
+            "L'elettricista ha chiesto una pinza per collegare il vecchio cavo.",
+            "L'elettricista ha constatato che il vecchio cavo va tolto con una pinza."
+          ],
+          "answer": 3,
+          "id": "das-muss-erledigt-werden-c-festgestellt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "licht"
+          ],
+          "explanation": "«das Licht» è singolare: «muss». Il modale si coniuga, «werden» resta all'infinito in fondo.",
+          "prompt": "Das Licht im Keller ___ heute noch repariert werden. (dovere, presente)",
+          "answers": [
+            "muss"
+          ],
+          "full": "Das Licht im Keller muss heute noch repariert werden.",
+          "id": "das-muss-erledigt-werden-f-muss",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "müssen",
+            "musste"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schraube",
+            "schraubenzieher",
+            "entfernen",
+            "montieren"
+          ],
+          "explanation": "«wurden entfernt» è il passivo al passato: già fatto. Dopo il modale «muss» il passivo ha «werden» all'infinito, in fondo, dopo il participio: «montiert werden».",
+          "prompt": "Die Schrauben wurden mit einem Schraubenzieher entfernt, jetzt muss die Lampe montiert ___. (ausiliare del passivo)",
+          "answers": [
+            "werden"
+          ],
+          "full": "Die Schrauben wurden mit einem Schraubenzieher entfernt, jetzt muss die Lampe montiert werden.",
+          "id": "das-muss-erledigt-werden-f-werden",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wird",
+            "wurden"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ersatzteil",
+            "einbauen"
+          ],
+          "explanation": "«wird geliefert» è il passivo semplice: oggi lo consegnano. Con il modale: «kann ... eingebaut werden». «einbauen» è separabile: participio «eingebaut».",
+          "prompt": "Das Ersatzteil wird heute geliefert und ___ morgen eingebaut werden. (potere, presente)",
+          "answers": [
+            "kann"
+          ],
+          "full": "Das Ersatzteil wird heute geliefert und kann morgen eingebaut werden.",
+          "id": "das-muss-erledigt-werden-f-kann",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "können",
+            "konnte"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "kabel",
+            "austauschen"
+          ],
+          "explanation": "L'italiano «va sostituito» è «muss ... werden»: modale, participio, «werden». Si può dire anche con «man»: «Man muss das Kabel austauschen.»",
+          "prompt": "Il cavo va sostituito.",
+          "answers": [
+            "Das Kabel muss ausgetauscht werden.",
+            "Das Kabel muss ersetzt werden.",
+            "Das Kabel muss gewechselt werden.",
+            "Man muss das Kabel austauschen.",
+            "Man muss das Kabel ersetzen.",
+            "Man muss das Kabel wechseln."
+          ],
+          "full": "Das Kabel muss ausgetauscht werden.",
+          "id": "das-muss-erledigt-werden-t-kabel",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "auftrag",
+            "erledigen"
+          ],
+          "explanation": "Nella frase con «dass» i tre verbi stanno in fondo: «erledigt werden muss». Il modale coniugato è l'ultimo.",
+          "prompt": "So che l'incarico va sbrigato oggi.",
+          "answers": [
+            "Ich weiß, dass der Auftrag heute erledigt werden muss.",
+            "Ich weiß, dass man den Auftrag heute erledigen muss.",
+            "Ich weiß, dass man heute den Auftrag erledigen muss."
+          ],
+          "full": "Ich weiß, dass der Auftrag heute erledigt werden muss.",
+          "id": "das-muss-erledigt-werden-t-auftrag",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "waschmaschine",
+            "anschliessen"
+          ],
+          "explanation": "«kann» al secondo posto, «angeschlossen werden» in fondo. «anschließen» è forte e separabile: «schloss an», «angeschlossen».",
+          "prompt": "La lavatrice può essere allacciata domani.",
+          "answers": [
+            "Die Waschmaschine kann morgen angeschlossen werden.",
+            "Morgen kann die Waschmaschine angeschlossen werden.",
+            "Man kann die Waschmaschine morgen anschließen.",
+            "Morgen kann man die Waschmaschine anschließen.",
+            "Die Waschmaschine kann man morgen anschließen."
+          ],
+          "full": "Die Waschmaschine kann morgen angeschlossen werden.",
+          "id": "das-muss-erledigt-werden-t-anschliessen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "steckdose",
+            "elektriker",
+            "pruefen"
+          ],
+          "explanation": "Chi fa il lavoro si aggiunge con «von» + dativo, prima del participio: «von einem Elektriker geprüft werden».",
+          "prompt": "Le prese devono essere verificate da un elettricista.",
+          "words": [
+            "Elektriker",
+            "Die",
+            "geprüft",
+            "einem",
+            "Steckdosen",
+            "werden",
+            "müssen",
+            "von"
+          ],
+          "answer": [
+            "Die",
+            "Steckdosen",
+            "müssen",
+            "von",
+            "einem",
+            "Elektriker",
+            "geprüft",
+            "werden"
+          ],
+          "orders": [
+            [
+              "Von",
+              "einem",
+              "Elektriker",
+              "müssen",
+              "die",
+              "Steckdosen",
+              "geprüft",
+              "werden"
+            ]
+          ],
+          "id": "das-muss-erledigt-werden-r-pruefen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "maschine",
+            "reinigen"
+          ],
+          "explanation": "Al passato cambia solo il modale: «musste». Il resto è uguale: participio e «werden» in fondo.",
+          "prompt": "La macchina doveva essere pulita ogni sera.",
+          "words": [
+            "Maschine",
+            "werden",
+            "Die",
+            "gereinigt",
+            "musste",
+            "Abend",
+            "jeden"
+          ],
+          "answer": [
+            "Die",
+            "Maschine",
+            "musste",
+            "jeden",
+            "Abend",
+            "gereinigt",
+            "werden"
+          ],
+          "orders": [
+            [
+              "Jeden",
+              "Abend",
+              "musste",
+              "die",
+              "Maschine",
+              "gereinigt",
+              "werden"
+            ]
+          ],
+          "id": "das-muss-erledigt-werden-r-reinigen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "montieren",
+            "licht",
+            "installieren"
+          ],
+          "explanation": "«wurde ... montiert» è il passivo al passato: fatto. «muss noch installiert werden» è il passivo con il modale: ancora da fare.",
+          "spoken": "Die neue Küche wurde gestern montiert, aber das Licht muss noch installiert werden.",
+          "options": [
+            "La cucina nuova viene montata domani, ma la luce è già stata installata.",
+            "La cucina nuova è stata montata ieri, ma la luce deve ancora essere installata.",
+            "La cucina nuova è stata montata ieri e anche la luce è già installata.",
+            "La cucina nuova deve ancora essere montata, ma la luce è stata installata ieri."
+          ],
+          "answer": 1,
+          "id": "das-muss-erledigt-werden-h-montiert",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "schraube"
+          ],
+          "explanation": "È «die Schraube». Molti nomi in «-e» sono femminili, e fra gli attrezzi ne trovi diversi: «die Schraube», «die Zange», «die Lampe».",
+          "noun": "Schraube",
+          "answer": "feminine",
+          "id": "das-muss-erledigt-werden-g-schraube",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "der-laden-ist-geschlossen",
+      "title": "Il negozio è chiuso",
+      "canDo": "So distinguere fra un'azione in corso e il suo risultato: viene chiuso, è chiuso.",
+      "topic": "public",
+      "grammar": "In italiano «il negozio è chiuso» può dire due cose: che qualcuno lo chiude («viene chiuso») o che non è aperto. Il tedesco le distingue. «werden» + participio è l'azione: «Der Laden wird um 20 Uhr geschlossen» (qualcuno lo chiude). «sein» + participio è il risultato, lo stato in cui la cosa si trova dopo: «Der Laden ist geschlossen». Così «Der Tisch wird gedeckt» (lo stanno apparecchiando) e «Der Tisch ist gedeckt» (è pronto); «Die Straße wird gesperrt» e «Die Straße ist gesperrt». Prova con «viene»: se in italiano puoi dire «viene chiuso», ci vuole «werden»; se no, «sein». Al passato: «wurde geschlossen» è l'azione, «war geschlossen» lo stato. Con «sein» il participio si comporta come un aggettivo, e alcuni lo sono diventati del tutto: «besetzt» (occupato), «ausverkauft» (esaurito), «geöffnet» (aperto). Li leggi su cartelli e avvisi: «Geschlossen», «Besetzt», «Frisch gestrichen».",
+      "grammarTag": "passive-state",
+      "intro": {
+        "text": "«werden» + participio = l'azione («Der Laden wird geschlossen»). «sein» + participio = il risultato («Der Laden ist geschlossen»).",
+        "examples": [
+          {
+            "text": "Der Laden wird um 20 Uhr geschlossen.",
+            "translation": "Il negozio viene chiuso alle 20."
+          },
+          {
+            "text": "Der Laden ist heute geschlossen.",
+            "translation": "Oggi il negozio è chiuso."
+          },
+          {
+            "text": "Der Tisch ist schon gedeckt.",
+            "translation": "La tavola è già apparecchiata."
+          },
+          {
+            "text": "Die Straße ist seit Montag gesperrt.",
+            "translation": "La strada è chiusa da lunedì."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "decken",
+          "term": "decken",
+          "meaning": "apparecchiare («den Tisch decken»); coprire",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gedeckt",
+          "preterite": "deckte",
+          "examples": [
+            {
+              "text": "Kannst du bitte den Tisch decken?",
+              "translation": "Puoi apparecchiare la tavola, per favore?"
+            },
+            {
+              "text": "Das Essen ist fertig, und der Tisch ist gedeckt.",
+              "translation": "Il pranzo è pronto e la tavola è apparecchiata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "besetzen",
+          "term": "besetzen",
+          "meaning": "occupare (un posto, un impiego)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "besetzt",
+          "preterite": "besetzte",
+          "present": {
+            "du": "besetzt"
+          },
+          "examples": [
+            {
+              "text": "Mit ihren Taschen besetzten sie vier Plätze.",
+              "translation": "Con le loro borse occuparono quattro posti."
+            },
+            {
+              "text": "Die Firma will die Stelle schnell besetzen.",
+              "translation": "La ditta vuole coprire il posto in fretta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "besetzt",
+          "term": "besetzt",
+          "meaning": "occupato",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ist dieser Platz besetzt?",
+              "translation": "È occupato questo posto?"
+            },
+            {
+              "text": "Dieser Tisch ist nicht besetzt, aber er ist reserviert.",
+              "translation": "Questo tavolo non è occupato, ma è prenotato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "sperren",
+          "term": "sperren",
+          "meaning": "chiudere (al traffico, al pubblico), bloccare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gesperrt",
+          "preterite": "sperrte",
+          "examples": [
+            {
+              "text": "Die Polizei sperrt die Straße nach dem Unfall.",
+              "translation": "La polizia chiude la strada dopo l'incidente."
+            },
+            {
+              "text": "Meine Karte wurde gesperrt.",
+              "translation": "La mia carta è stata bloccata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ausverkauft",
+          "term": "ausverkauft",
+          "meaning": "esaurito, tutto venduto",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Das Konzert ist ausverkauft.",
+              "translation": "Il concerto è esaurito."
+            },
+            {
+              "text": "Um zehn Uhr waren die Kuchen schon ausverkauft.",
+              "translation": "Alle dieci le torte erano già esaurite."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schild",
+          "term": "Schild",
+          "meaning": "cartello, insegna",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Schilder",
+          "examples": [
+            {
+              "text": "Auf dem Schild steht: Geschlossen.",
+              "translation": "Sul cartello c'è scritto: chiuso."
+            },
+            {
+              "text": "Das alte Schild ist kaputt und wird ausgetauscht.",
+              "translation": "Il vecchio cartello è rotto e viene sostituito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hinweis",
+          "term": "Hinweis",
+          "meaning": "avviso, indicazione",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Hinweise",
+          "examples": [
+            {
+              "text": "Danke für den Hinweis!",
+              "translation": "Grazie dell'indicazione!"
+            },
+            {
+              "text": "An der Tür hängt ein Hinweis für die Kunden.",
+              "translation": "Sulla porta è appeso un avviso per i clienti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stoerung",
+          "term": "Störung",
+          "meaning": "guasto, interruzione; disturbo",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Störungen",
+          "examples": [
+            {
+              "text": "Wegen einer Störung fährt der Zug heute nicht.",
+              "translation": "Per un guasto oggi il treno non parte."
+            },
+            {
+              "text": "Entschuldigen Sie die Störung!",
+              "translation": "Scusi il disturbo!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zutritt",
+          "term": "Zutritt",
+          "meaning": "accesso (il permesso di entrare)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Zutritt verboten!",
+              "translation": "Vietato l'accesso!"
+            },
+            {
+              "text": "Kinder haben hier keinen Zutritt.",
+              "translation": "I bambini qui non possono entrare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "notausgang",
+          "term": "Notausgang",
+          "meaning": "uscita di emergenza",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Notausgänge",
+          "examples": [
+            {
+              "text": "Der Notausgang ist neben der Treppe.",
+              "translation": "L'uscita di emergenza è accanto alle scale."
+            },
+            {
+              "text": "Wo ist hier der Notausgang?",
+              "translation": "Dov'è qui l'uscita di emergenza?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beenden",
+          "term": "beenden",
+          "meaning": "terminare, concludere (qualcosa: vuole un oggetto)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beendet",
+          "preterite": "beendete",
+          "examples": [
+            {
+              "text": "Sie beendete ihre Ausbildung im Sommer.",
+              "translation": "Concluse la sua formazione in estate."
+            },
+            {
+              "text": "Die Arbeiten an der Brücke sind beendet.",
+              "translation": "I lavori al ponte sono terminati."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ankuendigen",
+          "term": "ankündigen",
+          "meaning": "annunciare, preannunciare",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angekündigt",
+          "preterite": "kündigte an",
+          "examples": [
+            {
+              "text": "Der Chef kündigte eine Besprechung an.",
+              "translation": "Il capo annunciò una riunione."
+            },
+            {
+              "text": "Die Störung war nicht angekündigt.",
+              "translation": "L'interruzione non era stata annunciata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "streichen",
+          "term": "streichen",
+          "meaning": "verniciare, tinteggiare; cancellare, sopprimere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gestrichen",
+          "preterite": "strich",
+          "examples": [
+            {
+              "text": "Wir streichen die Küche gelb.",
+              "translation": "Tinteggiamo la cucina di giallo."
+            },
+            {
+              "text": "Der Flug nach Italien wurde gestrichen.",
+              "translation": "Il volo per l'Italia è stato cancellato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "voruebergehend",
+          "term": "vorübergehend",
+          "meaning": "temporaneo, provvisorio; temporaneamente",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Das Museum ist vorübergehend geschlossen.",
+              "translation": "Il museo è temporaneamente chiuso."
+            },
+            {
+              "text": "Das ist nur eine vorübergehende Lösung.",
+              "translation": "È solo una soluzione provvisoria."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "derzeit",
+          "term": "derzeit",
+          "meaning": "attualmente, al momento",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Derzeit sind alle Zimmer besetzt.",
+              "translation": "Al momento tutte le camere sono occupate."
+            },
+            {
+              "text": "Die Brücke ist derzeit gesperrt.",
+              "translation": "Attualmente il ponte è chiuso."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "laden",
+            "schliessen"
+          ],
+          "explanation": "«viene chiuso» è un'azione: «wird geschlossen». «ist geschlossen» direbbe che alle otto il negozio è già chiuso. «schließen» è forte: «geschlossen».",
+          "prompt": "Il negozio viene chiuso alle otto.",
+          "optionsIn": "learned",
+          "options": [
+            "Der Laden ist um acht Uhr geschlossen.",
+            "Der Laden wird um acht Uhr geschlossen.",
+            "Der Laden kommt um acht Uhr geschlossen.",
+            "Der Laden wird um acht Uhr geschließt."
+          ],
+          "answer": 1,
+          "id": "der-laden-ist-geschlossen-c-wird",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "bruecke",
+            "sperren"
+          ],
+          "explanation": "Da una settimana il ponte si trova in questo stato: «ist gesperrt». L'azione di chiuderlo è durata un momento: «Die Brücke wurde gesperrt.»",
+          "prompt": "Il ponte è chiuso da una settimana.",
+          "optionsIn": "learned",
+          "options": [
+            "Die Brücke wird seit einer Woche gesperrt.",
+            "Die Brücke hat seit einer Woche gesperrt.",
+            "Die Brücke ist seit einer Woche sperren.",
+            "Die Brücke ist seit einer Woche gesperrt."
+          ],
+          "answer": 3,
+          "id": "der-laden-ist-geschlossen-c-ist",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "renovierung",
+            "ankuendigen",
+            "beenden"
+          ],
+          "explanation": "«wurde angekündigt» è l'azione, al passato. «ist beendet» è lo stato di adesso: i lavori sono finiti.",
+          "prompt": "«Die Renovierung wurde im Mai angekündigt und ist jetzt beendet.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "La ristrutturazione è stata annunciata a maggio e adesso è terminata.",
+            "La ristrutturazione è stata terminata a maggio e adesso viene annunciata.",
+            "La ristrutturazione viene annunciata a maggio e terminerà presto.",
+            "La ristrutturazione è stata annunciata a maggio, ma non è ancora cominciata."
+          ],
+          "answer": 0,
+          "id": "der-laden-ist-geschlossen-c-angekuendigt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "decken"
+          ],
+          "explanation": "Si può mangiare: la tavola è pronta. È un risultato, quindi «sein»: «ist gedeckt». «wird gedeckt» vorrebbe dire che qualcuno la sta ancora apparecchiando.",
+          "prompt": "Der Tisch ___ schon gedeckt, wir können essen. (risultato)",
+          "answers": [
+            "ist"
+          ],
+          "full": "Der Tisch ist schon gedeckt, wir können essen.",
+          "id": "der-laden-ist-geschlossen-f-ist",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wird",
+            "sind"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "streichen",
+            "maler"
+          ],
+          "explanation": "L'imbianchino sta ancora lavorando: è un'azione, quindi «werden». Quando ha finito: «Die Wand ist gestrichen.»",
+          "prompt": "Im Moment ___ die Wand gestrichen: Der Maler ist noch bei der Arbeit. (azione in corso)",
+          "answers": [
+            "wird"
+          ],
+          "full": "Im Moment wird die Wand gestrichen: Der Maler ist noch bei der Arbeit.",
+          "id": "der-laden-ist-geschlossen-f-wird",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ist",
+            "werden"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "besetzen",
+            "baecker"
+          ],
+          "explanation": "Con il prefisso «be-» il participio non prende «ge-»: «besetzt». Qui «wird besetzt» è l'azione: a maggio qualcuno prende il posto.",
+          "prompt": "Die Stelle beim Bäcker wird im Mai neu ___. (besetzen)",
+          "answers": [
+            "besetzt"
+          ],
+          "full": "Die Stelle beim Bäcker wird im Mai neu besetzt.",
+          "id": "der-laden-ist-geschlossen-f-besetzt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "besetzen",
+            "besetzte"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "laden",
+            "voruebergehend",
+            "geschlossen"
+          ],
+          "explanation": "È uno stato: «ist geschlossen». «vorübergehend» dice che non durerà: lo leggi spesso sui cartelli.",
+          "prompt": "Il negozio è temporaneamente chiuso.",
+          "answers": [
+            "Der Laden ist vorübergehend geschlossen.",
+            "Das Geschäft ist vorübergehend geschlossen.",
+            "Der Laden hat vorübergehend geschlossen.",
+            "Das Geschäft hat vorübergehend geschlossen.",
+            "Der Laden ist vorübergehend zu.",
+            "Das Geschäft ist vorübergehend zu."
+          ],
+          "full": "Der Laden ist vorübergehend geschlossen.",
+          "id": "der-laden-ist-geschlossen-t-voruebergehend",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "brot",
+            "ausverkauft"
+          ],
+          "explanation": "«ausverkauft» si usa come un aggettivo, con «sein». Dopo «leider» il verbo viene subito: «Leider ist das Brot ...».",
+          "prompt": "Purtroppo il pane è già esaurito.",
+          "answers": [
+            "Leider ist das Brot schon ausverkauft.",
+            "Das Brot ist leider schon ausverkauft.",
+            "Leider ist das Brot bereits ausverkauft.",
+            "Das Brot ist leider bereits ausverkauft."
+          ],
+          "full": "Leider ist das Brot schon ausverkauft.",
+          "id": "der-laden-ist-geschlossen-t-ausverkauft",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "notausgang",
+            "abschliessen"
+          ],
+          "explanation": "Un divieto è «nicht dürfen»: «darf nicht». «muss nicht» vorrebbe dire «non è necessario». Poi il participio e «werden»: «abgeschlossen werden».",
+          "prompt": "L'uscita di emergenza non deve essere chiusa a chiave. (divieto)",
+          "answers": [
+            "Der Notausgang darf nicht abgeschlossen werden.",
+            "Den Notausgang darf man nicht abschließen.",
+            "Man darf den Notausgang nicht abschließen.",
+            "Der Notausgang darf nicht abgesperrt werden.",
+            "Der Notausgang darf nicht zugeschlossen werden."
+          ],
+          "full": "Der Notausgang darf nicht abgeschlossen werden.",
+          "id": "der-laden-ist-geschlossen-t-notausgang",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "stoerung",
+            "streichen"
+          ],
+          "explanation": "«streichen» vuol dire anche cancellare: un treno, un volo, una parola. «wurde gestrichen» è l'azione al passato.",
+          "prompt": "Per un guasto il treno è stato soppresso.",
+          "words": [
+            "einer",
+            "Wegen",
+            "Störung",
+            "Zug",
+            "gestrichen",
+            "der",
+            "wurde"
+          ],
+          "answer": [
+            "Wegen",
+            "einer",
+            "Störung",
+            "wurde",
+            "der",
+            "Zug",
+            "gestrichen"
+          ],
+          "orders": [
+            [
+              "Der",
+              "Zug",
+              "wurde",
+              "wegen",
+              "einer",
+              "Störung",
+              "gestrichen"
+            ]
+          ],
+          "id": "der-laden-ist-geschlossen-r-gestrichen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "derzeit",
+            "besetzt"
+          ],
+          "explanation": "«besetzt» qui è un aggettivo dopo «sein». Se «derzeit» apre la frase, il verbo lo segue subito.",
+          "prompt": "Al momento tutti i posti del ristorante sono occupati.",
+          "words": [
+            "im",
+            "Restaurant",
+            "Derzeit",
+            "besetzt",
+            "Plätze",
+            "alle",
+            "sind"
+          ],
+          "answer": [
+            "Derzeit",
+            "sind",
+            "alle",
+            "Plätze",
+            "im",
+            "Restaurant",
+            "besetzt"
+          ],
+          "orders": [
+            [
+              "Alle",
+              "Plätze",
+              "im",
+              "Restaurant",
+              "sind",
+              "derzeit",
+              "besetzt"
+            ],
+            [
+              "Im",
+              "Restaurant",
+              "sind",
+              "derzeit",
+              "alle",
+              "Plätze",
+              "besetzt"
+            ],
+            [
+              "Im",
+              "Restaurant",
+              "sind",
+              "alle",
+              "Plätze",
+              "derzeit",
+              "besetzt"
+            ],
+            [
+              "Derzeit",
+              "sind",
+              "im",
+              "Restaurant",
+              "alle",
+              "Plätze",
+              "besetzt"
+            ]
+          ],
+          "id": "der-laden-ist-geschlossen-r-derzeit",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "schild",
+            "hinweis",
+            "zutritt"
+          ],
+          "explanation": "«der Zutritt» è il permesso di entrare. «nur für Mitarbeiter» = solo per chi lavora lì.",
+          "spoken": "Auf dem Schild an der Tür steht ein Hinweis: Zutritt nur für Mitarbeiter.",
+          "options": [
+            "Sul cartello alla porta c'è un avviso: uscita di emergenza per il personale.",
+            "Sul cartello alla porta c'è scritto che il personale non può entrare.",
+            "Sul cartello alla porta c'è un avviso: accesso riservato al personale.",
+            "Sulla porta manca il cartello con l'avviso per il personale."
+          ],
+          "answer": 2,
+          "id": "der-laden-ist-geschlossen-h-schild",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "notausgang",
+            "voruebergehend",
+            "sperren"
+          ],
+          "explanation": "«vorübergehend» ha l'accento sulla «ü»: vor-Ü-ber-ge-hend. In «gesperrt» la «sp» si legge «schp». «Notausgang» ha l'accento su «Not», con la «o» lunga.",
+          "phrase": "Der Notausgang ist vorübergehend gesperrt.",
+          "meaning": "L'uscita di emergenza è temporaneamente chiusa.",
+          "id": "der-laden-ist-geschlossen-p-notausgang",
+          "skill": "speaking",
+          "activity": "speaking"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "gruenden",
+            "getreide",
+            "ernten",
+            "gegend",
+            "verarbeiten",
+            "bestehen-consist",
+            "teig",
+            "ausverkauft",
+            "schild",
+            "reinigen",
+            "pruefen",
+            "maschine"
+          ],
+          "explanation": "Nel testo trovi il passivo al presente («wird geerntet»), al passato («wurde gegründet»), con un modale («gebacken werden kann») e la differenza fra azione e stato: «wird geschlossen» alle 18, «ist geschlossen» il lunedì.",
+          "passage": "Die Bäckerei Brandt wurde 1962 gegründet. Das Getreide wird im Sommer von Bauern aus der Gegend geerntet. Dann wird es zu Mehl verarbeitet. In der Nacht werden Mehl, Wasser und Salz gemischt. Das Brot besteht nur aus diesen drei Zutaten. Der Teig braucht viel Zeit, bevor er gebacken werden kann. Um sechs Uhr ist das Brot fertig, und der Laden wird geöffnet. Am Mittag sind viele Brote schon ausverkauft. Um 18 Uhr wird der Laden geschlossen. Am Montag ist er den ganzen Tag geschlossen: Das steht auf dem Schild an der Tür. Früher wurde auch am Montag Brot gebacken. Das wurde vor zehn Jahren geändert. Einmal in der Woche müssen die Maschinen gereinigt und geprüft werden. Diese Arbeit wird jetzt am Montag erledigt.",
+          "questions": [
+            {
+              "prompt": "Che cosa succede al grano dopo il raccolto?",
+              "options": [
+                "Viene venduto ai clienti del paese.",
+                "Viene trasformato in farina.",
+                "Viene tenuto in magazzino per tre mesi."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Perché il lunedì il negozio resta chiuso?",
+              "options": [
+                "Perché il lunedì il pane è già esaurito.",
+                "Perché i contadini non portano il grano.",
+                "Perché le macchine vanno pulite e verificate."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Quando viene aperto il negozio?",
+              "options": [
+                "Alle sei, quando il pane è pronto.",
+                "A mezzogiorno.",
+                "Alle 18."
+              ],
+              "answer": 0
+            }
+          ],
+          "id": "der-laden-ist-geschlossen-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

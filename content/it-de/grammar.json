@@ -1133,6 +1133,49 @@
         "adjective-after-etwas",
         "wo-compounds"
       ]
+    },
+    {
+      "tag": "passive-present",
+      "label": "Das Brot wird gebacken",
+      "dependsOn": [
+        "werden-present",
+        "perfect-strong-participles",
+        "pronoun-man"
+      ]
+    },
+    {
+      "tag": "passive-agent",
+      "label": "vom Bäcker, durch den Sturm",
+      "dependsOn": [
+        "passive-present",
+        "dative-prepositions-bei-von",
+        "accusative-prepositions"
+      ]
+    },
+    {
+      "tag": "passive-preterite",
+      "label": "Das Haus wurde gebaut",
+      "dependsOn": [
+        "passive-present",
+        "preterite-regular"
+      ]
+    },
+    {
+      "tag": "passive-modal",
+      "label": "Das muss gemacht werden",
+      "dependsOn": [
+        "passive-present",
+        "modal-muessen",
+        "subordinate-verb-cluster"
+      ]
+    },
+    {
+      "tag": "passive-state",
+      "label": "Der Laden ist geschlossen",
+      "dependsOn": [
+        "passive-preterite",
+        "adjective-after-sein"
+      ]
     }
   ]
 }
