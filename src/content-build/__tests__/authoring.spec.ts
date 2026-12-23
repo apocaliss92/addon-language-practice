@@ -81,6 +81,13 @@ describe('item-not-in-exercise: the items an exercise names occur in its text', 
     const other = plus({ ...base, id: 'hund-und-katze-joined', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'Quando il cane capì, era buio.', answers: ['Als der Hund verstand, war es dunkel'], full: 'Als der Hund verstand, war es dunkel.' })
     expect(findingsOf(withPreterite(other))).toContain('item-not-in-exercise')
   })
+
+  it('knows the infinitive of a separable verb with zu inside it', () => {
+    const infix = plus({ ...base, id: 'hund-und-katze-zu', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'Il cane prova ad alzarsi.', answers: ['Der Hund versucht aufzustehen'], full: 'Der Hund versucht aufzustehen.' })
+    expect(findingsOf(infix)).not.toContain('item-not-in-exercise')
+    const other = plus({ ...base, id: 'hund-und-katze-zu', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'Il cane prova ad ascoltare.', answers: ['Der Hund versucht zuzuhören'], full: 'Der Hund versucht zuzuhören.' })
+    expect(findingsOf(other)).toContain('item-not-in-exercise')
+  })
 })
 
 describe('reorder-tile-punctuation: a tile carries no final punctuation', () => {

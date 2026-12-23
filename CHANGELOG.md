@@ -10,6 +10,7 @@
 ### Fixed
 
 - German B1 unit 27: the word-order exercise on «während» refused a correct sentence, «Während ich abends arbeitete, lernte ich Deutsch». Its sentence is now «Während die Kinder spielten, lernte ich Deutsch», which can be built with one meaning only (planning#1396).
+- The content check knows the infinitive of a separable verb with «zu» inside it («aufzugeben», «einzustellen»): an exercise that practises it is no longer refused as not showing its item (planning#1396).
 - The content check knows the preterite of a separable verb written in one word at the end of a subordinate clause («als ich einzog»): an exercise that practises it is no longer refused as not showing its item (planning#1396).
 
 ### Changed
