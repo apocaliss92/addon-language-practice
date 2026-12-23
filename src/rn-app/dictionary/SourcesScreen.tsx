@@ -2,13 +2,16 @@ import { Linking, Pressable, Text, View } from 'react-native'
 import { EmptyState, Icon, KitScreenScroll, ScreenToolbar, useNotice } from '@dominevo/viewer-kit'
 import { DICTIONARY_SOURCES, type DictionarySource } from '../../shared/dictionary/sources.js'
 import { Button, Row } from '../kit.js'
+import { installedCardOf } from '../model/dictionary/pack-card.js'
 import { sourceLinksOf, sourceTextOf, type SourceLink } from '../model/dictionary/view.js'
 import { Notice } from '../path/Notice.js'
 import { ListGroup } from '../review/ListGroup.js'
 import { usePushedScreen } from '../pushed-screen.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
+import { PackCard } from './PackCard.js'
 import { useSources } from './use-dictionary.js'
+import type { PackDownload } from './use-pack-download.js'
 
 function Fact({ title, text }: { readonly title: string; readonly text: string }): React.JSX.Element {
   const { colors, spacing, typography } = useTheme()
@@ -69,12 +72,21 @@ function SourceCard({ source }: { readonly source: DictionarySource }): React.JS
 /**
  * Where the dictionary's data comes from and under which licence: the sources and the dictionaries installed
  * on this hub (`dictionary/sources`). When the hub does not answer, the sources the app itself knows are
- * shown, and it is said that the list of installed dictionaries is missing.
+ * shown, and it is said that the list of installed dictionaries is missing. Opened from the Dictionary, it
+ * also carries the card of the installed dictionary of the pair, where it can be removed; the list is read
+ * again when it is.
  */
-export function SourcesScreen({ onBack }: { readonly onBack: () => void }): React.JSX.Element {
+export interface SourcesScreenProps {
+  readonly onBack: () => void
+  /** The full dictionary of the pair being studied, when the page is opened from a place that knows it. */
+  readonly download?: PackDownload
+}
+
+export function SourcesScreen({ onBack, download }: SourcesScreenProps): React.JSX.Element {
   const t = useAppT()
   const { spacing } = useTheme()
-  const { load, retry } = useSources()
+  const { load, retry } = useSources(download?.changes ?? 0)
+  const card = download === undefined ? null : installedCardOf(download.status)
   usePushedScreen(true, onBack)
   const sources = load.kind === 'ready' ? load.reply.sources : DICTIONARY_SOURCES
   return (
@@ -103,6 +115,7 @@ export function SourcesScreen({ onBack }: { readonly onBack: () => void }): Reac
               ))}
             </ListGroup>
           )}
+          {download === undefined || card === null ? null : <PackCard card={card} download={download} />}
         </KitScreenScroll>
       )}
     </View>

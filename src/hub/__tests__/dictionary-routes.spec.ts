@@ -41,10 +41,10 @@ async function start(withPack: boolean): Promise<string> {
       falseFriends: dictionary.falseFriends,
       sources: () => ({ sources: [...DICTIONARY_SOURCES], packs: pack === null ? [] : [{ source: 'wikdict', head: pack.head, target: pack.target, sourceDate: pack.sourceDate, entries: 1 }] }),
       pack: {
-        status: (pair) => ({ pair, installed: withPack, job: { kind: 'idle' } }),
+        status: (pair) => ({ pair, installed: withPack, update: false, job: { kind: 'idle' } }),
         ask: (pair, action) => {
           asked.push(`${pair} ${action}`)
-          return { pair, installed: withPack, job: action === 'offer' ? { kind: 'looking' } : { kind: 'idle' } }
+          return { pair, installed: withPack, update: false, job: action === 'offer' ? { kind: 'looking' } : { kind: 'idle' } }
         },
       },
     },
@@ -124,7 +124,7 @@ describe('dictionary routes', () => {
 
   it('tells the state of the pack download to anyone, and takes a request for it only from a signed-in person', async () => {
     const url = await start(false)
-    expect(PackStatusSchema.parse(await (await fetch(`${url}/dictionary/pack?pair=it-de`)).json())).toEqual({ pair: 'it-de', installed: false, job: { kind: 'idle' } })
+    expect(PackStatusSchema.parse(await (await fetch(`${url}/dictionary/pack?pair=it-de`)).json())).toEqual({ pair: 'it-de', installed: false, update: false, job: { kind: 'idle' } })
     expect((await fetch(`${url}/dictionary/pack`)).status).toBe(400)
     const post = (body: unknown, headers: Record<string, string> = { [CALLER_USER_ID_HEADER]: 'u1' }): Promise<Response> => fetch(`${url}/dictionary/pack`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) })
     expect((await post({ pair: 'it-de', action: 'offer' }, {})).status).toBe(401)
@@ -149,7 +149,7 @@ describe('dictionary routes', () => {
       content: sampleContent(),
       store: { get: async () => null, apply: async () => ackOf(emptyProgress('it-de', new Date(0)), 0), getChoice: async () => null, setChoice: async () => undefined },
       extra: { run: async () => ({ ok: false, reason: 'no-model' }) },
-      dictionary: { search: dictionary.search, word: dictionary.word, falseFriends: () => [], sources: () => packs.sources(), pack: { status: (pair) => ({ pair, installed: false, job: { kind: 'idle' } }), ask: (pair) => ({ pair, installed: false, job: { kind: 'idle' } }) } },
+      dictionary: { search: dictionary.search, word: dictionary.word, falseFriends: () => [], sources: () => packs.sources(), pack: { status: (pair) => ({ pair, installed: false, update: false, job: { kind: 'idle' } }), ask: (pair) => ({ pair, installed: false, update: false, job: { kind: 'idle' } }) } },
     })
     server = createServer((req, res) => void handler(req, res))
     await new Promise<void>((resolve) => server?.listen(0, '127.0.0.1', resolve))

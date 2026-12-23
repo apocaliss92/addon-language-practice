@@ -4,6 +4,7 @@ import { EmptyState, FilterChips, KitScreenScroll, ScreenToolbar, SearchField } 
 import { Button, Row } from '../kit.js'
 import { splitPair } from '../../shared/content/common.js'
 import { articleOf, profileOf } from '../../shared/languages/index.js'
+import { SourcesScreen } from '../dictionary/SourcesScreen.js'
 import { WordPage } from '../dictionary/WordPage.js'
 import { WordSheet } from '../dictionary/WordSheet.js'
 import { dictionaryWordRows } from '../model/dictionary/word-cards.js'
@@ -58,6 +59,7 @@ export function WordsScreen({ onBack }: { readonly onBack: () => void }): React.
   const [limit, setLimit] = useState(PAGE)
   const [sheet, setSheet] = useState<string | null>(null)
   const [opened, setOpened] = useState<string | null>(null)
+  const [sources, setSources] = useState(false)
   usePushedScreen(opened === null, onBack)
   const catalog = useMemo(() => wordCatalog(modules.filter((m) => `${m.from}-${m.to}` === pair)), [modules, pair])
   const learned = pair === null ? null : (splitPair(pair)?.to ?? null)
@@ -72,6 +74,7 @@ export function WordsScreen({ onBack }: { readonly onBack: () => void }): React.
     next()
     setLimit(PAGE)
   }
+  if (sources) return <SourcesScreen onBack={() => setSources(false)} />
   if (opened !== null) return <WordPage id={opened} onBack={() => setOpened(null)} />
   return (
     <View style={{ flex: 1 }}>
@@ -81,6 +84,10 @@ export function WordsScreen({ onBack }: { readonly onBack: () => void }): React.
         onOpen={(id) => {
           setSheet(null)
           setOpened(id)
+        }}
+        onSources={() => {
+          setSheet(null)
+          setSources(true)
         }}
       />
       <ScreenToolbar title={t('train.words')} subtitle={plural(t, 'words.count', counts.all)} onBack={onBack} />

@@ -6,6 +6,7 @@ import { fire, render, type HostNode } from '../../test-kit/render.js'
 import { POLL_MS } from '../../model/dictionary/pack-card.js'
 import { host } from '../../test-kit/viewer-kit.js'
 import { emptyReply, friend, idiom, packStatus, page, resetWorld, type World } from '../../test-kit/world.js'
+import { DICTIONARY_SOURCES } from '../../../shared/dictionary/sources.js'
 import { DictionarySection } from '../DictionarySection.js'
 
 vi.mock('react', async (original) => (await import('../../test-kit/hooks.js')).reactWithTestHooks(original))
@@ -228,20 +229,119 @@ describe('the Dictionary screen', () => {
       expect(world.dictionary.pack.mock.calls.length).toBe(asked)
     })
 
-    it.each([
-      ['offer', 'network', 'offer'],
-      ['download', 'checksum', 'download'],
-      ['download', 'no-space', 'download'],
-    ] as const)('says why the %s failed (%s) and asks that step again', async (step, reason, action) => {
+    it.each(['network', 'checksum', 'no-space'] as const)('says why it failed (%s); trying again starts afresh, and the failure can be put away', async (reason) => {
       const { world, screen } = open((w) => {
-        w.dictionary.pack.mockResolvedValue(packStatus({ kind: 'failed', step, reason }))
+        w.dictionary.pack.mockResolvedValue(packStatus({ kind: 'failed', reason }))
       })
       await screen.settle()
       expect(screen.find(`dict-pack-failed-${reason}`)).not.toBeNull()
+      // A failed download is over: the hub is not read again until the person asks.
+      const read = world.dictionary.pack.mock.calls.length
+      await poll(screen)
+      expect(world.dictionary.pack.mock.calls.length).toBe(read)
       world.dictionary.packAsk.mockResolvedValue(packStatus({ kind: 'looking' }))
       fire(screen.get('dict-pack-retry'), 'onPress')
       await screen.settle()
-      expect(world.dictionary.packAsk).toHaveBeenLastCalledWith('it-de', action)
+      expect(world.dictionary.packAsk).toHaveBeenLastCalledWith('it-de', 'offer')
+      expect(screen.find('dict-pack-looking')).not.toBeNull()
+
+      const again = open((w) => {
+        w.dictionary.pack.mockResolvedValue(packStatus({ kind: 'failed', reason }))
+        w.dictionary.packAsk.mockResolvedValue(packStatus({ kind: 'idle' }))
+      })
+      await again.screen.settle()
+      fire(again.screen.get('dict-pack-dismiss'), 'onPress')
+      await again.screen.settle()
+      expect(again.world.dictionary.packAsk).toHaveBeenLastCalledWith('it-de', 'cancel')
+      expect(again.screen.find(`dict-pack-failed-${reason}`)).toBeNull()
+      expect(again.screen.find('dict-pack-ask')).not.toBeNull()
+    })
+
+    it('says when the hub stops answering during a download, keeps asking, and shows the progress again when it answers', async () => {
+      const { world, screen } = open((w) => {
+        w.dictionary.pack.mockResolvedValue(packStatus({ kind: 'running', received: 1_000_000, bytes: 10_000_000 }))
+      })
+      await screen.settle()
+      expect(screen.find('dict-pack-stale')).toBeNull()
+      world.dictionary.pack.mockRejectedValue(new Error('no hub'))
+      await poll(screen)
+      expect(screen.find('dict-pack-stale')).not.toBeNull()
+      // What the hub last said stays on screen, and it is asked again at every tick.
+      expect(screen.get('dict-pack-running').children.join('')).toContain('1,0 MB')
+      const asked = world.dictionary.pack.mock.calls.length
+      await poll(screen)
+      expect(world.dictionary.pack.mock.calls.length).toBe(asked + 1)
+      world.dictionary.pack.mockResolvedValue(packStatus({ kind: 'running', received: 5_000_000, bytes: 10_000_000 }))
+      await poll(screen)
+      expect(screen.find('dict-pack-stale')).toBeNull()
+      expect(screen.get('dict-pack-running').children.join('')).toContain('5,0 MB')
+    })
+
+    it('asks nothing of the hub while the phone is offline, not even during a download, and reads it again when the connection is back', async () => {
+      const { world, screen } = open((w) => {
+        w.dictionary.pack.mockResolvedValue(packStatus({ kind: 'running', received: 1_000_000, bytes: 10_000_000 }))
+      })
+      await screen.settle()
+      await poll(screen)
+      const asked = world.dictionary.pack.mock.calls.length
+      host.network = { kind: 'offline' }
+      renderState.markDirty()
+      screen.flush()
+      await poll(screen)
+      await poll(screen)
+      expect(world.dictionary.pack.mock.calls.length).toBe(asked)
+      expect(screen.find('dict-pack')).toBeNull()
+      host.network = { kind: 'online' }
+      renderState.markDirty()
+      screen.flush()
+      await poll(screen)
+      expect(world.dictionary.pack.mock.calls.length).toBe(asked + 1)
+      expect(screen.find('dict-pack-running')).not.toBeNull()
+    })
+
+    it('offers a newer dictionary over the installed one, and says the installed one keeps answering', async () => {
+      const { world, screen } = open((w) => {
+        w.dictionary.pack.mockResolvedValue(packStatus({ kind: 'idle' }, true, 'it-de', true))
+      })
+      await screen.settle()
+      expect(screen.find('dict-pack-update')).not.toBeNull()
+      world.dictionary.packAsk.mockResolvedValue(packStatus({ kind: 'offered', bytes: 10_301_440 }, true, 'it-de', true))
+      fire(screen.get('dict-pack-ask'), 'onPress')
+      await screen.settle()
+      expect(world.dictionary.packAsk).toHaveBeenLastCalledWith('it-de', 'offer')
+      expect(screen.get('dict-pack-download').props['label']).toBe('Scarica 10,3 MB')
+      expect(screen.text()).toContain('il dizionario installato continua a rispondere')
+    })
+
+    it('removes the installed dictionary from the Sources page after a question, and searches again without it', async () => {
+      const { world, screen } = open((w) => {
+        w.dictionary.sources.mockResolvedValue({ sources: [...DICTIONARY_SOURCES], packs: [{ source: 'wikdict', head: 'de', target: 'it', sourceDate: '2026-11-25', entries: 2 }] })
+      })
+      await screen.settle()
+      await type(screen, 'hund')
+      const searched = world.dictionary.search.mock.calls.length
+      fire(screen.get('dictionary-sources'), 'onPress')
+      await screen.settle()
+      expect(screen.find('dict-pack-installed')).not.toBeNull()
+      host.confirm = false
+      fire(screen.get('dict-pack-remove'), 'onPress')
+      await screen.settle()
+      expect(host.confirms).toHaveLength(1)
+      expect(world.dictionary.packAsk).not.toHaveBeenCalled()
+      host.confirm = true
+      world.dictionary.packAsk.mockResolvedValue(packStatus({ kind: 'idle' }))
+      world.dictionary.sources.mockResolvedValue({ sources: [...DICTIONARY_SOURCES], packs: [] })
+      const listed = world.dictionary.sources.mock.calls.length
+      fire(screen.get('dict-pack-remove'), 'onPress')
+      await screen.settle()
+      expect(world.dictionary.packAsk).toHaveBeenLastCalledWith('it-de', 'remove')
+      expect(screen.find('dict-pack-installed')).toBeNull()
+      // The list of installed dictionaries is read again, and so is the search under it.
+      expect(world.dictionary.sources.mock.calls.length).toBe(listed + 1)
+      expect(screen.find('sources-no-packs')).not.toBeNull()
+      vi.advanceTimersByTime(SEARCH_DELAY_MS)
+      await screen.settle()
+      expect(world.dictionary.search.mock.calls.length).toBe(searched + 1)
     })
 
     it('says when the request did not reach the hub, and is not offered offline', async () => {

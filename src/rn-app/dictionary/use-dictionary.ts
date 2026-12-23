@@ -2,12 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { logger, useKitStorage } from '@dominevo/viewer-kit'
 import { splitPair } from '../../shared/content/common.js'
 import type { Language } from '../../shared/content-schema.js'
-import type { PackAction, PackStatus } from '../../shared/dictionary/download.js'
 import type { FalseFriendEntry, PackState, SourcesReply, WordPage } from '../../shared/dictionary/schema.js'
 import { ApiError } from '../api.js'
 import { useKitNetwork } from '../kit.js'
 import { createSearchRunner, lessonWordOf, phoneWords, SEARCH_DELAY_MS, type PhoneWord, type SearchRequest, type SearchState } from '../model/dictionary/search.js'
-import { packPolls, POLL_MS } from '../model/dictionary/pack-card.js'
 import { createFriendsKeeper } from '../model/dictionary/view.js'
 import { friendsKey, friendsText, phonePage, storedFriendsOf } from '../model/dictionary/word-state.js'
 import { wordCatalog } from '../model/review/words.js'
@@ -176,7 +174,7 @@ export function useCardFriends(): readonly FalseFriendEntry[] {
 
 export type SourcesLoad = { readonly kind: 'loading' } | { readonly kind: 'ready'; readonly reply: SourcesReply } | { readonly kind: 'failed' }
 
-export function useSources(): { readonly load: SourcesLoad; readonly retry: () => void } {
+export function useSources(changes = 0): { readonly load: SourcesLoad; readonly retry: () => void } {
   const { api } = usePractice()
   const [load, setLoad] = useState<SourcesLoad>({ kind: 'loading' })
   const [attempt, setAttempt] = useState(0)
@@ -195,81 +193,6 @@ export function useSources(): { readonly load: SourcesLoad; readonly retry: () =
     return () => {
       current = false
     }
-  }, [api, attempt])
+  }, [api, attempt, changes])
   return { load, retry: () => setAttempt((n) => n + 1) }
-}
-
-export interface PackDownload {
-  /** What the hub says of the packs of the pair and of their download; null while it has not said (or cannot be asked). */
-  readonly status: PackStatus | null
-  /** A step the person asked for. */
-  readonly ask: (action: PackAction) => void
-  /** A step was sent and the hub has not answered yet. */
-  readonly asking: boolean
-  /** The last step did not reach the hub. */
-  readonly unreached: boolean
-  /** Counts the times the packs became installed while the screen was open: what a search asks again on. */
-  readonly installs: number
-}
-
-/**
- * The download of the full dictionary of a pair. Everything is the hub's: this reads its state when the
- * screen opens, again every `POLL_MS` only while the hub is looking or downloading, and sends it the steps
- * the person asks for. Nothing is asked offline, and nothing here starts a download by itself.
- */
-export function usePackDownload(pair: string, online: boolean): PackDownload {
-  const { api } = usePractice()
-  const [seen, setSeen] = useState<{ readonly pair: string; readonly status: PackStatus } | null>(null)
-  const [asking, setAsking] = useState(false)
-  const [unreached, setUnreached] = useState(false)
-  const [installs, setInstalls] = useState(0)
-  const status = seen !== null && seen.pair === pair && online ? seen.status : null
-  const installed = useRef<boolean | null>(null)
-  const take = (next: PackStatus): void => {
-    if (installed.current === false && next.installed) setInstalls((n) => n + 1)
-    installed.current = next.installed
-    setSeen({ pair, status: next })
-  }
-  const taker = useRef(take)
-  taker.current = take
-  const polls = packPolls(status)
-  useEffect(() => {
-    if (!online) return
-    let current = true
-    const read = (): void => {
-      api.dictionary.pack(pair).then(
-        (next) => {
-          if (current) taker.current(next)
-        },
-        (error: unknown) => logger.warn(NAMESPACE, `the state of the dictionary download of ${pair} could not be read from the hub`, { error: said(error) }),
-      )
-    }
-    if (!polls) {
-      read()
-      return () => {
-        current = false
-      }
-    }
-    const timer = setInterval(read, POLL_MS)
-    return () => {
-      current = false
-      clearInterval(timer)
-    }
-  }, [api, pair, online, polls])
-  const ask = (action: PackAction): void => {
-    setAsking(true)
-    setUnreached(false)
-    api.dictionary.packAsk(pair, action).then(
-      (next) => {
-        setAsking(false)
-        taker.current(next)
-      },
-      (error: unknown) => {
-        logger.warn(NAMESPACE, `the dictionary download of ${pair} could not be asked of the hub (${action})`, { error: said(error) })
-        setAsking(false)
-        setUnreached(true)
-      },
-    )
-  }
-  return { status, ask, asking, unreached, installs }
 }

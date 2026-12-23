@@ -1,255 +1,231 @@
 /**
  * The packs installed on this hub: a folder with `manifest.json` and one file per direction. A pack is
- * opened only when it is the file the manifest stamps (size and SHA-256); anything else is left closed and
- * said in the log, and the dictionary answers from our own words with `full: false`.
+ * opened only when it is a file the hub can name: the one the folder's manifest stamps, or the one this
+ * version of the addon pins (`pinned.ts`), by size and SHA-256. Anything else is left closed and said in
+ * the log, and the dictionary answers from our own words with `full: false`.
  *
- * The stamp is checked once, at start. After that a pack is watched two ways, and either one closes its
- * direction for good (until the addon restarts), with one warning, while the searches go on from our own
- * words: a statement or a row that fails, and the file's size, date or inode changing on disk. The file is
- * looked at off the question's path: a question starts one `stat` when the last look started at least
- * `checkEveryMs` ago and none is under way, and is answered without waiting for it, so no keystroke waits
- * for the disk. Nothing looks at the file between questions. A pack overwritten in place therefore still
- * answers the questions that arrive before the next look is due, the question that starts that look, and
- * those that arrive until its `stat` returns; the direction closes then, however long after the overwrite
- * that is. What a `stat` cannot see, a file rewritten with the same size and date, is left to the first
- * statement that fails.
+ * The pinned stamp is what makes an installation safe to interrupt. Putting a download in place is one
+ * rename per pack and then the manifest: a process killed between them leaves a pack the manifest does not
+ * stamp yet, which is opened at the next start because it is the pinned file, and the manifest is written
+ * again from what was opened. A pack is therefore the old one or the new one at every moment, never
+ * neither.
+ *
+ * The stamp is checked once, at start; an open pack is then watched as `guard.ts` says. While the hub runs
+ * the packs change only through `install` and `remove`, one direction at a time and with nothing awaited
+ * between closing a pack and opening the one that replaces it: no question finds a direction `absent`
+ * because another one is being installed, and the files a download checked are not read whole again.
  */
-import { readFileSync, statSync } from 'node:fs'
-import { stat } from 'node:fs/promises'
+import { renameSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Language } from '../../shared/content/common.js'
-import { MANIFEST_FILE, PackManifestSchema, type PackManifest } from '../../shared/dictionary/manifest.js'
+import type { PackManifest, PackStamp, PinnedPacks } from '../../shared/dictionary/manifest.js'
 import { DICTIONARY_SOURCES } from '../../shared/dictionary/sources.js'
 import type { PackState, SourcesReply } from '../../shared/dictionary/schema.js'
-import { openPack, packMatches, PackDamaged, type PackHandle } from './pack.js'
+import { readManifest, writeFolderTexts } from './folder.js'
+import { guarded, type GuardOptions } from './guard.js'
+import { openPack, stampedAs, type PackHandle } from './pack.js'
+import { PINNED_PACKS } from './pinned.js'
 import type { PackSet } from './service.js'
-
-export interface InstalledPacks extends PackSet {
-  sources(): SourcesReply
-  /** Resolves when no look at a pack file is under way: what a spec waits for. */
-  idle(): Promise<void>
-  close(): void
-}
 
 export interface InstallLog {
   info(message: string): void
   warn(message: string): void
 }
 
-export interface InstallOptions {
-  /** The least time between two looks at one pack file. */
-  readonly checkEveryMs?: number
-  /** Told at every look: what a spec counts. */
-  readonly onCheck?: () => void
+export interface InstallOptions extends GuardOptions {
+  /** The packs this version of the addon pins; a spec gives its own. */
+  readonly pinned?: PinnedPacks
 }
 
-const CHECK_EVERY_MS = 2000
-
-interface FileMark {
-  readonly size: number
-  readonly mtimeMs: number
-  readonly ino: number
+/** A checked file to put in place for a direction. */
+export interface PackPlacement {
+  readonly stamp: PackStamp
+  /** The file to rename into place, or null when the file in place is already the stamped one. */
+  readonly from: string | null
 }
 
-function markOf(path: string): FileMark | null {
-  try {
-    const stat = statSync(path)
-    return { size: stat.size, mtimeMs: stat.mtimeMs, ino: stat.ino }
-  } catch {
-    return null
-  }
+export interface InstalledPacks extends PackSet {
+  sources(): SourcesReply
+  /** The stamp of the pack that answers for a direction now, or null when none does. */
+  stamp(head: Language, target: Language): PackStamp | null
+  /**
+   * Puts checked files in place, a direction at a time: its open pack is closed, the file renamed, the new
+   * pack opened, with nothing awaited in between. A rename that fails leaves that direction on the pack it
+   * had, and the error is thrown once every direction was tried.
+   */
+  install(placements: readonly PackPlacement[]): Promise<void>
+  /** Closes the packs of these directions, takes them out of the manifest and deletes their files. */
+  remove(directions: readonly (readonly [Language, Language])[]): void
+  /** Resolves when no look at a pack file is under way: what a spec waits for. */
+  idle(): Promise<void>
+  close(): void
 }
 
-/**
- * A pack that closes itself the first time it cannot be trusted: `onDamage` is told why once, and that
- * call and every later one throw `PackDamaged`.
- */
-function guarded(inner: PackHandle, path: string, onDamage: (reason: string) => void, options: InstallOptions, track: (look: Promise<void>) => void): PackHandle {
-  // Once, when the pack is opened: the only look that is waited for.
-  const opened = markOf(path)
-  const every = options.checkEveryMs ?? CHECK_EVERY_MS
-  let broken = false
-  let looking = false
-  let looked = Number.NEGATIVE_INFINITY
-  const damage = (reason: string): void => {
-    if (broken) return
-    broken = true
-    onDamage(reason)
-  }
-  const fail = (reason: string): never => {
-    damage(reason)
-    throw new PackDamaged(reason)
-  }
-  const look = (): void => {
-    const now = Date.now()
-    if (looking || now - looked < every) return
-    looked = now
-    looking = true
-    options.onCheck?.()
-    track(
-      stat(path).then(
-        (found): FileMark | null => ({ size: found.size, mtimeMs: found.mtimeMs, ino: found.ino }),
-        () => null,
-      ).then((mark) => {
-        looking = false
-        if (opened === null || mark === null || mark.size !== opened.size || mark.mtimeMs !== opened.mtimeMs || mark.ino !== opened.ino) damage('the file changed on disk while it was open')
-      }),
-    )
-  }
-  const ask = <T>(run: () => T): T => {
-    if (broken) return fail('closed')
-    look()
-    try {
-      return run()
-    } catch (error) {
-      return fail(`it cannot be read: ${error instanceof Error ? error.message.split('\n')[0] : String(error)}`)
-    }
-  }
-  return {
-    head: inner.head,
-    target: inner.target,
-    sourceDate: inner.sourceDate,
-    inflected: inner.inflected,
-    byFolds: (folds, limit) => ask(() => inner.byFolds(folds, limit)),
-    byForms: (folds, limit) => ask(() => inner.byForms(folds, limit)),
-    byPrefix: (fold, limit, offset) => ask(() => inner.byPrefix(fold, limit, offset)),
-    byKey: (key) => ask(() => inner.byKey(key)),
-    formFolds: (id) => ask(() => inner.formFolds(id)),
-    statementsRun: () => inner.statementsRun(),
-    close: () => inner.close(),
-  }
+interface OpenPack {
+  readonly raw: PackHandle
+  readonly handle: PackHandle
+  readonly stamp: PackStamp
 }
 
-type ManifestRead = { readonly kind: 'none' } | { readonly kind: 'unreadable' } | { readonly kind: 'read'; readonly manifest: PackManifest }
-
-function readManifest(dir: string, log: InstallLog): ManifestRead {
-  let text: string
-  try {
-    text = readFileSync(join(dir, MANIFEST_FILE), 'utf8')
-  } catch {
-    log.info(`no dictionary pack is installed in ${dir}: the dictionary answers from our own words only`)
-    return { kind: 'none' }
-  }
-  try {
-    const parsed = PackManifestSchema.safeParse(JSON.parse(text))
-    if (parsed.success) return { kind: 'read', manifest: parsed.data }
-  } catch {
-    // Falls through to the same warning as a manifest of another shape.
-  }
-  log.warn(`the dictionary manifest in ${dir} cannot be read: no pack is opened`)
-  return { kind: 'unreadable' }
-}
+type ManifestHeader = Omit<PackManifest, 'packs'>
+const headerOf = ({ format, source, sourceDate, licence }: PackManifest | PinnedPacks): ManifestHeader => ({ format, source, sourceDate, licence })
+const nameOf = (stamp: PackStamp): string => `${stamp.head}-${stamp.target}`
+const said = (error: unknown): string => (error instanceof Error ? error.message : String(error))
 
 export async function openInstalledPacks(dir: string, log: InstallLog, options: InstallOptions = {}): Promise<InstalledPacks> {
+  const pinned = options.pinned ?? PINNED_PACKS
   const looks = new Set<Promise<void>>()
   const track = (look: Promise<void>): void => {
     looks.add(look)
     void look.finally(() => looks.delete(look))
   }
-  const read = readManifest(dir, log)
-  const manifest = read.kind === 'read' ? read.manifest : null
-  const open = new Map<string, PackHandle>()
+  const read = readManifest(dir)
+  if (read.kind === 'unreadable') log.warn(`the dictionary manifest in ${dir} cannot be read: no pack is opened unless it is one this version of the addon pins`)
+  let header: ManifestHeader = read.kind === 'read' ? headerOf(read.manifest) : headerOf(pinned)
+  /** What the folder's manifest says, a stamp per direction: rewritten whenever a pack is put in place or removed. */
+  const stamped = new Map<string, PackStamp>((read.kind === 'read' ? read.manifest.packs : []).map((stamp) => [nameOf(stamp), stamp]))
+  const open = new Map<string, OpenPack>()
   /** The directions whose pack is installed and not answering. */
   const damaged = new Set<string>()
-  let listed: SourcesReply['packs'] = []
-  for (const stamp of manifest?.packs ?? []) {
-    const path = join(dir, stamp.file)
-    const name = `${stamp.head}-${stamp.target}`
-    if (!(await packMatches(path, stamp))) {
-      damaged.add(name)
-      log.warn(`dictionary pack ${stamp.file} is missing or is not the file its manifest stamps: not opened`)
-      continue
+  /** The manifest cannot be read, so what was installed is not known: every direction that is not open is damaged. */
+  let unreadable = read.kind === 'unreadable'
+  let closed = false
+
+  const shut = (name: string): void => {
+    const held = open.get(name)
+    if (held === undefined) return
+    open.delete(name)
+    try {
+      held.raw.close()
+    } catch {
+      // Already closed: nothing is left to release.
     }
+  }
+
+  /** Opens the file in place as the pack this stamp names; a file that does not open leaves the direction damaged. */
+  const openOne = (stamp: PackStamp): boolean => {
+    const name = nameOf(stamp)
+    const path = join(dir, stamp.file)
     try {
       const pack = openPack(path)
       if (pack.head !== stamp.head || pack.target !== stamp.target) {
         pack.close()
         damaged.add(name)
-        log.warn(`dictionary pack ${stamp.file} is ${pack.head}-${pack.target}, not what its manifest says: not opened`)
-        continue
+        log.warn(`dictionary pack ${stamp.file} is ${pack.head}-${pack.target}, not what its name says: not opened`)
+        return false
       }
       const onDamage = (reason: string): void => {
-        open.delete(name)
+        // A look that returns after the pack was replaced or removed says nothing about the one in place.
+        if (open.get(name)?.raw !== pack) return
+        shut(name)
         damaged.add(name)
-        listed = listed.filter((entry) => !(entry.head === pack.head && entry.target === pack.target))
-        try {
-          pack.close()
-        } catch {
-          // Already closed: nothing is left to release.
-        }
         log.warn(`dictionary pack ${stamp.file} is closed (${reason}): ${name} answers from our own words until the addon is restarted. Replace the packs as the README says (never overwrite an open pack), then restart the addon`)
       }
-      open.set(name, guarded(pack, path, onDamage, options, track))
-      listed.push({ source: manifest?.source ?? '', head: pack.head, target: pack.target, sourceDate: pack.sourceDate, entries: stamp.entries })
+      open.set(name, { raw: pack, handle: guarded(pack, path, onDamage, options, track), stamp })
+      damaged.delete(name)
       log.info(`dictionary pack ${stamp.file} opened (${stamp.entries} entries, source files of ${pack.sourceDate})`)
+      return true
     } catch (error) {
       damaged.add(name)
-      log.warn(`dictionary pack ${stamp.file} cannot be opened: ${error instanceof Error ? error.message : String(error)}`)
+      log.warn(`dictionary pack ${stamp.file} cannot be opened: ${said(error)}`)
+      return false
     }
   }
+
+  /** Writes the manifest and the licence text of what the folder holds now. */
+  const writeTexts = (): void => {
+    for (const held of open.values()) stamped.set(nameOf(held.stamp), held.stamp)
+    writeFolderTexts(dir, { ...header, packs: [...stamped.values()] })
+    unreadable = false
+  }
+
+  // At start: each direction the manifest or the pinned list names, when its file is one of the two.
+  let unstamped = false
+  const pins = new Map(pinned.packs.map((stamp) => [nameOf(stamp), stamp]))
+  for (const name of new Set([...stamped.keys(), ...pins.keys()])) {
+    const local = stamped.get(name)
+    const pin = pins.get(name)
+    const candidates = [local, pin].flatMap((stamp) => (stamp === undefined ? [] : [stamp]))
+    const file = candidates[0]?.file
+    if (file === undefined) continue
+    const found = await stampedAs(join(dir, file), candidates)
+    if (found === null) {
+      if (local === undefined) continue
+      damaged.add(name)
+      log.warn(`dictionary pack ${file} is missing or is not the file its manifest stamps: not opened`)
+      continue
+    }
+    if (openOne(found) && found !== local) unstamped = true
+  }
+  if (read.kind === 'none' && open.size === 0) log.info(`no dictionary pack is installed in ${dir}: the dictionary answers from our own words only`)
+  if (unstamped) {
+    // An installation was interrupted after a rename: the pinned file is in place and the manifest is behind.
+    header = headerOf(pinned)
+    try {
+      writeTexts()
+      log.info(`the dictionary manifest in ${dir} is written again from the packs that were opened`)
+    } catch (error) {
+      log.warn(`the dictionary manifest in ${dir} cannot be written (${said(error)}): the packs are checked against the pinned list again at the next start`)
+    }
+  }
+
   const stateOf = (head: Language, target: Language): PackState => {
     const name = `${head}-${target}`
     if (open.has(name)) return 'ready'
-    return read.kind === 'unreadable' || damaged.has(name) ? 'damaged' : 'absent'
+    return unreadable || damaged.has(name) ? 'damaged' : 'absent'
+  }
+  const idle = async (): Promise<void> => {
+    while (looks.size > 0) await Promise.all(looks)
   }
   return {
-    get: (head: Language, target: Language) => open.get(`${head}-${target}`) ?? null,
+    get: (head, target) => open.get(`${head}-${target}`)?.handle ?? null,
     state: stateOf,
-    sources: () => ({ sources: [...DICTIONARY_SOURCES], packs: [...listed] }),
-    idle: async () => {
-      while (looks.size > 0) await Promise.all(looks)
+    stamp: (head, target) => open.get(`${head}-${target}`)?.stamp ?? null,
+    sources: () => ({ sources: [...DICTIONARY_SOURCES], packs: [...open.values()].map((held) => ({ source: header.source, head: held.raw.head, target: held.raw.target, sourceDate: held.raw.sourceDate, entries: held.stamp.entries })) }),
+    install: async (placements) => {
+      if (closed) throw new Error('the dictionary is closed')
+      await idle()
+      if (closed) throw new Error('the dictionary is closed')
+      // From here to the end nothing is awaited: a direction is never seen between its two packs.
+      const failures: unknown[] = []
+      for (const { stamp, from } of placements) {
+        const name = nameOf(stamp)
+        const before = open.get(name)
+        if (from === null && before?.stamp.sha256 === stamp.sha256) continue
+        shut(name)
+        if (from !== null) {
+          try {
+            renameSync(from, join(dir, stamp.file))
+          } catch (error) {
+            failures.push(error)
+            if (before !== undefined) openOne(before.stamp)
+            continue
+          }
+        }
+        openOne(stamp)
+      }
+      header = headerOf(pinned)
+      writeTexts()
+      if (failures.length > 0) throw failures[0]
     },
-    close: () => {
-      for (const pack of open.values()) pack.close()
-      open.clear()
+    remove: (directions) => {
+      const files: string[] = []
+      for (const [head, target] of directions) {
+        const name = `${head}-${target}`
+        const file = open.get(name)?.stamp.file ?? stamped.get(name)?.file
+        shut(name)
+        damaged.delete(name)
+        stamped.delete(name)
+        if (file !== undefined) files.push(file)
+      }
+      // The manifest first: a process killed before the files go never finds a stamp with no file. A pinned file it finds is opened again at the next start, and the removal is asked again.
+      writeTexts()
+      for (const file of files) rmSync(join(dir, file), { force: true })
     },
-  }
-}
-
-export interface PackHolder extends InstalledPacks {
-  /**
-   * Replaces files of the folder under the open packs: the packs are closed once no look at them is under
-   * way, `swap` runs (renames only, nothing is awaited), and the folder is opened again. One at a time. In
-   * between the dictionary answers from our own words (`absent`): no question reads a file being replaced.
-   */
-  reload(swap: () => void): Promise<void>
-}
-
-/** The installed packs, held so that a download can put new files in place without a restart. */
-export async function holdInstalledPacks(dir: string, log: InstallLog, options: InstallOptions = {}): Promise<PackHolder> {
-  let current: InstalledPacks | null = await openInstalledPacks(dir, log, options)
-  let closed = false
-  let queue: Promise<void> = Promise.resolve()
-  return {
-    get: (head, target) => current?.get(head, target) ?? null,
-    state: (head, target) => current?.state(head, target) ?? 'absent',
-    sources: () => current?.sources() ?? { sources: [...DICTIONARY_SOURCES], packs: [] },
-    idle: async () => {
-      await queue
-      await current?.idle()
-    },
+    idle,
     close: () => {
       closed = true
-      current?.close()
-      current = null
-    },
-    reload: (swap) => {
-      const run = queue.then(async () => {
-        if (closed) throw new Error('the dictionary is closed')
-        await current?.idle()
-        // From here to the reopening nothing is awaited before the files are in place.
-        current?.close()
-        current = null
-        try {
-          swap()
-        } finally {
-          const opened = await openInstalledPacks(dir, log, options)
-          if (closed) opened.close()
-          else current = opened
-        }
-      })
-      queue = run.catch(() => undefined)
-      return run
+      for (const name of [...open.keys()]) shut(name)
     },
   }
 }

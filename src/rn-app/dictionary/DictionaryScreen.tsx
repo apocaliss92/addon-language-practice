@@ -23,8 +23,9 @@ import type { TodayData } from '../today/use-today.js'
 import { useAppLanguage, useAppT } from '../use-t.js'
 import { PackCard } from './PackCard.js'
 import { SourcesScreen } from './SourcesScreen.js'
-import { useDictionarySearch, useFalseFriends, useOnline, usePackDownload, usePhoneWords, type DictionaryPair } from './use-dictionary.js'
+import { useDictionarySearch, useFalseFriends, useOnline, usePhoneWords, type DictionaryPair } from './use-dictionary.js'
 import { WordPage } from './WordPage.js'
+import { usePackDownload } from './use-pack-download.js'
 import { CreditLine } from './WordParts.js'
 
 const PAGE = 40
@@ -98,7 +99,7 @@ export function DictionaryScreen({ today, course }: DictionaryScreenProps): Reac
   const typing = lang === course.known ? course.known : course.learned
   const download = usePackDownload(course.pair, online)
   const packCard = packCardOf(download.status, useAppLanguage())
-  const search = useDictionarySearch(filter === 'all' && query !== null ? { pair: course.pair, lang: typing, q: query } : null, online, download.installs)
+  const search = useDictionarySearch(filter === 'all' && query !== null ? { pair: course.pair, lang: typing, q: query } : null, online, download.changes)
   const words = usePhoneWords(course.learned)
   const decks = useIdiomDecks(today.pair)
   const friends = useFalseFriends()
@@ -124,7 +125,7 @@ export function DictionaryScreen({ today, course }: DictionaryScreenProps): Reac
 
   if (opened?.kind === 'word') return <WordPage id={opened.id} onBack={() => setOpened(null)} onIdiom={openIdiom} {...(opened.kept === null ? {} : { kept: { word: opened.kept, onGone: lookUp } })} />
   if (opened?.kind === 'idiom') return <IdiomDetail idiom={opened.idiom} today={today} onBack={() => setOpened(null)} />
-  if (opened?.kind === 'sources') return <SourcesScreen onBack={() => setOpened(null)} />
+  if (opened?.kind === 'sources') return <SourcesScreen onBack={() => setOpened(null)} download={download} />
 
   const language = t(`lang.${typing}`)
   const idiomList = (q: string, of: Level | null): React.JSX.Element[] =>

@@ -13,12 +13,18 @@
  * The same source files give the same bytes, so a rebuild can be checked against a published checksum.
  * Install on a hub as the README says ("Installing or replacing the packs"): never by copying over packs the
  * addon has open.
+ *
+ * `--pin <release tag>` writes the list the hub downloads by (`src/hub/dictionary/data/pinned-packs.json`)
+ * from the folder named by `--out`, after checking every file of it against its manifest. With `--source`
+ * the packs are built first; without it the folder is pinned as it is. Publish the files of the folder
+ * under that tag, and never replace the files of a published tag: a rebuilt pack is a new tag.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 import { writePack } from '../src/dictionary-build/pack.js'
+import { pinOf, PinRefused, pinText } from '../src/dictionary-build/pin.js'
 import { ReviewedFileSchema, reviewedFor } from '../src/dictionary-build/reviewed.js'
 import { DROP_RULES, readWikdict } from '../src/dictionary-build/wikdict.js'
 import { splitPair } from '../src/shared/content/common.js'
@@ -37,12 +43,32 @@ function fail(message: string): never {
   process.exit(1)
 }
 
-const source = argOf('source') ?? fail('--source <folder of the WikDict files> is required')
+const here = dirname(fileURLToPath(import.meta.url))
+const PINNED_PATH = join(here, '..', 'src', 'hub', 'dictionary', 'data', 'pinned-packs.json')
+
+/** Writes the pinned list of the addon from a built folder. */
+function pin(folder: string, release: string): void {
+  try {
+    const pinned = pinOf(folder, release)
+    writeFileSync(PINNED_PATH, pinText(pinned))
+    console.log(`pinned ${pinned.packs.length} packs of ${release} in ${PINNED_PATH}: publish the files of ${folder} under that tag`)
+  } catch (error) {
+    fail(error instanceof PinRefused ? error.message : String(error))
+  }
+}
+
 const out = argOf('out') ?? fail('--out <folder> is required')
+const release = argOf('pin')
+if (process.argv.includes('--pin') && release === null) fail('--pin <release tag> needs the tag the files are published under')
+if (release !== null && argOf('source') === null) {
+  pin(out, release)
+  process.exit(0)
+}
+const source = argOf('source') ?? fail('--source <folder of the WikDict files> is required')
 const date = argOf('date') ?? fail('--date <YYYY-MM-DD> (the date of the source files) is required')
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail('--date is YYYY-MM-DD')
 const names = (argOf('packs') ?? DEFAULT_PACKS).split(',')
-const reviewedPath = argOf('reviewed') ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'dictionary-build', 'data', 'reviewed.json')
+const reviewedPath = argOf('reviewed') ?? join(here, '..', 'src', 'dictionary-build', 'data', 'reviewed.json')
 const reviewedFile = ReviewedFileSchema.safeParse(JSON.parse(readFileSync(reviewedPath, 'utf8')))
 if (!reviewedFile.success) fail(`${reviewedPath} is not a reviewed list: ${reviewedFile.error.issues[0]?.message ?? 'unreadable'}`)
 
@@ -78,3 +104,4 @@ const manifest: PackManifest = { format: PACK_FORMAT, source: WIKDICT_SOURCE.id,
 writeFileSync(join(out, MANIFEST_FILE), `${JSON.stringify(manifest, null, 2)}\n`)
 writeFileSync(join(out, LICENCE_FILE), packLicenceText(names.join(', '), date))
 console.log(`wrote ${stamps.length} packs, ${MANIFEST_FILE} and ${LICENCE_FILE} to ${out}`)
+if (release !== null) pin(out, release)

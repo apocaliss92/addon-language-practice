@@ -35,7 +35,7 @@ async function start(overrides: Partial<RouteDeps> = {}): Promise<{ url: string;
       },
     },
     extra: { run: async () => ({ ok: false, reason: 'no-model' }) },
-    dictionary: { search: () => ({ hits: [], nextOffset: null, full: false, pack: 'absent', inflected: false }), word: () => ({ found: false, full: false, pack: 'absent' }), falseFriends: () => [], sources: () => ({ sources: [], packs: [] }), pack: { status: (pair) => ({ pair, installed: false, job: { kind: 'idle' } }), ask: (pair) => ({ pair, installed: false, job: { kind: 'idle' } }) } },
+    dictionary: { search: () => ({ hits: [], nextOffset: null, full: false, pack: 'absent', inflected: false }), word: () => ({ found: false, full: false, pack: 'absent' }), falseFriends: () => [], sources: () => ({ sources: [], packs: [] }), pack: { status: (pair) => ({ pair, installed: false, update: false, job: { kind: 'idle' } }), ask: (pair) => ({ pair, installed: false, update: false, job: { kind: 'idle' } }) } },
     ...overrides,
   }
   const handler = languageRoutes(deps)

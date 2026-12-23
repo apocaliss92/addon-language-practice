@@ -12,7 +12,8 @@ import type { SaveNotice } from '../model/save-notice.js'
 import { SaveNoticeLine } from '../path/SaveNoticeLine.js'
 import { useCardFriends } from '../dictionary/use-dictionary.js'
 import { cardMeaningOf, friendOnCard } from '../model/dictionary/view.js'
-import { FalseFriendNotice } from '../dictionary/WordParts.js'
+import { CreditLine, FalseFriendNotice } from '../dictionary/WordParts.js'
+import { isDictionaryId } from '../../shared/dictionary/ids.js'
 import { GenderBox } from '../review/GenderBox.js'
 import { GROUP_ICONS } from './PlanList.js'
 import { useTheme } from '../theme.js'
@@ -27,6 +28,9 @@ const RATINGS = [
   ['easy', RATING.easy],
 ] as const
 
+/** The source of every word that reaches the review from the dictionary. */
+const DICTIONARY_WORD_SOURCE = 'wikdict'
+
 /** One card: the meaning first, the answer on the back, then the four ratings, each with the real time until the card comes back. */
 export interface CardStepProps {
   readonly card: CardView
@@ -37,11 +41,13 @@ export interface CardStepProps {
   /** Set while the last rating is not safely stored yet. */
   readonly saving: SaveNotice | null
   readonly onRate: (rating: Rating) => void
+  /** Opens the Sources page: asked from the credit under a card whose meaning is the dictionary's. */
+  readonly onSources: () => void
   /** Free training: a way out that is not Back, under the main button. */
   readonly onStop?: () => void
 }
 
-export function CardStep({ card, group, intervals, saving, onRate, onStop }: CardStepProps): React.JSX.Element {
+export function CardStep({ card, group, intervals, saving, onRate, onSources, onStop }: CardStepProps): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography, radius } = useTheme()
   const [shown, setShown] = useState(false)
@@ -102,6 +108,8 @@ export function CardStep({ card, group, intervals, saving, onRate, onStop }: Car
             </View>
           )}
         </View>
+        {/* The meaning of a word added from the dictionary is the source's text: its credit is due where it is read. A lesson's card is ours. */}
+        {shown && isDictionaryId(item.id) ? <CreditLine source={DICTIONARY_WORD_SOURCE} onSources={onSources} /> : null}
       </KitScreenScroll>
       <View style={{ padding: spacing.xl, gap: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.backgroundElevated }}>
         <SaveNoticeLine notice={saving} />

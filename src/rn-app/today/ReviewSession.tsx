@@ -17,6 +17,7 @@ import { usePractice } from '../practice.js'
 import { usePushedScreen } from '../pushed-screen.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
+import { SourcesOver } from '../dictionary/SourcesOver.js'
 import { CardStep } from './CardStep.js'
 import { ExerciseStep } from './ExerciseStep.js'
 import { useTurnQueue } from './use-turn-queue.js'
@@ -110,16 +111,20 @@ export function ReviewSession({ today, onExit }: { readonly today: TodayData; re
   const done = Math.min(plan.done + passed, plan.total)
   const n = Math.min(done + 1, plan.total)
   return (
-    <View style={{ flex: 1 }}>
-      <ScreenToolbar title={t('session.title')} subtitle={t('session.progress', { n, total: plan.total, what: whatOf(head, today, t) })} onBack={finish} />
-      <View style={{ paddingHorizontal: spacing.xl, paddingTop: spacing.lg }}>
-        <Bar fraction={plan.total === 0 ? 0 : done / plan.total} />
-      </View>
-      {card !== undefined ? (
-        <CardStep key={`${head.id}:${head.again}`} card={card} group={head.group} intervals={intervalsOf(today.progress, head.id, new Date())} saving={saveNotice(practice)} onRate={rate} />
-      ) : found !== undefined && !queue.held ? (
-        <ExerciseStep key={`${head.id}:${head.again}`} exercise={found.exercise} language={language} seed={`${day}:${head.id}`} saving={saveNotice(practice)} onOutcome={outcome} onNext={() => queue.next(null)} onSkipGroup={queue.skipGroup} />
-      ) : null}
-    </View>
+    <SourcesOver>
+      {(onSources) => (
+        <View style={{ flex: 1 }}>
+          <ScreenToolbar title={t('session.title')} subtitle={t('session.progress', { n, total: plan.total, what: whatOf(head, today, t) })} onBack={finish} />
+          <View style={{ paddingHorizontal: spacing.xl, paddingTop: spacing.lg }}>
+            <Bar fraction={plan.total === 0 ? 0 : done / plan.total} />
+          </View>
+          {card !== undefined ? (
+            <CardStep key={`${head.id}:${head.again}`} card={card} group={head.group} intervals={intervalsOf(today.progress, head.id, new Date())} saving={saveNotice(practice)} onRate={rate} onSources={onSources} />
+          ) : found !== undefined && !queue.held ? (
+            <ExerciseStep key={`${head.id}:${head.again}`} exercise={found.exercise} language={language} seed={`${day}:${head.id}`} saving={saveNotice(practice)} onOutcome={outcome} onNext={() => queue.next(null)} onSkipGroup={queue.skipGroup} />
+          ) : null}
+        </View>
+      )}
+    </SourcesOver>
   )
 }

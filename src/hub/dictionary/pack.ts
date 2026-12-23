@@ -158,18 +158,30 @@ export function openPack(path: string): PackHandle {
   }
 }
 
-/** Whether the file is the one the manifest stamps: its size, then its checksum, read as a stream. */
-export async function packMatches(path: string, stamp: PackStamp): Promise<boolean> {
+/**
+ * Which of these stamps the file is, or null: its size, then its checksum, read once as a stream. A file
+ * whose size is none of theirs is not read.
+ */
+export async function stampedAs(path: string, stamps: readonly PackStamp[]): Promise<PackStamp | null> {
+  let size: number
   try {
-    if (statSync(path).size !== stamp.bytes) return false
+    size = statSync(path).size
   } catch {
-    return false
+    return null
   }
+  const sized = stamps.filter((stamp) => stamp.bytes === size)
+  if (sized.length === 0) return null
   const hash = createHash('sha256')
   try {
     for await (const chunk of createReadStream(path)) hash.update(chunk)
   } catch {
-    return false
+    return null
   }
-  return hash.digest('hex') === stamp.sha256
+  const digest = hash.digest('hex')
+  return sized.find((stamp) => stamp.sha256 === digest) ?? null
+}
+
+/** Whether the file is the one the stamp names. */
+export async function packMatches(path: string, stamp: PackStamp): Promise<boolean> {
+  return (await stampedAs(path, [stamp])) !== null
 }

@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { addToReview } from '../../model/dictionary/word-state.js'
-import { fireAction, render } from '../../test-kit/render.js'
+import { fire, fireAction, render } from '../../test-kit/render.js'
 import { NOW, page, resetWorld, type World } from '../../test-kit/world.js'
 import { WordPage } from '../WordPage.js'
 import { WordSheet } from '../WordSheet.js'
@@ -22,7 +22,7 @@ function inReview(): World {
   return world
 }
 
-const sheet = (): ReturnType<typeof render> => render(createElement(WordSheet, { id: word.id, onClose: () => undefined, onOpen: () => undefined }))
+const sheet = (onSources: () => void = () => undefined): ReturnType<typeof render> => render(createElement(WordSheet, { id: word.id, onClose: () => undefined, onOpen: () => undefined, onSources }))
 
 describe('the sheet of a word', () => {
   beforeEach(() => {
@@ -56,5 +56,24 @@ describe('the sheet of a word', () => {
     await screen.settle()
     expect(world.dictionary.word).toHaveBeenCalledTimes(2)
     expect(screen.find('sheet-meanings')).not.toBeNull()
+  })
+
+  it('credits the source of a word the dictionary gave and leads to the sources; a word that is ours has neither', async () => {
+    const world = resetWorld()
+    world.dictionary.word.mockResolvedValue({ found: true, word, full: true, pack: 'ready' })
+    const onSources = vi.fn()
+    const screen = sheet(onSources)
+    await screen.settle()
+    expect(screen.get('dictionary-credit').children.join('')).toContain('WikDict')
+    fire(screen.get('dictionary-sources'), 'onPress')
+    expect(onSources).toHaveBeenCalledTimes(1)
+    screen.unmount()
+
+    resetWorld().dictionary.word.mockResolvedValue({ found: true, word: page({ source: 'own', credit: null }), full: true, pack: 'ready' })
+    const ours = sheet()
+    await ours.settle()
+    expect(ours.find('sheet-meanings')).not.toBeNull()
+    expect(ours.find('dictionary-credit')).toBeNull()
+    expect(ours.find('dictionary-sources')).toBeNull()
   })
 })

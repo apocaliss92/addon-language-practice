@@ -12,6 +12,7 @@ import { usePractice } from '../practice.js'
 import { usePushedScreen } from '../pushed-screen.js'
 import { plural } from '../plural.js'
 import { useAppT } from '../use-t.js'
+import { SourcesOver } from '../dictionary/SourcesOver.js'
 import { CardStep } from '../today/CardStep.js'
 import { ExerciseStep } from '../today/ExerciseStep.js'
 import { useTurnQueue } from '../today/use-turn-queue.js'
@@ -79,13 +80,17 @@ export function FreeSession({ today, title, turns, onExit }: FreeSessionProps): 
   const card = head.kind === 'card' ? today.cards.get(head.id) : undefined
   const found = poolEntry(head)
   return (
-    <View style={{ flex: 1 }}>
-      <ScreenToolbar title={title} subtitle={plural(t, 'train.progress', count)} onBack={onExit} />
-      {card !== undefined ? (
-        <CardStep key={`${head.id}:${head.again}`} card={card} group="free" intervals={ratingIntervals(today.progress, head.id, new Date(), zone, day)} saving={saveNotice(practice)} onRate={rate} onStop={onExit} />
-      ) : found !== undefined && !queue.held ? (
-        <ExerciseStep key={`${head.id}:${head.again}`} exercise={found.exercise} language={language} seed={`${day}:${head.id}`} saving={saveNotice(practice)} onOutcome={outcome} onNext={() => queue.next(null)} onSkipGroup={queue.skipGroup} />
-      ) : null}
-    </View>
+    <SourcesOver>
+      {(onSources) => (
+        <View style={{ flex: 1 }}>
+          <ScreenToolbar title={title} subtitle={plural(t, 'train.progress', count)} onBack={onExit} />
+          {card !== undefined ? (
+            <CardStep key={`${head.id}:${head.again}`} card={card} group="free" intervals={ratingIntervals(today.progress, head.id, new Date(), zone, day)} saving={saveNotice(practice)} onRate={rate} onSources={onSources} onStop={onExit} />
+          ) : found !== undefined && !queue.held ? (
+            <ExerciseStep key={`${head.id}:${head.again}`} exercise={found.exercise} language={language} seed={`${day}:${head.id}`} saving={saveNotice(practice)} onOutcome={outcome} onNext={() => queue.next(null)} onSkipGroup={queue.skipGroup} />
+          ) : null}
+        </View>
+      )}
+    </SourcesOver>
   )
 }

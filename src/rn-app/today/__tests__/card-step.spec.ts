@@ -10,7 +10,7 @@ vi.mock('../../practice.js', async () => ({ usePractice: (await import('../../te
 vi.mock('../../voice/ListenButton.js', () => ({ ListenButton: 'ListenButton', ListenLine: ({ children }: { readonly children: unknown }) => children }))
 
 const card = (id: string, term: string, meaning: string): CardView => ({ item: { id, kind: 'phrase', term, meaning, level: 'A1', examples: [] }, language: 'de' })
-const draw = (view: CardView): ReturnType<typeof render> => render(createElement(CardStep, { card: view, group: 'free', intervals: null, saving: null, onRate: () => undefined }))
+const draw = (view: CardView, onSources: () => void = () => undefined): ReturnType<typeof render> => render(createElement(CardStep, { card: view, group: 'free', intervals: null, saving: null, onRate: () => undefined, onSources }))
 
 describe('a review card', () => {
   beforeEach(() => {
@@ -45,5 +45,24 @@ describe('a review card', () => {
     expect(kept.get('card-meaning').children).toEqual(['brodo (antiquato)'])
     const lesson = draw(card('sie', 'Sie', 'Lei (dated)'))
     expect(lesson.get('card-meaning').children).toEqual(['Lei (dated)'])
+  })
+
+  it('credits the source under the back of a dictionary word and leads to the sources; the front and a lesson card have no credit', async () => {
+    resetWorld()
+    const onSources = vi.fn()
+    const kept = draw(card('wd.de.bouillon.k3x9ab2', 'Bouillon', 'brodo'), onSources)
+    await kept.settle()
+    expect(kept.find('dictionary-credit')).toBeNull()
+    fire(kept.get('card-show'), 'onPress')
+    kept.flush()
+    expect(kept.get('dictionary-credit').children.join('')).toContain('WikDict')
+    fire(kept.get('dictionary-sources'), 'onPress')
+    expect(onSources).toHaveBeenCalledTimes(1)
+
+    const lesson = draw(card('hund', 'Hund', 'cane'))
+    fire(lesson.get('card-show'), 'onPress')
+    lesson.flush()
+    expect(lesson.find('dictionary-credit')).toBeNull()
+    expect(lesson.find('dictionary-sources')).toBeNull()
   })
 })

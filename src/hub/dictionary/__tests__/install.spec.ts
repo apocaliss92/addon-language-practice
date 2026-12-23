@@ -65,9 +65,10 @@ describe('the packs installed on the hub', () => {
     expect(packs.get('de', 'it')).toBeNull()
   })
 
-  it('leaves closed a pack stamped under another direction than the one it holds: a search never reads the wrong language', async () => {
+  it('leaves closed a file that holds another direction than its name says: a search never reads the wrong language', async () => {
     const { dir, manifest } = installed()
-    const swapped: PackManifest = { ...manifest, packs: manifest.packs.map((stamp) => ({ ...stamp, head: 'it', target: 'de' })) }
+    copyFileSync(join(dir, 'de-it.sqlite'), join(dir, 'it-de.sqlite'))
+    const swapped: PackManifest = { ...manifest, packs: manifest.packs.map((stamp) => ({ ...stamp, file: 'it-de.sqlite', head: 'it', target: 'de' })) }
     writeFileSync(join(dir, MANIFEST_FILE), JSON.stringify(swapped))
     const { lines, log } = logs()
     const packs = await openInstalledPacks(dir, log)
@@ -75,7 +76,18 @@ describe('the packs installed on the hub', () => {
     expect(packs.get('de', 'it')).toBeNull()
     expect(packs.state('it', 'de')).toBe('damaged')
     expect(packs.sources().packs).toEqual([])
-    expect(lines).toEqual(['warn dictionary pack de-it.sqlite is de-it, not what its manifest says: not opened'])
+    expect(lines).toEqual(['warn dictionary pack it-de.sqlite is de-it, not what its name says: not opened'])
+  })
+
+  it('refuses whole a manifest that points a direction at the file of another', async () => {
+    const { dir, manifest } = installed()
+    writeFileSync(join(dir, MANIFEST_FILE), JSON.stringify({ ...manifest, packs: manifest.packs.map((stamp) => ({ ...stamp, head: 'it', target: 'de' })) }))
+    const { lines, log } = logs()
+    const packs = await openInstalledPacks(dir, log)
+    expect(packs.get('it', 'de')).toBeNull()
+    expect(packs.get('de', 'it')).toBeNull()
+    expect(packs.state('it', 'de')).toBe('damaged')
+    expect(lines).toEqual([expect.stringMatching(/^warn the dictionary manifest in .* cannot be read/)])
   })
 
   it('opens a pack to read only: a path with no file is refused and no file is made there', () => {

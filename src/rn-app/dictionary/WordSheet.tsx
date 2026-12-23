@@ -7,9 +7,9 @@ import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
 import { useDictionaryPair, useFalseFriends, useOnline, usePhoneWords, useWordPage, type DictionaryPair } from './use-dictionary.js'
 import { friendOfPage } from './WordPage.js'
-import { FalseFriendNotice, Meanings, MissingWord, ReviewControl, WordFacts, WordHead } from './WordParts.js'
+import { CreditLine, FalseFriendNotice, Meanings, MissingWord, ReviewControl, WordFacts, WordHead } from './WordParts.js'
 
-function SheetBody({ id, course, onOpen }: { readonly id: string; readonly course: DictionaryPair; readonly onOpen: () => void }): React.JSX.Element {
+function SheetBody({ id, course, onOpen, onSources }: { readonly id: string; readonly course: DictionaryPair; readonly onOpen: () => void; readonly onSources: () => void }): React.JSX.Element {
   const t = useAppT()
   const { spacing } = useTheme()
   const online = useOnline()
@@ -38,6 +38,8 @@ function SheetBody({ id, course, onOpen }: { readonly id: string; readonly cours
       <Meanings senses={page.senses.slice(0, 2)} of={page.lang} language={page.lang === course.learned ? course.known : course.learned} testID="sheet-meanings" />
       <ReviewControl page={page} canRemove={false} />
       <Button label={t('sheet.open')} kind="secondary" onPress={onOpen} testID="sheet-open" />
+      {/* The credit of the source is due where its text is read: a word that is all ours has none, and no row for it. */}
+      {page.credit === null ? null : <CreditLine source={page.credit} onSources={onSources} />}
     </View>
   )
 }
@@ -48,6 +50,8 @@ export interface WordSheetProps {
   readonly onClose: () => void
   /** Leaves the sheet for the full page of the word. */
   readonly onOpen: (id: string) => void
+  /** Leaves the sheet for the Sources page, from the credit of a word the dictionary gave. */
+  readonly onSources: () => void
 }
 
 /**
@@ -55,7 +59,7 @@ export interface WordSheetProps {
  * review. It opens from single words only (a row of a word list), never from a word inside a sentence, and
  * it cannot take a word out of review: that is the full page's.
  */
-export function WordSheet({ id, onClose, onOpen }: WordSheetProps): React.JSX.Element {
+export function WordSheet({ id, onClose, onOpen, onSources }: WordSheetProps): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, radius } = useTheme()
   const course = useDictionaryPair()
@@ -63,7 +67,7 @@ export function WordSheet({ id, onClose, onOpen }: WordSheetProps): React.JSX.El
     <SheetModal visible={id !== null} onClose={onClose} scrimColor={colors.scrim} backdropLabel={t('sheet.close')} testID="word-sheet" sheetStyle={{ backgroundColor: colors.backgroundElevated, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, maxHeight: '92%' }}>
       <View style={{ flexShrink: 1, padding: spacing.xl, gap: spacing.md }}>
         <SheetHeader title={t('word.title')} onClose={onClose} closeLabel={t('sheet.close')} />
-        <ScrollView style={{ flexGrow: 0 }}>{id === null || course === null ? null : <SheetBody id={id} course={course} onOpen={() => onOpen(id)} />}</ScrollView>
+        <ScrollView style={{ flexGrow: 0 }}>{id === null || course === null ? null : <SheetBody id={id} course={course} onOpen={() => onOpen(id)} onSources={onSources} />}</ScrollView>
       </View>
     </SheetModal>
   )

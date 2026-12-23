@@ -22,8 +22,8 @@ import { REMINDER_TICK_MS, runReminderTick } from './hub/reminders.js'
 import { loadHubIdMaps } from './hub/content-maps.js'
 import { falseFriendsOf } from './hub/dictionary/false-friends.js'
 import { createPackDownloads, type PackDownloads } from './hub/dictionary/download.js'
-import { holdInstalledPacks, type PackHolder } from './hub/dictionary/install.js'
-import { PACK_RELEASE_URL } from './shared/dictionary/manifest.js'
+import { openInstalledPacks, type InstalledPacks } from './hub/dictionary/install.js'
+import { PACK_RELEASE_URL, PINNED_PACKS } from './hub/dictionary/pinned.js'
 import { createDictionary } from './hub/dictionary/service.js'
 import { languageRoutes, type ContentSource, type ExtraLessonResult } from './hub/routes.js'
 import { readPluginVersion } from './plugin-version.js'
@@ -65,7 +65,7 @@ export const LANGUAGE_PRACTICE_EVENTS = defineAddonEvents({
 export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
   protected override readonly eventKinds = LANGUAGE_PRACTICE_EVENTS
   private timer: ReturnType<typeof setInterval> | null = null
-  private packs: PackHolder | null = null
+  private packs: InstalledPacks | null = null
   private downloads: PackDownloads | null = null
 
   constructor() {
@@ -99,10 +99,10 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
     await store.init()
 
     const packLog = { info: (message: string) => ctx.logger.info(message), warn: (message: string) => ctx.logger.warn(message) }
-    const packs = await holdInstalledPacks(join(ctx.dataDir, DICTIONARY_DIR), packLog)
+    const packs = await openInstalledPacks(join(ctx.dataDir, DICTIONARY_DIR), packLog)
     this.packs = packs
     // Nothing is downloaded here: a download starts when a person asks for it from the dictionary screen.
-    const downloads = createPackDownloads({ dir: join(ctx.dataDir, DICTIONARY_DIR), baseUrl: PACK_RELEASE_URL, log: packLog, ready: (head, target) => packs.state(head, target) === 'ready', install: packs.reload })
+    const downloads = createPackDownloads({ dir: join(ctx.dataDir, DICTIONARY_DIR), baseUrl: PACK_RELEASE_URL, pinned: PINNED_PACKS, log: packLog, packs })
     this.downloads = downloads
     const dictionary = createDictionary({ content: contentSource, packs, falseFriends: falseFriendsOf, log: (message) => ctx.logger.warn(message) })
 

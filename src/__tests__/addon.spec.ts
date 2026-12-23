@@ -134,8 +134,8 @@ describe('the phone', () => {
 describe('the dictionary', () => {
   const source = readFileSync(new URL('../language-practice.addon.ts', import.meta.url), 'utf8')
   it('opens its packs under the data folder of the addon, the one the manifest keeps out of the backup', () => {
-    expect(source).toContain('holdInstalledPacks(join(ctx.dataDir, DICTIONARY_DIR)')
-    expect(source).toContain('createPackDownloads({ dir: join(ctx.dataDir, DICTIONARY_DIR), baseUrl: PACK_RELEASE_URL,')
+    expect(source).toContain('openInstalledPacks(join(ctx.dataDir, DICTIONARY_DIR)')
+    expect(source).toContain('createPackDownloads({ dir: join(ctx.dataDir, DICTIONARY_DIR), baseUrl: PACK_RELEASE_URL, pinned: PINNED_PACKS,')
   })
 
   it('answers from the same served content as the lessons and the same packs it credits, and says what it could not read', () => {
