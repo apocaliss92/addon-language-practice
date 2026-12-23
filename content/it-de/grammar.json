@@ -505,6 +505,79 @@
         "subordinate-wenn",
         "inversion-after-time"
       ]
+    },
+    {
+      "tag": "numbers-hundreds-years",
+      "label": "365, 1998, 2026",
+      "dependsOn": [
+        "numbers-units-first"
+      ]
+    },
+    {
+      "tag": "time-vor-ago",
+      "label": "vor drei Jahren: tre anni fa",
+      "dependsOn": [
+        "seit-present",
+        "perfect-haben-or-sein"
+      ]
+    },
+    {
+      "tag": "modal-preterite",
+      "label": "konnte, wollte, musste",
+      "dependsOn": [
+        "modal-muessen",
+        "modal-wollen",
+        "modal-duerfen",
+        "modal-sollen",
+        "preterite-war-hatte"
+      ]
+    },
+    {
+      "tag": "conjunction-als",
+      "label": "als: quando, una volta sola",
+      "dependsOn": [
+        "subordinate-first",
+        "preterite-war-hatte",
+        "modal-preterite"
+      ]
+    },
+    {
+      "tag": "two-way-prepositions-motion",
+      "label": "auf den Tisch, an die Wand (wohin?)",
+      "dependsOn": [
+        "two-way-prepositions-wohin",
+        "two-way-prepositions-wo"
+      ]
+    },
+    {
+      "tag": "position-verbs",
+      "label": "stellen o stehen? legen o liegen?",
+      "dependsOn": [
+        "two-way-prepositions-motion"
+      ]
+    },
+    {
+      "tag": "accusative-prepositions",
+      "label": "für, ohne, gegen, durch, um",
+      "dependsOn": [
+        "accusative-masculine",
+        "accusative-pronouns"
+      ]
+    },
+    {
+      "tag": "dative-plural",
+      "label": "mit den Kindern",
+      "dependsOn": [
+        "dative-prepositions",
+        "noun-plurals"
+      ]
+    },
+    {
+      "tag": "pronoun-man",
+      "label": "man: si fa, si dice",
+      "dependsOn": [
+        "present-endings"
+      ]
     }
   ]
 }
