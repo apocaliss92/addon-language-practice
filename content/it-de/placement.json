@@ -144,6 +144,145 @@
         ],
         "full": "Gestern habe ich ein Buch gekauft."
       }
+    },
+    {
+      "level": "A2",
+      "exercise": {
+        "id": "placement-a2-1",
+        "type": "choice",
+        "items": [],
+        "skill": "reading",
+        "activity": "cards",
+        "explanation": "«gehen» è un verbo di movimento: il perfetto si forma con «sein», quindi «ich bin gegangen».",
+        "prompt": "Quale parola manca? «Gestern ___ ich nach Hause gegangen.» (sono andato a casa)",
+        "options": [
+          "habe",
+          "bin",
+          "hatte"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "level": "A2",
+      "exercise": {
+        "id": "placement-a2-2",
+        "type": "choice",
+        "items": [],
+        "skill": "reading",
+        "activity": "cards",
+        "explanation": "Dopo «weil» il verbo va in fondo alla frase: «weil ich müde bin».",
+        "prompt": "Come dici «Resto a casa, perché sono stanco»?",
+        "options": [
+          "Ich bleibe zu Hause, weil ich bin müde.",
+          "Ich bleibe zu Hause, weil bin ich müde.",
+          "Ich bleibe zu Hause, weil ich müde bin."
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "level": "A2",
+      "exercise": {
+        "id": "placement-a2-3",
+        "type": "fill",
+        "items": [],
+        "skill": "writing",
+        "activity": "writing",
+        "explanation": "«legen» indica un movimento verso un posto: dove va il libro? Con «auf» si usa l'accusativo: «auf den Tisch» (con «liegen» sarebbe «auf dem Tisch»).",
+        "prompt": "Ich lege das Buch auf ___ Tisch. (articolo determinativo; dove va il libro?)",
+        "answers": [
+          "den"
+        ],
+        "full": "Ich lege das Buch auf den Tisch."
+      }
+    },
+    {
+      "level": "A2",
+      "exercise": {
+        "id": "placement-a2-4",
+        "type": "choice",
+        "items": [],
+        "skill": "reading",
+        "activity": "cards",
+        "explanation": "«der Hund» è maschile e qui è un complemento oggetto: dopo «einen» l'aggettivo prende «-en»: «einen großen Hund».",
+        "prompt": "Quale parola manca? «Ich habe einen ___ Hund.» (un cane grande)",
+        "options": [
+          "großen",
+          "großer",
+          "große"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "level": "A2",
+      "exercise": {
+        "id": "placement-a2-5",
+        "type": "fill",
+        "items": [],
+        "skill": "writing",
+        "activity": "writing",
+        "explanation": "Il comparativo si forma con «-er», spesso con l'Umlaut: «groß, größer». Dopo il comparativo si usa «als».",
+        "prompt": "Berlin ist ___ als Hamburg. (più grande: groß)",
+        "answers": [
+          "größer"
+        ],
+        "full": "Berlin ist größer als Hamburg."
+      }
+    },
+    {
+      "level": "A2",
+      "exercise": {
+        "id": "placement-a2-6",
+        "type": "choice",
+        "items": [],
+        "skill": "reading",
+        "activity": "cards",
+        "explanation": "«sich freuen» è riflessivo: con «ich» il pronome è «mich» («ich freue mich»).",
+        "prompt": "Quale parola manca? «Ich freue ___ auf den Urlaub.»",
+        "options": [
+          "mir",
+          "sich",
+          "mich"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "level": "A2",
+      "exercise": {
+        "id": "placement-a2-7",
+        "type": "fill",
+        "items": [],
+        "skill": "writing",
+        "activity": "writing",
+        "explanation": "Nella frase relativa «il signore» è il soggetto (lui abita là): il pronome relativo maschile è «der», non «den». Il verbo va in fondo («wohnt»).",
+        "prompt": "Ich kenne den Mann, ___ dort wohnt. (che abita là)",
+        "answers": [
+          "der"
+        ],
+        "full": "Ich kenne den Mann, der dort wohnt."
+      }
+    },
+    {
+      "level": "A2",
+      "exercise": {
+        "id": "placement-a2-8",
+        "type": "translate",
+        "items": [],
+        "skill": "writing",
+        "activity": "writing",
+        "explanation": "In una domanda indiretta dopo «wo» il verbo va in fondo: «wo der Bahnhof ist».",
+        "prompt": "Sai dov'è la stazione?",
+        "answers": [
+          "Weißt du, wo der Bahnhof ist",
+          "Weißt du, wo der Bahnhof liegt",
+          "Wissen Sie, wo der Bahnhof ist",
+          "Wissen Sie, wo der Bahnhof liegt"
+        ],
+        "full": "Weißt du, wo der Bahnhof ist?"
+      }
     }
   ]
 }
