@@ -4,6 +4,12 @@
   "level": "A2",
   "id": "technik-und-alltag",
   "title": "Tecnica e vita quotidiana",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns, verbs and adjectives compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 24,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "ein-geraet-das-funktioniert",
@@ -304,12 +310,12 @@
           "items": [
             "drucker"
           ],
-          "explanation": "Il pronome relativo segue il genere del nome a cui si riferisce: «der Freund» è maschile, quindi «der». Nella relativa il verbo va in fondo: «der einen neuen Drucker hat». «dass» non è un pronome relativo.",
+          "explanation": "Il pronome relativo segue il genere del nome a cui si riferisce: «der Freund» è maschile, quindi «der». Nella relativa è il soggetto, quindi «der» e non «den». «dass» non è un pronome relativo.",
           "prompt": "Ho un amico che ha una stampante nuova.",
           "options": [
             "Ich habe einen Freund, der einen neuen Drucker hat.",
             "Ich habe einen Freund, die einen neuen Drucker hat.",
-            "Ich habe einen Freund, der hat einen neuen Drucker.",
+            "Ich habe einen Freund, den einen neuen Drucker hat.",
             "Ich habe einen Freund, dass einen neuen Drucker hat."
           ],
           "answer": 0,
@@ -536,7 +542,7 @@
       "grammar": "Quando il pronome relativo è l'oggetto della relativa («l'app che uso»), il genere viene sempre dal nome, il caso dalla relativa. Il pronome è accusativo: cambia solo il maschile, «den»; gli altri sono uguali al nominativo: «die App → die», «das Programm → das», «die Dateien → die». Esempi: «Das ist die App, die ich benutze.» ma «Hier ist der Link, den ich suche.» Per capire il caso, cerca il soggetto della relativa: in «die ich benutze» il soggetto è «ich», quindi «die» è l'oggetto. Il pronome non si omette mai (non «die App ich benutze»). Nel Perfekt il verbo ausiliare va in fondo: «das ich gestern gespeichert habe»; il verbo separabile resta unito: «das ich heruntergeladen habe».",
       "grammarTag": "relative-accusative",
       "intro": {
-        "text": "Relativa all'accusativo: «den» (maschile), «die», «das», «die». Il soggetto è «ich». Il pronome non si omette.",
+        "text": "Relativa all'accusativo: «den» (maschile), «die», «das», «die». Il soggetto è un'altra parola («ich»). Il pronome non si omette.",
         "examples": [
           {
             "text": "Das ist die App, die ich jeden Tag benutze.",
@@ -886,7 +892,7 @@
             "programm",
             "benutzen"
           ],
-          "explanation": "«ein Programm» è neutro: «das». Nella relativa il verbo modale va in fondo, dopo l'infinito: «benutzen kann». In tedesco non si usa il congiuntivo come in italiano.",
+          "explanation": "«ein Programm» è neutro: «das». Nella relativa il verbo modale va in fondo, dopo l'infinito: «benutzen kann».",
           "prompt": "Cerco un programma che posso usare.",
           "answers": [
             "Ich suche ein Programm, das ich benutzen kann."
@@ -1229,8 +1235,8 @@
               "translation": "La scala è in giardino."
             },
             {
-              "text": "Ich hole die Leiter.",
-              "translation": "Prendo la scala."
+              "text": "Wir brauchen eine Leiter.",
+              "translation": "Ci serve una scala."
             }
           ]
         },
@@ -1301,12 +1307,12 @@
             "hausmeisterin",
             "hilfsbereit"
           ],
-          "explanation": "«die Hausmeisterin» è femminile: «die». Nella relativa il verbo va in fondo («uns hilft»). Dopo la seconda virgola la principale riprende con il verbo: «ist sehr hilfsbereit».",
+          "explanation": "«die Hausmeisterin» è femminile: «die». Nella relativa il verbo va in fondo («uns hilft»). Dopo la seconda virgola la principale riprende con il verbo: «ist sehr hilfsbereit». «dass» non è un pronome relativo.",
           "prompt": "La custode che ci aiuta è molto disponibile.",
           "options": [
             "Die Hausmeisterin, die uns hilft, ist sehr hilfsbereit.",
             "Die Hausmeisterin, der uns hilft, ist sehr hilfsbereit.",
-            "Die Hausmeisterin, die hilft uns, ist sehr hilfsbereit.",
+            "Die Hausmeisterin, dass uns hilft, ist sehr hilfsbereit.",
             "Die Hausmeisterin, die uns hilft, sehr hilfsbereit ist."
           ],
           "answer": 0,
@@ -1510,7 +1516,7 @@
             "handwerkerin",
             "leiter"
           ],
-          "explanation": "La relativa «die Handwerkerin ist» sta tra due virgole; il verbo della principale «hat» viene dopo la seconda. «die Leiter» è la scala a pioli, femminile.",
+          "explanation": "La relativa «die Handwerkerin ist» sta tra due virgole; il verbo della principale «hat» viene dopo la seconda. «die Leiter» è la scala a pioli, femminile. «der Leiter», maschile, è un'altra parola: il responsabile.",
           "spoken": "Meine Nachbarin, die Handwerkerin ist, hat eine Leiter.",
           "answers": [
             "Meine Nachbarin, die Handwerkerin ist, hat eine Leiter."
@@ -1653,8 +1659,8 @@
           "plural": "Klebstoffe",
           "examples": [
             {
-              "text": "Der Klebstoff ist leer.",
-              "translation": "La colla è finita."
+              "text": "Der Klebstoff liegt auf dem Tisch.",
+              "translation": "La colla è sul tavolo."
             },
             {
               "text": "Ich brauche Klebstoff und Papier.",
@@ -1898,7 +1904,7 @@
             "keiner",
             "keinen",
             "kein",
-            "eine"
+            "keins"
           ]
         },
         {
@@ -1944,7 +1950,9 @@
           "prompt": "Sai se sono rimasti ancora carta e colla?",
           "answers": [
             "Weißt du, ob noch Papier und Klebstoff übrig sind?",
-            "Weißt du, ob noch Papier und Klebstoff übrig ist?"
+            "Weißt du, ob noch Papier und Klebstoff übrig ist?",
+            "Weißt du, ob Papier und Klebstoff noch übrig sind?",
+            "Weißt du, ob Papier und Klebstoff noch übrig ist?"
           ],
           "full": "Weißt du, ob noch Papier und Klebstoff übrig sind?",
           "id": "hast-du-einen-t-uebrig",
@@ -2019,7 +2027,7 @@
             "klebstoff",
             "gluehbirne"
           ],
-          "explanation": "«-ung» e «-e» sono quasi sempre femminili (die Fernbedienung, die Taschenlampe, die Glühbirne). «der Wecker» e «der Klebstoff» sono maschili.",
+          "explanation": "I nomi in «-ung» nati da un verbo sono femminili, quelli in «-e» lo sono spesso (die Fernbedienung, die Taschenlampe, die Glühbirne). «der Wecker» e «der Klebstoff» sono maschili.",
           "pairs": [
             {
               "left": "der Wecker",
@@ -2268,8 +2276,8 @@
           "plural": "Bestellungen",
           "examples": [
             {
-              "text": "Die Bestellung ist online.",
-              "translation": "L'ordinazione è online."
+              "text": "Die Bestellung ist schon da.",
+              "translation": "L'ordine è già arrivato."
             },
             {
               "text": "Meine Bestellung kommt morgen.",
@@ -2345,7 +2353,7 @@
             "erklaerung",
             "loesung"
           ],
-          "explanation": "«mit» vuole il dativo: «mit dieser Erklärung» (femminile). Nel Perfekt: «habe ... verstanden», con il participio in fondo. «die Erklärung» e «die Lösung» sono femminili, come tutti i nomi in «-ung».",
+          "explanation": "«mit» vuole il dativo: «mit dieser Erklärung» (femminile). Nel Perfekt: «habe ... verstanden», con il participio in fondo. «die Erklärung» e «die Lösung» sono femminili, come i nomi in «-ung» nati da un verbo.",
           "prompt": "Con questa spiegazione ho capito la soluzione.",
           "options": [
             "Mit dieser Erklärung habe ich die Lösung verstanden.",
@@ -2392,8 +2400,7 @@
           "skill": "writing",
           "activity": "writing",
           "others": [
-            "Anleiten",
-            "Anleitungs"
+            "Anleiten"
           ]
         },
         {
@@ -2413,8 +2420,7 @@
           "activity": "writing",
           "others": [
             "Ändern",
-            "Anderung",
-            "Änderen"
+            "Anderung"
           ]
         },
         {
@@ -2475,11 +2481,13 @@
           "items": [
             "bestellung"
           ],
-          "explanation": "«die Bestellung» è femminile. «ankommen» (e «kommen») vogliono «sein»: «ist angekommen», con il participio in fondo.",
+          "explanation": "«die Bestellung» è femminile. «ankommen» (e «kommen») vogliono «sein»: «ist angekommen», con il participio in fondo. Va bene anche il Präteritum: «kam gestern an».",
           "prompt": "L'ordinazione è arrivata ieri.",
           "answers": [
             "Die Bestellung ist gestern angekommen.",
-            "Die Bestellung ist gestern gekommen."
+            "Die Bestellung ist gestern gekommen.",
+            "Die Bestellung kam gestern an.",
+            "Die Bestellung kam gestern."
           ],
           "full": "Die Bestellung ist gestern angekommen.",
           "id": "beim-kochen-t-bestellung",
@@ -2532,7 +2540,7 @@
             "erfindung",
             "aenderung"
           ],
-          "explanation": "Tutti i nomi in «-ung» sono femminili e al plurale prendono «-en»: «die Erklärungen», «die Lösungen».",
+          "explanation": "I nomi in «-ung» nati da un verbo sono femminili e al plurale prendono «-en»: «die Erklärungen», «die Lösungen».",
           "pairs": [
             {
               "left": "die Erklärung",
@@ -2591,11 +2599,11 @@
             {
               "prompt": "Che cosa promette la ditta?",
               "options": [
-                "Una modifica dell'ordine e una lampada nuova.",
                 "I soldi indietro.",
-                "Una visita a casa."
+                "Una visita a casa.",
+                "Una modifica dell'ordine e una lampada nuova."
               ],
-              "answer": 0
+              "answer": 2
             }
           ],
           "id": "beim-kochen-reading",

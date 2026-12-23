@@ -4,13 +4,19 @@
   "level": "A2",
   "id": "zusammen-leben",
   "title": "Vivere insieme",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns, verbs and adjectives compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 44,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "was-fuer-ein-produkt",
       "title": "Che tipo di prodotto?",
       "canDo": "So chiedere che tipo di prodotto è e parlare di rifiuti ed energia.",
       "topic": "public",
-      "grammar": "«Was für ein ...?» chiede il tipo, la qualità: «Was für ein Produkt ist das?» (Che tipo di prodotto è?) Risponde con «ein» + aggettivo: «Das ist ein regionales Produkt.» «für» qui non c'entra con il caso: «ein» prende la forma richiesta dalla frase. Soggetto: «Was für ein Produkt ist das?»; oggetto maschile: «Was für einen Föhn suchst du?»; femminile «eine»; plurale e nomi non numerabili senza articolo: «Was für Produkte kaufst du?», «Was für Obst kaufst du?» Non confondere con «welcher»: «Welches Produkt kaufst du?» sceglie fra prodotti noti, «Was für ein Produkt?» chiede di che genere è. «Welcher Produkt» e «Was für eine Produkte» sono sbagliati.",
+      "grammar": "«Was für ein ...?» chiede il tipo, la qualità: «Was für ein Produkt ist das?» (Che tipo di prodotto è?) Si risponde con «ein» + aggettivo: «Das ist ein regionales Produkt.» «für» qui non c'entra con il caso: «ein» prende la forma richiesta dalla frase. Soggetto: «Was für ein Produkt ist das?»; oggetto maschile: «Was für einen Föhn suchst du?»; femminile «eine»; plurale e nomi non numerabili senza articolo: «Was für Produkte kaufst du?», «Was für Obst kaufst du?» Non confondere con «welcher»: «Welches Produkt kaufst du?» sceglie fra prodotti noti, «Was für ein Produkt?» chiede di che genere è. «Welcher Produkt» e «Was für eine Produkte» sono sbagliati.",
       "grammarTag": "question-was-fuer-ein",
       "intro": {
         "text": "«Was für ein ...?» = che tipo di ...? Il caso di «ein» dipende dalla frase; al plurale niente articolo.",
@@ -52,7 +58,7 @@
           "pos": "noun",
           "id": "umwelt",
           "term": "Umwelt",
-          "meaning": "ambiente (senza plurale)",
+          "meaning": "ambiente (di solito senza plurale)",
           "level": "A2",
           "gender": "feminine",
           "plural": null,
@@ -395,7 +401,7 @@
             "was-fuer-ein",
             "produkt"
           ],
-          "explanation": "«Was für ein Produkt»: neutro, soggetto della domanda come oggetto di «kaufst»: «ein» (il neutro non cambia). «im Supermarkt» risponde a «dove?», quindi dativo.",
+          "explanation": "«Was für ein Produkt»: neutro e oggetto di «kaufst»: «ein» (al neutro nominativo e accusativo sono uguali). «im Supermarkt» risponde a «dove?», quindi dativo.",
           "prompt": "Che tipo di prodotto compri al supermercato?",
           "answers": [
             "Was für ein Produkt kaufst du im Supermarkt?"
@@ -501,7 +507,7 @@
           "items": [
             "umwelt"
           ],
-          "explanation": "È «die Umwelt»: femminile, anche se in italiano «l'ambiente» è maschile. Non ha plurale.",
+          "explanation": "È «die Umwelt»: femminile, anche se in italiano «l'ambiente» è maschile. Di solito non ha plurale.",
           "noun": "Umwelt",
           "answer": "feminine",
           "id": "was-fuer-ein-produkt-g-umwelt",
@@ -531,7 +537,7 @@
       "title": "Tutti, molti, alcuni",
       "canDo": "So parlare di gruppi di persone e di tradizioni.",
       "topic": "public",
-      "grammar": "Parole come «alle, beide, einige, viele, wenige, mehrere, manche» stanno prima di un nome al plurale. L'aggettivo che segue cambia secondo la parola: dopo «alle» e «beide» prende «-en»: «alle neuen Leute», «beide kleinen Kinder». Dopo «einige, viele, wenige, mehrere» prende «-e», come senza articolo: «einige neue Leute», «viele alte Traditionen». Non si dice «alle neue Leute» e non «einige neuer Leute». «wenige» = pochi (non «wenig», che è singolare: «wenig Zeit»). «mehrere» = parecchi, più di due. «manche Leute» = certe persone, alcune persone. Il verbo resta al plurale: «Alle kommen.»",
+      "grammar": "Parole come «alle, beide, einige, viele, wenige, mehrere, manche» stanno prima di un nome al plurale. L'aggettivo che segue cambia secondo la parola: dopo «alle» e «beide» prende «-en»: «alle neuen Leute», «beide kleinen Kinder». Dopo «einige, viele, wenige, mehrere» prende «-e», come senza articolo: «einige neue Leute», «viele alte Traditionen». Non si dice «alle neue Leute» e non «einige neuen Leute». «wenige» = pochi; al singolare si dice «wenig»: «wenig Zeit». «mehrere» = parecchi, più di due. «manche Leute» = certe persone, alcune persone. Il verbo resta al plurale: «Alle kommen.»",
       "grammarTag": "quantifiers-plural",
       "intro": {
         "text": "Dopo «alle, beide»: «-en» (alle neuen Leute). Dopo «einige, viele, wenige, mehrere»: «-e» (einige neue Leute).",
@@ -592,7 +598,7 @@
           "pos": "pronoun",
           "id": "wenige",
           "term": "wenige",
-          "meaning": "pochi, poche (plurale); non «wenig», che è singolare",
+          "meaning": "pochi, poche (plurale); al singolare «wenig»: wenig Zeit",
           "level": "A2",
           "examples": [
             {
@@ -800,11 +806,11 @@
           "items": [
             "einige"
           ],
-          "explanation": "Dopo «einige» l'aggettivo prende «-e», come senza articolo: «einige neue Nachbarn». Il verbo è al plurale: «sind».",
+          "explanation": "Dopo «einige» l'aggettivo prende «-e», come senza articolo: «einige neue Nachbarn». Il verbo è al plurale: «sind». «neuen» va dopo «alle».",
           "prompt": "Alcuni nuovi vicini sono simpatici.",
           "options": [
             "Einige neue Nachbarn sind nett.",
-            "Einige neuer Nachbarn sind nett.",
+            "Einige neuen Nachbarn sind nett.",
             "Einige neu Nachbarn sind nett.",
             "Einige neue Nachbarn ist nett."
           ],
@@ -818,10 +824,10 @@
           "items": [
             "wenige"
           ],
-          "explanation": "«wenige» (plurale) = pochi; «wenig» è singolare («wenig Zeit»). «Leute» è plurale: «sprechen».",
+          "explanation": "«wenige» + plurale = pochi; al singolare si dice «wenig» («wenig Zeit»). «Leute» è plurale: «sprechen». Dopo «drei» anche «Sprachen» è plurale.",
           "prompt": "Solo poche persone parlano tre lingue.",
           "options": [
-            "Nur wenig Leute sprechen drei Sprachen.",
+            "Nur wenige Leute sprechen drei Sprache.",
             "Nur wenige Leute spricht drei Sprachen.",
             "Nur wenigen Leute sprechen drei Sprachen.",
             "Nur wenige Leute sprechen drei Sprachen."
@@ -858,7 +864,7 @@
           "items": [
             "einige"
           ],
-          "explanation": "Dopo «einige» l'aggettivo prende «-e»: «einige neue Leute». Come senza articolo.",
+          "explanation": "Dopo «einige» l'aggettivo prende «-e»: «einige neue Leute». Come senza articolo. «neuen» va dopo «alle».",
           "prompt": "Einige ___ Leute kommen später. (nuovo)",
           "answers": [
             "neue"
@@ -870,7 +876,7 @@
           "others": [
             "neu",
             "neuer",
-            "neues"
+            "neuen"
           ]
         },
         {
@@ -903,7 +909,9 @@
           "prompt": "Alcune persone parlano più lingue.",
           "answers": [
             "Manche Leute sprechen mehrere Sprachen.",
-            "Einige Leute sprechen mehrere Sprachen."
+            "Einige Leute sprechen mehrere Sprachen.",
+            "Manche Menschen sprechen mehrere Sprachen.",
+            "Einige Menschen sprechen mehrere Sprachen."
           ],
           "full": "Manche Leute sprechen mehrere Sprachen.",
           "id": "alle-und-einige-t-manche",
@@ -1302,11 +1310,11 @@
           "items": [
             "sondern"
           ],
-          "explanation": "Dopo una frase negativa, per correggere si usa «sondern»: «nicht im Garten, sondern im Haus». «und», «oder» e «denn» non dicono «ma».",
+          "explanation": "Dopo una frase negativa, per correggere si usa «sondern»: «nicht im Garten, sondern im Haus». «und» e «denn» non dicono «ma», e «sondern auch» va solo con «nicht nur».",
           "prompt": "Non festeggiamo in giardino, ma in casa.",
           "options": [
             "Wir feiern nicht im Garten, und im Haus.",
-            "Wir feiern nicht im Garten, oder im Haus.",
+            "Wir feiern nicht im Garten, sondern auch im Haus.",
             "Wir feiern nicht im Garten, sondern im Haus.",
             "Wir feiern nicht im Garten, denn im Haus."
           ],
@@ -1358,7 +1366,7 @@
           "items": [
             "sondern"
           ],
-          "explanation": "Dopo la negazione, la correzione («non tè, ma caffè») si fa con «sondern».",
+          "explanation": "Dopo la negazione, la correzione («non tè, ma caffè») si fa con «sondern». Non «aber»: qui una cosa esclude l'altra.",
           "prompt": "Ich habe nicht Tee bestellt, ___ Kaffee. (ma)",
           "answers": [
             "sondern"
@@ -1371,7 +1379,7 @@
             "und",
             "oder",
             "denn",
-            "weil"
+            "aber"
           ]
         },
         {
@@ -1379,7 +1387,7 @@
           "items": [
             "spende"
           ],
-          "explanation": "«die Spende» è la donazione. «eine Spende» perché è singolare e femminile. «Helferin» e «Veranstaltung» non hanno senso qui.",
+          "explanation": "«die Spende» è la donazione: dopo «eine» il singolare, senza «-n». «spenden» è il verbo, «gespendet» il suo participio; «Spendung» non esiste.",
           "prompt": "Das Geld ist eine ___ für die Kinder. (donazione)",
           "answers": [
             "Spende"
@@ -1389,8 +1397,9 @@
           "skill": "writing",
           "activity": "writing",
           "others": [
-            "Helferin",
-            "Veranstaltung"
+            "Spenden",
+            "Spendung",
+            "gespendet"
           ]
         },
         {
@@ -1441,7 +1450,8 @@
           "explanation": "«nicht nur ..., sondern auch ...»: i due elementi si confrontano, il verbo («spenden») sta al secondo posto, dopo il soggetto che segue «nicht nur».",
           "prompt": "Non solo i vicini donano soldi, ma anche i bambini.",
           "answers": [
-            "Nicht nur die Nachbarn spenden Geld, sondern auch die Kinder."
+            "Nicht nur die Nachbarn spenden Geld, sondern auch die Kinder.",
+            "Nicht nur die Nachbarn, sondern auch die Kinder spenden Geld."
           ],
           "full": "Nicht nur die Nachbarn spenden Geld, sondern auch die Kinder.",
           "id": "nicht-nur-sondern-auch-t-nachbarn",
@@ -1460,7 +1470,10 @@
           "answers": [
             "Ich organisiere das Fest nicht, sondern ich helfe.",
             "Ich organisiere das Fest nicht, sondern helfe.",
-            "Ich organisiere nicht das Fest, sondern helfe."
+            "Ich organisiere nicht das Fest, sondern helfe.",
+            "Ich organisiere die Party nicht, sondern ich helfe.",
+            "Ich organisiere die Party nicht, sondern helfe.",
+            "Ich organisiere nicht die Party, sondern helfe."
           ],
           "full": "Ich organisiere das Fest nicht, sondern ich helfe.",
           "id": "nicht-nur-sondern-auch-t-helfe",
@@ -1522,7 +1535,7 @@
           "items": [
             "veranstaltung"
           ],
-          "explanation": "I nomi in «-ung» sono femminili: «die Veranstaltung», anche se in italiano «l'evento» è maschile. Plurale: «die Veranstaltungen».",
+          "explanation": "I nomi in «-ung» nati da un verbo sono femminili: «die Veranstaltung», anche se in italiano «l'evento» è maschile. Plurale: «die Veranstaltungen».",
           "noun": "Veranstaltung",
           "answer": "feminine",
           "id": "nicht-nur-sondern-auch-g-veranstaltung",
@@ -1639,8 +1652,8 @@
               "translation": "Perfino i bambini vedono i fuochi d'artificio."
             },
             {
-              "text": "Es ist sogar kalt.",
-              "translation": "Fa addirittura freddo."
+              "text": "Sie arbeitet sogar am Sonntag.",
+              "translation": "Lavora perfino la domenica."
             }
           ]
         },
@@ -1822,13 +1835,13 @@
           "items": [
             "weihnachtsmarkt"
           ],
-          "explanation": "«zu» vuole il dativo: «zu dem» = «zum». «der Weihnachtsmarkt» è maschile, quindi «zum» (non «zur»). «im» direbbe «dentro il mercatino».",
-          "prompt": "Andiamo al mercatino di Natale.",
+          "explanation": "«zu» vuole il dativo: «zu dem» = «zum». «der Weihnachtsmarkt» è maschile, quindi «zum» (non «zur»). La data si dice «am ersten Dezember»; se apre la frase, il verbo viene subito dopo: «gehen wir».",
+          "prompt": "Il primo dicembre andiamo al mercatino di Natale.",
           "options": [
-            "Wir gehen zum Weihnachtsmarkt.",
-            "Wir gehen zu Weihnachtsmarkt.",
-            "Wir gehen im Weihnachtsmarkt.",
-            "Wir gehen zur Weihnachtsmarkt."
+            "Am ersten Dezember gehen wir zum Weihnachtsmarkt.",
+            "Am ersten Dezember gehen wir zu Weihnachtsmarkt.",
+            "Am ersten Dezember wir gehen zum Weihnachtsmarkt.",
+            "Am ersten Dezember gehen wir zur Weihnachtsmarkt."
           ],
           "answer": 0,
           "id": "doch-ich-komme-c-markt",
@@ -1858,7 +1871,7 @@
           "items": [
             "doch"
           ],
-          "explanation": "Dopo una domanda negativa, «e invece sì» si dice «Doch». «Nein» direbbe che non ha tempo.",
+          "explanation": "Dopo una domanda negativa, «e invece sì» si dice «Doch». «Ja» qui non è chiaro, e «Nein» direbbe che non ha tempo.",
           "prompt": "Hast du keine Zeit? – ___, ich habe Zeit. (e invece sì)",
           "answers": [
             "Doch"
@@ -1870,7 +1883,7 @@
           "others": [
             "Nein",
             "Schade",
-            "Prost"
+            "Ja"
           ]
         },
         {
@@ -1878,7 +1891,7 @@
           "items": [
             "wirklich"
           ],
-          "explanation": "«wirklich» = davvero, e rafforza l'aggettivo. «schade», «prost» e «gern» non hanno senso accanto a «gut».",
+          "explanation": "«wirklich» = davvero, e rafforza l'aggettivo. «viel» non sta davanti a «gut» (si dice «sehr gut»); «schade» e «gern» qui non hanno senso.",
           "prompt": "Das Essen ist ___ gut! (davvero)",
           "answers": [
             "wirklich"
@@ -1888,8 +1901,8 @@
           "skill": "writing",
           "activity": "writing",
           "others": [
+            "viel",
             "schade",
-            "prost",
             "gern"
           ]
         },
@@ -1967,36 +1980,29 @@
           "items": [
             "kostuem"
           ],
-          "explanation": "Frase completa: «Auf der Party tragen alle ein Kostüm.» «auf» risponde a «dove?», quindi dativo («auf der Party»). Si può anche cominciare con «Alle».",
-          "prompt": "Alla festa tutti portano un costume.",
+          "explanation": "Frase completa: «Was für ein Kostüm trägst du auf der Party?» «das Kostüm» è neutro e oggetto di «trägst»: «ein». «auf der Party» risponde a «dove?», quindi dativo.",
+          "prompt": "Che tipo di costume porti alla festa?",
           "words": [
-            "alle",
-            "ein",
-            "Auf",
             "Kostüm",
-            "tragen",
-            "Party",
-            "der"
+            "Was",
+            "auf",
+            "trägst",
+            "für",
+            "der",
+            "ein",
+            "du",
+            "Party"
           ],
           "answer": [
-            "Auf",
-            "der",
-            "Party",
-            "tragen",
-            "alle",
+            "Was",
+            "für",
             "ein",
-            "Kostüm"
-          ],
-          "orders": [
-            [
-              "Alle",
-              "tragen",
-              "auf",
-              "der",
-              "Party",
-              "ein",
-              "Kostüm"
-            ]
+            "Kostüm",
+            "trägst",
+            "du",
+            "auf",
+            "der",
+            "Party"
           ],
           "id": "doch-ich-komme-r-kostuem",
           "skill": "writing",
@@ -2055,10 +2061,10 @@
       "title": "Che cosa desidero",
       "canDo": "So parlare di desideri, decisioni e obiettivi.",
       "topic": "personal",
-      "grammar": "In una frase con «weil» il verbo coniugato va in fondo, e con «zu + infinito» il gruppo dei verbi resta unito: «Ich reise, weil ich mich entschieden habe, mehr zu sehen.» Non si dice «weil ich habe entschieden zu reisen»: dopo «weil» il verbo coniugato («habe») è l'ultimo. Una frase relativa si apre con il pronome e chiude con il verbo: «Das Ziel, das ich erreichen will, ist wichtig.» Per correggere si usa «sondern»: «Das ist kein Problem, sondern eine Chance.» Dei desideri si parla con «Wunsch» («Mein Wunsch ist es, mehr zu reisen») e con «möchte».",
+      "grammar": "In una frase con «weil» il verbo coniugato va in fondo alla sua frase; la parte con «zu + infinito» segue dopo la virgola: «Ich reise, weil ich mich entschieden habe, mehr zu sehen.» Non si dice «weil ich habe entschieden zu reisen»: dopo «weil» il verbo coniugato («habe») è l'ultimo. Una frase relativa si apre con il pronome e chiude con il verbo: «Das Ziel, das ich erreichen will, ist wichtig.» Per correggere si usa «sondern»: «Das ist kein Problem, sondern eine Chance.» Dei desideri si parla con «Wunsch» («Mein Wunsch ist es, mehr zu reisen») e con «möchte».",
       "grammarTag": "subordinate-verb-cluster",
       "intro": {
-        "text": "Dopo «weil» e nella frase relativa il verbo coniugato va in fondo; «zu + infinito» sta dopo la virgola e prima del verbo coniugato.",
+        "text": "Dopo «weil» e nella frase relativa il verbo coniugato va in fondo; la parte con «zu + infinito» segue dopo la virgola.",
         "examples": [
           {
             "text": "Ich reise, weil ich mich entschieden habe, mehr zu sehen.",
@@ -2142,7 +2148,7 @@
           "pos": "verb",
           "id": "entscheiden",
           "term": "entscheiden",
-          "meaning": "entscheiden: decidere (sich entscheiden: decidersi)",
+          "meaning": "sich entscheiden: decidere, decidersi (anche «etwas entscheiden»: decidere una cosa)",
           "level": "A2",
           "separable": false,
           "auxiliary": "hat",
@@ -2365,13 +2371,13 @@
           "items": [
             "wunsch"
           ],
-          "explanation": "Dopo la negazione, per correggere si usa «sondern»: «nicht groß, sondern klein».",
-          "prompt": "Il mio desiderio non è grande, ma piccolo.",
+          "explanation": "«kein Auto» nega; poi, per correggere, si usa «sondern»: una cosa esclude l'altra. «aber» non corregge.",
+          "prompt": "Il mio desiderio non è un'auto, ma un viaggio.",
           "options": [
-            "Mein Wunsch ist nicht groß, und klein.",
-            "Mein Wunsch ist nicht groß, oder klein.",
-            "Mein Wunsch ist nicht groß, denn klein.",
-            "Mein Wunsch ist nicht groß, sondern klein."
+            "Mein Wunsch ist kein Auto, und eine Reise.",
+            "Mein Wunsch ist kein Auto, aber eine Reise.",
+            "Mein Wunsch ist kein Auto, denn eine Reise.",
+            "Mein Wunsch ist kein Auto, sondern eine Reise."
           ],
           "answer": 3,
           "id": "was-ich-mir-wuensche-c-sondern",
@@ -2445,7 +2451,8 @@
           "explanation": "«kein Problem» è la negazione di «ein Problem». Poi «sondern» corregge: «eine Chance» (femminile).",
           "prompt": "Non è un problema, ma un'occasione.",
           "answers": [
-            "Das ist kein Problem, sondern eine Chance."
+            "Das ist kein Problem, sondern eine Chance.",
+            "Es ist kein Problem, sondern eine Chance."
           ],
           "full": "Das ist kein Problem, sondern eine Chance.",
           "id": "was-ich-mir-wuensche-t-chance",
@@ -2571,7 +2578,7 @@
             "chance"
           ],
           "explanation": "Nel testo ci sono una frase relativa («die hier wohnen»), «nicht nur ..., sondern auch ...», «weil» e un desiderio («Mein Wunsch ist eine Reise»).",
-          "passage": "Vor einem Jahr habe ich mich entschieden, Deutsch zu lernen. Das war nicht leicht, aber es war eine gute Entscheidung. Mein Ziel ist es, mit den Menschen zu sprechen, die hier wohnen. Ich möchte nicht nur verstehen, sondern auch antworten. Manchmal fehlt mir der Mut, weil ich Fehler mache. Meine Nachbarin, die sehr hilfsbereit ist, sagt dann: «Mach weiter!» Ich lerne jeden Tag eine Stunde, und das Ziel, das ich erreichen will, ist groß. Mein Wunsch ist eine Reise nach Berlin. In Berlin habe ich die Chance, alles zu üben, was ich gelernt habe.",
+          "passage": "Vor einem Jahr habe ich mich entschieden, Deutsch zu lernen. Das war nicht leicht, aber es war eine gute Entscheidung. Mein Ziel ist es, mit den Menschen zu sprechen, die hier wohnen. Ich möchte nicht nur verstehen, sondern auch antworten. Manchmal fehlt mir der Mut, weil ich Fehler mache. Meine Nachbarin, die sehr hilfsbereit ist, sagt dann: «Mach weiter!» Ich lerne jeden Tag eine Stunde, und das Ziel, das ich erreichen will, ist groß. Mein Wunsch ist eine Reise nach Berlin. In Berlin habe ich die Chance, viel Deutsch zu sprechen.",
           "questions": [
             {
               "prompt": "Che cosa ha deciso chi scrive un anno fa?",
