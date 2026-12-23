@@ -4,6 +4,12 @@
   "level": "B1",
   "id": "familiengeschichten",
   "title": "Storie di famiglia",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and adjectives compared with German Wiktionary, doubtful usages and idioms with Duden and DWDS; not checked by a native speaker",
+    "fixed": 10,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "das-haus-meines-grossvaters",
@@ -1326,10 +1332,10 @@
       "title": "Il nome del vicino",
       "canDo": "So usare bene nomi come Herr, Name, Nachbar e Kunde in tutti i casi.",
       "topic": "public",
-      "grammar": "Alcuni nomi maschili prendono «-n» o «-en» in tutti i casi tranne il nominativo singolare: è la declinazione in «-n». «der Kollege», ma «den Kollegen», «dem Kollegen», «des Kollegen». Al genitivo non c'è «-s»: «des Kollegen», mai «des Kolleges». Li riconosci così. Primo: nomi maschili in «-e» che indicano persone o animali: «der Kollege», «der Kunde», «der Junge», «der Neffe», «der Franzose», «der Löwe». Le cose in «-e» restano fuori: «der Käse», «des Käses». Secondo: parole di origine straniera con l'accento sull'ultima sillaba, in «-ist», «-ent», «-ant», «-at», «-graf», «-ekt»: «der Polizist», «der Student», «der Lieferant», «der Soldat», «der Fotograf», «der Architekt». Terzo, un piccolo gruppo da imparare a memoria: «der Mensch», «der Nachbar», «der Bauer», «der Bär» e «der Herr», che fa «Herrn» al singolare e «Herren» al plurale. Tre nomi hanno in più una «-s» al genitivo: «der Name, des Namens», «der Gedanke, des Gedankens», e l'unico neutro, «das Herz»: «das Herz», «dem Herzen», «des Herzens».",
+      "grammar": "Alcuni nomi maschili prendono «-n» o «-en» in tutti i casi tranne il nominativo singolare: è la declinazione in «-n». «der Kollege», ma «den Kollegen», «dem Kollegen», «des Kollegen». Al genitivo non c'è «-s»: «des Kollegen», mai «des Kolleges». Li riconosci così. Primo: nomi maschili in «-e» che indicano persone o animali: «der Kollege», «der Kunde», «der Junge», «der Neffe», «der Franzose», «der Löwe». Le cose in «-e» restano fuori: «der Käse», «des Käses». Secondo: nomi di persona di origine straniera con l'accento sull'ultima sillaba, in «-ist», «-ent», «-ant», «-at», «-graf», «-ekt»: «der Polizist», «der Student», «der Lieferant», «der Soldat», «der Fotograf», «der Architekt»; le cose no: «der Salat», «des Salats». Terzo, un piccolo gruppo da imparare a memoria: «der Mensch», «der Nachbar», «der Bauer», «der Bär» e «der Herr», che fa «Herrn» al singolare e «Herren» al plurale. Alcuni nomi hanno in più una «-s» al genitivo: «der Name, des Namens», «der Gedanke, des Gedankens», «der Buchstabe, des Buchstabens», e l'unico neutro, «das Herz»: «das Herz», «dem Herzen», «des Herzens».",
       "grammarTag": "n-declension",
       "intro": {
-        "text": "Declinazione in «-n»: «der Kollege», ma «den, dem, des Kollegen». Maschili in «-e» (persone, animali), in «-ist», «-ent», «-ant», «-at», «-graf», e «Herr», «Mensch», «Nachbar», «Bauer», «Bär».",
+        "text": "Declinazione in «-n»: «der Kollege», ma «den, dem, des Kollegen». Maschili in «-e» (persone, animali), nomi di persona in «-ist», «-ent», «-ant», «-at», «-graf», e «Herr», «Mensch», «Nachbar», «Bauer», «Bär».",
         "examples": [
           {
             "text": "Kennst du den Namen des Nachbarn?",
@@ -1714,7 +1720,7 @@
             "praesident",
             "soldat"
           ],
-          "explanation": "«mit» vuole il dativo: «einem», e il nome in «-at» prende «-en»: «mit einem Soldaten». Il soggetto resta «der Präsident».",
+          "explanation": "«mit» vuole il dativo: «einem», e «der Soldat», nome di persona in «-at», prende «-en»: «mit einem Soldaten». Il soggetto resta «der Präsident».",
           "prompt": "Il presidente parla con un soldato.",
           "optionsIn": "learned",
           "options": [
@@ -1733,7 +1739,7 @@
           "items": [
             "architekt"
           ],
-          "explanation": "I nomi in «-ekt» seguono la declinazione in «-n»: «des Architekten», senza «-s».",
+          "explanation": "I nomi di persona in «-ekt» seguono la declinazione in «-n»: «des Architekten», senza «-s».",
           "prompt": "Das ist das Büro des ___. (l'architetto)",
           "answers": [
             "Architekten"
@@ -1774,7 +1780,7 @@
           "items": [
             "herz"
           ],
-          "explanation": "«das Herz» è l'unico neutro del gruppo: all'accusativo resta «das Herz», ma al dativo fa «dem Herzen» e al genitivo «des Herzens».",
+          "explanation": "«das Herz» è l'unico neutro del gruppo: all'accusativo resta «das Herz», ma al dativo fa «dem Herzen» e al genitivo «des Herzens». Nel parlato si sente anche il dativo «dem Herz».",
           "prompt": "Er ist ein Mann mit einem großen ___. (il cuore)",
           "answers": [
             "Herzen"
@@ -1784,7 +1790,6 @@
           "skill": "writing",
           "activity": "writing",
           "others": [
-            "Herz",
             "Herzes",
             "Herzens"
           ]
@@ -1795,13 +1800,15 @@
             "lieferant",
             "bauer"
           ],
-          "explanation": "«der Lieferant» è soggetto, quindi senza desinenza. «der Bauer» al genitivo fa «des Bauern»; nel parlato «vom Bauern», sempre con «-n».",
+          "explanation": "«der Lieferant» è soggetto, quindi senza desinenza. «der Bauer» al genitivo fa «des Bauern»; nel parlato «vom Bauern». I dizionari danno anche le forme più rare «des Bauers» e «dem Bauer».",
           "prompt": "Il fornitore porta la verdura del contadino.",
           "answers": [
             "Der Lieferant bringt das Gemüse des Bauern.",
             "Der Lieferant bringt das Gemüse des Bauers.",
             "Der Lieferant bringt das Gemüse vom Bauern.",
-            "Der Lieferant bringt das Gemüse von dem Bauern."
+            "Der Lieferant bringt das Gemüse von dem Bauern.",
+            "Der Lieferant bringt das Gemüse vom Bauer.",
+            "Der Lieferant bringt das Gemüse von dem Bauer."
           ],
           "full": "Der Lieferant bringt das Gemüse des Bauern.",
           "id": "der-name-des-nachbarn-t-lieferant",
@@ -2449,7 +2456,8 @@
           "prompt": "Mi preoccupo per la salute di mio padre anziano.",
           "answers": [
             "Ich mache mir Sorgen um die Gesundheit meines alten Vaters.",
-            "Ich mache mir um die Gesundheit meines alten Vaters Sorgen."
+            "Ich mache mir um die Gesundheit meines alten Vaters Sorgen.",
+            "Ich mache mir Sorgen um die Gesundheit von meinem alten Vater."
           ],
           "full": "Ich mache mir Sorgen um die Gesundheit meines alten Vaters.",
           "id": "am-ende-des-langen-tages-t-sorgen",
@@ -2466,7 +2474,8 @@
           "prompt": "In famiglia ci aiutiamo a vicenda.",
           "answers": [
             "In der Familie helfen wir uns gegenseitig.",
-            "Wir helfen uns in der Familie gegenseitig."
+            "Wir helfen uns in der Familie gegenseitig.",
+            "Wir helfen uns gegenseitig in der Familie."
           ],
           "full": "In der Familie helfen wir uns gegenseitig.",
           "id": "am-ende-des-langen-tages-t-gegenseitig",
@@ -2619,7 +2628,7 @@
       "title": "Per via del lavoro",
       "canDo": "So spiegare perché la famiglia vive lontana, con wegen, trotz e während.",
       "topic": "personal",
-      "grammar": "Quattro preposizioni vogliono il genitivo: «wegen» (a causa di, per via di), «trotz» (nonostante), «während» (durante) e «statt» (invece di). «wegen der Arbeit», «trotz des Regens», «während des Essens», «statt eines Briefes». Con un aggettivo usi tutto quello che hai imparato in questa unità: «wegen des schlechten Wetters». Attenzione: dopo una preposizione viene un nome, non una frase. Per una frase intera servono le congiunzioni che conosci, con il verbo in fondo: «wegen des Regens» ma «weil es regnet»; «trotz des Regens» ma «obwohl es regnet». «während» lo hai imparato come congiunzione («mentre» + frase): qui è una preposizione e vuol dire «durante»: «während der Elternzeit». Nel parlato dopo «wegen» e «trotz» si sente spesso il dativo («wegen dem Wetter»): lo capirai, ma quando scrivi usa il genitivo.",
+      "grammar": "Quattro preposizioni molto usate vogliono il genitivo: «wegen» (a causa di, per via di), «trotz» (nonostante), «während» (durante) e «statt» (invece di). «wegen der Arbeit», «trotz des Regens», «während des Essens», «statt eines Briefes». Con un aggettivo usi tutto quello che hai imparato in questa unità: «wegen des schlechten Wetters». Attenzione: dopo una preposizione viene un nome, non una frase. Per una frase intera servono le congiunzioni che conosci, con il verbo in fondo: «wegen des Regens» ma «weil es regnet»; «trotz des Regens» ma «obwohl es regnet». «während» lo hai imparato come congiunzione («mentre» + frase): qui è una preposizione e vuol dire «durante»: «während der Elternzeit». Nel parlato dopo «wegen» e «trotz» si sente spesso il dativo («wegen dem Wetter»): lo capirai, ma quando scrivi usa il genitivo.",
       "grammarTag": "genitive-prepositions",
       "intro": {
         "text": "«wegen», «trotz», «während», «statt» + genitivo: «wegen der Arbeit», «trotz des Regens». Davanti a una frase servono «weil», «obwohl», «während» con il verbo in fondo.",
@@ -3108,7 +3117,9 @@
             "Ich will nicht von meinen Kindern abhängig sein.",
             "Ich will von meinen Kindern nicht abhängig sein.",
             "Ich möchte nicht von meinen Kindern abhängig sein.",
-            "Ich möchte von meinen Kindern nicht abhängig sein."
+            "Ich möchte von meinen Kindern nicht abhängig sein.",
+            "Ich will nicht abhängig von meinen Kindern sein.",
+            "Ich möchte nicht abhängig von meinen Kindern sein."
           ],
           "full": "Ich will nicht von meinen Kindern abhängig sein.",
           "id": "wegen-der-arbeit-t-abhaengig",
