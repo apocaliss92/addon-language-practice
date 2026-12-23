@@ -1,0 +1,2616 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A2",
+  "id": "technik-und-alltag",
+  "title": "Tecnica e vita quotidiana",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns, verbs and adjectives compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 24,
+    "dropped": 0
+  },
+  "lessons": [
+    {
+      "id": "ein-geraet-das-funktioniert",
+      "title": "Un apparecchio che funziona",
+      "canDo": "So spiegare che cos'è un oggetto con una frase relativa.",
+      "topic": "personal",
+      "grammar": "Una frase relativa dice di quale cosa o persona parlo. Comincia con «der, die, das» (al plurale «die»): il pronome relativo ha il genere e il numero del nome a cui si riferisce: «ein Gerät → das», «ein Drucker → der», «eine Taste → die», «Kabel (plurale) → die». In questa lezione il pronome è il soggetto della relativa (nominativo): «Das ist ein Gerät, das funktioniert.» Il verbo va in fondo, e la virgola prima del pronome c'è sempre. Attenzione a tre errori tipici. Il pronome non si omette mai (non «Das ist ein Gerät, funktioniert»). Non si usa «dass», che serve solo per le frasi come «Ich glaube, dass ...». E il pronome non è invariabile come «che»: «Ich suche einen Drucker, der nicht teuer ist.» Il genere viene dal nome («der Drucker»), anche se in quella frase «einen Drucker» è accusativo.",
+      "grammarTag": "relative-nominative",
+      "intro": {
+        "text": "Frase relativa: «der, die, das» (plurale «die») come il nome; verbo in fondo; sempre la virgola.",
+        "examples": [
+          {
+            "text": "Das ist ein Gerät, das funktioniert.",
+            "translation": "Questo è un apparecchio che funziona."
+          },
+          {
+            "text": "Ich suche einen Drucker, der nicht teuer ist.",
+            "translation": "Cerco una stampante che non sia cara."
+          },
+          {
+            "text": "Das ist die Taste, die nicht funktioniert.",
+            "translation": "Questo è il tasto che non funziona."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geraet",
+          "term": "Gerät",
+          "meaning": "apparecchio, dispositivo",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Geräte",
+          "examples": [
+            {
+              "text": "Das Gerät ist neu.",
+              "translation": "L'apparecchio è nuovo."
+            },
+            {
+              "text": "Wir haben viele Geräte in der Küche.",
+              "translation": "Abbiamo molti apparecchi in cucina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "funktionieren",
+          "term": "funktionieren",
+          "meaning": "funktionieren: funzionare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "funktioniert",
+          "preterite": "funktionierte",
+          "examples": [
+            {
+              "text": "Das Handy funktioniert nicht.",
+              "translation": "Il cellulare non funziona."
+            },
+            {
+              "text": "Gestern funktionierte der Bildschirm noch.",
+              "translation": "Ieri lo schermo funzionava ancora."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "drucker",
+          "term": "Drucker",
+          "meaning": "stampante",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Drucker",
+          "examples": [
+            {
+              "text": "Der Drucker ist kaputt.",
+              "translation": "La stampante è rotta."
+            },
+            {
+              "text": "Wir brauchen einen neuen Drucker.",
+              "translation": "Ci serve una stampante nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "drucken",
+          "term": "drucken",
+          "meaning": "drucken: stampare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gedruckt",
+          "preterite": "druckte",
+          "examples": [
+            {
+              "text": "Ich drucke das Foto.",
+              "translation": "Stampo la foto."
+            },
+            {
+              "text": "Der Drucker druckt nicht.",
+              "translation": "La stampante non stampa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bildschirm",
+          "term": "Bildschirm",
+          "meaning": "schermo",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Bildschirme",
+          "examples": [
+            {
+              "text": "Der Bildschirm ist groß.",
+              "translation": "Lo schermo è grande."
+            },
+            {
+              "text": "Mein Bildschirm ist schwarz.",
+              "translation": "Il mio schermo è nero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tastatur",
+          "term": "Tastatur",
+          "meaning": "tastiera",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Tastaturen",
+          "examples": [
+            {
+              "text": "Die Tastatur ist alt.",
+              "translation": "La tastiera è vecchia."
+            },
+            {
+              "text": "Ich brauche eine neue Tastatur.",
+              "translation": "Mi serve una tastiera nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "taste",
+          "term": "Taste",
+          "meaning": "tasto",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Tasten",
+          "examples": [
+            {
+              "text": "Die Taste ist rot.",
+              "translation": "Il tasto è rosso."
+            },
+            {
+              "text": "Auf der Tastatur gibt es viele Tasten.",
+              "translation": "Sulla tastiera ci sono molti tasti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "akku",
+          "term": "Akku",
+          "meaning": "batteria ricaricabile",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Akkus",
+          "examples": [
+            {
+              "text": "Der Akku ist leer.",
+              "translation": "La batteria è scarica."
+            },
+            {
+              "text": "Mein Handy hat einen neuen Akku.",
+              "translation": "Il mio cellulare ha una batteria nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kabel",
+          "term": "Kabel",
+          "meaning": "cavo",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Kabel",
+          "examples": [
+            {
+              "text": "Das Kabel ist zu kurz.",
+              "translation": "Il cavo è troppo corto."
+            },
+            {
+              "text": "Ich brauche ein langes Kabel.",
+              "translation": "Mi serve un cavo lungo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stecker",
+          "term": "Stecker",
+          "meaning": "spina",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Stecker",
+          "examples": [
+            {
+              "text": "Der Stecker ist kaputt.",
+              "translation": "La spina è rotta."
+            },
+            {
+              "text": "Das Kabel hat einen Stecker.",
+              "translation": "Il cavo ha una spina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "laden-charge",
+          "term": "laden",
+          "meaning": "laden: caricare (una batteria)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geladen",
+          "preterite": "lud",
+          "present": {
+            "du": "lädst",
+            "er": "lädt"
+          },
+          "examples": [
+            {
+              "text": "Ich lade das Handy.",
+              "translation": "Carico il cellulare."
+            },
+            {
+              "text": "Der Akku lädt noch.",
+              "translation": "La batteria si sta ancora caricando."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "digital",
+          "term": "digital",
+          "meaning": "digitale",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Die Uhr ist digital.",
+              "translation": "L'orologio è digitale."
+            },
+            {
+              "text": "Das ist ein digitales Foto.",
+              "translation": "Questa è una foto digitale."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "geraet",
+            "funktionieren"
+          ],
+          "explanation": "«ein Gerät» è neutro, quindi il pronome relativo è «das». Non è «dass» (quello serve dopo «glauben», «sagen»). Il pronome non si omette, e il verbo va in fondo: «das gut funktioniert».",
+          "prompt": "Questo è un apparecchio che funziona bene.",
+          "options": [
+            "Das ist ein Gerät, dass gut funktioniert.",
+            "Das ist ein Gerät, der gut funktioniert.",
+            "Das ist ein Gerät, das gut funktioniert.",
+            "Das ist ein Gerät, funktioniert gut."
+          ],
+          "answer": 2,
+          "id": "ein-geraet-das-funktioniert-c-geraet",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "drucker"
+          ],
+          "explanation": "Il pronome relativo segue il genere del nome a cui si riferisce: «der Freund» è maschile, quindi «der». Nella relativa è il soggetto, quindi «der» e non «den». «dass» non è un pronome relativo.",
+          "prompt": "Ho un amico che ha una stampante nuova.",
+          "options": [
+            "Ich habe einen Freund, der einen neuen Drucker hat.",
+            "Ich habe einen Freund, die einen neuen Drucker hat.",
+            "Ich habe einen Freund, den einen neuen Drucker hat.",
+            "Ich habe einen Freund, dass einen neuen Drucker hat."
+          ],
+          "answer": 0,
+          "id": "ein-geraet-das-funktioniert-c-freund",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "kabel"
+          ],
+          "explanation": "«Kabel» è qui plurale: il pronome relativo plurale è «die». Il verbo concorda con il plurale («sind», non «ist») e sta in fondo: «die zu kurz sind».",
+          "prompt": "Questi sono i cavi che sono troppo corti.",
+          "options": [
+            "Das sind die Kabel, das zu kurz sind.",
+            "Das sind die Kabel, die zu kurz ist.",
+            "Das sind die Kabel, die zu sind kurz.",
+            "Das sind die Kabel, die zu kurz sind."
+          ],
+          "answer": 3,
+          "id": "ein-geraet-das-funktioniert-c-kabel",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "drucker"
+          ],
+          "explanation": "«der Drucker» è maschile, quindi il pronome relativo è «der». La frase «einen Drucker» è all'accusativo, ma il pronome relativo è soggetto della relativa («der ... ist»): nominativo.",
+          "prompt": "Ich suche einen Drucker, ___ nicht teuer ist. (che; riferito a «Drucker»)",
+          "answers": [
+            "der"
+          ],
+          "full": "Ich suche einen Drucker, der nicht teuer ist.",
+          "id": "ein-geraet-das-funktioniert-f-der",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "den",
+            "die",
+            "das",
+            "dass"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "taste"
+          ],
+          "explanation": "«die Taste» è femminile: pronome relativo «die». Il verbo «funktioniert» va in fondo.",
+          "prompt": "Das ist eine Taste, ___ nicht funktioniert. (che; riferito a «Taste»)",
+          "answers": [
+            "die"
+          ],
+          "full": "Das ist eine Taste, die nicht funktioniert.",
+          "id": "ein-geraet-das-funktioniert-f-die",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "der",
+            "das",
+            "dass",
+            "dem"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "drucken",
+            "drucker"
+          ],
+          "explanation": "Il verbo della relativa va in fondo e si coniuga con il soggetto «der Drucker» (come «er»): «druckt».",
+          "prompt": "Ich habe einen Drucker, der sehr schnell ___. (stampare, presente)",
+          "answers": [
+            "druckt"
+          ],
+          "full": "Ich habe einen Drucker, der sehr schnell druckt.",
+          "id": "ein-geraet-das-funktioniert-f-druckt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "drucken",
+            "gedruckt",
+            "druckte"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "tastatur",
+            "funktionieren"
+          ],
+          "explanation": "«die Tastatur» è femminile: «die». Il verbo va in fondo: «die gut funktioniert». La virgola prima del pronome c'è sempre.",
+          "prompt": "Ho una tastiera che funziona bene.",
+          "answers": [
+            "Ich habe eine Tastatur, die gut funktioniert."
+          ],
+          "full": "Ich habe eine Tastatur, die gut funktioniert.",
+          "id": "ein-geraet-das-funktioniert-t-tastatur",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "kabel",
+            "stecker"
+          ],
+          "explanation": "«der Stecker» è maschile: il pronome è «der». «kaputt ist» va in fondo alla frase relativa. «einen Stecker» è accusativo perché è l'oggetto di «hat».",
+          "prompt": "Il cavo ha una spina che è rotta.",
+          "answers": [
+            "Das Kabel hat einen Stecker, der kaputt ist."
+          ],
+          "full": "Das Kabel hat einen Stecker, der kaputt ist.",
+          "id": "ein-geraet-das-funktioniert-t-stecker",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "laden-charge",
+            "kabel"
+          ],
+          "explanation": "«mit» vuole il dativo: «mit einem Kabel». Il pronome relativo è «das» perché «das Kabel» è neutro; il verbo «ist» va in fondo.",
+          "prompt": "Carico il mio cellulare con un cavo che è lungo.",
+          "answers": [
+            "Ich lade mein Handy mit einem Kabel, das lang ist."
+          ],
+          "full": "Ich lade mein Handy mit einem Kabel, das lang ist.",
+          "id": "ein-geraet-das-funktioniert-t-laden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "bildschirm"
+          ],
+          "explanation": "Frase completa: «Ich suche einen Bildschirm, der nicht zu klein ist.» «Bildschirm» è maschile, quindi «der»; il verbo «ist» va in fondo alla relativa.",
+          "prompt": "Cerco uno schermo che non sia troppo piccolo.",
+          "words": [
+            "einen",
+            "zu",
+            "Ich",
+            "suche",
+            "nicht",
+            "der",
+            "Bildschirm",
+            "ist",
+            "klein"
+          ],
+          "answer": [
+            "Ich",
+            "suche",
+            "einen",
+            "Bildschirm",
+            "der",
+            "nicht",
+            "zu",
+            "klein",
+            "ist"
+          ],
+          "id": "ein-geraet-das-funktioniert-r-bildschirm",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "akku",
+            "handy"
+          ],
+          "explanation": "«der Akku» è la batteria ricaricabile; «leer» = scarico, vuoto. «Mein Handy» = il mio cellulare.",
+          "spoken": "Mein Handy hat einen Akku, der leer ist.",
+          "options": [
+            "Il mio cellulare ha una batteria che è nuova.",
+            "Il mio cellulare ha una batteria che è scarica.",
+            "Il mio cellulare ha un cavo che è corto.",
+            "Il mio computer ha una batteria che è scarica."
+          ],
+          "answer": 1,
+          "id": "ein-geraet-das-funktioniert-h-akku",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "geraet"
+          ],
+          "explanation": "È «das Gerät»: neutro, anche se «apparecchio» in italiano è maschile. Plurale: «die Geräte».",
+          "noun": "Gerät",
+          "answer": "neuter",
+          "id": "ein-geraet-das-funktioniert-g-geraet",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "geraet",
+            "digital",
+            "funktionieren"
+          ],
+          "explanation": "«ein digitales Gerät»: dopo «ein» l'aggettivo neutro prende «-es». Poi la relativa con «das» e il verbo in fondo.",
+          "spoken": "Ich habe ein digitales Gerät, das gut funktioniert.",
+          "answers": [
+            "Ich habe ein digitales Gerät, das gut funktioniert."
+          ],
+          "id": "ein-geraet-das-funktioniert-d-digital",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "die-app-die-ich-benutze",
+      "title": "L'app che uso",
+      "canDo": "So descrivere che cosa uso e cerco al computer.",
+      "topic": "personal",
+      "grammar": "Quando il pronome relativo è l'oggetto della relativa («l'app che uso»), il genere viene sempre dal nome, il caso dalla relativa. Il pronome è accusativo: cambia solo il maschile, «den»; gli altri sono uguali al nominativo: «die App → die», «das Programm → das», «die Dateien → die». Esempi: «Das ist die App, die ich benutze.» ma «Hier ist der Link, den ich suche.» Per capire il caso, cerca il soggetto della relativa: in «die ich benutze» il soggetto è «ich», quindi «die» è l'oggetto. Il pronome non si omette mai (non «die App ich benutze»). Nel Perfekt il verbo ausiliare va in fondo: «das ich gestern gespeichert habe»; il verbo separabile resta unito: «das ich heruntergeladen habe».",
+      "grammarTag": "relative-accusative",
+      "intro": {
+        "text": "Relativa all'accusativo: «den» (maschile), «die», «das», «die». Il soggetto è un'altra parola («ich»). Il pronome non si omette.",
+        "examples": [
+          {
+            "text": "Das ist die App, die ich jeden Tag benutze.",
+            "translation": "Questa è l'app che uso ogni giorno."
+          },
+          {
+            "text": "Hier ist der Link, den ich suche.",
+            "translation": "Ecco il link che cerco."
+          },
+          {
+            "text": "Das ist das Foto, das ich gestern gemacht habe.",
+            "translation": "Questa è la foto che ho fatto ieri."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "app",
+          "term": "App",
+          "meaning": "app",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Apps",
+          "examples": [
+            {
+              "text": "Die App ist neu.",
+              "translation": "L'app è nuova."
+            },
+            {
+              "text": "Ich benutze diese App jeden Tag.",
+              "translation": "Uso questa app ogni giorno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "datei",
+          "term": "Datei",
+          "meaning": "file",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Dateien",
+          "examples": [
+            {
+              "text": "Die Datei ist zu groß.",
+              "translation": "Il file è troppo grande."
+            },
+            {
+              "text": "Ich speichere die Datei auf dem Computer.",
+              "translation": "Salvo il file sul computer."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "passwort",
+          "term": "Passwort",
+          "meaning": "password",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Passwörter",
+          "examples": [
+            {
+              "text": "Das Passwort ist lang.",
+              "translation": "La password è lunga."
+            },
+            {
+              "text": "Ich habe mein Passwort vergessen.",
+              "translation": "Ho dimenticato la mia password."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "speichern",
+          "term": "speichern",
+          "meaning": "speichern: salvare (un file)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gespeichert",
+          "preterite": "speicherte",
+          "examples": [
+            {
+              "text": "Ich speichere das Foto.",
+              "translation": "Salvo la foto."
+            },
+            {
+              "text": "Hast du die Datei gespeichert?",
+              "translation": "Hai salvato il file?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "herunterladen",
+          "term": "herunterladen",
+          "meaning": "herunterladen: scaricare",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "heruntergeladen",
+          "preterite": "lud herunter",
+          "present": {
+            "du": "lädst herunter",
+            "er": "lädt herunter"
+          },
+          "examples": [
+            {
+              "text": "Ich lade das Programm herunter.",
+              "translation": "Scarico il programma."
+            },
+            {
+              "text": "Er hat die App heruntergeladen.",
+              "translation": "Ha scaricato l'app."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "link",
+          "term": "Link",
+          "meaning": "link",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Links",
+          "examples": [
+            {
+              "text": "Der Link ist lang.",
+              "translation": "Il link è lungo."
+            },
+            {
+              "text": "Ich schreibe dir den Link in einer E-Mail.",
+              "translation": "Ti scrivo il link in una e-mail."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "netz",
+          "term": "Netz",
+          "meaning": "rete (anche Internet)",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Netze",
+          "examples": [
+            {
+              "text": "Das Netz ist heute langsam.",
+              "translation": "La rete oggi è lenta."
+            },
+            {
+              "text": "Im Netz gibt es viele Filme.",
+              "translation": "In rete ci sono molti film."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verbindung",
+          "term": "Verbindung",
+          "meaning": "collegamento, connessione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Verbindungen",
+          "examples": [
+            {
+              "text": "Die Verbindung ist schlecht.",
+              "translation": "La connessione è cattiva."
+            },
+            {
+              "text": "Ich habe keine Verbindung zum Netz.",
+              "translation": "Non ho collegamento alla rete."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "programm",
+          "term": "Programm",
+          "meaning": "programma",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Programme",
+          "examples": [
+            {
+              "text": "Das Programm ist neu.",
+              "translation": "Il programma è nuovo."
+            },
+            {
+              "text": "Ich benutze ein Programm für Fotos.",
+              "translation": "Uso un programma per le foto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "online",
+          "term": "online",
+          "meaning": "online, in rete",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich kaufe online ein.",
+              "translation": "Faccio la spesa online."
+            },
+            {
+              "text": "Bist du schon online?",
+              "translation": "Sei già online?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "app",
+            "benutzen"
+          ],
+          "explanation": "«die App» è femminile: il pronome relativo è «die». Il pronome non si omette mai, e non si usa «dass». Il soggetto della relativa è «ich», quindi «die» è l'oggetto; il verbo va in fondo.",
+          "prompt": "Questa è l'app che uso ogni giorno.",
+          "options": [
+            "Das ist die App ich jeden Tag benutze.",
+            "Das ist die App, dass ich jeden Tag benutze.",
+            "Das ist die App, die ich jeden Tag benutze.",
+            "Das ist die App, der ich jeden Tag benutze."
+          ],
+          "answer": 2,
+          "id": "die-app-die-ich-benutze-c-app",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "film"
+          ],
+          "explanation": "«der Film» è maschile e nella relativa è l'oggetto di «gesehen habe»: accusativo maschile, «den». Il soggetto è «ich». L'ausiliare «habe» va in fondo.",
+          "prompt": "Questo è il film che ho visto ieri.",
+          "options": [
+            "Das ist der Film, den ich gestern gesehen habe.",
+            "Das ist der Film, der ich gestern gesehen habe.",
+            "Das ist der Film, dass ich gestern gesehen habe.",
+            "Das ist der Film ich gestern gesehen habe."
+          ],
+          "answer": 0,
+          "id": "die-app-die-ich-benutze-c-film",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "programm",
+            "herunterladen"
+          ],
+          "explanation": "«das Programm» è neutro: «das». Il Perfekt di «herunterladen» è «heruntergeladen» (verbo separabile: «ge» tra prefisso e radice, forte: «-en»). «habe» va in fondo.",
+          "prompt": "Questo è il programma che ho scaricato.",
+          "options": [
+            "Das ist das Programm, das ich herunterladen habe.",
+            "Das ist das Programm, den ich heruntergeladen habe.",
+            "Das ist das Programm, das ich heruntergeladet habe.",
+            "Das ist das Programm, das ich heruntergeladen habe."
+          ],
+          "answer": 3,
+          "id": "die-app-die-ich-benutze-c-programm",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "link"
+          ],
+          "explanation": "«der Link» è maschile e nella relativa è l'oggetto di «suche»: accusativo, «den». Il soggetto è «ich».",
+          "prompt": "Hier ist der Link, ___ ich suche. (che; riferito a «Link»)",
+          "answers": [
+            "den"
+          ],
+          "full": "Hier ist der Link, den ich suche.",
+          "id": "die-app-die-ich-benutze-f-link",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "der",
+            "die",
+            "das",
+            "dem"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "passwort"
+          ],
+          "explanation": "«ein Passwort» è neutro: «das». Nominativo e accusativo del neutro sono uguali; il soggetto è «ich», quindi «das» è l'oggetto di «kenne».",
+          "prompt": "Hier ist ein Passwort, ___ ich nicht kenne. (che; riferito a «Passwort»)",
+          "answers": [
+            "das"
+          ],
+          "full": "Hier ist ein Passwort, das ich nicht kenne.",
+          "id": "die-app-die-ich-benutze-f-passwort",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "der",
+            "den",
+            "die",
+            "dass"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "speichern",
+            "datei"
+          ],
+          "explanation": "Nella relativa il participio sta prima dell'ausiliare: «gespeichert habe». «speichern» è regolare: «gespeichert».",
+          "prompt": "Das ist die Datei, die ich gestern ___ habe. (speichern, participio)",
+          "answers": [
+            "gespeichert"
+          ],
+          "full": "Das ist die Datei, die ich gestern gespeichert habe.",
+          "id": "die-app-die-ich-benutze-f-gespeichert",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "speichere",
+            "speicherte",
+            "gespeichern"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "programm",
+            "benutzen"
+          ],
+          "explanation": "«ein Programm» è neutro: «das». Nella relativa il verbo modale va in fondo, dopo l'infinito: «benutzen kann».",
+          "prompt": "Cerco un programma che posso usare.",
+          "answers": [
+            "Ich suche ein Programm, das ich benutzen kann."
+          ],
+          "full": "Ich suche ein Programm, das ich benutzen kann.",
+          "id": "die-app-die-ich-benutze-t-programm",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "link",
+            "netz"
+          ],
+          "explanation": "«der Link» è maschile e oggetto di «gefunden habe»: «den». «im Internet» (o «im Netz») risponde a «dove?», quindi dativo. L'ausiliare «habe» va in fondo.",
+          "prompt": "Ti scrivo il link che ho trovato su Internet.",
+          "answers": [
+            "Ich schreibe dir den Link, den ich im Internet gefunden habe.",
+            "Ich schreibe dir den Link, den ich im Netz gefunden habe."
+          ],
+          "full": "Ich schreibe dir den Link, den ich im Internet gefunden habe.",
+          "id": "die-app-die-ich-benutze-t-link",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verbindung"
+          ],
+          "explanation": "«die Verbindung» è femminile: «die». Con «Verbindung» in negativo si usa «keine». Il verbo «funktioniert» va in fondo alla relativa.",
+          "prompt": "Non ho una connessione che funziona.",
+          "answers": [
+            "Ich habe keine Verbindung, die funktioniert."
+          ],
+          "full": "Ich habe keine Verbindung, die funktioniert.",
+          "id": "die-app-die-ich-benutze-t-verbindung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "link"
+          ],
+          "explanation": "Frase completa: «Wo ist der Link, den du mir gestern geschrieben hast?» Il soggetto della relativa è «du», l'oggetto è «den» (maschile); l'ausiliare «hast» va in fondo.",
+          "prompt": "Dov'è il link che mi hai scritto ieri?",
+          "words": [
+            "der",
+            "Link",
+            "ist",
+            "Wo",
+            "geschrieben",
+            "gestern",
+            "mir",
+            "du",
+            "den",
+            "hast"
+          ],
+          "answer": [
+            "Wo",
+            "ist",
+            "der",
+            "Link",
+            "den",
+            "du",
+            "mir",
+            "gestern",
+            "geschrieben",
+            "hast"
+          ],
+          "id": "die-app-die-ich-benutze-r-link",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "verbindung",
+            "netz"
+          ],
+          "explanation": "«die Verbindung zum Netz» è il collegamento alla rete; «keine Verbindung» = nessun collegamento. «heute» = oggi.",
+          "spoken": "Ich habe heute keine Verbindung zum Netz.",
+          "options": [
+            "Oggi ho un buon collegamento alla rete.",
+            "Oggi non ho nessun collegamento alla rete.",
+            "Oggi non ho nessun programma per la rete.",
+            "Ieri non avevo nessun collegamento alla rete."
+          ],
+          "answer": 1,
+          "id": "die-app-die-ich-benutze-h-netz",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "passwort"
+          ],
+          "explanation": "È «das Passwort»: neutro, anche se in italiano si dice «la password». Plurale: «die Passwörter».",
+          "noun": "Passwort",
+          "answer": "neuter",
+          "id": "die-app-die-ich-benutze-g-passwort",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "passwort",
+            "online"
+          ],
+          "explanation": "«das Passwort» è neutro, quindi «das». «online» non cambia. «brauche» va in fondo alla relativa.",
+          "spoken": "Das ist das Passwort, das ich online brauche.",
+          "answers": [
+            "Das ist das Passwort, das ich online brauche."
+          ],
+          "id": "die-app-die-ich-benutze-d-online",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "der-mann-der-nebenan-wohnt",
+      "title": "L'uomo che abita accanto",
+      "canDo": "So dire di quale persona o cosa parlo, dentro una frase.",
+      "topic": "personal",
+      "grammar": "La frase relativa può stare anche in mezzo alla principale, subito dopo il nome: «Der Mann, der nebenan wohnt, ist Handwerker.» Allora le virgole sono due, una prima e una dopo la relativa. Tutta la frase «Der Mann, der nebenan wohnt» occupa il primo posto: il verbo della principale («ist») viene subito dopo la seconda virgola. Il pronome relativo prende il genere dal nome e il caso dalla relativa: «Der Hammer, den ich suche, liegt auf dem Tisch.» (accusativo, perché «ich» è il soggetto); «Die Hausmeisterin, die uns hilft, ist hilfsbereit.» (nominativo). Attenzione a due errori: la seconda virgola non si dimentica, e dopo la relativa il verbo della principale non va in fondo («..., ist Handwerker», non «..., Handwerker ist»). In tedesco il mestiere si dice senza articolo: «ist Handwerker».",
+      "grammarTag": "relative-embedded",
+      "intro": {
+        "text": "Relativa nel mezzo: due virgole, e il verbo della principale subito dopo la seconda virgola.",
+        "examples": [
+          {
+            "text": "Der Mann, der nebenan wohnt, ist Handwerker.",
+            "translation": "L'uomo che abita accanto è un artigiano."
+          },
+          {
+            "text": "Der Hammer, den ich suche, liegt auf dem Tisch.",
+            "translation": "Il martello che cerco è sul tavolo."
+          },
+          {
+            "text": "Die Hausmeisterin, die uns hilft, ist hilfsbereit.",
+            "translation": "La custode che ci aiuta è disponibile."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "nebenan",
+          "term": "nebenan",
+          "meaning": "accanto, vicino (nella casa o nella porta accanto)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Wer wohnt nebenan?",
+              "translation": "Chi abita accanto?"
+            },
+            {
+              "text": "Nebenan wohnt eine Handwerkerin.",
+              "translation": "Accanto abita un'artigiana."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "handwerker",
+          "term": "Handwerker",
+          "meaning": "artigiano, operaio specializzato",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Handwerker",
+          "examples": [
+            {
+              "text": "Der Handwerker kommt morgen.",
+              "translation": "L'artigiano viene domani."
+            },
+            {
+              "text": "Mein Nachbar ist Handwerker.",
+              "translation": "Il mio vicino è artigiano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "handwerkerin",
+          "term": "Handwerkerin",
+          "meaning": "artigiana",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Handwerkerinnen",
+          "examples": [
+            {
+              "text": "Die Handwerkerin repariert den Wasserhahn.",
+              "translation": "L'artigiana ripara il rubinetto."
+            },
+            {
+              "text": "Meine Schwester ist Handwerkerin.",
+              "translation": "Mia sorella è artigiana."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hausmeister",
+          "term": "Hausmeister",
+          "meaning": "custode, tuttofare di un edificio",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Hausmeister",
+          "examples": [
+            {
+              "text": "Der Hausmeister wohnt im Haus.",
+              "translation": "Il custode abita nel palazzo."
+            },
+            {
+              "text": "Unser Hausmeister ist nett.",
+              "translation": "Il nostro custode è gentile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hausmeisterin",
+          "term": "Hausmeisterin",
+          "meaning": "custode (donna)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Hausmeisterinnen",
+          "examples": [
+            {
+              "text": "Die Hausmeisterin hilft uns.",
+              "translation": "La custode ci aiuta."
+            },
+            {
+              "text": "Unsere Hausmeisterin ist hilfsbereit.",
+              "translation": "La nostra custode è disponibile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wasserhahn",
+          "term": "Wasserhahn",
+          "meaning": "rubinetto",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Wasserhähne",
+          "examples": [
+            {
+              "text": "Der Wasserhahn ist kaputt.",
+              "translation": "Il rubinetto è rotto."
+            },
+            {
+              "text": "Der Handwerker repariert den Wasserhahn.",
+              "translation": "L'artigiano ripara il rubinetto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "steckdose",
+          "term": "Steckdose",
+          "meaning": "presa di corrente",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Steckdosen",
+          "examples": [
+            {
+              "text": "Die Steckdose ist in der Küche.",
+              "translation": "La presa è in cucina."
+            },
+            {
+              "text": "Das Kabel steckt in der Steckdose.",
+              "translation": "Il cavo è inserito nella presa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hammer",
+          "term": "Hammer",
+          "meaning": "martello",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Hämmer",
+          "examples": [
+            {
+              "text": "Der Hammer liegt auf dem Tisch.",
+              "translation": "Il martello è sul tavolo."
+            },
+            {
+              "text": "Ich brauche einen Hammer und einen Nagel.",
+              "translation": "Mi servono un martello e un chiodo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nagel",
+          "term": "Nagel",
+          "meaning": "chiodo; unghia",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Nägel",
+          "examples": [
+            {
+              "text": "Ich brauche einen Nagel.",
+              "translation": "Mi serve un chiodo."
+            },
+            {
+              "text": "Der Nagel ist zu lang.",
+              "translation": "Il chiodo è troppo lungo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "leiter",
+          "term": "Leiter",
+          "meaning": "scala (a pioli)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Leitern",
+          "examples": [
+            {
+              "text": "Die Leiter steht im Garten.",
+              "translation": "La scala è in giardino."
+            },
+            {
+              "text": "Wir brauchen eine Leiter.",
+              "translation": "Ci serve una scala."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "reparatur",
+          "term": "Reparatur",
+          "meaning": "riparazione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Reparaturen",
+          "examples": [
+            {
+              "text": "Die Reparatur ist nicht billig.",
+              "translation": "La riparazione non è economica."
+            },
+            {
+              "text": "Die Reparatur dauert zwei Stunden.",
+              "translation": "La riparazione dura due ore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "hilfsbereit",
+          "term": "hilfsbereit",
+          "meaning": "disponibile ad aiutare, servizievole",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Unser Nachbar ist hilfsbereit.",
+              "translation": "Il nostro vicino è servizievole."
+            },
+            {
+              "text": "Die Hausmeisterin ist sehr hilfsbereit.",
+              "translation": "La custode è molto servizievole."
+            }
+          ],
+          "comparative": "hilfsbereiter",
+          "superlative": "am hilfsbereitesten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "handwerker",
+            "nebenan"
+          ],
+          "explanation": "«der Mann» è maschile: «der». Le virgole sono due. Dopo la seconda il verbo della principale viene subito: «ist Handwerker». Il mestiere non vuole l'articolo.",
+          "prompt": "L'uomo che abita accanto è un artigiano.",
+          "options": [
+            "Der Mann, die nebenan wohnt, ist Handwerker.",
+            "Der Mann, dass nebenan wohnt, ist Handwerker.",
+            "Der Mann, der nebenan wohnt, ist Handwerker.",
+            "Der Mann, der nebenan wohnt, Handwerker ist."
+          ],
+          "answer": 2,
+          "id": "der-mann-der-nebenan-wohnt-c-mann",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "hausmeisterin",
+            "hilfsbereit"
+          ],
+          "explanation": "«die Hausmeisterin» è femminile: «die». Nella relativa il verbo va in fondo («uns hilft»). Dopo la seconda virgola la principale riprende con il verbo: «ist sehr hilfsbereit». «dass» non è un pronome relativo.",
+          "prompt": "La custode che ci aiuta è molto disponibile.",
+          "options": [
+            "Die Hausmeisterin, die uns hilft, ist sehr hilfsbereit.",
+            "Die Hausmeisterin, der uns hilft, ist sehr hilfsbereit.",
+            "Die Hausmeisterin, dass uns hilft, ist sehr hilfsbereit.",
+            "Die Hausmeisterin, die uns hilft, sehr hilfsbereit ist."
+          ],
+          "answer": 0,
+          "id": "der-mann-der-nebenan-wohnt-c-hausmeisterin",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "hammer"
+          ],
+          "explanation": "«der Hammer» è l'oggetto di «suche»: accusativo maschile, «den»; il soggetto è «ich». «liegen» indica dove sta: «auf dem Tisch» (dativo). Dopo la seconda virgola viene il verbo: «liegt».",
+          "prompt": "Il martello che cerco è sul tavolo.",
+          "options": [
+            "Der Hammer, der ich suche, liegt auf dem Tisch.",
+            "Der Hammer, den ich suche, auf dem Tisch liegt.",
+            "Der Hammer, den ich suche, liegt auf den Tisch.",
+            "Der Hammer, den ich suche, liegt auf dem Tisch."
+          ],
+          "answer": 3,
+          "id": "der-mann-der-nebenan-wohnt-c-hammer",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "hausmeister",
+            "hilfsbereit"
+          ],
+          "explanation": "«der Hausmeister» è maschile e soggetto della relativa: «der». La relativa è in mezzo, tra due virgole; il verbo della principale («kommt») viene dopo la seconda.",
+          "prompt": "Unser Hausmeister, ___ sehr hilfsbereit ist, kommt heute. (che; riferito a «Hausmeister»)",
+          "answers": [
+            "der"
+          ],
+          "full": "Unser Hausmeister, der sehr hilfsbereit ist, kommt heute.",
+          "id": "der-mann-der-nebenan-wohnt-f-der",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "den",
+            "die",
+            "das",
+            "dass"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "nachbarin"
+          ],
+          "explanation": "«die Nachbarin» è femminile: «die». Il soggetto della relativa è «ich», quindi «die» è accusativo. Femminile, neutro e plurale hanno la stessa forma in nominativo e accusativo.",
+          "prompt": "Meine Nachbarin, ___ ich oft sehe, ist Handwerkerin. (che; riferito a «Nachbarin»)",
+          "answers": [
+            "die"
+          ],
+          "full": "Meine Nachbarin, die ich oft sehe, ist Handwerkerin.",
+          "id": "der-mann-der-nebenan-wohnt-f-die",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "der",
+            "den",
+            "das",
+            "dem"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "handwerkerin",
+            "nebenan"
+          ],
+          "explanation": "Il verbo della relativa va in fondo e concorda con il soggetto «die Handwerkerin» (come «sie»): «wohnt».",
+          "prompt": "Die Handwerkerin, die nebenan ___, kommt morgen. (wohnen, presente)",
+          "answers": [
+            "wohnt"
+          ],
+          "full": "Die Handwerkerin, die nebenan wohnt, kommt morgen.",
+          "id": "der-mann-der-nebenan-wohnt-f-wohnt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wohnen",
+            "wohne",
+            "wohnst"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "handwerker",
+            "wasserhahn"
+          ],
+          "explanation": "La relativa sta in mezzo, tra due virgole. Dopo la seconda il verbo della principale: «repariert». «der Wasserhahn» all'accusativo: «den Wasserhahn».",
+          "prompt": "L'artigiano che abita accanto ripara il rubinetto.",
+          "answers": [
+            "Der Handwerker, der nebenan wohnt, repariert den Wasserhahn."
+          ],
+          "full": "Der Handwerker, der nebenan wohnt, repariert den Wasserhahn.",
+          "id": "der-mann-der-nebenan-wohnt-t-wasserhahn",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "steckdose"
+          ],
+          "explanation": "«die Steckdose» è femminile: «die». Il verbo della relativa va in fondo («kaputt ist»); poi, dopo la seconda virgola, la principale: «ist in der Küche».",
+          "prompt": "La presa che è rotta è in cucina.",
+          "answers": [
+            "Die Steckdose, die kaputt ist, ist in der Küche."
+          ],
+          "full": "Die Steckdose, die kaputt ist, ist in der Küche.",
+          "id": "der-mann-der-nebenan-wohnt-t-steckdose",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "nagel"
+          ],
+          "explanation": "«der Nagel» è l'oggetto di «gekauft habe»: «den». L'ausiliare «habe» va in fondo alla relativa, poi dopo la virgola il verbo «ist».",
+          "prompt": "Il chiodo che ho comprato è troppo lungo.",
+          "answers": [
+            "Der Nagel, den ich gekauft habe, ist zu lang."
+          ],
+          "full": "Der Nagel, den ich gekauft habe, ist zu lang.",
+          "id": "der-mann-der-nebenan-wohnt-t-nagel",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "reparatur"
+          ],
+          "explanation": "Frase completa: «Die Reparatur, die wir brauchen, ist nicht billig.» La relativa («die wir brauchen») sta in mezzo; il verbo «ist» segue la seconda virgola.",
+          "prompt": "La riparazione di cui abbiamo bisogno non è economica.",
+          "words": [
+            "die",
+            "Reparatur",
+            "ist",
+            "billig",
+            "brauchen",
+            "nicht",
+            "wir",
+            "Die"
+          ],
+          "answer": [
+            "Die",
+            "Reparatur",
+            "die",
+            "wir",
+            "brauchen",
+            "ist",
+            "nicht",
+            "billig"
+          ],
+          "id": "der-mann-der-nebenan-wohnt-r-reparatur",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "hausmeister",
+            "hilfsbereit"
+          ],
+          "explanation": "«der Hausmeister» = il custode (maschile); «wohnt» = abita; «im Haus» = nel palazzo; «hilfsbereit» = disponibile ad aiutare.",
+          "spoken": "Der Hausmeister, der im Haus wohnt, ist hilfsbereit.",
+          "options": [
+            "Il custode che lavora nel palazzo è disponibile.",
+            "Il custode che abita nel palazzo è disponibile.",
+            "La custode che abita nel palazzo è disponibile.",
+            "Il custode che abita nel palazzo non è disponibile."
+          ],
+          "answer": 1,
+          "id": "der-mann-der-nebenan-wohnt-h-hausmeister",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "wasserhahn"
+          ],
+          "explanation": "È «der Wasserhahn»: nei composti decide l'ultima parola, «der Hahn». Plurale: «die Wasserhähne».",
+          "noun": "Wasserhahn",
+          "answer": "masculine",
+          "id": "der-mann-der-nebenan-wohnt-g-wasserhahn",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "handwerkerin",
+            "leiter"
+          ],
+          "explanation": "La relativa «die Handwerkerin ist» sta tra due virgole; il verbo della principale «hat» viene dopo la seconda. «die Leiter» è la scala a pioli, femminile. «der Leiter», maschile, è un'altra parola: il responsabile.",
+          "spoken": "Meine Nachbarin, die Handwerkerin ist, hat eine Leiter.",
+          "answers": [
+            "Meine Nachbarin, die Handwerkerin ist, hat eine Leiter."
+          ],
+          "id": "der-mann-der-nebenan-wohnt-d-leiter",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "hast-du-einen",
+      "title": "Ne hai uno?",
+      "canDo": "So chiedere in prestito una cosa senza ripeterne il nome.",
+      "topic": "personal",
+      "grammar": "In italiano «ne» sostituisce il nome: «Hai una batteria? Ne ho una.» In tedesco non c'è una parolina così: si ripete «ein», ma con la desinenza del genere del nome che manca. Accusativo: maschile «einen», femminile «eine», neutro «eins» (anche «eines»). Nominativo maschile: «einer». Al negativo: «keinen, keine, keins», nominativo maschile «keiner», plurale «keine». Esempi: «Hast du einen Föhn? – Nein, ich habe keinen.», «Hast du ein Kabel? – Ja, ich habe eins.» Non si dice «Ich habe ein» da solo: senza nome «ein» non basta. «keiner» può anche voler dire «nessuno»: «Keiner hat einen Föhn.»",
+      "grammarTag": "pronoun-einer-keiner",
+      "intro": {
+        "text": "Senza il nome si dice «einen, eine, eins» (nominativo maschile «einer») e «keinen, keine, keins».",
+        "examples": [
+          {
+            "text": "Hast du einen Föhn? – Nein, ich habe keinen.",
+            "translation": "Hai un asciugacapelli? – No, non ne ho."
+          },
+          {
+            "text": "Hast du ein Kabel? – Ja, ich habe eins.",
+            "translation": "Hai un cavo? – Sì, ne ho uno."
+          },
+          {
+            "text": "Ich habe zwei Wecker. Einer ist kaputt.",
+            "translation": "Ho due sveglie. Una è rotta."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "einer",
+          "term": "einer",
+          "meaning": "uno, una (senza il nome): einer, eine, eins; accusativo maschile einen",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich habe zwei Wecker. Einer ist kaputt.",
+              "translation": "Ho due sveglie. Una è rotta."
+            },
+            {
+              "text": "Hast du einen Wecker? – Ja, ich habe einen.",
+              "translation": "Hai una sveglia? – Sì, ne ho una."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "keiner",
+          "term": "keiner",
+          "meaning": "nessuno; senza il nome: keiner, keine, keins; accusativo maschile keinen",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Keiner hat einen Föhn.",
+              "translation": "Nessuno ha un asciugacapelli."
+            },
+            {
+              "text": "Hast du einen Wecker? – Nein, ich habe keinen.",
+              "translation": "Hai una sveglia? – No, non ne ho."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "batterie",
+          "term": "Batterie",
+          "meaning": "batteria, pila",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Batterien",
+          "examples": [
+            {
+              "text": "Die Batterie ist leer.",
+              "translation": "La pila è scarica."
+            },
+            {
+              "text": "Ich brauche zwei Batterien für die Fernbedienung.",
+              "translation": "Mi servono due pile per il telecomando."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schere",
+          "term": "Schere",
+          "meaning": "forbici (singolare in tedesco)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Scheren",
+          "examples": [
+            {
+              "text": "Die Schere liegt auf dem Tisch.",
+              "translation": "Le forbici sono sul tavolo."
+            },
+            {
+              "text": "Hast du eine Schere?",
+              "translation": "Hai delle forbici?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "papier",
+          "term": "Papier",
+          "meaning": "carta",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Papiere",
+          "examples": [
+            {
+              "text": "Das Papier ist weiß.",
+              "translation": "La carta è bianca."
+            },
+            {
+              "text": "Ich brauche Papier für den Drucker.",
+              "translation": "Mi serve carta per la stampante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "klebstoff",
+          "term": "Klebstoff",
+          "meaning": "colla",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Klebstoffe",
+          "examples": [
+            {
+              "text": "Der Klebstoff liegt auf dem Tisch.",
+              "translation": "La colla è sul tavolo."
+            },
+            {
+              "text": "Ich brauche Klebstoff und Papier.",
+              "translation": "Mi servono colla e carta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gluehbirne",
+          "term": "Glühbirne",
+          "meaning": "lampadina",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Glühbirnen",
+          "examples": [
+            {
+              "text": "Die Glühbirne ist kaputt.",
+              "translation": "La lampadina è bruciata."
+            },
+            {
+              "text": "Ich habe keine Glühbirne.",
+              "translation": "Non ho una lampadina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "foehn",
+          "term": "Föhn",
+          "meaning": "asciugacapelli",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Föhne",
+          "examples": [
+            {
+              "text": "Der Föhn ist laut.",
+              "translation": "L'asciugacapelli è rumoroso."
+            },
+            {
+              "text": "Mein Föhn ist kaputt.",
+              "translation": "Il mio asciugacapelli è rotto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wecker",
+          "term": "Wecker",
+          "meaning": "sveglia",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Wecker",
+          "examples": [
+            {
+              "text": "Der Wecker klingelt um sechs Uhr.",
+              "translation": "La sveglia suona alle sei."
+            },
+            {
+              "text": "Ich stelle den Wecker auf sechs.",
+              "translation": "Metto la sveglia sulle sei."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "taschenlampe",
+          "term": "Taschenlampe",
+          "meaning": "torcia",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Taschenlampen",
+          "examples": [
+            {
+              "text": "Die Taschenlampe ist klein.",
+              "translation": "La torcia è piccola."
+            },
+            {
+              "text": "Ich habe eine Taschenlampe in der Tasche.",
+              "translation": "Ho una torcia in tasca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fernbedienung",
+          "term": "Fernbedienung",
+          "meaning": "telecomando",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Fernbedienungen",
+          "examples": [
+            {
+              "text": "Wo ist die Fernbedienung?",
+              "translation": "Dov'è il telecomando?"
+            },
+            {
+              "text": "Die Fernbedienung liegt auf dem Sofa.",
+              "translation": "Il telecomando è sul divano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "uebrig",
+          "term": "übrig",
+          "meaning": "rimasto, avanzato",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ist noch Kaffee übrig?",
+              "translation": "È rimasto ancora del caffè?"
+            },
+            {
+              "text": "Nein, es ist nichts mehr übrig.",
+              "translation": "No, non è rimasto più niente."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "foehn"
+          ],
+          "explanation": "«der Föhn» è maschile: la risposta accusativa è «keinen». «keine» è femminile o plurale, «kein» ha bisogno del nome, «keiner» è nominativo.",
+          "prompt": "Hai un asciugacapelli? – No, non ne ho.",
+          "options": [
+            "Hast du einen Föhn? – Nein, ich habe keine.",
+            "Hast du einen Föhn? – Nein, ich habe kein.",
+            "Hast du einen Föhn? – Nein, ich habe keinen.",
+            "Hast du einen Föhn? – Nein, ich habe keiner."
+          ],
+          "answer": 2,
+          "id": "hast-du-einen-c-foehn",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "batterie"
+          ],
+          "explanation": "«die Batterie» è femminile: senza il nome resta «eine». «einen» sarebbe maschile, «eins» neutro; «ein» da solo non si può dire.",
+          "prompt": "Io ho una batteria. Anche tu ne hai una?",
+          "options": [
+            "Ich habe eine Batterie. Hast du auch eine?",
+            "Ich habe eine Batterie. Hast du auch einen?",
+            "Ich habe eine Batterie. Hast du auch ein?",
+            "Ich habe eine Batterie. Hast du auch eins?"
+          ],
+          "answer": 0,
+          "id": "hast-du-einen-c-batterie",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "wecker",
+            "einer"
+          ],
+          "explanation": "«der Wecker» è maschile e qui è il soggetto («Einer ist kaputt»): nominativo maschile «einer». «einen» è accusativo, «eins» neutro, «ein» da solo non si dice.",
+          "prompt": "Ho due sveglie. Una è rotta.",
+          "options": [
+            "Ich habe zwei Wecker. Eins ist kaputt.",
+            "Ich habe zwei Wecker. Einen ist kaputt.",
+            "Ich habe zwei Wecker. Ein ist kaputt.",
+            "Ich habe zwei Wecker. Einer ist kaputt."
+          ],
+          "answer": 3,
+          "id": "hast-du-einen-c-wecker",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wecker"
+          ],
+          "explanation": "«der Wecker» è maschile; senza il nome, all'accusativo, si dice «einen»: «Hast du einen?».",
+          "prompt": "Mein Wecker ist kaputt. Hast du ___? (uno; riferito a «Wecker»)",
+          "answers": [
+            "einen"
+          ],
+          "full": "Mein Wecker ist kaputt. Hast du einen?",
+          "id": "hast-du-einen-f-einen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ein",
+            "eine",
+            "eins",
+            "einer"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kabel"
+          ],
+          "explanation": "«das Kabel» è neutro: senza il nome «eins» (anche «eines»). Non «ein».",
+          "prompt": "Wir haben kein Kabel mehr. Hast du ___? (uno; riferito a «Kabel»)",
+          "answers": [
+            "eins",
+            "eines"
+          ],
+          "full": "Wir haben kein Kabel mehr. Hast du eins?",
+          "id": "hast-du-einen-f-eins",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ein",
+            "einen",
+            "eine",
+            "einer"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gluehbirne"
+          ],
+          "explanation": "«die Glühbirne» è femminile: la risposta è «keine». «keiner» è il nominativo maschile.",
+          "prompt": "Hast du eine Glühbirne? – Nein, ich habe ___. (nessuna)",
+          "answers": [
+            "keine"
+          ],
+          "full": "Hast du eine Glühbirne? – Nein, ich habe keine.",
+          "id": "hast-du-einen-f-keine",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "keiner",
+            "keinen",
+            "kein",
+            "keins"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "keiner",
+            "foehn"
+          ],
+          "explanation": "«keiner» (o «niemand») = nessuno; verbo alla terza persona singolare: «hat». «der Föhn» all'accusativo: «einen Föhn».",
+          "prompt": "Nessuno ha un asciugacapelli.",
+          "answers": [
+            "Keiner hat einen Föhn.",
+            "Niemand hat einen Föhn."
+          ],
+          "full": "Keiner hat einen Föhn.",
+          "id": "hast-du-einen-t-keiner",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "taschenlampe"
+          ],
+          "explanation": "«die Taschenlampe» è femminile: «eine». In italiano «ne» sostituisce il nome; in tedesco si ripete «eine» senza il nome.",
+          "prompt": "Mi serve una torcia. Ne hai una?",
+          "answers": [
+            "Ich brauche eine Taschenlampe. Hast du eine?"
+          ],
+          "full": "Ich brauche eine Taschenlampe. Hast du eine?",
+          "id": "hast-du-einen-t-taschenlampe",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "papier",
+            "klebstoff",
+            "uebrig"
+          ],
+          "explanation": "«ob» introduce una domanda indiretta («se»): il verbo va in fondo. «Papier» e «Klebstoff» senza articolo (quantità indeterminata); «übrig sind» chiude la frase.",
+          "prompt": "Sai se sono rimasti ancora carta e colla?",
+          "answers": [
+            "Weißt du, ob noch Papier und Klebstoff übrig sind?",
+            "Weißt du, ob noch Papier und Klebstoff übrig ist?",
+            "Weißt du, ob Papier und Klebstoff noch übrig sind?",
+            "Weißt du, ob Papier und Klebstoff noch übrig ist?"
+          ],
+          "full": "Weißt du, ob noch Papier und Klebstoff übrig sind?",
+          "id": "hast-du-einen-t-uebrig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gluehbirne"
+          ],
+          "explanation": "Frase completa: «Könnten Sie mir eine Glühbirne geben?» «könnten» è la forma cortese; l'infinito «geben» va in fondo. «mir» (dativo) prima di «eine Glühbirne» (accusativo).",
+          "prompt": "Potrebbe darmi una lampadina?",
+          "words": [
+            "mir",
+            "Könnten",
+            "Sie",
+            "geben",
+            "Glühbirne",
+            "eine"
+          ],
+          "answer": [
+            "Könnten",
+            "Sie",
+            "mir",
+            "eine",
+            "Glühbirne",
+            "geben"
+          ],
+          "id": "hast-du-einen-r-gluehbirne",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "fernbedienung"
+          ],
+          "explanation": "«die Fernbedienung» = il telecomando (femminile): «keine» = non ne ho. «die Batterie» sarebbe la pila.",
+          "spoken": "Hast du eine Fernbedienung? – Nein, ich habe keine.",
+          "options": [
+            "Hai un telecomando? – Sì, ne ho uno.",
+            "Hai un telecomando? – No, non ne ho.",
+            "Hai una batteria? – No, non ne ho.",
+            "Hai un telecomando? – No, non lo voglio."
+          ],
+          "answer": 1,
+          "id": "hast-du-einen-h-fernbedienung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "schere"
+          ],
+          "explanation": "«die Schere» è femminile: «sie». Due pronomi: prima l'accusativo, poi il dativo: «sie dir».",
+          "spoken": "Du brauchst eine Schere? Ich gebe sie dir.",
+          "answers": [
+            "Du brauchst eine Schere? Ich gebe sie dir."
+          ],
+          "id": "hast-du-einen-d-schere",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "match",
+          "items": [
+            "wecker",
+            "taschenlampe",
+            "fernbedienung",
+            "klebstoff",
+            "gluehbirne"
+          ],
+          "explanation": "I nomi in «-ung» nati da un verbo sono femminili, quelli in «-e» lo sono spesso (die Fernbedienung, die Taschenlampe, die Glühbirne). «der Wecker» e «der Klebstoff» sono maschili.",
+          "pairs": [
+            {
+              "left": "der Wecker",
+              "right": "la sveglia"
+            },
+            {
+              "left": "die Taschenlampe",
+              "right": "la torcia"
+            },
+            {
+              "left": "die Fernbedienung",
+              "right": "il telecomando"
+            },
+            {
+              "left": "der Klebstoff",
+              "right": "la colla"
+            },
+            {
+              "left": "die Glühbirne",
+              "right": "la lampadina"
+            }
+          ],
+          "id": "hast-du-einen-m-geraete",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "beim-kochen",
+      "title": "Mentre cucino",
+      "canDo": "So capire e formare un nome da un verbo.",
+      "topic": "education",
+      "grammar": "Il tedesco forma molti nomi dai verbi. Primo: l'infinito diventa un nome neutro, con la maiuscola: «kochen → das Kochen», «leben → das Leben». Con «bei» + «dem» = «beim» significa «mentre, durante»: «Beim Kochen höre ich Musik.» (Mentre cucino ascolto la musica.) In italiano si usa spesso un verbo con «mentre»; in tedesco basta «beim» + infinito. Secondo: molti verbi hanno un nome in «-ung», sempre femminile, plurale «-ungen»: «erklären → die Erklärung», «lösen → die Lösung», «bestellen → die Bestellung», «ändern → die Änderung», «erfinden → die Erfindung». Attenzione: «das Kochen» si scrive con la maiuscola, e «beim kochen» è sbagliato.",
+      "grammarTag": "nouns-from-verbs",
+      "intro": {
+        "text": "Infinito = nome neutro con la maiuscola (beim Kochen = mentre cucino); i nomi in -ung sono femminili.",
+        "examples": [
+          {
+            "text": "Beim Kochen höre ich Musik.",
+            "translation": "Mentre cucino ascolto la musica."
+          },
+          {
+            "text": "Die Lösung ist einfach.",
+            "translation": "La soluzione è semplice."
+          },
+          {
+            "text": "Ich habe meine Bestellung geändert.",
+            "translation": "Ho cambiato la mia ordinazione."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "beim",
+          "term": "beim",
+          "meaning": "durante, mentre (beim + infinito); anche «da» (beim Arzt)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Beim Kochen höre ich Musik.",
+              "translation": "Mentre cucino ascolto la musica."
+            },
+            {
+              "text": "Beim Lernen trinke ich Tee.",
+              "translation": "Mentre studio bevo tè."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erklaerung",
+          "term": "Erklärung",
+          "meaning": "spiegazione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Erklärungen",
+          "examples": [
+            {
+              "text": "Die Erklärung ist kurz.",
+              "translation": "La spiegazione è breve."
+            },
+            {
+              "text": "Ich verstehe die Erklärung nicht.",
+              "translation": "Non capisco la spiegazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "loesung",
+          "term": "Lösung",
+          "meaning": "soluzione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Lösungen",
+          "examples": [
+            {
+              "text": "Die Lösung ist einfach.",
+              "translation": "La soluzione è semplice."
+            },
+            {
+              "text": "Wir brauchen eine Lösung.",
+              "translation": "Ci serve una soluzione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "loesen",
+          "term": "lösen",
+          "meaning": "lösen: risolvere (un problema)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gelöst",
+          "preterite": "löste",
+          "examples": [
+            {
+              "text": "Ich löse das Problem.",
+              "translation": "Risolvo il problema."
+            },
+            {
+              "text": "Wir haben das Problem gelöst.",
+              "translation": "Abbiamo risolto il problema."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anleitung",
+          "term": "Anleitung",
+          "meaning": "istruzioni (per l'uso), guida",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Anleitungen",
+          "examples": [
+            {
+              "text": "Die Anleitung ist lang.",
+              "translation": "Le istruzioni sono lunghe."
+            },
+            {
+              "text": "Ich lese die Anleitung zuerst.",
+              "translation": "Leggo prima le istruzioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erfindung",
+          "term": "Erfindung",
+          "meaning": "invenzione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Erfindungen",
+          "examples": [
+            {
+              "text": "Das ist eine gute Erfindung.",
+              "translation": "È una buona invenzione."
+            },
+            {
+              "text": "Die Erfindung ist neu.",
+              "translation": "L'invenzione è nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erfinden",
+          "term": "erfinden",
+          "meaning": "erfinden: inventare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erfunden",
+          "preterite": "erfand",
+          "examples": [
+            {
+              "text": "Wer hat das erfunden?",
+              "translation": "Chi l'ha inventato?"
+            },
+            {
+              "text": "Er erfindet viele Geräte.",
+              "translation": "Inventa molti apparecchi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "aenderung",
+          "term": "Änderung",
+          "meaning": "modifica, cambiamento",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Änderungen",
+          "examples": [
+            {
+              "text": "Die Änderung ist klein.",
+              "translation": "La modifica è piccola."
+            },
+            {
+              "text": "Das ist eine wichtige Änderung.",
+              "translation": "È una modifica importante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aendern",
+          "term": "ändern",
+          "meaning": "ändern: cambiare, modificare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geändert",
+          "preterite": "änderte",
+          "examples": [
+            {
+              "text": "Ich ändere das Passwort.",
+              "translation": "Cambio la password."
+            },
+            {
+              "text": "Er hat den Plan geändert.",
+              "translation": "Ha cambiato il piano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bestellung",
+          "term": "Bestellung",
+          "meaning": "ordinazione, ordine",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Bestellungen",
+          "examples": [
+            {
+              "text": "Die Bestellung ist schon da.",
+              "translation": "L'ordine è già arrivato."
+            },
+            {
+              "text": "Meine Bestellung kommt morgen.",
+              "translation": "Il mio ordine arriva domani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verbessern",
+          "term": "verbessern",
+          "meaning": "verbessern: migliorare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verbessert",
+          "preterite": "verbesserte",
+          "examples": [
+            {
+              "text": "Ich verbessere mein Deutsch.",
+              "translation": "Miglioro il mio tedesco."
+            },
+            {
+              "text": "Das Programm verbessert das Foto.",
+              "translation": "Il programma migliora la foto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "leben-life",
+          "term": "Leben",
+          "meaning": "vita",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Leben",
+          "examples": [
+            {
+              "text": "Das Leben ist schön.",
+              "translation": "La vita è bella."
+            },
+            {
+              "text": "Mein Leben ist einfach.",
+              "translation": "La mia vita è semplice."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "beim"
+          ],
+          "explanation": "«beim» = «bei dem»: «beim Kochen» = mentre cucino; «das Kochen» è un nome neutro. Dopo «Beim Kochen» (primo posto) viene il verbo: «höre ich». «im» sarebbe «in dem».",
+          "prompt": "Mentre cucino ascolto la musica.",
+          "options": [
+            "Beim Kochen ich höre Musik.",
+            "Beim Kochen hören ich Musik.",
+            "Beim Kochen höre ich Musik.",
+            "Im Kochen höre ich Musik."
+          ],
+          "answer": 2,
+          "id": "beim-kochen-c-kochen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "erklaerung",
+            "loesung"
+          ],
+          "explanation": "«mit» vuole il dativo: «mit dieser Erklärung» (femminile). Nel Perfekt: «habe ... verstanden», con il participio in fondo. «die Erklärung» e «die Lösung» sono femminili, come i nomi in «-ung» nati da un verbo.",
+          "prompt": "Con questa spiegazione ho capito la soluzione.",
+          "options": [
+            "Mit dieser Erklärung habe ich die Lösung verstanden.",
+            "Mit diese Erklärung habe ich die Lösung verstanden.",
+            "Mit dieser Erklärung habe ich die Lösung verstehen.",
+            "Mit dieser Erklärung habe ich die Lösung versteht."
+          ],
+          "answer": 0,
+          "id": "beim-kochen-c-erklaerung",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "loesen"
+          ],
+          "explanation": "Con «einfach» + infinito si usa «zu» subito prima dell'ultimo verbo: «das Problem zu lösen». Ci vuole la virgola prima dell'infinito con «zu».",
+          "prompt": "Non è facile risolvere il problema.",
+          "options": [
+            "Es ist nicht einfach, das Problem lösen.",
+            "Es ist nicht einfach, das Problem lösen zu.",
+            "Es ist nicht einfach, zu das Problem lösen.",
+            "Es ist nicht einfach, das Problem zu lösen."
+          ],
+          "answer": 3,
+          "id": "beim-kochen-c-loesen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "anleitung"
+          ],
+          "explanation": "«die Anleitung» è un nome femminile in «-ung»: si scrive con la maiuscola. In tedesco si dice di solito «die Anleitung», anche se in italiano «le istruzioni» è plurale.",
+          "prompt": "Ich lese zuerst die ___. (le istruzioni)",
+          "answers": [
+            "Anleitung",
+            "Anleitungen"
+          ],
+          "full": "Ich lese zuerst die Anleitung.",
+          "id": "beim-kochen-f-anleitung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Anleiten"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "aenderung"
+          ],
+          "explanation": "«ändern → die Änderung»: nome femminile in «-ung». Si può dire anche il plurale «die Änderungen».",
+          "prompt": "Ich habe die ___ in der Datei gespeichert. (modifica)",
+          "answers": [
+            "Änderung",
+            "Änderungen"
+          ],
+          "full": "Ich habe die Änderung in der Datei gespeichert.",
+          "id": "beim-kochen-f-aenderung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Ändern",
+            "Anderung"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "beim"
+          ],
+          "explanation": "«mentre» + infinito nominale si dice «beim» (= bei dem): «Beim Lernen». «im» = in dem, «mit» vuole il dativo.",
+          "prompt": "___ Lernen höre ich keine Musik. (mentre)",
+          "answers": [
+            "Beim"
+          ],
+          "full": "Beim Lernen höre ich keine Musik.",
+          "id": "beim-kochen-f-beim",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Im",
+            "Bei",
+            "Mit",
+            "Vom"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "aendern"
+          ],
+          "explanation": "Domanda indiretta: dopo «wie» il verbo va in fondo: «man das Passwort ändert». «man» = si (impersonale), con la forma di «er».",
+          "prompt": "Sai come si cambia la password?",
+          "answers": [
+            "Weißt du, wie man das Passwort ändert?"
+          ],
+          "full": "Weißt du, wie man das Passwort ändert?",
+          "id": "beim-kochen-t-man",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verbessern",
+            "erfindung",
+            "leben-life"
+          ],
+          "explanation": "«die Erfindung» è femminile: «diese». «das Leben» è un nome neutro (da «leben»). «verbessern» si coniuga come «er verbessert».",
+          "prompt": "Questa invenzione migliora la vita.",
+          "answers": [
+            "Diese Erfindung verbessert das Leben."
+          ],
+          "full": "Diese Erfindung verbessert das Leben.",
+          "id": "beim-kochen-t-erfindung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bestellung"
+          ],
+          "explanation": "«die Bestellung» è femminile. «ankommen» (e «kommen») vogliono «sein»: «ist angekommen», con il participio in fondo. Va bene anche il Präteritum: «kam gestern an».",
+          "prompt": "L'ordinazione è arrivata ieri.",
+          "answers": [
+            "Die Bestellung ist gestern angekommen.",
+            "Die Bestellung ist gestern gekommen.",
+            "Die Bestellung kam gestern an.",
+            "Die Bestellung kam gestern."
+          ],
+          "full": "Die Bestellung ist gestern angekommen.",
+          "id": "beim-kochen-t-bestellung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "erfinden"
+          ],
+          "explanation": "Frase completa: «Wer hat diese App erfunden?» Il participio «erfunden» (senza «ge-») va in fondo. «die App» è femminile: «diese».",
+          "prompt": "Chi ha inventato questa app?",
+          "words": [
+            "erfunden",
+            "Wer",
+            "hat",
+            "diese",
+            "App"
+          ],
+          "answer": [
+            "Wer",
+            "hat",
+            "diese",
+            "App",
+            "erfunden"
+          ],
+          "id": "beim-kochen-r-erfinden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "leben-life"
+          ],
+          "explanation": "È «das Leben»: l'infinito usato come nome è sempre neutro, anche se in italiano «la vita» è femminile.",
+          "noun": "Leben",
+          "answer": "neuter",
+          "id": "beim-kochen-g-leben",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "match",
+          "items": [
+            "erklaerung",
+            "loesung",
+            "anleitung",
+            "erfindung",
+            "aenderung"
+          ],
+          "explanation": "I nomi in «-ung» nati da un verbo sono femminili e al plurale prendono «-en»: «die Erklärungen», «die Lösungen».",
+          "pairs": [
+            {
+              "left": "die Erklärung",
+              "right": "la spiegazione"
+            },
+            {
+              "left": "die Lösung",
+              "right": "la soluzione"
+            },
+            {
+              "left": "die Anleitung",
+              "right": "le istruzioni"
+            },
+            {
+              "left": "die Erfindung",
+              "right": "l'invenzione"
+            },
+            {
+              "left": "die Änderung",
+              "right": "la modifica"
+            }
+          ],
+          "id": "beim-kochen-m-ung",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "anleitung",
+            "bestellung",
+            "aenderung",
+            "steckdose"
+          ],
+          "explanation": "Nel testo ci sono frasi relative («die Lampe, die ich so lange gesucht habe»), «man» e nomi in «-ung» come «Anleitung», «Bestellung», «Änderung».",
+          "passage": "Ich habe im Internet eine Lampe bestellt. Gestern kam das Paket. In der Anleitung steht: «Man steckt das Kabel in die Steckdose.» Ich habe die Anleitung noch einmal gelesen. Ich habe alles gemacht, aber die Lampe, die ich so lange gesucht habe, funktioniert nicht. Die Glühbirne, die ich gekauft habe, ist neu, und die Steckdose ist nicht kaputt. Dann habe ich die Firma angerufen. Eine Frau hat gesagt: «Das ist ein Fehler bei der Bestellung. Wir machen eine Änderung, und Sie bekommen eine neue Lampe.»",
+          "questions": [
+            {
+              "prompt": "Che cosa dicono le istruzioni?",
+              "options": [
+                "Che si deve cambiare la lampadina ogni anno.",
+                "Che si inserisce il cavo nella presa.",
+                "Che si deve chiamare subito la ditta."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Che cosa ha controllato chi scrive?",
+              "options": [
+                "Che la lampadina è nuova e la presa non è rotta.",
+                "Che il cavo è troppo corto per la presa della cucina.",
+                "Che il pacco era vuoto e che la lampada manca."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa promette la ditta?",
+              "options": [
+                "I soldi indietro.",
+                "Una visita a casa.",
+                "Una modifica dell'ordine e una lampada nuova."
+              ],
+              "answer": 2
+            }
+          ],
+          "id": "beim-kochen-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
