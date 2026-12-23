@@ -660,6 +660,84 @@
         "adjective-endings-accusative",
         "noun-plurals"
       ]
+    },
+    {
+      "tag": "comparative-er-als",
+      "label": "kleiner als",
+      "dependsOn": [
+        "adjective-after-sein"
+      ]
+    },
+    {
+      "tag": "comparative-irregular",
+      "label": "besser, mehr, höher, älter",
+      "dependsOn": [
+        "comparative-er-als",
+        "gern-lieber"
+      ]
+    },
+    {
+      "tag": "comparison-so-wie",
+      "label": "so schnell wie",
+      "dependsOn": [
+        "comparative-er-als"
+      ]
+    },
+    {
+      "tag": "superlative-am",
+      "label": "am schnellsten",
+      "dependsOn": [
+        "comparative-irregular"
+      ]
+    },
+    {
+      "tag": "superlative-attributive",
+      "label": "der höchste Berg",
+      "dependsOn": [
+        "superlative-am",
+        "adjective-endings-definite",
+        "adjective-endings-accusative"
+      ]
+    },
+    {
+      "tag": "reflexive-accusative",
+      "label": "sich freuen: mich, dich, sich",
+      "dependsOn": [
+        "accusative-pronouns"
+      ]
+    },
+    {
+      "tag": "reflexive-word-order",
+      "label": "Ich habe mich verletzt",
+      "dependsOn": [
+        "reflexive-accusative",
+        "perfect-without-ge",
+        "subordinate-verb-cluster"
+      ]
+    },
+    {
+      "tag": "reflexive-dative",
+      "label": "Ich putze mir die Zähne",
+      "dependsOn": [
+        "reflexive-accusative",
+        "dative-pronouns-plural"
+      ]
+    },
+    {
+      "tag": "konjunktiv-sollte",
+      "label": "Du solltest ...",
+      "dependsOn": [
+        "modal-sollen",
+        "modal-preterite"
+      ]
+    },
+    {
+      "tag": "connector-deshalb",
+      "label": "deshalb: perciò",
+      "dependsOn": [
+        "inversion-after-time",
+        "subordinate-weil"
+      ]
     }
   ]
 }

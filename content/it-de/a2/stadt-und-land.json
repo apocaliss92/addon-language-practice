@@ -1,0 +1,2415 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A2",
+  "id": "stadt-und-land",
+  "title": "Città e campagna",
+  "lessons": [
+    {
+      "id": "ruhiger-als-in-der-stadt",
+      "title": "Più tranquillo che in città",
+      "canDo": "So confrontare la vita in città e in campagna.",
+      "topic": "public",
+      "grammar": "Per dire «più ...» si aggiunge «-er» all'aggettivo e si usa «als» per il secondo termine: «ruhig» → «ruhiger als». Non si dice «mehr ruhig»: davanti all'aggettivo non c'è nessun «mehr». Gli aggettivi in «-el» ed «-er» perdono una «e»: «teuer» → «teurer», «dunkel» → «dunkler». Dopo «als» il secondo termine ha lo stesso caso del primo: «Mein Bruder ist lauter als ich», non «als mich». «Auf dem Land» vuol dire «in campagna», mentre «in diesem Land» è «in questo paese». Alcuni aggettivi brevi prendono anche l'umlaut («alt» → «älter»): li vedi nella prossima lezione.",
+      "grammarTag": "comparative-er-als",
+      "intro": {
+        "text": "Aggettivo + «-er» + «als»: «ruhig» → «ruhiger als». Mai «mehr ruhig».",
+        "examples": [
+          {
+            "text": "Das Land ist ruhiger als die Stadt.",
+            "translation": "La campagna è più tranquilla della città."
+          },
+          {
+            "text": "In der Stadt ist es lauter als auf dem Land.",
+            "translation": "In città è più rumoroso che in campagna."
+          },
+          {
+            "text": "Eine Wohnung in der Stadt ist teurer als auf dem Land.",
+            "translation": "Un appartamento in città costa più che in campagna."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "als-comparison",
+          "term": "als",
+          "meaning": "di, che (nel confronto)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Dorf ist kleiner als die Stadt.",
+              "translation": "Il villaggio è più piccolo della città."
+            },
+            {
+              "text": "Mein Bruder ist lauter als ich.",
+              "translation": "Mio fratello è più rumoroso di me."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "grossstadt",
+          "term": "Großstadt",
+          "meaning": "grande città",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Großstädte",
+          "examples": [
+            {
+              "text": "Berlin ist eine Großstadt.",
+              "translation": "Berlino è una grande città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kleinstadt",
+          "term": "Kleinstadt",
+          "meaning": "piccola città, cittadina",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Kleinstädte",
+          "examples": [
+            {
+              "text": "Ich wohne in einer Kleinstadt.",
+              "translation": "Abito in una cittadina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "landschaft",
+          "term": "Landschaft",
+          "meaning": "paesaggio",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Landschaften",
+          "examples": [
+            {
+              "text": "Die Landschaft hier ist sehr schön.",
+              "translation": "Il paesaggio qui è molto bello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verkehr",
+          "term": "Verkehr",
+          "meaning": "traffico",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "In der Großstadt gibt es viel Verkehr.",
+              "translation": "Nella grande città c'è molto traffico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einwohner",
+          "term": "Einwohner",
+          "meaning": "abitante",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Einwohner",
+          "examples": [
+            {
+              "text": "Das Dorf hat nur hundert Einwohner.",
+              "translation": "Il villaggio ha solo cento abitanti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "feld",
+          "term": "Feld",
+          "meaning": "campo",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Felder",
+          "examples": [
+            {
+              "text": "Um das Dorf gibt es viele Felder.",
+              "translation": "Intorno al villaggio ci sono molti campi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "hektisch",
+          "term": "hektisch",
+          "meaning": "frenetico, agitato",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Der Tag in der Stadt ist oft hektisch.",
+              "translation": "La giornata in città è spesso frenetica."
+            }
+          ],
+          "comparative": "hektischer",
+          "superlative": "am hektischsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gemuetlich",
+          "term": "gemütlich",
+          "meaning": "accogliente, piacevole",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Unser Wohnzimmer ist klein, aber gemütlich.",
+              "translation": "Il nostro soggiorno è piccolo, ma accogliente."
+            }
+          ],
+          "comparative": "gemütlicher",
+          "superlative": "am gemütlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "breit",
+          "term": "breit",
+          "meaning": "largo",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Die Straße ist sehr breit.",
+              "translation": "La strada è molto larga."
+            }
+          ],
+          "comparative": "breiter",
+          "superlative": "am breitesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "schmal",
+          "term": "schmal",
+          "meaning": "stretto",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Der Weg ist schmal.",
+              "translation": "Il sentiero è stretto."
+            }
+          ],
+          "comparative": "schmaler",
+          "superlative": "am schmalsten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umgebung",
+          "term": "Umgebung",
+          "meaning": "dintorni, zona intorno",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Umgebungen",
+          "examples": [
+            {
+              "text": "Die Umgebung ist sehr ruhig.",
+              "translation": "I dintorni sono molto tranquilli."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "als-comparison",
+            "land",
+            "stadt",
+            "ruhig"
+          ],
+          "explanation": "Si aggiunge «-er» all'aggettivo e si usa «als»: «ruhiger als». «mehr ruhig» non esiste; «wie» serve per dire «uguale» e lo vedrai più avanti.",
+          "prompt": "La campagna è più tranquilla della città.",
+          "options": [
+            "Das Land ist mehr ruhig als die Stadt.",
+            "Das Land ist ruhig als die Stadt.",
+            "Das Land ist ruhiger als die Stadt.",
+            "Das Land ist ruhiger wie die Stadt."
+          ],
+          "answer": 2,
+          "id": "ruhiger-als-in-der-stadt-c-ruhiger",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "breit",
+            "strasse"
+          ],
+          "explanation": "«breit» + «-er» = «breiter»; poi «als». Senza «-er» manca il confronto, e «mehr» non si aggiunge mai davanti a un comparativo già formato.",
+          "prompt": "La strada è più larga del sentiero.",
+          "options": [
+            "Die Straße ist breiter als der Weg.",
+            "Die Straße ist mehr breit als der Weg.",
+            "Die Straße ist breit als der Weg.",
+            "Die Straße ist mehr breiter als der Weg."
+          ],
+          "answer": 0,
+          "id": "ruhiger-als-in-der-stadt-c-breiter",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "gemuetlich",
+            "dorf"
+          ],
+          "explanation": "«gemütlich» + «-er» = «gemütlicher», e il secondo termine ha bisogno di «als».",
+          "prompt": "Il villaggio è più accogliente della città.",
+          "options": [
+            "Das Dorf ist gemütlich als die Stadt.",
+            "Das Dorf ist mehr gemütlich als die Stadt.",
+            "Das Dorf ist gemütlicher die Stadt.",
+            "Das Dorf ist gemütlicher als die Stadt."
+          ],
+          "answer": 3,
+          "id": "ruhiger-als-in-der-stadt-c-gemuetlicher",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kleinstadt",
+            "grossstadt",
+            "klein"
+          ],
+          "explanation": "«klein» + «-er» = «kleiner». Il confronto continua con «als».",
+          "prompt": "Die Kleinstadt ist ___ als die Großstadt. (klein)",
+          "answers": [
+            "kleiner"
+          ],
+          "full": "Die Kleinstadt ist kleiner als die Großstadt.",
+          "id": "ruhiger-als-in-der-stadt-f-klein",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schmal",
+            "weg",
+            "strasse"
+          ],
+          "explanation": "«schmal» + «-er» = «schmaler»; l'umlaut non serve qui.",
+          "prompt": "Der Weg ist ___ als die Straße. (schmal)",
+          "answers": [
+            "schmaler"
+          ],
+          "full": "Der Weg ist schmaler als die Straße.",
+          "id": "ruhiger-als-in-der-stadt-f-schmal",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "als-comparison",
+            "ruhig"
+          ],
+          "explanation": "Dopo il comparativo si usa «als»: «ruhiger als die Stadt». Con «finden» il comparativo sta dopo l'oggetto: «Ich finde das Land ruhiger».",
+          "prompt": "Ich finde das Land ruhiger ___ die Stadt.",
+          "answers": [
+            "als"
+          ],
+          "full": "Ich finde das Land ruhiger als die Stadt.",
+          "id": "ruhiger-als-in-der-stadt-f-als",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verkehr",
+            "stadt",
+            "land"
+          ],
+          "explanation": "«es gibt» + accusativo; «mehr Verkehr» (davanti a un nome «mehr» va bene) e poi «als auf dem Land». «Auf dem Land» = in campagna.",
+          "prompt": "In città c'è più traffico che in campagna.",
+          "answers": [
+            "In der Stadt gibt es mehr Verkehr als auf dem Land.",
+            "In der Stadt ist mehr Verkehr als auf dem Land.",
+            "Es gibt in der Stadt mehr Verkehr als auf dem Land."
+          ],
+          "full": "In der Stadt gibt es mehr Verkehr als auf dem Land.",
+          "id": "ruhiger-als-in-der-stadt-t-verkehr",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "einwohner",
+            "dorf"
+          ],
+          "explanation": "«der Einwohner» al plurale non cambia: «hundert Einwohner». «nur» sta davanti al numero.",
+          "prompt": "Il villaggio ha solo cento abitanti.",
+          "answers": [
+            "Das Dorf hat nur hundert Einwohner.",
+            "Das Dorf hat nur 100 Einwohner.",
+            "Das Dorf hat nur einhundert Einwohner."
+          ],
+          "full": "Das Dorf hat nur hundert Einwohner.",
+          "id": "ruhiger-als-in-der-stadt-t-einwohner",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "feld",
+            "dorf"
+          ],
+          "explanation": "«um» + accusativo: «um das Dorf». «das Feld» al plurale fa «Felder». I campi «liegen» («giacciono») intorno al villaggio.",
+          "prompt": "Intorno al villaggio ci sono molti campi.",
+          "answers": [
+            "Um das Dorf gibt es viele Felder.",
+            "Um das Dorf liegen viele Felder."
+          ],
+          "full": "Um das Dorf gibt es viele Felder.",
+          "id": "ruhiger-als-in-der-stadt-t-felder",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "hektisch",
+            "stadt",
+            "dorf"
+          ],
+          "explanation": "«hektisch» + «-er» = «hektischer»; «als» introduce il secondo termine: «als das Dorf».",
+          "prompt": "La città è più frenetica del villaggio.",
+          "words": [
+            "Stadt",
+            "Die",
+            "ist",
+            "das",
+            "Dorf",
+            "als",
+            "hektischer"
+          ],
+          "answer": [
+            "Die",
+            "Stadt",
+            "ist",
+            "hektischer",
+            "als",
+            "das",
+            "Dorf"
+          ],
+          "id": "ruhiger-als-in-der-stadt-r-hektischer",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ruhig",
+            "land"
+          ],
+          "explanation": "Frase completa: «Ich glaube, dass das Land ruhiger ist.» Dopo «dass» il verbo va in fondo; la virgola è prima di «dass».",
+          "prompt": "Credo che la campagna sia più tranquilla.",
+          "words": [
+            "ist",
+            "das",
+            "glaube",
+            "Ich",
+            "ruhiger",
+            "dass",
+            "Land"
+          ],
+          "answer": [
+            "Ich",
+            "glaube",
+            "dass",
+            "das",
+            "Land",
+            "ruhiger",
+            "ist"
+          ],
+          "id": "ruhiger-als-in-der-stadt-r-dass",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "landschaft",
+            "umgebung"
+          ],
+          "explanation": "«die Landschaft» è il paesaggio, «die Umgebung» sono i dintorni; «schön» vuol dire bello.",
+          "spoken": "Die Landschaft in der Umgebung ist sehr schön.",
+          "options": [
+            "Il traffico nei dintorni è molto forte.",
+            "Il paesaggio nei dintorni è molto bello.",
+            "Il paesaggio in centro è molto bello.",
+            "Il paesaggio nei dintorni è molto brutto."
+          ],
+          "answer": 1,
+          "id": "ruhiger-als-in-der-stadt-h-landschaft",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "landschaft"
+          ],
+          "explanation": "È «die Landschaft», femminile (come tutte le parole in «-schaft»). Il plurale è «die Landschaften».",
+          "noun": "Landschaft",
+          "answer": "feminine",
+          "id": "ruhiger-als-in-der-stadt-g-landschaft",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "besser-und-hoeher",
+      "title": "Migliore, più alto, di più",
+      "canDo": "So usare i confronti più comuni, anche quelli irregolari.",
+      "topic": "public",
+      "grammar": "Molti aggettivi brevi prendono l'umlaut nel comparativo: «alt» → «älter», «groß» → «größer», «jung» → «jünger», «kalt» → «kälter», «warm» → «wärmer», «lang» → «länger», «stark» → «stärker», «klug» → «klüger». Alcuni sono irregolari e vanno imparati: «gut» → «besser», «viel» → «mehr», «gern» → «lieber», «hoch» → «höher» (la «c» sparisce). «gefährlich» invece è regolare: «gefährlicher». Con «viel» si dice «mehr Zeit als du», non «vieler». Anche «noch» rinforza il comparativo: «noch besser».",
+      "grammarTag": "comparative-irregular",
+      "intro": {
+        "text": "Umlaut: «alt» → «älter». Irregolari: «gut» → «besser», «viel» → «mehr», «gern» → «lieber», «hoch» → «höher».",
+        "examples": [
+          {
+            "text": "Der Berg ist höher als der Hügel.",
+            "translation": "La montagna è più alta della collina."
+          },
+          {
+            "text": "Mein Bruder ist älter als ich.",
+            "translation": "Mio fratello è più vecchio di me."
+          },
+          {
+            "text": "Ich trinke lieber Tee als Kaffee.",
+            "translation": "Bevo più volentieri tè che caffè."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "hoch",
+          "term": "hoch",
+          "meaning": "alto (in altezza)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Der Berg ist sehr hoch.",
+              "translation": "La montagna è molto alta."
+            }
+          ],
+          "comparative": "höher",
+          "superlative": "am höchsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "niedrig",
+          "term": "niedrig",
+          "meaning": "basso",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Haus ist niedrig.",
+              "translation": "La casa è bassa."
+            }
+          ],
+          "comparative": "niedriger",
+          "superlative": "am niedrigsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "tief",
+          "term": "tief",
+          "meaning": "profondo; basso (di posizione)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Wasser ist hier sehr tief.",
+              "translation": "L'acqua qui è molto profonda."
+            }
+          ],
+          "comparative": "tiefer",
+          "superlative": "am tiefsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "stark",
+          "term": "stark",
+          "meaning": "forte",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Mein Bruder ist sehr stark.",
+              "translation": "Mio fratello è molto forte."
+            }
+          ],
+          "comparative": "stärker",
+          "superlative": "am stärksten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "schwach",
+          "term": "schwach",
+          "meaning": "debole",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Der Wind ist heute schwach.",
+              "translation": "Oggi il vento è debole."
+            }
+          ],
+          "comparative": "schwächer",
+          "superlative": "am schwächsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "klug",
+          "term": "klug",
+          "meaning": "intelligente, saggio",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Meine Schwester ist sehr klug.",
+              "translation": "Mia sorella è molto intelligente."
+            }
+          ],
+          "comparative": "klüger",
+          "superlative": "am klügsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "dumm",
+          "term": "dumm",
+          "meaning": "stupido",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das war eine dumme Idee.",
+              "translation": "È stata un'idea stupida."
+            }
+          ],
+          "comparative": "dümmer",
+          "superlative": "am dümmsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gefaehrlich",
+          "term": "gefährlich",
+          "meaning": "pericoloso",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Die Straße ist im Winter gefährlich.",
+              "translation": "In inverno la strada è pericolosa."
+            }
+          ],
+          "comparative": "gefährlicher",
+          "superlative": "am gefährlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "viel",
+          "term": "viel",
+          "meaning": "molto",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich habe heute viel Arbeit.",
+              "translation": "Oggi ho molto lavoro."
+            },
+            {
+              "text": "In Berlin wohnen mehr Menschen als in Wien.",
+              "translation": "A Berlino abitano più persone che a Vienna."
+            }
+          ],
+          "comparative": "mehr",
+          "superlative": "am meisten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "huegel",
+          "term": "Hügel",
+          "meaning": "collina",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Hügel",
+          "examples": [
+            {
+              "text": "Das Dorf liegt auf einem Hügel.",
+              "translation": "Il villaggio sta su una collina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tal",
+          "term": "Tal",
+          "meaning": "valle",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Täler",
+          "examples": [
+            {
+              "text": "Das Dorf liegt im Tal.",
+              "translation": "Il villaggio sta nella valle."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hoehe",
+          "term": "Höhe",
+          "meaning": "altezza",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Höhen",
+          "examples": [
+            {
+              "text": "Aus dieser Höhe sieht man die Stadt.",
+              "translation": "Da questa altezza si vede la città."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "hoch",
+            "huegel"
+          ],
+          "explanation": "«hoch» perde la «c» e prende l'umlaut: «höher». «mehr hoch» non esiste.",
+          "prompt": "La montagna è più alta della collina.",
+          "options": [
+            "Der Berg ist höcher als der Hügel.",
+            "Der Berg ist höher als der Hügel.",
+            "Der Berg ist mehr hoch als der Hügel.",
+            "Der Berg ist hoch als der Hügel."
+          ],
+          "answer": 1,
+          "id": "besser-und-hoeher-c-hoch",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "niedrig"
+          ],
+          "explanation": "«niedrig» è regolare: «niedriger». Il secondo termine vuole «als», non «wie».",
+          "prompt": "Questa casa è più bassa della mia.",
+          "options": [
+            "Dieses Haus ist mehr niedrig als mein Haus.",
+            "Dieses Haus ist niedrig als mein Haus.",
+            "Dieses Haus ist niedriger wie mein Haus.",
+            "Dieses Haus ist niedriger als mein Haus."
+          ],
+          "answer": 3,
+          "id": "besser-und-hoeher-c-niedrig",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "klug"
+          ],
+          "explanation": "«klug» prende l'umlaut: «klüger». Dopo «als» c'è lo stesso caso di «mein Bruder»: nominativo, quindi «ich».",
+          "prompt": "Mio fratello è più intelligente di me.",
+          "options": [
+            "Mein Bruder ist klüger als ich.",
+            "Mein Bruder ist kluger als ich.",
+            "Mein Bruder ist mehr klug als ich.",
+            "Mein Bruder ist klüger als mich."
+          ],
+          "answer": 0,
+          "id": "besser-und-hoeher-c-klug",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schwach"
+          ],
+          "explanation": "«schwach» prende l'umlaut nel comparativo: «schwächer».",
+          "prompt": "Der Wind ist heute ___ als gestern. (schwach)",
+          "answers": [
+            "schwächer"
+          ],
+          "full": "Der Wind ist heute schwächer als gestern.",
+          "id": "besser-und-hoeher-f-schwach",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "tief",
+            "tal",
+            "huegel"
+          ],
+          "explanation": "«tief» + «-er» = «tiefer». Una cosa «liegt» («giace») più in basso: «liegt tiefer».",
+          "prompt": "Das Tal liegt ___ als der Hügel. (tief)",
+          "answers": [
+            "tiefer"
+          ],
+          "full": "Das Tal liegt tiefer als der Hügel.",
+          "id": "besser-und-hoeher-f-tief",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gern"
+          ],
+          "explanation": "«gern» → «lieber» (irregolare). Dopo «weil» il verbo va in fondo: «weil er bequemer ist».",
+          "prompt": "Ich fahre gern Bus, aber ich fahre ___ mit dem Zug, weil er bequemer ist. (più volentieri)",
+          "answers": [
+            "lieber"
+          ],
+          "full": "Ich fahre gern Bus, aber ich fahre lieber mit dem Zug, weil er bequemer ist.",
+          "id": "besser-und-hoeher-f-lieber",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "stark"
+          ],
+          "explanation": "«stark» prende l'umlaut: «stärker». Dopo «als» il nominativo: «als ich».",
+          "prompt": "Mia sorella è più forte di me.",
+          "answers": [
+            "Meine Schwester ist stärker als ich."
+          ],
+          "full": "Meine Schwester ist stärker als ich.",
+          "id": "besser-und-hoeher-t-stark",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "dumm"
+          ],
+          "explanation": "«dumm» prende l'umlaut e raddoppia la «m» già presente: «dümmer». «Idee» è femminile: «diese Idee».",
+          "prompt": "Questa idea è più stupida.",
+          "answers": [
+            "Diese Idee ist dümmer."
+          ],
+          "full": "Diese Idee ist dümmer.",
+          "id": "besser-und-hoeher-t-dumm",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "viel"
+          ],
+          "explanation": "«viel» → «mehr» (irregolare); poi «als du». Non si dice «vieler».",
+          "prompt": "Ho più tempo di te.",
+          "answers": [
+            "Ich habe mehr Zeit als du."
+          ],
+          "full": "Ich habe mehr Zeit als du.",
+          "id": "besser-und-hoeher-t-mehr",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gut"
+          ],
+          "explanation": "«gut» → «besser» (irregolare). Anche «Heute ist das Wetter besser als gestern» è giusto.",
+          "prompt": "Oggi il tempo è migliore di ieri.",
+          "words": [
+            "als",
+            "gestern",
+            "besser",
+            "Das",
+            "heute",
+            "Wetter",
+            "ist"
+          ],
+          "answer": [
+            "Das",
+            "Wetter",
+            "ist",
+            "heute",
+            "besser",
+            "als",
+            "gestern"
+          ],
+          "orders": [
+            [
+              "Heute",
+              "ist",
+              "das",
+              "Wetter",
+              "besser",
+              "als",
+              "gestern"
+            ]
+          ],
+          "id": "besser-und-hoeher-r-besser",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "hoehe"
+          ],
+          "explanation": "«aus» + dativo: «aus dieser Höhe». «man» (si) vuole il verbo alla terza persona: «sieht».",
+          "prompt": "Da questa altezza si vede la valle.",
+          "words": [
+            "Höhe",
+            "das",
+            "dieser",
+            "sieht",
+            "Aus",
+            "man",
+            "Tal"
+          ],
+          "answer": [
+            "Aus",
+            "dieser",
+            "Höhe",
+            "sieht",
+            "man",
+            "das",
+            "Tal"
+          ],
+          "id": "besser-und-hoeher-r-hoehe",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "gefaehrlich"
+          ],
+          "explanation": "«gefährlich» + «-er» = «gefährlicher»: «più pericolosa». «im Winter» = in inverno.",
+          "spoken": "Im Winter ist die Straße gefährlicher als im Sommer.",
+          "options": [
+            "In inverno la strada è più larga che in estate.",
+            "In estate la strada è più pericolosa che in inverno.",
+            "In inverno la strada è più pericolosa che in estate.",
+            "In inverno la strada è meno pericolosa che in estate."
+          ],
+          "answer": 2,
+          "id": "besser-und-hoeher-h-gefaehrlich",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "hoch",
+            "klug",
+            "stark"
+          ],
+          "explanation": "«ö» e «ü» sono vocali arrotondate: per la «ö» di «höher» di' «e» con le labbra come per «o»; per la «ü» di «klüger» di' «i» con le labbra come per «u». La «ä» di «stärker» è breve, come una «e» aperta. La «r» è in gola, mai arrotolata; in «-er» finale diventa quasi una «a» breve.",
+          "phrase": "Höher, klüger, stärker.",
+          "meaning": "più alto, più intelligente, più forte",
+          "id": "besser-und-hoeher-p-hoeher",
+          "skill": "speaking",
+          "activity": "speaking"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "huegel"
+          ],
+          "explanation": "È «der Hügel», maschile. Il plurale è uguale: «die Hügel».",
+          "noun": "Hügel",
+          "answer": "masculine",
+          "id": "besser-und-hoeher-g-huegel",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "so-schnell-wie-der-zug",
+      "title": "Veloce come il treno",
+      "canDo": "So dire che due cose sono uguali o diverse e scegliere un mezzo.",
+      "topic": "public",
+      "grammar": "Per dire che due cose sono uguali si usa «so» + aggettivo + «wie»: «Der Zug ist so schnell wie das Auto». L'aggettivo non cambia. Con «nicht» si dice che una delle due è inferiore: «Das Fahrrad ist nicht so schnell wie der Bus». «genauso ... wie» rinforza l'uguaglianza: «genauso schnell wie». Attenzione: dopo il comparativo vuole «als» («schneller als»), dopo «so» o «genauso» vuole «wie». Anche «anders» chiede «als»: «Hier ist es anders als in Italien». «vergleichen» si costruisce con «mit»: «den Zug mit dem Bus vergleichen».",
+      "grammarTag": "comparison-so-wie",
+      "intro": {
+        "text": "Uguale: «so ... wie». Inferiore: «nicht so ... wie». Dopo il comparativo: «als». Anche «anders als».",
+        "examples": [
+          {
+            "text": "Das Auto ist so schnell wie der Zug.",
+            "translation": "L'auto è veloce quanto il treno."
+          },
+          {
+            "text": "Das Fahrrad ist nicht so schnell wie der Bus.",
+            "translation": "La bici non è veloce come l'autobus."
+          },
+          {
+            "text": "Der Zug ist genauso bequem wie das Auto.",
+            "translation": "Il treno è comodo quanto l'auto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "so",
+          "term": "so",
+          "meaning": "così, tanto",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Auto ist so schnell wie der Zug.",
+              "translation": "L'auto è veloce quanto il treno."
+            },
+            {
+              "text": "Ich bin nicht so müde wie du.",
+              "translation": "Non sono stanco come te."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "wie-comparison",
+          "term": "wie",
+          "meaning": "come, quanto (nel confronto)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Mein Bruder ist so alt wie du.",
+              "translation": "Mio fratello ha la tua età."
+            },
+            {
+              "text": "Der Bus ist nicht so bequem wie der Zug.",
+              "translation": "L'autobus non è comodo come il treno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "genauso",
+          "term": "genauso",
+          "meaning": "altrettanto, proprio così",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Fahrrad ist genauso schnell wie der Bus.",
+              "translation": "La bici è veloce quanto l'autobus."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "anders",
+          "term": "anders",
+          "meaning": "diverso, in modo diverso",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Hier ist es anders als in Italien.",
+              "translation": "Qui è diverso che in Italia."
+            },
+            {
+              "text": "Das Leben in der Stadt ist anders.",
+              "translation": "La vita in città è diversa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "unterschied",
+          "term": "Unterschied",
+          "meaning": "differenza",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Unterschiede",
+          "examples": [
+            {
+              "text": "Was ist der Unterschied?",
+              "translation": "Qual è la differenza?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vergleichen",
+          "term": "vergleichen",
+          "meaning": "confrontare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verglichen",
+          "preterite": "verglich",
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          },
+          "examples": [
+            {
+              "text": "Wir vergleichen den Zug mit dem Bus.",
+              "translation": "Confrontiamo il treno con l'autobus."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vorteil",
+          "term": "Vorteil",
+          "meaning": "vantaggio",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Vorteile",
+          "examples": [
+            {
+              "text": "Der Vorteil ist, dass der Zug billiger ist.",
+              "translation": "Il vantaggio è che il treno costa meno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nachteil",
+          "term": "Nachteil",
+          "meaning": "svantaggio",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Nachteile",
+          "examples": [
+            {
+              "text": "Ein Nachteil ist der lange Weg.",
+              "translation": "Uno svantaggio è il lungo percorso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kilometer",
+          "term": "Kilometer",
+          "meaning": "chilometro",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Kilometer",
+          "examples": [
+            {
+              "text": "Der Weg ist zehn Kilometer lang.",
+              "translation": "Il percorso è lungo dieci chilometri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "meter",
+          "term": "Meter",
+          "meaning": "metro",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Meter",
+          "examples": [
+            {
+              "text": "Der Weg ist nur zwei Meter breit.",
+              "translation": "Il sentiero è largo solo due metri."
+            }
+          ],
+          "alsoGender": "neuter"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "entfernt",
+          "term": "entfernt",
+          "meaning": "lontano, distante",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Der Bahnhof ist zwei Kilometer entfernt.",
+              "translation": "La stazione dista due chilometri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verkehrsmittel",
+          "term": "Verkehrsmittel",
+          "meaning": "mezzo di trasporto",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Verkehrsmittel",
+          "examples": [
+            {
+              "text": "Welches Verkehrsmittel nimmst du?",
+              "translation": "Che mezzo di trasporto prendi?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "so",
+            "wie-comparison",
+            "zug",
+            "auto",
+            "schnell"
+          ],
+          "explanation": "Uguaglianza: «so» + aggettivo base + «wie». Non c'è «-er» e non si usa «als».",
+          "prompt": "Il treno è veloce quanto l'auto.",
+          "options": [
+            "Der Zug ist so schneller wie das Auto.",
+            "Der Zug ist so schnell als das Auto.",
+            "Der Zug ist so schnell das Auto.",
+            "Der Zug ist so schnell wie das Auto."
+          ],
+          "answer": 3,
+          "id": "so-schnell-wie-der-zug-c-sowie",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "so",
+            "wie-comparison",
+            "fahrrad",
+            "bus"
+          ],
+          "explanation": "«nicht so ... wie» dice che il primo è inferiore. L'aggettivo resta senza «-er». «nicht schneller wie» è sbagliato: dopo il comparativo serve «als».",
+          "prompt": "La bici non è veloce come l'autobus.",
+          "options": [
+            "Das Fahrrad ist nicht so schneller wie der Bus.",
+            "Das Fahrrad ist nicht so schnell wie der Bus.",
+            "Das Fahrrad ist nicht so schnell als der Bus.",
+            "Das Fahrrad ist nicht schneller wie der Bus."
+          ],
+          "answer": 1,
+          "id": "so-schnell-wie-der-zug-c-nichtso",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "anders"
+          ],
+          "explanation": "«anders» + «als»: «anders als in Italien». «wie» non va dopo «anders».",
+          "prompt": "Qui è diverso che in Italia.",
+          "options": [
+            "Hier ist es anders wie in Italien.",
+            "Hier ist es andere als in Italien.",
+            "Hier ist es anders als in Italien.",
+            "Hier ist es mehr anders als in Italien."
+          ],
+          "answer": 2,
+          "id": "so-schnell-wie-der-zug-c-anders",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wie-comparison",
+            "alt"
+          ],
+          "explanation": "Uguaglianza: «so alt wie du». «als» si usa solo dopo un comparativo.",
+          "prompt": "Mein Bruder ist so alt ___ du.",
+          "answers": [
+            "wie"
+          ],
+          "full": "Mein Bruder ist so alt wie du.",
+          "id": "so-schnell-wie-der-zug-f-wie",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gut"
+          ],
+          "explanation": "«gut» → «besser» (irregolare); poi «als». «man» = si.",
+          "prompt": "Im Zug sitzt man ___ als im Bus. (gut)",
+          "answers": [
+            "besser"
+          ],
+          "full": "Im Zug sitzt man besser als im Bus.",
+          "id": "so-schnell-wie-der-zug-f-besser",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "genauso",
+            "bus",
+            "fahrrad"
+          ],
+          "explanation": "«genauso ... wie» = altrettanto ... quanto. Il confronto è di uguaglianza, quindi «wie».",
+          "prompt": "Das Fahrrad ist ___ schnell wie der Bus. (altrettanto)",
+          "answers": [
+            "genauso"
+          ],
+          "full": "Das Fahrrad ist genauso schnell wie der Bus.",
+          "id": "so-schnell-wie-der-zug-f-genauso",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "vergleichen",
+            "zug",
+            "bus"
+          ],
+          "explanation": "«vergleichen» vuole l'accusativo e «mit» + dativo: «den Zug mit dem Bus». «mit dem Bus»: dativo maschile.",
+          "prompt": "Confrontiamo il treno con l'autobus.",
+          "answers": [
+            "Wir vergleichen den Zug mit dem Bus."
+          ],
+          "full": "Wir vergleichen den Zug mit dem Bus.",
+          "id": "so-schnell-wie-der-zug-t-vergleichen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "unterschied"
+          ],
+          "explanation": "«der Unterschied» è maschile. Si chiede con «Was ist ...?».",
+          "prompt": "Qual è la differenza?",
+          "answers": [
+            "Was ist der Unterschied?"
+          ],
+          "full": "Was ist der Unterschied?",
+          "id": "so-schnell-wie-der-zug-t-unterschied",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "vorteil",
+            "zug"
+          ],
+          "explanation": "Frase completa: «Der Vorteil ist, dass der Zug billiger ist.» Dopo «dass» il verbo va in fondo; senza «dass» si parla come in una frase principale.",
+          "prompt": "Il vantaggio è che il treno è più economico.",
+          "answers": [
+            "Der Vorteil ist, dass der Zug billiger ist.",
+            "Der Vorteil ist, der Zug ist billiger."
+          ],
+          "full": "Der Vorteil ist, dass der Zug billiger ist.",
+          "id": "so-schnell-wie-der-zug-t-vorteil",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "meter",
+            "weg",
+            "breit"
+          ],
+          "explanation": "Dopo un numero «Meter» resta al singolare: «zwei Meter». «nur» sta davanti al numero.",
+          "prompt": "Il sentiero è largo solo due metri.",
+          "words": [
+            "ist",
+            "Meter",
+            "Weg",
+            "nur",
+            "Der",
+            "zwei",
+            "breit"
+          ],
+          "answer": [
+            "Der",
+            "Weg",
+            "ist",
+            "nur",
+            "zwei",
+            "Meter",
+            "breit"
+          ],
+          "id": "so-schnell-wie-der-zug-r-meter",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "nachteil",
+            "bus"
+          ],
+          "explanation": "«der Nachteil» è lo svantaggio, il contrario di «der Vorteil». «zu spät» = in ritardo.",
+          "spoken": "Ein Nachteil ist, dass der Bus oft zu spät kommt.",
+          "options": [
+            "Uno svantaggio è che l'autobus arriva spesso in ritardo.",
+            "Un vantaggio è che l'autobus arriva sempre in orario.",
+            "Uno svantaggio è che l'autobus costa molto.",
+            "Uno svantaggio è che l'autobus arriva spesso in anticipo."
+          ],
+          "answer": 0,
+          "id": "so-schnell-wie-der-zug-h-nachteil",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "entfernt",
+            "kilometer"
+          ],
+          "explanation": "«entfernt» sta in fondo. «Kilometer» dopo un numero resta uguale. «von hier» = da qui.",
+          "spoken": "Der Bahnhof ist zwei Kilometer von hier entfernt.",
+          "answers": [
+            "Der Bahnhof ist zwei Kilometer von hier entfernt."
+          ],
+          "id": "so-schnell-wie-der-zug-d-entfernt",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "verkehrsmittel"
+          ],
+          "explanation": "È «das Verkehrsmittel», neutro (come «das Mittel»). Il plurale non cambia: «die Verkehrsmittel».",
+          "noun": "Verkehrsmittel",
+          "answer": "neuter",
+          "id": "so-schnell-wie-der-zug-g-verkehrsmittel",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "am-schnellsten",
+      "title": "Il più veloce di tutti",
+      "canDo": "So dire qual è il modo più veloce o più comodo di viaggiare.",
+      "topic": "public",
+      "grammar": "Quando l'aggettivo sta dopo «sein» o descrive un verbo, il superlativo è «am» + aggettivo + «-sten»: «Der Zug ist am schnellsten». Dopo le lettere «d, t, s, ß, z, sch» si aggiunge «-esten»: «am ältesten», «am kürzesten». «groß» è un'eccezione: «am größten». Alcune forme sono irregolari: «am besten» (da «gut»), «am meisten» (da «viel»), «am liebsten» (da «gern»), «am höchsten» (da «hoch»). Non si dice «der Zug ist schnellsten», né «am schnell»: ci vogliono sia «am» sia «-sten».",
+      "grammarTag": "superlative-am",
+      "intro": {
+        "text": "«am» + aggettivo + «-sten»: «am schnellsten». Irregolari: «am besten, am meisten, am liebsten».",
+        "examples": [
+          {
+            "text": "Der Zug ist am schnellsten.",
+            "translation": "Il treno è il più veloce."
+          },
+          {
+            "text": "Am liebsten fahre ich mit dem Zug.",
+            "translation": "Più di tutto mi piace andare in treno."
+          },
+          {
+            "text": "Am besten nimmst du den Bus.",
+            "translation": "La cosa migliore è prendere l'autobus."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "am-liebsten",
+          "term": "am liebsten",
+          "meaning": "più volentieri, soprattutto",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Am liebsten fahre ich mit dem Zug.",
+              "translation": "Più di tutto mi piace andare in treno."
+            },
+            {
+              "text": "Was trinkst du am liebsten?",
+              "translation": "Che cosa bevi più volentieri?"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "am-besten",
+          "term": "am besten",
+          "meaning": "meglio, la cosa migliore",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Am besten nimmst du den Bus.",
+              "translation": "La cosa migliore è prendere l'autobus."
+            },
+            {
+              "text": "Wer kocht am besten?",
+              "translation": "Chi cucina meglio?"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "am-meisten",
+          "term": "am meisten",
+          "meaning": "di più, il più",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Im Auto habe ich am meisten Platz.",
+              "translation": "In auto ho più spazio di tutti."
+            },
+            {
+              "text": "Wer trinkt am meisten Wasser?",
+              "translation": "Chi beve più acqua?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fahrzeug",
+          "term": "Fahrzeug",
+          "meaning": "veicolo",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Fahrzeuge",
+          "examples": [
+            {
+              "text": "Ein Auto ist ein Fahrzeug.",
+              "translation": "Un'auto è un veicolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fussgaenger",
+          "term": "Fußgänger",
+          "meaning": "pedone",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Fußgänger",
+          "examples": [
+            {
+              "text": "Die Fußgänger gehen über die Straße.",
+              "translation": "I pedoni attraversano la strada."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "radfahrer",
+          "term": "Radfahrer",
+          "meaning": "ciclista",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Radfahrer",
+          "examples": [
+            {
+              "text": "Der Radfahrer ist sehr schnell.",
+              "translation": "Il ciclista è molto veloce."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "autobahn",
+          "term": "Autobahn",
+          "meaning": "autostrada",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Autobahnen",
+          "examples": [
+            {
+              "text": "Auf der Autobahn fahren viele Autos.",
+              "translation": "Sull'autostrada passano molte auto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stau",
+          "term": "Stau",
+          "meaning": "ingorgo, coda",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Staus",
+          "examples": [
+            {
+              "text": "Heute gibt es einen langen Stau.",
+              "translation": "Oggi c'è un lungo ingorgo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "parkplatz",
+          "term": "Parkplatz",
+          "meaning": "parcheggio",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Parkplätze",
+          "examples": [
+            {
+              "text": "Gibt es hier einen Parkplatz?",
+              "translation": "C'è un parcheggio qui?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "benzin",
+          "term": "Benzin",
+          "meaning": "benzina",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Das Benzin ist heute teuer.",
+              "translation": "Oggi la benzina costa cara."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "tanken",
+          "term": "tanken",
+          "meaning": "fare il pieno, fare benzina",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "getankt",
+          "preterite": "tankte",
+          "examples": [
+            {
+              "text": "Ich muss noch tanken.",
+              "translation": "Devo ancora fare benzina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tankstelle",
+          "term": "Tankstelle",
+          "meaning": "distributore di benzina",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Tankstellen",
+          "examples": [
+            {
+              "text": "Die Tankstelle ist an der Autobahn.",
+              "translation": "Il distributore è sull'autostrada."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "zug",
+            "schnell"
+          ],
+          "explanation": "Senza nome dopo l'aggettivo il superlativo è «am» + «-sten»: «am schnellsten». Servono tutti e due: «am» e «-sten».",
+          "prompt": "Il treno è il più veloce.",
+          "options": [
+            "Der Zug ist schnellsten.",
+            "Der Zug ist am schnell.",
+            "Der Zug ist am schnellsten.",
+            "Der Zug ist am schneller."
+          ],
+          "answer": 2,
+          "id": "am-schnellsten-c-schnellsten",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "am-liebsten",
+            "fahrrad"
+          ],
+          "explanation": "Il superlativo di «gern» è irregolare: «am liebsten». «am gernsten» non esiste.",
+          "prompt": "Più di tutto mi piace andare in bicicletta.",
+          "options": [
+            "Am liebsten fahre ich mit dem Fahrrad.",
+            "Ich fahre am gernsten mit dem Fahrrad.",
+            "Ich fahre meisten gern mit dem Fahrrad.",
+            "Ich fahre am gern mit dem Fahrrad."
+          ],
+          "answer": 0,
+          "id": "am-schnellsten-c-liebsten",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "verkehrsmittel",
+            "bequem"
+          ],
+          "explanation": "«bequem» + «-sten» e prima «am»: «am bequemsten». «das Verkehrsmittel» è neutro: «welches».",
+          "prompt": "Quale mezzo di trasporto è il più comodo?",
+          "options": [
+            "Welches Verkehrsmittel ist bequemsten?",
+            "Welches Verkehrsmittel ist am bequem?",
+            "Welches Verkehrsmittel ist am bequemer?",
+            "Welches Verkehrsmittel ist am bequemsten?"
+          ],
+          "answer": 3,
+          "id": "am-schnellsten-c-bequemsten",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schnell",
+            "flugzeug"
+          ],
+          "explanation": "«schnell» → «am schnellsten»: «am» + «-sten».",
+          "prompt": "Das Flugzeug ist ___. (schnell)",
+          "answers": [
+            "am schnellsten"
+          ],
+          "full": "Das Flugzeug ist am schnellsten.",
+          "id": "am-schnellsten-f-flugzeug",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "am-besten",
+            "gut"
+          ],
+          "explanation": "«gut» → «am besten» (irregolare). Qui vuol dire «la cosa migliore è».",
+          "prompt": "Du fährst ___ mit dem Zug. (gut)",
+          "answers": [
+            "am besten"
+          ],
+          "full": "Du fährst am besten mit dem Zug.",
+          "id": "am-schnellsten-f-besten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "parkplatz",
+            "gross"
+          ],
+          "explanation": "«groß» è un'eccezione: «am größten», con una sola «-ten» (non «am größesten»).",
+          "prompt": "Der Parkplatz am Bahnhof ist ___. (groß)",
+          "answers": [
+            "am größten"
+          ],
+          "full": "Der Parkplatz am Bahnhof ist am größten.",
+          "id": "am-schnellsten-f-groessten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "tanken",
+            "tankstelle"
+          ],
+          "explanation": "«an der Tankstelle» (dove?): dativo. Il verbo all'infinito «tanken» va in fondo dopo «müssen».",
+          "prompt": "Dobbiamo fare benzina al distributore.",
+          "answers": [
+            "Wir müssen an der Tankstelle tanken."
+          ],
+          "full": "Wir müssen an der Tankstelle tanken.",
+          "id": "am-schnellsten-t-tanken",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "stau",
+            "autobahn"
+          ],
+          "explanation": "«auf der Autobahn» (dove?): dativo. Con «ist» si dice «ein langer Stau» (nominativo), con «es gibt» «einen langen Stau» (accusativo).",
+          "prompt": "Sull'autostrada c'è un lungo ingorgo.",
+          "answers": [
+            "Auf der Autobahn ist ein langer Stau.",
+            "Auf der Autobahn gibt es einen langen Stau."
+          ],
+          "full": "Auf der Autobahn ist ein langer Stau.",
+          "id": "am-schnellsten-t-stau",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "parkplatz"
+          ],
+          "explanation": "«es gibt» vuole l'accusativo: «einen Parkplatz». La domanda comincia con il verbo.",
+          "prompt": "C'è un parcheggio qui?",
+          "answers": [
+            "Gibt es hier einen Parkplatz?",
+            "Gibt es einen Parkplatz hier?"
+          ],
+          "full": "Gibt es hier einen Parkplatz?",
+          "id": "am-schnellsten-t-parkplatz",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "fussgaenger",
+            "radfahrer"
+          ],
+          "explanation": "Comparativo + «als»: «schneller als die Fußgänger». Qui «die Radfahrer» e «die Fußgänger» sono al plurale.",
+          "prompt": "I ciclisti sono più veloci dei pedoni.",
+          "words": [
+            "Radfahrer",
+            "Die",
+            "Fußgänger",
+            "die",
+            "sind",
+            "als",
+            "schneller"
+          ],
+          "answer": [
+            "Die",
+            "Radfahrer",
+            "sind",
+            "schneller",
+            "als",
+            "die",
+            "Fußgänger"
+          ],
+          "id": "am-schnellsten-r-fussgaenger",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "am-meisten",
+            "auto"
+          ],
+          "explanation": "«am meisten» è il superlativo di «viel». Va bene anche «Im Auto habe ich am meisten Platz».",
+          "prompt": "In auto ho più spazio di tutti.",
+          "words": [
+            "am",
+            "meisten",
+            "Ich",
+            "Platz",
+            "Auto",
+            "im",
+            "habe"
+          ],
+          "answer": [
+            "Ich",
+            "habe",
+            "im",
+            "Auto",
+            "am",
+            "meisten",
+            "Platz"
+          ],
+          "orders": [
+            [
+              "Im",
+              "Auto",
+              "habe",
+              "ich",
+              "am",
+              "meisten",
+              "Platz"
+            ]
+          ],
+          "id": "am-schnellsten-r-meisten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "benzin"
+          ],
+          "explanation": "«teurer als»: comparativo di «teuer» (la «e» sparisce). «das Benzin» è la benzina.",
+          "spoken": "Das Benzin ist heute teurer als gestern.",
+          "options": [
+            "Oggi la benzina costa meno di ieri.",
+            "Oggi la benzina costa più di ieri.",
+            "Oggi l'autostrada è più cara di ieri.",
+            "Ieri la benzina costava più di oggi."
+          ],
+          "answer": 1,
+          "id": "am-schnellsten-h-benzin",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "fahrzeug"
+          ],
+          "explanation": "È «das Fahrzeug», neutro. Il plurale è «die Fahrzeuge».",
+          "noun": "Fahrzeug",
+          "answer": "neuter",
+          "id": "am-schnellsten-g-fahrzeug",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "der-hoechste-berg",
+      "title": "La montagna più alta",
+      "canDo": "So parlare di geografia e di posti da record.",
+      "topic": "education",
+      "grammar": "Davanti a un nome il superlativo prende la desinenza come ogni aggettivo dopo l'articolo determinativo: «der höchste Berg», «die größte Stadt», «das älteste Haus». Il nominativo singolare ha «-e»; l'accusativo maschile, il dativo e il plurale hanno «-en»: «Ich kenne den höchsten Berg», «mit dem schnellsten Zug», «in der größten Stadt», «die höchsten Berge». Dopo d, t, s, z, sch si aggiunge «-este»: «der älteste», «der kürzeste». Per dire «in» un luogo si usa «in» o «auf»: «die größte Stadt in Deutschland», «der höchste Berg auf der Welt».",
+      "grammarTag": "superlative-attributive",
+      "intro": {
+        "text": "Davanti al nome: «der höchste Berg», «die größte Stadt», «das älteste Haus». Accusativo maschile, dativo e plurale: «-en».",
+        "examples": [
+          {
+            "text": "Welcher Berg ist der höchste?",
+            "translation": "Qual è la montagna più alta?"
+          },
+          {
+            "text": "Berlin ist die größte Stadt in Deutschland.",
+            "translation": "Berlino è la città più grande della Germania."
+          },
+          {
+            "text": "Ich nehme den schnellsten Zug.",
+            "translation": "Prendo il treno più veloce."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hauptstadt",
+          "term": "Hauptstadt",
+          "meaning": "capitale",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Hauptstädte",
+          "examples": [
+            {
+              "text": "Rom ist die Hauptstadt von Italien.",
+              "translation": "Roma è la capitale dell'Italia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "welt",
+          "term": "Welt",
+          "meaning": "mondo",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Welten",
+          "examples": [
+            {
+              "text": "Die Welt ist groß.",
+              "translation": "Il mondo è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "europa",
+          "term": "Europa",
+          "meaning": "Europa",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Italien liegt in Europa.",
+              "translation": "L'Italia si trova in Europa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bundesland",
+          "term": "Bundesland",
+          "meaning": "Land federale, regione federale",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Bundesländer",
+          "examples": [
+            {
+              "text": "Deutschland hat sechzehn Bundesländer.",
+              "translation": "La Germania ha sedici Länder."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kueste",
+          "term": "Küste",
+          "meaning": "costa",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Küsten",
+          "examples": [
+            {
+              "text": "Österreich hat keine Küste.",
+              "translation": "L'Austria non ha costa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gebirge",
+          "term": "Gebirge",
+          "meaning": "catena montuosa",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Gebirge",
+          "examples": [
+            {
+              "text": "Die Alpen sind ein Gebirge in Europa.",
+              "translation": "Le Alpi sono una catena montuosa in Europa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "norden",
+          "term": "Norden",
+          "meaning": "nord",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Im Norden von Deutschland gibt es eine Küste.",
+              "translation": "Nel nord della Germania c'è una costa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sueden",
+          "term": "Süden",
+          "meaning": "sud",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Italien liegt im Süden von Europa.",
+              "translation": "L'Italia si trova nel sud dell'Europa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "osten",
+          "term": "Osten",
+          "meaning": "est",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Wien liegt im Osten von Österreich.",
+              "translation": "Vienna si trova nell'est dell'Austria."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "westen",
+          "term": "Westen",
+          "meaning": "ovest",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Schweiz liegt im Westen von Österreich.",
+              "translation": "La Svizzera si trova a ovest dell'Austria."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "klima",
+          "term": "Klima",
+          "meaning": "clima",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Im Süden von Italien ist das Klima warm.",
+              "translation": "Nel sud dell'Italia il clima è caldo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sehenswuerdigkeit",
+          "term": "Sehenswürdigkeit",
+          "meaning": "attrazione, cosa da vedere",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Sehenswürdigkeiten",
+          "examples": [
+            {
+              "text": "In Rom gibt es viele Sehenswürdigkeiten.",
+              "translation": "A Roma ci sono molte attrazioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "alpen",
+          "term": "Alpen",
+          "meaning": "le Alpi",
+          "level": "A2",
+          "pluralOnly": true,
+          "examples": [
+            {
+              "text": "Die Alpen liegen auch in Österreich und in der Schweiz.",
+              "translation": "Le Alpi si trovano anche in Austria e in Svizzera."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "gross",
+            "stadt"
+          ],
+          "explanation": "Davanti a «Stadt» (femminile, nominativo) il superlativo prende «-e»: «die größte Stadt». «am» non si usa davanti a un nome.",
+          "prompt": "Berlino è la città più grande della Germania.",
+          "options": [
+            "Berlin ist die größten Stadt in Deutschland.",
+            "Berlin ist die größte Stadt in Deutschland.",
+            "Berlin ist die größtste Stadt in Deutschland.",
+            "Berlin ist die am größten Stadt in Deutschland."
+          ],
+          "answer": 1,
+          "id": "der-hoechste-berg-c-berlin",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "schnell",
+            "zug"
+          ],
+          "explanation": "«der Zug» è maschile e oggetto: accusativo «den». Dopo «den» l'aggettivo prende «-en»: «den schnellsten Zug».",
+          "prompt": "Ho preso il treno più veloce.",
+          "options": [
+            "Ich habe den schnellste Zug genommen.",
+            "Ich habe der schnellste Zug genommen.",
+            "Ich habe den am schnellsten Zug genommen.",
+            "Ich habe den schnellsten Zug genommen."
+          ],
+          "answer": 3,
+          "id": "der-hoechste-berg-c-zug",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "gross",
+            "stadt"
+          ],
+          "explanation": "«in» con «wohnen» (dove?) vuole il dativo: «in der Stadt». Dopo l'articolo dativo l'aggettivo prende «-en»: «in der größten Stadt».",
+          "prompt": "Abito nella città più grande.",
+          "options": [
+            "Ich wohne in der größten Stadt.",
+            "Ich wohne in der größte Stadt.",
+            "Ich wohne in die größte Stadt.",
+            "Ich wohne in dem größten Stadt."
+          ],
+          "answer": 0,
+          "id": "der-hoechste-berg-c-dativ",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gross",
+            "stadt"
+          ],
+          "explanation": "«groß» → «größte» (femminile, dopo «die»). Il superlativo davanti a un nome prende «-e».",
+          "prompt": "Rom ist die ___ Stadt in Italien. (groß)",
+          "answers": [
+            "größte"
+          ],
+          "full": "Rom ist die größte Stadt in Italien.",
+          "id": "der-hoechste-berg-f-groesste",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "sehenswuerdigkeit",
+            "alt"
+          ],
+          "explanation": "«alt» prende l'umlaut e, dopo «d», «-este»: «älteste». «die Sehenswürdigkeit» è femminile.",
+          "prompt": "Das ist die ___ Sehenswürdigkeit in der Stadt. (alt)",
+          "answers": [
+            "älteste"
+          ],
+          "full": "Das ist die älteste Sehenswürdigkeit in der Stadt.",
+          "id": "der-hoechste-berg-f-aelteste",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "welt",
+            "berg"
+          ],
+          "explanation": "«die Welt» è il mondo. «auf der Welt» (dove?): dativo femminile.",
+          "prompt": "Das ist der höchste Berg auf der ___. (mondo)",
+          "answers": [
+            "Welt"
+          ],
+          "full": "Das ist der höchste Berg auf der Welt.",
+          "id": "der-hoechste-berg-f-welt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "hauptstadt"
+          ],
+          "explanation": "«die Hauptstadt» è femminile. «von Deutschland» dice di quale paese.",
+          "prompt": "Berlino è la capitale della Germania.",
+          "answers": [
+            "Berlin ist die Hauptstadt von Deutschland.",
+            "Die Hauptstadt von Deutschland ist Berlin."
+          ],
+          "full": "Berlin ist die Hauptstadt von Deutschland.",
+          "id": "der-hoechste-berg-t-hauptstadt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bundesland"
+          ],
+          "explanation": "«das Bundesland» al plurale ha l'umlaut: «Bundesländer». «sechzehn» = 16.",
+          "prompt": "La Germania ha sedici Länder.",
+          "answers": [
+            "Deutschland hat sechzehn Bundesländer.",
+            "Deutschland hat 16 Bundesländer."
+          ],
+          "full": "Deutschland hat sechzehn Bundesländer.",
+          "id": "der-hoechste-berg-t-bundesland",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "kueste"
+          ],
+          "explanation": "«die Küste» è femminile: negazione «keine Küste».",
+          "prompt": "L'Austria non ha costa.",
+          "answers": [
+            "Österreich hat keine Küste.",
+            "Österreich hat keine Küsten."
+          ],
+          "full": "Österreich hat keine Küste.",
+          "id": "der-hoechste-berg-t-kueste",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "norden",
+            "kueste"
+          ],
+          "explanation": "«im Norden» = nel nord. «die Küste» è la costa.",
+          "spoken": "Im Norden von Deutschland gibt es eine Küste.",
+          "options": [
+            "Nel sud della Germania c'è una costa.",
+            "Nel nord della Germania c'è una montagna.",
+            "Nel nord della Germania c'è una costa.",
+            "Nel nord dell'Austria c'è una costa."
+          ],
+          "answer": 2,
+          "id": "der-hoechste-berg-h-norden",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "alpen",
+            "gebirge",
+            "europa"
+          ],
+          "explanation": "«die Alpen» ha solo il plurale. «das Gebirge» è neutro: «ein Gebirge». «in Europa»: i nomi di continente non vogliono l'articolo.",
+          "spoken": "Die Alpen sind ein Gebirge in Europa.",
+          "answers": [
+            "Die Alpen sind ein Gebirge in Europa."
+          ],
+          "id": "der-hoechste-berg-d-alpen",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "klima"
+          ],
+          "explanation": "È «das Klima», neutro. Non ha plurale d'uso.",
+          "noun": "Klima",
+          "answer": "neuter",
+          "id": "der-hoechste-berg-g-klima",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "grossstadt",
+            "kleinstadt",
+            "westen",
+            "osten",
+            "verkehr",
+            "sehenswuerdigkeit",
+            "umgebung",
+            "landschaft",
+            "sueden",
+            "klima",
+            "genauso",
+            "gemuetlich",
+            "am-liebsten"
+          ],
+          "explanation": "Il testo confronta due città inventate: «mehr ... als» (più di), «ruhiger, schöner» (comparativi), «genauso warm wie» (uguaglianza), «das älteste Haus» (superlativo davanti a un nome), «am gemütlichsten» (superlativo senza nome).",
+          "passage": "Burgstadt und Lindenau sind zwei Städte. Burgstadt ist eine Großstadt im Westen. In Burgstadt gibt es mehr Verkehr als in Lindenau, aber auch mehr Sehenswürdigkeiten. Das älteste Haus in der Stadt steht am Markt. Lindenau ist eine Kleinstadt im Osten. Die Umgebung ist ruhiger, und die Landschaft ist schöner. Im Süden von Lindenau gibt es viele Felder. Das Klima ist genauso warm wie in Burgstadt. Eva wohnt am liebsten in Lindenau, weil es dort am gemütlichsten ist.",
+          "questions": [
+            {
+              "prompt": "Wo liegt Burgstadt?",
+              "options": [
+                "Im Osten",
+                "Im Westen",
+                "Im Süden"
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Wo gibt es mehr Verkehr?",
+              "options": [
+                "In Lindenau",
+                "In beiden Städten gleich",
+                "In Burgstadt"
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Warum wohnt Eva am liebsten in Lindenau?",
+              "options": [
+                "Dort ist es am gemütlichsten",
+                "Dort ist das Klima wärmer",
+                "Dort gibt es mehr Sehenswürdigkeiten"
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Was gibt es im Süden von Lindenau?",
+              "options": [
+                "Eine Küste",
+                "Viele Felder",
+                "Ein Gebirge"
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "der-hoechste-berg-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
