@@ -1,9 +1,10 @@
 import { Text, View } from 'react-native'
-import { KitScreenScroll, ScreenToolbar, Section } from '@dominevo/viewer-kit'
+import { Icon, KitScreenScroll, ScreenToolbar, Section } from '@dominevo/viewer-kit'
 import { Button, Row } from '../kit.js'
 import type { ListenState, SpeakState } from '../model/voice/status.js'
 import { voiceSummaryOf } from '../model/voice/summary.js'
 import { Notice } from '../path/Notice.js'
+import { StateDisc } from '../path/StateDisc.js'
 import { usePushedScreen } from '../pushed-screen.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
@@ -12,6 +13,17 @@ import { useLearnedLanguage, voiceWordsOf } from '../voice-texts.js'
 
 const SPEAK_STATE: Readonly<Record<SpeakState, string>> = { unknown: 'checking', ready: 'ready', 'no-voice': 'install', unsupported: 'unsupported' }
 const LISTEN_STATE: Readonly<Record<ListenState, string>> = { unknown: 'checking', ready: 'ready', 'no-language': 'no-language', unsupported: 'unsupported', denied: 'denied' }
+
+/** Left of a skill: a green check when the phone can do it, else an outlined disc with a hint of what is missing. */
+function SkillDisc({ ready, icon, label }: { readonly ready: boolean; readonly icon: string; readonly label: string }): React.JSX.Element {
+  const { colors, radius, typography } = useTheme()
+  if (ready) return <StateDisc number={0} state={{ kind: 'done' }} label={label} />
+  return (
+    <View accessibilityLabel={label} style={{ width: 44, height: 44, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
+      <Icon name={icon} size={typography.size.xl} color={colors.foregroundMuted} />
+    </View>
+  )
+}
 
 /**
  * What the phone's voice and ears can do for the language of the course, and what to do about it: the steps to install a
@@ -39,13 +51,30 @@ export function VoiceScreen({ onBack }: { readonly onBack: () => void }): React.
           <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{t(`voice.body.${summary}`, words)}</Text>
         </View>
         <Section>
-          <Row icon="volume-2" label={t('voice.skill.listen')} value={t(`voice.state.${SPEAK_STATE[voice.status.speak]}`)} testID="voice-listen" />
-          <Row icon="mic" label={t('voice.skill.speak')} value={t(`voice.state.${LISTEN_STATE[voice.status.listen]}`, words)} last testID="voice-speak" />
+          <Row
+            leading={<SkillDisc ready={voice.status.speak === 'ready'} icon={voice.status.speak === 'no-voice' ? 'download' : 'volume-x'} label={t('voice.skill.listen')} />}
+            label={t('voice.skill.listen')}
+            description={t(`voice.state.${SPEAK_STATE[voice.status.speak]}`)}
+            testID="voice-listen"
+          />
+          <Row
+            leading={<SkillDisc ready={voice.status.listen === 'ready'} icon={voice.status.listen === 'denied' ? 'mic-off' : 'mic'} label={t('voice.skill.speak')} />}
+            label={t('voice.skill.speak')}
+            description={t(`voice.state.${LISTEN_STATE[voice.status.listen]}`, words)}
+            last
+            testID="voice-speak"
+          />
         </Section>
         {voice.status.speak === 'no-voice' ? (
           <Section title={t('voice.steps.title')}>
             {steps.map((step, i) => (
-              <Row key={step.n} label={`${step.n}. ${step.label}`} {...(step.hint === undefined ? {} : { description: step.hint })} last={i === steps.length - 1} />
+              <Row
+                key={step.n}
+                leading={<StateDisc number={step.n} state={{ kind: 'ring', fraction: 0, current: false }} label={String(step.n)} />}
+                label={step.label}
+                {...(step.hint === undefined ? {} : { description: step.hint })}
+                last={i === steps.length - 1}
+              />
             ))}
           </Section>
         ) : null}

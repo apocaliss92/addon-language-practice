@@ -80,6 +80,6 @@ export const VOICE_IT: Readonly<Record<string, string>> = {
   'voice.step2Hint': 'di solito dentro Accessibilità',
   'voice.step3': 'Scegli Voci, poi {{language}}',
   'voice.step3Hint': 'e scarica una voce',
-  'voice.recheckDone': 'Fatto, controlla di nuovo',
+  'voice.recheckDone': 'Fatto, controllo di nuovo',
   'voice.recheck': 'Controlla di nuovo',
 }

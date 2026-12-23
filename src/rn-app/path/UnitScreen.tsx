@@ -6,6 +6,8 @@ import type { LessonRow, ReadyUnitRow } from '../model/path.js'
 import { plural } from '../plural.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
+import { useGrammarLabels } from '../review/use-grammar-spine.js'
+import { unitTopics } from '../model/unit-topics.js'
 import type { SaveNotice } from '../model/save-notice.js'
 import { Notice } from './Notice.js'
 import { SaveNoticeLine } from './SaveNoticeLine.js'
@@ -22,16 +24,17 @@ export interface UnitScreenProps {
   readonly onOpenLesson: (lesson: LessonRow) => void
 }
 
-/** The unit's word count, said once: the grammar of a lesson is a sentence, not a tag, and belongs on the lesson's own page. */
-function facts(row: ReadyUnitRow, words: (n: number) => string): readonly string[] {
+/** What the unit teaches (the short labels of its grammar points, never a lesson's sentence) and its word count, said once. */
+function facts(row: ReadyUnitRow, spine: ReadonlyMap<string, string>, words: (n: number) => string): readonly string[] {
   const items = new Set(row.unit.lessons.flatMap((l) => l.items.map((item) => item.id)))
-  return items.size === 0 ? [] : [words(items.size)]
+  return [...unitTopics(row.unit.lessons, spine), ...(items.size === 0 ? [] : [words(items.size)])]
 }
 
 /** One unit: where it stands, the lesson to take next, and its lessons. */
 export function UnitScreen({ level, unitCount, row, saving, onBack, onOpenLesson }: UnitScreenProps): React.JSX.Element {
   const t = useAppT()
   const { spacing } = useTheme()
+  const spine = useGrammarLabels()
   const next = row.resume ?? row.lessons.find((l) => l.state === 'next') ?? null
   return (
     <View style={{ flex: 1 }}>
@@ -39,7 +42,7 @@ export function UnitScreen({ level, unitCount, row, saving, onBack, onOpenLesson
       <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
         <SaveNoticeLine notice={saving} />
         {row.resume === null ? null : <Notice icon="bookmark" text={t('path.paused', { title: row.resume.lesson.title, done: row.resume.done, total: row.resume.total })} testID="paused-notice" />}
-        <Pills labels={facts(row, (n) => plural(t, 'path.words', n))} />
+        <Pills labels={facts(row, spine, (n) => plural(t, 'path.words', n))} />
         {next === null ? null : <Button label={t(next.state === 'in-progress' ? 'path.continueLesson' : 'path.startLesson', { title: next.lesson.title })} size="lg" onPress={() => onOpenLesson(next)} testID="continue-unit" />}
         <Section>
           {row.lessons.map((lesson, i) => (

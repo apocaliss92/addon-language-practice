@@ -193,6 +193,8 @@ export const EN: AppCatalog = {
     'path.lessonDone': 'done',
     'path.lessonScore': 'done · {{score}}',
     'path.lessonOf': '{{done}} of {{total}} exercises',
+    'path.minutesAbout': 'about {{n}} min',
+    'path.minutesLeft': 'about {{n}} min left',
     'path.exerciseCount.one': '{{n}} exercise',
     'path.exerciseCount.other': '{{n}} exercises',
     'path.needsNetwork': 'Needs the network',

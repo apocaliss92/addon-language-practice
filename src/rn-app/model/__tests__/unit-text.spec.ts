@@ -14,7 +14,7 @@ const row = (state: LessonRow['state'], total: number): LessonRow => ({ lesson: 
 
 describe('the line under a lesson', () => {
   it('says how many exercises a lesson not started holds, never its topic', () => {
-    expect(lessonSubtitle(createTranslate(IT, EN), row('open', 13))).toBe('13 esercizi')
-    expect(lessonSubtitle(createTranslate(EN, EN), row('next', 1))).toBe('1 exercise')
+    expect(lessonSubtitle(createTranslate(IT, EN), row('open', 13))).toBe('13 esercizi · circa 5 min')
+    expect(lessonSubtitle(createTranslate(EN, EN), row('next', 1))).toBe('1 exercise · about 1 min')
   })
 })

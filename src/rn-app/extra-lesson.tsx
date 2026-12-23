@@ -1,8 +1,8 @@
 import { useVoice } from './voice.js'
 import { useState, type ReactElement } from 'react'
 import { View } from 'react-native'
-import { EmptyState, SelectRow, Section } from '@dominevo/viewer-kit'
-import { Button } from './kit.js'
+import { EmptyState, Icon, SelectRow, Section } from '@dominevo/viewer-kit'
+import { Button, Row } from './kit.js'
 import { LANGUAGES, TOPICS, type Exercise, type Language, type Topic } from '../shared/content-schema.js'
 import { ExercisePlayer } from './player/ExercisePlayer.js'
 import { pairLabel } from './pair-label.js'
@@ -35,7 +35,7 @@ export interface ExtraLesson {
  */
 export function useExtraLesson(): ExtraLesson {
   const t = useAppT()
-  const { spacing } = useTheme()
+  const { spacing, colors, typography } = useTheme()
   const practice = usePractice()
   const voice = useVoice()
   const { api, pair, pairs, progress, syncPending, saveFailed } = practice
@@ -88,7 +88,17 @@ export function useExtraLesson(): ExtraLesson {
 
       {pairs.length > 1 && pair !== null ? (
         <Section title={t('more.languageSection')}>
-          <SelectRow label={t('learn.language')} options={pairs.map((p) => ({ value: p, label: pairLabel(p, t) }))} value={pair} onChange={practice.choosePair} last />
+          {/* A list, not a pop-up: a pop-up opens over the section below it and hides its heading. */}
+          {pairs.map((p, i) => (
+            <Row
+              key={p}
+              label={pairLabel(p, t)}
+              right={p === pair ? <Icon name="check" size={typography.size.xl} color={colors.primaryFill} /> : undefined}
+              onPress={() => practice.choosePair(p)}
+              last={i === pairs.length - 1}
+              testID={`pair-${p}`}
+            />
+          ))}
         </Section>
       ) : null}
 
