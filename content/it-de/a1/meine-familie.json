@@ -7,7 +7,7 @@
   "review": {
     "date": "2026-12-23",
     "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
-    "fixed": 30,
+    "fixed": 32,
     "dropped": 0
   },
   "lessons": [
@@ -1747,11 +1747,11 @@
           "activity": "writing",
           "explanation": "«ledig» è celibe o nubile, cioè non sposato. «verheiratet» è sposato.",
           "type": "fill",
-          "prompt": "Annas Freund ist ___. (celibe)",
+          "prompt": "Annas Nachbar ist ___. (celibe)",
           "answers": [
             "ledig"
           ],
-          "full": "Annas Freund ist ledig.",
+          "full": "Annas Nachbar ist ledig.",
           "others": [
             "verheiratet"
           ]
@@ -2306,11 +2306,11 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Name» è maschile: «der Name». «süß» è carino.",
+          "explanation": "«Hund» è maschile: «unser Hund», senza «-e». «sein Name» è il suo nome. «süß» è carino.",
           "type": "dictation",
-          "spoken": "Der Name von Annas Katze ist süß.",
+          "spoken": "Unser Hund ist süß. Sein Name ist Max.",
           "answers": [
-            "Der Name von Annas Katze ist süß"
+            "Unser Hund ist süß. Sein Name ist Max"
           ]
         },
         {

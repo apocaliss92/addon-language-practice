@@ -7,7 +7,7 @@
   "review": {
     "date": "2026-12-23",
     "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
-    "fixed": 31,
+    "fixed": 34,
     "dropped": 0
   },
   "lessons": [
@@ -947,11 +947,11 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«gern» dice che ti piace farlo. «ins Kino gehen» è andare al cinema; «heute Abend» è stasera.",
+          "explanation": "«gern» dice che ti piace farlo. «ins Kino gehen» è andare al cinema. Dopo «heute Abend» (stasera) il verbo «sehe» viene prima di «ich».",
           "type": "dictation",
-          "spoken": "Ich gehe heute Abend gern ins Kino und sehe einen Film.",
+          "spoken": "Ich gehe gern ins Kino, und heute Abend sehe ich einen Film.",
           "answers": [
-            "Ich gehe heute Abend gern ins Kino und sehe einen Film"
+            "Ich gehe gern ins Kino, und heute Abend sehe ich einen Film"
           ]
         }
       ]
@@ -2218,7 +2218,7 @@
         {
           "id": "kommst-du-mit-mit",
           "items": [
-            "mitkommen"
+            "oder"
           ],
           "skill": "writing",
           "activity": "writing",
@@ -2274,12 +2274,14 @@
           "activity": "writing",
           "explanation": "«und» unisce due frasi e non conta come primo posto: dopo «und» viene il soggetto («wir») e poi il verbo («gehen»). «am Samstag» è sabato.",
           "type": "translate",
-          "prompt": "Sabato incontro Anna e poi andiamo al cinema.",
+          "prompt": "Sabato incontro Anna e andiamo al cinema.",
           "answers": [
             "Am Samstag treffe ich Anna, und wir gehen ins Kino",
             "Am Samstag treffe ich Anna und wir gehen ins Kino",
             "Ich treffe am Samstag Anna, und wir gehen ins Kino",
-            "Ich treffe Anna am Samstag, und wir gehen ins Kino"
+            "Ich treffe Anna am Samstag, und wir gehen ins Kino",
+            "Am Samstag treffe ich mich mit Anna, und wir gehen ins Kino",
+            "Ich treffe mich am Samstag mit Anna, und wir gehen ins Kino"
           ],
           "full": "Am Samstag treffe ich Anna, und wir gehen ins Kino."
         },

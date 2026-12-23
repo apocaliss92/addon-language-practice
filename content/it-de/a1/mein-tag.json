@@ -7,7 +7,7 @@
   "review": {
     "date": "2026-12-23",
     "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
-    "fixed": 15,
+    "fixed": 18,
     "dropped": 0
   },
   "lessons": [
@@ -1304,7 +1304,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«das Wochenende» è neutro. Dopo «Am Wochenende» il verbo «habe» resta al secondo posto.",
+          "explanation": "«das Wochenende» è neutro. Dopo «Am Wochenende» il verbo «möchte» resta al secondo posto e «einkaufen» va in fondo.",
           "type": "dictation",
           "spoken": "Am Wochenende möchte ich einkaufen.",
           "answers": [
@@ -1678,9 +1678,9 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Se la frase comincia con «Danach», il verbo «sehe» è secondo e «ich» viene dopo. Il prefisso «fern» resta in fondo.",
+          "explanation": "Se la frase comincia con «Danach», il verbo «möchte» è secondo e «ich» viene dopo. L'infinito «fernsehen» resta intero e va in fondo.",
           "type": "translate",
-          "prompt": "Dopo voglio guardare la televisione.",
+          "prompt": "Dopo vorrei guardare la televisione.",
           "answers": [
             "Danach möchte ich fernsehen",
             "Dann möchte ich fernsehen",
@@ -2225,17 +2225,19 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Il verbo «fährt» è sempre al secondo posto: con «Morgen» (domani) all'inizio viene prima del soggetto. «morgen» con la minuscola vuol dire domani.",
+          "explanation": "Il verbo «fährt» è sempre al secondo posto: con «Am Morgen» (la mattina) all'inizio viene prima del soggetto. Senza «am», «morgen» con la minuscola vuol dire domani.",
           "type": "reorder",
-          "prompt": "Domani Anna guida spesso.",
+          "prompt": "La mattina Anna guida spesso.",
           "words": [
             "fährt",
             "Anna",
             "Auto",
             "oft",
+            "Am",
             "Morgen"
           ],
           "answer": [
+            "Am",
             "Morgen",
             "fährt",
             "Anna",
@@ -2246,8 +2248,25 @@
             [
               "Anna",
               "fährt",
-              "morgen",
+              "am",
+              "Morgen",
               "oft",
+              "Auto"
+            ],
+            [
+              "Anna",
+              "fährt",
+              "oft",
+              "am",
+              "Morgen",
+              "Auto"
+            ],
+            [
+              "Oft",
+              "fährt",
+              "Anna",
+              "am",
+              "Morgen",
               "Auto"
             ]
           ]

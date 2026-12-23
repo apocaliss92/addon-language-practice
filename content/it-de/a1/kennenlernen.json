@@ -7,7 +7,7 @@
   "review": {
     "date": "2026-12-22",
     "checker": "Second read by another language model (independent of the author); not checked by a native speaker",
-    "fixed": 25,
+    "fixed": 27,
     "dropped": 0
   },
   "lessons": [
@@ -1357,7 +1357,7 @@
           "explanation": "Con una persona che non conosci si usa «Sie», e il verbo prende la forma «heißen». «Wie heißt du?» è per gli amici; «Wie heißt Sie?» è sbagliato, perché il «Sie» non usa la terza persona singolare come il «Lei» italiano.",
           "prompt": "Chiedi il nome a una signora che non conosci. Cosa dici?",
           "options": [
-            "Wie heißt du denn?",
+            "Wie heißt du?",
             "Wie heißen Sie?",
             "Wie heißt Sie?"
           ],
@@ -1375,7 +1375,7 @@
           "prompt": "Quale domanda è formale?",
           "options": [
             "Wie geht es Ihnen?",
-            "Wie geht es dir heute?",
+            "Hallo, wie geht's dir?",
             "Wie geht's?"
           ],
           "answer": 0

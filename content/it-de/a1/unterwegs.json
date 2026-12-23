@@ -7,7 +7,7 @@
   "review": {
     "date": "2026-12-23",
     "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
-    "fixed": 36,
+    "fixed": 38,
     "dropped": 4
   },
   "lessons": [
@@ -447,7 +447,8 @@
           "type": "translate",
           "prompt": "Vado da Anna in macchina.",
           "answers": [
-            "Ich fahre mit dem Auto zu Anna"
+            "Ich fahre mit dem Auto zu Anna",
+            "Mit dem Auto fahre ich zu Anna"
           ],
           "full": "Ich fahre mit dem Auto zu Anna."
         },
@@ -2792,8 +2793,8 @@
           "spoken": "Die Chefin fährt jeden Tag mit dem Bus ins Büro.",
           "options": [
             "Il capo va in ufficio ogni giorno in autobus.",
-            "La direttrice va in ufficio ogni giorno in autobus.",
-            "La direttrice va in ufficio ogni giorno in tram."
+            "La capo va in ufficio ogni giorno in autobus.",
+            "La capo va in ufficio ogni giorno in tram."
           ],
           "answer": 1
         },
