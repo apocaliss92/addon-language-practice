@@ -676,6 +676,8 @@
           "term": "interessant",
           "meaning": "interessante",
           "level": "A1",
+          "comparative": "interessanter",
+          "superlative": "am interessantesten",
           "examples": [
             {
               "text": "Das Buch ist interessant.",
@@ -690,6 +692,8 @@
           "term": "langweilig",
           "meaning": "noioso",
           "level": "A1",
+          "comparative": "langweiliger",
+          "superlative": "am langweiligsten",
           "examples": [
             {
               "text": "Der Film ist langweilig.",
@@ -1177,6 +1181,8 @@
           "term": "schnell",
           "meaning": "veloce",
           "level": "A1",
+          "comparative": "schneller",
+          "superlative": "am schnellsten",
           "examples": [
             {
               "text": "Anna ist schnell.",
@@ -1583,7 +1589,11 @@
               "text": "Du musst hier warten.",
               "translation": "Devi aspettare qui."
             }
-          ]
+          ],
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          }
         },
         {
           "kind": "word",
@@ -1601,7 +1611,11 @@
               "text": "Ich muss kurz telefonieren.",
               "translation": "Devo telefonare un attimo."
             }
-          ]
+          ],
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          }
         },
         {
           "kind": "word",
@@ -1664,6 +1678,8 @@
           "term": "laut",
           "meaning": "forte; rumoroso",
           "level": "A1",
+          "comparative": "lauter",
+          "superlative": "am lautesten",
           "examples": [
             {
               "text": "Die Musik ist sehr laut.",
@@ -1678,6 +1694,8 @@
           "term": "leise",
           "meaning": "piano; silenzioso",
           "level": "A1",
+          "comparative": "leiser",
+          "superlative": "am leisesten",
           "examples": [
             {
               "text": "Wir müssen hier leise sein.",
@@ -2003,7 +2021,11 @@
               "text": "Ich lade Freunde ein.",
               "translation": "Invito degli amici."
             }
-          ]
+          ],
+          "governs": {
+            "case": "dative",
+            "preposition": "zu"
+          }
         },
         {
           "kind": "word",

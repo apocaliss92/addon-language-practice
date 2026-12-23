@@ -601,7 +601,11 @@
               "text": "Sprichst du Deutsch?",
               "translation": "Parli tedesco?"
             }
-          ]
+          ],
+          "governs": {
+            "case": "accusative",
+            "preposition": "über"
+          }
         },
         {
           "kind": "word",
@@ -1668,6 +1672,8 @@
           "term": "billig",
           "meaning": "economico, a buon prezzo",
           "level": "A1",
+          "comparative": "billiger",
+          "superlative": "am billigsten",
           "examples": [
             {
               "text": "Die Tomaten sind billig.",
@@ -1682,6 +1688,8 @@
           "term": "teuer",
           "meaning": "caro, costoso",
           "level": "A1",
+          "comparative": "teurer",
+          "superlative": "am teuersten",
           "examples": [
             {
               "text": "Das ist sehr teuer.",
@@ -2091,6 +2099,8 @@
           "term": "lecker",
           "meaning": "buono, gustoso",
           "level": "A1",
+          "comparative": "leckerer",
+          "superlative": "am leckersten",
           "examples": [
             {
               "text": "Die Pizza ist lecker.",
