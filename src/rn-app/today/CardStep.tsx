@@ -14,6 +14,8 @@ import { GenderBox } from '../review/GenderBox.js'
 import { GROUP_ICONS } from './PlanList.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
+import { itemSpeechOf } from '../model/voice/listen-text.js'
+import { ListenLine } from '../voice/ListenButton.js'
 
 const RATINGS = [
   ['again', RATING.again],
@@ -69,12 +71,20 @@ export function CardStep({ card, group, intervals, saving, onRate, onStop }: Car
                   {gender === undefined ? null : <Text testID="card-gender" style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{t(`gender.${gender}`)}</Text>}
                 </View>
               )}
-              <Text style={{ color: colors.foreground, fontSize: typography.size.xxxl, fontWeight: typography.weight.bold }}>{word}</Text>
-              {plural === null ? null : <Text testID="card-plural" style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{t('card.plural', { form: plural })}</Text>}
+              <ListenLine text={itemSpeechOf(item, language)} place="card.word" testID="card-play-word">
+                <Text style={{ color: colors.foreground, fontSize: typography.size.xxxl, fontWeight: typography.weight.bold }}>{word}</Text>
+              </ListenLine>
+              {plural === null ? null : (
+                <ListenLine text={plural} place="card.plural" testID="card-play-plural">
+                  <Text testID="card-plural" style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{t('card.plural', { form: plural })}</Text>
+                </ListenLine>
+              )}
               {governsLine === null ? null : <Text testID="card-governs" style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{governsLine}</Text>}
               {example === undefined ? null : (
                 <View style={{ gap: spacing.sm, paddingTop: spacing.lg }}>
-                  <Text style={{ color: colors.foreground, fontSize: typography.size.xl }}>{example.text}</Text>
+                  <ListenLine text={example.text} place="card.example" testID="card-play-example">
+                    <Text style={{ color: colors.foreground, fontSize: typography.size.xl }}>{example.text}</Text>
+                  </ListenLine>
                   <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{example.translation}</Text>
                 </View>
               )}

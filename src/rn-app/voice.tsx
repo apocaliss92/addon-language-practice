@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { logger, useSpeechInput, useSpeechOutput, type KitSpeechInput, type KitSpeechOutput, type RecognizeResult, type SpeakStatus } from '@dominevo/viewer-kit'
-import { askAvailability, createVoiceEngine, hookOrStandIn, NO_INPUT, NO_OUTPUT } from './model/voice/engine.js'
+import { askAvailability, createVoiceEngine, hookOrStandIn, NO_INPUT, NO_OUTPUT, type SpeakRequest, type VoiceLog } from './model/voice/engine.js'
+import { createPlayback, type Playback } from './model/voice/playback.js'
+import { useVoiceList, type VoiceList } from './voice/use-voice-list.js'
 import { splitPair } from '../shared/content-schema.js'
 import { profileOf } from '../shared/languages/index.js'
 import type { DeviceCapabilities } from './capabilities.js'
@@ -21,8 +23,13 @@ export interface Voice {
   readonly tag: string | null
   /** Ask the phone again (after the learner installed a voice). */
   readonly recheck: () => void
-  readonly speak: (text: string, slow?: boolean) => Promise<SpeakStatus>
+  /** Read a text aloud with the voice of the app; one text at a time, a new one ends the one before. */
+  readonly speak: (text: string, request: SpeakRequest) => Promise<SpeakStatus>
   readonly stopSpeaking: () => void
+  /** What is playing: a play button reads whether it is its own. */
+  readonly playback: Playback
+  /** The phone's voices for the language, and the one chosen on this phone. */
+  readonly voices: VoiceList
   /** Listen once; `hints` is the sentence the learner is expected to say, never a forced match. */
   readonly listen: (hints: readonly string[]) => Promise<RecognizeResult>
   readonly cancelListening: () => void
@@ -43,6 +50,12 @@ const useNoInput = (): KitSpeechInput => NO_INPUT
 // Whether the host has the hooks cannot change while the app runs: the choice is made once, here, so a hook is never called conditionally.
 const useOutput: () => KitSpeechOutput = hookOrStandIn(useSpeechOutput, useNoOutput)
 const useInput: () => KitSpeechInput = hookOrStandIn(useSpeechInput, useNoInput)
+
+/** A play and a fallback in the log: the place, the voice, the status and the length of the text. The text is never logged. */
+function logVoice(event: VoiceLog): void {
+  if (event.kind === 'fallback') logger.warn(NAMESPACE, 'voice fallback', { place: event.place, reason: event.reason, voiceId: event.voiceId })
+  else logger.info(NAMESPACE, 'play', { place: event.place, voiceId: event.voiceId, status: event.status, length: event.length, slow: event.slow })
+}
 
 interface Asked {
   readonly tag: string | null
@@ -75,13 +88,21 @@ export function VoiceProvider({ tag, children }: { readonly tag: string | null; 
   }, [tag, outputRevision, inputRevision, again])
 
   const recheck = useCallback(() => setAgain((n) => n + 1), [])
+  // The voices are read again whenever the phone is asked again: a voice installed in the settings shows up on the way back.
+  const voices = useVoiceList(tag, output.voices, `${outputRevision}:${again}`)
+  const latestVoice = useRef(voices.resolved.voiceId)
+  latestVoice.current = voices.resolved.voiceId
+  const playback = useMemo(() => createPlayback(), [])
   // The host's hook objects and the tag change with renders: a call reads the latest at the moment it is made.
   const host = useRef({ output, input })
   host.current = { output, input }
   const latestTag = useRef(tag)
   latestTag.current = tag
   const latestRecheck = useRef(recheck)
-  const engine = useMemo(() => createVoiceEngine({ host: () => host.current, tag: () => latestTag.current, onRecheck: () => latestRecheck.current() }), [])
+  const engine = useMemo(
+    () => createVoiceEngine({ host: () => host.current, tag: () => latestTag.current, onRecheck: () => latestRecheck.current(), voiceId: () => latestVoice.current, playback, log: logVoice }),
+    [playback],
+  )
   // The provider going away stops the voice and the microphone, and the calls after it do nothing.
   useEffect(() => {
     engine.attach()
@@ -97,11 +118,13 @@ export function VoiceProvider({ tag, children }: { readonly tag: string | null; 
       recheck,
       speak: engine.speak,
       stopSpeaking: engine.stopSpeaking,
+      playback,
+      voices,
       listen: engine.listen,
       cancelListening: engine.cancelListening,
       openPermissionSettings: engine.openPermissionSettings,
     }),
-    [status, tag, recheck, engine],
+    [status, tag, recheck, engine, playback, voices],
   )
   return <VoiceContext.Provider value={value}>{children}</VoiceContext.Provider>
 }

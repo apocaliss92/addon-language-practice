@@ -4,6 +4,7 @@ import { Button, Row } from '../kit.js'
 import type { Lesson } from '../../shared/content-schema.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
+import { ListenButton } from '../voice/ListenButton.js'
 import { lessonHeading } from '../model/lesson-heading.js'
 import { useGrammarLabels } from '../review/use-grammar-spine.js'
 import type { SaveNotice } from '../model/save-notice.js'
@@ -39,7 +40,7 @@ export function LessonIntro({ lesson, done, saving, onBack, onStart }: LessonInt
         <Text style={{ color: colors.foreground, fontSize: typography.size.xl, lineHeight: typography.size.xxl + spacing.sm }}>{lesson.intro.text}</Text>
         <Section title={t('intro.examples')}>
           {lesson.intro.examples.map((example, i) => (
-            <Row key={example.text} label={example.text} description={example.translation} last={i === lesson.intro.examples.length - 1} />
+            <Row key={example.text} label={example.text} description={example.translation} right={<ListenButton text={example.text} place="intro.example" testID={`intro-play-${i}`} />} last={i === lesson.intro.examples.length - 1} />
           ))}
         </Section>
       </KitScreenScroll>

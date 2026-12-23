@@ -11,6 +11,7 @@ import { usePushedScreen } from '../pushed-screen.js'
 import { useTheme } from '../theme.js'
 import type { TodayData } from '../today/use-today.js'
 import { useAppT } from '../use-t.js'
+import { ListenButton, ListenLine } from '../voice/ListenButton.js'
 import { FreeSession } from './FreeSession.js'
 
 function Block({ title, text }: { readonly title: string; readonly text: string }): React.JSX.Element {
@@ -41,7 +42,9 @@ export function IdiomDetail({ idiom, today, onBack }: IdiomDetailProps): React.J
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={t('idiomView.title')} onBack={onBack} />
       <KitScreenScroll contentContainerStyle={{ padding: spacing.xl, gap: spacing.xl }}>
-        <Text testID="idiom-term" style={{ color: colors.foreground, fontSize: typography.size.xxxl, fontWeight: typography.weight.bold }}>{idiom.term}</Text>
+        <ListenLine text={idiom.term} place="idiom.term" testID="idiom-play">
+          <Text testID="idiom-term" style={{ color: colors.foreground, fontSize: typography.size.xxxl, fontWeight: typography.weight.bold }}>{idiom.term}</Text>
+        </ListenLine>
         <Pills labels={[idiom.level, t(`idioms.register.${idiom.register}`)]} />
         <View style={{ gap: spacing.xl, padding: spacing.xl, borderRadius: radius.xl, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}>
           <Block title={t('idiomView.literal')} text={`«${idiom.literal}»`} />
@@ -51,7 +54,7 @@ export function IdiomDetail({ idiom, today, onBack }: IdiomDetailProps): React.J
         {questions.length === 0 ? null : <Button label={plural(t, 'idioms.practice', questions.length)} size="lg" onPress={() => setPractising(true)} testID="idiom-practise" />}
         <Section title={t('idiomView.examples')}>
           {idiom.examples.map((example, i) => (
-            <Row key={example.text} label={example.text} description={example.translation} last={i === idiom.examples.length - 1} />
+            <Row key={example.text} label={example.text} description={example.translation} right={<ListenButton text={example.text} place="idiom.example" testID={`idiom-example-play-${i}`} />} last={i === idiom.examples.length - 1} />
           ))}
         </Section>
         <Notice icon="info" text={idiom.usage} />

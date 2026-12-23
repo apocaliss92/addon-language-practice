@@ -10,6 +10,7 @@ import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
 import { useVoice } from '../voice.js'
 import { useLearnedLanguage, voiceWordsOf } from '../voice-texts.js'
+import { VoiceList } from './VoiceList.js'
 
 const SPEAK_STATE: Readonly<Record<SpeakState, string>> = { unknown: 'checking', ready: 'ready', 'no-voice': 'install', unsupported: 'unsupported' }
 const LISTEN_STATE: Readonly<Record<ListenState, string>> = { unknown: 'checking', ready: 'ready', 'no-language': 'no-language', unsupported: 'unsupported', denied: 'denied' }
@@ -34,7 +35,8 @@ export function VoiceScreen({ onBack }: { readonly onBack: () => void }): React.
   const t = useAppT()
   const { spacing, colors, typography } = useTheme()
   const voice = useVoice()
-  const words = voiceWordsOf(t, useLearnedLanguage())
+  const language = useLearnedLanguage()
+  const words = voiceWordsOf(t, language)
   const summary = voiceSummaryOf(voice.status)
   usePushedScreen(true, onBack)
   const steps = [
@@ -65,6 +67,7 @@ export function VoiceScreen({ onBack }: { readonly onBack: () => void }): React.
             testID="voice-speak"
           />
         </Section>
+        {language !== null && voice.caps.speak ? <VoiceList language={language} /> : null}
         {voice.status.speak === 'no-voice' ? (
           <Section title={t('voice.steps.title')}>
             {steps.map((step, i) => (

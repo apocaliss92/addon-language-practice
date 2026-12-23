@@ -5,6 +5,7 @@ import { Button, Row } from '../kit.js'
 import { profileOf } from '../../shared/languages/index.js'
 import { articleNamesOf, estimateMinutes, lessonFactsOf, mistakeTurns, mistakesOf, topicLineOf, topicsOf, type MistakeRow, type MistakeTopic, type TopicContext } from '../model/review/errors.js'
 import type { Turn } from '../model/today/run.js'
+import { spokenFormOf } from '../model/result-entries.js'
 import { Notice } from '../path/Notice.js'
 import { plural } from '../plural.js'
 import { usePractice } from '../practice.js'
@@ -13,6 +14,7 @@ import { useTheme } from '../theme.js'
 import type { TodayData } from '../today/use-today.js'
 import { useAppT } from '../use-t.js'
 import { useLearnedLanguage } from '../voice-texts.js'
+import { ListenLine } from '../voice/ListenButton.js'
 import { ListGroup } from './ListGroup.js'
 import { MistakeLine } from './MistakeLine.js'
 import { useGrammarSpine } from './use-grammar-spine.js'
@@ -42,7 +44,9 @@ function RuleBox({ topic }: { readonly topic: MistakeTopic }): React.JSX.Element
         <Text style={{ color: colors.foreground, fontSize: typography.size.lg }}>{topic.rule.text}</Text>
         {example === undefined ? null : (
           <View style={{ gap: spacing.xs }}>
-            <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{example.text}</Text>
+            <ListenLine text={example.text} place="errors.rule" testID="errors-rule-play">
+              <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{example.text}</Text>
+            </ListenLine>
             <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{example.translation}</Text>
           </View>
         )}
@@ -63,7 +67,7 @@ function TopicScreen({ topic, onBack, onTrain }: { readonly topic: MistakeTopic;
         <RuleBox topic={topic} />
         <ListGroup title={t('errors.yours')} count={String(topic.rows.length)} testID="errors-topic-mistakes">
           {topic.rows.map((row, i) => (
-            <MistakeLine key={row.id} line={row.line} explanation={row.explanation} wrong={row.wrong} last={i === topic.rows.length - 1} testID={`mistake-${row.id}`} />
+            <MistakeLine key={row.id} line={row.line} explanation={row.explanation} wrong={row.wrong} speech={spokenFormOf(row.exercise)} last={i === topic.rows.length - 1} testID={`mistake-${row.id}`} />
           ))}
         </ListGroup>
       </KitScreenScroll>

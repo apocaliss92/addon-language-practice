@@ -1,4 +1,5 @@
 import type { KitSpeechInput, KitSpeechOutput, RecognizeResult, SpeakStatus } from '@dominevo/viewer-kit'
+import type { Playback } from './playback.js'
 import { listenStateOf, speakStateOf, type VoiceStatus } from './status.js'
 
 /** How long the app waits for the phone's first answer; after it, what has not answered counts as not supported. */
@@ -60,8 +61,24 @@ export interface HostVoice {
   readonly input: KitSpeechInput
 }
 
+/** One request to read a text aloud. */
+export interface SpeakRequest {
+  /** Where in the app the play was asked (`words.row`, `feedback`): it goes to the log, the text never does. */
+  readonly place: string
+  readonly slow?: boolean
+  /** The button that shows this play as running; a play without one still ends the play before it. */
+  readonly key?: string
+  /** A voice for this play only (a sample in the settings); without it the app's voice is used. */
+  readonly voiceId?: string
+}
+
+/** What the engine reports of a play, for the log. It carries the length of the text, never the text. */
+export type VoiceLog =
+  | { readonly kind: 'play'; readonly place: string; readonly voiceId: string | null; readonly status: SpeakStatus; readonly length: number; readonly slow: boolean }
+  | { readonly kind: 'fallback'; readonly place: string; readonly reason: 'voice-failed'; readonly voiceId: string }
+
 export interface VoiceEngine {
-  readonly speak: (text: string, slow?: boolean) => Promise<SpeakStatus>
+  readonly speak: (text: string, request: SpeakRequest) => Promise<SpeakStatus>
   readonly stopSpeaking: () => void
   readonly listen: (hints: readonly string[]) => Promise<RecognizeResult>
   readonly cancelListening: () => void
@@ -79,24 +96,45 @@ export interface EngineSource {
   readonly tag: () => string | null
   /** The phone's answer changes what it can do (a refusal, a missing language): ask again. */
   readonly onRecheck: () => void
+  /** The voice the app speaks with as of now, or null when the phone is left to choose. */
+  readonly voiceId: () => string | null
+  /** What is playing, shared by every play button. */
+  readonly playback: Playback
+  readonly log: (event: VoiceLog) => void
 }
 
 /**
  * The calls the app makes on the phone's voice. The functions never change identity, so an effect that depends on one
  * does not run again when the phone's status changes; after `dispose` they are harmless no-ops.
  */
-export function createVoiceEngine({ host, tag, onRecheck }: EngineSource): VoiceEngine {
+export function createVoiceEngine({ host, tag, onRecheck, voiceId, playback, log }: EngineSource): VoiceEngine {
   let alive = true
+  const say = (text: string, language: string, slow: boolean, voice: string | null): Promise<SpeakStatus> =>
+    host()
+      .output.speak({ text, language, ...(voice === null ? {} : { voiceId: voice }), ...(slow ? { rate: SLOW_RATE } : {}) })
+      .catch((): SpeakStatus => 'error')
   return {
-    speak: async (text, slow = false) => {
+    speak: async (text, { place, slow = false, key, voiceId: sample }) => {
       const language = tag()
       if (!alive || language === null) return 'error'
-      return host()
-        .output.speak({ text, language, ...(slow ? { rate: SLOW_RATE } : {}) })
-        .catch((): SpeakStatus => 'error')
+      const ticket = playback.start(key ?? null)
+      const wanted = sample ?? voiceId()
+      let used = wanted
+      let status = await say(text, language, slow, wanted)
+      // A voice the phone refuses (it was removed since it was listed) is not a reason to stay silent: the phone's own choice reads it.
+      if (status === 'error' && wanted !== null && alive && playback.holds(ticket)) {
+        log({ kind: 'fallback', place, reason: 'voice-failed', voiceId: wanted })
+        used = null
+        status = await say(text, language, slow, null)
+      }
+      playback.end(ticket)
+      log({ kind: 'play', place, voiceId: used, status, length: text.length, slow })
+      return status
     },
     stopSpeaking: () => {
-      if (alive) host().output.stop()
+      if (!alive) return
+      playback.clear()
+      host().output.stop()
     },
     listen: async (hints) => {
       const language = tag()
@@ -123,6 +161,7 @@ export function createVoiceEngine({ host, tag, onRecheck }: EngineSource): Voice
       const { output, input } = host()
       input.cancel()
       output.stop()
+      playback.clear()
       alive = false
     },
   }

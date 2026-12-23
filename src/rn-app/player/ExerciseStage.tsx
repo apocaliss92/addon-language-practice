@@ -8,6 +8,7 @@ import { choiceOrder, shuffledOrder } from '../model/choice-order.js'
 import { answerOf, emptyDraft, type Draft } from '../model/draft.js'
 import { feedbackOf, type Feedback } from '../model/feedback.js'
 import { optionsOf, rightIndexOf, type Answer } from '../model/grade.js'
+import { answerSpeechOf, promptSpeechOf } from '../model/voice/listen-text.js'
 import { speechTextOf } from '../model/voice/speech-text.js'
 import { groupOf, type Session, type SkillGroup, type Step } from '../model/session.js'
 import { continueOnce } from '../model/settle-step.js'
@@ -16,6 +17,7 @@ import { SaveNoticeLine } from '../path/SaveNoticeLine.js'
 import { Notice } from '../path/Notice.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
+import { ListenLine } from '../voice/ListenButton.js'
 import { FeedbackPanel } from './FeedbackPanel.js'
 import { GenderBody } from './GenderBody.js'
 import { ListenBody } from './ListenBody.js'
@@ -64,6 +66,8 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
   const rightOrder = useMemo(() => (exercise.type === 'match' ? shuffledOrder(exercise.pairs.length, `${exercise.id}:${seed}`) : []), [exercise, seed])
   const group = groupOf(exercise)
   const spoken = speechTextOf(exercise)
+  // What may be heard now: the text on screen whose sound gives nothing away. The right form is heard only once the answer is checked.
+  const heard = promptSpeechOf(exercise)
 
   const checkAnswer = (given: Answer): void => {
     if (locked) return
@@ -83,6 +87,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
   latest.current = onAdvance
   const advance = useMemo(() => continueOnce((): ((step: Step) => void) => latest.current), [])
 
+  const promptStyle = { color: colors.foreground, fontSize: exercise.type === 'reading' ? typography.size.xl : typography.size.xxl, fontWeight: exercise.type === 'reading' ? typography.weight.regular : typography.weight.bold } as const
   const waiting = exercise.type === 'match' && draft.match.pending !== null ? exercise.pairs[draft.match.pending]?.left : undefined
   const checkLabel = waiting === undefined ? t('player.check') : t('player.matchTapMeaning', { word: waiting })
 
@@ -94,10 +99,12 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
           <Notice key={skipped} icon="mic-off" text={t(`player.skipped.${skipped}`)} testID={`skipped-${skipped}`} />
         ))}
         <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>{t(`player.kind.${exercise.type}`)}</Text>
-        {exercise.type === 'match' ? null : (
-          <Text style={{ color: colors.foreground, fontSize: exercise.type === 'reading' ? typography.size.xl : typography.size.xxl, fontWeight: exercise.type === 'reading' ? typography.weight.regular : typography.weight.bold }}>
-            {promptOf(exercise, t)}
-          </Text>
+        {exercise.type === 'match' ? null : heard === null ? (
+          <Text style={promptStyle}>{promptOf(exercise, t)}</Text>
+        ) : (
+          <ListenLine text={heard} place={`exercise.${exercise.type}`} top={exercise.type === 'reading'} testID="prompt-play">
+            <Text style={promptStyle}>{promptOf(exercise, t)}</Text>
+          </ListenLine>
         )}
 
         {options !== null && exercise.type !== 'reading' ? (
@@ -129,7 +136,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
       </KitScreenScroll>
 
       <View style={{ padding: spacing.xl, gap: spacing.lg, borderTopWidth: checked === null ? 1 : 2, borderTopColor: checked === null ? colors.border : checked.feedback.tone === 'good' ? colors.success : colors.danger, backgroundColor: colors.backgroundElevated }}>
-        {checked === null ? null : <FeedbackPanel feedback={checked.feedback} />}
+        {checked === null ? null : <FeedbackPanel feedback={checked.feedback} speech={answerSpeechOf(exercise, language)} />}
         {checked === null ? (
           exercise.type === 'pronunciation' ? null : <Button label={checkLabel} size="lg" disabled={answer === null} onPress={check} testID="check" />
         ) : (

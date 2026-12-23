@@ -3,6 +3,9 @@ import { Icon } from '@dominevo/viewer-kit'
 import { isStacked, pairNumber, rightPairNumber, tapLeft, tapRight, type MatchState } from '../model/match.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
+import { Row } from '../kit.js'
+import { ListGroup } from '../review/ListGroup.js'
+import { ListenButton } from '../voice/ListenButton.js'
 
 export interface MatchBodyProps {
   readonly pairs: readonly { readonly left: string; readonly right: string }[]
@@ -49,14 +52,20 @@ function Cell({ label, number, waiting, verdict, locked, onPress }: CellProps): 
   )
 }
 
-/** Two columns: the learned-language words in their order, the meanings shuffled; a pair carries the same number on both sides. */
+/**
+ * Two columns: the learned-language words in their order, the meanings shuffled; a pair carries the same number on both sides.
+ * The tiles are too narrow for a play button beside the word, so the words are listed under the pairs once they are checked,
+ * each with its meaning and its play button.
+ */
 export function MatchBody({ pairs, state, rightOrder, checked, onChange }: MatchBodyProps): React.JSX.Element {
   const { spacing } = useTheme()
+  const t = useAppT()
   const { fontScale } = useWindowDimensions()
   // A word too long for a half-width column (at the learner's text size) puts the meanings under the words: nothing is ever cut.
   const stacked = isStacked(pairs, fontScale)
   const verdictOf = (left: number): 'right' | 'wrong' | null => (checked ? (state.pairs[left] === left ? 'right' : 'wrong') : null)
   return (
+    <View style={{ gap: spacing.xl }}>
     <View style={{ flexDirection: stacked ? 'column' : 'row', gap: stacked ? spacing['2xl'] : spacing.lg }}>
       <View style={stacked ? { gap: spacing.lg } : { flex: 1, gap: spacing.lg }}>
         {pairs.map((pair, left) => (
@@ -69,6 +78,14 @@ export function MatchBody({ pairs, state, rightOrder, checked, onChange }: Match
           return <Cell key={pairs[right]?.right} label={pairs[right]?.right ?? ''} number={rightPairNumber(state, right)} waiting={false} verdict={owner < 0 ? null : verdictOf(owner)} locked={checked} onPress={() => onChange(tapRight(state, right))} />
         })}
       </View>
+    </View>
+      {checked ? (
+        <ListGroup title={t('listen.words')} testID="match-words">
+          {pairs.map((pair, i) => (
+            <Row key={pair.left} label={pair.left} description={pair.right} right={<ListenButton text={pair.left} place="exercise.match" testID={`match-play-${i}`} />} last={i === pairs.length - 1} />
+          ))}
+        </ListGroup>
+      ) : null}
     </View>
   )
 }

@@ -1,6 +1,5 @@
-import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
-import { EmptyState, Icon, KitScreenScroll, ScreenToolbar, Section } from '@dominevo/viewer-kit'
+import { EmptyState, KitScreenScroll, ScreenToolbar, Section } from '@dominevo/viewer-kit'
 import { Button, Row } from '../kit.js'
 import type { Gender, Lesson } from '../../shared/content-schema.js'
 import { percent } from '../model/format.js'
@@ -14,7 +13,7 @@ import { SaveNoticeLine } from '../path/SaveNoticeLine.js'
 import { plural } from '../plural.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
-import { useVoice } from '../voice.js'
+import { ListenButton } from '../voice/ListenButton.js'
 
 export interface LessonResultProps {
   readonly lesson: Lesson
@@ -44,27 +43,6 @@ function Stat({ value, label }: { readonly value: number; readonly label: string
   )
 }
 
-/** The play button of a row: the phone reads the right form; pressing it again stops it. A busy or failed phone just stays quiet. */
-function PlayAction({ text, testID }: { readonly text: string; readonly testID: string }): React.JSX.Element {
-  const t = useAppT()
-  const { colors, spacing, typography } = useTheme()
-  const voice = useVoice()
-  const [playing, setPlaying] = useState(false)
-  const press = (): void => {
-    if (playing) {
-      voice.stopSpeaking()
-      return
-    }
-    setPlaying(true)
-    voice.speak(text).then(() => setPlaying(false))
-  }
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel={playing ? t('voice.listen.stop') : t('voice.listen.play')} onPress={press} hitSlop={spacing.md} testID={testID}>
-      <Icon name={playing ? 'square' : 'volume-2'} size={typography.size.xl} color={colors.foregroundMuted} />
-    </Pressable>
-  )
-}
-
 /**
  * The end of a lesson: right and wrong over the whole lesson, what to review (the right form and why), what
  * was skipped (never a mistake), and the way on to the next lesson.
@@ -72,7 +50,6 @@ function PlayAction({ text, testID }: { readonly text: string; readonly testID: 
 export function LessonResult({ lesson, result, words, score, recovered, mistakes, next, saving, onBack, onDone, onNext }: LessonResultProps): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
-  const voice = useVoice()
   const genderLabel = (gender: Gender): string => t(`gender.${gender}`)
   const entries = resultEntries(result.review, mistakes, genderLabel)
   const entryOf = (id: string): ResultEntry | undefined => entries.find((e) => e.id === id)
@@ -110,7 +87,7 @@ export function LessonResult({ lesson, result, words, score, recovered, mistakes
           <Section title={t('result.toReview')}>
             {result.review.map((exercise, i) => {
               const entry = entryOf(exercise.id)
-              const speech = voice.caps.speak ? (entry?.speech ?? null) : null
+              const speech = entry?.speech ?? null
               const chosen = entry?.chosen ?? null
               const description = [chosen === null ? null : t('result.chose', { answer: chosen }), exercise.explanation].filter((part) => part !== null && part !== '').join(' ')
               return (
@@ -118,7 +95,7 @@ export function LessonResult({ lesson, result, words, score, recovered, mistakes
                   key={exercise.id}
                   label={entry?.title ?? reviewLine(exercise, genderLabel)}
                   description={description === '' ? undefined : description}
-                  right={speech === null ? undefined : <PlayAction text={speech} testID={`result-play-${exercise.id}`} />}
+                  right={speech === null ? undefined : <ListenButton text={speech} place="result.row" testID={`result-play-${exercise.id}`} />}
                   last={i === result.review.length - 1}
                 />
               )

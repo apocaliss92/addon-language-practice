@@ -11,6 +11,8 @@ import { usePractice } from '../practice.js'
 import { usePushedScreen } from '../pushed-screen.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
+import { itemSpeechOf } from '../model/voice/listen-text.js'
+import { ListenButton } from '../voice/ListenButton.js'
 import { GenderBox } from './GenderBox.js'
 import { ListGroup } from './ListGroup.js'
 import { StrengthMark } from './StrengthMark.js'
@@ -26,6 +28,17 @@ function describe(row: WordRow): string {
 
 function groupsOf(rows: readonly WordRow[]): readonly RowGroup<WordRow>[] {
   return [...new Set(rows.map((r) => r.unit))].map((title) => ({ title, rows: rows.filter((r) => r.unit === title) }))
+}
+
+/** The right of a word's row: how well it is known, then its play button (the row itself does nothing when pressed). */
+function WordRight({ row }: { readonly row: WordRow }): React.JSX.Element {
+  const { spacing } = useTheme()
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+      <StrengthMark strength={row.strength} />
+      <ListenButton text={itemSpeechOf(row.item, row.language)} place="words.row" testID={`word-play-${row.id}`} />
+    </View>
+  )
 }
 
 /** The words the learner has met, by unit, with how well each is known; searchable, filterable, shown a page at a time. */
@@ -65,7 +78,7 @@ export function WordsScreen({ onBack }: { readonly onBack: () => void }): React.
                 {group.rows.map((row, i) => {
                   const noun = row.item.kind === 'word' && row.item.pos === 'noun' ? row.item : null
                   const article = noun === null ? null : articleOf(profileOf(row.language), noun)
-                  return <Row key={row.id} label={labelTerm(row.item, row.language)} description={describe(row)} last={i === group.rows.length - 1} leading={article === null ? undefined : <GenderBox small article={article} gender={noun?.gender} language={row.language} />} right={<StrengthMark strength={row.strength} />} testID={`word-${row.id}`} />
+                  return <Row key={row.id} label={labelTerm(row.item, row.language)} description={describe(row)} last={i === group.rows.length - 1} leading={article === null ? undefined : <GenderBox small article={article} gender={noun?.gender} language={row.language} />} right={<WordRight row={row} />} testID={`word-${row.id}`} />
                 })}
               </ListGroup>
             ))

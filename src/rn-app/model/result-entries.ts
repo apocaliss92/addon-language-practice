@@ -33,6 +33,9 @@ export function spokenFormOf(exercise: Exercise): string | null {
     case 'fill':
     case 'reorder':
       return reviewLine(exercise, () => '')
+    case 'translate':
+    case 'idiom-complete':
+      return exercise.full
     default:
       return null
   }

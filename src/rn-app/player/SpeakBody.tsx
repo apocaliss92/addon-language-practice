@@ -111,7 +111,7 @@ export function SpeakBody({ exerciseId, phrase, language, onHeard, onAccept, loc
           <Text style={{ color: colors.foreground, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>{t('voice.speak.heard', { understood: turn.compared.understood, total: turn.compared.words.length })}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg }}>
             {turn.compared.words.map((w, i) => (
-              <WordMark key={`${i}-${w.word}`} word={w.word} understood={w.understood} onReplay={() => void voice.speak(w.word)} />
+              <WordMark key={`${i}-${w.word}`} word={w.word} understood={w.understood} onReplay={() => void voice.speak(w.word, { place: 'speak.word' })} />
             ))}
           </View>
           <View style={{ flexDirection: 'row', gap: spacing.xl }}>

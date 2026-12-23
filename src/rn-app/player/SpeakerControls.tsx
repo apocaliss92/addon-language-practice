@@ -35,7 +35,7 @@ export function SpeakerControls({ text, testID }: { readonly text: string; reado
     }
     setProblem(null)
     setPlaying(mine)
-    voice.speak(text, slow).then((status) => {
+    voice.speak(text, { place: `${testID}.${mine}`, slow }).then((status) => {
       setPlaying((now) => (now === mine ? 'idle' : now))
       setProblem(problemOf(status))
     })

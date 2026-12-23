@@ -11,6 +11,7 @@ import { usePushedScreen } from '../pushed-screen.js'
 import { useTheme } from '../theme.js'
 import type { TodayData } from '../today/use-today.js'
 import { useAppT } from '../use-t.js'
+import { ListenButton } from '../voice/ListenButton.js'
 import { IdiomDetail } from './IdiomDetail.js'
 import { ListGroup } from './ListGroup.js'
 import { useIdiomDecks } from './use-idiom-decks.js'
@@ -22,6 +23,17 @@ function Status({ row }: { readonly row: IdiomRow }): React.JSX.Element {
     <View style={{ alignItems: 'flex-end', gap: spacing.sm }}>
       <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>{row.level}</Text>
       <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{t(`idioms.status.${row.status}`)}</Text>
+    </View>
+  )
+}
+
+/** The right of an idiom's row: its level and state, then its play button. Pressing the button reads the idiom and does not open it. */
+function IdiomRight({ row }: { readonly row: IdiomRow }): React.JSX.Element {
+  const { spacing } = useTheme()
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+      <Status row={row} />
+      <ListenButton text={row.idiom.term} place="idioms.row" testID={`idiom-play-${row.id}`} />
     </View>
   )
 }
@@ -70,7 +82,7 @@ export function IdiomsScreen({ today, mine = false, onBack }: IdiomsScreenProps)
           list.groups.map((group) => (
             <ListGroup key={group.title} title={group.title} count={String(group.rows.length)}>
               {group.rows.map((row, i) => (
-                <Row key={row.id} label={row.idiom.term} description={row.idiom.meaning} last={i === group.rows.length - 1} right={<Status row={row} />} onPress={() => setOpened(row.idiom)} testID={`idiom-${row.id}`} />
+                <Row key={row.id} label={row.idiom.term} description={row.idiom.meaning} last={i === group.rows.length - 1} right={<IdiomRight row={row} />} onPress={() => setOpened(row.idiom)} testID={`idiom-${row.id}`} />
               ))}
             </ListGroup>
           ))

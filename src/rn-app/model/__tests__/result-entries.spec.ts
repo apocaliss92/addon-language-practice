@@ -19,6 +19,9 @@ describe('the entries of the "to remember" list', () => {
     expect(spokenFormOf(make.gender('g', 'Verspätung', 'feminine'))).toBe('Verspätung')
     expect(spokenFormOf(make.fill('f', 'Ich fahre mit ___ Zug.', ['dem']))).toBe('Ich fahre mit dem Zug.')
   })
+  it('reads the right sentence of a translation', () => {
+    expect(spokenFormOf(make.translate('t', 'Dov’è la stazione?', ['Wo ist der Bahnhof?']))).toBe('Wo ist der Bahnhof?')
+  })
   it('has nothing to read for a choice without a blank (its prompt is in the learner language)', () => {
     expect(spokenFormOf(make.choice('c', 'Which one is "cat"?', ['cane', 'gatto'], 1))).toBeNull()
   })
