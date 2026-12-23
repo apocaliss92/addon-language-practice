@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_REMOVED_WORDS, MAX_REVIEW_WORDS, capWords, isLiveWord, liveWords, type StoredWord } from '../dictionary/review-words.js'
+import { MAX_REMOVED_WORDS, MAX_REVIEW_WORDS, boundWords, capWords, isLiveWord, liveWords, type StoredWord } from '../dictionary/review-words.js'
 import { RATING } from '../fsrs.js'
 import { layoutOf } from '../layout.js'
 import { addDictionaryWord, addWords, dueWordIds, emptyProgress, isWordInReview, mergeProgress, removeDictionaryWord, reviewWord, type Progress } from '../progress.js'
@@ -166,5 +166,59 @@ describe('the bound of the list', () => {
     expect(Object.keys(capWords(words))).toHaveLength(MAX_REVIEW_WORDS + MAX_REMOVED_WORDS)
     const text = layoutOf({ ...base(), words }).words ?? ''
     expect(Buffer.byteLength(text, 'utf8')).toBeLessThanOrEqual(MAX_VALUE_BYTES)
+  })
+
+  describe('the markers have their bound where the removal is made, and the card of a cut marker goes', () => {
+    const idOf = (i: number): string => `wd.de.weg${i}.n.1`
+    const at = (i: number): Date => new Date(T0.getTime() + i * 60_000)
+    /** `count` words added and taken out one after the other on one phone, never synced. */
+    const removedOnOnePhone = (count: number): Progress => {
+      let p = base()
+      for (let i = 0; i < count; i += 1) p = removeDictionaryWord(added(p, idOf(i), { term: `Weg ${i}`, meaning: 'via' }, at(i)), idOf(i), at(i))
+      return p
+    }
+
+    it('one phone that takes out more words than the bound holds the newest markers and their cards only', () => {
+      const p = removedOnOnePhone(MAX_REMOVED_WORDS + 30)
+      expect(Object.keys(p.words)).toHaveLength(MAX_REMOVED_WORDS)
+      expect(p.words).not.toHaveProperty(idOf(29))
+      expect(p.words).toHaveProperty(idOf(30))
+      expect(p.cards).not.toHaveProperty(`${idOf(29)}:recognise`)
+      expect(p.cards).toHaveProperty(`${idOf(30)}:recognise`)
+      // The cards of our own items are nobody's marker.
+      expect(p.cards).toHaveProperty('hund:recognise')
+      expect(Object.keys(p.cards)).toHaveLength(MAX_REMOVED_WORDS + 1)
+    })
+
+    it('a merge that cuts a marker drops its card on whichever copy held it', () => {
+      const a = removedOnOnePhone(MAX_REMOVED_WORDS)
+      const b = removeDictionaryWord(added(a, ID, FAHREN, at(500)), ID, at(500))
+      // `a` still holds the oldest marker and its card; `b` has cut both.
+      expect(a.cards).toHaveProperty(`${idOf(0)}:recognise`)
+      for (const merged of [mergeProgress(a, b), mergeProgress(b, a)]) {
+        expect(merged.words).not.toHaveProperty(idOf(0))
+        expect(merged.cards).not.toHaveProperty(`${idOf(0)}:recognise`)
+        expect(merged.cards).toHaveProperty(CARD)
+        expect(Object.keys(merged.words)).toHaveLength(MAX_REMOVED_WORDS)
+      }
+    })
+
+    it('the card of a word in review that the bound cut stays: another copy may still hold the word', () => {
+      const words: Record<string, StoredWord> = {}
+      for (let i = 0; i < MAX_REVIEW_WORDS + 1; i += 1) words[`wd.de.wort${i}.n.1`] = live(i)
+      const cards = { 'wd.de.wort0.n.1:recognise': 1, 'wd.de.wort1.n.1:recognise': 2 }
+      const bounded = boundWords(words, cards)
+      expect(bounded.words).not.toHaveProperty('wd.de.wort0.n.1')
+      expect(bounded.cards).toEqual(cards)
+    })
+
+    it('the hub drops the card when an operation pushes a marker out', () => {
+      const held = removedOnOnePhone(MAX_REMOVED_WORDS)
+      const op: ProgressOp = { op: 'words', id: newId(), words: { [ID]: { removed: true, at: at(500).toISOString() } } }
+      const after = applyOps(held, [op], [], at(600)).progress
+      expect(after.words).not.toHaveProperty(idOf(0))
+      expect(after.cards).not.toHaveProperty(`${idOf(0)}:recognise`)
+      expect(after.cards).toHaveProperty(`${idOf(1)}:recognise`)
+    })
   })
 })

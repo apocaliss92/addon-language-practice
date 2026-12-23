@@ -14,7 +14,7 @@ import { newCard, reviewCard, type CardState, type FsrsCard, type Rating } from 
 import { ACTIVITIES, LanguageSchema, LevelSchema, type ActivityId } from './content-schema.js'
 import { answerEntry, capMistakes, effectiveMistake, mergeMistakes, MistakesSchema } from './mistakes.js'
 import { isDictionaryId } from './dictionary/ids.js'
-import { MAX_REVIEW_WORDS, changedAt, isLiveWord, mergeWords, ReviewWordsSchema, wordCardOf, wordOfCard, type ReviewWord } from './dictionary/review-words.js'
+import { MAX_REVIEW_WORDS, boundWords, changedAt, isLiveWord, unionWords, ReviewWordsSchema, wordCardOf, wordOfCard, type ReviewWord } from './dictionary/review-words.js'
 import { dayKey, FALLBACK_ZONE, isTimeZone, localTime } from './time-zone.js'
 
 export { dayKey } from './time-zone.js'
@@ -579,7 +579,8 @@ export function addDictionaryWord(progress: Progress, id: string, word: ReviewWo
 export function removeDictionaryWord(progress: Progress, id: string, now: Date): Progress {
   const have = progress.words[id]
   if (have === undefined || !isLiveWord(have)) return progress
-  return stamped({ ...progress, words: { ...progress.words, [id]: { removed: true, at: changedAt(have, now) } } }, now)
+  const bounded = boundWords({ ...progress.words, [id]: { removed: true, at: changedAt(have, now) } }, progress.cards)
+  return stamped({ ...progress, words: bounded.words, cards: bounded.cards }, now)
 }
 
 export function reviewWord(progress: Progress, wordId: string, rating: Rating, now: Date, zone: string): Progress {
@@ -677,16 +678,17 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     daily[day] = [...(a.daily[day] ?? []), ...(b.daily[day] ?? [])]
   }
   const settings = a.settingsRev !== b.settingsRev ? (a.settingsRev > b.settingsRev ? a : b) : settingsKey(a) >= settingsKey(b) ? a : b
+  const bounded = boundWords(unionWords(a.words, b.words), cards)
   return {
     schemaVersion: PROGRESS_SCHEMA_VERSION,
     pair: a.pair,
     level: settings.level,
     completed,
-    cards,
+    cards: bounded.cards,
     days: normalizeDays([...a.days, ...b.days]),
     daily: normalizeDaily(daily),
     mistakes: mergeMistakes(a.mistakes, b.mistakes),
-    words: mergeWords(a.words, b.words),
+    words: bounded.words,
     reminder: settings.reminder,
     reviewMinutes: settings.reviewMinutes,
     reviewMinutesToday: mergeReviewToday(a.reviewMinutesToday, b.reviewMinutesToday),

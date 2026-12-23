@@ -10,7 +10,7 @@ import { LevelSchema } from './content-schema.js'
 import { applyIdMap, idMapOf } from './id-maps.js'
 import { capMistakes, mergeMistake, MistakeSchema, type Mistake } from './mistakes.js'
 import { isDictionaryId } from './dictionary/ids.js'
-import { capWords, mergeWord, StoredWordSchema, type StoredWord } from './dictionary/review-words.js'
+import { boundWords, mergeWord, StoredWordSchema, type StoredWord } from './dictionary/review-words.js'
 import { dayKey } from './time-zone.js'
 import {
   ActivitiesSchema,
@@ -144,7 +144,8 @@ function applyOne(progress: Progress, op: ProgressOp): Progress {
         const have = words[id]
         words[id] = have === undefined ? word : mergeWord(have, word)
       }
-      return { ...progress, words: capWords(words) }
+      const bounded = boundWords(words, progress.cards)
+      return { ...progress, words: bounded.words, cards: bounded.cards }
     }
     case 'settings':
       return {

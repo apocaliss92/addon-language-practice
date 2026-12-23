@@ -14,7 +14,17 @@
  * always dated after the entry it replaces (`changedAt`), so a phone whose clock is slow cannot lose to
  * the addition it saw. The card stays in the card shards, hidden while its word is out, so adding the
  * word again continues its history. Markers have a bound of their own; one cut for age is only a risk for
- * a copy that has not synced since before that removal.
+ * a copy that has not synced since before that removal, and the card of a word whose marker is cut goes
+ * with it.
+ *
+ * Whose date counts. The hub never takes a date later than its own clock (`clampOp`), and its answer to a
+ * batch carries the words of that batch as it holds them: the phone keeps the hub's date from then on
+ * (`Ack.words`), so a phone whose clock is ahead cannot undo what another did after the hub heard of its
+ * change. A word operation the hub may already hold keeps its id while it waits, so a lost answer does not
+ * date it again. What is promised is therefore the order in which the hub RECEIVED the changes, not the
+ * order in which people made them: of a removal and an addition made on two phones that had not met, the
+ * one the hub hears last wins. A removal beats an addition it has not seen only when the hub received the
+ * removal later.
  */
 import { z } from 'zod'
 import { GenderSchema } from '../content/item.js'
@@ -101,13 +111,43 @@ export function capWords(words: ReviewWords): ReviewWords {
   return out
 }
 
-export function mergeWords(a: ReviewWords, b: ReviewWords): ReviewWords {
+/** Two lists as one, every word by `mergeWord`, not cut yet. */
+export function unionWords(a: ReviewWords, b: ReviewWords): ReviewWords {
   const out: Record<string, StoredWord> = { ...a }
   for (const [id, word] of Object.entries(b)) {
     const have = out[id]
     out[id] = have === undefined ? word : mergeWord(have, word)
   }
-  return capWords(out)
+  return out
+}
+
+export function mergeWords(a: ReviewWords, b: ReviewWords): ReviewWords {
+  return capWords(unionWords(a, b))
+}
+
+export interface BoundedWords<Card> {
+  readonly words: ReviewWords
+  readonly cards: Readonly<Record<string, Card>>
+}
+
+/**
+ * The list under its bounds, and the cards without those of the markers the bound cut: a card kept for
+ * the day its word comes back has no reason to stay once nothing remembers the word. It is the one place
+ * a list is cut, for a removal on the phone, a merge and an operation on the hub alike. The card of a
+ * word in review that the bound cut is left: it is hidden (`isCardShown`) and another copy may still hold
+ * the word.
+ */
+export function boundWords<Card>(words: ReviewWords, cards: Readonly<Record<string, Card>>): BoundedWords<Card> {
+  const capped = capWords(words)
+  if (capped === words) return { words, cards }
+  const cut = new Set(Object.keys(words).filter((id) => capped[id] === undefined && words[id] !== undefined && !isLiveWord(words[id])))
+  if (cut.size === 0) return { words: capped, cards }
+  const kept: Record<string, Card> = {}
+  for (const [cardId, card] of Object.entries(cards)) {
+    const wordId = wordOfCard(cardId)
+    if (wordId === null || !cut.has(wordId)) kept[cardId] = card
+  }
+  return { words: capped, cards: kept }
 }
 
 /** The card a dictionary word starts with. */
