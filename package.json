@@ -61,6 +61,8 @@
     "validate:content": "tsx scripts/validate-content.ts",
     "content:lock": "tsx scripts/lock-ids.ts",
     "content:answers": "tsx scripts/print-answers.ts",
+    "dictionary:build": "tsx scripts/build-dictionary.ts",
+    "dictionary:measure": "node --expose-gc --import tsx scripts/measure-dictionary.ts",
     "deploy": "dominevo deploy ."
   },
   "peerDependencies": {

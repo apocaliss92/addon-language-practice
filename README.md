@@ -40,6 +40,14 @@ A lesson is fixed (10 to 14 exercises of at least four types), names what the le
 
 `GET catalog`, `GET level/<pair>/<level>` (the index), `GET unit/<pair>/<level>/<unit>`, `GET idioms/<pair>/<level>`, `GET placement/<pair>`, `GET progress?pair=`, `PUT progress`, `POST extra-lesson`. Content is read from `dist/content`; progress is one row per (user, pair) in the addon's own collection `language-practice:progress` (`declareCollection`). The caller is the id the hub puts in the `x-dominevo-user-id` header. Content files are plain bytes with a known `Content-Length`, never base64 on a capability method.
 
+### Dictionary
+
+`GET dictionary/search?pair=&lang=&q=&offset=&limit=`, `GET dictionary/word?pair=&id=`, `GET dictionary/false-friends?pair=`, `GET dictionary/sources`. The shapes are the Zod schemas in `src/shared/dictionary/schema.ts`. Two sources are merged (`src/hub/dictionary/service.ts`): our own reviewed items, read from the built content, and a free dictionary pack built from [WikDict](https://www.wikdict.com) (data from Wiktionary via DBnary, CC BY-SA 4.0). Our item wins over the pack's entry of the same headword and part of speech. A search answers in tiers: the word as typed, the word but for accents and umlauts, the word it is an inflected form of, then the words that start with it. A word in neither source is not in the dictionary: nothing translates on the fly.
+
+A pack is one SQLite file per direction (`de-it.sqlite`: German headwords, Italian translations), opened read-only with `node:sqlite` and queried by index, about 2 MB of page cache each. The packs are not in this package (they are data under another licence, 66 MB for four directions): build them with `npm run dictionary:build -- --source <folder of the WikDict files> --out <folder> --date <date of the files>` and copy the output folder to `<addon data folder>/dictionary`. The hub opens a pack only when its size and SHA-256 are the ones in the folder's `manifest.json`. With no pack installed our own words still answer and every reply carries `full: false`: an empty list then means the dictionary is not installed, never that the word does not exist. `npm run dictionary:measure -- --packs <folder>` prints memory, query times and how many of our words the pack has.
+
+A dictionary word has a stable id (`wd.de.fahren.v.1`: language, headword, part of speech, the source's entry number) that can never be the id of one of our items. Put in review, its text for the card is kept with the progress (`src/shared/dictionary/review-words.ts`, stored value `w`, operation `words`) and its card is an ordinary card `<id>:recognise`. The false friends of a pair are our own file (`src/hub/dictionary/data/false-friends.<pair>.json`); an entry with `doubt: true` overlaps in some sense and waits for a native speaker.
+
 ## Build, test, deploy
 
 ```bash
