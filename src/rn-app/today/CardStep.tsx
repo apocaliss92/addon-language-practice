@@ -10,6 +10,8 @@ import type { CardIntervals, Interval } from '../model/today/intervals.js'
 import type { GroupId } from '../model/today/plan.js'
 import type { SaveNotice } from '../model/save-notice.js'
 import { SaveNoticeLine } from '../path/SaveNoticeLine.js'
+import { useCardFriend } from '../dictionary/use-dictionary.js'
+import { FalseFriendNotice } from '../dictionary/WordParts.js'
 import { GenderBox } from '../review/GenderBox.js'
 import { GROUP_ICONS } from './PlanList.js'
 import { useTheme } from '../theme.js'
@@ -50,6 +52,8 @@ export function CardStep({ card, group, intervals, saving, onRate, onStop }: Car
   const gender = noun?.gender === undefined || noun.pluralOnly === true ? undefined : noun.gender
   const plural = typeof noun?.plural === 'string' ? `${profileOf(language).pluralArticle ?? ''} ${noun.plural}`.trim() : null
   const word = labelTerm(item, language)
+  // The false friend of the word is on the back only: on the front it would give the answer away.
+  const friend = useCardFriend(item.term)
   const governs = governsOf(item)
   const governsLine = governs === null ? null : t(governs.preposition === null ? 'card.governsCase' : 'card.governs', { preposition: governs.preposition ?? '', case: t(`case.${governs.case}`) })
   return (
@@ -88,6 +92,7 @@ export function CardStep({ card, group, intervals, saving, onRate, onStop }: Car
                   <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{example.translation}</Text>
                 </View>
               )}
+              {friend === null ? null : <FalseFriendNotice entry={friend} testID="card-false-friend" />}
             </View>
           ) : (
             <View style={{ gap: spacing.lg }}>

@@ -2,6 +2,9 @@ import { useMemo, useRef } from 'react'
 import { z } from 'zod'
 import { logger, useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
 import { CatalogSchema, ExerciseSchema, GrammarSpineSchema, IdiomDeckSchema, LevelIndexSchema, contentOrThrow, readContent, readPlacement, readUnit, type Catalog, type CatalogLevel, type Exercise, type GrammarSpine, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
+import { FalseFriendsReplySchema, SearchReplySchema, SourcesReplySchema, WordReplySchema, type FalseFriend, type SearchReply, type SourcesReply, type WordReply } from '../shared/dictionary/schema.js'
+import { dictionaryPaths } from './model/dictionary/paths.js'
+import type { SearchRequest } from './model/dictionary/search.js'
 import type { LevelFetchers } from './model/level-loader.js'
 import { loadIdMaps, pairsOfCatalog } from '../shared/id-maps.js'
 import { PairSchema } from '../shared/progress.js'
@@ -38,6 +41,13 @@ export interface ExtraLessonInput {
   readonly topic: Topic
 }
 
+export interface DictionaryApi {
+  search(request: SearchRequest, offset: number): Promise<SearchReply>
+  word(pair: string, id: string): Promise<WordReply>
+  falseFriends(pair: string): Promise<readonly FalseFriend[]>
+  sources(): Promise<SourcesReply>
+}
+
 /** Everything the app asks of the hub. Each call throws on a network failure or a non-2xx answer. */
 export interface LanguageApi {
   catalog(): Promise<Catalog>
@@ -54,6 +64,8 @@ export interface LanguageApi {
   /** The pair the person chose last, kept on the hub so it follows them to a new phone or browser; null when none is kept. */
   choice(): Promise<string | null>
   chooseOnHub(pair: string): Promise<void>
+  /** The dictionary (`dictionary/*`): every answer is read by the shared schema, so a hub that answers something else is a failure, never a half-drawn page. */
+  readonly dictionary: DictionaryApi
 }
 
 /**
@@ -141,6 +153,12 @@ export function useLanguageApi(): LanguageApi {
       },
       chooseOnHub: async (pair) => {
         await request('/choice', { method: 'POST', body: JSON.stringify({ pair }) })
+      },
+      dictionary: {
+        search: async (query, offset) => SearchReplySchema.parse(json(await request(dictionaryPaths.search(query, offset)))),
+        word: async (pair, id) => WordReplySchema.parse(json(await request(dictionaryPaths.word(pair, id)))),
+        falseFriends: async (pair) => FalseFriendsReplySchema.parse(json(await request(dictionaryPaths.falseFriends(pair)))).entries,
+        sources: async () => SourcesReplySchema.parse(json(await request(dictionaryPaths.sources))),
       },
       extraLesson: async (input) => ExtraAnswerSchema.parse(json(await request('/extra-lesson', { method: 'POST', body: JSON.stringify(input) }))),
     }

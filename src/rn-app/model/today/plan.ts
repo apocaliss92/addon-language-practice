@@ -1,6 +1,6 @@
 import { levelIndex, type ActivityId } from '../../../shared/content-schema.js'
 import { recogniseCard } from '../../../shared/id-maps.js'
-import type { Progress, ReviewMinutes } from '../../../shared/progress.js'
+import { isCardShown, type Progress, type ReviewMinutes } from '../../../shared/progress.js'
 import { activityOf } from './activities.js'
 import { isDueOn } from './due.js'
 import { markersOf, type Marker } from './markers.js'
@@ -67,7 +67,8 @@ function entriesOf(kind: PlanEntry['kind'], done: readonly string[], rest: reado
 
 function dueCardIds(input: PlanInput, doneCards: ReadonlySet<string>): readonly string[] {
   const due = Object.entries(input.progress.cards)
-    .filter(([id, card]) => input.cardIds.has(id) && !doneCards.has(id) && isDueOn(card, input.day, input.zone))
+    // A card of a dictionary word that was taken out of review is kept and hidden: it is never asked (`isCardShown`).
+    .filter(([id, card]) => input.cardIds.has(id) && isCardShown(input.progress, id) && !doneCards.has(id) && isDueOn(card, input.day, input.zone))
     .toSorted(([ia, a], [ib, b]) => Date.parse(a.due) - Date.parse(b.due) || (ia < ib ? -1 : 1))
   return due.map(([id]) => id)
 }

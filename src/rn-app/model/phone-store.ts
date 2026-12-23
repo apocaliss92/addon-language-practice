@@ -73,9 +73,10 @@ export async function loadPair(store: KeyValues, pair: string, now: Date, zone: 
   const cards = await readAll(store, range.map(keys.cards))
   const lessons = await readAll(store, range.map(keys.lessons))
   const mistakesText = await store.getItem(keys.mistakes)
+  const wordsText = await store.getItem(keys.words)
   const outboxText = await store.getItem(keys.outbox)
   const dirty = (await store.getItem(keys.dirty)) !== null
-  const read = assemble(pair, head, [...cards.values()], [...lessons.values()], now, zone, mistakesText)
+  const read = assemble(pair, head, [...cards.values()], [...lessons.values()], now, zone, mistakesText, wordsText)
   if (read === null) {
     // A head that cannot be read is not a commit marker: when the earlier layout's keys are still there they are the copy to move.
     const legacy = await fromLegacy()
@@ -84,7 +85,7 @@ export async function loadPair(store: KeyValues, pair: string, now: Date, zone: 
   }
   const queue = outboxText === null ? { ops: [], readable: true } : readOutbox(parseJson(outboxText))
   const newerVersion = read.dropped.some((d) => d.part === 'newer-version')
-  const keepRaw = read.dropped.length > 0 ? JSON.stringify(Object.fromEntries([[keys.head, head], ...(mistakesText === null ? [] : [[keys.mistakes, mistakesText]]), ...cards, ...lessons])) : null
+  const keepRaw = read.dropped.length > 0 ? JSON.stringify(Object.fromEntries([[keys.head, head], ...(mistakesText === null ? [] : [[keys.mistakes, mistakesText]]), ...(wordsText === null ? [] : [[keys.words, wordsText]]), ...cards, ...lessons])) : null
   const rev = queue.readable ? read.progress.rev : 0
   // A queue that cannot be read whole means the next sync compares the whole document with the hub's.
   const untrusted = dirty || !queue.readable

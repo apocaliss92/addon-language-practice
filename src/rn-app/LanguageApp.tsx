@@ -4,7 +4,7 @@ import { LearnSection } from './LearnSection.js'
 import { shownSections, type SectionId } from './model/sections.js'
 import { PracticeProvider } from './practice.js'
 import { CourseVoice } from './voice.js'
-import { IdiomsSection } from './review/IdiomsSection.js'
+import { DictionarySection } from './dictionary/DictionarySection.js'
 import { ReviewScreen } from './review/ReviewScreen.js'
 import { SettingsPanel } from './SettingsPanel.js'
 import { TodayScreen } from './today/TodayScreen.js'
@@ -20,7 +20,7 @@ const SCREENS: Readonly<Partial<Record<SectionId, Screen>>> = {
   lessons: { icon: 'book-open', render: () => <LearnSection /> },
   today: { icon: 'calendar', render: () => <TodayScreen /> },
   review: { icon: 'repeat', render: () => <ReviewScreen /> },
-  idioms: { icon: 'quote', render: () => <IdiomsSection /> },
+  dictionary: { icon: 'book-a', render: () => <DictionarySection /> },
 }
 
 /**
@@ -29,7 +29,7 @@ const SCREENS: Readonly<Partial<Record<SectionId, Screen>>> = {
  */
 export function LanguageApp(): React.JSX.Element {
   const t = useAppT()
-  const sections = shownSections({ today: SCREENS.today !== undefined, idioms: SCREENS.idioms !== undefined }).flatMap((id): KitAppSection[] => {
+  const sections = shownSections({ today: SCREENS.today !== undefined, dictionary: SCREENS.dictionary !== undefined }).flatMap((id): KitAppSection[] => {
     const screen = SCREENS[id]
     return screen === undefined ? [] : [{ id, label: t(`app.sections.${id}`), icon: screen.icon, render: screen.render }]
   })

@@ -1,6 +1,6 @@
 import { RATING, type Rating } from '../../../shared/fsrs.js'
 import type { ActivityId } from '../../../shared/content-schema.js'
-import { completeReview, reviewWord, type Progress } from '../../../shared/progress.js'
+import { completeReview, isCardShown, reviewWord, type Progress } from '../../../shared/progress.js'
 import type { VoiceStatus } from '../voice/status.js'
 import { activityOf, activityStates, type UnavailableReason } from '../today/activities.js'
 import { isDueOn } from '../today/due.js'
@@ -39,9 +39,9 @@ export function ratingIntervals(progress: Progress, cardId: string, now: Date, z
 
 const byDue = (progress: Progress) => (a: string, b: string): number => Date.parse(progress.cards[a]?.due ?? '') - Date.parse(progress.cards[b]?.due ?? '') || (a < b ? -1 : 1)
 
-/** The cards of the words on the phone: the due ones first (most overdue first), then the rest by the soonest due. */
+/** The cards of the words on the phone: the due ones first (most overdue first), then the rest by the soonest due. The card of a dictionary word taken out of review is not one of them. */
 export function cardTurns(progress: Progress, cardIds: ReadonlySet<string>, day: string, zone: string): readonly Turn[] {
-  const mine = Object.keys(progress.cards).filter((id) => cardIds.has(id))
+  const mine = Object.keys(progress.cards).filter((id) => cardIds.has(id) && isCardShown(progress, id))
   const isDue = (id: string): boolean => {
     const card = progress.cards[id]
     return card !== undefined && isDueOn(card, day, zone)

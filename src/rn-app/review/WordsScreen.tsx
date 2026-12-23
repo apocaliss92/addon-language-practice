@@ -2,7 +2,11 @@ import { useMemo, useState } from 'react'
 import { View } from 'react-native'
 import { EmptyState, FilterChips, KitScreenScroll, ScreenToolbar, SearchField } from '@dominevo/viewer-kit'
 import { Button, Row } from '../kit.js'
+import { splitPair } from '../../shared/content/common.js'
 import { articleOf, profileOf } from '../../shared/languages/index.js'
+import { WordPage } from '../dictionary/WordPage.js'
+import { WordSheet } from '../dictionary/WordSheet.js'
+import { dictionaryWordRows } from '../model/dictionary/word-cards.js'
 import { labelTerm } from '../model/level-flow.js'
 import { pageOf, type RowGroup } from '../model/review/paging.js'
 import { filterWords, pluralShown, verbForms, wordCatalog, wordCounts, wordRows, type WordFilter, type WordRow } from '../model/review/words.js'
@@ -30,7 +34,7 @@ function groupsOf(rows: readonly WordRow[]): readonly RowGroup<WordRow>[] {
   return [...new Set(rows.map((r) => r.unit))].map((title) => ({ title, rows: rows.filter((r) => r.unit === title) }))
 }
 
-/** The right of a word's row: how well it is known, then its play button (the row itself does nothing when pressed). */
+/** The right of a word's row: how well it is known, then its play button. Pressing the button reads the word and does not open its sheet. */
 function WordRight({ row }: { readonly row: WordRow }): React.JSX.Element {
   const { spacing } = useTheme()
   return (
@@ -41,7 +45,10 @@ function WordRight({ row }: { readonly row: WordRow }): React.JSX.Element {
   )
 }
 
-/** The words the learner has met, by unit, with how well each is known; searchable, filterable, shown a page at a time. */
+/**
+ * The words the learner has met, by unit, then the ones added from the dictionary, with how well each is
+ * known; searchable, filterable, shown a page at a time. A row opens the word's sheet, and the sheet its page.
+ */
 export function WordsScreen({ onBack }: { readonly onBack: () => void }): React.JSX.Element {
   const t = useAppT()
   const { spacing } = useTheme()
@@ -49,9 +56,13 @@ export function WordsScreen({ onBack }: { readonly onBack: () => void }): React.
   const [filter, setFilter] = useState<WordFilter>('all')
   const [query, setQuery] = useState('')
   const [limit, setLimit] = useState(PAGE)
-  usePushedScreen(true, onBack)
+  const [sheet, setSheet] = useState<string | null>(null)
+  const [opened, setOpened] = useState<string | null>(null)
+  usePushedScreen(opened === null, onBack)
   const catalog = useMemo(() => wordCatalog(modules.filter((m) => `${m.from}-${m.to}` === pair)), [modules, pair])
-  const rows = useMemo(() => (progress === null ? [] : wordRows(catalog, progress)), [catalog, progress])
+  const learned = pair === null ? null : (splitPair(pair)?.to ?? null)
+  const added = t('dict.group.dictionary')
+  const rows = useMemo(() => (progress === null ? [] : [...wordRows(catalog, progress), ...(learned === null ? [] : dictionaryWordRows(progress, learned, progress.level ?? 'A1', added))]), [catalog, progress, learned, added])
   const counts = wordCounts(rows)
   const shown = useMemo(() => filterWords(rows, filter, query), [rows, filter, query])
   const page = pageOf(groupsOf(shown), limit)
@@ -61,8 +72,17 @@ export function WordsScreen({ onBack }: { readonly onBack: () => void }): React.
     next()
     setLimit(PAGE)
   }
+  if (opened !== null) return <WordPage id={opened} onBack={() => setOpened(null)} />
   return (
     <View style={{ flex: 1 }}>
+      <WordSheet
+        id={sheet}
+        onClose={() => setSheet(null)}
+        onOpen={(id) => {
+          setSheet(null)
+          setOpened(id)
+        }}
+      />
       <ScreenToolbar title={t('train.words')} subtitle={plural(t, 'words.count', counts.all)} onBack={onBack} />
       {rows.length === 0 ? (
         <EmptyState icon="library" title={t('words.emptyTitle')} body={t('words.emptyBody')} />
@@ -78,7 +98,7 @@ export function WordsScreen({ onBack }: { readonly onBack: () => void }): React.
                 {group.rows.map((row, i) => {
                   const noun = row.item.kind === 'word' && row.item.pos === 'noun' ? row.item : null
                   const article = noun === null ? null : articleOf(profileOf(row.language), noun)
-                  return <Row key={row.id} label={labelTerm(row.item, row.language)} description={describe(row)} last={i === group.rows.length - 1} leading={article === null ? undefined : <GenderBox small article={article} gender={noun?.gender} language={row.language} />} right={<WordRight row={row} />} testID={`word-${row.id}`} />
+                  return <Row key={row.id} label={labelTerm(row.item, row.language)} description={describe(row)} last={i === group.rows.length - 1} leading={article === null ? undefined : <GenderBox small article={article} gender={noun?.gender} language={row.language} />} right={<WordRight row={row} />} onPress={() => setSheet(row.id)} testID={`word-${row.id}`} />
                 })}
               </ListGroup>
             ))
