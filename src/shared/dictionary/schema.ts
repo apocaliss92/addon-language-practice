@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { ExampleSchema, LanguageSchema, LevelSchema, PairIdSchema, splitPair } from '../content/common.js'
 import { GenderSchema, ItemSchema } from '../content/item.js'
 import { DICT_POS } from './ids.js'
+import { ReviewWordSchema } from './review-words.js'
 import { DictionarySourceSchema } from './sources.js'
 
 export const MAX_QUERY = 64
@@ -96,16 +97,7 @@ export type FalseFriend = z.infer<typeof FalseFriendSchema>
 export const FalseFriendsFileSchema = z.strictObject({ schemaVersion: z.literal(1), pair: PairIdSchema, entries: z.array(FalseFriendSchema) })
 export type FalseFriendsFile = z.infer<typeof FalseFriendsFileSchema>
 
-/** What a review card of a dictionary word is made from: kept in the learner's progress, so the card reads without the hub. */
-export const MAX_REVIEW_TERM = 80
-export const MAX_REVIEW_MEANING = 120
-export const ReviewWordSchema = z.object({
-  term: z.string().min(1).max(MAX_REVIEW_TERM),
-  meaning: z.string().min(1).max(MAX_REVIEW_MEANING),
-  pos: DictPosSchema.optional(),
-  gender: GenderSchema.optional(),
-})
-export type ReviewWord = z.infer<typeof ReviewWordSchema>
+export { MAX_REVIEW_MEANING, MAX_REVIEW_TERM, ReviewWordSchema, type ReviewWord } from './review-words.js'
 
 export const IdiomRefSchema = z.object({ id: z.string(), term: z.string(), meaning: z.string(), level: LevelSchema })
 export type IdiomRef = z.infer<typeof IdiomRefSchema>

@@ -13,6 +13,8 @@ import { z } from 'zod'
 import { newCard, reviewCard, type CardState, type FsrsCard, type Rating } from './fsrs.js'
 import { ACTIVITIES, LanguageSchema, LevelSchema, type ActivityId } from './content-schema.js'
 import { answerEntry, capMistakes, effectiveMistake, mergeMistakes, MistakesSchema } from './mistakes.js'
+import { isDictionaryId } from './dictionary/ids.js'
+import { MAX_REVIEW_WORDS, mergeWords, ReviewWordsSchema, wordCardOf, type ReviewWord } from './dictionary/review-words.js'
 import { dayKey, FALLBACK_ZONE, isTimeZone, localTime } from './time-zone.js'
 
 export { dayKey } from './time-zone.js'
@@ -191,6 +193,8 @@ export const ProgressSchema = z.object({
   daily: z.record(DaySchema, z.array(IdSchema).max(MAX_DAILY_BLOCKS)),
   /** Per exercise id, the last wrong answer and the right answers since (see `mistakes.ts`). Absent in documents an older app wrote. */
   mistakes: MistakesSchema.default({}),
+  /** The dictionary words the learner put in review, by their dictionary id (see `dictionary/review-words.ts`). Absent in documents an older app wrote. */
+  words: ReviewWordsSchema.default({}),
   reminder: ReminderSchema,
   /** How long the daily review is. Lessons are not timed. */
   reviewMinutes: ReviewMinutesSchema,
@@ -221,6 +225,7 @@ export function emptyProgress(pair: string, now: Date): Progress {
     days: [],
     daily: {},
     mistakes: {},
+    words: {},
     reminder: DEFAULT_REMINDER,
     reviewMinutes: DEFAULT_REVIEW_MINUTES,
     reviewMinutesToday: null,
@@ -541,6 +546,21 @@ export function addWords(progress: Progress, words: readonly { readonly id: stri
   return stamped({ ...progress, cards: { ...progress.cards, ...fresh } }, now)
 }
 
+export type AddWordResult = { readonly ok: true; readonly progress: Progress } | { readonly ok: false; readonly reason: 'not-a-dictionary-word' | 'full' }
+
+/**
+ * Puts a dictionary word in review: what its card shows is kept under the word's dictionary id, and the
+ * word gets a card due now. A word already there is left as it is, with its card and history.
+ */
+export function addDictionaryWord(progress: Progress, id: string, word: ReviewWord, now: Date): AddWordResult {
+  if (!isDictionaryId(id)) return { ok: false, reason: 'not-a-dictionary-word' }
+  if (progress.words[id] !== undefined) return { ok: true, progress }
+  if (Object.keys(progress.words).length >= MAX_REVIEW_WORDS) return { ok: false, reason: 'full' }
+  const withWord = { ...progress, words: { ...progress.words, [id]: { ...word, at: now.toISOString() } } }
+  const withCard = addWords(withWord, [{ id: wordCardOf(id) }], now)
+  return { ok: true, progress: stamped(withCard, now) }
+}
+
 export function reviewWord(progress: Progress, wordId: string, rating: Rating, now: Date, zone: string): Progress {
   const stored = progress.cards[wordId]
   if (stored === undefined) return progress
@@ -637,6 +657,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     days: normalizeDays([...a.days, ...b.days]),
     daily: normalizeDaily(daily),
     mistakes: mergeMistakes(a.mistakes, b.mistakes),
+    words: mergeWords(a.words, b.words),
     reminder: settings.reminder,
     reviewMinutes: settings.reviewMinutes,
     reviewMinutesToday: mergeReviewToday(a.reviewMinutesToday, b.reviewMinutesToday),

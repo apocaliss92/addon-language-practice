@@ -8,6 +8,8 @@ import type { z } from 'zod'
 import { LevelSchema } from './content-schema.js'
 import { applyIdMap, idMapOf } from './id-maps.js'
 import { capMistakes, MistakeSchema } from './mistakes.js'
+import { isDictionaryId } from './dictionary/ids.js'
+import { capWords, StoredWordSchema } from './dictionary/review-words.js'
 import {
   ACTIVITIES,
   DaySchema,
@@ -159,6 +161,15 @@ function readActivities(value: unknown, dropped: DroppedPart[]): Progress['activ
 
 const count = (value: unknown): number => (typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : 0)
 
+/** The dictionary words in review; an entry under an id that is not a dictionary word is dropped like an unreadable one. */
+function readWords(value: unknown, dropped: DroppedPart[]): Progress['words'] {
+  const read = readMap(value, StoredWordSchema, 'words', dropped)
+  const bad = Object.keys(read).filter((id) => !isDictionaryId(id))
+  if (bad.length === 0) return read
+  dropped.push({ part: 'words', count: bad.length })
+  return Object.fromEntries(Object.entries(read).filter(([id]) => isDictionaryId(id)))
+}
+
 /**
  * Reads one stored value as a progress. `fallbackPair` stands in for a missing pair (the row key knows
  * it). Returns `null` only when nothing at all can be made of it (not an object, or no usable pair).
@@ -185,6 +196,7 @@ export function readProgress(raw: unknown, fallbackPair: string | null, now: Dat
     days: normalizeDays(readDays(source['days'], dropped)),
     daily: normalizeDaily(readDaily(source['daily'], dropped)),
     mistakes: capMistakes(readMap(source['mistakes'], MistakeSchema, 'mistakes', dropped)),
+    words: capWords(readWords(source['words'], dropped)),
     reminder: readOr(ReminderSchema, source['reminder'], DEFAULT_REMINDER, 'reminder', dropped),
     reviewMinutes: readOr(ReviewMinutesSchema, source['reviewMinutes'], DEFAULT_REVIEW_MINUTES, 'reviewMinutes', dropped),
     reviewMinutesToday: readOr(ReviewTodaySchema, source['reviewMinutesToday'] ?? null, null, 'reviewMinutesToday', dropped),

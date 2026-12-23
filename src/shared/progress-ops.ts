@@ -9,6 +9,8 @@ import { z } from 'zod'
 import { LevelSchema } from './content-schema.js'
 import { applyIdMap, idMapOf } from './id-maps.js'
 import { capMistakes, mergeMistake, MistakeSchema, type Mistake } from './mistakes.js'
+import { isDictionaryId } from './dictionary/ids.js'
+import { capWords, mergeWord, StoredWordSchema, type StoredWord } from './dictionary/review-words.js'
 import { dayKey } from './time-zone.js'
 import {
   ActivitiesSchema,
@@ -30,6 +32,7 @@ import {
 export const MAX_CARDS_PER_OP = 200
 export const MAX_DAYS_PER_OP = 60
 export const MAX_MISTAKES_PER_OP = 50
+export const MAX_WORDS_PER_OP = 50
 export const MAX_OPS_PER_BATCH = 100
 /** The hub remembers this many applied operation ids per document. */
 export const APPLIED_IDS_KEPT = 300
@@ -42,6 +45,12 @@ export const ProgressOpSchema = z.discriminatedUnion('op', [
   z.object({ op: z.literal('days'), id: OpIdSchema, days: z.array(DaySchema).max(MAX_DAYS_PER_OP) }),
   z.object({ op: z.literal('daily'), id: OpIdSchema, day: DaySchema, blocks: z.array(IdSchema).max(50) }),
   z.object({ op: z.literal('mistakes'), id: OpIdSchema, entries: z.record(IdSchema, MistakeSchema).refine((e) => Object.keys(e).length <= MAX_MISTAKES_PER_OP, 'too many mistakes') }),
+  /** Dictionary words put in review: per dictionary id, what the card shows. */
+  z.object({
+    op: z.literal('words'),
+    id: OpIdSchema,
+    words: z.record(IdSchema.refine(isDictionaryId, 'a dictionary word id'), StoredWordSchema).refine((w) => Object.keys(w).length <= MAX_WORDS_PER_OP, 'too many words'),
+  }),
   z.object({
     op: z.literal('settings'),
     id: OpIdSchema,
@@ -114,6 +123,14 @@ function applyOne(progress: Progress, op: ProgressOp): Progress {
       }
       return { ...progress, mistakes: capMistakes(entries) }
     }
+    case 'words': {
+      const words: Record<string, StoredWord> = { ...progress.words }
+      for (const [id, word] of Object.entries(op.words)) {
+        const have = words[id]
+        words[id] = have === undefined ? word : mergeWord(have, word)
+      }
+      return { ...progress, words: capWords(words) }
+    }
     case 'settings':
       return {
         ...progress,
@@ -173,6 +190,11 @@ export function clampOp(op: ProgressOp, now: Date): ProgressOp | null {
         entries[id] = entry.day > latestDay || entry.last > latestDay ? { ...entry, day: dayKey(now, 'UTC'), last: dayKey(now, 'UTC') } : entry
       }
       return { ...op, entries }
+    }
+    case 'words': {
+      const words: Record<string, StoredWord> = {}
+      for (const [id, word] of Object.entries(op.words)) words[id] = word.at > now.toISOString() ? { ...word, at: now.toISOString() } : word
+      return { ...op, words }
     }
     case 'lesson':
       return op.record.at > now.toISOString() ? { ...op, record: { ...op.record, at: now.toISOString() } } : op
@@ -235,6 +257,8 @@ export function diffOps(before: Progress, after: Progress, newId: () => string):
   }
   const changedMistakes = Object.entries(after.mistakes).filter(([id, entry]) => JSON.stringify(before.mistakes[id]) !== JSON.stringify(entry))
   for (const group of chunks(changedMistakes, MAX_MISTAKES_PER_OP)) ops.push({ op: 'mistakes', id: newId(), entries: Object.fromEntries(group) })
+  const changedWords = Object.entries(after.words).filter(([id, word]) => JSON.stringify(before.words[id]) !== JSON.stringify(word))
+  for (const group of chunks(changedWords, MAX_WORDS_PER_OP)) ops.push({ op: 'words', id: newId(), words: Object.fromEntries(group) })
   const level = JSON.stringify(before.level) !== JSON.stringify(after.level)
   const reminder = JSON.stringify(before.reminder) !== JSON.stringify(after.reminder)
   const reviewMinutes = before.reviewMinutes !== after.reviewMinutes
