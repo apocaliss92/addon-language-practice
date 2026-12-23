@@ -1,0 +1,2297 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A1",
+  "id": "gesundheit",
+  "title": "Salute e appuntamenti",
+  "lessons": [
+    {
+      "id": "mein-kopf-tut-weh",
+      "title": "Mi fa male la testa",
+      "canDo": "So dire quale parte del corpo mi fa male.",
+      "topic": "personal",
+      "grammar": "«wehtun» e le parti del corpo: Mein Kopf tut weh",
+      "grammarTag": "dative-pronouns",
+      "intro": {
+        "text": "Per dire che una parte del corpo fa male si usa «wehtun», che si separa: Mein Kopf tut weh. Se la parte è plurale il verbo fa «tun»: Meine Füße tun weh. Si può dire anche chi sente il dolore, al dativo: Mir tut der Kopf weh. Der Arm tut mir weh. Tutti questi nomi sono maschili, femminili o neutri: der Kopf, die Hand, das Bein.",
+        "examples": [
+          {
+            "text": "Mein Kopf tut weh.",
+            "translation": "Mi fa male la testa."
+          },
+          {
+            "text": "Mir tut der Bauch weh.",
+            "translation": "Mi fa male la pancia."
+          },
+          {
+            "text": "Meine Füße tun mir weh.",
+            "translation": "Mi fanno male i piedi."
+          },
+          {
+            "text": "Die Hand tut ihm weh.",
+            "translation": "Gli fa male la mano."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "koerper",
+          "term": "Körper",
+          "meaning": "corpo",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Körper",
+          "examples": [
+            {
+              "text": "Der Körper ist müde.",
+              "translation": "Il corpo è stanco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kopf",
+          "term": "Kopf",
+          "meaning": "testa",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Köpfe",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Mein Kopf ist groß.",
+              "translation": "La mia testa è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bauch",
+          "term": "Bauch",
+          "meaning": "pancia",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Bäuche",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Bauch ist klein.",
+              "translation": "La pancia è piccola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ruecken",
+          "term": "Rücken",
+          "meaning": "schiena",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Rücken",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Rücken tut weh.",
+              "translation": "Mi fa male la schiena."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "arm",
+          "term": "Arm",
+          "meaning": "braccio",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Arme",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Mein Arm ist lang.",
+              "translation": "Il mio braccio è lungo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hand",
+          "term": "Hand",
+          "meaning": "mano",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Hände",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Hand ist kalt.",
+              "translation": "La mano è fredda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bein",
+          "term": "Bein",
+          "meaning": "gamba",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Beine",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Bein ist kurz.",
+              "translation": "La gamba è corta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fuss",
+          "term": "Fuß",
+          "meaning": "piede",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Füße",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Fuß ist klein.",
+              "translation": "Il piede è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "auge",
+          "term": "Auge",
+          "meaning": "occhio",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Augen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Auge ist blau.",
+              "translation": "L'occhio è azzurro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ohr",
+          "term": "Ohr",
+          "meaning": "orecchio",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Ohren",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Ohr ist klein.",
+              "translation": "L'orecchio è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zahn",
+          "term": "Zahn",
+          "meaning": "dente",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Zähne",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Zahn ist weiß.",
+              "translation": "Il dente è bianco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "wehtun",
+          "term": "wehtun",
+          "meaning": "far male",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "wehgetan",
+          "preterite": "tat weh",
+          "present": {
+            "du": "tust weh",
+            "er": "tut weh"
+          },
+          "examples": [
+            {
+              "text": "Mein Kopf tut weh.",
+              "translation": "Mi fa male la testa."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "mein-kopf-tut-weh-kopf",
+          "items": [
+            "wehtun",
+            "kopf"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«wehtun» si separa: «tut» al secondo posto e «weh» in fondo. «der Kopf» è maschile.",
+          "type": "choice",
+          "prompt": "Come dici «Mi fa male la testa»?",
+          "options": [
+            "Ich tue weh am Kopf.",
+            "Mein Kopf hat weh.",
+            "Mein Kopf tut weh."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "mein-kopf-tut-weh-ruecken",
+          "items": [
+            "ruecken"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«der Rücken» è la schiena. Il braccio è «der Arm» e la gamba «das Bein».",
+          "type": "choice",
+          "prompt": "Che cosa vuol dire «der Rücken»?",
+          "options": [
+            "la schiena",
+            "il braccio",
+            "la gamba"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "mein-kopf-tut-weh-beine",
+          "items": [
+            "bein"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«die Beine» è plurale, quindi il verbo fa «tun». Con un singolare, «tut».",
+          "type": "choice",
+          "prompt": "Meine Beine ___ weh. Quale forma?",
+          "options": [
+            "tut",
+            "tun",
+            "tust"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "mein-kopf-tut-weh-bauch",
+          "items": [
+            "bauch",
+            "wehtun"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Bauch» è maschile: con «der». «mir» è la persona che sente il dolore.",
+          "type": "fill",
+          "prompt": "Mir tut der ___ weh. (la pancia)",
+          "answers": [
+            "Bauch"
+          ],
+          "full": "Mir tut der Bauch weh."
+        },
+        {
+          "id": "mein-kopf-tut-weh-ohren",
+          "items": [
+            "ohr"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Ohr» fa «die Ohren» al plurale: con «tun».",
+          "type": "fill",
+          "prompt": "Meine ___ tun mir weh. (le orecchie)",
+          "answers": [
+            "Ohren"
+          ],
+          "full": "Meine Ohren tun mir weh."
+        },
+        {
+          "id": "mein-kopf-tut-weh-augen",
+          "items": [
+            "auge"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Auge» fa «die Augen» al plurale. Dopo un numero maggiore di uno si usa il plurale.",
+          "type": "fill",
+          "prompt": "Das Baby hat zwei ___. (occhi)",
+          "answers": [
+            "Augen"
+          ],
+          "full": "Das Baby hat zwei Augen."
+        },
+        {
+          "id": "mein-kopf-tut-weh-arm",
+          "items": [
+            "arm",
+            "wehtun"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Si può dire chi sente il dolore («mir») o usare «mein Arm». Il verbo «wehtun» si separa.",
+          "type": "translate",
+          "prompt": "Mi fa male il braccio.",
+          "answers": [
+            "Mir tut der Arm weh",
+            "Mein Arm tut weh",
+            "Der Arm tut mir weh"
+          ],
+          "full": "Mir tut der Arm weh."
+        },
+        {
+          "id": "mein-kopf-tut-weh-zahn",
+          "items": [
+            "zahn",
+            "wehtun"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "La domanda comincia con il verbo. «der Zahn» è maschile; con «dir» si dice a chi dai del tu.",
+          "type": "translate",
+          "prompt": "Ti fa male il dente?",
+          "answers": [
+            "Tut dir der Zahn weh",
+            "Tut dein Zahn weh",
+            "Tut dir dein Zahn weh"
+          ],
+          "full": "Tut dir der Zahn weh?"
+        },
+        {
+          "id": "mein-kopf-tut-weh-fuesse",
+          "items": [
+            "fuss"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Füße» è plurale: il verbo fa «tun». «ihm» è a lui.",
+          "type": "translate",
+          "prompt": "Gli fanno male i piedi.",
+          "answers": [
+            "Ihm tun die Füße weh",
+            "Die Füße tun ihm weh",
+            "Seine Füße tun weh",
+            "Seine Füße tun ihm weh"
+          ],
+          "full": "Ihm tun die Füße weh."
+        },
+        {
+          "id": "mein-kopf-tut-weh-kopf-order",
+          "items": [
+            "kopf",
+            "wehtun"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«wehtun» si separa: «tut» al secondo posto e «weh» in fondo. Con «Der Kopf» davanti si dice «Der Kopf tut mir weh».",
+          "type": "reorder",
+          "prompt": "Mi fa male la testa.",
+          "words": [
+            "der",
+            "Kopf",
+            "Mir",
+            "weh",
+            "tut"
+          ],
+          "answer": [
+            "Mir",
+            "tut",
+            "der",
+            "Kopf",
+            "weh"
+          ],
+          "orders": [
+            [
+              "Der",
+              "Kopf",
+              "tut",
+              "mir",
+              "weh"
+            ]
+          ]
+        },
+        {
+          "id": "mein-kopf-tut-weh-hear-ruecken",
+          "items": [
+            "ruecken",
+            "wehtun"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«der Rücken» è la schiena. «sehr» vuol dire molto.",
+          "type": "listening",
+          "spoken": "Mein Rücken tut sehr weh.",
+          "options": [
+            "Mi fa male il braccio.",
+            "Mi fa molto male la schiena.",
+            "Mi fa molto male la testa."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "mein-kopf-tut-weh-dict-hand",
+          "items": [
+            "hand",
+            "arm"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Il soggetto è doppio (la mano e il braccio), quindi il verbo fa «tun». «weh» va in fondo.",
+          "type": "dictation",
+          "spoken": "Meine Hand und mein Arm tun weh.",
+          "answers": [
+            "Meine Hand und mein Arm tun weh"
+          ]
+        },
+        {
+          "id": "mein-kopf-tut-weh-gender-koerper",
+          "items": [
+            "koerper"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «der Körper», maschile. Il plurale è uguale: «die Körper».",
+          "type": "gender",
+          "noun": "Körper",
+          "answer": "masculine"
+        }
+      ]
+    },
+    {
+      "id": "seit-gestern-krank",
+      "title": "Sono malato da ieri",
+      "canDo": "So dire al medico che cosa ho e da quanto tempo.",
+      "topic": "public",
+      "grammar": "«seit» con il presente: Ich bin seit gestern krank",
+      "grammarTag": "seit-present",
+      "intro": {
+        "text": "Per dire da quanto tempo qualcosa dura si usa «seit» con il presente, come in italiano: Ich habe seit gestern Fieber. Dopo «seit» c'è il dativo; per ora impara questi blocchi: seit gestern, seit einem Tag, seit zwei Tagen, seit einer Woche. «die Praxis» è lo studio del medico. Per i sintomi: Ich habe Fieber. Ich habe Husten. Ich habe eine Erkältung.",
+        "examples": [
+          {
+            "text": "Ich bin seit gestern krank.",
+            "translation": "Sono malato da ieri."
+          },
+          {
+            "text": "Ich habe seit zwei Tagen Fieber.",
+            "translation": "Ho la febbre da due giorni."
+          },
+          {
+            "text": "Hast du Husten?",
+            "translation": "Hai la tosse?"
+          },
+          {
+            "text": "Die Praxis ist hier.",
+            "translation": "Lo studio medico è qui."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "seit",
+          "term": "seit",
+          "meaning": "da (tempo)",
+          "level": "A1",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Ich bin seit Montag krank.",
+              "translation": "Sono malato da lunedì."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "gestern",
+          "term": "gestern",
+          "meaning": "ieri",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich war gestern müde.",
+              "translation": "Ieri ero stanco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "krank",
+          "term": "krank",
+          "meaning": "malato",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Mein Kind ist krank.",
+              "translation": "Mio figlio è malato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gesund",
+          "term": "gesund",
+          "meaning": "sano",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich bin heute gesund.",
+              "translation": "Oggi sto bene."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fieber",
+          "term": "Fieber",
+          "meaning": "febbre",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe kein Fieber.",
+              "translation": "Non ho la febbre."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "husten",
+          "term": "Husten",
+          "meaning": "tosse",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe Husten.",
+              "translation": "Ho la tosse."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schnupfen",
+          "term": "Schnupfen",
+          "meaning": "raffreddore, naso che cola",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe Schnupfen.",
+              "translation": "Ho il naso che cola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erkaeltung",
+          "term": "Erkältung",
+          "meaning": "raffreddore, malanno",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Erkältungen",
+          "examples": [
+            {
+              "text": "Ich habe eine Erkältung.",
+              "translation": "Ho un raffreddore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schmerz",
+          "term": "Schmerz",
+          "meaning": "dolore",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Schmerzen",
+          "examples": [
+            {
+              "text": "Ich habe Schmerzen.",
+              "translation": "Ho dei dolori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hals",
+          "term": "Hals",
+          "meaning": "gola, collo",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Hälse",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Mein Hals tut weh.",
+              "translation": "Mi fa male la gola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "praxis",
+          "term": "Praxis",
+          "meaning": "studio medico",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Praxen",
+          "examples": [
+            {
+              "text": "Die Praxis ist klein.",
+              "translation": "Lo studio medico è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rezept",
+          "term": "Rezept",
+          "meaning": "ricetta (medica); ricetta di cucina",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Rezepte",
+          "examples": [
+            {
+              "text": "Das Rezept ist hier.",
+              "translation": "La ricetta è qui."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "seit-gestern-krank-fieber",
+          "items": [
+            "seit",
+            "fieber"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«seit zwei Tagen» è un blocco fisso: dopo «seit» c'è il dativo. «von» non va bene in questo senso.",
+          "type": "choice",
+          "prompt": "Come dici «Ho la febbre da due giorni»?",
+          "options": [
+            "Ich habe Fieber von zwei Tagen.",
+            "Ich habe seit zwei Tage Fieber.",
+            "Ich habe seit zwei Tagen Fieber."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "seit-gestern-krank-praxis",
+          "items": [
+            "praxis"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«die Praxis» è lo studio del medico. La farmacia è «die Apotheke».",
+          "type": "choice",
+          "prompt": "Che cosa vuol dire «die Praxis»?",
+          "options": [
+            "lo studio medico",
+            "la farmacia",
+            "il pronto soccorso"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "seit-gestern-krank-gesund",
+          "items": [
+            "gesund"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«gesund» vuol dire sano, il contrario di «krank».",
+          "type": "choice",
+          "prompt": "Come dici «Sto bene, non sono malato»?",
+          "options": [
+            "Ich bin krank.",
+            "Ich bin müde.",
+            "Ich bin gesund."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "seit-gestern-krank-husten",
+          "items": [
+            "husten",
+            "seit"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Husten» non ha l'articolo con «haben» quando si dice un sintomo.",
+          "type": "fill",
+          "prompt": "Ich habe seit gestern ___. (la tosse)",
+          "answers": [
+            "Husten"
+          ],
+          "full": "Ich habe seit gestern Husten."
+        },
+        {
+          "id": "seit-gestern-krank-hals",
+          "items": [
+            "hals",
+            "wehtun"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Hals» è la gola e anche il collo. Con «mein» si dice «Mein Hals tut weh».",
+          "type": "fill",
+          "prompt": "Mein ___ tut weh. (la gola)",
+          "answers": [
+            "Hals"
+          ],
+          "full": "Mein Hals tut weh."
+        },
+        {
+          "id": "seit-gestern-krank-rezept",
+          "items": [
+            "rezept",
+            "geben"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Rezept» è neutro: «ein Rezept». «mir» è la persona che riceve.",
+          "type": "fill",
+          "prompt": "Der Arzt gibt mir ein ___. (ricetta)",
+          "answers": [
+            "Rezept"
+          ],
+          "full": "Der Arzt gibt mir ein Rezept."
+        },
+        {
+          "id": "seit-gestern-krank-krank",
+          "items": [
+            "krank",
+            "gestern",
+            "seit"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Si usa il presente con «seit». Con «Seit gestern» in prima posizione il verbo resta secondo.",
+          "type": "translate",
+          "prompt": "Anna è malata da ieri.",
+          "answers": [
+            "Anna ist seit gestern krank",
+            "Seit gestern ist Anna krank"
+          ],
+          "full": "Anna ist seit gestern krank."
+        },
+        {
+          "id": "seit-gestern-krank-erkaeltung",
+          "items": [
+            "erkaeltung",
+            "seit"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«seit einer Woche» è un blocco fisso. «die Erkältung» è femminile: «eine Erkältung».",
+          "type": "translate",
+          "prompt": "Ho il raffreddore da una settimana.",
+          "answers": [
+            "Ich habe seit einer Woche eine Erkältung",
+            "Seit einer Woche habe ich eine Erkältung"
+          ],
+          "full": "Ich habe seit einer Woche eine Erkältung."
+        },
+        {
+          "id": "seit-gestern-krank-schnupfen",
+          "items": [
+            "schnupfen",
+            "husten"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «haben» e un sintomo non si usa l'articolo. La domanda comincia con il verbo.",
+          "type": "translate",
+          "prompt": "Hai la tosse e il naso che cola?",
+          "answers": [
+            "Hast du Husten und Schnupfen"
+          ],
+          "full": "Hast du Husten und Schnupfen?"
+        },
+        {
+          "id": "seit-gestern-krank-schmerzen",
+          "items": [
+            "schmerz",
+            "seit"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«seit drei Wochen» è un blocco. Se lo metti in prima posizione, il verbo viene subito dopo.",
+          "type": "reorder",
+          "prompt": "Ho dei dolori da tre settimane.",
+          "words": [
+            "habe",
+            "Ich",
+            "drei",
+            "seit",
+            "Wochen",
+            "Schmerzen"
+          ],
+          "answer": [
+            "Ich",
+            "habe",
+            "seit",
+            "drei",
+            "Wochen",
+            "Schmerzen"
+          ],
+          "orders": [
+            [
+              "Seit",
+              "drei",
+              "Wochen",
+              "habe",
+              "ich",
+              "Schmerzen"
+            ]
+          ]
+        },
+        {
+          "id": "seit-gestern-krank-hear-kind",
+          "items": [
+            "fieber",
+            "gestern"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Fieber» è la febbre e «seit gestern» vuol dire da ieri.",
+          "type": "listening",
+          "spoken": "Mein Kind hat seit gestern Fieber.",
+          "options": [
+            "Il mio bambino ha la febbre da ieri.",
+            "Il mio bambino ha la tosse da ieri.",
+            "Il mio bambino ha la febbre da due giorni."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "seit-gestern-krank-dict-praxis",
+          "items": [
+            "praxis"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«die Praxis» è femminile. «am Montag» vuol dire lunedì.",
+          "type": "dictation",
+          "spoken": "Die Praxis ist am Montag geschlossen.",
+          "answers": [
+            "Die Praxis ist am Montag geschlossen"
+          ]
+        },
+        {
+          "id": "seit-gestern-krank-gender-erkaeltung",
+          "items": [
+            "erkaeltung"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «die Erkältung», femminile. Il plurale è «die Erkältungen».",
+          "type": "gender",
+          "noun": "Erkältung",
+          "answer": "feminine"
+        }
+      ]
+    },
+    {
+      "id": "trink-viel-tee",
+      "title": "Riposati e bevi molto!",
+      "canDo": "So dare un consiglio a un amico che sta male.",
+      "topic": "personal",
+      "grammar": "L'imperativo con «du» e con «ihr»: Trink viel Tee!",
+      "grammarTag": "imperative-du-ihr",
+      "intro": {
+        "text": "A un amico si dà un consiglio con l'imperativo «du»: l'infinito senza «-en» e senza pronome. Trink viel Tee! Bleib zu Hause! Con «nehmen» il verbo mantiene la «i»: Nimm eine Tablette! Con «schlafen» la vocale non cambia: Schlaf viel! Con un verbo separabile il prefisso va in fondo: Pass auf! A più amici: Trinkt viel Tee! Bleibt zu Hause! Una formula da ricordare: an die frische Luft gehen è un blocco fisso.",
+        "examples": [
+          {
+            "text": "Trink viel Tee!",
+            "translation": "Bevi molto tè!"
+          },
+          {
+            "text": "Nimm eine Tablette!",
+            "translation": "Prendi una pastiglia!"
+          },
+          {
+            "text": "Bleibt zu Hause!",
+            "translation": "Restate a casa!"
+          },
+          {
+            "text": "Gute Besserung!",
+            "translation": "Guarisci presto!"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bleiben",
+          "term": "bleiben",
+          "meaning": "restare, rimanere",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "geblieben",
+          "preterite": "blieb",
+          "examples": [
+            {
+              "text": "Ich bleibe heute zu Hause.",
+              "translation": "Oggi resto a casa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vergessen",
+          "term": "vergessen",
+          "meaning": "dimenticare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vergessen",
+          "preterite": "vergaß",
+          "present": {
+            "du": "vergisst",
+            "er": "vergisst"
+          },
+          "examples": [
+            {
+              "text": "Ich vergesse den Schlüssel.",
+              "translation": "Dimentico la chiave."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aufpassen",
+          "term": "aufpassen",
+          "meaning": "fare attenzione",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "aufgepasst",
+          "preterite": "passte auf",
+          "examples": [
+            {
+              "text": "Ich passe auf.",
+              "translation": "Faccio attenzione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tablette",
+          "term": "Tablette",
+          "meaning": "pastiglia, compressa",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Tabletten",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Tablette ist klein.",
+              "translation": "La pastiglia è piccola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "medikament",
+          "term": "Medikament",
+          "meaning": "medicina, farmaco",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Medikamente",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Medikament ist teuer.",
+              "translation": "Il farmaco è caro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "luft",
+          "term": "Luft",
+          "meaning": "aria",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Luft ist kalt.",
+              "translation": "L'aria è fredda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "frisch",
+          "term": "frisch",
+          "meaning": "fresco",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Brot ist frisch.",
+              "translation": "Il pane è fresco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "vorsichtig",
+          "term": "vorsichtig",
+          "meaning": "prudente, con prudenza",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Er fährt vorsichtig.",
+              "translation": "Lui guida con prudenza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "langsam",
+          "term": "langsam",
+          "meaning": "lento, piano",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Zug ist langsam.",
+              "translation": "Il treno è lento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "mehr",
+          "term": "mehr",
+          "meaning": "di più, più",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich schlafe mehr.",
+              "translation": "Dormo di più."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "gute-besserung",
+          "term": "Gute Besserung",
+          "meaning": "guarisci presto, buona guarigione",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Gute Besserung, Anna!",
+              "translation": "Guarisci presto, Anna!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "trink-viel-tee-trink",
+          "items": [
+            "trinken"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "L'imperativo con «du» non ha «-st» e di solito non ha il pronome: «Trink!».",
+          "type": "choice",
+          "prompt": "A un amico dici «Bevi molto tè!» Quale frase?",
+          "options": [
+            "Trinkst viel Tee!",
+            "Trink viel Tee!",
+            "Du trink viel Tee!"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "trink-viel-tee-bleibt",
+          "items": [
+            "bleiben"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "A più amici si usa la forma «ihr» senza pronome: «Bleibt!». «Bleib» è per una persona.",
+          "type": "choice",
+          "prompt": "Dici a due amici «Restate a casa!» Quale frase?",
+          "options": [
+            "Bleib zu Hause!",
+            "Bleibt zu Hause!",
+            "Bleiben zu Hause!"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "trink-viel-tee-nimm",
+          "items": [
+            "tablette"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«nehmen» cambia vocale: «du nimmst» e l'imperativo mantiene la «i»: «Nimm!».",
+          "type": "choice",
+          "prompt": "Dici a un amico «Prendi una pastiglia!» Quale frase?",
+          "options": [
+            "Nehm eine Tablette!",
+            "Nimmst eine Tablette!",
+            "Nimm eine Tablette!"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "trink-viel-tee-nimm-tablette",
+          "items": [
+            "tablette"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "L'imperativo di «nehmen» è «Nimm», con la «i».",
+          "type": "fill",
+          "prompt": "___ eine Tablette! (Prendi)",
+          "answers": [
+            "Nimm"
+          ],
+          "full": "Nimm eine Tablette!"
+        },
+        {
+          "id": "trink-viel-tee-schlaf",
+          "items": [
+            "schlafen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«schlafen» non cambia vocale nell'imperativo: «Schlaf!».",
+          "type": "fill",
+          "prompt": "___ bitte viel! (Dormi)",
+          "answers": [
+            "Schlaf",
+            "Schlafe"
+          ],
+          "full": "Schlaf bitte viel!"
+        },
+        {
+          "id": "trink-viel-tee-pass",
+          "items": [
+            "aufpassen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«aufpassen» è separabile: nell'imperativo «auf» va in fondo.",
+          "type": "fill",
+          "prompt": "Pass ___! (Fai attenzione)",
+          "answers": [
+            "auf"
+          ],
+          "full": "Pass auf!"
+        },
+        {
+          "id": "trink-viel-tee-mehr",
+          "items": [
+            "mehr",
+            "trinken"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«mehr» vuol dire di più. L'imperativo di «trinken» è «Trink».",
+          "type": "translate",
+          "prompt": "Bevi più acqua!",
+          "answers": [
+            "Trink mehr Wasser",
+            "Trinke mehr Wasser"
+          ],
+          "full": "Trink mehr Wasser!"
+        },
+        {
+          "id": "trink-viel-tee-langsam",
+          "items": [
+            "langsam",
+            "vorsichtig"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«fahren» cambia vocale in «du fährst», ma nell'imperativo non cambia: «Fahr!».",
+          "type": "translate",
+          "prompt": "Guida piano e con prudenza!",
+          "answers": [
+            "Fahr langsam und vorsichtig",
+            "Fahre langsam und vorsichtig"
+          ],
+          "full": "Fahr langsam und vorsichtig!"
+        },
+        {
+          "id": "trink-viel-tee-bleib",
+          "items": [
+            "bleiben"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«bleiben» è regolare: «Bleib!». «zu Hause» dice dove resti.",
+          "type": "translate",
+          "prompt": "Resta a casa, per favore!",
+          "answers": [
+            "Bleib bitte zu Hause",
+            "Bleib zu Hause, bitte",
+            "Bleibe bitte zu Hause",
+            "Bleib zu Hause bitte"
+          ],
+          "full": "Bleib bitte zu Hause!"
+        },
+        {
+          "id": "trink-viel-tee-luft",
+          "items": [
+            "luft",
+            "frisch"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«an die frische Luft gehen» è un blocco fisso: lo impari così com'è.",
+          "type": "reorder",
+          "prompt": "Vai all'aria aperta!",
+          "words": [
+            "die",
+            "Luft",
+            "Geh",
+            "an",
+            "frische"
+          ],
+          "answer": [
+            "Geh",
+            "an",
+            "die",
+            "frische",
+            "Luft"
+          ]
+        },
+        {
+          "id": "trink-viel-tee-hear-bleib",
+          "items": [
+            "bleiben",
+            "schlafen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«bleib» è resta e «schlaf» è dormi, due imperativi con «du».",
+          "type": "listening",
+          "spoken": "Bleib heute zu Hause und schlaf viel.",
+          "options": [
+            "Resta a casa oggi e dormi molto.",
+            "Resta a casa oggi e bevi molto.",
+            "Esci oggi e dormi molto."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "trink-viel-tee-dict-vergiss",
+          "items": [
+            "vergessen",
+            "medikament"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«vergessen» cambia vocale con «du»: «du vergisst». L'imperativo è «Vergiss!». «das Medikament» è neutro.",
+          "type": "dictation",
+          "spoken": "Du vergisst das Medikament oft.",
+          "answers": [
+            "Du vergisst das Medikament oft"
+          ]
+        },
+        {
+          "id": "trink-viel-tee-pron-besserung",
+          "items": [
+            "gute-besserung",
+            "trinken"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "La «r» tedesca si pronuncia in fondo alla gola e davanti a una consonante o a fine parola è molto leggera.",
+          "type": "pronunciation",
+          "phrase": "Gute Besserung! Trink viel Tee!",
+          "meaning": "Guarisci presto! Bevi molto tè!"
+        }
+      ]
+    },
+    {
+      "id": "der-arzt-sagt",
+      "title": "Il medico dice che devo...",
+      "canDo": "So riferire il consiglio di un medico.",
+      "topic": "public",
+      "grammar": "«sollen»: un consiglio o un ordine di un'altra persona",
+      "grammarTag": "modal-sollen",
+      "intro": {
+        "text": "«sollen» si usa quando un'altra persona ti dice che cosa fare. Der Arzt sagt: Ich soll mehr schlafen. Come gli altri modali, l'infinito va in fondo alla frase: Du sollst die Tablette einmal täglich nehmen. Le forme: ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen. «sagen» introduce quello che dice il medico. «Gesundheit!» si dice a chi starnutisce.",
+        "examples": [
+          {
+            "text": "Ich soll mehr schlafen.",
+            "translation": "Devo dormire di più."
+          },
+          {
+            "text": "Die Patientin soll im Bett bleiben.",
+            "translation": "La paziente deve stare a letto."
+          },
+          {
+            "text": "Der Arzt sagt: Rauch nicht!",
+            "translation": "Il medico dice: non fumare!"
+          },
+          {
+            "text": "Gesundheit ist wichtig.",
+            "translation": "La salute è importante."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "sollen",
+          "term": "sollen",
+          "meaning": "dovere (su indicazione di altri)",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gesollt",
+          "preterite": "sollte",
+          "present": {
+            "ich": "soll",
+            "du": "sollst",
+            "er": "soll",
+            "wir": "sollen",
+            "ihr": "sollt",
+            "sie": "sollen"
+          },
+          "examples": [
+            {
+              "text": "Du sollst viel schlafen.",
+              "translation": "Devi dormire molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "sagen",
+          "term": "sagen",
+          "meaning": "dire",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gesagt",
+          "preterite": "sagte",
+          "examples": [
+            {
+              "text": "Der Arzt sagt nichts.",
+              "translation": "Il medico non dice niente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "patient",
+          "term": "Patient",
+          "meaning": "paziente (uomo)",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Patienten",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Patient ist müde.",
+              "translation": "Il paziente è stanco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "patientin",
+          "term": "Patientin",
+          "meaning": "paziente (donna)",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Patientinnen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Patientin ist krank.",
+              "translation": "La paziente è malata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "krankenhaus",
+          "term": "Krankenhaus",
+          "meaning": "ospedale",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Krankenhäuser",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Krankenhaus ist groß.",
+              "translation": "L'ospedale è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gesundheit",
+          "term": "Gesundheit",
+          "meaning": "salute",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Gesundheit ist wichtig.",
+              "translation": "La salute è importante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nase",
+          "term": "Nase",
+          "meaning": "naso",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Nasen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Meine Nase ist klein.",
+              "translation": "Il mio naso è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stress",
+          "term": "Stress",
+          "meaning": "stress",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe viel Stress.",
+              "translation": "Ho molto stress."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "weniger",
+          "term": "weniger",
+          "meaning": "meno",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich esse weniger Fleisch.",
+              "translation": "Mangio meno carne."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "einmal",
+          "term": "einmal",
+          "meaning": "una volta",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich komme einmal pro Woche.",
+              "translation": "Vengo una volta alla settimana."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "taeglich",
+          "term": "täglich",
+          "meaning": "ogni giorno, al giorno",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Er arbeitet täglich.",
+              "translation": "Lui lavora ogni giorno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "wichtig",
+          "term": "wichtig",
+          "meaning": "importante",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Termin ist wichtig.",
+              "translation": "L'appuntamento è importante."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "der-arzt-sagt-sollst",
+          "items": [
+            "sollen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «du» il verbo fa «sollst». «soll» è per «ich», «er», «sie», «es».",
+          "type": "choice",
+          "prompt": "Der Arzt sagt: Du ___ mehr schlafen. Quale forma?",
+          "options": [
+            "soll",
+            "sollt",
+            "sollst"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "der-arzt-sagt-sport",
+          "items": [
+            "sollen",
+            "sagen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «ich» il verbo fa «soll». L'infinito «machen» va in fondo alla frase.",
+          "type": "choice",
+          "prompt": "Come dici «Il medico mi dice di fare sport»?",
+          "options": [
+            "Der Arzt sagt: Ich soll Sport machen.",
+            "Der Arzt sagt: Ich sollen Sport machen.",
+            "Der Arzt sagt: Ich soll machen Sport."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "der-arzt-sagt-taeglich",
+          "items": [
+            "einmal",
+            "taeglich"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«einmal» vuol dire una volta e «täglich» ogni giorno.",
+          "type": "choice",
+          "prompt": "Che cosa vuol dire «einmal täglich»?",
+          "options": [
+            "una volta alla settimana",
+            "una volta al giorno",
+            "due volte al giorno"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "der-arzt-sagt-soll",
+          "items": [
+            "sollen",
+            "patient"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «der Patient» la forma di «sollen» è «soll». L'infinito «trinken» va in fondo.",
+          "type": "fill",
+          "prompt": "Der Patient ___ viel Wasser trinken. (sollen)",
+          "answers": [
+            "soll"
+          ],
+          "full": "Der Patient soll viel Wasser trinken."
+        },
+        {
+          "id": "der-arzt-sagt-sagt",
+          "items": [
+            "sagen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«sagen» è regolare: con «der Arzt» fa «sagt».",
+          "type": "fill",
+          "prompt": "Der Arzt ___: Ich soll im Bett bleiben. (dice)",
+          "answers": [
+            "sagt"
+          ],
+          "full": "Der Arzt sagt: Ich soll im Bett bleiben."
+        },
+        {
+          "id": "der-arzt-sagt-gesundheit",
+          "items": [
+            "gesundheit",
+            "wichtig"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Gesundheit» è la salute e di solito non ha plurale. Si dice «Gesundheit!» anche a chi starnutisce.",
+          "type": "fill",
+          "prompt": "___ ist wichtig. (La salute)",
+          "answers": [
+            "Gesundheit"
+          ],
+          "full": "Gesundheit ist wichtig."
+        },
+        {
+          "id": "der-arzt-sagt-schlafen",
+          "items": [
+            "sollen",
+            "sagen",
+            "mehr"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Quando riferisci quello che ti dice il medico si usa «sollen». L'infinito va in fondo.",
+          "type": "translate",
+          "prompt": "Il medico mi dice di dormire di più.",
+          "answers": [
+            "Der Arzt sagt: Ich soll mehr schlafen"
+          ],
+          "full": "Der Arzt sagt: Ich soll mehr schlafen."
+        },
+        {
+          "id": "der-arzt-sagt-krankenhaus",
+          "items": [
+            "patientin",
+            "krankenhaus"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Krankenhaus» è neutro: «im Krankenhaus» vuol dire in ospedale. «bleiben» va in fondo.",
+          "type": "translate",
+          "prompt": "Il medico dice alla paziente di restare in ospedale.",
+          "answers": [
+            "Der Arzt sagt: Die Patientin soll im Krankenhaus bleiben"
+          ],
+          "full": "Der Arzt sagt: Die Patientin soll im Krankenhaus bleiben."
+        },
+        {
+          "id": "der-arzt-sagt-stress",
+          "items": [
+            "stress",
+            "weniger"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«weniger» vuol dire meno. «Stress» non ha articolo qui. «haben» va in fondo.",
+          "type": "translate",
+          "prompt": "Il medico mi dice di avere meno stress.",
+          "answers": [
+            "Der Arzt sagt: Ich soll weniger Stress haben"
+          ],
+          "full": "Der Arzt sagt: Ich soll weniger Stress haben."
+        },
+        {
+          "id": "der-arzt-sagt-tablette",
+          "items": [
+            "sollen",
+            "einmal",
+            "taeglich"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «sollst» l'infinito «nehmen» va in fondo. Il tempo «einmal täglich» sta prima.",
+          "type": "reorder",
+          "prompt": "Devi prendere la pastiglia una volta al giorno.",
+          "words": [
+            "täglich",
+            "Tablette",
+            "Du",
+            "die",
+            "einmal",
+            "sollst",
+            "nehmen"
+          ],
+          "answer": [
+            "Du",
+            "sollst",
+            "die",
+            "Tablette",
+            "einmal",
+            "täglich",
+            "nehmen"
+          ],
+          "orders": [
+            [
+              "Die",
+              "Tablette",
+              "sollst",
+              "du",
+              "einmal",
+              "täglich",
+              "nehmen"
+            ],
+            [
+              "Einmal",
+              "täglich",
+              "sollst",
+              "du",
+              "die",
+              "Tablette",
+              "nehmen"
+            ]
+          ]
+        },
+        {
+          "id": "der-arzt-sagt-hear-rauchen",
+          "items": [
+            "sollen",
+            "weniger"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«weniger» vuol dire meno. «soll» dice che il medico gli ha detto di farlo.",
+          "type": "listening",
+          "spoken": "Der Patient soll weniger rauchen.",
+          "options": [
+            "Il paziente non deve fumare.",
+            "Il paziente deve fumare meno.",
+            "Il paziente può fumare di più."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "der-arzt-sagt-dict-nase",
+          "items": [
+            "nase"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«die Nase» è femminile e il soggetto singolare: «tut weh». «aber» unisce le due frasi.",
+          "type": "dictation",
+          "spoken": "Meine Nase tut weh, aber ich habe kein Fieber.",
+          "answers": [
+            "Meine Nase tut weh, aber ich habe kein Fieber",
+            "Meine Nase tut weh aber ich habe kein Fieber"
+          ]
+        },
+        {
+          "id": "der-arzt-sagt-gender-krankenhaus",
+          "items": [
+            "krankenhaus"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «das Krankenhaus», neutro. Il plurale è «die Krankenhäuser».",
+          "type": "gender",
+          "noun": "Krankenhaus",
+          "answer": "neuter"
+        }
+      ]
+    },
+    {
+      "id": "einen-termin-machen",
+      "title": "Prendere un appuntamento",
+      "canDo": "So prendere, spostare e disdire un appuntamento al telefono.",
+      "topic": "public",
+      "grammar": "«von ... bis», «am», «um» per i giorni e gli orari",
+      "grammarTag": "time-prepositions",
+      "intro": {
+        "text": "Per un appuntamento si dice il giorno con «am» e l'ora con «um»: am Montag um zehn Uhr. Per un intervallo si usa «von ... bis»: von acht bis zwölf Uhr. Al telefono: Ich möchte einen Termin machen. Haben Sie am Dienstag einen Termin frei? Ist Mittwoch möglich? Das passt mir gut. Per cambiare: Ich möchte den Termin verschieben. Per disdire: Ich muss den Termin absagen. Si chiude con Auf Wiederhören!",
+        "examples": [
+          {
+            "text": "Ich möchte einen Termin machen.",
+            "translation": "Vorrei prendere un appuntamento."
+          },
+          {
+            "text": "Von acht bis zwölf Uhr.",
+            "translation": "Dalle otto alle dodici."
+          },
+          {
+            "text": "Einen Moment, bitte!",
+            "translation": "Un attimo, per favore!"
+          },
+          {
+            "text": "Das passt mir gut.",
+            "translation": "Mi va bene."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "termin",
+          "term": "Termin",
+          "meaning": "appuntamento",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Termine",
+          "examples": [
+            {
+              "text": "Der Termin ist wichtig.",
+              "translation": "L'appuntamento è importante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kalender",
+          "term": "Kalender",
+          "meaning": "calendario",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Kalender",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Kalender ist neu.",
+              "translation": "Il calendario è nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "uhrzeit",
+          "term": "Uhrzeit",
+          "meaning": "orario, ora",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Uhrzeiten",
+          "examples": [
+            {
+              "text": "Die Uhrzeit ist spät.",
+              "translation": "L'orario è tardi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "von",
+          "term": "von",
+          "meaning": "da; di",
+          "level": "A1",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Ich arbeite von acht bis zwölf.",
+              "translation": "Lavoro dalle otto alle dodici."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "bis",
+          "term": "bis",
+          "meaning": "fino a",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich arbeite bis fünf Uhr.",
+              "translation": "Lavoro fino alle cinque."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "frei",
+          "term": "frei",
+          "meaning": "libero",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Tisch ist frei.",
+              "translation": "Il tavolo è libero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "moeglich",
+          "term": "möglich",
+          "meaning": "possibile",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das ist möglich.",
+              "translation": "È possibile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "absagen",
+          "term": "absagen",
+          "meaning": "disdire, annullare",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgesagt",
+          "preterite": "sagte ab",
+          "examples": [
+            {
+              "text": "Ich sage den Termin ab.",
+              "translation": "Disdico l'appuntamento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verschieben",
+          "term": "verschieben",
+          "meaning": "spostare, rimandare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verschoben",
+          "preterite": "verschob",
+          "examples": [
+            {
+              "text": "Ich verschiebe den Termin.",
+              "translation": "Sposto l'appuntamento."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "einen-moment-bitte",
+          "term": "Einen Moment, bitte",
+          "meaning": "un attimo, per favore",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Einen Moment, bitte, Herr Weber.",
+              "translation": "Un attimo, per favore, signor Weber."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "das-passt-mir-gut",
+          "term": "Das passt mir gut",
+          "meaning": "mi va bene",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Dienstag passt mir gut.",
+              "translation": "Martedì mi va bene."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "auf-wiederhoeren",
+          "term": "Auf Wiederhören",
+          "meaning": "arrivederci (al telefono)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Auf Wiederhören, Frau Weber!",
+              "translation": "Arrivederci, signora Weber!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "einen-termin-machen-passt",
+          "items": [
+            "das-passt-mir-gut"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Per un orario si dice «Das passt mir gut». «gefallen» direbbe che ti piace.",
+          "type": "choice",
+          "prompt": "Come dici «Mi va bene» per un orario?",
+          "options": [
+            "Das passt mich gut.",
+            "Das gefällt mir gut.",
+            "Das passt mir gut."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "einen-termin-machen-vonbis",
+          "items": [
+            "von",
+            "bis"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«von» indica l'inizio e «bis» la fine dell'intervallo.",
+          "type": "choice",
+          "prompt": "Che cosa vuol dire «von acht bis zwölf Uhr»?",
+          "options": [
+            "dalle otto alle dodici",
+            "dalle dodici alle otto",
+            "alle otto o alle dodici"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "einen-termin-machen-moment",
+          "items": [
+            "einen-moment-bitte"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Al telefono lo si dice a chi aspetta: un attimo, per favore.",
+          "type": "choice",
+          "prompt": "Che cosa vuol dire «Einen Moment, bitte!»?",
+          "options": [
+            "Subito!",
+            "Un momento fa.",
+            "Un attimo, per favore!"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "einen-termin-machen-frei",
+          "items": [
+            "frei",
+            "termin"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«frei» vuol dire libero. «am Montag» vuol dire lunedì.",
+          "type": "fill",
+          "prompt": "Haben Sie am Montag einen Termin ___? (libero)",
+          "answers": [
+            "frei"
+          ],
+          "full": "Haben Sie am Montag einen Termin frei?"
+        },
+        {
+          "id": "einen-termin-machen-verschieben",
+          "items": [
+            "verschieben"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «möchte» l'infinito «verschieben» va in fondo.",
+          "type": "fill",
+          "prompt": "Ich möchte den Termin ___. (spostare)",
+          "answers": [
+            "verschieben"
+          ],
+          "full": "Ich möchte den Termin verschieben."
+        },
+        {
+          "id": "einen-termin-machen-moeglich",
+          "items": [
+            "moeglich"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«möglich» vuol dire possibile. La domanda comincia con il verbo «ist».",
+          "type": "fill",
+          "prompt": "Ist der Dienstag ___? (possibile)",
+          "answers": [
+            "möglich",
+            "moeglich"
+          ],
+          "full": "Ist der Dienstag möglich?"
+        },
+        {
+          "id": "einen-termin-machen-montag",
+          "items": [
+            "termin",
+            "um",
+            "am"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il giorno si dice con «am» e l'ora con «um». «der Termin» è maschile: «einen Termin».",
+          "type": "translate",
+          "prompt": "Ho un appuntamento lunedì alle dieci.",
+          "answers": [
+            "Ich habe am Montag um zehn Uhr einen Termin",
+            "Am Montag um zehn Uhr habe ich einen Termin",
+            "Ich habe einen Termin am Montag um zehn Uhr",
+            "Ich habe am Montag um zehn einen Termin",
+            "Am Montag um zehn habe ich einen Termin",
+            "Ich habe einen Termin am Montag um zehn"
+          ],
+          "full": "Ich habe am Montag um zehn Uhr einen Termin."
+        },
+        {
+          "id": "einen-termin-machen-absagen",
+          "items": [
+            "absagen",
+            "termin"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «muss» l'infinito «absagen» va in fondo e resta intero.",
+          "type": "translate",
+          "prompt": "Devo disdire l'appuntamento.",
+          "answers": [
+            "Ich muss den Termin absagen",
+            "Ich muss meinen Termin absagen"
+          ],
+          "full": "Ich muss den Termin absagen."
+        },
+        {
+          "id": "einen-termin-machen-kalender",
+          "items": [
+            "kalender"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Kalender» è maschile. Dopo «auf» e «wo?» si usa il dativo: «auf dem Tisch».",
+          "type": "translate",
+          "prompt": "Il calendario è sul tavolo.",
+          "answers": [
+            "Der Kalender ist auf dem Tisch",
+            "Der Kalender liegt auf dem Tisch"
+          ],
+          "full": "Der Kalender ist auf dem Tisch."
+        },
+        {
+          "id": "einen-termin-machen-termin",
+          "items": [
+            "verschieben",
+            "termin"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «möchte» l'infinito va in fondo. «der Termin» è maschile: «den Termin».",
+          "type": "reorder",
+          "prompt": "Vorrei spostare l'appuntamento.",
+          "words": [
+            "den",
+            "Ich",
+            "verschieben",
+            "Termin",
+            "möchte"
+          ],
+          "answer": [
+            "Ich",
+            "möchte",
+            "den",
+            "Termin",
+            "verschieben"
+          ],
+          "orders": [
+            [
+              "Den",
+              "Termin",
+              "möchte",
+              "ich",
+              "verschieben"
+            ]
+          ]
+        },
+        {
+          "id": "einen-termin-machen-hear-uhrzeit",
+          "items": [
+            "uhrzeit",
+            "passen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«die Uhrzeit» è l'orario. «passt mir nicht» vuol dire che non va bene.",
+          "type": "listening",
+          "spoken": "Die Uhrzeit passt mir nicht.",
+          "options": [
+            "L'orario non mi va bene.",
+            "Non ho l'orologio.",
+            "L'orario mi va benissimo."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "einen-termin-machen-dict-termin",
+          "items": [
+            "termin",
+            "von",
+            "bis"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Intervallo con «von ... bis». Il numero e «Uhr» non cambiano.",
+          "type": "dictation",
+          "spoken": "Der Termin ist von zehn bis elf Uhr.",
+          "answers": [
+            "Der Termin ist von zehn bis elf Uhr"
+          ]
+        },
+        {
+          "id": "einen-termin-machen-pron-wiederhoeren",
+          "items": [
+            "das-passt-mir-gut",
+            "auf-wiederhoeren"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "«Wiederhören» ha la «ö»: labbra in avanti come per «o» e di' «e».",
+          "type": "pronunciation",
+          "phrase": "Das passt mir gut. Auf Wiederhören!",
+          "meaning": "Mi va bene. Arrivederci!"
+        }
+      ]
+    }
+  ]
+}

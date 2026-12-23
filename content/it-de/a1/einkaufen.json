@@ -1,0 +1,2330 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A1",
+  "id": "einkaufen",
+  "title": "Vestiti e regali",
+  "lessons": [
+    {
+      "id": "was-traegst-du",
+      "title": "Che cosa ti metti?",
+      "canDo": "So dire che vestiti porto e che cosa mi metto.",
+      "topic": "personal",
+      "grammar": "«tragen» e «anziehen» con l'accusativo: Ich trage einen Mantel",
+      "grammarTag": "accusative-masculine",
+      "intro": {
+        "text": "«tragen» vuol dire portare addosso, indossare: Ich trage einen Mantel. Con «er» e «du» fa «trägt» e «trägst». «anziehen» vuol dire mettersi e si separa: Ich ziehe den Pullover an. Il capo di abbigliamento è il complemento oggetto, quindi il maschile all'accusativo cambia: der Mantel → einen Mantel, den Mantel. Femminile, neutro e plurale restano uguali: eine Hose, ein Kleid, keine Schuhe. «die Kleidung» è il nome collettivo: i vestiti in generale.",
+        "examples": [
+          {
+            "text": "Ich trage heute einen Mantel.",
+            "translation": "Oggi porto un cappotto."
+          },
+          {
+            "text": "Anna trägt ein Kleid.",
+            "translation": "Anna indossa un vestito."
+          },
+          {
+            "text": "Ich ziehe den Pullover an.",
+            "translation": "Mi metto il maglione."
+          },
+          {
+            "text": "Er trägt keinen Rock.",
+            "translation": "Lui non porta la gonna."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "tragen",
+          "term": "tragen",
+          "meaning": "portare addosso, indossare; portare (un peso)",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "getragen",
+          "preterite": "trug",
+          "present": {
+            "du": "trägst",
+            "er": "trägt"
+          },
+          "examples": [
+            {
+              "text": "Anna trägt eine Jacke.",
+              "translation": "Anna indossa una giacca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "anziehen",
+          "term": "anziehen",
+          "meaning": "mettersi (un capo)",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angezogen",
+          "preterite": "zog an",
+          "examples": [
+            {
+              "text": "Ich ziehe die Jacke an.",
+              "translation": "Mi metto la giacca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kleidung",
+          "term": "Kleidung",
+          "meaning": "vestiti, abbigliamento",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Kleidung ist neu.",
+              "translation": "I vestiti sono nuovi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hemd",
+          "term": "Hemd",
+          "meaning": "camicia",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Hemden",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Hemd ist alt.",
+              "translation": "La camicia è vecchia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hose",
+          "term": "Hose",
+          "meaning": "pantaloni (un paio)",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Hosen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Hose ist neu.",
+              "translation": "I pantaloni sono nuovi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rock",
+          "term": "Rock",
+          "meaning": "gonna",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Röcke",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Rock ist kurz.",
+              "translation": "La gonna è corta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kleid",
+          "term": "Kleid",
+          "meaning": "vestito, abito",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Kleider",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Kleid ist schön.",
+              "translation": "Il vestito è bello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "jacke",
+          "term": "Jacke",
+          "meaning": "giacca",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Jacken",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Jacke ist klein.",
+              "translation": "La giacca è piccola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mantel",
+          "term": "Mantel",
+          "meaning": "cappotto",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Mäntel",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Mantel ist neu.",
+              "translation": "Il cappotto è nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "pullover",
+          "term": "Pullover",
+          "meaning": "maglione",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Pullover",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Pullover ist groß.",
+              "translation": "Il maglione è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "t-shirt",
+          "term": "T-Shirt",
+          "meaning": "maglietta",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "T-Shirts",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das T-Shirt ist billig.",
+              "translation": "La maglietta è economica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schuh",
+          "term": "Schuh",
+          "meaning": "scarpa",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Schuhe",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Schuh ist alt.",
+              "translation": "La scarpa è vecchia."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "was-traegst-du-mantel",
+          "items": [
+            "tragen",
+            "mantel"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«der Mantel» è maschile e qui è complemento oggetto: all'accusativo «einen Mantel».",
+          "type": "choice",
+          "prompt": "Ich trage ___ Mantel. Quale forma?",
+          "options": [
+            "ein",
+            "einen",
+            "eine"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "was-traegst-du-kleidung",
+          "items": [
+            "kleidung"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«die Kleidung» è femminile e di solito si usa al singolare, anche se in italiano diciamo «i vestiti».",
+          "type": "choice",
+          "prompt": "Quale frase sui vestiti è giusta?",
+          "options": [
+            "Die Kleidungen sind neu.",
+            "Das Kleidung ist neu.",
+            "Die Kleidung ist neu."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "was-traegst-du-anziehen",
+          "items": [
+            "anziehen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«anziehen» vuol dire mettersi un capo. Il prefisso «an» va in fondo alla frase.",
+          "type": "choice",
+          "prompt": "Che cosa vuol dire «Ich ziehe den Mantel an»?",
+          "options": [
+            "Mi metto il cappotto.",
+            "Compro un cappotto.",
+            "Cerco il cappotto."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "was-traegst-du-traegt",
+          "items": [
+            "tragen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«tragen» cambia vocale con «er» e «du»: «er trägt», «du trägst».",
+          "type": "fill",
+          "prompt": "Er ___ heute einen Pullover. (porta)",
+          "answers": [
+            "trägt"
+          ],
+          "full": "Er trägt heute einen Pullover."
+        },
+        {
+          "id": "was-traegst-du-an",
+          "items": [
+            "anziehen",
+            "jacke"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«anziehen» si separa: «ziehe» al secondo posto e «an» in fondo.",
+          "type": "fill",
+          "prompt": "Ich ziehe die Jacke ___. (mi metto)",
+          "answers": [
+            "an"
+          ],
+          "full": "Ich ziehe die Jacke an."
+        },
+        {
+          "id": "was-traegst-du-schuhe",
+          "items": [
+            "schuh"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Schuhe» è un plurale: la negazione è «keine». Il singolare maschile sarebbe «keinen Schuh».",
+          "type": "fill",
+          "prompt": "Heute trage ich ___ Schuhe. (nessuna)",
+          "answers": [
+            "keine"
+          ],
+          "full": "Heute trage ich keine Schuhe."
+        },
+        {
+          "id": "was-traegst-du-heute-mantel",
+          "items": [
+            "tragen",
+            "mantel"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Mantel» è maschile e complemento oggetto: «einen Mantel». Con «heute» in prima posizione il verbo resta secondo.",
+          "type": "translate",
+          "prompt": "Oggi porto un cappotto.",
+          "answers": [
+            "Heute trage ich einen Mantel",
+            "Ich trage heute einen Mantel"
+          ],
+          "full": "Heute trage ich einen Mantel."
+        },
+        {
+          "id": "was-traegst-du-kleid",
+          "items": [
+            "tragen",
+            "kleid"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Kleid» è neutro: l'accusativo non cambia, «ein Kleid». Con «Anna» il verbo fa «trägt».",
+          "type": "translate",
+          "prompt": "Anna indossa un vestito.",
+          "answers": [
+            "Anna trägt ein Kleid"
+          ],
+          "full": "Anna trägt ein Kleid."
+        },
+        {
+          "id": "was-traegst-du-jacke",
+          "items": [
+            "anziehen",
+            "jacke"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Jacke» è femminile e non cambia all'accusativo. «an» va in fondo alla frase.",
+          "type": "translate",
+          "prompt": "Mi metto la giacca.",
+          "answers": [
+            "Ich ziehe die Jacke an",
+            "Ich ziehe meine Jacke an",
+            "Ich ziehe eine Jacke an"
+          ],
+          "full": "Ich ziehe die Jacke an."
+        },
+        {
+          "id": "was-traegst-du-pullover",
+          "items": [
+            "pullover",
+            "anziehen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«anziehen» si separa: «zieht» al secondo posto, «an» in fondo. Il maschile all'accusativo è «den Pullover».",
+          "type": "reorder",
+          "prompt": "Lui si mette il maglione.",
+          "words": [
+            "den",
+            "Er",
+            "Pullover",
+            "an",
+            "zieht"
+          ],
+          "answer": [
+            "Er",
+            "zieht",
+            "den",
+            "Pullover",
+            "an"
+          ],
+          "orders": [
+            [
+              "Den",
+              "Pullover",
+              "zieht",
+              "er",
+              "an"
+            ]
+          ]
+        },
+        {
+          "id": "was-traegst-du-hear-hemd",
+          "items": [
+            "hemd",
+            "hose"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«ein Hemd» è la camicia e «eine Hose» è un paio di pantaloni: in tedesco «Hose» è singolare.",
+          "type": "listening",
+          "spoken": "Paul trägt ein Hemd und eine Hose.",
+          "options": [
+            "Paul porta una giacca e dei pantaloni.",
+            "Paul compra una camicia e una gonna.",
+            "Paul porta una camicia e dei pantaloni."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "was-traegst-du-dict-rock",
+          "items": [
+            "t-shirt",
+            "rock"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«aber» unisce due frasi: «das T-Shirt» è neutro e «der Rock» è maschile.",
+          "type": "dictation",
+          "spoken": "Das T-Shirt ist neu, aber der Rock ist alt.",
+          "answers": [
+            "Das T-Shirt ist neu, aber der Rock ist alt",
+            "Das T-Shirt ist neu aber der Rock ist alt"
+          ]
+        },
+        {
+          "id": "was-traegst-du-gender-hemd",
+          "items": [
+            "hemd"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «das Hemd», neutro. Il plurale è «die Hemden».",
+          "type": "gender",
+          "noun": "Hemd",
+          "answer": "neuter"
+        }
+      ]
+    },
+    {
+      "id": "welche-farbe",
+      "title": "Di che colore è?",
+      "canDo": "So dire di che colore è una cosa.",
+      "topic": "personal",
+      "grammar": "I colori dopo «sein»: Das Hemd ist blau",
+      "grammarTag": "adjective-after-sein",
+      "intro": {
+        "text": "Per chiedere il colore: Welche Farbe hat dein Auto? Si risponde con «sein» e il colore, senza desinenze: Mein Auto ist blau. Il colore resta uguale con der, die e das: Der Rock ist rot, die Hose ist rot, das Hemd ist rot. «rosa» e «orange» non cambiano mai. «bunt» vuol dire con molti colori. Con «finden» dai un'opinione: Ich finde die Jacke bunt.",
+        "examples": [
+          {
+            "text": "Welche Farbe hat dein Auto?",
+            "translation": "Di che colore è la tua macchina?"
+          },
+          {
+            "text": "Mein Auto ist blau.",
+            "translation": "La mia macchina è blu."
+          },
+          {
+            "text": "Die Hose ist grün.",
+            "translation": "I pantaloni sono verdi."
+          },
+          {
+            "text": "Ich finde das Kleid bunt.",
+            "translation": "Trovo il vestito colorato."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "farbe",
+          "term": "Farbe",
+          "meaning": "colore",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Farben",
+          "examples": [
+            {
+              "text": "Die Farbe ist schön.",
+              "translation": "Il colore è bello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "rot",
+          "term": "rot",
+          "meaning": "rosso",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Apfel ist rot.",
+              "translation": "La mela è rossa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "blau",
+          "term": "blau",
+          "meaning": "blu, azzurro",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Auto ist blau.",
+              "translation": "La macchina è blu."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gelb",
+          "term": "gelb",
+          "meaning": "giallo",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Die Tasche ist gelb.",
+              "translation": "La borsa è gialla."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gruen",
+          "term": "grün",
+          "meaning": "verde",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Salat ist grün.",
+              "translation": "L'insalata è verde."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "schwarz",
+          "term": "schwarz",
+          "meaning": "nero",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Meine Katze ist schwarz.",
+              "translation": "Il mio gatto è nero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "weiss",
+          "term": "weiß",
+          "meaning": "bianco",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Die Milch ist weiß.",
+              "translation": "Il latte è bianco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "grau",
+          "term": "grau",
+          "meaning": "grigio",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Mantel ist grau.",
+              "translation": "Il cappotto è grigio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "braun",
+          "term": "braun",
+          "meaning": "marrone",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Teppich ist braun.",
+              "translation": "Il tappeto è marrone."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "rosa",
+          "term": "rosa",
+          "meaning": "rosa",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Kleid ist rosa.",
+              "translation": "Il vestito è rosa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "orange",
+          "term": "orange",
+          "meaning": "arancione",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Ball ist orange.",
+              "translation": "La palla è arancione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "bunt",
+          "term": "bunt",
+          "meaning": "colorato, variopinto",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Bild ist bunt.",
+              "translation": "Il quadro è colorato."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "welche-farbe-tomate",
+          "items": [
+            "rot"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Una tomate matura è rossa: «rot». «blau» è blu e «schwarz» è nero.",
+          "type": "choice",
+          "prompt": "Die Tomate ist ___. Quale colore?",
+          "options": [
+            "rot",
+            "blau",
+            "schwarz"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "welche-farbe-gruen",
+          "items": [
+            "gruen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«grün» è verde. Attenzione: «grau» è grigio e «gelb» è giallo.",
+          "type": "choice",
+          "prompt": "Che colore è «grün»?",
+          "options": [
+            "grigio",
+            "verde",
+            "giallo"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "welche-farbe-gelb",
+          "items": [
+            "gelb",
+            "auto"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il colore dopo «sein» non ha desinenza: «Das Auto ist gelb».",
+          "type": "fill",
+          "prompt": "Mein Auto ist ___. (giallo)",
+          "answers": [
+            "gelb"
+          ],
+          "full": "Mein Auto ist gelb."
+        },
+        {
+          "id": "welche-farbe-grau",
+          "items": [
+            "grau",
+            "schwarz"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«grau» è grigio. Dopo «sein» il colore non cambia anche se il nome è maschile.",
+          "type": "fill",
+          "prompt": "Der Pullover ist nicht schwarz, er ist ___. (grigio)",
+          "answers": [
+            "grau"
+          ],
+          "full": "Der Pullover ist nicht schwarz, er ist grau."
+        },
+        {
+          "id": "welche-farbe-weiss",
+          "items": [
+            "weiss",
+            "hemd"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«weiß» è bianco. In tedesco la lettera «ß» si può scrivere anche «ss».",
+          "type": "fill",
+          "prompt": "Das Hemd ist ___. (bianco)",
+          "answers": [
+            "weiß",
+            "weiss"
+          ],
+          "full": "Das Hemd ist weiß."
+        },
+        {
+          "id": "welche-farbe-farbe-jacke",
+          "items": [
+            "farbe",
+            "jacke"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Si chiede il colore con «Welche Farbe hat ...?». «die Jacke» è femminile: «deine Jacke».",
+          "type": "translate",
+          "prompt": "Di che colore è la tua giacca?",
+          "answers": [
+            "Welche Farbe hat deine Jacke"
+          ],
+          "full": "Welche Farbe hat deine Jacke?"
+        },
+        {
+          "id": "welche-farbe-auto",
+          "items": [
+            "blau",
+            "auto"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Auto» è neutro: «mein Auto». Dopo «sein» il colore resta «blau».",
+          "type": "translate",
+          "prompt": "La mia macchina è blu.",
+          "answers": [
+            "Mein Auto ist blau"
+          ],
+          "full": "Mein Auto ist blau."
+        },
+        {
+          "id": "welche-farbe-kleid",
+          "items": [
+            "bunt",
+            "kleid"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«bunt» vuol dire con molti colori. «das Kleid» è neutro.",
+          "type": "translate",
+          "prompt": "Il vestito è colorato.",
+          "answers": [
+            "Das Kleid ist bunt"
+          ],
+          "full": "Das Kleid ist bunt."
+        },
+        {
+          "id": "welche-farbe-farbe",
+          "items": [
+            "farbe",
+            "hemd"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "La domanda comincia con «Welche Farbe» e il verbo «hat» è al secondo posto dopo l'espressione.",
+          "type": "reorder",
+          "prompt": "Di che colore è la tua camicia?",
+          "words": [
+            "Farbe",
+            "dein",
+            "hat",
+            "Welche",
+            "Hemd"
+          ],
+          "answer": [
+            "Welche",
+            "Farbe",
+            "hat",
+            "dein",
+            "Hemd"
+          ]
+        },
+        {
+          "id": "welche-farbe-hear-hemd",
+          "items": [
+            "weiss",
+            "schwarz",
+            "hose"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«weiß» è bianco e «schwarz» è nero. Ascolta quale colore va con quale capo.",
+          "type": "listening",
+          "spoken": "Das Hemd ist weiß und die Hose ist schwarz.",
+          "options": [
+            "La camicia è nera e i pantaloni sono bianchi.",
+            "La camicia è bianca e i pantaloni sono neri.",
+            "La camicia è bianca e i pantaloni sono grigi."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "welche-farbe-dict-rosa",
+          "items": [
+            "rosa",
+            "orange"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«rosa» e «orange» non cambiano mai, neanche con nomi diversi.",
+          "type": "dictation",
+          "spoken": "Mein Rock ist rosa und orange.",
+          "answers": [
+            "Mein Rock ist rosa und orange"
+          ]
+        },
+        {
+          "id": "welche-farbe-pron-gruen",
+          "items": [
+            "gruen",
+            "grau"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "Per «ü» di «grün» arrotonda le labbra come per «u» e di' «i». «grau» fa «au» come in «auto».",
+          "type": "pronunciation",
+          "phrase": "Das Kleid ist grün und grau.",
+          "meaning": "Il vestito è verde e grigio."
+        },
+        {
+          "id": "welche-farbe-match-farben",
+          "items": [
+            "rot",
+            "gelb",
+            "grau",
+            "braun",
+            "orange",
+            "bunt"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«grau» è grigio e «gelb» è giallo: sono facili da scambiare.",
+          "type": "match",
+          "pairs": [
+            {
+              "left": "rot",
+              "right": "rosso"
+            },
+            {
+              "left": "gelb",
+              "right": "giallo"
+            },
+            {
+              "left": "grau",
+              "right": "grigio"
+            },
+            {
+              "left": "braun",
+              "right": "marrone"
+            },
+            {
+              "left": "orange",
+              "right": "arancione"
+            },
+            {
+              "left": "bunt",
+              "right": "colorato"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "das-gefaellt-mir",
+      "title": "Mi piace, mi sta bene",
+      "canDo": "So dire se un vestito mi piace, se mi va bene e chiedere aiuto.",
+      "topic": "public",
+      "grammar": "I pronomi al dativo: mir, dir, ihm, ihr, Ihnen",
+      "grammarTag": "dative-pronouns",
+      "intro": {
+        "text": "Con alcuni verbi la persona è al dativo: mir (a me), dir (a te), ihm (a lui), ihr (a lei), Ihnen (a Lei). «gefallen»: la cosa è il soggetto, la persona il dativo. Die Jacke gefällt mir vuol dire: mi piace la giacca. «passen» dice se un capo va bene: Die Hose passt mir. «gehören» dice di chi è: Der Mantel gehört ihm. «helfen» vuole il dativo: Ich helfe dir. Kannst du mir helfen? Per «Lei» si usa «Ihnen»: Kann ich Ihnen helfen? «lang» è la lunghezza di una cosa; il tempo che dura è «lange».",
+        "examples": [
+          {
+            "text": "Die Jacke gefällt mir.",
+            "translation": "Mi piace la giacca."
+          },
+          {
+            "text": "Die Schuhe passen ihm nicht.",
+            "translation": "Le scarpe non gli stanno bene."
+          },
+          {
+            "text": "Ich helfe dir.",
+            "translation": "Ti aiuto."
+          },
+          {
+            "text": "Kann ich Ihnen helfen?",
+            "translation": "Posso aiutarla?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "mir",
+          "term": "mir",
+          "meaning": "a me, mi (dativo)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Die Hose gefällt mir.",
+              "translation": "Mi piacciono i pantaloni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "dir",
+          "term": "dir",
+          "meaning": "a te, ti (dativo)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich helfe dir.",
+              "translation": "Ti aiuto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "ihm",
+          "term": "ihm",
+          "meaning": "a lui, gli (dativo)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Mantel gehört ihm.",
+              "translation": "Il cappotto è suo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "ihr-dative",
+          "term": "ihr",
+          "meaning": "a lei, le (dativo)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Kleid gefällt ihr.",
+              "translation": "A lei piace il vestito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "ihnen",
+          "term": "Ihnen",
+          "meaning": "a Lei, Le (dativo, formale)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Kann ich Ihnen helfen?",
+              "translation": "Posso aiutarla?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gefallen",
+          "term": "gefallen",
+          "meaning": "piacere",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gefallen",
+          "preterite": "gefiel",
+          "present": {
+            "du": "gefällst",
+            "er": "gefällt"
+          },
+          "examples": [
+            {
+              "text": "Die Jacke gefällt mir.",
+              "translation": "Mi piace la giacca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "passen",
+          "term": "passen",
+          "meaning": "andare bene, stare bene",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gepasst",
+          "preterite": "passte",
+          "examples": [
+            {
+              "text": "Die Schuhe passen mir nicht.",
+              "translation": "Le scarpe non mi stanno bene."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gehoeren",
+          "term": "gehören",
+          "meaning": "appartenere, essere di",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gehört",
+          "preterite": "gehörte",
+          "examples": [
+            {
+              "text": "Das Buch gehört mir.",
+              "translation": "Il libro è mio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "helfen",
+          "term": "helfen",
+          "meaning": "aiutare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geholfen",
+          "preterite": "half",
+          "present": {
+            "du": "hilfst",
+            "er": "hilft"
+          },
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Kannst du mir helfen?",
+              "translation": "Puoi aiutarmi?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "groesse",
+          "term": "Größe",
+          "meaning": "taglia; grandezza",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Größen",
+          "examples": [
+            {
+              "text": "Welche Größe haben Sie?",
+              "translation": "Che taglia ha?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "eng",
+          "term": "eng",
+          "meaning": "stretto",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Die Hose ist eng.",
+              "translation": "I pantaloni sono stretti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "lang",
+          "term": "lang",
+          "meaning": "lungo",
+          "level": "A1",
+          "contrast": [
+            "lange = a lungo (tempo)"
+          ],
+          "examples": [
+            {
+              "text": "Der Rock ist lang.",
+              "translation": "La gonna è lunga."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "das-gefaellt-mir-mir",
+          "items": [
+            "gefallen",
+            "mir"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «gefallen» la persona è al dativo: «mir». La cosa che piace, «die Jacke», è il soggetto.",
+          "type": "choice",
+          "prompt": "Die Jacke gefällt ___. (a me)",
+          "options": [
+            "mich",
+            "ich",
+            "mir"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "das-gefaellt-mir-ihnen",
+          "items": [
+            "ihnen",
+            "helfen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "A una persona a cui dai del Lei si dice «Ihnen». «dir» è per chi dai del tu. «helfen» vuole il dativo, non «Sie».",
+          "type": "choice",
+          "prompt": "Una signora che non conosci. Come le chiedi «Posso aiutarla?»",
+          "options": [
+            "Kann ich Ihnen helfen?",
+            "Kann ich dir helfen?",
+            "Kann ich Sie helfen?"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "das-gefaellt-mir-passen",
+          "items": [
+            "passen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«passen» dice se un capo va bene come misura. «gefallen» direbbe che piace, «gehören» di chi è.",
+          "type": "choice",
+          "prompt": "Che cosa vuol dire «Die Hose passt mir nicht»?",
+          "options": [
+            "I pantaloni non mi piacciono.",
+            "I pantaloni non sono miei.",
+            "I pantaloni non mi stanno bene."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "das-gefaellt-mir-dir",
+          "items": [
+            "helfen",
+            "dir"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«helfen» vuole il dativo: «dir», non «dich».",
+          "type": "fill",
+          "prompt": "Ich helfe ___. (a te)",
+          "answers": [
+            "dir"
+          ],
+          "full": "Ich helfe dir."
+        },
+        {
+          "id": "das-gefaellt-mir-ihm",
+          "items": [
+            "gehoeren",
+            "ihm"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«gehören» dice di chi è una cosa e vuole il dativo: «ihm» è a lui.",
+          "type": "fill",
+          "prompt": "Das Auto gehört ___. (a lui)",
+          "answers": [
+            "ihm"
+          ],
+          "full": "Das Auto gehört ihm."
+        },
+        {
+          "id": "das-gefaellt-mir-ihr",
+          "items": [
+            "gefallen",
+            "ihr-dative"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo «gefallen» la persona è al dativo: a lei è «ihr», a lui «ihm».",
+          "type": "fill",
+          "prompt": "Das Kleid gefällt ___. (a lei)",
+          "answers": [
+            "ihr"
+          ],
+          "full": "Das Kleid gefällt ihr."
+        },
+        {
+          "id": "das-gefaellt-mir-groesse",
+          "items": [
+            "groesse"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Größe» è la taglia di un capo e anche la misura di una cosa.",
+          "type": "fill",
+          "prompt": "Welche ___ haben Sie? (taglia)",
+          "answers": [
+            "Größe",
+            "Groesse"
+          ],
+          "full": "Welche Größe haben Sie?"
+        },
+        {
+          "id": "das-gefaellt-mir-jacke",
+          "items": [
+            "gefallen",
+            "mir",
+            "jacke"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Jacke» è il soggetto e «mir» la persona a cui piace: il verbo fa «gefällt».",
+          "type": "translate",
+          "prompt": "Mi piace la giacca.",
+          "answers": [
+            "Die Jacke gefällt mir",
+            "Mir gefällt die Jacke"
+          ],
+          "full": "Die Jacke gefällt mir."
+        },
+        {
+          "id": "das-gefaellt-mir-schuhe-dir",
+          "items": [
+            "passen",
+            "dir",
+            "schuh"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «die Schuhe» al plurale il verbo fa «passen». «nicht» sta dopo il dativo.",
+          "type": "translate",
+          "prompt": "Le scarpe non ti stanno bene.",
+          "answers": [
+            "Die Schuhe passen dir nicht",
+            "Dir passen die Schuhe nicht"
+          ],
+          "full": "Die Schuhe passen dir nicht."
+        },
+        {
+          "id": "das-gefaellt-mir-helfen",
+          "items": [
+            "helfen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «können» l'infinito va in fondo. «mir» è il dativo: «helfen» vuole il dativo.",
+          "type": "translate",
+          "prompt": "Può aiutarmi, per favore?",
+          "answers": [
+            "Können Sie mir bitte helfen",
+            "Können Sie mir helfen, bitte",
+            "Können Sie mir helfen bitte",
+            "Können Sie mir helfen",
+            "Können Sie mir bitte helfen"
+          ],
+          "full": "Können Sie mir bitte helfen?"
+        },
+        {
+          "id": "das-gefaellt-mir-schuhe-sehr",
+          "items": [
+            "gefallen",
+            "schuh"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il soggetto è «die Schuhe» e il verbo è al plurale: «gefallen». «mir» è la persona.",
+          "type": "reorder",
+          "prompt": "Le scarpe mi piacciono molto.",
+          "words": [
+            "gefallen",
+            "mir",
+            "Schuhe",
+            "sehr",
+            "Die"
+          ],
+          "answer": [
+            "Die",
+            "Schuhe",
+            "gefallen",
+            "mir",
+            "sehr"
+          ],
+          "orders": [
+            [
+              "Mir",
+              "gefallen",
+              "die",
+              "Schuhe",
+              "sehr"
+            ]
+          ]
+        },
+        {
+          "id": "das-gefaellt-mir-hear-mantel",
+          "items": [
+            "gehoeren",
+            "ihm"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«ihm» è a lui: il cappotto è di un uomo. «gefallen» direbbe che gli piace.",
+          "type": "listening",
+          "spoken": "Der Mantel gehört ihm.",
+          "options": [
+            "Il cappotto è suo.",
+            "Il cappotto è mio.",
+            "Il cappotto gli piace."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "das-gefaellt-mir-dict-hose",
+          "items": [
+            "eng",
+            "lang"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«lang» dice la lunghezza di un capo. Per il tempo si usa «lange».",
+          "type": "dictation",
+          "spoken": "Die Hose ist lang und eng.",
+          "answers": [
+            "Die Hose ist lang und eng"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "im-geschaeft",
+      "title": "In negozio",
+      "canDo": "So provare un vestito, pagare e chiedere di cambiarlo.",
+      "topic": "public",
+      "grammar": "«dieser, diese, dieses»: questo, questa",
+      "grammarTag": "demonstrative-dieser",
+      "intro": {
+        "text": "«dieser» vuol dire questo e prende le desinenze come «der»: dieser Pullover (m), diese Jacke (f), dieses Kleid (n), diese Schuhe (plurale). All'accusativo cambia solo il maschile: Ich möchte diesen Pullover anprobieren. «anprobieren» e «umtauschen» sono separabili: con «möchte» stanno all'infinito in fondo. Alla cassa: Bar oder mit Karte? «bar» vuol dire in contanti.",
+        "examples": [
+          {
+            "text": "Dieser Pullover ist teuer.",
+            "translation": "Questo maglione è caro."
+          },
+          {
+            "text": "Diese Jacke ist im Angebot.",
+            "translation": "Questa giacca è in offerta."
+          },
+          {
+            "text": "Ich möchte diesen Rock anprobieren.",
+            "translation": "Vorrei provare questa gonna."
+          },
+          {
+            "text": "Bar oder mit Karte?",
+            "translation": "Contanti o carta?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "other",
+          "id": "dieser",
+          "term": "dieser",
+          "meaning": "questo",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Dieser Mantel ist grau.",
+              "translation": "Questo cappotto è grigio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geschaeft",
+          "term": "Geschäft",
+          "meaning": "negozio",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Geschäfte",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Geschäft ist groß.",
+              "translation": "Il negozio è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kaufhaus",
+          "term": "Kaufhaus",
+          "meaning": "grande magazzino",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Kaufhäuser",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Kaufhaus ist neu.",
+              "translation": "Il grande magazzino è nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "angebot",
+          "term": "Angebot",
+          "meaning": "offerta, promozione",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Angebote",
+          "examples": [
+            {
+              "text": "Das Hemd ist im Angebot.",
+              "translation": "La camicia è in offerta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kasse",
+          "term": "Kasse",
+          "meaning": "cassa",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Kassen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Kasse ist dort.",
+              "translation": "La cassa è lì."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "karte",
+          "term": "Karte",
+          "meaning": "carta (di credito); biglietto; cartolina",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Karten",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich habe keine Karte.",
+              "translation": "Non ho la carta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tuete",
+          "term": "Tüte",
+          "meaning": "sacchetto",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Tüten",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Tüte ist klein.",
+              "translation": "Il sacchetto è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "anprobieren",
+          "term": "anprobieren",
+          "meaning": "provare (un capo)",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "anprobiert",
+          "preterite": "probierte an",
+          "examples": [
+            {
+              "text": "Ich probiere die Hose an.",
+              "translation": "Provo i pantaloni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "umtauschen",
+          "term": "umtauschen",
+          "meaning": "cambiare (un acquisto)",
+          "level": "A1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "umgetauscht",
+          "preterite": "tauschte um",
+          "examples": [
+            {
+              "text": "Ich tausche den Rock um.",
+              "translation": "Cambio la gonna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "bar",
+          "term": "bar",
+          "meaning": "in contanti",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich zahle bar.",
+              "translation": "Pago in contanti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "geoeffnet",
+          "term": "geöffnet",
+          "meaning": "aperto",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Geschäft ist geöffnet.",
+              "translation": "Il negozio è aperto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "geschlossen",
+          "term": "geschlossen",
+          "meaning": "chiuso",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das Kaufhaus ist geschlossen.",
+              "translation": "Il grande magazzino è chiuso."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "im-geschaeft-dieser",
+          "items": [
+            "dieser"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«der Pullover» è maschile e qui è il soggetto: «dieser Pullover». «diesen» serve per il complemento oggetto.",
+          "type": "choice",
+          "prompt": "___ Pullover ist teuer. Quale forma?",
+          "options": [
+            "Diesen",
+            "Dieser",
+            "Dieses"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "im-geschaeft-diesen",
+          "items": [
+            "anprobieren"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«der Mantel» è maschile e complemento oggetto: all'accusativo «diesen Mantel».",
+          "type": "choice",
+          "prompt": "Ich möchte ___ Mantel anprobieren. Quale forma?",
+          "options": [
+            "dieser",
+            "diesen",
+            "dieses"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "im-geschaeft-bar",
+          "items": [
+            "bar",
+            "karte"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«bar» in questo caso vuol dire in contanti e non ha a che fare con il bar. «die Karte» è qui la carta di credito.",
+          "type": "choice",
+          "prompt": "Che cosa vuol dire «bar» in «Bar oder mit Karte?»",
+          "options": [
+            "al bar",
+            "con il caffè",
+            "in contanti"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "im-geschaeft-anprobieren",
+          "items": [
+            "anprobieren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «möchte» l'infinito va in fondo, e «anprobieren» resta intero.",
+          "type": "fill",
+          "prompt": "Ich möchte diesen Pullover ___. (provare)",
+          "answers": [
+            "anprobieren"
+          ],
+          "full": "Ich möchte diesen Pullover anprobieren."
+        },
+        {
+          "id": "im-geschaeft-umtauschen",
+          "items": [
+            "umtauschen",
+            "hemd"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «können» l'infinito va in fondo: «umtauschen».",
+          "type": "fill",
+          "prompt": "Kann ich das Hemd ___? (cambiare)",
+          "answers": [
+            "umtauschen"
+          ],
+          "full": "Kann ich das Hemd umtauschen?"
+        },
+        {
+          "id": "im-geschaeft-kasse",
+          "items": [
+            "kasse"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Kasse» è la cassa del negozio, femminile.",
+          "type": "fill",
+          "prompt": "Dort ist die ___. (cassa)",
+          "answers": [
+            "Kasse"
+          ],
+          "full": "Dort ist die Kasse."
+        },
+        {
+          "id": "im-geschaeft-angebot",
+          "items": [
+            "angebot"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Jacke» è femminile: «diese Jacke». «im» è «in dem»: «im Angebot».",
+          "type": "translate",
+          "prompt": "Questa giacca è in offerta.",
+          "answers": [
+            "Diese Jacke ist im Angebot"
+          ],
+          "full": "Diese Jacke ist im Angebot."
+        },
+        {
+          "id": "im-geschaeft-geschaeft",
+          "items": [
+            "geschaeft",
+            "geschlossen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Geschäft» è neutro. Nel parlato si dice anche «ist zu».",
+          "type": "translate",
+          "prompt": "Il negozio è chiuso.",
+          "answers": [
+            "Das Geschäft ist geschlossen",
+            "Das Geschäft ist zu"
+          ],
+          "full": "Das Geschäft ist geschlossen."
+        },
+        {
+          "id": "im-geschaeft-kaufhaus",
+          "items": [
+            "kaufhaus",
+            "geoeffnet"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«geöffnet» vuol dire aperto, anche «offen» va bene. «das Kaufhaus» è neutro.",
+          "type": "translate",
+          "prompt": "Il grande magazzino è aperto.",
+          "answers": [
+            "Das Kaufhaus ist geöffnet",
+            "Das Kaufhaus ist offen"
+          ],
+          "full": "Das Kaufhaus ist geöffnet."
+        },
+        {
+          "id": "im-geschaeft-rock",
+          "items": [
+            "anprobieren"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «möchte» l'infinito «anprobieren» va in fondo. «der Rock» è maschile: «diesen Rock».",
+          "type": "reorder",
+          "prompt": "Vorrei provare questa gonna.",
+          "words": [
+            "Rock",
+            "anprobieren",
+            "möchte",
+            "diesen",
+            "Ich"
+          ],
+          "answer": [
+            "Ich",
+            "möchte",
+            "diesen",
+            "Rock",
+            "anprobieren"
+          ],
+          "orders": [
+            [
+              "Diesen",
+              "Rock",
+              "möchte",
+              "ich",
+              "anprobieren"
+            ]
+          ]
+        },
+        {
+          "id": "im-geschaeft-hear-tuete",
+          "items": [
+            "tuete"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«die Tüte» è il sacchetto che si dà alla cassa.",
+          "type": "listening",
+          "spoken": "Haben Sie eine Tüte?",
+          "options": [
+            "Ha un sacchetto?",
+            "Ha una carta?",
+            "Ha un'offerta?"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "im-geschaeft-dict-karte",
+          "items": [
+            "karte",
+            "bar"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Alla cassa si chiede così come si paga. «mit» vuole il dativo, qui «Karte» è femminile senza articolo.",
+          "type": "dictation",
+          "spoken": "Bar oder mit Karte?",
+          "answers": [
+            "Bar oder mit Karte"
+          ]
+        },
+        {
+          "id": "im-geschaeft-gender-kaufhaus",
+          "items": [
+            "kaufhaus"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «das Kaufhaus», neutro: «das Haus» in fondo alla parola.",
+          "type": "gender",
+          "noun": "Kaufhaus",
+          "answer": "neuter"
+        }
+      ]
+    },
+    {
+      "id": "ein-geschenk",
+      "title": "Un regalo per il compleanno",
+      "canDo": "So dire a chi regalo una cosa.",
+      "topic": "personal",
+      "grammar": "Il dativo della persona e l'accusativo della cosa",
+      "grammarTag": "dative-indirect-object",
+      "intro": {
+        "text": "«schenken», «geben», «bringen», «schicken» hanno due complementi: la persona al dativo e la cosa all'accusativo. Ich schenke meiner Mutter Blumen. Il dativo cambia l'articolo: der → dem, die → der, das → dem: meinem Vater, meiner Mutter, meinem Kind. «dein» fa lo stesso: deinem Bruder, deiner Schwester. Con i nomi propri non cambia nulla: Ich schicke Anna einen Brief. Con un pronome, il pronome viene prima: Ich schenke ihm einen Ring. «zum Geburtstag» vuol dire per il compleanno.",
+        "examples": [
+          {
+            "text": "Ich schenke meiner Mutter Blumen.",
+            "translation": "Regalo dei fiori a mia madre."
+          },
+          {
+            "text": "Er schickt mir einen Brief.",
+            "translation": "Mi manda una lettera."
+          },
+          {
+            "text": "Ich gebe dem Kind ein Spielzeug.",
+            "translation": "Do un giocattolo al bambino."
+          },
+          {
+            "text": "Was schenkst du zum Geburtstag?",
+            "translation": "Che cosa regali per il compleanno?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schenken",
+          "term": "schenken",
+          "meaning": "regalare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschenkt",
+          "preterite": "schenkte",
+          "examples": [
+            {
+              "text": "Ich schenke dir ein Buch.",
+              "translation": "Ti regalo un libro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "geben",
+          "term": "geben",
+          "meaning": "dare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gegeben",
+          "preterite": "gab",
+          "present": {
+            "du": "gibst",
+            "er": "gibt"
+          },
+          "examples": [
+            {
+              "text": "Ich gebe dir das Buch.",
+              "translation": "Ti do il libro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bringen",
+          "term": "bringen",
+          "meaning": "portare (a qualcuno, qui)",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gebracht",
+          "preterite": "brachte",
+          "examples": [
+            {
+              "text": "Ich bringe dir Blumen.",
+              "translation": "Ti porto dei fiori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schicken",
+          "term": "schicken",
+          "meaning": "mandare, spedire",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschickt",
+          "preterite": "schickte",
+          "examples": [
+            {
+              "text": "Sie schickt mir einen Brief.",
+              "translation": "Mi manda una lettera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geschenk",
+          "term": "Geschenk",
+          "meaning": "regalo",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Geschenke",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Geschenk ist klein.",
+              "translation": "Il regalo è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geburtstag",
+          "term": "Geburtstag",
+          "meaning": "compleanno",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Geburtstage",
+          "examples": [
+            {
+              "text": "Heute ist mein Geburtstag.",
+              "translation": "Oggi è il mio compleanno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "blume",
+          "term": "Blume",
+          "meaning": "fiore",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Blumen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Blume ist rot.",
+              "translation": "Il fiore è rosso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schokolade",
+          "term": "Schokolade",
+          "meaning": "cioccolato",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Schokoladen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Schokolade ist lecker.",
+              "translation": "Il cioccolato è buono."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "parfuem",
+          "term": "Parfüm",
+          "meaning": "profumo",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Parfüms",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Parfüm ist teuer.",
+              "translation": "Il profumo è caro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "spielzeug",
+          "term": "Spielzeug",
+          "meaning": "giocattolo",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Spielzeuge",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Spielzeug ist neu.",
+              "translation": "Il giocattolo è nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ring",
+          "term": "Ring",
+          "meaning": "anello",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Ringe",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Ring ist schön.",
+              "translation": "L'anello è bello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "brief",
+          "term": "Brief",
+          "meaning": "lettera",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Briefe",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Brief ist lang.",
+              "translation": "La lettera è lunga."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ein-geschenk-mutter",
+          "items": [
+            "schenken",
+            "mutter"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "La persona che riceve è al dativo. «die Mutter» è femminile: «meiner Mutter».",
+          "type": "choice",
+          "prompt": "Ich schenke ___ Mutter Blumen. (a mia madre)",
+          "options": [
+            "meine",
+            "meinen",
+            "meiner"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ein-geschenk-ring",
+          "items": [
+            "schenken",
+            "ring"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "A lui, al dativo, è «ihm». «der Ring» è maschile e complemento oggetto: «einen Ring».",
+          "type": "choice",
+          "prompt": "Come dici «Gli regalo un anello»?",
+          "options": [
+            "Ich schenke ihm einen Ring.",
+            "Ich schenke ihn einen Ring.",
+            "Ich schenke er einen Ring."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ein-geschenk-bringen",
+          "items": [
+            "bringen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«bringen» vuol dire portare a qualcuno. «schicken» vuol dire mandare.",
+          "type": "choice",
+          "prompt": "Che cosa vuol dire «Ich bringe dir Blumen»?",
+          "options": [
+            "Ti compro dei fiori.",
+            "Ti porto dei fiori.",
+            "Ti mando dei fiori."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ein-geschenk-brief",
+          "items": [
+            "schicken",
+            "brief"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«der Brief» è maschile e complemento oggetto: «einen Brief». «mir» è la persona.",
+          "type": "fill",
+          "prompt": "Er schickt mir einen ___. (lettera)",
+          "answers": [
+            "Brief"
+          ],
+          "full": "Er schickt mir einen Brief."
+        },
+        {
+          "id": "ein-geschenk-schenke",
+          "items": [
+            "schenken",
+            "ring"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «ich» il verbo regolare fa «schenke». La persona è al dativo: «meinem Bruder».",
+          "type": "fill",
+          "prompt": "Ich ___ meinem Bruder einen Ring. (regalo)",
+          "answers": [
+            "schenke"
+          ],
+          "full": "Ich schenke meinem Bruder einen Ring."
+        },
+        {
+          "id": "ein-geschenk-spielzeug",
+          "items": [
+            "spielzeug",
+            "geben"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«das Spielzeug» è neutro. «dem Kind» è la persona al dativo, «geben» fa «gibt».",
+          "type": "fill",
+          "prompt": "Anna gibt dem Kind ein ___. (giocattolo)",
+          "answers": [
+            "Spielzeug"
+          ],
+          "full": "Anna gibt dem Kind ein Spielzeug."
+        },
+        {
+          "id": "ein-geschenk-blumen",
+          "items": [
+            "schenken",
+            "blume",
+            "mutter"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Prima la persona al dativo, «meiner Mutter», poi la cosa: «Blumen» è plurale e non ha articolo.",
+          "type": "translate",
+          "prompt": "Regalo dei fiori a mia madre.",
+          "answers": [
+            "Ich schenke meiner Mutter Blumen"
+          ],
+          "full": "Ich schenke meiner Mutter Blumen."
+        },
+        {
+          "id": "ein-geschenk-anna",
+          "items": [
+            "schicken",
+            "brief"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il nome proprio non cambia al dativo. «der Brief» è maschile: «einen Brief».",
+          "type": "translate",
+          "prompt": "Paul manda una lettera ad Anna.",
+          "answers": [
+            "Paul schickt Anna einen Brief"
+          ],
+          "full": "Paul schickt Anna einen Brief."
+        },
+        {
+          "id": "ein-geschenk-bruder",
+          "items": [
+            "geburtstag",
+            "schenken"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«zum Geburtstag» vuol dire per il compleanno. «der Bruder» è maschile: al dativo «deinem Bruder».",
+          "type": "translate",
+          "prompt": "Che cosa regali a tuo fratello per il compleanno?",
+          "answers": [
+            "Was schenkst du deinem Bruder zum Geburtstag"
+          ],
+          "full": "Was schenkst du deinem Bruder zum Geburtstag?"
+        },
+        {
+          "id": "ein-geschenk-ring-vater",
+          "items": [
+            "schenken",
+            "ring"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Prima la persona al dativo, «meinem Vater», poi la cosa all'accusativo, «einen Ring».",
+          "type": "reorder",
+          "prompt": "Regalo un anello a mio padre.",
+          "words": [
+            "einen",
+            "Ring",
+            "Ich",
+            "schenke",
+            "meinem",
+            "Vater"
+          ],
+          "answer": [
+            "Ich",
+            "schenke",
+            "meinem",
+            "Vater",
+            "einen",
+            "Ring"
+          ],
+          "orders": [
+            [
+              "Meinem",
+              "Vater",
+              "schenke",
+              "ich",
+              "einen",
+              "Ring"
+            ]
+          ]
+        },
+        {
+          "id": "ein-geschenk-hear-parfuem",
+          "items": [
+            "parfuem",
+            "schenken"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«schenken» vuol dire regalare. «das Parfüm» è il profumo.",
+          "type": "listening",
+          "spoken": "Ich schenke dir ein Parfüm.",
+          "options": [
+            "Ti mando un profumo.",
+            "Ti regalo un profumo.",
+            "Ti regalo un anello."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ein-geschenk-dict-schokolade",
+          "items": [
+            "geburtstag",
+            "schokolade"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Con «zum Geburtstag» in prima posizione il verbo resta secondo. «Schokolade» qui non ha articolo.",
+          "type": "dictation",
+          "spoken": "Zum Geburtstag schenke ich Anna Schokolade.",
+          "answers": [
+            "Zum Geburtstag schenke ich Anna Schokolade"
+          ]
+        },
+        {
+          "id": "ein-geschenk-gender-geschenk",
+          "items": [
+            "geschenk"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "È «das Geschenk», neutro. Il plurale è «die Geschenke».",
+          "type": "gender",
+          "noun": "Geschenk",
+          "answer": "neuter"
+        }
+      ]
+    }
+  ]
+}
