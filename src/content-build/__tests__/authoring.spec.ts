@@ -69,6 +69,18 @@ describe('item-not-in-exercise: the items an exercise names occur in its text', 
     const unit = plus({ ...base, id: 'hund-und-katze-forms', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'I cani si alzano.', answers: ['Die Hunde stehen auf'], full: 'Die Hunde stehen auf.' })
     expect(findingsOf(unit)).not.toContain('item-not-in-exercise')
   })
+
+  it('knows the preterite of a separable verb written in one word at the end of a subordinate clause', () => {
+    /** The sample, with the preterite "stand auf" stored on aufstehen. */
+    const withPreterite = (unit: UnitFile): UnitFile => ({
+      ...unit,
+      lessons: unit.lessons.map((l) => ({ ...l, items: l.items.map((i) => (i.kind === 'word' && i.pos === 'verb' && i.id === 'aufstehen' ? { ...i, preterite: 'stand auf' } : i)) })),
+    })
+    const joined = plus({ ...base, id: 'hund-und-katze-joined', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'Quando il cane si alzò, era buio.', answers: ['Als der Hund aufstand, war es dunkel'], full: 'Als der Hund aufstand, war es dunkel.' })
+    expect(findingsOf(withPreterite(joined))).not.toContain('item-not-in-exercise')
+    const other = plus({ ...base, id: 'hund-und-katze-joined', items: ['hund', 'aufstehen'], type: 'translate', prompt: 'Quando il cane capì, era buio.', answers: ['Als der Hund verstand, war es dunkel'], full: 'Als der Hund verstand, war es dunkel.' })
+    expect(findingsOf(withPreterite(other))).toContain('item-not-in-exercise')
+  })
 })
 
 describe('reorder-tile-punctuation: a tile carries no final punctuation', () => {

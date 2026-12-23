@@ -49,6 +49,9 @@ function formsOf(item: Item): readonly string[] {
     forms.push(...Object.values(item.present ?? {}), ...[item.participle, item.preterite].filter((f): f is string => f !== undefined))
     // a separable verb shows its base apart from the prefix: stehe ... auf
     if (item.separable === true) for (let k = 1; k + 4 <= item.term.length; k += 1) forms.push(item.term.slice(k))
+    // and its preterite in one word at the end of a subordinate clause: "zog ein" is "einzog" after als
+    const [stem, prefix] = (item.preterite ?? '').split(' ')
+    if (item.separable === true && stem !== undefined && prefix !== undefined) forms.push(prefix + stem)
   }
   if (item.kind === 'word' && item.pos === 'adjective') forms.push(...[item.comparative, item.superlative].filter((f): f is string => f !== undefined))
   return forms
