@@ -5,6 +5,7 @@ import { languageRoutes } from '../routes.js'
 import { createDictionary } from '../dictionary/service.js'
 import { falseFriendsOf } from '../dictionary/false-friends.js'
 import { openPack, type PackHandle } from '../dictionary/pack.js'
+import { K } from '../../dictionary-build/__tests__/wikdict-fixture.js'
 import { packDir, sampleContent } from '../dictionary/__tests__/fixture.js'
 import { FalseFriendsReplySchema, SearchReplySchema, SourcesReplySchema, WordReplySchema } from '../../shared/dictionary/schema.js'
 import { DICTIONARY_SOURCES } from '../../shared/dictionary/sources.js'
@@ -49,7 +50,7 @@ describe('dictionary routes', () => {
     expect(res.status).toBe(200)
     expect(res.headers.get('cache-control')).toBe('no-store')
     const reply = SearchReplySchema.parse(await res.json())
-    expect(reply.hits.map((hit) => `${hit.id} ${hit.match}`)).toEqual(['wd.de.fahrt.n.1 accent', 'wd.de.fahren.v.1 form'])
+    expect(reply.hits.map((hit) => `${hit.id} ${hit.match}`)).toEqual([`${K.fahrt} accent`, `${K.fahren} form`])
     expect(reply.full).toBe(true)
   })
 
@@ -58,7 +59,7 @@ describe('dictionary routes', () => {
     const first = SearchReplySchema.parse(await (await fetch(`${url}/dictionary/search?pair=it-de&lang=de&q=fah&limit=1`)).json())
     expect(first.nextOffset).toBe(1)
     const second = SearchReplySchema.parse(await (await fetch(`${url}/dictionary/search?pair=it-de&lang=de&q=fah&limit=1&offset=1`)).json())
-    expect(second.hits.map((hit) => hit.id)).toEqual(['wd.de.fahrt.n.1'])
+    expect(second.hits.map((hit) => hit.id)).toEqual([K.fahrt])
   })
 
   it('refuses a search it cannot read', async () => {
@@ -73,7 +74,7 @@ describe('dictionary routes', () => {
     const url = await start(true)
     const ours = WordReplySchema.parse(await (await fetch(`${url}/dictionary/word?pair=it-de&id=hund`)).json())
     expect(ours).toMatchObject({ found: true, word: { source: 'own', level: 'A1' } })
-    const theirs = WordReplySchema.parse(await (await fetch(`${url}/dictionary/word?pair=it-de&id=wd.de.fahren.v.1`)).json())
+    const theirs = WordReplySchema.parse(await (await fetch(`${url}/dictionary/word?pair=it-de&id=${K.fahren}`)).json())
     expect(theirs).toMatchObject({ found: true, word: { source: 'wikdict', head: 'fahren' } })
     const none = await fetch(`${url}/dictionary/word?pair=it-de&id=wd.de.nirgendwo.n.1`)
     expect(none.status).toBe(200)

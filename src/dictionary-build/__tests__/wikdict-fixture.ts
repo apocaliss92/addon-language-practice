@@ -1,5 +1,26 @@
 /** A tiny WikDict: the tables and columns of the real files, a handful of rows chosen for the rules under test. */
 import { DatabaseSync } from 'node:sqlite'
+import { wikdictKey, type DictPos } from '../../shared/dictionary/ids.js'
+import { entryMark } from '../wikdict.js'
+
+/** The id the builder gives the entry the source names `sourceName` (`deu/Hund__Substantiv__1`; `de//Hund` for a word without an entry). */
+export const idOf = (language: string, head: string, pos: DictPos, sourceName: string): string => wikdictKey(language, head, pos, entryMark(sourceName))
+
+/** The ids of the fixture entries the specs name. */
+export const K = {
+  hund: idOf('de', 'Hund', 'noun', 'deu/Hund__Substantiv__1'),
+  hundBare: idOf('de', 'Hund', 'other', 'de//Hund'),
+  fahren: idOf('de', 'fahren', 'verb', 'deu/fahren__Verb__1'),
+  fahrt: idOf('de', 'Fahrt', 'noun', 'deu/Fahrt__Substantiv__1'),
+  machen: idOf('de', 'machen', 'verb', 'deu/machen__Verb__1'),
+  eltern: idOf('de', 'Eltern', 'noun', 'deu/Eltern__Substantiv__1'),
+  deutschland: idOf('de', 'Deutschland', 'proper-noun', 'deu/Deutschland__Substantiv__1'),
+  kladderadatsch: idOf('de', 'Kladderadatsch', 'other', 'de//Kladderadatsch'),
+  schoen: idOf('de', 'schön', 'adjective', 'deu/schön__Adjektiv__1'),
+  schon: idOf('de', 'schon', 'adverb', 'deu/schon__Adverb__1'),
+  citta: idOf('it', 'città', 'noun', 'ita/città__sost__1'),
+  cane: idOf('it', 'cane', 'noun', 'ita/cane__sost__1'),
+} as const
 
 export type TranslationRow = readonly [lexentry: string | null, senseNum: string | null, sense: string | null, writtenRep: string, transList: string, score: number, importance: number]
 export type EntryRow = readonly [lexentry: string, writtenRep: string, pos: string]

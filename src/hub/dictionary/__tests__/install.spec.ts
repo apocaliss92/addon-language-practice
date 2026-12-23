@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { writePack } from '../../../dictionary-build/pack.js'
 import { readWikdict } from '../../../dictionary-build/wikdict.js'
-import { bilingual, GERMAN_ENTRIES, GERMAN_FORMS, GERMAN_GENDERS, GERMAN_ITALIAN, mono } from '../../../dictionary-build/__tests__/wikdict-fixture.js'
+import { bilingual, K, GERMAN_ENTRIES, GERMAN_FORMS, GERMAN_GENDERS, GERMAN_ITALIAN, mono } from '../../../dictionary-build/__tests__/wikdict-fixture.js'
 import { FalseFriendsFileSchema } from '../../../shared/dictionary/schema.js'
 import { foldWord } from '../../../shared/dictionary/fold.js'
 import { MANIFEST_FILE, type PackManifest } from '../../../shared/dictionary/manifest.js'
@@ -30,7 +30,7 @@ describe('the packs installed on the hub', () => {
     const { dir } = installed()
     const { log } = logs()
     const packs = await openInstalledPacks(dir, log)
-    expect(packs.get('de', 'it')?.byKey('wd.de.fahrt.n.1')?.head).toBe('Fahrt')
+    expect(packs.get('de', 'it')?.byKey(K.fahrt)?.head).toBe('Fahrt')
     expect(packs.get('it', 'de')).toBeNull()
     expect(packs.sources().packs).toEqual([{ source: 'wikdict', head: 'de', target: 'it', sourceDate: '2026-11-25', entries: expect.any(Number) }])
     expect(packs.sources().sources[0]).toMatchObject({ id: 'wikdict', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' })

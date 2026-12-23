@@ -33,7 +33,7 @@ export const SearchQuerySchema = z
   .refine(inPair, 'lang is one of the two languages of the pair')
 export type SearchQuery = z.infer<typeof SearchQuerySchema>
 
-/** `GET dictionary/word?pair=it-de&id=wd.de.fahren.v.1` (or the id of one of our items, `hund`). */
+/** `GET dictionary/word?pair=it-de&id=wd.de.fahren.v.k3x9ab2` (or the id of one of our items, `hund`). */
 export const WordQuerySchema = z.object({ pair: PairIdSchema, id: z.string().min(1).max(100).regex(/^[a-z0-9][a-z0-9.-]*$/) })
 export type WordQuery = z.infer<typeof WordQuerySchema>
 
@@ -115,7 +115,12 @@ export const WordPageSchema = z.object({
   item: ItemSchema.nullable(),
   level: LevelSchema.nullable(),
   examples: z.array(ExampleSchema),
-  /** The review card ids of the word (`hund:recognise`, `wd.de.fahren.v.1:recognise`): present in the learner's cards means "already in review". Empty for a word that cannot be reviewed (one of the known language). */
+  /**
+   * The review card ids of the word (`hund:recognise`, `wd.de.fahren.v.k3x9ab2:recognise`). For one of our items, present in the
+   * learner's cards means "already in review"; for a dictionary word the app asks `isWordInReview(progress, id, reviewWord.term)`,
+   * because a removed word keeps its card and the stored term is part of the identity. Empty for a word that cannot be reviewed
+   * (one of the known language).
+   */
   reviewKeys: z.array(z.string()),
   /** What to store with the card when a dictionary word is added to review; null for our items (the modules hold them) and for a word that cannot be reviewed. */
   reviewWord: ReviewWordSchema.nullable(),

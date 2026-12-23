@@ -25,14 +25,14 @@ describe('folding a word for lookup', () => {
 })
 
 describe('the id of a dictionary word', () => {
-  it('names the language, the lemma, the part of speech and the entry number', () => {
-    expect(wikdictKey('de', 'Hund', 'noun', 1)).toBe('wd.de.hund.n.1')
-    expect(wikdictKey('de', 'schön', 'adjective', 1)).toBe('wd.de.schoen.adj.1')
-    expect(wikdictKey('it', 'caldo', 'other', 0)).toBe('wd.it.caldo.x.0')
+  it('names the language, the lemma, the part of speech and the mark of the entry', () => {
+    expect(wikdictKey('de', 'Hund', 'noun', 'k3x9ab2')).toBe('wd.de.hund.n.k3x9ab2')
+    expect(wikdictKey('de', 'schön', 'adjective', '0000001')).toBe('wd.de.schoen.adj.0000001')
+    expect(wikdictKey('it', 'caldo', 'other', 'zzzzzzz')).toBe('wd.it.caldo.x.zzzzzzz')
   })
 
   it('can never be the id of a content item, and fits a card id with its facet', () => {
-    const id = wikdictKey('de', 'Donaudampfschifffahrtsgesellschaftskapitän', 'noun', 1)
+    const id = wikdictKey('de', 'Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamtengesellschaft', 'noun', 'zzzzzzz')
     expect(id.startsWith(DICTIONARY_ID_PREFIX)).toBe(true)
     expect(ContentIdSchema.safeParse(id).success).toBe(false)
     expect(IdSchema.safeParse(`${id}:idiom-meaning`).success).toBe(true)
@@ -40,5 +40,7 @@ describe('the id of a dictionary word', () => {
     expect(isDictionaryId(id)).toBe(true)
     expect(isDictionaryId('hund')).toBe(false)
     expect(isDictionaryId('wd.de..n.1')).toBe(false)
+    expect(isDictionaryId('wd.de.hund.n.123456789')).toBe(false)
+    expect(isDictionaryId('wd.de.hund.n.K3')).toBe(false)
   })
 })

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { MAX_REVIEW_WORDS, capWords, liveWords, type StoredWord } from '../dictionary/review-words.js'
 import { RATING } from '../fsrs.js'
 import { assemble, headOf, keysOf, layoutOf, valuesToWrite } from '../layout.js'
-import { addDictionaryWord, addWords, emptyProgress, mergeProgress, reviewWord, type Progress } from '../progress.js'
+import { addDictionaryWord, addWords, emptyProgress, isWordInReview, mergeProgress, reviewWord, type Progress } from '../progress.js'
 import { MAX_WORDS_PER_OP, ProgressOpSchema, applyOps, diffOps, type ProgressOp } from '../progress-ops.js'
 import { coalesceOutbox } from '../sync.js'
 
@@ -49,6 +49,16 @@ describe('a dictionary word in review', () => {
     const once = reviewWord(added(before(), 'wd.de.fahren.v.1', FAHREN, NOW), 'wd.de.fahren.v.1:recognise', RATING.good, NOW, 'UTC')
     const twice = addDictionaryWord(once, 'wd.de.fahren.v.1', { ...FAHREN, meaning: 'altro' }, LATER)
     expect(twice).toEqual({ ok: true, progress: once })
+  })
+
+  it('the stored term is part of the identity: an id that names another word is not in review, and adding it puts the new word there', () => {
+    const once = added(before(), 'wd.de.fahren.v.1', FAHREN, NOW)
+    expect(isWordInReview(once, 'wd.de.fahren.v.1', 'fahren')).toBe(true)
+    expect(isWordInReview(once, 'wd.de.fahren.v.1', 'Fahren')).toBe(false)
+    expect(isWordInReview(once, 'wd.de.fahrt.n.1', 'fahren')).toBe(false)
+    const other = added(once, 'wd.de.fahren.v.1', { term: 'Fahren', meaning: 'la guida', pos: 'noun' }, NOW)
+    expect(other.words['wd.de.fahren.v.1']).toEqual({ term: 'Fahren', meaning: 'la guida', pos: 'noun', at: '2026-03-10T08:00:00.001Z' })
+    expect(Object.keys(other.words)).toHaveLength(1)
   })
 
   it('refuses an id that is not a dictionary word, and a list that is full', () => {

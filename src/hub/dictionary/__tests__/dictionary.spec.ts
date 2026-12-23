@@ -5,6 +5,7 @@ import { openPack, type PackHandle } from '../pack.js'
 import { SearchQuerySchema, type SearchReply } from '../../../shared/dictionary/schema.js'
 import { WIKDICT_SOURCE } from '../../../shared/dictionary/sources.js'
 import type { Language } from '../../../shared/content/common.js'
+import { idOf, K } from '../../../dictionary-build/__tests__/wikdict-fixture.js'
 import { packDir, sampleContent } from './fixture.js'
 
 const FRIENDS = { schemaVersion: 1 as const, pair: 'it-de', entries: [{ id: 'kalt-caldo', word: 'kalt', looksLike: 'caldo', means: 'freddo', said: 'warm, heiß' }] }
@@ -37,41 +38,41 @@ describe('searching the dictionary', () => {
     expect(reply.full).toBe(true)
     expect(reply.hits[0]).toEqual({ id: 'hund', source: 'own', lang: 'de', head: 'Hund', pos: 'noun', genders: ['masculine'], gloss: 'cane', level: 'A1', match: 'exact' })
     // The dictionary's own noun entry is not listed a second time; what it lists without an entry still is.
-    expect(ids(reply)).not.toContain('wd.de.hund.n.1 exact')
-    expect(ids(reply)).toContain('wd.de.hund.x.0 exact')
+    expect(ids(reply)).not.toContain(`${K.hund} exact`)
+    expect(ids(reply)).toContain(`${K.hundBare} exact`)
   })
 
   it('an inflected form finds its headword', () => {
-    expect(ids(search(dictionary().dict, 'de', 'fuhr'))).toEqual(['wd.de.fahren.v.1 form'])
+    expect(ids(search(dictionary().dict, 'de', 'fuhr'))).toEqual([`${K.fahren} form`])
     expect(search(dictionary().dict, 'de', 'Hunden').hits[0]).toMatchObject({ id: 'hund', match: 'form' })
   })
 
   it('the word as typed comes before the word it is a form of', () => {
-    expect(ids(search(dictionary().dict, 'de', 'fahrt'))).toEqual(['wd.de.fahrt.n.1 exact', 'wd.de.fahren.v.1 form'])
+    expect(ids(search(dictionary().dict, 'de', 'fahrt'))).toEqual([`${K.fahrt} exact`, `${K.fahren} form`])
   })
 
   it('forgives accents and umlauts, the exact spelling first', () => {
     const { dict } = dictionary()
-    expect(ids(search(dict, 'de', 'schon'))).toEqual(['wd.de.schon.adv.1 exact', 'wd.de.schoen.adj.1 accent'])
-    expect(ids(search(dict, 'de', 'schön'))).toEqual(['wd.de.schoen.adj.1 exact', 'wd.de.schon.adv.1 accent'])
-    expect(ids(search(dict, 'de', 'schoen'))).toEqual(['wd.de.schoen.adj.1 accent', 'wd.de.schon.adv.1 accent'])
-    expect(ids(search(dict, 'it', 'citta'))).toEqual(['wd.it.citta.n.1 accent'])
+    expect(ids(search(dict, 'de', 'schon'))).toEqual([`${K.schon} exact`, `${K.schoen} accent`])
+    expect(ids(search(dict, 'de', 'schön'))).toEqual([`${K.schoen} exact`, `${K.schon} accent`])
+    expect(ids(search(dict, 'de', 'schoen'))).toEqual([`${K.schoen} accent`, `${K.schon} accent`])
+    expect(ids(search(dict, 'it', 'citta'))).toEqual([`${K.citta} accent`])
   })
 
   it('lists words that start with what was typed by importance, in pages', () => {
     const { dict } = dictionary()
-    expect(ids(search(dict, 'de', 'fah'))).toEqual(['wd.de.fahren.v.1 prefix', 'wd.de.fahrt.n.1 prefix'])
+    expect(ids(search(dict, 'de', 'fah'))).toEqual([`${K.fahren} prefix`, `${K.fahrt} prefix`])
     const first = search(dict, 'de', 'fah', { limit: 1 })
-    expect(ids(first)).toEqual(['wd.de.fahren.v.1 prefix'])
+    expect(ids(first)).toEqual([`${K.fahren} prefix`])
     expect(first.nextOffset).toBe(1)
     const second = search(dict, 'de', 'fah', { limit: 1, offset: 1 })
-    expect(ids(second)).toEqual(['wd.de.fahrt.n.1 prefix'])
+    expect(ids(second)).toEqual([`${K.fahrt} prefix`])
     expect(search(dict, 'de', 'fah', { limit: 1, offset: second.nextOffset ?? 2 }).hits).toEqual([])
   })
 
   it('typed in the known language, our item is found through its meaning, before the dictionary entry', () => {
     const reply = search(dictionary().dict, 'it', 'cane')
-    expect(ids(reply)).toEqual(['hund exact', 'wd.it.cane.n.1 exact'])
+    expect(ids(reply)).toEqual(['hund exact', `${K.cane} exact`])
     expect(reply.hits[0]).toMatchObject({ lang: 'de', head: 'Hund', gloss: 'cane' })
     expect(reply.hits[1]).toMatchObject({ lang: 'it', head: 'cane', gloss: 'Hund' })
   })
@@ -123,30 +124,30 @@ describe('the page of a word', () => {
   })
 
   it('a dictionary word of the learned language can be put in review, with what the card needs', () => {
-    const reply = dictionary().dict.word({ pair: 'it-de', id: 'wd.de.fahrt.n.1' })
+    const reply = dictionary().dict.word({ pair: 'it-de', id: K.fahrt })
     if (!reply.found) throw new Error('not found')
     expect(reply.word).toMatchObject({ source: 'wikdict', lang: 'de', head: 'Fahrt', pos: 'noun', genders: ['feminine'], item: null, level: null, credit: 'wikdict' })
-    expect(reply.word.reviewKeys).toEqual(['wd.de.fahrt.n.1:recognise', 'wd.de.fahrt.n.1:produce'])
+    expect(reply.word.reviewKeys).toEqual([`${K.fahrt}:recognise`, `${K.fahrt}:produce`])
     expect(reply.word.reviewWord).toEqual({ term: 'Fahrt', meaning: 'viaggio, corsa', pos: 'noun', gender: 'feminine' })
-    const fahren = dictionary().dict.word({ pair: 'it-de', id: 'wd.de.fahren.v.1' })
+    const fahren = dictionary().dict.word({ pair: 'it-de', id: K.fahren })
     expect(fahren).toMatchObject({ found: true, word: { forms: { present: 'fährt', preterite: 'fuhr', participle: 'gefahren' } } })
   })
 
   it('a word of the known language is shown and cannot be reviewed', () => {
-    const reply = dictionary().dict.word({ pair: 'it-de', id: 'wd.it.cane.n.1' })
+    const reply = dictionary().dict.word({ pair: 'it-de', id: K.cane })
     expect(reply).toMatchObject({ found: true, word: { lang: 'it', head: 'cane', reviewKeys: [], reviewWord: null } })
   })
 
   it('warns about a false friend on both words', () => {
     const { dict } = dictionary()
-    expect(dict.word({ pair: 'it-de', id: 'wd.de.kalt.adj.1' })).toMatchObject({ found: true, word: { falseFriend: { id: 'kalt-caldo', means: 'freddo' } } })
-    expect(dict.word({ pair: 'it-de', id: 'wd.it.caldo.adj.1' })).toMatchObject({ found: true, word: { falseFriend: { id: 'kalt-caldo', said: 'warm, heiß' } } })
-    expect(dict.word({ pair: 'it-de', id: 'wd.de.fahrt.n.1' })).toMatchObject({ found: true, word: { falseFriend: null } })
+    expect(dict.word({ pair: 'it-de', id: idOf('de', 'kalt', 'adjective', 'deu/kalt__Adjektiv__1') })).toMatchObject({ found: true, word: { falseFriend: { id: 'kalt-caldo', means: 'freddo' } } })
+    expect(dict.word({ pair: 'it-de', id: idOf('it', 'caldo', 'adjective', 'ita/caldo__agg__1') })).toMatchObject({ found: true, word: { falseFriend: { id: 'kalt-caldo', said: 'warm, heiß' } } })
+    expect(dict.word({ pair: 'it-de', id: K.fahrt })).toMatchObject({ found: true, word: { falseFriend: null } })
   })
 
   it('a word in neither source is not found; without the pack the reply says so', () => {
     expect(dictionary().dict.word({ pair: 'it-de', id: 'wd.de.nirgendwo.n.1' })).toEqual({ found: false, full: true })
-    expect(dictionary(false).dict.word({ pair: 'it-de', id: 'wd.de.fahrt.n.1' })).toEqual({ found: false, full: false })
+    expect(dictionary(false).dict.word({ pair: 'it-de', id: K.fahrt })).toEqual({ found: false, full: false })
     expect(dictionary().dict.word({ pair: 'it-de', id: 'wd.en.dog.n.1' })).toEqual({ found: false, full: true })
   })
 })

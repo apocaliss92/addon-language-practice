@@ -14,12 +14,13 @@
  * - `duplicate`: a translation the source lists without an entry when an entry of the same headword
  *   already gives it.
  */
+import { createHash } from 'node:crypto'
 import type { DatabaseSync } from 'node:sqlite'
 import type { Gender } from '../shared/content/item.js'
 import { GENDERS } from '../shared/content/item.js'
 import type { Language } from '../shared/content/common.js'
 import { foldWord } from '../shared/dictionary/fold.js'
-import { MAX_KEY_SLUG, wikdictKey, type DictPos } from '../shared/dictionary/ids.js'
+import { KEY_MARK_LENGTH, MAX_KEY_SLUG, wikdictKey, type DictPos } from '../shared/dictionary/ids.js'
 import { lemmaSlug } from '../shared/content/id-format.js'
 
 export interface PackSense {
@@ -63,7 +64,7 @@ export interface BuildReport {
   readonly withGender: number
   readonly withForms: number
   readonly dropped: Readonly<Record<DropRule, number>>
-  /** Entries whose key had to be moved because another entry already had it. */
+  /** Entries left out because their key is another entry's: two source names with the same hash, which is not expected to happen. */
   readonly keyCollisions: number
 }
 
@@ -73,6 +74,18 @@ export interface WikdictInput {
   readonly mono: DatabaseSync | null
   readonly head: Language
   readonly target: Language
+  /** The mark of an entry from its name in the source; `entryMark` unless a spec needs two entries to meet. */
+  readonly markOf?: (sourceName: string) => string
+}
+
+/**
+ * The mark that ends an id: a hash of the entry's own name in the source (`deu/Hund__Substantiv__1`, or
+ * `de//<headword>` for a word the source lists without an entry). It is a function of that name alone, so
+ * an entry keeps its id whatever else a later dump adds.
+ */
+export function entryMark(sourceName: string): string {
+  const digest = createHash('sha256').update(sourceName.normalize('NFC'), 'utf8').digest()
+  return (digest.readBigUInt64BE(0) % 36n ** BigInt(KEY_MARK_LENGTH)).toString(36).padStart(KEY_MARK_LENGTH, '0')
 }
 
 export const MAX_HEADWORD = MAX_KEY_SLUG
@@ -103,12 +116,10 @@ function posOf(name: string | null): DictPos | 'affix' {
   return POS_NAMES.find(([pattern]) => pattern.test(lower))?.[1] ?? 'other'
 }
 
-/** `deu/Hund__Substantiv__1` as its part-of-speech name and its number. */
-function partsOf(lexentry: string): { readonly posName: string | null; readonly number: number } {
+/** The part-of-speech name in `deu/Hund__Substantiv__1`. */
+function posNameOf(lexentry: string): string | null {
   const parts = lexentry.split('__')
-  const last = parts.at(-1)
-  const number = last !== undefined && /^\d+$/.test(last) ? Number(last) : 1
-  return { posName: parts.length >= 3 ? (parts.at(-2) ?? null) : null, number: Math.min(number, 99) }
+  return parts.length >= 3 ? (parts.at(-2) ?? null) : null
 }
 
 const VULGAR: Readonly<Partial<Record<Language, RegExp>>> = {
@@ -245,16 +256,16 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
   const monoEntry = input.mono?.prepare('SELECT part_of_speech AS pos FROM entry WHERE lexentry = ?') ?? null
   const monoForms = input.mono?.prepare('SELECT other_written_full AS "full", other_written AS written, rank, number, mood, tense, "case" AS kase FROM form WHERE lexentry = ? ORDER BY rowid') ?? null
   const vulgar = VULGAR[language]
+  const markOf = input.markOf ?? entryMark
   const taken = new Set<string>()
   let keyCollisions = 0
-  const keyFor = (head: string, pos: DictPos, number: number): string => {
-    let n = number
-    let key = wikdictKey(language, head, pos, n)
-    while (taken.has(key) && n + 100 < 1000) {
-      n += 100
-      key = wikdictKey(language, head, pos, n)
+  /** The key of an entry, or null when another entry already has it (counted, never moved: a moved key would depend on the other entries). */
+  const keyFor = (head: string, pos: DictPos, sourceName: string): string | null => {
+    const key = wikdictKey(language, head, pos, markOf(sourceName))
+    if (taken.has(key)) {
+      keyCollisions += 1
+      return null
     }
-    if (n !== number) keyCollisions += 1
     taken.add(key)
     return key
   }
@@ -278,8 +289,7 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
     const known = said.get(head) ?? new Set<string>()
     for (const row of group) for (const translation of row.translations) known.add(translation)
     said.set(head, known)
-    const parts = partsOf(lexentry)
-    const pos = posOf(str(monoEntry?.get(lexentry)?.['pos']) ?? parts.posName)
+    const pos = posOf(str(monoEntry?.get(lexentry)?.['pos']) ?? posNameOf(lexentry))
     if (pos === 'affix' || head.startsWith('-') || head.endsWith('-')) {
       dropped.affix += 1
       continue
@@ -298,11 +308,13 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
       dropped.vulgar += 1
       continue
     }
+    const key = keyFor(head, pos, lexentry)
+    if (key === null) continue
     const forms = monoForms === null ? [] : singleForms(monoForms.all(lexentry), head, language)
     const fold = foldWord(head)
     const genders = gendersOf.get(lexentry) ?? []
     entries.push({
-      key: keyFor(head, pos, parts.number),
+      key,
       head,
       fold,
       pos,
@@ -331,7 +343,9 @@ export function readWikdict(input: WikdictInput): { readonly entries: readonly P
       return !repeat
     })
     if (fresh.length === 0) continue
-    entries.push({ key: keyFor(head, 'other', 0), head, fold: foldWord(head), pos: 'other', genders: [], forms: {}, senses: [{ gloss: null, translations: fresh }], rank: round(Math.max(...group.map((row) => row.importance))), formFolds: [] })
+    const key = keyFor(head, 'other', `${language}//${head}`)
+    if (key === null) continue
+    entries.push({ key, head, fold: foldWord(head), pos: 'other', genders: [], forms: {}, senses: [{ gloss: null, translations: fresh }], rank: round(Math.max(...group.map((row) => row.importance))), formFolds: [] })
   }
 
   const sorted = entries.toSorted((a, b) => (a.fold !== b.fold ? (a.fold < b.fold ? -1 : 1) : a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
