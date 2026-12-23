@@ -892,6 +892,80 @@
         "preterite-mixed",
         "perfect-questions-negation"
       ]
+    },
+    {
+      "tag": "relative-nominative",
+      "label": "ein Gerät, das funktioniert",
+      "dependsOn": [
+        "subordinate-weil",
+        "definite-article-gender"
+      ]
+    },
+    {
+      "tag": "relative-accusative",
+      "label": "der Film, den ich sehe",
+      "dependsOn": [
+        "relative-nominative",
+        "accusative-masculine"
+      ]
+    },
+    {
+      "tag": "relative-embedded",
+      "label": "Der Mann, der hier wohnt, ist ...",
+      "dependsOn": [
+        "relative-accusative"
+      ]
+    },
+    {
+      "tag": "pronoun-einer-keiner",
+      "label": "Ich brauche auch einen",
+      "dependsOn": [
+        "indefinite-article",
+        "negation-nicht-kein",
+        "accusative-masculine",
+        "possessive-mein-dein"
+      ]
+    },
+    {
+      "tag": "nouns-from-verbs",
+      "label": "das Kochen, die Lösung",
+      "dependsOn": [
+        "compound-nouns",
+        "dative-prepositions-bei-von"
+      ]
+    },
+    {
+      "tag": "question-was-fuer-ein",
+      "label": "Was für ein ...?",
+      "dependsOn": [
+        "question-welcher",
+        "adjective-endings-indefinite",
+        "adjective-endings-no-article"
+      ]
+    },
+    {
+      "tag": "quantifiers-plural",
+      "label": "alle neuen, einige neue",
+      "dependsOn": [
+        "adjective-endings-no-article",
+        "adjective-endings-definite"
+      ]
+    },
+    {
+      "tag": "conjunction-sondern",
+      "label": "nicht ..., sondern ...",
+      "dependsOn": [
+        "coordinating-conjunctions",
+        "negation-nicht-kein"
+      ]
+    },
+    {
+      "tag": "answer-doch",
+      "label": "Doch!",
+      "dependsOn": [
+        "yes-no-questions",
+        "negation-nicht-kein"
+      ]
     }
   ]
 }

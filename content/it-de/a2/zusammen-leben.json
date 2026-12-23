@@ -1,0 +1,2611 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A2",
+  "id": "zusammen-leben",
+  "title": "Vivere insieme",
+  "lessons": [
+    {
+      "id": "was-fuer-ein-produkt",
+      "title": "Che tipo di prodotto?",
+      "canDo": "So chiedere che tipo di prodotto è e parlare di rifiuti ed energia.",
+      "topic": "public",
+      "grammar": "«Was für ein ...?» chiede il tipo, la qualità: «Was für ein Produkt ist das?» (Che tipo di prodotto è?) Risponde con «ein» + aggettivo: «Das ist ein regionales Produkt.» «für» qui non c'entra con il caso: «ein» prende la forma richiesta dalla frase. Soggetto: «Was für ein Produkt ist das?»; oggetto maschile: «Was für einen Föhn suchst du?»; femminile «eine»; plurale e nomi non numerabili senza articolo: «Was für Produkte kaufst du?», «Was für Obst kaufst du?» Non confondere con «welcher»: «Welches Produkt kaufst du?» sceglie fra prodotti noti, «Was für ein Produkt?» chiede di che genere è. «Welcher Produkt» e «Was für eine Produkte» sono sbagliati.",
+      "grammarTag": "question-was-fuer-ein",
+      "intro": {
+        "text": "«Was für ein ...?» = che tipo di ...? Il caso di «ein» dipende dalla frase; al plurale niente articolo.",
+        "examples": [
+          {
+            "text": "Was für ein Produkt ist das?",
+            "translation": "Che tipo di prodotto è?"
+          },
+          {
+            "text": "Was für einen Föhn suchst du?",
+            "translation": "Che tipo di asciugacapelli cerchi?"
+          },
+          {
+            "text": "Was für Obst kaufst du?",
+            "translation": "Che tipo di frutta compri?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "was-fuer-ein",
+          "term": "Was für ein ...?",
+          "meaning": "Che tipo di ...? (chiede il genere, la qualità)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Was für ein Produkt ist das?",
+              "translation": "Che tipo di prodotto è?"
+            },
+            {
+              "text": "Was für eine Tüte brauchst du?",
+              "translation": "Che tipo di sacchetto ti serve?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umwelt",
+          "term": "Umwelt",
+          "meaning": "ambiente (senza plurale)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Umwelt ist wichtig.",
+              "translation": "L'ambiente è importante."
+            },
+            {
+              "text": "Wir schützen die Umwelt.",
+              "translation": "Proteggiamo l'ambiente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abfall",
+          "term": "Abfall",
+          "meaning": "rifiuti, rifiuto",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Abfälle",
+          "examples": [
+            {
+              "text": "Wir haben viel Abfall.",
+              "translation": "Abbiamo molti rifiuti."
+            },
+            {
+              "text": "Der Abfall liegt vor der Tür.",
+              "translation": "I rifiuti sono davanti alla porta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "plastik",
+          "term": "Plastik",
+          "meaning": "plastica (il materiale)",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Plastik ist billig.",
+              "translation": "La plastica costa poco."
+            },
+            {
+              "text": "Die Flasche ist aus Plastik.",
+              "translation": "La bottiglia è di plastica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "altpapier",
+          "term": "Altpapier",
+          "meaning": "carta da riciclare",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Das Altpapier ist in der Tüte.",
+              "translation": "La carta da riciclare è nel sacchetto."
+            },
+            {
+              "text": "Das ist Altpapier.",
+              "translation": "Questa è carta da riciclare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "produkt",
+          "term": "Produkt",
+          "meaning": "prodotto",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Produkte",
+          "examples": [
+            {
+              "text": "Das Produkt ist neu.",
+              "translation": "Il prodotto è nuovo."
+            },
+            {
+              "text": "Dieses Produkt kostet nur zwei Euro.",
+              "translation": "Questo prodotto costa solo due euro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verpackung",
+          "term": "Verpackung",
+          "meaning": "imballaggio, confezione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Verpackungen",
+          "examples": [
+            {
+              "text": "Die Verpackung ist aus Papier.",
+              "translation": "La confezione è di carta."
+            },
+            {
+              "text": "Ich kaufe Obst ohne Verpackung.",
+              "translation": "Compro la frutta senza imballaggio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "energie",
+          "term": "Energie",
+          "meaning": "energia",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Energien",
+          "examples": [
+            {
+              "text": "Wir brauchen viel Energie.",
+              "translation": "Ci serve molta energia."
+            },
+            {
+              "text": "Die Energie ist teuer.",
+              "translation": "L'energia costa cara."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schuetzen",
+          "term": "schützen",
+          "meaning": "schützen: proteggere",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschützt",
+          "preterite": "schützte",
+          "examples": [
+            {
+              "text": "Wir schützen die Umwelt.",
+              "translation": "Proteggiamo l'ambiente."
+            },
+            {
+              "text": "Die Verpackung schützt das Produkt.",
+              "translation": "L'imballaggio protegge il prodotto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verschwenden",
+          "term": "verschwenden",
+          "meaning": "verschwenden: sprecare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verschwendet",
+          "preterite": "verschwendete",
+          "examples": [
+            {
+              "text": "Er verschwendet viel Wasser.",
+              "translation": "Spreca molta acqua."
+            },
+            {
+              "text": "Wir verschwenden zu viel Papier.",
+              "translation": "Sprechiamo troppa carta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "biologisch",
+          "term": "biologisch",
+          "meaning": "biologico, bio",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Obst ist biologisch.",
+              "translation": "La frutta è biologica."
+            },
+            {
+              "text": "Ich kaufe biologische Produkte.",
+              "translation": "Compro prodotti biologici."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "regional",
+          "term": "regional",
+          "meaning": "regionale, locale",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Obst ist regional.",
+              "translation": "La frutta è locale."
+            },
+            {
+              "text": "Wir kaufen regionale Produkte.",
+              "translation": "Compriamo prodotti locali."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "was-fuer-ein",
+            "produkt"
+          ],
+          "explanation": "«Was für ein ...?» chiede il tipo. «das Produkt» è neutro: «ein». Non «welcher» (maschile) e non «eine». È una domanda: il verbo sta al secondo posto, «ist das».",
+          "prompt": "Che tipo di prodotto è questo?",
+          "options": [
+            "Welcher Produkt ist das?",
+            "Was für eine Produkt ist das?",
+            "Was für ein Produkt ist das?",
+            "Was für ein Produkt das ist?"
+          ],
+          "answer": 2,
+          "id": "was-fuer-ein-produkt-c-produkt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "produkt"
+          ],
+          "explanation": "Al plurale dopo «Was für» non c'è articolo: «Was für Produkte». Il verbo resta al secondo posto: «kaufst du».",
+          "prompt": "Che tipo di prodotti compri?",
+          "options": [
+            "Was für Produkte kaufst du?",
+            "Was für eine Produkte kaufst du?",
+            "Was für ein Produkte kaufst du?",
+            "Was für Produkte du kaufst?"
+          ],
+          "answer": 0,
+          "id": "was-fuer-ein-produkt-c-produkte",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "was-fuer-ein"
+          ],
+          "explanation": "«der Föhn» è l'oggetto di «suchst»: accusativo, «einen». «für» non decide il caso: lo decide il verbo. Domanda: verbo al secondo posto.",
+          "prompt": "Che tipo di asciugacapelli cerchi?",
+          "options": [
+            "Was für ein Föhn suchst du?",
+            "Was für einem Föhn suchst du?",
+            "Was für einen Föhn du suchst?",
+            "Was für einen Föhn suchst du?"
+          ],
+          "answer": 3,
+          "id": "was-fuer-ein-produkt-c-foehn",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "was-fuer-ein",
+            "verpackung"
+          ],
+          "explanation": "«die Verpackung» è femminile e soggetto della frase: «eine». Il caso viene dalla frase, non da «für».",
+          "prompt": "Was für ___ Verpackung ist das? (che tipo)",
+          "answers": [
+            "eine"
+          ],
+          "full": "Was für eine Verpackung ist das?",
+          "id": "was-fuer-ein-produkt-f-eine",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ein",
+            "einen",
+            "einer",
+            "einem"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "was-fuer-ein"
+          ],
+          "explanation": "«der Drucker» è maschile e oggetto di «brauchst»: accusativo, «einen».",
+          "prompt": "Was für ___ Drucker brauchst du? (che tipo; accusativo)",
+          "answers": [
+            "einen"
+          ],
+          "full": "Was für einen Drucker brauchst du?",
+          "id": "was-fuer-ein-produkt-f-einen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ein",
+            "eine",
+            "einem",
+            "einer"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "biologisch",
+            "produkt"
+          ],
+          "explanation": "Dopo «ein» davanti a un nome neutro l'aggettivo prende «-es»: «ein biologisches Produkt».",
+          "prompt": "Das ist ein ___ Produkt. (biologico)",
+          "answers": [
+            "biologisches"
+          ],
+          "full": "Das ist ein biologisches Produkt.",
+          "id": "was-fuer-ein-produkt-f-biologisches",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "biologische",
+            "biologischer",
+            "biologisch",
+            "biologischen"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "was-fuer-ein",
+            "produkt"
+          ],
+          "explanation": "«Was für ein Produkt»: neutro, soggetto della domanda come oggetto di «kaufst»: «ein» (il neutro non cambia). «im Supermarkt» risponde a «dove?», quindi dativo.",
+          "prompt": "Che tipo di prodotto compri al supermercato?",
+          "answers": [
+            "Was für ein Produkt kaufst du im Supermarkt?"
+          ],
+          "full": "Was für ein Produkt kaufst du im Supermarkt?",
+          "id": "was-fuer-ein-produkt-t-supermarkt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "energie",
+            "verschwenden"
+          ],
+          "explanation": "«sollten» esprime un consiglio («dovremmo»). «Energie» senza articolo si nega con «keine»; l'infinito «verschwenden» va in fondo.",
+          "prompt": "Non dovremmo sprecare energia.",
+          "answers": [
+            "Wir sollten keine Energie verschwenden.",
+            "Wir sollten Energie nicht verschwenden."
+          ],
+          "full": "Wir sollten keine Energie verschwenden.",
+          "id": "was-fuer-ein-produkt-t-energie",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "umwelt",
+            "schuetzen",
+            "plastik"
+          ],
+          "explanation": "«die Umwelt» è l'oggetto di «schützen»: accusativo. «mit» vuole il dativo, ma «weniger Plastik» non ha articolo. «Plastik» non ha plurale.",
+          "prompt": "Proteggiamo l'ambiente con meno plastica.",
+          "answers": [
+            "Wir schützen die Umwelt mit weniger Plastik."
+          ],
+          "full": "Wir schützen die Umwelt mit weniger Plastik.",
+          "id": "was-fuer-ein-produkt-t-umwelt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "regional",
+            "verpackung"
+          ],
+          "explanation": "Frase completa: «Ich kaufe regionales Obst ohne Verpackung.» Senza articolo il neutro «regionales» prende «-es»; «ohne» vuole l'accusativo. Si può anche cominciare con «Regionales Obst».",
+          "prompt": "Compro frutta regionale senza imballaggio.",
+          "words": [
+            "kaufe",
+            "Ich",
+            "Obst",
+            "Verpackung",
+            "regionales",
+            "ohne"
+          ],
+          "answer": [
+            "Ich",
+            "kaufe",
+            "regionales",
+            "Obst",
+            "ohne",
+            "Verpackung"
+          ],
+          "orders": [
+            [
+              "Regionales",
+              "Obst",
+              "kaufe",
+              "ich",
+              "ohne",
+              "Verpackung"
+            ]
+          ],
+          "id": "was-fuer-ein-produkt-r-obst",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "abfall",
+            "altpapier"
+          ],
+          "explanation": "«Was für Abfall» = che tipo di rifiuto (senza articolo: «Abfall» non si conta). «Altpapier» = carta da riciclare.",
+          "spoken": "Was für Abfall ist das? – Das ist Altpapier.",
+          "options": [
+            "Che tipo di rifiuto è? – È plastica.",
+            "Che tipo di rifiuto è? – È carta da riciclare.",
+            "Che tipo di prodotto è? – È carta da riciclare.",
+            "Che tipo di rifiuto è? – Non è carta da riciclare."
+          ],
+          "answer": 1,
+          "id": "was-fuer-ein-produkt-h-altpapier",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "umwelt"
+          ],
+          "explanation": "È «die Umwelt»: femminile, anche se in italiano «l'ambiente» è maschile. Non ha plurale.",
+          "noun": "Umwelt",
+          "answer": "feminine",
+          "id": "was-fuer-ein-produkt-g-umwelt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "schuetzen",
+            "verschwenden",
+            "energie"
+          ],
+          "explanation": "«schützen» e «verschwenden» concordano con «wir». «keine Energie»: negazione di un nome senza articolo.",
+          "spoken": "Wir schützen die Umwelt und verschwenden keine Energie.",
+          "answers": [
+            "Wir schützen die Umwelt und verschwenden keine Energie."
+          ],
+          "id": "was-fuer-ein-produkt-d-energie",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "alle-und-einige",
+      "title": "Tutti, molti, alcuni",
+      "canDo": "So parlare di gruppi di persone e di tradizioni.",
+      "topic": "public",
+      "grammar": "Parole come «alle, beide, einige, viele, wenige, mehrere, manche» stanno prima di un nome al plurale. L'aggettivo che segue cambia secondo la parola: dopo «alle» e «beide» prende «-en»: «alle neuen Leute», «beide kleinen Kinder». Dopo «einige, viele, wenige, mehrere» prende «-e», come senza articolo: «einige neue Leute», «viele alte Traditionen». Non si dice «alle neue Leute» e non «einige neuer Leute». «wenige» = pochi (non «wenig», che è singolare: «wenig Zeit»). «mehrere» = parecchi, più di due. «manche Leute» = certe persone, alcune persone. Il verbo resta al plurale: «Alle kommen.»",
+      "grammarTag": "quantifiers-plural",
+      "intro": {
+        "text": "Dopo «alle, beide»: «-en» (alle neuen Leute). Dopo «einige, viele, wenige, mehrere»: «-e» (einige neue Leute).",
+        "examples": [
+          {
+            "text": "Alle neuen Leute sind nett.",
+            "translation": "Tutte le persone nuove sono simpatiche."
+          },
+          {
+            "text": "Einige neue Leute kommen später.",
+            "translation": "Alcune persone nuove arrivano più tardi."
+          },
+          {
+            "text": "Wir haben viele alte Traditionen.",
+            "translation": "Abbiamo molte tradizioni antiche."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "alle",
+          "term": "alle",
+          "meaning": "tutti, tutte (davanti a un plurale: alle neuen Leute)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Alle neuen Leute sind nett.",
+              "translation": "Tutte le persone nuove sono simpatiche."
+            },
+            {
+              "text": "Alle kommen zum Fest.",
+              "translation": "Vengono tutti alla festa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "einige",
+          "term": "einige",
+          "meaning": "alcuni, alcune, qualche (plurale)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Einige neue Leute kommen später.",
+              "translation": "Alcune persone nuove arrivano più tardi."
+            },
+            {
+              "text": "Einige Länder sind sehr groß.",
+              "translation": "Alcuni paesi sono molto grandi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "wenige",
+          "term": "wenige",
+          "meaning": "pochi, poche (plurale); non «wenig», che è singolare",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Wenige Leute wohnen hier.",
+              "translation": "Poche persone abitano qui."
+            },
+            {
+              "text": "Nur wenige Kinder sprechen drei Sprachen.",
+              "translation": "Solo pochi bambini parlano tre lingue."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "mehrere",
+          "term": "mehrere",
+          "meaning": "parecchi, diversi (più di due)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich habe mehrere Freunde in Berlin.",
+              "translation": "Ho diversi amici a Berlino."
+            },
+            {
+              "text": "Mehrere Leute warten vor der Tür.",
+              "translation": "Diverse persone aspettano davanti alla porta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "beide",
+          "term": "beide",
+          "meaning": "entrambi, tutti e due",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Beide Kinder sind klein.",
+              "translation": "Tutti e due i bambini sono piccoli."
+            },
+            {
+              "text": "Beide neuen Nachbarn sind nett.",
+              "translation": "Tutti e due i nuovi vicini sono simpatici."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "manche",
+          "term": "manche",
+          "meaning": "certi, alcuni (non tutti)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Manche Leute trinken keinen Kaffee.",
+              "translation": "Certe persone non bevono caffè."
+            },
+            {
+              "text": "Manche Länder sind sehr klein.",
+              "translation": "Certi paesi sono molto piccoli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kultur",
+          "term": "Kultur",
+          "meaning": "cultura",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Kulturen",
+          "examples": [
+            {
+              "text": "Die Kultur ist alt.",
+              "translation": "La cultura è antica."
+            },
+            {
+              "text": "Italien hat eine alte Kultur.",
+              "translation": "L'Italia ha una cultura antica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tradition",
+          "term": "Tradition",
+          "meaning": "tradizione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Traditionen",
+          "examples": [
+            {
+              "text": "Das ist eine alte Tradition.",
+              "translation": "È una vecchia tradizione."
+            },
+            {
+              "text": "In meiner Familie gibt es viele Traditionen.",
+              "translation": "Nella mia famiglia ci sono molte tradizioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gesellschaft",
+          "term": "Gesellschaft",
+          "meaning": "società",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Gesellschaften",
+          "examples": [
+            {
+              "text": "Wir leben in einer modernen Gesellschaft.",
+              "translation": "Viviamo in una società moderna."
+            },
+            {
+              "text": "Die Gesellschaft braucht viele Ideen.",
+              "translation": "La società ha bisogno di molte idee."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mitglied",
+          "term": "Mitglied",
+          "meaning": "membro, socio",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Mitglieder",
+          "examples": [
+            {
+              "text": "Alle Mitglieder kommen zum Fest.",
+              "translation": "Tutti i membri vengono alla festa."
+            },
+            {
+              "text": "Ich bin Mitglied in einer Gruppe.",
+              "translation": "Sono membro di un gruppo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gemeinsam",
+          "term": "gemeinsam",
+          "meaning": "insieme, in comune",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Wir feiern gemeinsam Weihnachten.",
+              "translation": "Festeggiamo il Natale insieme."
+            },
+            {
+              "text": "Wir haben gemeinsame Freunde.",
+              "translation": "Abbiamo amici in comune."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "international",
+          "term": "international",
+          "meaning": "internazionale",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Fest ist international.",
+              "translation": "La festa è internazionale."
+            },
+            {
+              "text": "Hier gibt es viele internationale Produkte.",
+              "translation": "Qui ci sono molti prodotti internazionali."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "alle"
+          ],
+          "explanation": "Dopo «alle» l'aggettivo prende «-en»: «alle neuen Nachbarn». Il verbo è al plurale: «sind».",
+          "prompt": "Tutti i nuovi vicini sono simpatici.",
+          "options": [
+            "Alle neue Nachbarn sind nett.",
+            "Alle neuer Nachbarn sind nett.",
+            "Alle neuen Nachbarn sind nett.",
+            "Alle neuen Nachbarn ist nett."
+          ],
+          "answer": 2,
+          "id": "alle-und-einige-c-alle",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "einige"
+          ],
+          "explanation": "Dopo «einige» l'aggettivo prende «-e», come senza articolo: «einige neue Nachbarn». Il verbo è al plurale: «sind».",
+          "prompt": "Alcuni nuovi vicini sono simpatici.",
+          "options": [
+            "Einige neue Nachbarn sind nett.",
+            "Einige neuer Nachbarn sind nett.",
+            "Einige neu Nachbarn sind nett.",
+            "Einige neue Nachbarn ist nett."
+          ],
+          "answer": 0,
+          "id": "alle-und-einige-c-einige",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "wenige"
+          ],
+          "explanation": "«wenige» (plurale) = pochi; «wenig» è singolare («wenig Zeit»). «Leute» è plurale: «sprechen».",
+          "prompt": "Solo poche persone parlano tre lingue.",
+          "options": [
+            "Nur wenig Leute sprechen drei Sprachen.",
+            "Nur wenige Leute spricht drei Sprachen.",
+            "Nur wenigen Leute sprechen drei Sprachen.",
+            "Nur wenige Leute sprechen drei Sprachen."
+          ],
+          "answer": 3,
+          "id": "alle-und-einige-c-wenige",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "alle",
+            "mitglied"
+          ],
+          "explanation": "Dopo «alle» l'aggettivo prende «-en»: «alle neuen Mitglieder». «alle» = tutti; con «einige» sarebbe «neue».",
+          "prompt": "___ neuen Mitglieder kommen zum Fest. (tutti)",
+          "answers": [
+            "Alle"
+          ],
+          "full": "Alle neuen Mitglieder kommen zum Fest.",
+          "id": "alle-und-einige-f-alle",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Einige",
+            "Viele",
+            "Wenige",
+            "Mehrere"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "einige"
+          ],
+          "explanation": "Dopo «einige» l'aggettivo prende «-e»: «einige neue Leute». Come senza articolo.",
+          "prompt": "Einige ___ Leute kommen später. (nuovo)",
+          "answers": [
+            "neue"
+          ],
+          "full": "Einige neue Leute kommen später.",
+          "id": "alle-und-einige-f-neue",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "neu",
+            "neuer",
+            "neues"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "beide"
+          ],
+          "explanation": "Dopo «beide» l'aggettivo prende «-en»: «beide kleinen Kinder». «beide» = tutti e due.",
+          "prompt": "Beide ___ Kinder schlafen schon. (piccolo)",
+          "answers": [
+            "kleinen"
+          ],
+          "full": "Beide kleinen Kinder schlafen schon.",
+          "id": "alle-und-einige-f-kleinen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "kleine",
+            "kleiner",
+            "klein"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "manche",
+            "mehrere"
+          ],
+          "explanation": "«manche» o «einige» = alcune; «mehrere» = parecchie, più di due. «Leute» è plurale: «sprechen».",
+          "prompt": "Alcune persone parlano più lingue.",
+          "answers": [
+            "Manche Leute sprechen mehrere Sprachen.",
+            "Einige Leute sprechen mehrere Sprachen."
+          ],
+          "full": "Manche Leute sprechen mehrere Sprachen.",
+          "id": "alle-und-einige-t-manche",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "kultur",
+            "tradition"
+          ],
+          "explanation": "«alle Länder»: plurale (il singolare è «das Land»). «die Kultur» è femminile: «eine Kultur». «Traditionen» senza articolo = delle tradizioni.",
+          "prompt": "Tutti i paesi hanno una cultura e delle tradizioni.",
+          "answers": [
+            "Alle Länder haben eine Kultur und Traditionen."
+          ],
+          "full": "Alle Länder haben eine Kultur und Traditionen.",
+          "id": "alle-und-einige-t-traditionen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gemeinsam",
+            "tradition"
+          ],
+          "explanation": "«viele» + aggettivo: «viele gemeinsame Traditionen» (come senza articolo, «-e»). Oppure «gemeinsam» dopo il nome, senza desinenza: «viele Traditionen gemeinsam».",
+          "prompt": "Abbiamo molte tradizioni in comune.",
+          "answers": [
+            "Wir haben viele gemeinsame Traditionen.",
+            "Wir haben viele Traditionen gemeinsam."
+          ],
+          "full": "Wir haben viele gemeinsame Traditionen.",
+          "id": "alle-und-einige-t-gemeinsam",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gesellschaft",
+            "international"
+          ],
+          "explanation": "Frase completa: «Die Gesellschaft ist heute international.» Si può anche cominciare con «Heute».",
+          "prompt": "La società oggi è internazionale.",
+          "words": [
+            "Gesellschaft",
+            "Die",
+            "heute",
+            "international",
+            "ist"
+          ],
+          "answer": [
+            "Die",
+            "Gesellschaft",
+            "ist",
+            "heute",
+            "international"
+          ],
+          "orders": [
+            [
+              "Heute",
+              "ist",
+              "die",
+              "Gesellschaft",
+              "international"
+            ]
+          ],
+          "id": "alle-und-einige-r-gesellschaft",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "kultur"
+          ],
+          "explanation": "«alt» = vecchio, antico; «eine Kultur» è singolare: «una cultura».",
+          "spoken": "Italien hat eine alte Kultur.",
+          "options": [
+            "L'Italia ha una cultura moderna.",
+            "L'Italia ha una cultura antica.",
+            "L'Italia ha molte culture antiche.",
+            "La Germania ha una cultura antica."
+          ],
+          "answer": 1,
+          "id": "alle-und-einige-h-kultur",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "mitglied",
+            "alle"
+          ],
+          "explanation": "«alle Mitglieder»: plurale di «das Mitglied». La relativa «die hier wohnen» sta tra due virgole; il verbo della principale «kommen» segue la seconda.",
+          "spoken": "Alle Mitglieder, die hier wohnen, kommen zum Fest.",
+          "answers": [
+            "Alle Mitglieder, die hier wohnen, kommen zum Fest."
+          ],
+          "id": "alle-und-einige-d-mitglieder",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "mitglied"
+          ],
+          "explanation": "È «das Mitglied»: neutro, anche se in italiano «il membro» è maschile. Plurale: «die Mitglieder».",
+          "noun": "Mitglied",
+          "answer": "neuter",
+          "id": "alle-und-einige-g-mitglied",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "nicht-nur-sondern-auch",
+      "title": "Non solo, ma anche",
+      "canDo": "So dire «non X, ma Y» e organizzare qualcosa insieme.",
+      "topic": "public",
+      "grammar": "«Sondern» corregge: dopo una frase negativa dice «non questo, ma quest'altro»: «Ich komme nicht am Samstag, sondern am Sonntag.» Prima c'è «nicht» o «kein», e le due parti si escludono. «Aber» invece aggiunge un contrasto, senza escludere nulla: «Ich komme nicht am Samstag, aber ich komme am Sonntag» dice due cose vere insieme. Per correggere si usa «sondern», mai «aber». Dopo «sondern» l'ordine delle parole è normale e la virgola c'è sempre; se segue solo una parte, il verbo non si ripete: «nicht im Garten, sondern im Haus». La coppia «nicht nur ..., sondern auch ...» vuol dire «non solo ..., ma anche ...»: «Nicht nur die Kinder, sondern auch die Eltern helfen.»",
+      "grammarTag": "conjunction-sondern",
+      "intro": {
+        "text": "«nicht/kein ..., sondern ...» corregge (non questo, ma quest'altro). «nicht nur ..., sondern auch ...» = non solo, ma anche.",
+        "examples": [
+          {
+            "text": "Ich komme nicht am Samstag, sondern am Sonntag.",
+            "translation": "Non vengo il sabato, ma la domenica."
+          },
+          {
+            "text": "Das ist kein Kaffee, sondern Tee.",
+            "translation": "Questo non è caffè, ma tè."
+          },
+          {
+            "text": "Nicht nur die Kinder, sondern auch die Eltern helfen.",
+            "translation": "Non solo i bambini, ma anche i genitori aiutano."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "sondern",
+          "term": "sondern",
+          "meaning": "ma (dopo una negazione; corregge)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich komme nicht am Samstag, sondern am Sonntag.",
+              "translation": "Non vengo il sabato, ma la domenica."
+            },
+            {
+              "text": "Das ist kein Kaffee, sondern Tee.",
+              "translation": "Questo non è caffè, ma tè."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "nicht-nur-sondern-auch",
+          "term": "nicht nur ..., sondern auch ...",
+          "meaning": "non solo ..., ma anche ...",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Nicht nur die Kinder, sondern auch die Eltern helfen.",
+              "translation": "Non solo i bambini, ma anche i genitori aiutano."
+            },
+            {
+              "text": "Sie ist nicht nur nett, sondern auch klug.",
+              "translation": "Non è solo simpatica, ma anche intelligente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "unterstuetzen",
+          "term": "unterstützen",
+          "meaning": "unterstützen: sostenere, aiutare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "unterstützt",
+          "preterite": "unterstützte",
+          "examples": [
+            {
+              "text": "Die Nachbarn unterstützen das Fest.",
+              "translation": "I vicini sostengono la festa."
+            },
+            {
+              "text": "Wir unterstützen die Kinder.",
+              "translation": "Sosteniamo i bambini."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "organisieren",
+          "term": "organisieren",
+          "meaning": "organisieren: organizzare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "organisiert",
+          "preterite": "organisierte",
+          "examples": [
+            {
+              "text": "Die Nachbarin organisiert das Fest.",
+              "translation": "La vicina organizza la festa."
+            },
+            {
+              "text": "Wir haben die Party organisiert.",
+              "translation": "Abbiamo organizzato la festa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "spenden",
+          "term": "spenden",
+          "meaning": "spenden: donare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gespendet",
+          "preterite": "spendete",
+          "examples": [
+            {
+              "text": "Ich spende Geld für die Kinder.",
+              "translation": "Dono soldi per i bambini."
+            },
+            {
+              "text": "Wir haben viel gespendet.",
+              "translation": "Abbiamo donato molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "spende",
+          "term": "Spende",
+          "meaning": "donazione, offerta",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Spenden",
+          "examples": [
+            {
+              "text": "Die Spende ist für die Kinder.",
+              "translation": "La donazione è per i bambini."
+            },
+            {
+              "text": "Danke für die Spende!",
+              "translation": "Grazie per la donazione!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "veranstaltung",
+          "term": "Veranstaltung",
+          "meaning": "evento, manifestazione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Veranstaltungen",
+          "examples": [
+            {
+              "text": "Die Veranstaltung ist am Samstag.",
+              "translation": "L'evento è sabato."
+            },
+            {
+              "text": "Es gibt viele Veranstaltungen in der Stadt.",
+              "translation": "Ci sono molti eventi in città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "stattfinden",
+          "term": "stattfinden",
+          "meaning": "stattfinden: aver luogo, svolgersi",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "stattgefunden",
+          "preterite": "fand statt",
+          "present": {
+            "du": "findest statt",
+            "er": "findet statt"
+          },
+          "examples": [
+            {
+              "text": "Das Fest findet am Samstag statt.",
+              "translation": "La festa si svolge sabato."
+            },
+            {
+              "text": "Wo findet die Party statt?",
+              "translation": "Dove si svolge la festa?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "strassenfest",
+          "term": "Straßenfest",
+          "meaning": "festa di strada, festa di quartiere",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Straßenfeste",
+          "examples": [
+            {
+              "text": "Das Straßenfest ist jedes Jahr.",
+              "translation": "La festa di quartiere c'è ogni anno."
+            },
+            {
+              "text": "Wir feiern das Straßenfest mit Musik.",
+              "translation": "Facciamo la festa di quartiere con la musica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "helfer",
+          "term": "Helfer",
+          "meaning": "aiutante, volontario",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Helfer",
+          "examples": [
+            {
+              "text": "Der Helfer trägt die Tische.",
+              "translation": "L'aiutante porta i tavoli."
+            },
+            {
+              "text": "Wir brauchen viele Helfer.",
+              "translation": "Ci servono molti aiutanti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "helferin",
+          "term": "Helferin",
+          "meaning": "aiutante, volontaria (donna)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Helferinnen",
+          "examples": [
+            {
+              "text": "Die Helferin kocht für alle.",
+              "translation": "La volontaria cucina per tutti."
+            },
+            {
+              "text": "Zwei Helferinnen kommen später.",
+              "translation": "Due volontarie arrivano più tardi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "kostenlos",
+          "term": "kostenlos",
+          "meaning": "gratuito, gratis",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Die Veranstaltung ist kostenlos.",
+              "translation": "L'evento è gratuito."
+            },
+            {
+              "text": "Das Essen ist kostenlos.",
+              "translation": "Il cibo è gratis."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "sondern"
+          ],
+          "explanation": "Dopo una frase negativa, per correggere si usa «sondern»: «nicht im Garten, sondern im Haus». «und», «oder» e «denn» non dicono «ma».",
+          "prompt": "Non festeggiamo in giardino, ma in casa.",
+          "options": [
+            "Wir feiern nicht im Garten, und im Haus.",
+            "Wir feiern nicht im Garten, oder im Haus.",
+            "Wir feiern nicht im Garten, sondern im Haus.",
+            "Wir feiern nicht im Garten, denn im Haus."
+          ],
+          "answer": 2,
+          "id": "nicht-nur-sondern-auch-c-garten",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "nicht-nur-sondern-auch",
+            "helfen"
+          ],
+          "explanation": "«nicht nur ..., sondern auch ...» è una coppia fissa. Il verbo concorda con il soggetto plurale («helfen»), e «nur» al posto di «auch» cambierebbe il senso.",
+          "prompt": "Non solo i bambini, ma anche i genitori aiutano.",
+          "options": [
+            "Nicht nur die Kinder, sondern auch die Eltern helfen.",
+            "Nicht nur die Kinder, aber auch die Eltern helfen.",
+            "Nicht nur die Kinder, sondern auch die Eltern hilft.",
+            "Nicht nur die Kinder, sondern nur die Eltern helfen."
+          ],
+          "answer": 0,
+          "id": "nicht-nur-sondern-auch-c-nichtnur",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "stattfinden",
+            "strassenfest"
+          ],
+          "explanation": "«stattfinden» è separabile: «findet» sta al secondo posto, «statt» in fondo. Senza «statt» il verbo non ha senso.",
+          "prompt": "La festa di quartiere si svolge sabato.",
+          "options": [
+            "Das Straßenfest statt am Samstag findet.",
+            "Das Straßenfest stattfindet am Samstag.",
+            "Das Straßenfest findet am Samstag.",
+            "Das Straßenfest findet am Samstag statt."
+          ],
+          "answer": 3,
+          "id": "nicht-nur-sondern-auch-c-stattfinden",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "sondern"
+          ],
+          "explanation": "Dopo la negazione, la correzione («non tè, ma caffè») si fa con «sondern».",
+          "prompt": "Ich habe nicht Tee bestellt, ___ Kaffee. (ma)",
+          "answers": [
+            "sondern"
+          ],
+          "full": "Ich habe nicht Tee bestellt, sondern Kaffee.",
+          "id": "nicht-nur-sondern-auch-f-sondern",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "und",
+            "oder",
+            "denn",
+            "weil"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "spende"
+          ],
+          "explanation": "«die Spende» è la donazione. «eine Spende» perché è singolare e femminile. «Helferin» e «Veranstaltung» non hanno senso qui.",
+          "prompt": "Das Geld ist eine ___ für die Kinder. (donazione)",
+          "answers": [
+            "Spende"
+          ],
+          "full": "Das Geld ist eine Spende für die Kinder.",
+          "id": "nicht-nur-sondern-auch-f-spende",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Helferin",
+            "Veranstaltung"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "organisieren",
+            "strassenfest"
+          ],
+          "explanation": "Passato prossimo: «hat» + participio. «organisieren» è un verbo in «-ieren»: il participio è «organisiert», senza «ge-».",
+          "prompt": "Die Nachbarin hat das Straßenfest ___. (organizzare)",
+          "answers": [
+            "organisiert"
+          ],
+          "full": "Die Nachbarin hat das Straßenfest organisiert.",
+          "id": "nicht-nur-sondern-auch-f-organisiert",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "organisieren",
+            "organisierte",
+            "organisierst",
+            "georganisiert"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "stattfinden",
+            "strassenfest"
+          ],
+          "explanation": "«findet ... statt»: il verbo separabile si divide, «statt» va in fondo. Con «jedes Jahr» all'inizio il verbo resta al secondo posto.",
+          "prompt": "La festa di quartiere si svolge ogni anno.",
+          "answers": [
+            "Das Straßenfest findet jedes Jahr statt.",
+            "Jedes Jahr findet das Straßenfest statt."
+          ],
+          "full": "Das Straßenfest findet jedes Jahr statt.",
+          "id": "nicht-nur-sondern-auch-t-statt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "nicht-nur-sondern-auch",
+            "spenden"
+          ],
+          "explanation": "«nicht nur ..., sondern auch ...»: i due elementi si confrontano, il verbo («spenden») sta al secondo posto, dopo il soggetto che segue «nicht nur».",
+          "prompt": "Non solo i vicini donano soldi, ma anche i bambini.",
+          "answers": [
+            "Nicht nur die Nachbarn spenden Geld, sondern auch die Kinder."
+          ],
+          "full": "Nicht nur die Nachbarn spenden Geld, sondern auch die Kinder.",
+          "id": "nicht-nur-sondern-auch-t-nachbarn",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "sondern",
+            "organisieren",
+            "helfen"
+          ],
+          "explanation": "«sondern» corregge. Dopo la virgola il soggetto si può ripetere («sondern ich helfe») o omettere («sondern helfe»); il verbo concorda con «ich».",
+          "prompt": "Non organizzo la festa, ma aiuto.",
+          "answers": [
+            "Ich organisiere das Fest nicht, sondern ich helfe.",
+            "Ich organisiere das Fest nicht, sondern helfe.",
+            "Ich organisiere nicht das Fest, sondern helfe."
+          ],
+          "full": "Ich organisiere das Fest nicht, sondern ich helfe.",
+          "id": "nicht-nur-sondern-auch-t-helfe",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "veranstaltung",
+            "kostenlos"
+          ],
+          "explanation": "Frase completa: «Die Veranstaltung ist nicht teuer, sondern kostenlos.» «sondern» corregge «nicht teuer».",
+          "prompt": "L'evento non è caro, ma gratuito.",
+          "words": [
+            "kostenlos",
+            "ist",
+            "nicht",
+            "Veranstaltung",
+            "sondern",
+            "teuer",
+            "Die"
+          ],
+          "answer": [
+            "Die",
+            "Veranstaltung",
+            "ist",
+            "nicht",
+            "teuer",
+            "sondern",
+            "kostenlos"
+          ],
+          "id": "nicht-nur-sondern-auch-r-veranstaltung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "helferin",
+            "unterstuetzen",
+            "strassenfest"
+          ],
+          "explanation": "«Helferinnen» è il femminile plurale: «le volontarie». «unterstützen» = sostenere, e «Straßenfest» è la festa di quartiere.",
+          "spoken": "Die Helferinnen unterstützen das Straßenfest.",
+          "options": [
+            "I volontari sostengono la festa di quartiere.",
+            "Le volontarie sostengono la festa di quartiere.",
+            "Le volontarie organizzano la festa di quartiere.",
+            "Le volontarie sostengono la festa di Natale."
+          ],
+          "answer": 1,
+          "id": "nicht-nur-sondern-auch-h-helferinnen",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "veranstaltung"
+          ],
+          "explanation": "I nomi in «-ung» sono femminili: «die Veranstaltung», anche se in italiano «l'evento» è maschile. Plurale: «die Veranstaltungen».",
+          "noun": "Veranstaltung",
+          "answer": "feminine",
+          "id": "nicht-nur-sondern-auch-g-veranstaltung",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "helfer",
+            "nicht-nur-sondern-auch",
+            "spenden"
+          ],
+          "explanation": "La virgola sta prima di «sondern». «spenden» è al plurale perché i soggetti sono più di uno.",
+          "spoken": "Nicht nur die Helfer, sondern auch die Nachbarn spenden Geld.",
+          "answers": [
+            "Nicht nur die Helfer, sondern auch die Nachbarn spenden Geld."
+          ],
+          "id": "nicht-nur-sondern-auch-d-helfer",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "doch-ich-komme",
+      "title": "E invece sì!",
+      "canDo": "So rispondere «sì» a una domanda negativa e parlare di feste.",
+      "topic": "personal",
+      "grammar": "Se qualcuno fa una domanda negativa («Kommst du nicht?», «Non vieni?») e la risposta è «sì», si dice «Doch!»: «Kommst du nicht zur Party? – Doch, ich komme.» «Ja» confermerebbe la domanda così com'è e qui resta ambiguo. «Nein» vuol dire «no, non vengo»: «Nein, ich komme nicht.» Dopo una domanda positiva si risponde come sempre con «ja» o «nein». Alcune parole piccole danno il tono: «wirklich» = davvero, «eigentlich» = in realtà, veramente, «sogar» = perfino. Per le feste: «Schade!» (peccato), «Prost!» (salute), «Frohes neues Jahr!» (buon anno).",
+      "grammarTag": "answer-doch",
+      "intro": {
+        "text": "«Doch!» = e invece sì, risposta a una domanda negativa. «Ja» e «nein» per le domande positive.",
+        "examples": [
+          {
+            "text": "Kommst du nicht zur Party? – Doch, ich komme.",
+            "translation": "Non vieni alla festa? – E invece sì, vengo."
+          },
+          {
+            "text": "Kommst du zur Party? – Nein, ich komme nicht.",
+            "translation": "Vieni alla festa? – No, non vengo."
+          },
+          {
+            "text": "Sogar die Kinder sehen das Feuerwerk.",
+            "translation": "Perfino i bambini vedono i fuochi d'artificio."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "doch",
+          "term": "doch",
+          "meaning": "e invece sì (risposta a una domanda negativa)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Hast du keine Zeit? – Doch, ich habe Zeit.",
+              "translation": "Non hai tempo? – E invece sì, ho tempo."
+            },
+            {
+              "text": "Kommst du nicht mit? – Doch!",
+              "translation": "Non vieni con noi? – E invece sì!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "wirklich",
+          "term": "wirklich",
+          "meaning": "davvero, veramente (conferma)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Essen ist wirklich gut.",
+              "translation": "Il cibo è davvero buono."
+            },
+            {
+              "text": "Kommst du wirklich mit?",
+              "translation": "Vieni davvero con noi?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "eigentlich",
+          "term": "eigentlich",
+          "meaning": "veramente, in realtà",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Eigentlich habe ich keinen Hunger.",
+              "translation": "In realtà non ho fame."
+            },
+            {
+              "text": "Eigentlich ist das Fest morgen.",
+              "translation": "Veramente la festa è domani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "sogar",
+          "term": "sogar",
+          "meaning": "perfino, addirittura",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Sogar die Kinder sehen das Feuerwerk.",
+              "translation": "Perfino i bambini vedono i fuochi d'artificio."
+            },
+            {
+              "text": "Es ist sogar kalt.",
+              "translation": "Fa addirittura freddo."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "schade",
+          "term": "Schade!",
+          "meaning": "Peccato!",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Schade, du kommst nicht mit.",
+              "translation": "Peccato, non vieni con noi."
+            },
+            {
+              "text": "Schade! Das Fest ist schon vorbei.",
+              "translation": "Peccato! La festa è già finita."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "prost",
+          "term": "Prost!",
+          "meaning": "Salute! (brindisi)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Prost! Auf das neue Jahr!",
+              "translation": "Salute! Al nuovo anno!"
+            },
+            {
+              "text": "Alle sagen: Prost!",
+              "translation": "Tutti dicono: Salute!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "frohes-neues-jahr",
+          "term": "Frohes neues Jahr!",
+          "meaning": "Buon anno!",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Frohes neues Jahr, liebe Nachbarn!",
+              "translation": "Buon anno, cari vicini!"
+            },
+            {
+              "text": "Wir sagen: Frohes neues Jahr!",
+              "translation": "Diciamo: Buon anno!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "feuerwerk",
+          "term": "Feuerwerk",
+          "meaning": "fuochi d'artificio",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Feuerwerke",
+          "examples": [
+            {
+              "text": "Das Feuerwerk ist schön.",
+              "translation": "I fuochi d'artificio sono belli."
+            },
+            {
+              "text": "An Silvester gibt es ein Feuerwerk.",
+              "translation": "A Capodanno ci sono i fuochi d'artificio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schmuecken",
+          "term": "schmücken",
+          "meaning": "schmücken: decorare, addobbare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschmückt",
+          "preterite": "schmückte",
+          "examples": [
+            {
+              "text": "Wir schmücken den Weihnachtsbaum.",
+              "translation": "Addobbiamo l'albero di Natale."
+            },
+            {
+              "text": "Sie hat die Wohnung geschmückt.",
+              "translation": "Ha addobbato l'appartamento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kostuem",
+          "term": "Kostüm",
+          "meaning": "costume (di carnevale)",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Kostüme",
+          "examples": [
+            {
+              "text": "Das Kostüm ist rot.",
+              "translation": "Il costume è rosso."
+            },
+            {
+              "text": "Auf der Party tragen alle ein Kostüm.",
+              "translation": "Alla festa tutti portano un costume."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "weihnachtsmarkt",
+          "term": "Weihnachtsmarkt",
+          "meaning": "mercatino di Natale",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Weihnachtsmärkte",
+          "examples": [
+            {
+              "text": "Der Weihnachtsmarkt ist in der Stadt.",
+              "translation": "Il mercatino di Natale è in città."
+            },
+            {
+              "text": "Wir gehen zum Weihnachtsmarkt.",
+              "translation": "Andiamo al mercatino di Natale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "weihnachtsbaum",
+          "term": "Weihnachtsbaum",
+          "meaning": "albero di Natale",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Weihnachtsbäume",
+          "examples": [
+            {
+              "text": "Der Weihnachtsbaum steht im Wohnzimmer.",
+              "translation": "L'albero di Natale è in salotto."
+            },
+            {
+              "text": "Wir haben einen großen Weihnachtsbaum.",
+              "translation": "Abbiamo un grande albero di Natale."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "doch"
+          ],
+          "explanation": "Alla domanda negativa si risponde «Doch» se la risposta è «sì, invece sì». «Nein» confermerebbe che non viene; «Doch, ich komme nicht» è contraddittorio.",
+          "prompt": "Non vieni alla festa? – E invece sì, vengo.",
+          "options": [
+            "Kommst du nicht zur Party? – Nein, ich komme.",
+            "Kommst du nicht zur Party? – Ja, ich komme nicht.",
+            "Kommst du nicht zur Party? – Doch, ich komme.",
+            "Kommst du nicht zur Party? – Doch, ich komme nicht."
+          ],
+          "answer": 2,
+          "id": "doch-ich-komme-c-doch",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "weihnachtsmarkt"
+          ],
+          "explanation": "«zu» vuole il dativo: «zu dem» = «zum». «der Weihnachtsmarkt» è maschile, quindi «zum» (non «zur»). «im» direbbe «dentro il mercatino».",
+          "prompt": "Andiamo al mercatino di Natale.",
+          "options": [
+            "Wir gehen zum Weihnachtsmarkt.",
+            "Wir gehen zu Weihnachtsmarkt.",
+            "Wir gehen im Weihnachtsmarkt.",
+            "Wir gehen zur Weihnachtsmarkt."
+          ],
+          "answer": 0,
+          "id": "doch-ich-komme-c-markt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "eigentlich"
+          ],
+          "explanation": "«Eigentlich» sta al primo posto, quindi il verbo («habe») viene subito dopo. «Hunger» si nega con «kein-»: «keinen Hunger». Il verbo è «haben», non «sein».",
+          "prompt": "In realtà non ho fame.",
+          "options": [
+            "Eigentlich ich habe keinen Hunger.",
+            "Eigentlich habe ich nicht Hunger.",
+            "Eigentlich bin ich keinen Hunger.",
+            "Eigentlich habe ich keinen Hunger."
+          ],
+          "answer": 3,
+          "id": "doch-ich-komme-c-eigentlich",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "doch"
+          ],
+          "explanation": "Dopo una domanda negativa, «e invece sì» si dice «Doch». «Nein» direbbe che non ha tempo.",
+          "prompt": "Hast du keine Zeit? – ___, ich habe Zeit. (e invece sì)",
+          "answers": [
+            "Doch"
+          ],
+          "full": "Hast du keine Zeit? – Doch, ich habe Zeit.",
+          "id": "doch-ich-komme-f-doch",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Nein",
+            "Schade",
+            "Prost"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wirklich"
+          ],
+          "explanation": "«wirklich» = davvero, e rafforza l'aggettivo. «schade», «prost» e «gern» non hanno senso accanto a «gut».",
+          "prompt": "Das Essen ist ___ gut! (davvero)",
+          "answers": [
+            "wirklich"
+          ],
+          "full": "Das Essen ist wirklich gut!",
+          "id": "doch-ich-komme-f-wirklich",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "schade",
+            "prost",
+            "gern"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schmuecken",
+            "weihnachtsbaum"
+          ],
+          "explanation": "Passato prossimo: «haben» + participio. Il participio di «schmücken» è «geschmückt». «den Weihnachtsbaum» è accusativo.",
+          "prompt": "Wir haben den Weihnachtsbaum ___. (schmücken)",
+          "answers": [
+            "geschmückt"
+          ],
+          "full": "Wir haben den Weihnachtsbaum geschmückt.",
+          "id": "doch-ich-komme-f-geschmueckt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "schmückt",
+            "schmückte",
+            "schmücken",
+            "schmückst"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "eigentlich"
+          ],
+          "explanation": "«Eigentlich» può stare all'inizio (il verbo segue) o dopo il verbo. «Zeit» si nega con «keine».",
+          "prompt": "In realtà non ho tempo.",
+          "answers": [
+            "Eigentlich habe ich keine Zeit.",
+            "Ich habe eigentlich keine Zeit."
+          ],
+          "full": "Eigentlich habe ich keine Zeit.",
+          "id": "doch-ich-komme-t-eigentlich",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "sogar",
+            "feuerwerk"
+          ],
+          "explanation": "«sogar» sta davanti alla parola che sottolinea: «sogar die Kinder». «das Feuerwerk» è singolare e neutro, quindi «das». Il verbo «sehen» concorda con «Kinder».",
+          "prompt": "Perfino i bambini guardano i fuochi d'artificio.",
+          "answers": [
+            "Sogar die Kinder sehen das Feuerwerk."
+          ],
+          "full": "Sogar die Kinder sehen das Feuerwerk.",
+          "id": "doch-ich-komme-t-sogar",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "doch"
+          ],
+          "explanation": "Chi risponde «e invece sì» a una domanda negativa dice «Doch». «Weihnachten» si usa senza articolo.",
+          "prompt": "E invece sì, festeggio il Natale!",
+          "answers": [
+            "Doch, ich feiere Weihnachten."
+          ],
+          "full": "Doch, ich feiere Weihnachten.",
+          "id": "doch-ich-komme-t-doch",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "kostuem"
+          ],
+          "explanation": "Frase completa: «Auf der Party tragen alle ein Kostüm.» «auf» risponde a «dove?», quindi dativo («auf der Party»). Si può anche cominciare con «Alle».",
+          "prompt": "Alla festa tutti portano un costume.",
+          "words": [
+            "alle",
+            "ein",
+            "Auf",
+            "Kostüm",
+            "tragen",
+            "Party",
+            "der"
+          ],
+          "answer": [
+            "Auf",
+            "der",
+            "Party",
+            "tragen",
+            "alle",
+            "ein",
+            "Kostüm"
+          ],
+          "orders": [
+            [
+              "Alle",
+              "tragen",
+              "auf",
+              "der",
+              "Party",
+              "ein",
+              "Kostüm"
+            ]
+          ],
+          "id": "doch-ich-komme-r-kostuem",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "prost",
+            "frohes-neues-jahr"
+          ],
+          "explanation": "«Prost» = salute (brindisi). «Frohes neues Jahr» = buon anno; «Frohe Weihnachten» sarebbe buon Natale.",
+          "spoken": "Prost! Frohes neues Jahr!",
+          "options": [
+            "Salute! Buon Natale!",
+            "Salute! Buon anno!",
+            "Peccato! Buon anno!",
+            "Salute! Buon compleanno!"
+          ],
+          "answer": 1,
+          "id": "doch-ich-komme-h-prost",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "schade",
+            "weihnachtsbaum"
+          ],
+          "explanation": "«Schade» = peccato. «keinen» perché «der Weihnachtsbaum» è maschile e oggetto di «haben».",
+          "spoken": "Schade, wir haben keinen Weihnachtsbaum.",
+          "answers": [
+            "Schade, wir haben keinen Weihnachtsbaum."
+          ],
+          "id": "doch-ich-komme-d-schade",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "frohes-neues-jahr"
+          ],
+          "explanation": "«Fr» si legge con la «r» in gola, non arrotolata. «oh» è una «o» lunga; «Jahr» comincia con «j» come la «i» di «ieri».",
+          "phrase": "Frohes neues Jahr!",
+          "meaning": "Buon anno!",
+          "id": "doch-ich-komme-p-frohes",
+          "skill": "speaking",
+          "activity": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "was-ich-mir-wuensche",
+      "title": "Che cosa desidero",
+      "canDo": "So parlare di desideri, decisioni e obiettivi.",
+      "topic": "personal",
+      "grammar": "In una frase con «weil» il verbo coniugato va in fondo, e con «zu + infinito» il gruppo dei verbi resta unito: «Ich reise, weil ich mich entschieden habe, mehr zu sehen.» Non si dice «weil ich habe entschieden zu reisen»: dopo «weil» il verbo coniugato («habe») è l'ultimo. Una frase relativa si apre con il pronome e chiude con il verbo: «Das Ziel, das ich erreichen will, ist wichtig.» Per correggere si usa «sondern»: «Das ist kein Problem, sondern eine Chance.» Dei desideri si parla con «Wunsch» («Mein Wunsch ist es, mehr zu reisen») e con «möchte».",
+      "grammarTag": "subordinate-verb-cluster",
+      "intro": {
+        "text": "Dopo «weil» e nella frase relativa il verbo coniugato va in fondo; «zu + infinito» sta dopo la virgola e prima del verbo coniugato.",
+        "examples": [
+          {
+            "text": "Ich reise, weil ich mich entschieden habe, mehr zu sehen.",
+            "translation": "Viaggio perché ho deciso di vedere di più."
+          },
+          {
+            "text": "Das Ziel, das ich erreichen will, ist wichtig.",
+            "translation": "L'obiettivo che voglio raggiungere è importante."
+          },
+          {
+            "text": "Das ist kein Problem, sondern eine Chance.",
+            "translation": "Non è un problema, ma un'occasione."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wunsch",
+          "term": "Wunsch",
+          "meaning": "desiderio",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Wünsche",
+          "examples": [
+            {
+              "text": "Mein Wunsch ist eine Reise.",
+              "translation": "Il mio desiderio è un viaggio."
+            },
+            {
+              "text": "Alle haben einen Wunsch.",
+              "translation": "Tutti hanno un desiderio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ziel",
+          "term": "Ziel",
+          "meaning": "obiettivo, meta",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Ziele",
+          "examples": [
+            {
+              "text": "Mein Ziel ist Berlin.",
+              "translation": "La mia meta è Berlino."
+            },
+            {
+              "text": "Das Ziel ist wichtig.",
+              "translation": "L'obiettivo è importante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erreichen",
+          "term": "erreichen",
+          "meaning": "erreichen: raggiungere",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erreicht",
+          "preterite": "erreichte",
+          "examples": [
+            {
+              "text": "Ich habe mein Ziel erreicht.",
+              "translation": "Ho raggiunto il mio obiettivo."
+            },
+            {
+              "text": "Wir erreichen die Stadt um acht.",
+              "translation": "Raggiungiamo la città alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entscheiden",
+          "term": "entscheiden",
+          "meaning": "entscheiden: decidere (sich entscheiden: decidersi)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "entschieden",
+          "preterite": "entschied",
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Ich habe mich entschieden.",
+              "translation": "Ho deciso."
+            },
+            {
+              "text": "Sie entscheidet sich schnell.",
+              "translation": "Si decide in fretta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "entscheidung",
+          "term": "Entscheidung",
+          "meaning": "decisione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Entscheidungen",
+          "examples": [
+            {
+              "text": "Das ist eine gute Entscheidung.",
+              "translation": "È una buona decisione."
+            },
+            {
+              "text": "Die Entscheidung ist nicht leicht.",
+              "translation": "La decisione non è facile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mut",
+          "term": "Mut",
+          "meaning": "coraggio (senza plurale)",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe keinen Mut.",
+              "translation": "Non ho coraggio."
+            },
+            {
+              "text": "Er hat viel Mut.",
+              "translation": "Ha molto coraggio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "moeglichkeit",
+          "term": "Möglichkeit",
+          "meaning": "possibilità",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Möglichkeiten",
+          "examples": [
+            {
+              "text": "Das ist eine Möglichkeit.",
+              "translation": "È una possibilità."
+            },
+            {
+              "text": "Wir haben zwei Möglichkeiten.",
+              "translation": "Abbiamo due possibilità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "chance",
+          "term": "Chance",
+          "meaning": "occasione, opportunità",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Chancen",
+          "examples": [
+            {
+              "text": "Das ist deine Chance.",
+              "translation": "Questa è la tua occasione."
+            },
+            {
+              "text": "Er hat eine neue Chance.",
+              "translation": "Ha una nuova occasione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "veraendern",
+          "term": "verändern",
+          "meaning": "verändern: cambiare, modificare (sich verändern: cambiare)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verändert",
+          "preterite": "veränderte",
+          "examples": [
+            {
+              "text": "Die Stadt hat sich verändert.",
+              "translation": "La città è cambiata."
+            },
+            {
+              "text": "Wir verändern nichts.",
+              "translation": "Non cambiamo niente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "weitermachen",
+          "term": "weitermachen",
+          "meaning": "weitermachen: andare avanti, continuare",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "weitergemacht",
+          "preterite": "machte weiter",
+          "present": {
+            "du": "machst weiter",
+            "er": "macht weiter"
+          },
+          "examples": [
+            {
+              "text": "Ich mache weiter.",
+              "translation": "Vado avanti."
+            },
+            {
+              "text": "Mach weiter!",
+              "translation": "Vai avanti!"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "viel-erfolg",
+          "term": "Viel Erfolg!",
+          "meaning": "In bocca al lupo! (tanto successo)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Viel Erfolg bei der Arbeit!",
+              "translation": "Buon lavoro, in bocca al lupo!"
+            },
+            {
+              "text": "Ich wünsche dir viel Erfolg.",
+              "translation": "Ti auguro tanto successo."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "alles-gute",
+          "term": "Alles Gute!",
+          "meaning": "Tutto il meglio! Auguri!",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Alles Gute zum Geburtstag!",
+              "translation": "Auguri di buon compleanno!"
+            },
+            {
+              "text": "Alles Gute für das neue Jahr!",
+              "translation": "Tutto il meglio per il nuovo anno!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "entscheiden"
+          ],
+          "explanation": "Dopo «weil» il verbo coniugato («habe») va in fondo alla sua frase; il participio «entschieden» lo precede. «zu sehen» è un'altra frase, dopo la virgola.",
+          "prompt": "Viaggio perché ho deciso di vedere di più.",
+          "options": [
+            "Ich reise, weil ich habe mich entschieden, mehr zu sehen.",
+            "Ich reise, weil ich mich entschieden, mehr zu sehen habe.",
+            "Ich reise, weil ich mich entschieden habe, mehr zu sehen.",
+            "Ich reise, weil ich mich habe entschieden, mehr zu sehen."
+          ],
+          "answer": 2,
+          "id": "was-ich-mir-wuensche-c-entschieden",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "moeglichkeit"
+          ],
+          "explanation": "Dopo «Möglichkeit» si usa «zu + infinito»: «mehr zu lernen». «zu» sta davanti al verbo, che resta all'infinito.",
+          "prompt": "Ho la possibilità di imparare di più.",
+          "options": [
+            "Ich habe die Möglichkeit, mehr zu lernen.",
+            "Ich habe die Möglichkeit, mehr lernen.",
+            "Ich habe die Möglichkeit, lernen mehr zu.",
+            "Ich habe die Möglichkeit, mehr zu lernt."
+          ],
+          "answer": 0,
+          "id": "was-ich-mir-wuensche-c-moeglichkeit",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "wunsch"
+          ],
+          "explanation": "Dopo la negazione, per correggere si usa «sondern»: «nicht groß, sondern klein».",
+          "prompt": "Il mio desiderio non è grande, ma piccolo.",
+          "options": [
+            "Mein Wunsch ist nicht groß, und klein.",
+            "Mein Wunsch ist nicht groß, oder klein.",
+            "Mein Wunsch ist nicht groß, denn klein.",
+            "Mein Wunsch ist nicht groß, sondern klein."
+          ],
+          "answer": 3,
+          "id": "was-ich-mir-wuensche-c-sondern",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "erreichen",
+            "ziel"
+          ],
+          "explanation": "Passato prossimo: «habe» + participio. «erreichen» è un verbo regolare con prefisso «er-»: «erreicht», senza «ge-».",
+          "prompt": "Ich habe mein Ziel ___. (raggiungere)",
+          "answers": [
+            "erreicht"
+          ],
+          "full": "Ich habe mein Ziel erreicht.",
+          "id": "was-ich-mir-wuensche-f-erreicht",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "erreichen",
+            "erreichte",
+            "geerreicht",
+            "erreichst"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "veraendern"
+          ],
+          "explanation": "Passato prossimo riflessivo: «hat sich» + participio. «verändern» ha il prefisso «ver-», quindi il participio è «verändert», senza «ge-».",
+          "prompt": "Die Stadt hat sich ___. (cambiare)",
+          "answers": [
+            "verändert"
+          ],
+          "full": "Die Stadt hat sich verändert.",
+          "id": "was-ich-mir-wuensche-f-veraendert",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "verändern",
+            "verändere",
+            "veränderte",
+            "veränderst"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "wunsch"
+          ],
+          "explanation": "Dopo «Wunsch ist es» si usa «zu + infinito»: «mehr zu reisen». «es» anticipa il resto della frase.",
+          "prompt": "Il mio desiderio è viaggiare di più.",
+          "answers": [
+            "Mein Wunsch ist es, mehr zu reisen.",
+            "Mein Wunsch ist, mehr zu reisen."
+          ],
+          "full": "Mein Wunsch ist es, mehr zu reisen.",
+          "id": "was-ich-mir-wuensche-t-wunsch",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "chance"
+          ],
+          "explanation": "«kein Problem» è la negazione di «ein Problem». Poi «sondern» corregge: «eine Chance» (femminile).",
+          "prompt": "Non è un problema, ma un'occasione.",
+          "answers": [
+            "Das ist kein Problem, sondern eine Chance."
+          ],
+          "full": "Das ist kein Problem, sondern eine Chance.",
+          "id": "was-ich-mir-wuensche-t-chance",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ziel",
+            "erreichen"
+          ],
+          "explanation": "La relativa si apre con «das» (neutro, oggetto di «erreichen») e finisce con il verbo: «erreichen will». Il verbo principale «ist» segue la virgola.",
+          "prompt": "L'obiettivo che voglio raggiungere è importante.",
+          "answers": [
+            "Das Ziel, das ich erreichen will, ist wichtig."
+          ],
+          "full": "Das Ziel, das ich erreichen will, ist wichtig.",
+          "id": "was-ich-mir-wuensche-t-ziel",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "weitermachen",
+            "ziel"
+          ],
+          "explanation": "Frase completa: «Ich mache weiter, weil ich mein Ziel erreichen will.» Dopo «weil» il verbo coniugato «will» è l'ultimo. Si può anche cominciare con «Weil».",
+          "prompt": "Vado avanti perché voglio raggiungere il mio obiettivo.",
+          "words": [
+            "weil",
+            "Ich",
+            "weiter",
+            "erreichen",
+            "mache",
+            "Ziel",
+            "mein",
+            "will",
+            "ich"
+          ],
+          "answer": [
+            "Ich",
+            "mache",
+            "weiter",
+            "weil",
+            "ich",
+            "mein",
+            "Ziel",
+            "erreichen",
+            "will"
+          ],
+          "orders": [
+            [
+              "Weil",
+              "ich",
+              "mein",
+              "Ziel",
+              "erreichen",
+              "will",
+              "mache",
+              "ich",
+              "weiter"
+            ]
+          ],
+          "id": "was-ich-mir-wuensche-r-weitermachen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "alles-gute",
+            "viel-erfolg"
+          ],
+          "explanation": "«Alles Gute» = tutto il meglio, auguri; «viel Erfolg» = tanto successo, in bocca al lupo.",
+          "spoken": "Alles Gute und viel Erfolg!",
+          "options": [
+            "Buon viaggio e in bocca al lupo!",
+            "Tutto il meglio e in bocca al lupo!",
+            "Tutto il meglio e buon appetito!",
+            "Tutto il meglio e buona notte!"
+          ],
+          "answer": 1,
+          "id": "was-ich-mir-wuensche-h-erfolg",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "entscheidung",
+            "weitermachen"
+          ],
+          "explanation": "«weitermachen» è separabile: «ich mache ... weiter». Dopo «und» la frase resta principale, con il verbo al secondo posto e «weiter» in fondo.",
+          "spoken": "Meine Entscheidung ist gut, und ich mache weiter.",
+          "answers": [
+            "Meine Entscheidung ist gut, und ich mache weiter."
+          ],
+          "id": "was-ich-mir-wuensche-d-entscheidung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "viel-erfolg"
+          ],
+          "explanation": "«V» si legge come la «f» italiana, e «ie» è una «i» lunga: «Viel» suona «fiil». In «Erfolg» l'accento è su «fol» e la «g» finale suona come «k».",
+          "phrase": "Viel Erfolg!",
+          "meaning": "In bocca al lupo!",
+          "id": "was-ich-mir-wuensche-p-viel-erfolg",
+          "skill": "speaking",
+          "activity": "speaking"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "entscheidung",
+            "ziel",
+            "mut",
+            "wunsch",
+            "chance"
+          ],
+          "explanation": "Nel testo ci sono una frase relativa («die hier wohnen»), «nicht nur ..., sondern auch ...», «weil» e un desiderio («Mein Wunsch ist eine Reise»).",
+          "passage": "Vor einem Jahr habe ich mich entschieden, Deutsch zu lernen. Das war nicht leicht, aber es war eine gute Entscheidung. Mein Ziel ist es, mit den Menschen zu sprechen, die hier wohnen. Ich möchte nicht nur verstehen, sondern auch antworten. Manchmal fehlt mir der Mut, weil ich Fehler mache. Meine Nachbarin, die sehr hilfsbereit ist, sagt dann: «Mach weiter!» Ich lerne jeden Tag eine Stunde, und das Ziel, das ich erreichen will, ist groß. Mein Wunsch ist eine Reise nach Berlin. In Berlin habe ich die Chance, alles zu üben, was ich gelernt habe.",
+          "questions": [
+            {
+              "prompt": "Che cosa ha deciso chi scrive un anno fa?",
+              "options": [
+                "Di imparare il tedesco.",
+                "Di cercare un nuovo lavoro.",
+                "Di cambiare casa."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Perché a volte chi scrive non ha coraggio?",
+              "options": [
+                "Perché non ha tempo per studiare.",
+                "Perché fa degli errori.",
+                "Perché i vicini sono scortesi."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Che cosa dice la vicina?",
+              "options": [
+                "Di parlare più piano.",
+                "Di scrivere più spesso.",
+                "Di andare avanti."
+              ],
+              "answer": 2
+            }
+          ],
+          "id": "was-ich-mir-wuensche-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
