@@ -4,6 +4,12 @@
   "level": "B1",
   "id": "ein-neuer-anfang",
   "title": "Un nuovo inizio",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns, verbs and adjectives compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 5,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "so-fing-alles-an",
@@ -527,7 +533,11 @@
             "Ich verbrachte die ersten Monate allein in einer fremden Stadt.",
             "Die ersten Monate verbrachte ich allein in einer fremden Stadt.",
             "Ich habe die ersten Monate allein in einer fremden Stadt verbracht.",
-            "Die ersten Monate habe ich allein in einer fremden Stadt verbracht."
+            "Die ersten Monate habe ich allein in einer fremden Stadt verbracht.",
+            "Ich verbrachte die ersten Monate alleine in einer fremden Stadt.",
+            "Die ersten Monate verbrachte ich alleine in einer fremden Stadt.",
+            "Ich habe die ersten Monate alleine in einer fremden Stadt verbracht.",
+            "Die ersten Monate habe ich alleine in einer fremden Stadt verbracht."
           ],
           "full": "Ich verbrachte die ersten Monate allein in einer fremden Stadt.",
           "id": "so-fing-alles-an-t-fremd",
@@ -1732,13 +1742,17 @@
             "zufall",
             "zufaellig"
           ],
-          "explanation": "«per caso» si dice «zufällig» oppure «durch Zufall». «nehmen» vuole «haben»: «hatte genommen». Con «zufällig» al primo posto il verbo resta secondo: «hatte ich».",
+          "explanation": "«per caso» si dice «zufällig» oppure «durch Zufall». «nehmen» vuole «haben»: «hatte genommen». «lo stesso» = «den gleichen»; anche «denselben». Con «zufällig» al primo posto il verbo resta secondo: «hatte ich».",
           "prompt": "Per caso avevo preso lo stesso treno.",
           "answers": [
             "Zufällig hatte ich den gleichen Zug genommen.",
             "Ich hatte zufällig den gleichen Zug genommen.",
             "Durch Zufall hatte ich den gleichen Zug genommen.",
-            "Ich hatte durch Zufall den gleichen Zug genommen."
+            "Ich hatte durch Zufall den gleichen Zug genommen.",
+            "Zufällig hatte ich denselben Zug genommen.",
+            "Ich hatte zufällig denselben Zug genommen.",
+            "Durch Zufall hatte ich denselben Zug genommen.",
+            "Ich hatte durch Zufall denselben Zug genommen."
           ],
           "full": "Zufällig hatte ich den gleichen Zug genommen.",
           "id": "ich-hatte-es-vergessen-t-zufall",
@@ -1854,7 +1868,7 @@
           "items": [
             "situation"
           ],
-          "explanation": "È «die Situation»: i nomi in «-ion» sono sempre femminili, come «die Information» e «die Station». Plurale in «-en»: «die Situationen».",
+          "explanation": "È «die Situation»: i nomi in «-tion» sono sempre femminili, come «die Information» e «die Station». Plurale in «-en»: «die Situationen».",
           "noun": "Situation",
           "answer": "feminine",
           "id": "ich-hatte-es-vergessen-g-situation",
@@ -2378,7 +2392,9 @@
             "Anschließend meldete ich mich bei einer Krankenkasse an.",
             "Ich meldete mich anschließend bei einer Krankenkasse an.",
             "Anschließend habe ich mich bei einer Krankenkasse angemeldet.",
-            "Ich habe mich anschließend bei einer Krankenkasse angemeldet."
+            "Ich habe mich anschließend bei einer Krankenkasse angemeldet.",
+            "Danach meldete ich mich bei einer Krankenkasse an.",
+            "Danach habe ich mich bei einer Krankenkasse angemeldet."
           ],
           "full": "Anschließend meldete ich mich bei einer Krankenkasse an.",
           "id": "nachdem-ich-angekommen-war-t-krankenkasse",
@@ -2426,7 +2442,7 @@
             "zurueck",
             "nachdem"
           ],
-          "explanation": "Frase completa: «Nachdem ich alles abgegeben hatte, fuhr ich nach Hause zurück.» Nella frase con «nachdem» l'ausiliare va in fondo; la principale comincia con il verbo. «zurück» va in fondo alla frase. Anche: «Ich fuhr nach Hause zurück, nachdem ich alles abgegeben hatte.»",
+          "explanation": "Frase completa: «Nachdem ich alles abgegeben hatte, fuhr ich nach Hause zurück.» Nella frase con «nachdem» l'ausiliare va in fondo; la principale comincia con il verbo. «zurück» va di solito in fondo alla frase; è giusto anche «zurück nach Hause». Anche: «Ich fuhr nach Hause zurück, nachdem ich alles abgegeben hatte.»",
           "prompt": "Dopo aver consegnato tutto, tornai a casa.",
           "words": [
             "ich",
@@ -2459,6 +2475,30 @@
               "nach",
               "Hause",
               "zurück",
+              "nachdem",
+              "ich",
+              "alles",
+              "abgegeben",
+              "hatte"
+            ],
+            [
+              "Nachdem",
+              "ich",
+              "alles",
+              "abgegeben",
+              "hatte",
+              "fuhr",
+              "ich",
+              "zurück",
+              "nach",
+              "Hause"
+            ],
+            [
+              "Ich",
+              "fuhr",
+              "zurück",
+              "nach",
+              "Hause",
               "nachdem",
               "ich",
               "alles",

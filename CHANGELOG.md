@@ -5,6 +5,7 @@
 ### Added
 
 - German B1 unit 27 for Italian speakers (batch 1, first version): Un nuovo inizio (a written story in the preterite, the strong verbs by vowel group, the pluperfect, nachdem, bevor and während); 5 lessons of 15 items, 65 exercises with a reading passage, 10 idioms and 5 new points on the grammar spine. No second read yet and not checked by a native speaker: the unit carries no review record, so the content build refuses to ship it until the second read is recorded (planning#1396).
+- German B1 unit 27: independent second read by another language model, 5 texts corrected in the unit and 1 in its idioms (a gender rule given for «-ion» where only «-tion» holds, correct answers and word orders that were refused: «alleine», «denselben», «danach», «zurück nach Hause»; «von null» no longer called wrong), adjectives compared with German Wiktionary, not checked by a native speaker. The unit now carries its review record (planning#1396).
 
 ### Fixed
 
