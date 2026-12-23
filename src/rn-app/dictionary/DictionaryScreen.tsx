@@ -7,6 +7,7 @@ import { profileOf } from '../../shared/languages/index.js'
 import type { Progress } from '../../shared/progress.js'
 import { Button, Row } from '../kit.js'
 import { normaliseQuery, searchPhone, studiedWords, type PhoneWord } from '../model/dictionary/search.js'
+import { packCardOf } from '../model/dictionary/pack-card.js'
 import { allViewOf, friendTargetOf, hitDescriptionOf, idiomsViewOf } from '../model/dictionary/view.js'
 import { filterFriends, isHitInReview } from '../model/dictionary/word-state.js'
 import { filterIdioms, idiomLevels, idiomRows } from '../model/review/idiom-list.js'
@@ -19,9 +20,10 @@ import { ListGroup } from '../review/ListGroup.js'
 import { useIdiomDecks } from '../review/use-idiom-decks.js'
 import { useTheme } from '../theme.js'
 import type { TodayData } from '../today/use-today.js'
-import { useAppT } from '../use-t.js'
+import { useAppLanguage, useAppT } from '../use-t.js'
+import { PackCard } from './PackCard.js'
 import { SourcesScreen } from './SourcesScreen.js'
-import { useDictionarySearch, useFalseFriends, useOnline, usePhoneWords, type DictionaryPair } from './use-dictionary.js'
+import { useDictionarySearch, useFalseFriends, useOnline, usePackDownload, usePhoneWords, type DictionaryPair } from './use-dictionary.js'
 import { WordPage } from './WordPage.js'
 import { CreditLine } from './WordParts.js'
 
@@ -78,7 +80,8 @@ export interface DictionaryScreenProps {
  * reviewed words first, then the installed one) and our idioms and false friends. What the hub could not
  * search is said: a dictionary not installed or unreadable, a form it does not know, no connection, a hub
  * that does not answer or refuses the query (then the words of the phone answer), idioms that could not be
- * read (`allViewOf`, `idiomsViewOf`). The way to the sources is at the foot of every list.
+ * read (`allViewOf`, `idiomsViewOf`). On a hub with no full dictionary "Tutto" offers its download, which a
+ * person starts and the hub runs (`PackCard`). The way to the sources is at the foot of every list.
  */
 export function DictionaryScreen({ today, course }: DictionaryScreenProps): React.JSX.Element {
   const t = useAppT()
@@ -93,7 +96,9 @@ export function DictionaryScreen({ today, course }: DictionaryScreenProps): Reac
   const [opened, setOpened] = useState<Opened | null>(null)
   const query = normaliseQuery(text)
   const typing = lang === course.known ? course.known : course.learned
-  const search = useDictionarySearch(filter === 'all' && query !== null ? { pair: course.pair, lang: typing, q: query } : null, online)
+  const download = usePackDownload(course.pair, online)
+  const packCard = packCardOf(download.status, useAppLanguage())
+  const search = useDictionarySearch(filter === 'all' && query !== null ? { pair: course.pair, lang: typing, q: query } : null, online, download.installs)
   const words = usePhoneWords(course.learned)
   const decks = useIdiomDecks(today.pair)
   const friends = useFalseFriends()
@@ -262,6 +267,7 @@ export function DictionaryScreen({ today, course }: DictionaryScreenProps): Reac
           <FilterChips mode="single" options={FILTERS.map((id) => ({ id, label: t(`dict.filter.${id}`) }))} selected={[filter]} onChange={(next) => change(() => setFilter(FILTERS.find((f) => f === next[0]) ?? 'all'))} />
         </View>
         {body}
+        {filter === 'all' && packCard !== null ? <PackCard card={packCard} download={download} /> : null}
         <CreditLine source={credited ? 'wikdict' : null} onSources={() => setOpened({ kind: 'sources' })} />
       </KitScreenScroll>
     </View>

@@ -67,7 +67,7 @@ describe('the phone loads them from the hub, over the route', () => {
     const content = builtSource(RENAMES)
     const handler = languageRoutes({
       content,
-      dictionary: { search: () => ({ hits: [], nextOffset: null, full: false, pack: 'absent', inflected: false }), word: () => ({ found: false, full: false, pack: 'absent' }), falseFriends: () => [], sources: () => ({ sources: [], packs: [] }) },
+      dictionary: { search: () => ({ hits: [], nextOffset: null, full: false, pack: 'absent', inflected: false }), word: () => ({ found: false, full: false, pack: 'absent' }), falseFriends: () => [], sources: () => ({ sources: [], packs: [] }), pack: { status: (pair) => ({ pair, installed: false, job: { kind: 'idle' } }), ask: (pair) => ({ pair, installed: false, job: { kind: 'idle' } }) } },
       store: { get: async () => null, apply: async () => { throw new Error('unused') }, getChoice: async () => null, setChoice: async () => undefined },
       extra: { run: async () => ({ ok: false, reason: 'no-model' }) },
     })

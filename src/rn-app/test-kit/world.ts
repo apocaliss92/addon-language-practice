@@ -6,6 +6,7 @@
 import { vi, type Mock } from 'vitest'
 import type { Idiom, Level } from '../../shared/content-schema.js'
 import type { FalseFriendEntry, SearchReply, SourcesReply, WordPage, WordReply } from '../../shared/dictionary/schema.js'
+import type { PackAction, PackJob, PackStatus } from '../../shared/dictionary/download.js'
 import { DICTIONARY_SOURCES } from '../../shared/dictionary/sources.js'
 import { emptyProgress, type Progress } from '../../shared/progress.js'
 import type { DeckState } from '../model/review/idiom-list.js'
@@ -20,6 +21,8 @@ export interface FakeDictionaryApi {
   readonly word: Mock<(pair: string, id: string) => Promise<WordReply>>
   readonly falseFriends: Mock<(pair: string) => Promise<readonly FalseFriendEntry[]>>
   readonly sources: Mock<() => Promise<SourcesReply>>
+  readonly pack: Mock<(pair: string) => Promise<PackStatus>>
+  readonly packAsk: Mock<(pair: string, action: PackAction) => Promise<PackStatus>>
 }
 
 export interface FakeDecks {
@@ -38,6 +41,8 @@ export interface World {
   decks: FakeDecks
 }
 
+export const packStatus = (job: PackJob, installed = false, pair = 'it-de'): PackStatus => ({ pair, installed, job })
+
 export const emptyReply = (over: Partial<SearchReply> = {}): SearchReply => ({ hits: [], nextOffset: null, full: true, pack: 'ready', inflected: true, ...over })
 
 function fresh(pair: string): World {
@@ -46,6 +51,9 @@ function fresh(pair: string): World {
     word: vi.fn(async (): Promise<WordReply> => ({ found: false, full: true, pack: 'ready' })),
     falseFriends: vi.fn(async (): Promise<readonly FalseFriendEntry[]> => []),
     sources: vi.fn(async (): Promise<SourcesReply> => ({ sources: [...DICTIONARY_SOURCES], packs: [] })),
+    // A hub whose packs are installed, unless the spec says otherwise.
+    pack: vi.fn(async (asked: string): Promise<PackStatus> => packStatus({ kind: 'idle' }, true, asked)),
+    packAsk: vi.fn(async (asked: string): Promise<PackStatus> => packStatus({ kind: 'idle' }, true, asked)),
   }
   return {
     pair,

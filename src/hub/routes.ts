@@ -14,6 +14,7 @@ import { NewerDocument, TooManyIds } from './progress-store.js'
 import type { ExtraLessonRequest } from './extra-lesson.js'
 import type { Exercise } from '../shared/content-schema.js'
 import { PairIdSchema } from '../shared/content/common.js'
+import { PackAskSchema, type PackAction, type PackStatus } from '../shared/dictionary/download.js'
 import { SearchQuerySchema, WordQuerySchema, type FalseFriendEntry, type SearchQuery, type SearchReply, type SourcesReply, type WordQuery, type WordReply } from '../shared/dictionary/schema.js'
 
 /** Where the built content lives; a path is `catalog.json`, `<pair>/<level>/index.json`, `<pair>/<level>/<unit>.json`, `<pair>/<level>/idioms.json` or `<pair>/placement.json`. */
@@ -32,6 +33,11 @@ export interface DictionaryRoutes {
   /** The false friends of a pair; empty for a pair with no list. */
   falseFriends(pair: string): readonly FalseFriendEntry[]
   sources(): SourcesReply
+  /** The download of the packs of a pair (`src/hub/dictionary/download.ts`): its state, and what a person asks of it. */
+  readonly pack: {
+    status(pair: string): PackStatus
+    ask(pair: string, action: PackAction): PackStatus
+  }
 }
 
 export interface RouteDeps {
@@ -169,9 +175,19 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
           }
           case 'sources':
             return sendJson(res, 200, deps.dictionary.sources())
+          case 'pack': {
+            const parsed = PairIdSchema.safeParse(query['pair'])
+            return parsed.success ? sendJson(res, 200, deps.dictionary.pack.status(parsed.data)) : sendJson(res, 400, { error: 'pair required' })
+          }
           default:
             return sendJson(res, 404, { error: 'not-found' })
         }
+      }
+      // A download is started, confirmed or cancelled by a person: never by a request nobody signed.
+      if (head === 'dictionary' && req.method === 'POST' && segments.length === 2 && segments[1] === 'pack') {
+        if (callerId(req) === null) return sendJson(res, 401, { error: 'unauthenticated' })
+        const parsed = PackAskSchema.safeParse(await readJson(req))
+        return parsed.success ? sendJson(res, 200, deps.dictionary.pack.ask(parsed.data.pair, parsed.data.action)) : sendJson(res, 400, { error: 'invalid request' })
       }
       if (head === 'progress' || head === 'extra-lesson' || head === 'choice') {
         const userId = callerId(req)

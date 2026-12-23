@@ -9,4 +9,7 @@ export const dictionaryPaths = {
   word: (pair: string, id: string): string => `/dictionary/word?pair=${q(pair)}&id=${q(id)}`,
   falseFriends: (pair: string): string => `/dictionary/false-friends?pair=${q(pair)}`,
   sources: '/dictionary/sources',
+  /** The state of the pack download of a pair (GET), and what a person asks of it (POST, the pair in the body). */
+  pack: (pair: string): string => `/dictionary/pack?pair=${q(pair)}`,
+  packAsk: '/dictionary/pack',
 } as const

@@ -21,7 +21,9 @@ import { ProgressStore, settingsStoreDoor } from './hub/progress-store.js'
 import { REMINDER_TICK_MS, runReminderTick } from './hub/reminders.js'
 import { loadHubIdMaps } from './hub/content-maps.js'
 import { falseFriendsOf } from './hub/dictionary/false-friends.js'
-import { openInstalledPacks, type InstalledPacks } from './hub/dictionary/install.js'
+import { createPackDownloads, type PackDownloads } from './hub/dictionary/download.js'
+import { holdInstalledPacks, type PackHolder } from './hub/dictionary/install.js'
+import { PACK_RELEASE_URL } from './shared/dictionary/manifest.js'
 import { createDictionary } from './hub/dictionary/service.js'
 import { languageRoutes, type ContentSource, type ExtraLessonResult } from './hub/routes.js'
 import { readPluginVersion } from './plugin-version.js'
@@ -63,7 +65,8 @@ export const LANGUAGE_PRACTICE_EVENTS = defineAddonEvents({
 export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
   protected override readonly eventKinds = LANGUAGE_PRACTICE_EVENTS
   private timer: ReturnType<typeof setInterval> | null = null
-  private packs: InstalledPacks | null = null
+  private packs: PackHolder | null = null
+  private downloads: PackDownloads | null = null
 
   constructor() {
     // Without `super({})` the addon dies at start while the hub still lists it as running.
@@ -95,8 +98,12 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
     for (const pair of maps.absent) ctx.logger.info(`${pair} has no id map: no progress to move`)
     await store.init()
 
-    const packs = await openInstalledPacks(join(ctx.dataDir, DICTIONARY_DIR), { info: (message) => ctx.logger.info(message), warn: (message) => ctx.logger.warn(message) })
+    const packLog = { info: (message: string) => ctx.logger.info(message), warn: (message: string) => ctx.logger.warn(message) }
+    const packs = await holdInstalledPacks(join(ctx.dataDir, DICTIONARY_DIR), packLog)
     this.packs = packs
+    // Nothing is downloaded here: a download starts when a person asks for it from the dictionary screen.
+    const downloads = createPackDownloads({ dir: join(ctx.dataDir, DICTIONARY_DIR), baseUrl: PACK_RELEASE_URL, log: packLog, ready: (head, target) => packs.state(head, target) === 'ready', install: packs.reload })
+    this.downloads = downloads
     const dictionary = createDictionary({ content: contentSource, packs, falseFriends: falseFriendsOf, log: (message) => ctx.logger.warn(message) })
 
     await ctx.dataPlane?.serve({
@@ -106,7 +113,7 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
         content: contentSource,
         store,
         extra: { run: (request) => this.runExtraLesson(request) },
-        dictionary: { search: dictionary.search, word: dictionary.word, falseFriends: dictionary.falseFriends, sources: () => packs.sources() },
+        dictionary: { search: dictionary.search, word: dictionary.word, falseFriends: dictionary.falseFriends, sources: () => packs.sources(), pack: { status: downloads.status, ask: downloads.ask } },
         log: (message) => ctx.logger.error(message),
       }),
     })
@@ -129,6 +136,8 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
   protected override async onShutdown(): Promise<void> {
     if (this.timer !== null) clearInterval(this.timer)
     this.timer = null
+    await this.downloads?.stop()
+    this.downloads = null
     this.packs?.close()
     this.packs = null
   }

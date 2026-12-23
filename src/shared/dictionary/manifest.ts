@@ -30,3 +30,16 @@ export type PackManifest = z.infer<typeof PackManifestSchema>
 export const MANIFEST_FILE = 'manifest.json'
 export const LICENCE_FILE = 'LICENCE.txt'
 export const packFile = (head: string, target: string): string => `${head}-${target}.sqlite`
+
+/**
+ * Where the packs are published for the hub to download (`src/hub/dictionary/download.ts`): a GitHub
+ * release that holds data only, `manifest.json`, `LICENCE.txt` and one `<head>-<target>.sqlite` per
+ * direction, each at `<this address>/<file name>`. The tag carries the pack format: packs rebuilt in the
+ * same format replace the files of the release, a new format is a new tag and a new value here.
+ *
+ * THE RELEASE DOES NOT EXIST YET: until it is published (in a repository anyone can read) the hub answers
+ * `not-published` to a download, and a pack placed by hand works as before. Always https: the downloader
+ * refuses any other scheme, here and in every redirect.
+ */
+export const PACK_RELEASE_TAG = `dictionary-packs-v${PACK_FORMAT}`
+export const PACK_RELEASE_URL = `https://github.com/apocaliss92/addon-language-practice/releases/download/${PACK_RELEASE_TAG}`

@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { logger, useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
 import { CatalogSchema, ExerciseSchema, GrammarSpineSchema, IdiomDeckSchema, LevelIndexSchema, contentOrThrow, readContent, readPlacement, readUnit, type Catalog, type CatalogLevel, type Exercise, type GrammarSpine, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
 import { FalseFriendsReplySchema, SearchReplySchema, SourcesReplySchema, WordReplySchema, type FalseFriendEntry, type SearchReply, type SourcesReply, type WordReply } from '../shared/dictionary/schema.js'
+import { PackStatusSchema, type PackAction, type PackStatus } from '../shared/dictionary/download.js'
 import { dictionaryPaths } from './model/dictionary/paths.js'
 import type { SearchRequest } from './model/dictionary/search.js'
 import type { LevelFetchers } from './model/level-loader.js'
@@ -46,6 +47,9 @@ export interface DictionaryApi {
   word(pair: string, id: string): Promise<WordReply>
   falseFriends(pair: string): Promise<readonly FalseFriendEntry[]>
   sources(): Promise<SourcesReply>
+  /** The download of the packs of a pair, on the hub: its state, and a step a person asked for. */
+  pack(pair: string): Promise<PackStatus>
+  packAsk(pair: string, action: PackAction): Promise<PackStatus>
 }
 
 /** Everything the app asks of the hub. Each call throws on a network failure or a non-2xx answer. */
@@ -159,6 +163,8 @@ export function useLanguageApi(): LanguageApi {
         word: async (pair, id) => WordReplySchema.parse(json(await request(dictionaryPaths.word(pair, id)))),
         falseFriends: async (pair) => FalseFriendsReplySchema.parse(json(await request(dictionaryPaths.falseFriends(pair)))).entries,
         sources: async () => SourcesReplySchema.parse(json(await request(dictionaryPaths.sources))),
+        pack: async (pair) => PackStatusSchema.parse(json(await request(dictionaryPaths.pack(pair)))),
+        packAsk: async (pair, action) => PackStatusSchema.parse(json(await request(dictionaryPaths.packAsk, { method: 'POST', body: JSON.stringify({ pair, action }) }))),
       },
       extraLesson: async (input) => ExtraAnswerSchema.parse(json(await request('/extra-lesson', { method: 'POST', body: JSON.stringify(input) }))),
     }

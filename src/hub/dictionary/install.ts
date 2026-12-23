@@ -205,3 +205,51 @@ export async function openInstalledPacks(dir: string, log: InstallLog, options: 
     },
   }
 }
+
+export interface PackHolder extends InstalledPacks {
+  /**
+   * Replaces files of the folder under the open packs: the packs are closed once no look at them is under
+   * way, `swap` runs (renames only, nothing is awaited), and the folder is opened again. One at a time. In
+   * between the dictionary answers from our own words (`absent`): no question reads a file being replaced.
+   */
+  reload(swap: () => void): Promise<void>
+}
+
+/** The installed packs, held so that a download can put new files in place without a restart. */
+export async function holdInstalledPacks(dir: string, log: InstallLog, options: InstallOptions = {}): Promise<PackHolder> {
+  let current: InstalledPacks | null = await openInstalledPacks(dir, log, options)
+  let closed = false
+  let queue: Promise<void> = Promise.resolve()
+  return {
+    get: (head, target) => current?.get(head, target) ?? null,
+    state: (head, target) => current?.state(head, target) ?? 'absent',
+    sources: () => current?.sources() ?? { sources: [...DICTIONARY_SOURCES], packs: [] },
+    idle: async () => {
+      await queue
+      await current?.idle()
+    },
+    close: () => {
+      closed = true
+      current?.close()
+      current = null
+    },
+    reload: (swap) => {
+      const run = queue.then(async () => {
+        if (closed) throw new Error('the dictionary is closed')
+        await current?.idle()
+        // From here to the reopening nothing is awaited before the files are in place.
+        current?.close()
+        current = null
+        try {
+          swap()
+        } finally {
+          const opened = await openInstalledPacks(dir, log, options)
+          if (closed) opened.close()
+          else current = opened
+        }
+      })
+      queue = run.catch(() => undefined)
+      return run
+    },
+  }
+}
