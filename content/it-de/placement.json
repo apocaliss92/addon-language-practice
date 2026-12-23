@@ -44,7 +44,7 @@
         "items": [],
         "skill": "reading",
         "activity": "cards",
-        "explanation": "«Zeit» è femminile e il «nicht» non si usa davanti a un nome: «keine Zeit».",
+        "explanation": "Davanti a un nome senza articolo la negazione è «kein», non «nicht»; «Zeit» è femminile: «keine Zeit».",
         "prompt": "Quale parola manca? «Ich habe ___ Zeit.» (non ho tempo)",
         "options": [
           "nicht",
@@ -76,24 +76,18 @@
       "level": "A1",
       "exercise": {
         "id": "placement-a1-5",
-        "type": "reorder",
+        "type": "choice",
         "items": [],
-        "skill": "writing",
-        "activity": "writing",
+        "skill": "reading",
+        "activity": "cards",
         "explanation": "Il verbo sta al secondo posto: dopo «Heute» viene «lerne», poi «ich».",
-        "prompt": "Oggi imparo il tedesco.",
-        "words": [
-          "Deutsch",
-          "lerne",
-          "Heute",
-          "ich"
+        "prompt": "Come dici «Oggi imparo il tedesco»?",
+        "options": [
+          "Heute ich lerne Deutsch.",
+          "Heute lerne ich Deutsch.",
+          "Heute ich Deutsch lerne."
         ],
-        "answer": [
-          "Heute",
-          "lerne",
-          "ich",
-          "Deutsch"
-        ]
+        "answer": 1
       }
     },
     {
@@ -105,7 +99,7 @@
         "skill": "writing",
         "activity": "writing",
         "explanation": "«können» con l'infinito in fondo: «Ich kann schwimmen».",
-        "prompt": "Ich ___ schwimmen. (so)",
+        "prompt": "Ich ___ schwimmen. (so nuotare)",
         "answers": [
           "kann"
         ],
@@ -126,7 +120,11 @@
           "Ich stehe um sieben Uhr auf",
           "Ich stehe um sieben auf",
           "Um sieben Uhr stehe ich auf",
-          "Um sieben stehe ich auf"
+          "Um sieben stehe ich auf",
+          "Ich stehe um 7 Uhr auf",
+          "Ich stehe um 7 auf",
+          "Um 7 Uhr stehe ich auf",
+          "Um 7 stehe ich auf"
         ],
         "full": "Ich stehe um sieben Uhr auf."
       }

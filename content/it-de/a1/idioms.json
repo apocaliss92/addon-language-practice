@@ -10,7 +10,7 @@
       "literal": "Questo è un gioco da bambini",
       "meaning": "È facilissimo.",
       "equivalence": "same-image",
-      "equivalent": "È un gioco da bambini",
+      "equivalent": "È un gioco da ragazzi",
       "level": "A1",
       "register": "neutral",
       "usage": "Per dire che una cosa è molto facile.",
@@ -30,7 +30,7 @@
       "kind": "idiom",
       "id": "daumen-druecken",
       "term": "jemandem die Daumen drücken",
-      "literal": "stringere i pollici a qualcuno",
+      "literal": "premere i pollici a qualcuno",
       "meaning": "Sperare che vada bene e fare il tifo per qualcuno.",
       "equivalence": "different-image",
       "equivalent": "incrociare le dita per qualcuno",
@@ -56,7 +56,7 @@
       "literal": "non avere nessuna idea",
       "meaning": "Non saperne niente.",
       "equivalence": "same-image",
-      "equivalent": "non avere idea",
+      "equivalent": "non averne idea",
       "level": "A1",
       "register": "colloquial",
       "usage": "Come risposta breve basta «Keine Ahnung.» Tra amici va bene, a una persona che dai del Lei è meglio «Das weiß ich nicht».",
@@ -78,8 +78,8 @@
       "term": "ganz der Vater sein",
       "literal": "essere del tutto il padre",
       "meaning": "Assomigliare molto al padre, nell'aspetto o nel carattere.",
-      "equivalence": "different-image",
-      "equivalent": "essere il ritratto di suo padre",
+      "equivalence": "same-image",
+      "equivalent": "essere tutto suo padre",
       "level": "A1",
       "register": "colloquial",
       "usage": "Si cambia il nome secondo la persona: ganz die Mutter, ganz der Opa.",
@@ -87,11 +87,11 @@
       "examples": [
         {
           "text": "Mein Bruder ist ganz der Vater.",
-          "translation": "Mio fratello è il ritratto di mio padre."
+          "translation": "Mio fratello è tutto suo padre."
         },
         {
           "text": "Anna ist ganz die Mutter.",
-          "translation": "Anna è il ritratto di sua madre."
+          "translation": "Anna è tutta sua madre."
         }
       ]
     },
@@ -151,7 +151,7 @@
       "equivalent": "Non me ne importa un fico secco",
       "level": "A1",
       "register": "colloquial",
-      "usage": "Tra amici o in famiglia. Con una persona che non conosci è meglio «Das ist mir egal».",
+      "usage": "Tra amici o in famiglia. «Das ist mir egal» è meno colorito, ma con chi non conosci può sembrare brusco.",
       "theme": "mangiare e bere",
       "examples": [
         {
@@ -160,7 +160,7 @@
         },
         {
           "text": "Das Wetter ist mir Wurst.",
-          "translation": "Il tempo mi è indifferente."
+          "translation": "Del tempo non m'importa niente."
         }
       ]
     },
@@ -192,11 +192,10 @@
       "term": "Alles in Butter.",
       "literal": "Tutto nel burro",
       "meaning": "Va tutto bene, è tutto a posto.",
-      "equivalence": "different-image",
-      "equivalent": "Va tutto liscio come l'olio",
+      "equivalence": "none",
       "level": "A1",
       "register": "colloquial",
-      "usage": "Si sente soprattutto tra persone più grandi e suona un po' vecchio stile, ma si capisce bene. Si può usare anche come domanda: Alles in Butter?",
+      "usage": "Suona un po' vecchio stile, ma si capisce bene. Si può usare anche come domanda: Alles in Butter? Assomiglia a «liscio come l'olio», che però si dice di una cosa che procede senza intoppi.",
       "theme": "mangiare e bere",
       "examples": [
         {
@@ -219,16 +218,16 @@
       "equivalent": "alzarsi con il piede sbagliato",
       "level": "A1",
       "register": "colloquial",
-      "usage": "«aufstehen» è un verbo separabile: Du stehst mit dem falschen Fuß auf.",
+      "usage": "Si dice quasi sempre al passato: Er ist mit dem falschen Fuß aufgestanden. Si sente anche «mit dem linken Fuß».",
       "theme": "la giornata",
       "examples": [
         {
-          "text": "Du stehst heute mit dem falschen Fuß auf.",
-          "translation": "Oggi ti sei alzato con il piede sbagliato."
+          "text": "Bist du heute mit dem falschen Fuß aufgestanden?",
+          "translation": "Oggi ti sei alzato con il piede sbagliato?"
         },
         {
-          "text": "Stehst du immer mit dem falschen Fuß auf?",
-          "translation": "Ti alzi sempre con il piede sbagliato?"
+          "text": "Mein Chef ist mit dem falschen Fuß aufgestanden.",
+          "translation": "Il mio capo si è alzato con il piede sbagliato."
         }
       ]
     },
@@ -273,7 +272,7 @@
         },
         {
           "text": "Machst du morgen auch blau?",
-          "translation": "Domani salti anche tu?"
+          "translation": "Anche tu domani non vai a lavorare?"
         }
       ]
     },
@@ -305,8 +304,8 @@
       "term": "die erste Geige spielen",
       "literal": "suonare il primo violino",
       "meaning": "Essere quello che comanda o conta di più.",
-      "equivalence": "same-image",
-      "equivalent": "suonare il primo violino",
+      "equivalence": "different-image",
+      "equivalent": "condurre le danze",
       "level": "A1",
       "register": "neutral",
       "usage": "Si dice di una persona in un gruppo, in ufficio o in famiglia.",
@@ -314,11 +313,11 @@
       "examples": [
         {
           "text": "Im Büro spielt sie die erste Geige.",
-          "translation": "In ufficio lei suona il primo violino."
+          "translation": "In ufficio è lei che conduce le danze."
         },
         {
           "text": "Wer spielt in der Familie die erste Geige?",
-          "translation": "Chi in famiglia suona il primo violino?"
+          "translation": "Chi comanda in famiglia?"
         }
       ]
     },
@@ -331,8 +330,8 @@
       "equivalence": "different-image",
       "equivalent": "andare a monte",
       "level": "A1",
-      "register": "neutral",
-      "usage": "Si dice di un programma che non si fa, spesso a causa della pioggia.",
+      "register": "colloquial",
+      "usage": "Si dice di un programma che non si fa, per la pioggia o per un altro motivo.",
       "theme": "il tempo libero",
       "examples": [
         {
@@ -372,7 +371,7 @@
       "kind": "idiom",
       "id": "vier-waende",
       "term": "in den eigenen vier Wänden",
-      "literal": "tra le proprie quattro pareti",
+      "literal": "nelle proprie quattro pareti",
       "meaning": "A casa propria, nel proprio spazio.",
       "equivalence": "same-image",
       "equivalent": "tra le proprie quattro mura",
@@ -446,17 +445,17 @@
       "equivalence": "same-image",
       "equivalent": "Il treno è passato",
       "level": "A1",
-      "register": "neutral",
+      "register": "colloquial",
       "usage": "Si dice di una possibilità che non c'è più. Il verbo «abfahren» fa il perfetto con «sein».",
       "theme": "in viaggio",
       "examples": [
         {
-          "text": "Zu spät: der Zug ist abgefahren.",
+          "text": "Zu spät: Der Zug ist abgefahren.",
           "translation": "Troppo tardi: il treno è passato."
         },
         {
-          "text": "Das Fest? Der Zug ist abgefahren.",
-          "translation": "La festa? Il treno è passato."
+          "text": "Du möchtest noch mitkommen? Der Zug ist abgefahren.",
+          "translation": "Vuoi ancora venire? Ormai il treno è passato."
         }
       ]
     },
@@ -464,7 +463,7 @@
       "kind": "idiom",
       "id": "holzweg",
       "term": "auf dem Holzweg sein",
-      "literal": "essere su un sentiero di legna",
+      "literal": "essere sulla strada del legname",
       "meaning": "Sbagliarsi, essere sulla strada sbagliata.",
       "equivalence": "different-image",
       "equivalent": "essere fuori strada",
@@ -493,7 +492,7 @@
       "level": "A1",
       "register": "colloquial",
       "usage": "Si dice quando due possibilità sono uguali per chi parla.",
-      "theme": "vestiti e acquisti",
+      "theme": "vestiti e colori",
       "examples": [
         {
           "text": "Bus oder Zug? Das ist Jacke wie Hose.",
@@ -515,7 +514,7 @@
       "level": "A1",
       "register": "neutral",
       "usage": "Si va senza sapere dove, per il piacere di andare.",
-      "theme": "vestiti e acquisti",
+      "theme": "vestiti e colori",
       "examples": [
         {
           "text": "Am Sonntag machen wir eine Fahrt ins Blaue.",
@@ -536,9 +535,9 @@
       "equivalence": "same-image",
       "equivalent": "vedere tutto rosa",
       "level": "A1",
-      "register": "neutral",
+      "register": "colloquial",
       "usage": "Si dice di chi è troppo ottimista o innamorato. «rosarot» si scrive in una parola.",
-      "theme": "vestiti e acquisti",
+      "theme": "vestiti e colori",
       "examples": [
         {
           "text": "Du siehst alles durch die rosarote Brille.",
@@ -561,7 +560,7 @@
       "level": "A1",
       "register": "colloquial",
       "usage": "Quando una cosa è diventata insopportabile. Tra amici va bene; con un superiore è meglio evitarlo.",
-      "theme": "salute e fretta",
+      "theme": "il corpo",
       "examples": [
         {
           "text": "Ich habe die Nase voll.",
@@ -583,8 +582,8 @@
       "equivalent": "in fretta e furia",
       "level": "A1",
       "register": "colloquial",
-      "usage": "Descrive una partenza o una decisione improvvisa e senza preparazione.",
-      "theme": "salute e fretta",
+      "usage": "Descrive una partenza o una decisione improvvisa. Si dice anche di un amore improvviso, sich Hals über Kopf verlieben: lì in italiano è «perdutamente».",
+      "theme": "il corpo",
       "examples": [
         {
           "text": "Er läuft Hals über Kopf aus dem Haus.",
@@ -606,8 +605,8 @@
       "equivalent": "vivere in grande stile",
       "level": "A1",
       "register": "colloquial",
-      "usage": "Spesso con un po' di critica. Oggi si sente più dalle persone di una certa età.",
-      "theme": "salute e fretta",
+      "usage": "Spesso con un po' di critica: si spende più del necessario.",
+      "theme": "il corpo",
       "examples": [
         {
           "text": "Sie leben auf großem Fuß.",
@@ -623,7 +622,7 @@
       "kind": "idiom",
       "id": "regnet-in-stroemen",
       "term": "Es regnet in Strömen.",
-      "literal": "Piove in torrenti",
+      "literal": "Piove a fiumi",
       "meaning": "Piove molto forte.",
       "equivalence": "different-image",
       "equivalent": "Piove a catinelle",
@@ -670,12 +669,12 @@
       "id": "aus-allen-wolken",
       "term": "aus allen Wolken fallen",
       "literal": "cadere da tutte le nuvole",
-      "meaning": "Essere sorpreso e scioccato da una notizia.",
+      "meaning": "Rimanere molto sorpreso da una notizia.",
       "equivalence": "same-image",
       "equivalent": "cadere dalle nuvole",
       "level": "A1",
-      "register": "neutral",
-      "usage": "In italiano «cadere dalle nuvole» vuol dire anche far finta di non sapere; in tedesco si è davvero sorpresi.",
+      "register": "colloquial",
+      "usage": "In tedesco la sorpresa è sempre vera. In italiano «cadere dalle nuvole» si dice spesso anche di chi non sa niente di una cosa, o fa finta di non saperla.",
       "theme": "tempo e stagioni",
       "examples": [
         {

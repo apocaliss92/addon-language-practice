@@ -4,6 +4,12 @@
   "level": "A1",
   "id": "feste-und-reisen",
   "title": "Feste, tempo e viaggi",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 40,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "im-januar",
@@ -344,7 +350,8 @@
           "answers": [
             "Ich habe im Oktober Geburtstag",
             "Im Oktober habe ich Geburtstag",
-            "Mein Geburtstag ist im Oktober"
+            "Mein Geburtstag ist im Oktober",
+            "Im Oktober ist mein Geburtstag"
           ],
           "full": "Ich habe im Oktober Geburtstag."
         },
@@ -379,7 +386,9 @@
           "prompt": "A novembre compro una giacca.",
           "answers": [
             "Ich kaufe im November eine Jacke",
-            "Im November kaufe ich eine Jacke"
+            "Im November kaufe ich eine Jacke",
+            "Ich kaufe mir im November eine Jacke",
+            "Im November kaufe ich mir eine Jacke"
           ],
           "full": "Ich kaufe im November eine Jacke."
         },
@@ -416,6 +425,13 @@
               "habe",
               "ich",
               "Geburtstag"
+            ],
+            [
+              "Geburtstag",
+              "habe",
+              "ich",
+              "im",
+              "Juni"
             ]
           ]
         },
@@ -427,7 +443,7 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«Juli» è luglio, «Juni» è giugno: ascolta la lettera finale.",
+          "explanation": "«Juli» è luglio, «Juni» è giugno: cambia solo la consonante in mezzo, «l» o «n».",
           "type": "listening",
           "spoken": "Mein Bruder hat im Juli Geburtstag.",
           "options": [
@@ -446,11 +462,12 @@
           ],
           "skill": "listening",
           "activity": "listening",
-          "explanation": "«August» con la maiuscola. «zu Hause» si scrive in due parole.",
+          "explanation": "I mesi si scrivono con la maiuscola: «Januar», «August». «zu Hause» si scrive anche «zuhause».",
           "type": "dictation",
           "spoken": "Im Januar und im August bin ich zu Hause.",
           "answers": [
-            "Im Januar und im August bin ich zu Hause"
+            "Im Januar und im August bin ich zu Hause",
+            "Im Januar und im August bin ich zuhause"
           ]
         },
         {
@@ -461,7 +478,7 @@
           ],
           "skill": "speaking",
           "activity": "speaking",
-          "explanation": "La «z» di «Zeit» si legge «ts», come in «pizza». «Zeit» è la parola dell'ultima sillaba.",
+          "explanation": "La «z» di «Zeit» si legge «ts», come in «pizza», e «ei» si legge «ai».",
           "type": "pronunciation",
           "phrase": "Im September habe ich Zeit.",
           "meaning": "A settembre ho tempo."
@@ -476,7 +493,7 @@
       "grammar": "«am» + ordinale: am dritten Mai",
       "grammarTag": "ordinals-dates",
       "intro": {
-        "text": "Per dire il giorno del mese si usa «am» e un numero ordinale: am ersten Mai, am dritten Mai, am siebten Mai. Dal 2 al 19 l'ordinale si fa aggiungendo -te al numero (die zweite, die vierte), dal 20 si aggiunge -ste; «erste» e «dritte» sono irregolari. Dopo «am» l'ordinale prende -n: am dritten. Il numero 3 non si usa da solo: non si dice «am drei Mai». Gli auguri: Herzlichen Glückwunsch! e a Natale Frohe Weihnachten! «Weihnachten», «Ostern» e «Silvester» di solito stanno senza articolo.",
+        "text": "Per dire il giorno del mese si usa «am» e un numero ordinale: am ersten Mai, am dritten Mai, am siebten Mai. Dal 2 al 19 l'ordinale si fa aggiungendo -te al numero (zweite, vierte), dal 20 si aggiunge -ste (zwanzigste); «erste», «dritte» e «siebte» sono irregolari. Dopo «am» l'ordinale prende -n: am dritten. Il numero 3 non si usa da solo: non si dice «am drei Mai». Gli auguri: Herzlichen Glückwunsch! e a Natale Frohe Weihnachten! «Weihnachten», «Ostern» e «Silvester» di solito stanno senza articolo.",
         "examples": [
           {
             "text": "Mein Geburtstag ist am dritten Mai.",
@@ -518,7 +535,7 @@
           "pos": "numeral",
           "id": "erste",
           "term": "erste",
-          "meaning": "primo (data)",
+          "meaning": "primo",
           "level": "A1",
           "examples": [
             {
@@ -532,7 +549,7 @@
           "pos": "numeral",
           "id": "dritte",
           "term": "dritte",
-          "meaning": "terzo (data)",
+          "meaning": "terzo; nelle date: il tre",
           "level": "A1",
           "examples": [
             {
@@ -546,7 +563,7 @@
           "pos": "numeral",
           "id": "siebte",
           "term": "siebte",
-          "meaning": "settimo (data)",
+          "meaning": "settimo; nelle date: il sette",
           "level": "A1",
           "examples": [
             {
@@ -705,7 +722,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«Herzlichen Glückwunsch!» si dice per un compleanno o una buona notizia. «Gute Reise!» è buon viaggio.",
+          "explanation": "«Herzlichen Glückwunsch!» si dice per un compleanno o una buona notizia. A Natale si dice «Frohe Weihnachten!».",
           "type": "choice",
           "prompt": "Che cosa vuol dire «Herzlichen Glückwunsch!»?",
           "options": [
@@ -772,7 +789,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «wir» il verbo resta all'infinito: «feiern». «Silvester» sta senza articolo.",
+          "explanation": "Con «wir» il verbo finisce in -n, come l'infinito: «wir feiern». «Silvester» sta senza articolo.",
           "type": "fill",
           "prompt": "Wir ___ Silvester. (festeggiamo)",
           "answers": [
@@ -790,7 +807,7 @@
           "activity": "writing",
           "explanation": "«siebte» viene da «sieben» senza «-en»; dopo «am» diventa «siebten». Se la frase comincia con «Am siebten Juni», il verbo viene prima di «wir».",
           "type": "translate",
-          "prompt": "Il sette giugno festeggiamo.",
+          "prompt": "Il sette giugno festeggiamo. (scrivi il numero in lettere)",
           "answers": [
             "Wir feiern am siebten Juni",
             "Am siebten Juni feiern wir"
@@ -807,10 +824,11 @@
           "activity": "writing",
           "explanation": "«erste» è irregolare e dopo «am» fa «ersten». La domanda comincia con il verbo.",
           "type": "translate",
-          "prompt": "Il tuo compleanno è il primo maggio?",
+          "prompt": "Il tuo compleanno è il primo maggio? (scrivi il numero in lettere)",
           "answers": [
             "Ist dein Geburtstag am ersten Mai",
-            "Hast du am ersten Mai Geburtstag"
+            "Hast du am ersten Mai Geburtstag",
+            "Ist am ersten Mai dein Geburtstag"
           ],
           "full": "Ist dein Geburtstag am ersten Mai?"
         },
@@ -940,7 +958,7 @@
           },
           {
             "text": "Im Sommer ist es heiß.",
-            "translation": "In estate fa caldo."
+            "translation": "In estate fa molto caldo."
           }
         ]
       },
@@ -1243,12 +1261,14 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con il tempo si usa «es ist» e l'aggettivo, senza il verbo «avere». «und» lega i due aggettivi.",
+          "explanation": "«C'è vento» e «c'è il sole» diventano «es ist» e un aggettivo: non si usa «es gibt». «und» lega i due aggettivi.",
           "type": "translate",
           "prompt": "Oggi c'è vento e c'è il sole.",
           "answers": [
             "Heute ist es windig und sonnig",
-            "Heute ist es sonnig und windig"
+            "Heute ist es sonnig und windig",
+            "Es ist heute windig und sonnig",
+            "Es ist heute sonnig und windig"
           ],
           "full": "Heute ist es windig und sonnig."
         },
@@ -1264,7 +1284,8 @@
           "type": "translate",
           "prompt": "Che tempo fa in autunno?",
           "answers": [
-            "Wie ist das Wetter im Herbst"
+            "Wie ist das Wetter im Herbst",
+            "Wie ist im Herbst das Wetter"
           ],
           "full": "Wie ist das Wetter im Herbst?"
         },
@@ -1302,6 +1323,22 @@
               "im",
               "Sommer",
               "oft",
+              "heiß"
+            ],
+            [
+              "Es",
+              "ist",
+              "oft",
+              "heiß",
+              "im",
+              "Sommer"
+            ],
+            [
+              "Oft",
+              "ist",
+              "es",
+              "im",
+              "Sommer",
               "heiß"
             ]
           ]
@@ -1379,7 +1416,7 @@
       "grammar": "«war» e «hatte»: Ich war am Meer",
       "grammarTag": "preterite-war-hatte",
       "intro": {
-        "text": "Per dire dove sei stato si usa il passato di «sein»: ich war, du warst, er war, wir waren, ihr wart, sie waren. Il passato di «haben» è «hatte»: ich hatte, du hattest, er hatte. «Sono stato al mare» è Ich war am Meer, non «Ich habe gewesen». Si dice am Meer, am Strand, am See, im Hotel, im Urlaub. Per le montagne di solito si dice «in den Bergen», un blocco da imparare così. «Letzte Woche» vuol dire «la settimana scorsa».",
+        "text": "Per dire dove sei stato si usa il passato di «sein»: ich war, du warst, er war, wir waren, ihr wart, sie waren. Il passato di «haben» è «hatte»: ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie hatten. «Sono stato al mare» è Ich war am Meer, non «Ich habe gewesen». Esiste anche «Ich bin am Meer gewesen», ma qui impariamo «war». Si dice am Meer, am Strand, am See, im Hotel, im Urlaub. Per le montagne di solito si dice «in den Bergen», un blocco da imparare così. «Letzte Woche» vuol dire «la settimana scorsa».",
         "examples": [
           {
             "text": "Ich war am Meer.",
@@ -1717,7 +1754,9 @@
           "answers": [
             "Wir waren im Hotel",
             "Wir waren in einem Hotel",
-            "Wir waren in dem Hotel"
+            "Wir waren in dem Hotel",
+            "Wir sind im Hotel gewesen",
+            "Wir sind in einem Hotel gewesen"
           ],
           "full": "Wir waren im Hotel."
         },
@@ -1735,7 +1774,10 @@
           "type": "translate",
           "prompt": "Il viaggio era bellissimo e la spiaggia era vuota.",
           "answers": [
-            "Die Reise war toll und der Strand war leer"
+            "Die Reise war toll und der Strand war leer",
+            "Die Reise war toll und der Strand leer",
+            "Die Reise war sehr schön und der Strand war leer",
+            "Die Reise war wunderschön und der Strand war leer"
           ],
           "full": "Die Reise war toll und der Strand war leer."
         },
@@ -1762,6 +1804,15 @@
             "in",
             "den",
             "Bergen"
+          ],
+          "orders": [
+            [
+              "In",
+              "den",
+              "Bergen",
+              "waren",
+              "wir"
+            ]
           ]
         },
         {
@@ -1819,7 +1870,7 @@
       "grammar": "Il perfetto con «haben»: Ich habe gepackt",
       "grammarTag": "perfect-haben",
       "intro": {
-        "text": "Per raccontare il passato si usa il perfetto: «haben» al secondo posto e il participio in fondo: Ich habe einen Koffer gepackt. I verbi regolari fanno ge- + radice + -t: packen → gepackt, lachen → gelacht, fragen → gefragt; dopo -t- si aggiunge -et: antworten → geantwortet. Il participio chiude la frase: non si dice «Ich habe gepackt einen Koffer». «fragen» vuole l'accusativo: Ich habe den Lehrer gefragt. «antworten» vuole il dativo: Anna hat mir geantwortet. «schon» è già e «noch nicht» è non ancora. «Ferien» c'è solo al plurale: in den Ferien.",
+        "text": "Per raccontare il passato si usa il perfetto: «haben» al secondo posto e il participio in fondo: Ich habe einen Koffer gepackt. I verbi regolari fanno ge- + radice + -t: packen → gepackt, kaufen → gekauft, machen → gemacht, lachen → gelacht, fragen → gefragt; dopo -t- si aggiunge -et: antworten → geantwortet. Il participio chiude la frase: non si dice «Ich habe gepackt einen Koffer». «fragen» vuole l'accusativo: Ich habe den Lehrer gefragt. «antworten» vuole il dativo: Anna hat mir geantwortet. «schon» è già e «noch nicht» è non ancora. «Ferien» c'è solo al plurale: in den Ferien.",
         "examples": [
           {
             "text": "Ich habe einen Koffer gepackt.",
@@ -1905,7 +1956,7 @@
           "examples": [
             {
               "text": "Wir haben alles gepackt.",
-              "translation": "Abbiamo fatto tutta la valigia."
+              "translation": "Abbiamo messo tutto in valigia."
             }
           ]
         },
@@ -2014,7 +2065,7 @@
           "examples": [
             {
               "text": "In den Ferien habe ich Zeit.",
-              "translation": "In vacanza ho tempo."
+              "translation": "Durante le vacanze ho tempo."
             }
           ]
         },
@@ -2079,7 +2130,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "Il participio di «fragen» è «gefragt» e va in fondo. Il nome proprio non cambia.",
+          "explanation": "Il participio di «fragen» è «gefragt» e va in fondo. In italiano si chiede «a» qualcuno; «fragen» vuole l'accusativo, senza preposizione.",
           "type": "choice",
           "prompt": "Come dici «Ho chiesto ad Anna»?",
           "options": [
@@ -2129,7 +2180,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Il participio di «lachen» è «gelacht». Con «haben» si usa «habe» con ich e «haben» con wir.",
+          "explanation": "Il participio di «lachen» è «gelacht». L'ausiliare è «haben»: ich habe gelacht, wir haben gelacht.",
           "type": "fill",
           "prompt": "Wir haben viel ___. (riso)",
           "answers": [
@@ -2146,7 +2197,7 @@
           "activity": "writing",
           "explanation": "Dopo «t» il participio prende -et: «geantwortet». «mir» è il dativo: «antworten» vuole il dativo.",
           "type": "fill",
-          "prompt": "Anna hat mir ___. (ha risposto)",
+          "prompt": "Anna hat mir ___. (risposto)",
           "answers": [
             "geantwortet"
           ],
@@ -2180,7 +2231,8 @@
           "type": "translate",
           "prompt": "Ti ho comprato qualcosa.",
           "answers": [
-            "Ich habe dir etwas gekauft"
+            "Ich habe dir etwas gekauft",
+            "Ich habe etwas für dich gekauft"
           ],
           "full": "Ich habe dir etwas gekauft."
         },
@@ -2207,6 +2259,15 @@
             "eine",
             "Postkarte",
             "gekauft"
+          ],
+          "orders": [
+            [
+              "Eine",
+              "Postkarte",
+              "habe",
+              "ich",
+              "gekauft"
+            ]
           ]
         },
         {
@@ -2246,6 +2307,15 @@
               "einen",
               "Ausflug",
               "gemacht"
+            ],
+            [
+              "Einen",
+              "Ausflug",
+              "haben",
+              "wir",
+              "am",
+              "Samstag",
+              "gemacht"
             ]
           ]
         },
@@ -2261,9 +2331,9 @@
           "type": "listening",
           "spoken": "Wir haben in den Ferien viel gelacht.",
           "options": [
-            "In vacanza abbiamo dormito molto.",
-            "In vacanza abbiamo riso molto.",
-            "In vacanza abbiamo giocato molto."
+            "Durante le vacanze abbiamo dormito molto.",
+            "Durante le vacanze abbiamo riso molto.",
+            "Durante le vacanze abbiamo giocato molto."
           ],
           "answer": 1
         },
@@ -2292,7 +2362,7 @@
       "grammar": "Il perfetto con «sein»: Ich bin gefahren",
       "grammarTag": "perfect-sein",
       "intro": {
-        "text": "Con molti verbi di movimento o di cambiamento il perfetto si fa con «sein»: Ich bin nach Rom gefahren. Con la maggior parte degli altri verbi si usa «haben». Il participio resta in fondo. Participi da imparare: fahren → gefahren, gehen → gegangen, kommen → gekommen, fliegen → geflogen, bleiben → geblieben; regolari: reisen → gereist, fallen → gefallen. I verbi che finiscono in -ieren non hanno «ge-»: passieren → passiert. «Sono rimasto a casa» è Ich bin zu Hause geblieben; «sono stato a casa» invece è Ich war zu Hause.",
+        "text": "Con molti verbi di movimento o di cambiamento, e con «bleiben», il perfetto si fa con «sein»: Ich bin nach Rom gefahren. Con la maggior parte degli altri verbi si usa «haben». Il participio resta in fondo e non cambia mai: Sie ist gegangen, «è andata». Participi da imparare: fahren → gefahren, gehen → gegangen, kommen → gekommen, fliegen → geflogen, bleiben → geblieben, fallen → gefallen; regolare: reisen → gereist. I verbi che finiscono in -ieren non hanno «ge-»: passieren → passiert. «Sono rimasto a casa» è Ich bin zu Hause geblieben; «sono stato a casa» invece è Ich war zu Hause.",
         "examples": [
           {
             "text": "Ich bin nach Berlin gefahren.",
@@ -2401,11 +2471,13 @@
         },
         {
           "kind": "word",
-          "pos": "other",
+          "pos": "noun",
           "id": "ausland",
           "term": "Ausland",
           "meaning": "estero",
           "level": "A1",
+          "gender": "neuter",
+          "plural": null,
           "examples": [
             {
               "text": "Mein Bruder wohnt im Ausland.",
@@ -2532,7 +2604,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "«bleiben» vuole «sein»: «bin geblieben». Il participio è «geblieben», senza altre forme.",
+          "explanation": "«bleiben» vuole «sein»: «bin geblieben». Il participio è «geblieben» e non cambia mai.",
           "type": "choice",
           "prompt": "Come dici «Ieri sono rimasto a casa»?",
           "options": [
@@ -2585,7 +2657,7 @@
           "activity": "writing",
           "explanation": "Il participio di «reisen» è «gereist» e il perfetto vuole «sein»: «sind gereist».",
           "type": "fill",
-          "prompt": "Wir sind nach Italien ___. (abbiamo viaggiato)",
+          "prompt": "Wir sind nach Italien ___. (viaggiato)",
           "answers": [
             "gereist"
           ],
@@ -2598,11 +2670,12 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Il participio di «fallen» è «gefallen» e il perfetto vuole «sein»: «ist gefallen».",
+          "explanation": "Il participio di «fallen» è «gefallen» e il perfetto vuole «sein»: «ist gefallen». Di chi cade a terra si dice anche «hingefallen».",
           "type": "fill",
-          "prompt": "Das Kind ist ___. (è caduto)",
+          "prompt": "Das Kind ist ___. (caduto)",
           "answers": [
-            "gefallen"
+            "gefallen",
+            "hingefallen"
           ],
           "full": "Das Kind ist gefallen."
         },
@@ -2618,7 +2691,8 @@
           "type": "translate",
           "prompt": "Che cosa è successo?",
           "answers": [
-            "Was ist passiert"
+            "Was ist passiert",
+            "Was ist geschehen"
           ],
           "full": "Was ist passiert?"
         },
@@ -2649,7 +2723,7 @@
           "activity": "writing",
           "explanation": "Verso un luogo «in den Wald» (accusativo maschile). «gehen» vuole «sein»: «sind gegangen».",
           "type": "translate",
-          "prompt": "Ieri siamo andati di nuovo nel bosco.",
+          "prompt": "Ieri siamo andati di nuovo nel bosco. (a piedi)",
           "answers": [
             "Wir sind gestern wieder in den Wald gegangen",
             "Gestern sind wir wieder in den Wald gegangen"
@@ -2690,6 +2764,14 @@
               "ich",
               "nach",
               "Berlin",
+              "geflogen"
+            ],
+            [
+              "Nach",
+              "Berlin",
+              "bin",
+              "ich",
+              "vorgestern",
               "geflogen"
             ]
           ]
