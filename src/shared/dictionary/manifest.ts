@@ -22,7 +22,8 @@ export const PackManifestSchema = z.strictObject({
   /** The date of the source files the packs were built from. */
   sourceDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   licence: z.string(),
-  packs: z.array(PackStampSchema),
+  /** One pack per direction: a manifest that names one twice is not a manifest. */
+  packs: z.array(PackStampSchema).refine((packs) => new Set(packs.map((pack) => `${pack.head}-${pack.target}`)).size === packs.length, 'a direction is listed twice'),
 })
 export type PackManifest = z.infer<typeof PackManifestSchema>
 

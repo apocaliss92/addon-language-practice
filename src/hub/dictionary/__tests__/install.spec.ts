@@ -11,7 +11,7 @@ import { foldWord } from '../../../shared/dictionary/fold.js'
 import { PACK_FORMAT } from '../../../shared/dictionary/sources.js'
 import { MANIFEST_FILE, type PackManifest } from '../../../shared/dictionary/manifest.js'
 import { falseFriendsOf } from '../false-friends.js'
-import { PACK_RECHECK_MS, openInstalledPacks } from '../install.js'
+import { openInstalledPacks } from '../install.js'
 import { openPack } from '../pack.js'
 import { loadOwn } from '../own.js'
 import { buildContent } from '../../../content-build/build.js'
@@ -118,6 +118,17 @@ describe('what the app is told about a direction', () => {
       expect(lines).toEqual([expect.stringMatching(/^warn the dictionary manifest in .* cannot be read: no pack is opened/)])
     }
   })
+
+  it('a manifest that lists a direction twice is refused whole: no pack is opened twice and none is listed twice', async () => {
+    const { dir, manifest } = installed()
+    writeFileSync(join(dir, MANIFEST_FILE), JSON.stringify({ ...manifest, packs: [...manifest.packs, ...manifest.packs] }))
+    const { lines, log } = logs()
+    const packs = await openInstalledPacks(dir, log)
+    expect(packs.get('de', 'it')).toBeNull()
+    expect(packs.state('de', 'it')).toBe('damaged')
+    expect(packs.sources().packs).toEqual([])
+    expect(lines).toEqual([expect.stringMatching(/^warn the dictionary manifest in .* cannot be read: no pack is opened/)])
+  })
 })
 
 describe('a pack that goes bad while the hub runs', () => {
@@ -152,15 +163,14 @@ describe('a pack that goes bad while the hub runs', () => {
     expect(dict.word({ pair: 'it-de', id: K.fahrt })).toEqual({ found: false, full: false, pack: 'damaged' })
   })
 
-  it('a pack overwritten in place is noticed at the next check and closed: it never serves the other file under its name', async () => {
+  it('a pack overwritten in place is closed at the very next question: it never serves the other file under its name', async () => {
     const { dir } = installed()
-    let clock = 1_000_000
     const { lines, log } = logs()
-    const packs = await openInstalledPacks(dir, log, { now: () => clock })
+    const packs = await openInstalledPacks(dir, log)
     const dict = createDictionary({ content: sampleContent(), packs, falseFriends: () => null })
     expect(search(dict, 'machen').pack).toBe('ready')
     copyFileSync(join(packDir(), 'it-de.sqlite'), join(dir, 'de-it.sqlite'))
-    clock += PACK_RECHECK_MS + 1
+    // No time passes: the file is looked at before every question, not every so often.
     const reply = search(dict, 'cane')
     expect(reply).toMatchObject({ full: false, pack: 'damaged' })
     expect(reply.hits.filter((found) => found.source === 'wikdict')).toEqual([])
@@ -169,12 +179,10 @@ describe('a pack that goes bad while the hub runs', () => {
 
   it('a truncated pack never makes a search throw', async () => {
     const { dir } = installed()
-    let clock = 1_000_000
-    const packs = await openInstalledPacks(dir, logs().log, { now: () => clock })
+    const packs = await openInstalledPacks(dir, logs().log)
     const dict = createDictionary({ content: sampleContent(), packs, falseFriends: () => null })
     truncateSync(join(dir, 'de-it.sqlite'), 4096)
     expect(() => search(dict, 'Fahrt')).not.toThrow()
-    clock += PACK_RECHECK_MS + 1
     expect(search(dict, 'Hund')).toMatchObject({ full: false, pack: 'damaged' })
   })
 })

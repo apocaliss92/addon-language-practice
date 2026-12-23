@@ -34,7 +34,8 @@ describe('manifest', () => {
 
   it('keeps the dictionary packs out of the system backup: they are rebuildable data, and an undeclared folder is always archived', () => {
     const folders = validateAddonDataFolders(APP_ID, manifest.dominevo.addons[0]?.dataFolders)
-    expect(folders.map((folder) => [folder.path, folder.policy])).toEqual([[DICTIONARY_DIR, 'never']])
+    // The two names the README's replacement uses while a new set of packs is put in place are 76 MB each.
+    expect(folders.map((folder) => [folder.path, folder.policy])).toEqual([[DICTIONARY_DIR, 'never'], [`${DICTIONARY_DIR}.new`, 'never'], [`${DICTIONARY_DIR}.old`, 'never']])
   })
 })
 

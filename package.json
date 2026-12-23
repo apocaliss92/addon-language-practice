@@ -41,6 +41,16 @@
             "path": "dictionary",
             "policy": "never",
             "label": "Dictionary packs (built or downloaded again, never backed up)"
+          },
+          {
+            "path": "dictionary.new",
+            "policy": "never",
+            "label": "Dictionary packs being installed (never backed up)"
+          },
+          {
+            "path": "dictionary.old",
+            "policy": "never",
+            "label": "Dictionary packs being replaced (never backed up)"
           }
         ],
         "capabilities": [

@@ -6,8 +6,9 @@
  * The stamp is checked once, at start. After that a pack is watched two ways, and either one closes its
  * direction for good (until the addon restarts), with one warning, while the searches go on from our own
  * words: a statement or a row that fails, and the file's size, date or inode changing on disk (looked at
- * no more than once every `PACK_RECHECK_MS`). A pack overwritten in place would otherwise go on answering
- * under the old name with the other file's words.
+ * before every question: one `stat`, far cheaper than the question). A pack overwritten in place would
+ * otherwise go on answering under the old name with the other file's words. What a `stat` cannot see, a
+ * file rewritten with the same size and date, is left to the first statement that fails.
  */
 import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
@@ -26,14 +27,6 @@ export interface InstalledPacks extends PackSet {
 export interface InstallLog {
   info(message: string): void
   warn(message: string): void
-}
-
-/** How often, at most, an open pack's file is looked at again. */
-export const PACK_RECHECK_MS = 5000
-
-export interface InstallOptions {
-  /** The clock the re-check interval is counted on. */
-  readonly now?: () => number
 }
 
 interface FileMark {
@@ -55,9 +48,8 @@ function markOf(path: string): FileMark | null {
  * A pack that closes itself the first time it cannot be trusted: `onDamage` is told why once, and that
  * call and every later one throw `PackDamaged`.
  */
-function guarded(inner: PackHandle, path: string, now: () => number, onDamage: (reason: string) => void): PackHandle {
+function guarded(inner: PackHandle, path: string, onDamage: (reason: string) => void): PackHandle {
   const opened = markOf(path)
-  let checkedAt = now()
   let broken = false
   const fail = (reason: string): never => {
     if (!broken) {
@@ -68,11 +60,8 @@ function guarded(inner: PackHandle, path: string, now: () => number, onDamage: (
   }
   const ask = <T>(run: () => T): T => {
     if (broken) return fail('closed')
-    if (now() - checkedAt >= PACK_RECHECK_MS) {
-      checkedAt = now()
-      const mark = markOf(path)
-      if (opened === null || mark === null || mark.size !== opened.size || mark.mtimeMs !== opened.mtimeMs || mark.ino !== opened.ino) return fail('the file changed on disk while it was open')
-    }
+    const mark = markOf(path)
+    if (opened === null || mark === null || mark.size !== opened.size || mark.mtimeMs !== opened.mtimeMs || mark.ino !== opened.ino) return fail('the file changed on disk while it was open')
     try {
       return run()
     } catch (error) {
@@ -114,8 +103,7 @@ function readManifest(dir: string, log: InstallLog): ManifestRead {
   return { kind: 'unreadable' }
 }
 
-export async function openInstalledPacks(dir: string, log: InstallLog, options: InstallOptions = {}): Promise<InstalledPacks> {
-  const now = options.now ?? Date.now
+export async function openInstalledPacks(dir: string, log: InstallLog): Promise<InstalledPacks> {
   const read = readManifest(dir, log)
   const manifest = read.kind === 'read' ? read.manifest : null
   const open = new Map<string, PackHandle>()
@@ -149,7 +137,7 @@ export async function openInstalledPacks(dir: string, log: InstallLog, options: 
         }
         log.warn(`dictionary pack ${stamp.file} is closed (${reason}): ${name} answers from our own words until the addon is restarted. Replace the packs as the README says (never overwrite an open pack), then restart the addon`)
       }
-      open.set(name, guarded(pack, path, now, onDamage))
+      open.set(name, guarded(pack, path, onDamage))
       listed.push({ source: manifest?.source ?? '', head: pack.head, target: pack.target, sourceDate: pack.sourceDate, entries: stamp.entries })
       log.info(`dictionary pack ${stamp.file} opened (${stamp.entries} entries, source files of ${pack.sourceDate})`)
     } catch (error) {
