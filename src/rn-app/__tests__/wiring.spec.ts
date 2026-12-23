@@ -54,3 +54,17 @@ describe('the course picker never waits for a voice nobody asked for', () => {
     expect(source('../voice.tsx')).toContain('isVoiceSettled(tag, status)')
   })
 })
+
+describe('the first-day and empty Today screens carry the tab name', () => {
+  const today = source('../today/TodayScreen.tsx')
+  it('wraps both empty states in the Today header', () => {
+    expect(today).toContain("title={t('app.sections.today')}")
+    expect(today.match(/<TodayFrame>/g)?.length).toBe(2)
+  })
+})
+
+describe('the voice screen says "no speech" once', () => {
+  it('has no note card repeating the subtitle', () => {
+    expect(source('../voice/VoiceScreen.tsx')).not.toContain('voice.body.no-speech')
+  })
+})

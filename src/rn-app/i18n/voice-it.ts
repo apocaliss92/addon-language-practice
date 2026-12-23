@@ -63,7 +63,6 @@ export const VOICE_IT: Readonly<Record<string, string>> = {
   'voice.body.checking': 'Ci vuole un momento.',
   'voice.body.ready': 'Gli esercizi di ascolto e di parlato compaiono nelle lezioni e nel ripasso.',
   'voice.body.no-voice': "Si scarica una volta dalle impostazioni del telefono. Intanto gli esercizi di ascolto non compaiono.",
-  'voice.body.no-speech': 'Ascolto e parlato non compaiono. Parole, grammatica e scrittura restano complete.',
   'voice.body.denied': 'Puoi consentirlo nelle impostazioni del telefono. Il microfono si usa solo quando tocchi Parla.',
   'voice.body.no-listen': 'Il parlato non compare. Ascolto, parole e scrittura restano completi.',
   'voice.skill.listen': 'Ascoltare',

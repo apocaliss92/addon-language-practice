@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { EmptyState } from '@dominevo/viewer-kit'
+import { View } from 'react-native'
+import { EmptyState, ScreenToolbar } from '@dominevo/viewer-kit'
 import { CourseGate } from '../CourseGate.js'
 import { LearnSection } from '../LearnSection.js'
 import { usableActivities } from '../model/today/activities.js'
@@ -12,6 +13,17 @@ import { TodayHome } from './TodayHome.js'
 import { useIdiomOfDay } from './use-idiom-of-day.js'
 import { useReviewDraft } from './use-review-draft.js'
 import { useToday, type TodayData } from './use-today.js'
+
+/** An empty Today still carries its own name in the header, like every other tab. */
+function TodayFrame({ children }: { readonly children: React.ReactNode }): React.JSX.Element {
+  const t = useAppT()
+  return (
+    <View style={{ flex: 1 }}>
+      <ScreenToolbar title={t('app.sections.today')} />
+      {children}
+    </View>
+  )
+}
 
 type View_ = 'home' | 'activities' | 'session' | 'idiom' | 'lesson'
 
@@ -34,7 +46,11 @@ function FirstDay({ today }: { readonly today: TodayData }): React.JSX.Element {
   const lesson = today.lesson
   if (open && lesson !== null) return <LearnSection open={{ lessonId: lesson.lesson.lesson.id, onLeave: () => setOpen(false) }} />
   const action = lesson === null ? undefined : { label: t('today.firstAction'), onPress: () => setOpen(true) }
-  return <EmptyState icon="calendar" title={t('today.firstTitle')} body={t('today.firstBody')} {...(action === undefined ? {} : { action })} />
+  return (
+    <TodayFrame>
+      <EmptyState icon="calendar" title={t('today.firstTitle')} body={t('today.firstBody')} {...(action === undefined ? {} : { action })} />
+    </TodayFrame>
+  )
 }
 
 /**
@@ -46,8 +62,15 @@ function EmptyPlan({ unavailable }: { readonly unavailable: boolean }): React.JS
   const draft = useReviewDraft()
   const [open, setOpen] = useState(false)
   if (open && draft !== null) return <ActivitiesScreen draft={draft} onBack={() => setOpen(false)} />
-  if (!unavailable) return <EmptyState icon="check" title={t('today.nothingTitle')} body={t('today.nothingBody')} />
-  return <EmptyState icon="settings" title={t('today.unavailableTitle')} body={t('today.unavailableBody')} action={{ label: t('today.unavailableAction'), onPress: () => setOpen(true) }} />
+  return (
+    <TodayFrame>
+      {!unavailable ? (
+        <EmptyState icon="check" title={t('today.nothingTitle')} body={t('today.nothingBody')} />
+      ) : (
+        <EmptyState icon="settings" title={t('today.unavailableTitle')} body={t('today.unavailableBody')} action={{ label: t('today.unavailableAction'), onPress: () => setOpen(true) }} />
+      )}
+    </TodayFrame>
+  )
 }
 
 /**

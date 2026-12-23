@@ -63,7 +63,6 @@ export const VOICE_EN: Readonly<Record<string, string>> = {
   'voice.body.checking': 'This takes a moment.',
   'voice.body.ready': 'Listening and speaking exercises appear in lessons and in the review.',
   'voice.body.no-voice': 'It is downloaded once, from the phone settings. Until then listening exercises do not appear.',
-  'voice.body.no-speech': 'Listening and speaking do not appear. Words, grammar and writing stay complete.',
   'voice.body.denied': 'You can allow it in the phone settings. The microphone is used only when you tap Speak.',
   'voice.body.no-listen': 'Speaking does not appear. Listening, words and writing stay complete.',
   'voice.skill.listen': 'Listening',

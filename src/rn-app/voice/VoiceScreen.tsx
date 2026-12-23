@@ -84,7 +84,6 @@ export function VoiceScreen({ onBack }: { readonly onBack: () => void }): React.
             <Button label={t('voice.permission.open')} kind="secondary" onPress={() => void voice.openPermissionSettings()} testID="voice-open-settings" />
           </View>
         ) : null}
-        {summary === 'no-speech' ? <Notice icon="volume-x" text={t('voice.body.no-speech')} /> : null}
         <Button label={voice.status.speak === 'no-voice' ? t('voice.recheckDone') : t('voice.recheck')} kind={summary === 'ready' ? 'secondary' : 'primary'} onPress={voice.recheck} testID="voice-recheck" />
       </KitScreenScroll>
     </View>
