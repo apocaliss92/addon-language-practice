@@ -25,11 +25,26 @@ async function fresh(): Promise<{ door: ReturnType<typeof memoryDoor>; store: Pr
   return { door, store, damaged }
 }
 
+describe('ProgressStore choice of pair', () => {
+  it('keeps the pair a learner chose, apart per learner, replaced by the next choice and gone with the learner', async () => {
+    const { store } = await fresh()
+    expect(await store.getChoice('u1')).toBeNull()
+    await store.setChoice('u1', 'it-de')
+    await store.setChoice('u2', 'en-it')
+    expect(await store.getChoice('u1')).toBe('it-de')
+    await store.setChoice('u1', 'en-it')
+    expect(await store.getChoice('u1')).toBe('en-it')
+    await store.deleteUser('u1')
+    expect(await store.getChoice('u1')).toBeNull()
+    expect(await store.getChoice('u2')).toBe('en-it')
+  })
+})
+
 describe('ProgressStore', () => {
   it('declares its collections under the addon name', async () => {
     const door = memoryDoor()
     await new ProgressStore(door).init()
-    expect(door.declared).toEqual(['language-practice:progress', 'language-practice:progress-shards', 'language-practice:reminded', 'language-practice:progress-damaged'])
+    expect(door.declared).toEqual(['language-practice:progress', 'language-practice:progress-shards', 'language-practice:reminded', 'language-practice:progress-damaged', 'language-practice:choice'])
   })
 
   it('returns null for a user with no progress, and what operations built for one that has', async () => {

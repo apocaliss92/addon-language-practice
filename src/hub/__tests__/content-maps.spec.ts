@@ -67,7 +67,7 @@ describe('the phone loads them from the hub, over the route', () => {
     const content = builtSource(RENAMES)
     const handler = languageRoutes({
       content,
-      store: { get: async () => null, apply: async () => { throw new Error('unused') } },
+      store: { get: async () => null, apply: async () => { throw new Error('unused') }, getChoice: async () => null, setChoice: async () => undefined },
       extra: { run: async () => ({ ok: false, reason: 'no-model' }) },
     })
     server = createServer((req, res) => void handler(req, res))

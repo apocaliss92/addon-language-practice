@@ -16,6 +16,9 @@ afterEach(async () => {
   server = undefined
 })
 
+const choices = new Map<string, string>()
+afterEach(() => choices.clear())
+
 async function start(overrides: Partial<RouteDeps> = {}): Promise<{ url: string; saved: { userId: string; pair: string; ops: readonly ProgressOp[] }[] }> {
   const saved: { userId: string; pair: string; ops: readonly ProgressOp[] }[] = []
   const deps: RouteDeps = {
@@ -25,6 +28,10 @@ async function start(overrides: Partial<RouteDeps> = {}): Promise<{ url: string;
       apply: async (userId, pair, ops) => {
         saved.push({ userId, pair, ops })
         return ACK
+      },
+      getChoice: async (userId) => choices.get(userId) ?? null,
+      setChoice: async (userId, pair) => {
+        choices.set(userId, pair)
       },
     },
     extra: { run: async () => ({ ok: false, reason: 'no-model' }) },
@@ -172,7 +179,7 @@ describe('a newer document', () => {
     const refuse = async (): Promise<never> => {
       throw new NewerDocument()
     }
-    const { url } = await start({ store: { get: refuse, apply: refuse } })
+    const { url } = await start({ store: { get: refuse, apply: refuse, getChoice: refuse, setChoice: refuse } })
     const read = await fetch(`${url}/progress?pair=en-it`, { headers: asUser('u1') })
     expect(read.status).toBe(409)
     expect(await read.json()).toEqual({ error: 'newer-version' })
@@ -194,6 +201,8 @@ describe('errors and limits', () => {
           throw new Error('disk exploded at /secret/path')
         },
         apply: async () => ACK,
+        getChoice: async () => null,
+        setChoice: async () => undefined,
       },
       log: (message) => logged.push(message),
     })
@@ -219,5 +228,33 @@ describe('errors and limits', () => {
     expect((await post(`${url}/extra-lesson`, extraBody, 'u2')).status).toBe(200)
     clock += 61 * 60_000
     expect((await post(`${url}/extra-lesson`, extraBody)).status).toBe(200)
+  })
+})
+
+describe('the chosen language pair', () => {
+  it('is kept per learner and read back, and a learner who never chose gets null', async () => {
+    const { url } = await start()
+    const read = async (user: string): Promise<unknown> => (await fetch(`${url}/choice`, { headers: asUser(user) })).json()
+    expect(await read('u1')).toEqual({ pair: null })
+    const set = await fetch(`${url}/choice`, { method: 'POST', headers: asUser('u1'), body: JSON.stringify({ pair: 'it-de' }) })
+    expect(set.status).toBe(200)
+    expect(await read('u1')).toEqual({ pair: 'it-de' })
+    expect(await read('u2')).toEqual({ pair: null })
+  })
+
+  it('refuses a pair that is not one, and a caller the hub did not name', async () => {
+    const { url } = await start()
+    expect((await fetch(`${url}/choice`, { method: 'POST', headers: asUser('u1'), body: JSON.stringify({ pair: '../x' }) })).status).toBe(400)
+    expect((await fetch(`${url}/choice`)).status).toBe(401)
+  })
+})
+
+describe('an id map', () => {
+  it('is answered with an empty 204 for a pair with no renames, so the phone has no 404 to log, and still 404 for a path that is not one', async () => {
+    const { url } = await start()
+    const none = await fetch(`${url}/idmap/it-de`)
+    expect(none.status).toBe(204)
+    expect(await none.text()).toBe('')
+    expect((await fetch(`${url}/idmap/..%2Fx`)).status).toBe(404)
   })
 })

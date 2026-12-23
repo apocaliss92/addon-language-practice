@@ -22,6 +22,8 @@ export const PROGRESS_COLLECTION = 'language-practice:progress'
 export const SHARDS_COLLECTION = 'language-practice:progress-shards'
 /** One row per learner: the local day the last reminder was sent. Kept apart from the progress row so marking a day never rewrites progress a phone is saving at the same moment. */
 export const REMINDED_COLLECTION = 'language-practice:reminded'
+/** One row per learner: the language pair they work on, so a new phone, a new browser or a cleared storage still opens on it. */
+export const CHOICE_COLLECTION = 'language-practice:choice'
 /** The raw copy of a progress row that could not be read whole, kept before anything is written over it. */
 export const DAMAGED_COLLECTION = 'language-practice:progress-damaged'
 
@@ -185,7 +187,26 @@ export class ProgressStore {
       ],
       primaryKey: ['userId', 'pair', 'fingerprint'],
     })
+    await this.door.declare({
+      collection: CHOICE_COLLECTION,
+      columns: [
+        { name: 'userId', type: 'TEXT', notNull: true },
+        { name: 'pair', type: 'TEXT', notNull: true },
+      ],
+      primaryKey: ['userId'],
+    })
     await this.moveOldRows()
+  }
+
+  /** The pair the learner last chose, or null when none was ever kept here. */
+  async getChoice(userId: string): Promise<string | null> {
+    const [row] = await this.door.query(CHOICE_COLLECTION, { userId })
+    return asString(row?.['pair'])
+  }
+
+  /** Keeps the learner's choice of pair; the progress rows are never touched. */
+  async setChoice(userId: string, pair: string): Promise<void> {
+    await this.door.upsert(CHOICE_COLLECTION, ['userId'], [{ userId, pair }])
   }
 
   /**
@@ -343,6 +364,7 @@ export class ProgressStore {
   /** Everything one user has here (the user is gone). Returns the number of stored shard rows removed. */
   async deleteUser(userId: string): Promise<number> {
     await this.door.deleteWhere(REMINDED_COLLECTION, { userId })
+    await this.door.deleteWhere(CHOICE_COLLECTION, { userId })
     await this.door.deleteWhere(DAMAGED_COLLECTION, { userId })
     await this.door.deleteWhere(PROGRESS_COLLECTION, { userId })
     return this.door.deleteWhere(SHARDS_COLLECTION, { userId })

@@ -18,6 +18,7 @@ import { hubBehind } from './model/save-notice.js'
 import { PairWriter } from './model/pair-writer.js'
 import { cleanLeftovers, leavePair, loadPair } from './model/phone-store.js'
 import { activePair } from './model/stored.js'
+import { reconcileChoice } from './model/choice.js'
 
 const NAMESPACE = 'language-practice'
 const KEY_PAIR = 'pair'
@@ -103,6 +104,9 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   const [unreadableLevels, setUnreadableLevels] = useState<readonly UnreadableLevel[]>([])
   const [retry, setRetry] = useState(0)
   const [chosen, setChosen] = useState<string | null>(null)
+  /** What this device held when it was read, and whether the person has chosen since: a late answer of the hub never overrides a choice made now. */
+  const deviceChoice = useRef<string | null>(null)
+  const chosenNow = useRef(false)
   const [progress, setProgress] = useState<Progress | null>(null)
   const [syncPending, setSyncPending] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
@@ -124,6 +128,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
       const pairName = await storage.getItem(KEY_PAIR)
       await cleanLeftovers(storage)
       if (!alive) return
+      deviceChoice.current = pairName
       setChosen(pairName)
       setReady(true)
     })().catch((error: unknown) => {
@@ -134,6 +139,27 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
       alive = false
     }
   }, [storage.ready, storage])
+
+  // 1b. the choice belongs to the person: the hub keeps it, so a new phone, a new browser or a cleared storage opens on it too
+  useEffect(() => {
+    if (!ready) return
+    let alive = true
+    api.choice().then(
+      (hub) => {
+        if (!alive || chosenNow.current) return
+        const decision = reconcileChoice(deviceChoice.current, hub)
+        if (decision.pair !== null && decision.writeToDevice) {
+          setChosen(decision.pair)
+          writeKey(KEY_PAIR, decision.pair)
+        }
+        if (decision.pair !== null && decision.sendToHub) api.chooseOnHub(decision.pair).catch((error: unknown) => logger.warn('language-practice', 'the hub did not keep the chosen language', { error: messageOf(error) }))
+      },
+      (error: unknown) => logger.warn('language-practice', 'could not ask the hub for the chosen language', { error: messageOf(error) }),
+    )
+    return () => {
+      alive = false
+    }
+  }, [ready, api, writeKey])
 
   // 2. the content, online: the catalog, then the levels of the active pair; files are cached in memory by hash
   const indexes = useRef(new HashCache<LevelIndex>())
@@ -364,8 +390,10 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   const choosePair = useCallback(
     (next: string): void => {
       const previous = pair
+      chosenNow.current = true
       setChosen(next)
       writeKey(KEY_PAIR, next)
+      api.chooseOnHub(next).catch((error: unknown) => logger.warn('language-practice', 'the hub did not keep the chosen language', { error: messageOf(error) }))
       if (previous === null || previous === next) return
       // The hub is the authority: the old pair leaves the phone only once the hub has taken every change of it.
       writer.run(() =>
@@ -375,7 +403,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
         ),
       )
     },
-    [pair, writeKey, port, newId],
+    [pair, writeKey, api, port, newId],
   )
 
   const loadPlacement = useCallback(async (): Promise<PlacementTest | null> => {

@@ -4,6 +4,7 @@ import { logger, useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
 import { CatalogSchema, ExerciseSchema, GrammarSpineSchema, IdiomDeckSchema, LevelIndexSchema, contentOrThrow, readContent, readPlacement, readUnit, type Catalog, type CatalogLevel, type Exercise, type GrammarSpine, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
 import type { LevelFetchers } from './model/level-loader.js'
 import { loadIdMaps, pairsOfCatalog } from '../shared/id-maps.js'
+import { PairSchema } from '../shared/progress.js'
 import { readProgress } from '../shared/progress-read.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { AckSchema, type Ack, type ProgressOp } from '../shared/progress-ops.js'
@@ -22,6 +23,7 @@ export class ApiError extends Error {
 
 // The document is read part by part: one part this build cannot read never hides the rest.
 const ProgressAnswerSchema = z.object({ progress: z.unknown(), notModified: z.boolean() })
+const ChoiceAnswerSchema = z.object({ pair: z.string().nullable() })
 const AckAnswerSchema = z.object({ ack: AckSchema })
 const ExtraAnswerSchema = z.union([
   z.object({ ok: z.literal(true), exercises: z.array(ExerciseSchema) }),
@@ -49,6 +51,9 @@ export interface LanguageApi {
   /** Sends a batch of operations. A batch the hub calls malformed throws `OpsRejected`. */
   sendOps(pair: string, ops: readonly ProgressOp[]): Promise<Ack>
   extraLesson(input: ExtraLessonInput): Promise<ExtraLessonAnswer>
+  /** The pair the person chose last, kept on the hub so it follows them to a new phone or browser; null when none is kept. */
+  choice(): Promise<string | null>
+  chooseOnHub(pair: string): Promise<void>
 }
 
 /**
@@ -94,7 +99,9 @@ export function useLanguageApi(): LanguageApi {
         const { failures } = await loadIdMaps(pairsOfCatalog(raw), async (path) => {
           const [pair] = path.split('/')
           try {
-            return await request(`/idmap/${encodeURIComponent(pair ?? '')}`)
+            // The hub answers an empty body for a pair with no renames; an older hub answered 404 for the same.
+            const text = await request(`/idmap/${encodeURIComponent(pair ?? '')}`)
+            return text === '' ? null : text
           } catch (error) {
             if (error instanceof ApiError && error.status === 404) return null
             throw error
@@ -127,6 +134,13 @@ export function useLanguageApi(): LanguageApi {
           if (error instanceof ApiError && error.status === 400) throw new OpsRejected(error.message)
           throw error
         }
+      },
+      choice: async () => {
+        const { pair } = ChoiceAnswerSchema.parse(json(await request('/choice')))
+        return pair !== null && PairSchema.safeParse(pair).success ? pair : null
+      },
+      chooseOnHub: async (pair) => {
+        await request('/choice', { method: 'POST', body: JSON.stringify({ pair }) })
       },
       extraLesson: async (input) => ExtraAnswerSchema.parse(json(await request('/extra-lesson', { method: 'POST', body: JSON.stringify(input) }))),
     }

@@ -28,6 +28,9 @@ export interface RouteDeps {
   readonly store: {
     get(userId: string, pair: string): Promise<Progress | null>
     apply(userId: string, pair: string, ops: OpBatch['ops']): Promise<Ack>
+    /** The pair the learner last chose, or null. */
+    getChoice(userId: string): Promise<string | null>
+    setChoice(userId: string, pair: string): Promise<void>
   }
   readonly extra: { run(request: ExtraLessonRequest): Promise<ExtraLessonResult> }
   /** Where the detail of an unexpected failure goes; the caller only ever sees a generic body. */
@@ -46,6 +49,7 @@ class BodyTooLarge extends Error {}
 const MAX_BODY_BYTES = 512 * 1024
 const ID = /^[a-z0-9][a-z0-9-]*$/
 
+const ChoiceSchema = z.object({ pair: PairSchema })
 const ExtraRequestSchema = z.object({ from: LanguageSchema, to: LanguageSchema, level: LevelSchema, topic: TopicSchema })
 
 function send(res: ServerResponse, status: number, body: string | Buffer, cache = 'no-store'): void {
@@ -130,12 +134,21 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
       if (req.method === 'GET' && (head !== undefined && CONTENT_HEADS.has(head))) {
         const path = contentPath(segments)
         const bytes = path === null ? null : deps.content.read(path)
+        // A pair with no renames has no id map: that is an answer ("nothing to move"), not a missing page, so it is not a 404 in the phone's log.
+        if (bytes === null && head === 'idmap' && path !== null) return send(res, 204, '')
         if (bytes === null) return sendJson(res, 404, { error: 'not-found' })
         return send(res, 200, bytes)
       }
-      if (head === 'progress' || head === 'extra-lesson') {
+      if (head === 'progress' || head === 'extra-lesson' || head === 'choice') {
         const userId = callerId(req)
         if (userId === null) return sendJson(res, 401, { error: 'unauthenticated' })
+        if (head === 'choice' && req.method === 'GET') return sendJson(res, 200, { pair: await deps.store.getChoice(userId) })
+        if (head === 'choice' && req.method === 'POST') {
+          const parsed = ChoiceSchema.safeParse(await readJson(req))
+          if (!parsed.success) return sendJson(res, 400, { error: 'pair required' })
+          await deps.store.setChoice(userId, parsed.data.pair)
+          return sendJson(res, 200, { pair: parsed.data.pair })
+        }
         if (head === 'progress' && req.method === 'GET') {
           const pair = url.searchParams.get('pair')
           if (pair === null || !PairSchema.safeParse(pair).success) return sendJson(res, 400, { error: 'pair required' })
