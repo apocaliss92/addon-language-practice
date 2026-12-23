@@ -913,11 +913,11 @@
           "type": "listening",
           "spoken": "Wir wollen am Samstag ins Konzert gehen.",
           "options": [
-            "Sabato vogliamo andare al cinema.",
             "Sabato vogliamo andare al concerto.",
+            "Sabato vogliamo andare al cinema.",
             "Sabato vogliamo andare a teatro."
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "id": "ins-kino-hear-interessant",
@@ -964,7 +964,7 @@
       "grammar": "«müssen» più l'infinito",
       "grammarTag": "modal-muessen",
       "intro": {
-        "text": "«müssen» vuol dire dovere: ich muss, du musst, er muss, wir müssen, ihr müsst, sie müssen. Con «ich», «du» e «er» la dieresi sparisce. L'altro verbo va all'infinito in fondo alla frase: Ich muss lernen. Attenzione a «nicht müssen»: Du musst nicht kommen vuol dire che non è necessario, non che è vietato. La «ü» si dice con le labbra arrotondate, come per una «u», ma con la lingua di una «i».",
+        "text": "«müssen» vuol dire dovere: ich muss, du musst, er muss, wir müssen, ihr müsst, sie müssen. Con «ich», «du» e «er» l'umlaut sparisce. L'altro verbo va all'infinito in fondo alla frase: Ich muss lernen. Attenzione a «nicht müssen»: Du musst nicht kommen vuol dire che non è necessario, non che è vietato. La «ü» si dice con le labbra arrotondate, come per una «u», ma con la lingua di una «i».",
         "examples": [
           {
             "text": "Ich muss lernen.",
@@ -1227,7 +1227,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "Con «ich» «müssen» fa «muss», senza la dieresi. «lernen» resta all'infinito.",
+          "explanation": "Con «ich» «müssen» fa «muss», senza l'umlaut. «lernen» resta all'infinito.",
           "type": "choice",
           "prompt": "Come dici «Devo studiare»?",
           "options": [
@@ -1246,7 +1246,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «er» «müssen» fa «muss», come con «ich»: senza dieresi e senza «-t».",
+          "explanation": "Con «er» «müssen» fa «muss», come con «ich»: senza umlaut e senza «-t».",
           "type": "fill",
           "prompt": "Paul ___ am Samstag arbeiten. (deve)",
           "answers": [
@@ -2071,8 +2071,8 @@
           "illustrable": true,
           "examples": [
             {
-              "text": "Die Party ist am Samstag.",
-              "translation": "La festa è sabato."
+              "text": "Die Party ist am Sonntag.",
+              "translation": "La festa è domenica."
             }
           ]
         },
@@ -2359,11 +2359,11 @@
           "type": "listening",
           "spoken": "Natürlich komme ich mit!",
           "options": [
-            "Certo che vengo!",
+            "Non vengo.",
             "Forse vengo.",
-            "Non vengo."
+            "Certo che vengo!"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "id": "kommst-du-mit-dict-tut-mir-leid",
@@ -2411,11 +2411,11 @@
             {
               "prompt": "Quando è la festa?",
               "options": [
-                "Sabato",
                 "Domenica",
+                "Sabato",
                 "Lunedì"
               ],
-              "answer": 0
+              "answer": 1
             },
             {
               "prompt": "Perché Paul non viene?",

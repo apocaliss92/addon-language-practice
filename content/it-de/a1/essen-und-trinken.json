@@ -418,11 +418,11 @@
           "type": "listening",
           "spoken": "Ich kaufe einen Apfel und ein Ei.",
           "options": [
-            "Compro un formaggio e un uovo.",
             "Compro una mela e un uovo.",
+            "Compro un formaggio e un uovo.",
             "Compro una mela e del latte."
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "id": "ich-trinke-einen-tee-hear-wasser",
@@ -797,11 +797,11 @@
           "type": "choice",
           "prompt": "Paul ___ einen Salat. Quale forma è giusta?",
           "options": [
-            "nimmt",
+            "nehmen",
             "nehmt",
-            "nehmen"
+            "nimmt"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "id": "was-isst-du-du-isst-obst",
@@ -960,11 +960,11 @@
           "type": "listening",
           "spoken": "Du nimmst die Wurst.",
           "options": [
-            "Tu prendi la salsiccia.",
             "Lui prende la salsiccia.",
+            "Tu prendi la salsiccia.",
             "Tu prendi l'insalata."
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "id": "was-isst-du-dict-spricht-liest",
@@ -1470,10 +1470,10 @@
           "prompt": "Qual è il plurale di «das Café»?",
           "options": [
             "die Cafe",
-            "die Cafén",
-            "die Cafés"
+            "die Cafés",
+            "die Cafén"
           ],
-          "answer": 2
+          "answer": 1
         }
       ]
     },
@@ -2422,11 +2422,11 @@
           "type": "listening",
           "spoken": "Das Abendessen schmeckt heute sehr gut.",
           "options": [
-            "La colazione oggi è molto buona.",
+            "La cena oggi è molto buona.",
             "Il pranzo oggi è molto buono.",
-            "La cena oggi è molto buona."
+            "La colazione oggi è molto buona."
           ],
-          "answer": 2
+          "answer": 0
         },
         {
           "id": "ich-esse-gern-suppe-dict-fruehstueck",
@@ -2454,11 +2454,11 @@
           "type": "choice",
           "prompt": "Quale pasto indica «das Mittagessen»?",
           "options": [
-            "la colazione",
+            "il pranzo",
             "la cena",
-            "il pranzo"
+            "la colazione"
           ],
-          "answer": 2
+          "answer": 0
         }
       ]
     }
