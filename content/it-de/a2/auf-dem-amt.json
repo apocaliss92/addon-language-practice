@@ -1,0 +1,2647 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A2",
+  "id": "auf-dem-amt",
+  "title": "Uffici e servizi",
+  "lessons": [
+    {
+      "id": "wissen-oder-kennen",
+      "title": "So o conosco?",
+      "canDo": "So distinguere «wissen» e «kennen» e chiedere un'informazione in un ufficio.",
+      "topic": "public",
+      "grammar": "L'italiano dice «sapere» e «conoscere», il tedesco «wissen» e «kennen». «Kennen» vuole una persona, un luogo o una cosa che si conosce: «Ich kenne die Stadt.» «Ich kenne den Mann.» «Wissen» vuole un fatto, di solito con «dass»: «Ich weiß, dass das Amt geöffnet ist.» Non si dice «Ich weiß die Stadt» e non si dice «Ich kenne, dass ...». «Wissen» è irregolare al singolare: «ich weiß, du weißt, er weiß». Al plurale è «wir wissen, ihr wisst, sie wissen». «Kennen» è regolare: «ich kenne, du kennst, er kennt». Con i pronomi: «Kennst du die Kollegin? – Ja, ich kenne sie.» Attenzione: «Ich weiß schwimmen» è sbagliato; per un'abilità si dice «Ich kann schwimmen».",
+      "grammarTag": "wissen-present",
+      "intro": {
+        "text": "wissen = so un fatto (ich weiß, dass ...); kennen = conosco una persona o un luogo.",
+        "examples": [
+          {
+            "text": "Ich weiß, dass das Amt geöffnet ist.",
+            "translation": "So che l'ufficio è aperto."
+          },
+          {
+            "text": "Ich kenne die Stadt.",
+            "translation": "Conosco la città."
+          },
+          {
+            "text": "Er weiß es nicht.",
+            "translation": "Non lo sa."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "wissen",
+          "term": "wissen",
+          "meaning": "wissen: sapere (un fatto, che ...)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gewusst",
+          "preterite": "wusste",
+          "present": {
+            "ich": "weiß",
+            "du": "weißt",
+            "er": "weiß",
+            "ihr": "wisst"
+          },
+          "examples": [
+            {
+              "text": "Ich weiß, dass das Amt geöffnet ist.",
+              "translation": "So che l'ufficio è aperto."
+            },
+            {
+              "text": "Wisst ihr, dass der Ausweis wichtig ist?",
+              "translation": "Sapete che il documento è importante?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "kennen",
+          "term": "kennen",
+          "meaning": "kennen: conoscere (persona, luogo, cosa)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gekannt",
+          "preterite": "kannte",
+          "contrast": [
+            "wissen-present"
+          ],
+          "examples": [
+            {
+              "text": "Ich kenne die Stadt.",
+              "translation": "Conosco la città."
+            },
+            {
+              "text": "Kennst du die Kollegin?",
+              "translation": "Conosci la collega?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "amt",
+          "term": "Amt",
+          "meaning": "ufficio pubblico, ente",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Ämter",
+          "examples": [
+            {
+              "text": "Das Amt ist heute geöffnet.",
+              "translation": "L'ufficio è aperto oggi."
+            },
+            {
+              "text": "Die Ämter haben lange Öffnungszeiten.",
+              "translation": "Gli uffici hanno orari di apertura lunghi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "information",
+          "term": "Information",
+          "meaning": "informazione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Informationen",
+          "examples": [
+            {
+              "text": "Ich brauche eine Information.",
+              "translation": "Mi serve un'informazione."
+            },
+            {
+              "text": "Die Informationen sind wichtig.",
+              "translation": "Le informazioni sono importanti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "auskunft",
+          "term": "Auskunft",
+          "meaning": "informazione (data da una persona o da un ufficio)",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Auskünfte",
+          "examples": [
+            {
+              "text": "Am Schalter gibt sie dir eine Auskunft.",
+              "translation": "Allo sportello ti dà un'informazione."
+            },
+            {
+              "text": "Ich brauche eine Auskunft.",
+              "translation": "Mi serve un'informazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "oeffnungszeit",
+          "term": "Öffnungszeit",
+          "meaning": "orario di apertura",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Öffnungszeiten",
+          "examples": [
+            {
+              "text": "Die Öffnungszeit ist kurz.",
+              "translation": "L'orario di apertura è breve."
+            },
+            {
+              "text": "Das Amt hat lange Öffnungszeiten.",
+              "translation": "L'ufficio ha orari di apertura lunghi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schalter",
+          "term": "Schalter",
+          "meaning": "sportello (anche: interruttore)",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Schalter",
+          "examples": [
+            {
+              "text": "Der Schalter ist geöffnet.",
+              "translation": "Lo sportello è aperto."
+            },
+            {
+              "text": "Ich warte am Schalter.",
+              "translation": "Aspetto allo sportello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "informieren",
+          "term": "informieren",
+          "meaning": "informieren: informare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "informiert",
+          "preterite": "informierte",
+          "examples": [
+            {
+              "text": "Das Amt informiert dich.",
+              "translation": "L'ufficio ti informa."
+            },
+            {
+              "text": "Ich informiere dich morgen.",
+              "translation": "Ti informo domani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "dokument",
+          "term": "Dokument",
+          "meaning": "documento",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Dokumente",
+          "examples": [
+            {
+              "text": "Das Dokument ist wichtig.",
+              "translation": "Il documento è importante."
+            },
+            {
+              "text": "Ich brauche ein Dokument für das Amt.",
+              "translation": "Mi serve un documento per l'ufficio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausweis",
+          "term": "Ausweis",
+          "meaning": "documento d'identità",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Ausweise",
+          "examples": [
+            {
+              "text": "Mein Ausweis ist neu.",
+              "translation": "Il mio documento d'identità è nuovo."
+            },
+            {
+              "text": "Ich habe meinen Ausweis vergessen.",
+              "translation": "Ho dimenticato il mio documento d'identità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "zustaendig",
+          "term": "zuständig",
+          "meaning": "competente (per: für + acc.)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Wer ist dafür zuständig?",
+              "translation": "Chi ne è competente?"
+            },
+            {
+              "text": "Das Amt ist dafür zuständig.",
+              "translation": "L'ufficio ne è competente."
+            }
+          ],
+          "governs": {
+            "case": "accusative",
+            "preposition": "für"
+          }
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "dringend",
+          "term": "dringend",
+          "meaning": "urgente; urgentemente",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich brauche dringend eine Auskunft.",
+              "translation": "Mi serve urgentemente un'informazione."
+            },
+            {
+              "text": "Das ist sehr dringend.",
+              "translation": "È molto urgente."
+            }
+          ],
+          "comparative": "dringender",
+          "superlative": "am dringendsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "kennen",
+            "stadt"
+          ],
+          "explanation": "Per una città si usa «kennen», regolare: «ich kenne». «wissen» vuole un fatto, non un luogo.",
+          "prompt": "Conosco questa città.",
+          "options": [
+            "Ich weiß die Stadt.",
+            "Ich kennen die Stadt.",
+            "Ich kenne die Stadt.",
+            "Ich kenne, die Stadt ist schön."
+          ],
+          "answer": 2,
+          "id": "wissen-oder-kennen-c-kennen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "wissen",
+            "rathaus"
+          ],
+          "explanation": "Un fatto con «dass» vuole «wissen». Dopo «dass» il verbo va in fondo: «... dass das Rathaus geöffnet ist.»",
+          "prompt": "So che il municipio è aperto.",
+          "options": [
+            "Ich weiß, dass das Rathaus geöffnet ist.",
+            "Ich kenne, dass das Rathaus geöffnet ist.",
+            "Ich weiß, dass das Rathaus ist geöffnet.",
+            "Ich weiß, dass geöffnet das Rathaus ist."
+          ],
+          "answer": 0,
+          "id": "wissen-oder-kennen-c-dass",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "kennen",
+            "kollegin"
+          ],
+          "explanation": "«kennen» vuole l'accusativo: «sie» per «die Kollegin» (femminile). «ihr» sarebbe dativo, «es» neutro, e «wissen» non va con una persona.",
+          "prompt": "Conosci la collega? – Sì, la conosco.",
+          "options": [
+            "Kennst du die Kollegin? – Ja, ich kenne ihr.",
+            "Kennst du die Kollegin? – Ja, ich weiß sie.",
+            "Kennst du die Kollegin? – Ja, ich kenne es.",
+            "Kennst du die Kollegin? – Ja, ich kenne sie."
+          ],
+          "answer": 3,
+          "id": "wissen-oder-kennen-c-sie",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wissen",
+            "amt"
+          ],
+          "explanation": "Un fatto con «dass»: «wissen». Alla terza persona è «er weiß», senza «-t».",
+          "prompt": "Er ___, dass das Amt geöffnet ist. (sa)",
+          "answers": [
+            "weiß"
+          ],
+          "full": "Er weiß, dass das Amt geöffnet ist.",
+          "id": "wissen-oder-kennen-f-wissen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "weißt",
+            "kennt",
+            "wissen"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wissen",
+            "ausweis",
+            "wichtig"
+          ],
+          "explanation": "Con «ihr» il verbo finisce in «-t»: «ihr wisst». Con «du» sarebbe «du weißt».",
+          "prompt": "Ihr ___, dass der Ausweis wichtig ist. (sapete)",
+          "answers": [
+            "wisst"
+          ],
+          "full": "Ihr wisst, dass der Ausweis wichtig ist.",
+          "id": "wissen-oder-kennen-f-wisst",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "weiß",
+            "weißt",
+            "wissen"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kennen",
+            "mann"
+          ],
+          "explanation": "Per una persona si usa «kennen»: «ich kenne». «wissen» non si usa con un nome di persona.",
+          "prompt": "Ich ___ den Mann nicht. (conosco)",
+          "answers": [
+            "kenne"
+          ],
+          "full": "Ich kenne den Mann nicht.",
+          "id": "wissen-oder-kennen-f-kenne",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "weiß",
+            "kennt",
+            "kennst"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "auskunft",
+            "schalter"
+          ],
+          "explanation": "«geben» cambia la vocale alla terza persona: «sie gibt». «Auskunft» è femminile: «eine Auskunft». «am» = «an dem». Anche «er gibt» è giusto.",
+          "prompt": "Allo sportello ti dà un'informazione.",
+          "answers": [
+            "Am Schalter gibt sie dir eine Auskunft.",
+            "Am Schalter gibt er dir eine Auskunft."
+          ],
+          "full": "Am Schalter gibt sie dir eine Auskunft.",
+          "id": "wissen-oder-kennen-t-auskunft",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "informieren",
+            "amt",
+            "oeffnungszeit"
+          ],
+          "explanation": "«informieren» vuole l'accusativo della persona: «dich». «über» + accusativo introduce l'argomento. «die Öffnungszeit» è femminile, plurale «Öffnungszeiten».",
+          "prompt": "L'ufficio ti informa sugli orari di apertura.",
+          "answers": [
+            "Das Amt informiert dich über die Öffnungszeiten."
+          ],
+          "full": "Das Amt informiert dich über die Öffnungszeiten.",
+          "id": "wissen-oder-kennen-t-informieren",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "zustaendig",
+            "dokument"
+          ],
+          "explanation": "«zuständig für» + accusativo: «für das Dokument». «das Dokument» è neutro.",
+          "prompt": "Chi è competente per il documento?",
+          "answers": [
+            "Wer ist für das Dokument zuständig?"
+          ],
+          "full": "Wer ist für das Dokument zuständig?",
+          "id": "wissen-oder-kennen-t-zustaendig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "dokument"
+          ],
+          "explanation": "«helfen» cambia la vocale: «er hilft». Dopo «mit» il dativo neutro: «mit dem Dokument». Si può anche iniziare con «Mir hilft ...».",
+          "prompt": "Il collega mi aiuta con il documento.",
+          "words": [
+            "Kollege",
+            "Dokument",
+            "Der",
+            "dem",
+            "hilft",
+            "mit",
+            "mir"
+          ],
+          "answer": [
+            "Der",
+            "Kollege",
+            "hilft",
+            "mir",
+            "mit",
+            "dem",
+            "Dokument"
+          ],
+          "orders": [
+            [
+              "Mir",
+              "hilft",
+              "der",
+              "Kollege",
+              "mit",
+              "dem",
+              "Dokument"
+            ]
+          ],
+          "id": "wissen-oder-kennen-r-dokument",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "ausweis",
+            "dringend"
+          ],
+          "explanation": "«dringend» vuol dire «urgentemente». «der Ausweis» è il documento d'identità.",
+          "spoken": "Ich brauche dringend meinen Ausweis.",
+          "options": [
+            "Mi serve domani il mio documento d'identità.",
+            "Mi serve urgentemente il mio documento d'identità.",
+            "Ho dimenticato il mio documento d'identità.",
+            "Mi serve urgentemente la mia carta."
+          ],
+          "answer": 1,
+          "id": "wissen-oder-kennen-h-ausweis",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "wissen",
+            "schalter"
+          ],
+          "explanation": "«wissen» + «dass»: il verbo va in fondo, «geöffnet ist». «der Schalter» è maschile.",
+          "spoken": "Ich weiß, dass der Schalter geöffnet ist.",
+          "answers": [
+            "Ich weiß, dass der Schalter geöffnet ist."
+          ],
+          "id": "wissen-oder-kennen-d-wissen",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "information"
+          ],
+          "explanation": "È «die Information», plurale «die Informationen». Le parole in «-ion» sono femminili.",
+          "noun": "Information",
+          "answer": "feminine",
+          "id": "wissen-oder-kennen-g-information",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "wissen-sie-wo",
+      "title": "Sa dove...?",
+      "canDo": "So fare domande indirette e gentili in un ufficio.",
+      "topic": "public",
+      "grammar": "Per chiedere in modo gentile si può nascondere la domanda in una frase più lunga: «Wissen Sie, wo das Amt ist?» o «Könnten Sie mir sagen, wann das Amt öffnet?» La parte con la parola interrogativa (wo, wann, wie, wer, was, warum) diventa una frase secondaria: il verbo va IN FONDO e c'è la virgola. Domanda diretta: «Wo ist das Amt?» Domanda indiretta: «Wissen Sie, wo das Amt ist?» Non si dice «Wissen Sie, wo ist das Amt?». Con un verbo modale in fondo c'è il modale: «Wissen Sie, wo ich das Formular ausfüllen kann?» Con un verbo separabile resta unito in fondo: «Wissen Sie, wann ich mich anmelden kann?» Si può anche usare un composto con «wo»: «Wissen Sie, wofür man die Kopie braucht?»",
+      "grammarTag": "indirect-question-w",
+      "intro": {
+        "text": "Domanda indiretta con parola interrogativa: verbo in fondo, con la virgola.",
+        "examples": [
+          {
+            "text": "Wissen Sie, wo das Amt ist?",
+            "translation": "Sa dove si trova l'ufficio?"
+          },
+          {
+            "text": "Könnten Sie mir sagen, wann das Amt öffnet?",
+            "translation": "Potrebbe dirmi quando apre l'ufficio?"
+          },
+          {
+            "text": "Ich weiß nicht, wie ich das Formular ausfüllen soll.",
+            "translation": "Non so come devo compilare il modulo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ausfuellen",
+          "term": "ausfüllen",
+          "meaning": "ausfüllen: compilare (un modulo)",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgefüllt",
+          "preterite": "füllte aus",
+          "examples": [
+            {
+              "text": "Ich fülle das Formular aus.",
+              "translation": "Compilo il modulo."
+            },
+            {
+              "text": "Wissen Sie, wie man das ausfüllt?",
+              "translation": "Sa come si compila?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "anmelden",
+          "term": "anmelden",
+          "meaning": "sich anmelden: registrarsi, iscriversi",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angemeldet",
+          "preterite": "meldete an",
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Ich melde mich im Rathaus an.",
+              "translation": "Mi registro in comune."
+            },
+            {
+              "text": "Wann kannst du dich anmelden?",
+              "translation": "Quando puoi registrarti?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anmeldung",
+          "term": "Anmeldung",
+          "meaning": "registrazione, iscrizione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Anmeldungen",
+          "examples": [
+            {
+              "text": "Die Anmeldung dauert zehn Minuten.",
+              "translation": "La registrazione dura dieci minuti."
+            },
+            {
+              "text": "Für die Anmeldung brauche ich meinen Ausweis.",
+              "translation": "Per la registrazione mi serve il documento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "antrag",
+          "term": "Antrag",
+          "meaning": "domanda, richiesta (formale)",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Anträge",
+          "examples": [
+            {
+              "text": "Der Antrag ist fertig.",
+              "translation": "La domanda è pronta."
+            },
+            {
+              "text": "Ich schreibe einen Antrag.",
+              "translation": "Scrivo una domanda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beantragen",
+          "term": "beantragen",
+          "meaning": "beantragen: richiedere (ufficialmente)",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beantragt",
+          "preterite": "beantragte",
+          "examples": [
+            {
+              "text": "Ich möchte ein Visum beantragen.",
+              "translation": "Vorrei richiedere un visto."
+            },
+            {
+              "text": "Wo kann ich das beantragen?",
+              "translation": "Dove posso richiederlo?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "unterschrift",
+          "term": "Unterschrift",
+          "meaning": "firma",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Unterschriften",
+          "examples": [
+            {
+              "text": "Ihre Unterschrift fehlt.",
+              "translation": "Manca la sua firma."
+            },
+            {
+              "text": "Ich brauche Ihre Unterschrift.",
+              "translation": "Mi serve la sua firma."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kopie",
+          "term": "Kopie",
+          "meaning": "copia, fotocopia",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Kopien",
+          "examples": [
+            {
+              "text": "Ich brauche eine Kopie.",
+              "translation": "Mi serve una copia."
+            },
+            {
+              "text": "Die Kopie ist gut.",
+              "translation": "La copia è buona."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "kopieren",
+          "term": "kopieren",
+          "meaning": "kopieren: copiare, fotocopiare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "kopiert",
+          "preterite": "kopierte",
+          "examples": [
+            {
+              "text": "Ich kopiere den Ausweis.",
+              "translation": "Fotocopio il documento d'identità."
+            },
+            {
+              "text": "Können Sie das kopieren?",
+              "translation": "Può fotocopiarlo?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "visum",
+          "term": "Visum",
+          "meaning": "visto",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Visa",
+          "examples": [
+            {
+              "text": "Ich brauche ein Visum.",
+              "translation": "Mi serve un visto."
+            },
+            {
+              "text": "Das Visum ist neu.",
+              "translation": "Il visto è nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "staatsangehoerigkeit",
+          "term": "Staatsangehörigkeit",
+          "meaning": "cittadinanza",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Staatsangehörigkeiten",
+          "examples": [
+            {
+              "text": "Meine Staatsangehörigkeit ist italienisch.",
+              "translation": "La mia cittadinanza è italiana."
+            },
+            {
+              "text": "Welche Staatsangehörigkeit haben Sie?",
+              "translation": "Che cittadinanza ha?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "familienstand",
+          "term": "Familienstand",
+          "meaning": "stato civile",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Familienstand steht im Formular.",
+              "translation": "Lo stato civile è nel modulo."
+            },
+            {
+              "text": "Was ist ein Familienstand?",
+              "translation": "Che cos'è uno stato civile?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geburtsdatum",
+          "term": "Geburtsdatum",
+          "meaning": "data di nascita",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Geburtsdaten",
+          "examples": [
+            {
+              "text": "Mein Geburtsdatum steht im Pass.",
+              "translation": "La mia data di nascita è sul passaporto."
+            },
+            {
+              "text": "Wie ist Ihr Geburtsdatum?",
+              "translation": "Qual è la sua data di nascita?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "ausfuellen",
+            "formular"
+          ],
+          "explanation": "Dopo «wo» il verbo va in fondo, e il modale è l'ultimo: «... ausfüllen kann». Il verbo separabile non si divide, perché c'è il modale.",
+          "prompt": "Sa dove posso compilare il modulo?",
+          "options": [
+            "Wissen Sie, wo kann ich das Formular ausfüllen?",
+            "Wissen Sie, wo ich kann das Formular ausfüllen?",
+            "Wissen Sie, wo ich das Formular ausfüllen kann?",
+            "Wissen Sie, wo ich das Formular kann ausfüllen?"
+          ],
+          "answer": 2,
+          "id": "wissen-sie-wo-c-wo",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "antrag"
+          ],
+          "explanation": "«Könnten Sie mir sagen» è molto gentile. Dopo «wann» il verbo va in fondo: «... fertig ist». «der Antrag» è maschile.",
+          "prompt": "Potrebbe dirmi quando la domanda sarà pronta?",
+          "options": [
+            "Könnten Sie mir sagen, wann der Antrag fertig ist?",
+            "Könnten Sie mir sagen, wann ist der Antrag fertig?",
+            "Könnten Sie mir sagen, wann der Antrag ist fertig?",
+            "Könnten Sie mir sagen, wann der Antrag fertig?"
+          ],
+          "answer": 0,
+          "id": "wissen-sie-wo-c-wann",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "kopie"
+          ],
+          "explanation": "«brauchen für» + cosa → «wofür». Dopo «wofür» il verbo va in fondo: «... braucht». «Für» da solo non apre la domanda.",
+          "prompt": "Sa a che cosa serve la copia?",
+          "options": [
+            "Wissen Sie, wofür braucht man die Kopie?",
+            "Wissen Sie, wofür man braucht die Kopie?",
+            "Wissen Sie, für man die Kopie braucht?",
+            "Wissen Sie, wofür man die Kopie braucht?"
+          ],
+          "answer": 3,
+          "id": "wissen-sie-wo-c-wofuer",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kopie"
+          ],
+          "explanation": "Per un luogo si chiede «wo». Dopo «wo» il verbo va in fondo: «... machen kann».",
+          "prompt": "Wissen Sie, ___ ich eine Kopie machen kann? (dove)",
+          "answers": [
+            "wo"
+          ],
+          "full": "Wissen Sie, wo ich eine Kopie machen kann?",
+          "id": "wissen-sie-wo-f-kopie",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wann",
+            "wie",
+            "wer"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "beantragen",
+            "visum"
+          ],
+          "explanation": "Per il tempo si chiede «wann». Dopo «wann» il verbo va in fondo: «... beantragen muss».",
+          "prompt": "Ich möchte wissen, ___ ich ein Visum beantragen muss. (quando)",
+          "answers": [
+            "wann"
+          ],
+          "full": "Ich möchte wissen, wann ich ein Visum beantragen muss.",
+          "id": "wissen-sie-wo-f-beantragen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wo",
+            "wie",
+            "wer"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "familienstand"
+          ],
+          "explanation": "Per chiedere che cosa sia una cosa si usa «was». «Weißt du» è la forma di «du» di «wissen».",
+          "prompt": "Weißt du, ___ ein Familienstand ist? (che cosa)",
+          "answers": [
+            "was"
+          ],
+          "full": "Weißt du, was ein Familienstand ist?",
+          "id": "wissen-sie-wo-f-familienstand",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wo",
+            "wer",
+            "wann"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ausfuellen",
+            "formular"
+          ],
+          "explanation": "«womit» = «mit was». Dopo «womit» il verbo va in fondo: «... ausfüllen muss». Anche «soll» è giusto.",
+          "prompt": "Non so con che cosa devo compilare il modulo.",
+          "answers": [
+            "Ich weiß nicht, womit ich das Formular ausfüllen muss.",
+            "Ich weiß nicht, womit ich das Formular ausfüllen soll."
+          ],
+          "full": "Ich weiß nicht, womit ich das Formular ausfüllen muss.",
+          "id": "wissen-sie-wo-t-womit",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "anmelden"
+          ],
+          "explanation": "«sich anmelden» è separabile e riflessivo. Con «muss» il verbo resta unito in fondo: «mich ... anmelden». «im» = «in dem».",
+          "prompt": "Devo registrarmi in comune.",
+          "answers": [
+            "Ich muss mich im Rathaus anmelden."
+          ],
+          "full": "Ich muss mich im Rathaus anmelden.",
+          "id": "wissen-sie-wo-t-anmelden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "unterschrift",
+            "kopie"
+          ],
+          "explanation": "Con «Sie» il possessivo è «Ihre», con la maiuscola: «Ihre Unterschrift» (femminile). «eine Kopie» è femminile.",
+          "prompt": "Mi serve la sua firma e una copia.",
+          "answers": [
+            "Ich brauche Ihre Unterschrift und eine Kopie."
+          ],
+          "full": "Ich brauche Ihre Unterschrift und eine Kopie.",
+          "id": "wissen-sie-wo-t-unterschrift",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "kopieren"
+          ],
+          "explanation": "«Könnten Sie» è molto gentile. Il verbo all'infinito va in fondo: «... kopieren». «bitte» può stare anche dopo «den Ausweis».",
+          "prompt": "Potrebbe fotocopiare il documento d'identità, per favore?",
+          "words": [
+            "kopieren",
+            "Könnten",
+            "Sie",
+            "bitte",
+            "Ausweis",
+            "den"
+          ],
+          "answer": [
+            "Könnten",
+            "Sie",
+            "bitte",
+            "den",
+            "Ausweis",
+            "kopieren"
+          ],
+          "orders": [
+            [
+              "Könnten",
+              "Sie",
+              "den",
+              "Ausweis",
+              "bitte",
+              "kopieren"
+            ]
+          ],
+          "id": "wissen-sie-wo-r-kopieren",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "staatsangehoerigkeit"
+          ],
+          "explanation": "«die Staatsangehörigkeit» è la cittadinanza. «Welche» chiede «quale».",
+          "spoken": "Welche Staatsangehörigkeit haben Sie?",
+          "options": [
+            "Che indirizzo ha?",
+            "Che cittadinanza ha?",
+            "Che visto ha?",
+            "Quale stato civile ha?"
+          ],
+          "answer": 1,
+          "id": "wissen-sie-wo-h-staatsangehoerigkeit",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "anmeldung"
+          ],
+          "explanation": "È «die Anmeldung», plurale «die Anmeldungen». Le parole in «-ung» sono femminili.",
+          "noun": "Anmeldung",
+          "answer": "feminine",
+          "id": "wissen-sie-wo-g-anmeldung",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "geburtsdatum"
+          ],
+          "explanation": "«das Geburtsdatum» è neutro: «mein». «im» = «in dem»: «im Pass».",
+          "spoken": "Mein Geburtsdatum steht im Pass.",
+          "answers": [
+            "Mein Geburtsdatum steht im Pass."
+          ],
+          "id": "wissen-sie-wo-d-geburtsdatum",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "ich-weiss-nicht-ob",
+      "title": "Non so se...",
+      "canDo": "So chiedere e dire «se» in banca, con «ob».",
+      "topic": "public",
+      "grammar": "Una domanda a cui si risponde sì o no, nascosta in una frase più lunga, comincia con «ob»: «Ist die Bank geöffnet?» → «Ich weiß nicht, ob die Bank geöffnet ist.» Come dopo «wo» o «wann», il verbo va IN FONDO e c'è la virgola. «Wissen Sie, ob ich hier Geld abheben kann?» Con un verbo modale, il modale sta in fondo: «... abheben kann». Non confondere «ob» e «wenn»: «ob» = «se» in una domanda indiretta, «wenn» = «se, quando» in una condizione. «Ich weiß nicht, ob die Bank geöffnet ist» ma «Wenn du Geld sparst, hast du mehr.» Non si dice «Ich weiß nicht, wenn die Bank geöffnet ist». E non si dice «dass» al posto di «ob»: «dass» introduce un fatto, «ob» una domanda.",
+      "grammarTag": "indirect-question-ob",
+      "intro": {
+        "text": "«ob» = se (domanda sì/no indiretta): verbo in fondo. «wenn» solo per una condizione.",
+        "examples": [
+          {
+            "text": "Ich weiß nicht, ob die Bank geöffnet ist.",
+            "translation": "Non so se la banca è aperta."
+          },
+          {
+            "text": "Wissen Sie, ob ich hier Geld abheben kann?",
+            "translation": "Sa se posso prelevare qui?"
+          },
+          {
+            "text": "Wenn du sparst, hast du mehr Geld.",
+            "translation": "Se risparmi, hai più soldi."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "ob",
+          "term": "ob",
+          "meaning": "ob: se (in una domanda indiretta sì/no)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich weiß nicht, ob die Bank geöffnet ist.",
+              "translation": "Non so se la banca è aperta."
+            },
+            {
+              "text": "Weißt du, ob man hier bar bezahlen kann?",
+              "translation": "Sai se si può pagare in contanti qui?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "konto",
+          "term": "Konto",
+          "meaning": "conto (in banca)",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Konten",
+          "examples": [
+            {
+              "text": "Ich habe ein neues Konto.",
+              "translation": "Ho un conto nuovo."
+            },
+            {
+              "text": "Das Konto ist neu.",
+              "translation": "Il conto è nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ueberweisen",
+          "term": "überweisen",
+          "meaning": "überweisen: fare un bonifico, trasferire",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "überwiesen",
+          "preterite": "überwies",
+          "examples": [
+            {
+              "text": "Ich überweise das Geld morgen.",
+              "translation": "Faccio il bonifico domani."
+            },
+            {
+              "text": "Können Sie mir das Geld überweisen?",
+              "translation": "Può farmi un bonifico?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abheben",
+          "term": "abheben",
+          "meaning": "abheben: prelevare",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgehoben",
+          "preterite": "hob ab",
+          "examples": [
+            {
+              "text": "Ich hebe Geld ab.",
+              "translation": "Prelevo dei soldi."
+            },
+            {
+              "text": "Wo kann ich Geld abheben?",
+              "translation": "Dove posso prelevare dei soldi?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bargeld",
+          "term": "Bargeld",
+          "meaning": "contanti",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe kein Bargeld.",
+              "translation": "Non ho contanti."
+            },
+            {
+              "text": "Bargeld ist hier möglich.",
+              "translation": "Qui si può pagare in contanti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geldautomat",
+          "term": "Geldautomat",
+          "meaning": "bancomat, sportello automatico",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Geldautomaten",
+          "examples": [
+            {
+              "text": "Der Geldautomat ist hier.",
+              "translation": "Il bancomat è qui."
+            },
+            {
+              "text": "Der Geldautomat nimmt meine Karte nicht.",
+              "translation": "Il bancomat non accetta la mia carta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "sparen",
+          "term": "sparen",
+          "meaning": "sparen: risparmiare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gespart",
+          "preterite": "sparte",
+          "examples": [
+            {
+              "text": "Ich spare jeden Monat Geld.",
+              "translation": "Risparmio soldi ogni mese."
+            },
+            {
+              "text": "Wenn du sparst, hast du mehr.",
+              "translation": "Se risparmi, hai di più."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gebuehr",
+          "term": "Gebühr",
+          "meaning": "tassa, commissione",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Gebühren",
+          "examples": [
+            {
+              "text": "Die Gebühr ist klein.",
+              "translation": "La commissione è piccola."
+            },
+            {
+              "text": "Die Gebühr für das Konto ist hoch.",
+              "translation": "La commissione per il conto è alta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "betrag",
+          "term": "Betrag",
+          "meaning": "importo",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Beträge",
+          "examples": [
+            {
+              "text": "Der Betrag ist klein.",
+              "translation": "L'importo è piccolo."
+            },
+            {
+              "text": "Wie hoch ist der Betrag?",
+              "translation": "Quanto è alto l'importo?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "eroeffnen",
+          "term": "eröffnen",
+          "meaning": "eröffnen: aprire (un conto), inaugurare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "eröffnet",
+          "preterite": "eröffnete",
+          "examples": [
+            {
+              "text": "Ich möchte ein Konto eröffnen.",
+              "translation": "Vorrei aprire un conto."
+            },
+            {
+              "text": "Das Geschäft eröffnet morgen.",
+              "translation": "Il negozio apre domani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geheimzahl",
+          "term": "Geheimzahl",
+          "meaning": "codice segreto, PIN",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Geheimzahlen",
+          "examples": [
+            {
+              "text": "Ich habe meine Geheimzahl vergessen.",
+              "translation": "Ho dimenticato il mio PIN."
+            },
+            {
+              "text": "Die Geheimzahl ist wichtig.",
+              "translation": "Il PIN è importante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "monatlich",
+          "term": "monatlich",
+          "meaning": "mensile; ogni mese",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Die monatliche Gebühr ist klein.",
+              "translation": "La commissione mensile è piccola."
+            },
+            {
+              "text": "Ich spare monatlich.",
+              "translation": "Risparmio ogni mese."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "ob",
+            "bank"
+          ],
+          "explanation": "Una domanda sì/no indiretta comincia con «ob», non con «wenn» né con «dass». Dopo «ob» il verbo va in fondo: «... geöffnet ist».",
+          "prompt": "Non so se la banca è aperta.",
+          "options": [
+            "Ich weiß nicht, wenn die Bank geöffnet ist.",
+            "Ich weiß nicht, ob ist die Bank geöffnet.",
+            "Ich weiß nicht, ob die Bank geöffnet ist.",
+            "Ich weiß nicht, dass die Bank geöffnet ist."
+          ],
+          "answer": 2,
+          "id": "ich-weiss-nicht-ob-c-ob",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "abheben",
+            "geld"
+          ],
+          "explanation": "«ob» apre la domanda indiretta e manda il verbo in fondo. Il modale è l'ultimo: «... abheben kann».",
+          "prompt": "Sa se posso prelevare dei soldi qui?",
+          "options": [
+            "Wissen Sie, ob ich hier Geld abheben kann?",
+            "Wissen Sie, ob kann ich hier Geld abheben?",
+            "Wissen Sie, wenn ich hier Geld abheben kann?",
+            "Wissen Sie, ob ich hier Geld kann abheben?"
+          ],
+          "answer": 0,
+          "id": "ich-weiss-nicht-ob-c-abheben",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "sparen"
+          ],
+          "explanation": "Una condizione si apre con «wenn», non con «ob». Dopo la frase con «wenn» il verbo viene subito: «..., hast du ...».",
+          "prompt": "Se risparmi ogni mese, hai più soldi.",
+          "options": [
+            "Ob du jeden Monat sparst, hast du mehr Geld.",
+            "Wenn du jeden Monat sparst, du hast mehr Geld.",
+            "Wenn du jeden Monat sparen, hast du mehr Geld.",
+            "Wenn du jeden Monat sparst, hast du mehr Geld."
+          ],
+          "answer": 3,
+          "id": "ich-weiss-nicht-ob-c-sparen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ob",
+            "bar"
+          ],
+          "explanation": "Una domanda sì/no indiretta comincia con «ob». «wenn» e «dass» non vanno qui.",
+          "prompt": "Weißt du, ___ man hier bar bezahlen kann? (se)",
+          "answers": [
+            "ob"
+          ],
+          "full": "Weißt du, ob man hier bar bezahlen kann?",
+          "id": "ich-weiss-nicht-ob-f-ob",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wenn",
+            "dass",
+            "wo"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ueberweisen",
+            "geld"
+          ],
+          "explanation": "«überweisen» non è separabile: «ich überweise», e si scrive tutto attaccato.",
+          "prompt": "Ich ___ das Geld morgen. (faccio il bonifico)",
+          "answers": [
+            "überweise"
+          ],
+          "full": "Ich überweise das Geld morgen.",
+          "id": "ich-weiss-nicht-ob-f-ueberweisen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gebuehr",
+            "konto"
+          ],
+          "explanation": "«die Gebühr» è femminile, plurale «die Gebühren». «Konto» è neutro.",
+          "prompt": "Die ___ für das Konto ist klein. (commissione)",
+          "answers": [
+            "Gebühr"
+          ],
+          "full": "Die Gebühr für das Konto ist klein.",
+          "id": "ich-weiss-nicht-ob-f-gebuehr",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "geldautomat",
+            "bargeld",
+            "abheben"
+          ],
+          "explanation": "«abheben» è separabile: «ich hebe ... ab». «am Geldautomaten» è dativo con «-en». «das Bargeld» non ha plurale.",
+          "prompt": "Prelevo contanti al bancomat.",
+          "answers": [
+            "Ich hebe am Geldautomaten Bargeld ab.",
+            "Ich hebe Bargeld am Geldautomaten ab."
+          ],
+          "full": "Ich hebe am Geldautomaten Bargeld ab.",
+          "id": "ich-weiss-nicht-ob-t-geldautomat",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "betrag",
+            "monatlich"
+          ],
+          "explanation": "«der Betrag» è maschile. «monatlich» vuol dire «ogni mese». Dopo il numero «Euro» non cambia.",
+          "prompt": "L'importo è di cento euro al mese.",
+          "answers": [
+            "Der Betrag ist monatlich hundert Euro."
+          ],
+          "full": "Der Betrag ist monatlich hundert Euro.",
+          "id": "ich-weiss-nicht-ob-t-betrag",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "geheimzahl"
+          ],
+          "explanation": "«die Geheimzahl» è femminile. Il perfetto di «vergessen» è «habe vergessen».",
+          "prompt": "Ho dimenticato il codice segreto.",
+          "answers": [
+            "Ich habe die Geheimzahl vergessen."
+          ],
+          "full": "Ich habe die Geheimzahl vergessen.",
+          "id": "ich-weiss-nicht-ob-t-geheimzahl",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ueberweisen",
+            "geld"
+          ],
+          "explanation": "Dopo «ob» il verbo va in fondo e il modale è l'ultimo: «... überweisen kann».",
+          "prompt": "Chiedo se posso fare un bonifico.",
+          "words": [
+            "kann",
+            "frage",
+            "Ich",
+            "überweisen",
+            "Geld",
+            "ob",
+            "ich"
+          ],
+          "answer": [
+            "Ich",
+            "frage",
+            "ob",
+            "ich",
+            "Geld",
+            "überweisen",
+            "kann"
+          ],
+          "id": "ich-weiss-nicht-ob-r-ueberweisen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "konto",
+            "eroeffnen"
+          ],
+          "explanation": "«eröffnen» vuol dire «aprire» un conto. «ein Konto» è un conto in banca.",
+          "spoken": "Kann ich hier ein Konto eröffnen?",
+          "options": [
+            "Posso chiudere qui il conto?",
+            "Posso aprire qui un conto?",
+            "Posso prelevare qui dal conto?",
+            "Posso aprire qui una carta?"
+          ],
+          "answer": 1,
+          "id": "ich-weiss-nicht-ob-h-eroeffnen",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "konto"
+          ],
+          "explanation": "È «das Konto», plurale «die Konten». Le parole in «-o» prese dall'italiano sono quasi sempre neutre.",
+          "noun": "Konto",
+          "answer": "neuter",
+          "id": "ich-weiss-nicht-ob-g-konto",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "konto"
+          ],
+          "explanation": "«hundert» e «Euro» non cambiano. «im Jahr» = «in dem Jahr»: «ogni anno».",
+          "spoken": "Das Konto kostet hundert Euro im Jahr.",
+          "answers": [
+            "Das Konto kostet hundert Euro im Jahr."
+          ],
+          "id": "ich-weiss-nicht-ob-d-kosten",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "bei-der-post",
+      "title": "Alla posta",
+      "canDo": "So usare «bei», «gegenüber» e «von» alla posta.",
+      "topic": "public",
+      "grammar": "Tre piccole parole vogliono sempre il dativo. «Bei» indica dove ci si TROVA, presso una persona o un luogo: «Ich bin bei meiner Freundin.» (sono da lei). Per ANDARE si dice «zu»: «Ich gehe zu meiner Freundin.» «Gegenüber» vuol dire «di fronte a»: «Die Bank ist gegenüber der Post.» «Von» al posto del genitivo: «Das Paket von meiner Schwester.» Con un nome proprio basta la «-s»: «Annas Paket». Con i pronomi, il pronome accusativo viene prima del dativo: «Ich schicke es dir zurück», mai «Ich schicke dir es zurück». Errori tipici: «Ich gehe bei der Post» (per andare serve «zur Post»), «gegenüber die Post» (serve il dativo: «der Post») e «von meine Schwester» (dopo «von» c'è il dativo: «von meiner Schwester»).",
+      "grammarTag": "dative-prepositions-bei-von",
+      "intro": {
+        "text": "bei, gegenüber, von vogliono il dativo. bei = presso (stato), per andare si usa zu.",
+        "examples": [
+          {
+            "text": "Ich bin bei meiner Freundin.",
+            "translation": "Sono da (presso) la mia amica."
+          },
+          {
+            "text": "Die Bank ist gegenüber der Post.",
+            "translation": "La banca è di fronte alla posta."
+          },
+          {
+            "text": "Das Paket von meiner Schwester ist hier.",
+            "translation": "Il pacco di mia sorella è qui."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "bei",
+          "term": "bei",
+          "meaning": "bei + dativo: presso, da (stato in luogo, a casa di qualcuno)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich bin bei meiner Freundin.",
+              "translation": "Sono da (presso) la mia amica."
+            },
+            {
+              "text": "Wir warten bei der Post.",
+              "translation": "Aspettiamo alla posta."
+            }
+          ],
+          "governs": {
+            "case": "dative"
+          }
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "gegenueber",
+          "term": "gegenüber",
+          "meaning": "gegenüber + dativo: di fronte a",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Die Bank ist gegenüber der Post.",
+              "translation": "La banca è di fronte alla posta."
+            },
+            {
+              "text": "Gegenüber dem Amt ist ein Café.",
+              "translation": "Di fronte all'ufficio c'è un bar."
+            }
+          ],
+          "governs": {
+            "case": "dative"
+          }
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "von-possession",
+          "term": "von",
+          "meaning": "von + dativo: di (al posto del genitivo); da (una persona)",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Paket von meiner Schwester ist hier.",
+              "translation": "Il pacco di mia sorella è qui."
+            },
+            {
+              "text": "Ich habe einen Brief von der Bank.",
+              "translation": "Ho una lettera dalla banca."
+            }
+          ],
+          "governs": {
+            "case": "dative"
+          }
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "paket",
+          "term": "Paket",
+          "meaning": "pacco, pacchetto",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Pakete",
+          "examples": [
+            {
+              "text": "Das Paket ist schwer.",
+              "translation": "Il pacco è pesante."
+            },
+            {
+              "text": "Ich schicke ein Paket.",
+              "translation": "Spedisco un pacco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "briefmarke",
+          "term": "Briefmarke",
+          "meaning": "francobollo",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Briefmarken",
+          "examples": [
+            {
+              "text": "Ich brauche eine Briefmarke.",
+              "translation": "Mi serve un francobollo."
+            },
+            {
+              "text": "Die Briefmarke ist teuer.",
+              "translation": "Il francobollo è caro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umschlag",
+          "term": "Umschlag",
+          "meaning": "busta",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Umschläge",
+          "examples": [
+            {
+              "text": "Ich brauche einen Umschlag.",
+              "translation": "Mi serve una busta."
+            },
+            {
+              "text": "Der Umschlag ist klein.",
+              "translation": "La busta è piccola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "absender",
+          "term": "Absender",
+          "meaning": "mittente",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Absender",
+          "examples": [
+            {
+              "text": "Der Absender steht links.",
+              "translation": "Il mittente è a sinistra."
+            },
+            {
+              "text": "Wer ist der Absender?",
+              "translation": "Chi è il mittente?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "empfaenger",
+          "term": "Empfänger",
+          "meaning": "destinatario",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Empfänger",
+          "examples": [
+            {
+              "text": "Der Empfänger wohnt in der Stadt.",
+              "translation": "Il destinatario abita in città."
+            },
+            {
+              "text": "Wer ist der Empfänger?",
+              "translation": "Chi è il destinatario?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "wiegen",
+          "term": "wiegen",
+          "meaning": "wiegen: pesare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gewogen",
+          "preterite": "wog",
+          "examples": [
+            {
+              "text": "Das Paket wiegt zwei Kilo.",
+              "translation": "Il pacco pesa due chili."
+            },
+            {
+              "text": "Wie viel wiegt der Brief?",
+              "translation": "Quanto pesa la lettera?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "liefern",
+          "term": "liefern",
+          "meaning": "liefern: consegnare, fornire",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geliefert",
+          "preterite": "lieferte",
+          "examples": [
+            {
+              "text": "Wir liefern das Paket morgen.",
+              "translation": "Consegniamo il pacco domani."
+            },
+            {
+              "text": "Die Post liefert die Briefe.",
+              "translation": "La posta consegna le lettere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lieferung",
+          "term": "Lieferung",
+          "meaning": "consegna, fornitura",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Lieferungen",
+          "examples": [
+            {
+              "text": "Die Lieferung ist schon hier.",
+              "translation": "La consegna è già qui."
+            },
+            {
+              "text": "Die Lieferung kommt morgen.",
+              "translation": "La consegna arriva domani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zurueckschicken",
+          "term": "zurückschicken",
+          "meaning": "zurückschicken: rimandare indietro",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "zurückgeschickt",
+          "preterite": "schickte zurück",
+          "examples": [
+            {
+              "text": "Ich schicke das Paket zurück.",
+              "translation": "Rimando indietro il pacco."
+            },
+            {
+              "text": "Er schickt es mir zurück.",
+              "translation": "Me lo rimanda."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "bei",
+            "freundin"
+          ],
+          "explanation": "«bei» + dativo dice dove sei: «bei meiner Freundin» (femminile, dativo: «meiner»). «zu» indica il movimento: «Ich gehe zu meiner Freundin.»",
+          "prompt": "Oggi sono da (a casa di) la mia amica.",
+          "options": [
+            "Ich bin heute zu meiner Freundin.",
+            "Ich bin heute bei meine Freundin.",
+            "Ich bin heute bei meiner Freundin.",
+            "Ich bin heute bei meinen Freundin."
+          ],
+          "answer": 2,
+          "id": "bei-der-post-c-bei",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "gegenueber",
+            "bank",
+            "post"
+          ],
+          "explanation": "«gegenüber» vuole il dativo: «der Post». «die Post» è femminile, dativo «der». L'articolo non si omette.",
+          "prompt": "La banca è di fronte alla posta.",
+          "options": [
+            "Die Bank ist gegenüber der Post.",
+            "Die Bank ist gegenüber die Post.",
+            "Die Bank ist gegenüber von die Post.",
+            "Die Bank ist gegenüber Post."
+          ],
+          "answer": 0,
+          "id": "bei-der-post-c-gegenueber",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "von-possession",
+            "paket"
+          ],
+          "explanation": "«von» vuole il dativo: «von meiner Schwester» (femminile, dativo: «meiner»). «von» + dativo sostituisce il genitivo.",
+          "prompt": "Il pacco di mia sorella è qui.",
+          "options": [
+            "Das Paket von meine Schwester ist hier.",
+            "Das Paket von meinen Schwester ist hier.",
+            "Das Paket von meinem Schwester ist hier.",
+            "Das Paket von meiner Schwester ist hier."
+          ],
+          "answer": 3,
+          "id": "bei-der-post-c-von",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "bei"
+          ],
+          "explanation": "«bei» + dativo: «bei meiner Schwester». Dice dove si è, quindi non «zu».",
+          "prompt": "Wir sind heute ___ meiner Schwester. (a casa di)",
+          "answers": [
+            "bei"
+          ],
+          "full": "Wir sind heute bei meiner Schwester.",
+          "id": "bei-der-post-f-bei",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "zu",
+            "von",
+            "nach"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gegenueber",
+            "amt"
+          ],
+          "explanation": "«gegenüber» + dativo: «gegenüber dem Bahnhof». «das Amt» è neutro, ma «dem» riguarda «der Bahnhof».",
+          "prompt": "Das Amt ist ___ dem Bahnhof. (di fronte a)",
+          "answers": [
+            "gegenüber"
+          ],
+          "full": "Das Amt ist gegenüber dem Bahnhof.",
+          "id": "bei-der-post-f-gegenueber",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "absender",
+            "brief"
+          ],
+          "explanation": "«der Absender» è il mittente, di solito a sinistra. Chi riceve è «der Empfänger».",
+          "prompt": "Auf dem Brief steht links der ___. (mittente)",
+          "answers": [
+            "Absender"
+          ],
+          "full": "Auf dem Brief steht links der Absender.",
+          "id": "bei-der-post-f-absender",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "wiegen",
+            "paket"
+          ],
+          "explanation": "«wiegen» è regolare: «es wiegt». Dopo il numero «Kilo» non cambia.",
+          "prompt": "Il pacco pesa due chili.",
+          "answers": [
+            "Das Paket wiegt zwei Kilo."
+          ],
+          "full": "Das Paket wiegt zwei Kilo.",
+          "id": "bei-der-post-t-wiegen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "liefern",
+            "paket"
+          ],
+          "explanation": "Con un nome proprio si aggiunge «-s»: «Annas Paket». «Paket» è neutro. Anche «morgen» può stare prima di «Annas Paket».",
+          "prompt": "Consegniamo il pacco di Anna domani.",
+          "answers": [
+            "Wir liefern Annas Paket morgen.",
+            "Wir liefern morgen Annas Paket."
+          ],
+          "full": "Wir liefern Annas Paket morgen.",
+          "id": "bei-der-post-t-liefern",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "lieferung",
+            "empfaenger"
+          ],
+          "explanation": "«bekommen» vuole l'accusativo: «die Lieferung». «der Empfänger» è maschile.",
+          "prompt": "Il destinatario riceve la consegna domani.",
+          "answers": [
+            "Der Empfänger bekommt die Lieferung morgen.",
+            "Der Empfänger bekommt morgen die Lieferung."
+          ],
+          "full": "Der Empfänger bekommt die Lieferung morgen.",
+          "id": "bei-der-post-t-lieferung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "zurueckschicken"
+          ],
+          "explanation": "Il pronome accusativo precede il dativo: «es dir», non «dir es». Il verbo separabile lascia «zurück» in fondo.",
+          "prompt": "Te lo rimando domani.",
+          "words": [
+            "Ich",
+            "zurück",
+            "schicke",
+            "morgen",
+            "dir",
+            "es"
+          ],
+          "answer": [
+            "Ich",
+            "schicke",
+            "es",
+            "dir",
+            "morgen",
+            "zurück"
+          ],
+          "orders": [
+            [
+              "Morgen",
+              "schicke",
+              "ich",
+              "es",
+              "dir",
+              "zurück"
+            ]
+          ],
+          "id": "bei-der-post-r-zurueckschicken",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "briefmarke",
+            "umschlag"
+          ],
+          "explanation": "«die Briefmarke» è il francobollo, «der Umschlag» la busta.",
+          "spoken": "Ich brauche eine Briefmarke und einen Umschlag.",
+          "options": [
+            "Mi serve una cartolina e un pacco.",
+            "Mi serve un francobollo e una busta.",
+            "Mi serve un francobollo e un indirizzo.",
+            "Mi serve una busta e un mittente."
+          ],
+          "answer": 1,
+          "id": "bei-der-post-h-briefmarke",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "paket"
+          ],
+          "explanation": "È «das Paket», plurale «die Pakete». Attenzione: non è «der».",
+          "noun": "Paket",
+          "answer": "neuter",
+          "id": "bei-der-post-g-paket",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "zurueckschicken"
+          ],
+          "explanation": "Il pronome accusativo precede il dativo: «es mir». Il verbo separabile lascia «zurück» in fondo.",
+          "spoken": "Er schickt es mir heute zurück.",
+          "answers": [
+            "Er schickt es mir heute zurück."
+          ],
+          "id": "bei-der-post-d-zurueckschicken",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "es-ist-nicht-einfach-zu",
+      "title": "Non è facile...",
+      "canDo": "So dire che cosa è facile, difficile o importante da fare.",
+      "topic": "public",
+      "grammar": "Dopo molte espressioni il secondo verbo va all'infinito con «zu»: «Es ist nicht einfach, das Formular auszufüllen.» «Ich versuche, rechtzeitig zu kommen.» «Er verspricht, mir zu helfen.» Il «zu» sta prima dell'infinito: «zu helfen», «zu schicken». Con un verbo separabile «zu» va in mezzo e si scrive attaccato: «anrufen» → «anzurufen», «zurückschicken» → «zurückzuschicken», «ausfüllen» → «auszufüllen». Dopo un verbo modale NON c'è «zu»: «Ich muss die Frist verlängern.» Si usa «zu» con «versuchen», «versprechen», «vorhaben», «schaffen» e dopo «Es ist einfach / schwierig / wichtig». Errori tipici: «Es ist schwierig verstehen» (manca «zu») e «zu anrufen» (si scrive «anzurufen»). Si può anche dire «Er verspricht, dass er mir hilft»: stesso senso, con «dass».",
+      "grammarTag": "infinitive-zu",
+      "intro": {
+        "text": "espressione + infinito con zu: Es ist einfach, ... zu ...; separabili: anzurufen, auszufüllen.",
+        "examples": [
+          {
+            "text": "Es ist nicht einfach, das Formular auszufüllen.",
+            "translation": "Non è facile compilare il modulo."
+          },
+          {
+            "text": "Ich versuche, rechtzeitig zu kommen.",
+            "translation": "Cerco di arrivare in tempo."
+          },
+          {
+            "text": "Er verspricht, mir zu helfen.",
+            "translation": "Promette di aiutarmi."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "versuchen",
+          "term": "versuchen",
+          "meaning": "versuchen: provare, cercare di",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "versucht",
+          "preterite": "versuchte",
+          "examples": [
+            {
+              "text": "Ich versuche, rechtzeitig zu kommen.",
+              "translation": "Cerco di arrivare in tempo."
+            },
+            {
+              "text": "Wir versuchen es noch einmal.",
+              "translation": "Ci proviamo ancora una volta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "versprechen",
+          "term": "versprechen",
+          "meaning": "versprechen: promettere",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "versprochen",
+          "preterite": "versprach",
+          "present": {
+            "du": "versprichst",
+            "er": "verspricht"
+          },
+          "examples": [
+            {
+              "text": "Er verspricht, mir zu helfen.",
+              "translation": "Promette di aiutarmi."
+            },
+            {
+              "text": "Ich verspreche es dir.",
+              "translation": "Te lo prometto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vorhaben",
+          "term": "vorhaben",
+          "meaning": "vorhaben: avere in programma, avere intenzione di",
+          "level": "A2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "vorgehabt",
+          "preterite": "hatte vor",
+          "examples": [
+            {
+              "text": "Ich habe heute viel vor.",
+              "translation": "Oggi ho molte cose in programma."
+            },
+            {
+              "text": "Ich habe vor, morgen anzufangen.",
+              "translation": "Ho intenzione di cominciare domani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erledigen",
+          "term": "erledigen",
+          "meaning": "erledigen: sbrigare, portare a termine",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erledigt",
+          "preterite": "erledigte",
+          "examples": [
+            {
+              "text": "Ich erledige das heute.",
+              "translation": "Lo sbrigo oggi."
+            },
+            {
+              "text": "Wir müssen alles rechtzeitig erledigen.",
+              "translation": "Dobbiamo sbrigare tutto in tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schaffen",
+          "term": "schaffen",
+          "meaning": "schaffen: riuscire a, farcela",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschafft",
+          "preterite": "schaffte",
+          "examples": [
+            {
+              "text": "Ich schaffe es nicht.",
+              "translation": "Non ce la faccio."
+            },
+            {
+              "text": "Sie schafft es, rechtzeitig zu kommen.",
+              "translation": "Riesce ad arrivare in tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "einfach",
+          "term": "einfach",
+          "meaning": "facile, semplice",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Das Formular ist einfach.",
+              "translation": "Il modulo è semplice."
+            },
+            {
+              "text": "Es ist nicht einfach, das zu verstehen.",
+              "translation": "Non è facile capirlo."
+            }
+          ],
+          "comparative": "einfacher",
+          "superlative": "am einfachsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "schwierig",
+          "term": "schwierig",
+          "meaning": "difficile",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Die Frage ist schwierig.",
+              "translation": "La domanda è difficile."
+            },
+            {
+              "text": "Es ist schwierig, alles zu verstehen.",
+              "translation": "È difficile capire tutto."
+            }
+          ],
+          "comparative": "schwieriger",
+          "superlative": "am schwierigsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "rechtzeitig",
+          "term": "rechtzeitig",
+          "meaning": "rechtzeitig: in tempo, puntualmente",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "Ich komme rechtzeitig.",
+              "translation": "Arrivo in tempo."
+            },
+            {
+              "text": "Der Antrag muss rechtzeitig hier sein.",
+              "translation": "La domanda deve arrivare in tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verlaengern",
+          "term": "verlängern",
+          "meaning": "verlängern: prorogare, allungare",
+          "level": "A2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verlängert",
+          "preterite": "verlängerte",
+          "examples": [
+            {
+              "text": "Können Sie die Frist verlängern?",
+              "translation": "Può prorogare la scadenza?"
+            },
+            {
+              "text": "Ich möchte mein Visum verlängern.",
+              "translation": "Vorrei prorogare il mio visto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "frist",
+          "term": "Frist",
+          "meaning": "scadenza, termine",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Fristen",
+          "examples": [
+            {
+              "text": "Die Frist ist kurz.",
+              "translation": "La scadenza è breve."
+            },
+            {
+              "text": "Wann ist die Frist?",
+              "translation": "Quando è la scadenza?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geduld",
+          "term": "Geduld",
+          "meaning": "pazienza",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe keine Geduld.",
+              "translation": "Non ho pazienza."
+            },
+            {
+              "text": "Mit Geduld geht es besser.",
+              "translation": "Con pazienza va meglio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hilfe",
+          "term": "Hilfe",
+          "meaning": "aiuto",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Hilfen",
+          "examples": [
+            {
+              "text": "Ich brauche Ihre Hilfe.",
+              "translation": "Mi serve il suo aiuto."
+            },
+            {
+              "text": "Danke für deine Hilfe!",
+              "translation": "Grazie per il tuo aiuto!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "einfach"
+          ],
+          "explanation": "Dopo «Es ist einfach» serve «zu» + infinito. Con un verbo separabile «zu» va in mezzo: «aus-zu-füllen», tutto attaccato.",
+          "prompt": "Non è facile compilare il modulo.",
+          "options": [
+            "Es ist nicht einfach, das Formular zu ausfüllen.",
+            "Es ist nicht einfach, das Formular ausfüllen.",
+            "Es ist nicht einfach, das Formular auszufüllen.",
+            "Es ist nicht einfach, das Formular auszufüllen zu."
+          ],
+          "answer": 2,
+          "id": "es-ist-nicht-einfach-zu-c-einfach",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "versuchen",
+            "rechtzeitig",
+            "antrag"
+          ],
+          "explanation": "Dopo «sollte» non c'è «zu», ma dopo «versuchen» sì: «... rechtzeitig zu schicken». «zu» sta prima dell'infinito.",
+          "prompt": "Dovresti provare a mandare la domanda in tempo.",
+          "options": [
+            "Du solltest versuchen, den Antrag rechtzeitig zu schicken.",
+            "Du solltest versuchen, den Antrag rechtzeitig schicken.",
+            "Du solltest versuchen, den Antrag zu rechtzeitig schicken.",
+            "Du solltest versuchen, den Antrag rechtzeitig zu geschickt."
+          ],
+          "answer": 0,
+          "id": "es-ist-nicht-einfach-zu-c-versuchen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "schwierig",
+            "frist",
+            "verstehen"
+          ],
+          "explanation": "Dopo «Es ist schwierig» serve «zu» + infinito: «zu verstehen». L'infinito non cambia.",
+          "prompt": "È difficile capire la scadenza.",
+          "options": [
+            "Es ist schwierig, die Frist verstehen.",
+            "Es ist schwierig, die Frist zu verstanden.",
+            "Es ist schwierig, die Frist zu verstehe.",
+            "Es ist schwierig, die Frist zu verstehen."
+          ],
+          "answer": 3,
+          "id": "es-ist-nicht-einfach-zu-c-schwierig",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verlaengern",
+            "frist"
+          ],
+          "explanation": "Dopo «müssen» non c'è «zu»: «müssen ... verlängern». L'infinito va in fondo.",
+          "prompt": "Wir müssen die Frist ___. (prorogare)",
+          "answers": [
+            "verlängern"
+          ],
+          "full": "Wir müssen die Frist verlängern.",
+          "id": "es-ist-nicht-einfach-zu-f-verlaengern",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "lust"
+          ],
+          "explanation": "Con un verbo separabile «zu» va in mezzo: «an-zu-rufen», tutto attaccato. Non si dice «zu anrufen».",
+          "prompt": "Ich habe keine Lust, ihn ___. (chiamare)",
+          "answers": [
+            "anzurufen"
+          ],
+          "full": "Ich habe keine Lust, ihn anzurufen.",
+          "id": "es-ist-nicht-einfach-zu-f-anzurufen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "geduld"
+          ],
+          "explanation": "«die Geduld» è femminile e non ha plurale. Si dice «viel Geduld», senza articolo.",
+          "prompt": "Wir brauchen viel ___. (pazienza)",
+          "answers": [
+            "Geduld"
+          ],
+          "full": "Wir brauchen viel Geduld.",
+          "id": "es-ist-nicht-einfach-zu-f-geduld",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "versprechen"
+          ],
+          "explanation": "Alla terza persona «versprechen» cambia la vocale: «er verspricht». Dopo «dass» il verbo va in fondo: «... dass er mir hilft». Si può dire anche «Er verspricht, mir zu helfen».",
+          "prompt": "Promette che mi aiuta.",
+          "answers": [
+            "Er verspricht, dass er mir hilft."
+          ],
+          "full": "Er verspricht, dass er mir hilft.",
+          "id": "es-ist-nicht-einfach-zu-t-versprechen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "vorhaben",
+            "erledigen"
+          ],
+          "explanation": "«vorhaben» è separabile: «ich habe ... vor». Il secondo verbo prende «zu»: «zu erledigen».",
+          "prompt": "Ho intenzione di sbrigare tutto oggi.",
+          "answers": [
+            "Ich habe vor, heute alles zu erledigen.",
+            "Ich habe vor, alles heute zu erledigen."
+          ],
+          "full": "Ich habe vor, heute alles zu erledigen.",
+          "id": "es-ist-nicht-einfach-zu-t-vorhaben",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "schaffen",
+            "rechtzeitig"
+          ],
+          "explanation": "Dopo «muss» non c'è «zu». «schaffen» è regolare: «ich schaffe». «es» sta per «farcela».",
+          "prompt": "Devo arrivare in tempo, ma non ce la faccio.",
+          "answers": [
+            "Ich muss rechtzeitig kommen, aber ich schaffe es nicht."
+          ],
+          "full": "Ich muss rechtzeitig kommen, aber ich schaffe es nicht.",
+          "id": "es-ist-nicht-einfach-zu-t-schaffen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "versuchen",
+            "rechtzeitig"
+          ],
+          "explanation": "«anfangen» è separabile: con «zu» diventa «anzufangen», in fondo. Si può anche iniziare con «Morgen versuche ich ...».",
+          "prompt": "Cerco di cominciare domani in tempo.",
+          "words": [
+            "rechtzeitig",
+            "morgen",
+            "versuche",
+            "Ich",
+            "anzufangen"
+          ],
+          "answer": [
+            "Ich",
+            "versuche",
+            "morgen",
+            "rechtzeitig",
+            "anzufangen"
+          ],
+          "orders": [
+            [
+              "Morgen",
+              "versuche",
+              "ich",
+              "rechtzeitig",
+              "anzufangen"
+            ]
+          ],
+          "id": "es-ist-nicht-einfach-zu-r-versuchen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "schwierig"
+          ],
+          "explanation": "«schwierig» vuol dire «difficile», non «facile». «darauf» riprende una cosa, e «zu warten» chiude la frase.",
+          "spoken": "Es ist schwierig, darauf zu warten.",
+          "options": [
+            "È facile aspettarlo.",
+            "È difficile aspettarlo.",
+            "È difficile saperlo.",
+            "È importante aspettare."
+          ],
+          "answer": 1,
+          "id": "es-ist-nicht-einfach-zu-h-schwierig",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "hilfe"
+          ],
+          "explanation": "Con «Sie» il possessivo si scrive con la maiuscola: «Ihre Hilfe». «die Hilfe» è femminile.",
+          "spoken": "Wir brauchen Ihre Hilfe.",
+          "answers": [
+            "Wir brauchen Ihre Hilfe."
+          ],
+          "id": "es-ist-nicht-einfach-zu-d-hilfe",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "hilfe",
+            "einfach",
+            "rechtzeitig",
+            "erledigen",
+            "frist"
+          ],
+          "explanation": "Domande indirette gentili: «Könnten Sie mir sagen, welche Dokumente ich brauche?», «Wissen Sie, wann das Amt geöffnet ist?». Non è facile arrivare in tempo «weil ich arbeite».",
+          "passage": "Guten Tag, ich möchte ein Visum beantragen. Könnten Sie mir bitte sagen, welche Dokumente ich brauche? Ich weiß nicht, ob ich eine Kopie schicken muss. Wissen Sie, wann das Amt geöffnet ist? Es ist nicht einfach, rechtzeitig zu kommen, weil ich arbeite. Ich habe vor, alles schnell zu erledigen. Ich weiß, dass die Frist kurz ist. Könnten Sie mir auch sagen, wo ich mich anmelden kann? Ich warte gern auf Ihre Antwort. Danke für Ihre Hilfe! Viele Grüße",
+          "questions": [
+            {
+              "prompt": "Che cosa vuole richiedere?",
+              "options": [
+                "Un conto.",
+                "Un visto.",
+                "Una copia."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Che cosa non sa?",
+              "options": [
+                "Quando arriva la risposta.",
+                "Dove abita l'ufficio.",
+                "Se deve mandare una copia."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Perché non è facile arrivare in tempo?",
+              "options": [
+                "Perché lavora.",
+                "Perché l'ufficio è lontano.",
+                "Perché non ha il documento."
+              ],
+              "answer": 0
+            }
+          ],
+          "id": "es-ist-nicht-einfach-zu-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

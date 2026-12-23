@@ -738,6 +738,90 @@
         "inversion-after-time",
         "subordinate-weil"
       ]
+    },
+    {
+      "tag": "verb-preposition-accusative",
+      "label": "warten auf, sich interessieren für",
+      "dependsOn": [
+        "accusative-prepositions",
+        "reflexive-accusative"
+      ]
+    },
+    {
+      "tag": "verb-preposition-dative",
+      "label": "träumen von, teilnehmen an",
+      "dependsOn": [
+        "verb-preposition-accusative",
+        "dative-prepositions",
+        "dative-pronouns-plural"
+      ]
+    },
+    {
+      "tag": "da-compounds",
+      "label": "darauf, damit, davon",
+      "dependsOn": [
+        "verb-preposition-accusative",
+        "verb-preposition-dative"
+      ]
+    },
+    {
+      "tag": "wo-compounds",
+      "label": "worauf? womit? Auf wen?",
+      "dependsOn": [
+        "da-compounds",
+        "w-questions"
+      ]
+    },
+    {
+      "tag": "weak-nouns",
+      "label": "den Kollegen, dem Studenten",
+      "dependsOn": [
+        "accusative-masculine",
+        "dative-indirect-object"
+      ]
+    },
+    {
+      "tag": "wissen-present",
+      "label": "wissen: ich weiß",
+      "dependsOn": [
+        "modal-koennen",
+        "subordinate-dass"
+      ]
+    },
+    {
+      "tag": "indirect-question-w",
+      "label": "..., wo die Post ist",
+      "dependsOn": [
+        "subordinate-dass",
+        "w-questions",
+        "wissen-present",
+        "konjunktiv-koennte"
+      ]
+    },
+    {
+      "tag": "indirect-question-ob",
+      "label": "..., ob er kommt",
+      "dependsOn": [
+        "indirect-question-w",
+        "yes-no-questions",
+        "subordinate-wenn"
+      ]
+    },
+    {
+      "tag": "dative-prepositions-bei-von",
+      "label": "bei, von, gegenüber",
+      "dependsOn": [
+        "dative-prepositions",
+        "name-genitive-s"
+      ]
+    },
+    {
+      "tag": "infinitive-zu",
+      "label": "Es ist einfach, ... zu ...",
+      "dependsOn": [
+        "separable-verbs",
+        "modal-muessen"
+      ]
     }
   ]
 }
