@@ -4,13 +4,19 @@
   "level": "A2",
   "id": "stadt-und-land",
   "title": "Città e campagna",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns, verbs and adjectives compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 49,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "ruhiger-als-in-der-stadt",
       "title": "Più tranquillo che in città",
       "canDo": "So confrontare la vita in città e in campagna.",
       "topic": "public",
-      "grammar": "Per dire «più ...» si aggiunge «-er» all'aggettivo e si usa «als» per il secondo termine: «ruhig» → «ruhiger als». Non si dice «mehr ruhig»: davanti all'aggettivo non c'è nessun «mehr». Gli aggettivi in «-el» ed «-er» perdono una «e»: «teuer» → «teurer», «dunkel» → «dunkler». Dopo «als» il secondo termine ha lo stesso caso del primo: «Mein Bruder ist lauter als ich», non «als mich». «Auf dem Land» vuol dire «in campagna», mentre «in diesem Land» è «in questo paese». Alcuni aggettivi brevi prendono anche l'umlaut («alt» → «älter»): li vedi nella prossima lezione.",
+      "grammar": "Per dire «più ...» si aggiunge «-er» all'aggettivo e si usa «als» per il secondo termine: «ruhig» → «ruhiger als». Non si dice «mehr ruhig»: davanti all'aggettivo non c'è nessun «mehr». Gli aggettivi in «-el» e quelli in «-auer» e «-euer» perdono una «e»: «dunkel» → «dunkler», «sauer» → «saurer», «teuer» → «teurer»; gli altri in «-er» no: «lecker» → «leckerer». Dopo «als» il secondo termine ha lo stesso caso del primo: «Mein Bruder ist lauter als ich», non «als mich». «Auf dem Land» vuol dire «in campagna», mentre «in diesem Land» è «in questo paese». Alcuni aggettivi brevi prendono anche l'umlaut («alt» → «älter»): li vedi nella prossima lezione.",
       "grammarTag": "comparative-er-als",
       "intro": {
         "text": "Aggettivo + «-er» + «als»: «ruhig» → «ruhiger als». Mai «mehr ruhig».",
@@ -139,7 +145,7 @@
           "plural": "Felder",
           "examples": [
             {
-              "text": "Um das Dorf gibt es viele Felder.",
+              "text": "Um das Dorf liegen viele Felder.",
               "translation": "Intorno al villaggio ci sono molti campi."
             }
           ]
@@ -234,7 +240,7 @@
             "stadt",
             "ruhig"
           ],
-          "explanation": "Si aggiunge «-er» all'aggettivo e si usa «als»: «ruhiger als». «mehr ruhig» non esiste; «wie» serve per dire «uguale» e lo vedrai più avanti.",
+          "explanation": "Si aggiunge «-er» all'aggettivo e si usa «als»: «ruhiger als». «mehr ruhig» non esiste; «wie» serve per dire che due cose sono uguali e lo vedrai nella lezione 3.",
           "prompt": "La campagna è più tranquilla della città.",
           "options": [
             "Das Land ist mehr ruhig als die Stadt.",
@@ -290,14 +296,14 @@
           "items": [
             "kleinstadt",
             "grossstadt",
-            "klein"
+            "teuer"
           ],
-          "explanation": "«klein» + «-er» = «kleiner». Il confronto continua con «als».",
-          "prompt": "Die Kleinstadt ist ___ als die Großstadt. (klein)",
+          "explanation": "«teuer» perde una «e» davanti a «-er»: «teurer». Il confronto continua con «als».",
+          "prompt": "Die Großstadt ist ___ als die Kleinstadt. (teuer)",
           "answers": [
-            "kleiner"
+            "teurer"
           ],
-          "full": "Die Kleinstadt ist kleiner als die Großstadt.",
+          "full": "Die Großstadt ist teurer als die Kleinstadt.",
           "id": "ruhiger-als-in-der-stadt-f-klein",
           "skill": "writing",
           "activity": "writing"
@@ -309,10 +315,11 @@
             "weg",
             "strasse"
           ],
-          "explanation": "«schmal» + «-er» = «schmaler»; l'umlaut non serve qui.",
+          "explanation": "«schmal» + «-er» = «schmaler». Esiste anche «schmäler», meno usato.",
           "prompt": "Der Weg ist ___ als die Straße. (schmal)",
           "answers": [
-            "schmaler"
+            "schmaler",
+            "schmäler"
           ],
           "full": "Der Weg ist schmaler als die Straße.",
           "id": "ruhiger-als-in-der-stadt-f-schmal",
@@ -347,7 +354,9 @@
           "answers": [
             "In der Stadt gibt es mehr Verkehr als auf dem Land.",
             "In der Stadt ist mehr Verkehr als auf dem Land.",
-            "Es gibt in der Stadt mehr Verkehr als auf dem Land."
+            "Es gibt in der Stadt mehr Verkehr als auf dem Land.",
+            "Es gibt mehr Verkehr in der Stadt als auf dem Land.",
+            "Es ist in der Stadt mehr Verkehr als auf dem Land."
           ],
           "full": "In der Stadt gibt es mehr Verkehr als auf dem Land.",
           "id": "ruhiger-als-in-der-stadt-t-verkehr",
@@ -360,12 +369,15 @@
             "einwohner",
             "dorf"
           ],
-          "explanation": "«der Einwohner» al plurale non cambia: «hundert Einwohner». «nur» sta davanti al numero.",
+          "explanation": "«der Einwohner» è l'abitante di una città o di un paese; va bene anche «Bewohner», che si usa soprattutto per una casa. Al plurale non cambiano. «nur» sta davanti al numero.",
           "prompt": "Il villaggio ha solo cento abitanti.",
           "answers": [
             "Das Dorf hat nur hundert Einwohner.",
             "Das Dorf hat nur 100 Einwohner.",
-            "Das Dorf hat nur einhundert Einwohner."
+            "Das Dorf hat nur einhundert Einwohner.",
+            "Das Dorf hat nur hundert Bewohner.",
+            "Das Dorf hat nur 100 Bewohner.",
+            "Das Dorf hat nur einhundert Bewohner."
           ],
           "full": "Das Dorf hat nur hundert Einwohner.",
           "id": "ruhiger-als-in-der-stadt-t-einwohner",
@@ -378,13 +390,22 @@
             "feld",
             "dorf"
           ],
-          "explanation": "«um» + accusativo: «um das Dorf». «das Feld» al plurale fa «Felder». I campi «liegen» («giacciono») intorno al villaggio.",
+          "explanation": "«um» + accusativo: «um das Dorf»; si dice spesso anche «um das Dorf herum». «das Feld» al plurale fa «Felder». Per i campi si usa «liegen»; va bene anche «es gibt».",
           "prompt": "Intorno al villaggio ci sono molti campi.",
           "answers": [
+            "Um das Dorf liegen viele Felder.",
             "Um das Dorf gibt es viele Felder.",
-            "Um das Dorf liegen viele Felder."
+            "Um das Dorf sind viele Felder.",
+            "Es gibt viele Felder um das Dorf.",
+            "Viele Felder liegen um das Dorf.",
+            "Um das Dorf herum liegen viele Felder.",
+            "Um das Dorf herum gibt es viele Felder.",
+            "Um das Dorf herum sind viele Felder.",
+            "Es gibt viele Felder um das Dorf herum.",
+            "Rund um das Dorf liegen viele Felder.",
+            "Rund um das Dorf gibt es viele Felder."
           ],
-          "full": "Um das Dorf gibt es viele Felder.",
+          "full": "Um das Dorf liegen viele Felder.",
           "id": "ruhiger-als-in-der-stadt-t-felder",
           "skill": "writing",
           "activity": "writing"
@@ -459,7 +480,7 @@
           "explanation": "«die Landschaft» è il paesaggio, «die Umgebung» sono i dintorni; «schön» vuol dire bello.",
           "spoken": "Die Landschaft in der Umgebung ist sehr schön.",
           "options": [
-            "Il traffico nei dintorni è molto forte.",
+            "Il traffico nei dintorni è molto intenso.",
             "Il paesaggio nei dintorni è molto bello.",
             "Il paesaggio in centro è molto bello.",
             "Il paesaggio nei dintorni è molto brutto."
@@ -488,7 +509,7 @@
       "title": "Migliore, più alto, di più",
       "canDo": "So usare i confronti più comuni, anche quelli irregolari.",
       "topic": "public",
-      "grammar": "Molti aggettivi brevi prendono l'umlaut nel comparativo: «alt» → «älter», «groß» → «größer», «jung» → «jünger», «kalt» → «kälter», «warm» → «wärmer», «lang» → «länger», «stark» → «stärker», «klug» → «klüger». Alcuni sono irregolari e vanno imparati: «gut» → «besser», «viel» → «mehr», «gern» → «lieber», «hoch» → «höher» (la «c» sparisce). «gefährlich» invece è regolare: «gefährlicher». Con «viel» si dice «mehr Zeit als du», non «vieler». Anche «noch» rinforza il comparativo: «noch besser».",
+      "grammar": "Molti aggettivi brevi prendono l'umlaut nel comparativo: «alt» → «älter», «groß» → «größer», «jung» → «jünger», «kalt» → «kälter», «warm» → «wärmer», «lang» → «länger», «stark» → «stärker», «klug» → «klüger». Alcuni sono irregolari e vanno imparati: «gut» → «besser», «viel» → «mehr», «gern» → «lieber», «hoch» → «höher» (la «c» sparisce). «gefährlich» invece è regolare: «gefährlicher». Con «viel» si dice «mehr Zeit als du», non «vieler». Per dire «ancora più ...» si mette «noch» davanti al comparativo: «noch besser» = ancora meglio.",
       "grammarTag": "comparative-irregular",
       "intro": {
         "text": "Umlaut: «alt» → «älter». Irregolari: «gut» → «besser», «viel» → «mehr», «gern» → «lieber», «hoch» → «höher».",
@@ -712,10 +733,10 @@
             "hoch",
             "huegel"
           ],
-          "explanation": "«hoch» perde la «c» e prende l'umlaut: «höher». «mehr hoch» non esiste.",
+          "explanation": "«hoch» perde la «c» e prende l'umlaut: «höher». «hocher» e «mehr hoch» non esistono.",
           "prompt": "La montagna è più alta della collina.",
           "options": [
-            "Der Berg ist höcher als der Hügel.",
+            "Der Berg ist hocher als der Hügel.",
             "Der Berg ist höher als der Hügel.",
             "Der Berg ist mehr hoch als der Hügel.",
             "Der Berg ist hoch als der Hügel."
@@ -731,12 +752,12 @@
             "niedrig"
           ],
           "explanation": "«niedrig» è regolare: «niedriger». Il secondo termine vuole «als», non «wie».",
-          "prompt": "Questa casa è più bassa della mia.",
+          "prompt": "Questa casa è più bassa della chiesa.",
           "options": [
-            "Dieses Haus ist mehr niedrig als mein Haus.",
-            "Dieses Haus ist niedrig als mein Haus.",
-            "Dieses Haus ist niedriger wie mein Haus.",
-            "Dieses Haus ist niedriger als mein Haus."
+            "Dieses Haus ist mehr niedrig als die Kirche.",
+            "Dieses Haus ist niedrig als die Kirche.",
+            "Dieses Haus ist niedriger wie die Kirche.",
+            "Dieses Haus ist niedriger als die Kirche."
           ],
           "answer": 3,
           "id": "besser-und-hoeher-c-niedrig",
@@ -796,14 +817,14 @@
         {
           "type": "fill",
           "items": [
-            "gern"
+            "lieber"
           ],
-          "explanation": "«gern» → «lieber» (irregolare). Dopo «weil» il verbo va in fondo: «weil er bequemer ist».",
-          "prompt": "Ich fahre gern Bus, aber ich fahre ___ mit dem Zug, weil er bequemer ist. (più volentieri)",
+          "explanation": "«gern» → «lieber» (irregolare), poi «als». Dopo «weil» il verbo va in fondo: «weil der Zug bequemer ist».",
+          "prompt": "Ich nehme ___ den Zug als den Bus, weil der Zug bequemer ist. (più volentieri)",
           "answers": [
             "lieber"
           ],
-          "full": "Ich fahre gern Bus, aber ich fahre lieber mit dem Zug, weil er bequemer ist.",
+          "full": "Ich nehme lieber den Zug als den Bus, weil der Zug bequemer ist.",
           "id": "besser-und-hoeher-f-lieber",
           "skill": "writing",
           "activity": "writing"
@@ -828,12 +849,12 @@
           "items": [
             "dumm"
           ],
-          "explanation": "«dumm» prende l'umlaut e raddoppia la «m» già presente: «dümmer». «Idee» è femminile: «diese Idee».",
-          "prompt": "Questa idea è più stupida.",
+          "explanation": "«dumm» prende l'umlaut: «dümmer». «noch» + comparativo = «ancora più ...». «Idee» è femminile: «diese Idee».",
+          "prompt": "Questa idea è ancora più stupida.",
           "answers": [
-            "Diese Idee ist dümmer."
+            "Diese Idee ist noch dümmer."
           ],
-          "full": "Diese Idee ist dümmer.",
+          "full": "Diese Idee ist noch dümmer.",
           "id": "besser-und-hoeher-t-dumm",
           "skill": "writing",
           "activity": "writing"
@@ -887,6 +908,15 @@
               "besser",
               "als",
               "gestern"
+            ],
+            [
+              "Das",
+              "Wetter",
+              "heute",
+              "ist",
+              "besser",
+              "als",
+              "gestern"
             ]
           ],
           "id": "besser-und-hoeher-r-besser",
@@ -898,7 +928,7 @@
           "items": [
             "hoehe"
           ],
-          "explanation": "«aus» + dativo: «aus dieser Höhe». «man» (si) vuole il verbo alla terza persona: «sieht».",
+          "explanation": "«aus» + dativo: «aus dieser Höhe». «man» (si) vuole il verbo alla terza persona: «sieht». Anche «Man sieht das Tal aus dieser Höhe» è giusto.",
           "prompt": "Da questa altezza si vede la valle.",
           "words": [
             "Höhe",
@@ -917,6 +947,35 @@
             "man",
             "das",
             "Tal"
+          ],
+          "orders": [
+            [
+              "Das",
+              "Tal",
+              "sieht",
+              "man",
+              "aus",
+              "dieser",
+              "Höhe"
+            ],
+            [
+              "Man",
+              "sieht",
+              "aus",
+              "dieser",
+              "Höhe",
+              "das",
+              "Tal"
+            ],
+            [
+              "Man",
+              "sieht",
+              "das",
+              "Tal",
+              "aus",
+              "dieser",
+              "Höhe"
+            ]
           ],
           "id": "besser-und-hoeher-r-hoehe",
           "skill": "writing",
@@ -973,7 +1032,7 @@
       "title": "Veloce come il treno",
       "canDo": "So dire che due cose sono uguali o diverse e scegliere un mezzo.",
       "topic": "public",
-      "grammar": "Per dire che due cose sono uguali si usa «so» + aggettivo + «wie»: «Der Zug ist so schnell wie das Auto». L'aggettivo non cambia. Con «nicht» si dice che una delle due è inferiore: «Das Fahrrad ist nicht so schnell wie der Bus». «genauso ... wie» rinforza l'uguaglianza: «genauso schnell wie». Attenzione: dopo il comparativo vuole «als» («schneller als»), dopo «so» o «genauso» vuole «wie». Anche «anders» chiede «als»: «Hier ist es anders als in Italien». «vergleichen» si costruisce con «mit»: «den Zug mit dem Bus vergleichen».",
+      "grammar": "Per dire che due cose sono uguali si usa «so» + aggettivo + «wie»: «Der Zug ist so schnell wie das Auto». L'aggettivo non cambia. Con «nicht» si dice che una delle due è inferiore: «Das Fahrrad ist nicht so schnell wie der Bus». «genauso ... wie» rinforza l'uguaglianza: «genauso schnell wie». Attenzione: dopo il comparativo ci vuole «als» («schneller als»), dopo «so» o «genauso» ci vuole «wie». Anche «anders» chiede «als»: «Hier ist es anders als in Italien». «vergleichen» si costruisce con «mit»: «den Zug mit dem Bus vergleichen».",
       "grammarTag": "comparison-so-wie",
       "intro": {
         "text": "Uguale: «so ... wie». Inferiore: «nicht so ... wie». Dopo il comparativo: «als». Anche «anders als».",
@@ -1127,7 +1186,7 @@
           "examples": [
             {
               "text": "Ein Nachteil ist der lange Weg.",
-              "translation": "Uno svantaggio è il lungo percorso."
+              "translation": "Uno svantaggio è la strada lunga."
             }
           ]
         },
@@ -1176,7 +1235,9 @@
               "text": "Der Bahnhof ist zwei Kilometer entfernt.",
               "translation": "La stazione dista due chilometri."
             }
-          ]
+          ],
+          "comparative": "entfernter",
+          "superlative": "am entferntesten"
         },
         {
           "kind": "word",
@@ -1295,10 +1356,12 @@
             "bus",
             "fahrrad"
           ],
-          "explanation": "«genauso ... wie» = altrettanto ... quanto. Il confronto è di uguaglianza, quindi «wie».",
-          "prompt": "Das Fahrrad ist ___ schnell wie der Bus. (altrettanto)",
+          "explanation": "«genauso ... wie» = altrettanto ... quanto. Il confronto è di uguaglianza, quindi «wie». Si dice anche «ebenso schnell wie» e «gleich schnell wie».",
+          "prompt": "Das Fahrrad ist ___ schnell wie der Bus. (altrettanto; più forte di «so»)",
           "answers": [
-            "genauso"
+            "genauso",
+            "ebenso",
+            "gleich"
           ],
           "full": "Das Fahrrad ist genauso schnell wie der Bus.",
           "id": "so-schnell-wie-der-zug-f-genauso",
@@ -1327,7 +1390,7 @@
           "items": [
             "unterschied"
           ],
-          "explanation": "«der Unterschied» è maschile. Si chiede con «Was ist ...?».",
+          "explanation": "«der Unterschied» è maschile. «Qual è ...?» davanti a un nome con l'articolo è «Was ist ...?», non «Welcher ist ...?».",
           "prompt": "Qual è la differenza?",
           "answers": [
             "Was ist der Unterschied?"
@@ -1343,11 +1406,13 @@
             "vorteil",
             "zug"
           ],
-          "explanation": "Frase completa: «Der Vorteil ist, dass der Zug billiger ist.» Dopo «dass» il verbo va in fondo; senza «dass» si parla come in una frase principale.",
+          "explanation": "Frase completa: «Der Vorteil ist, dass der Zug billiger ist.» Dopo «dass» il verbo va in fondo; senza «dass» (nella lingua parlata) l'ordine è quello di una frase principale. Va bene anche «günstiger».",
           "prompt": "Il vantaggio è che il treno è più economico.",
           "answers": [
             "Der Vorteil ist, dass der Zug billiger ist.",
-            "Der Vorteil ist, der Zug ist billiger."
+            "Der Vorteil ist, der Zug ist billiger.",
+            "Der Vorteil ist, dass der Zug günstiger ist.",
+            "Der Vorteil ist, der Zug ist günstiger."
           ],
           "full": "Der Vorteil ist, dass der Zug billiger ist.",
           "id": "so-schnell-wie-der-zug-t-vorteil",
@@ -1361,7 +1426,7 @@
             "weg",
             "breit"
           ],
-          "explanation": "Dopo un numero «Meter» resta al singolare: «zwei Meter». «nur» sta davanti al numero.",
+          "explanation": "«Meter» al plurale non cambia: «zwei Meter». La misura sta prima dell'aggettivo: «zwei Meter breit». «nur» sta davanti al numero.",
           "prompt": "Il sentiero è largo solo due metri.",
           "words": [
             "ist",
@@ -1380,6 +1445,17 @@
             "zwei",
             "Meter",
             "breit"
+          ],
+          "orders": [
+            [
+              "Nur",
+              "zwei",
+              "Meter",
+              "breit",
+              "ist",
+              "der",
+              "Weg"
+            ]
           ],
           "id": "so-schnell-wie-der-zug-r-meter",
           "skill": "writing",
@@ -1410,10 +1486,11 @@
             "entfernt",
             "kilometer"
           ],
-          "explanation": "«entfernt» sta in fondo. «Kilometer» dopo un numero resta uguale. «von hier» = da qui.",
+          "explanation": "«entfernt» sta in fondo. «Kilometer» al plurale non cambia. «von hier» = da qui.",
           "spoken": "Der Bahnhof ist zwei Kilometer von hier entfernt.",
           "answers": [
-            "Der Bahnhof ist zwei Kilometer von hier entfernt."
+            "Der Bahnhof ist zwei Kilometer von hier entfernt.",
+            "Der Bahnhof ist 2 Kilometer von hier entfernt."
           ],
           "id": "so-schnell-wie-der-zug-d-entfernt",
           "skill": "listening",
@@ -1438,7 +1515,7 @@
       "title": "Il più veloce di tutti",
       "canDo": "So dire qual è il modo più veloce o più comodo di viaggiare.",
       "topic": "public",
-      "grammar": "Quando l'aggettivo sta dopo «sein» o descrive un verbo, il superlativo è «am» + aggettivo + «-sten»: «Der Zug ist am schnellsten». Dopo le lettere «d, t, s, ß, z, sch» si aggiunge «-esten»: «am ältesten», «am kürzesten». «groß» è un'eccezione: «am größten». Alcune forme sono irregolari: «am besten» (da «gut»), «am meisten» (da «viel»), «am liebsten» (da «gern»), «am höchsten» (da «hoch»). Non si dice «der Zug ist schnellsten», né «am schnell»: ci vogliono sia «am» sia «-sten».",
+      "grammar": "Quando l'aggettivo sta dopo «sein» o descrive un verbo, il superlativo è «am» + aggettivo + «-sten»: «Der Zug ist am schnellsten». Dopo le lettere «d, t, s, ß, z, sch», se la sillaba è accentata, si aggiunge «-esten»: «am ältesten», «am kürzesten» (ma «am hektischsten», dove l'accento è su «hek»). «groß» è un'eccezione: «am größten». L'umlaut del comparativo resta: «älter», «am ältesten». Alcune forme sono irregolari: «am besten» (da «gut»), «am meisten» (da «viel»), «am liebsten» (da «gern»), «am höchsten» (da «hoch»). Non si dice «der Zug ist schnellsten», né «am schnell»: ci vogliono sia «am» sia «-sten».",
       "grammarTag": "superlative-am",
       "intro": {
         "text": "«am» + aggettivo + «-sten»: «am schnellsten». Irregolari: «am besten, am meisten, am liebsten».",
@@ -1462,7 +1539,7 @@
           "kind": "phrase",
           "id": "am-liebsten",
           "term": "am liebsten",
-          "meaning": "più volentieri, soprattutto",
+          "meaning": "più volentieri di tutto",
           "level": "A2",
           "examples": [
             {
@@ -1501,7 +1578,7 @@
           "examples": [
             {
               "text": "Im Auto habe ich am meisten Platz.",
-              "translation": "In auto ho più spazio di tutti."
+              "translation": "È in auto che ho più spazio."
             },
             {
               "text": "Wer trinkt am meisten Wasser?",
@@ -1626,7 +1703,7 @@
           "pos": "verb",
           "id": "tanken",
           "term": "tanken",
-          "meaning": "fare il pieno, fare benzina",
+          "meaning": "fare benzina, fare rifornimento",
           "level": "A2",
           "separable": false,
           "auxiliary": "hat",
@@ -1682,7 +1759,7 @@
             "am-liebsten",
             "fahrrad"
           ],
-          "explanation": "Il superlativo di «gern» è irregolare: «am liebsten». «am gernsten» non esiste.",
+          "explanation": "Il superlativo di «gern» è irregolare: «am liebsten». «am gernsten» non si usa.",
           "prompt": "Più di tutto mi piace andare in bicicletta.",
           "options": [
             "Am liebsten fahre ich mit dem Fahrrad.",
@@ -1721,7 +1798,7 @@
             "flugzeug"
           ],
           "explanation": "«schnell» → «am schnellsten»: «am» + «-sten».",
-          "prompt": "Das Flugzeug ist ___. (schnell)",
+          "prompt": "Das Flugzeug ist ___. (il più veloce, con «am»)",
           "answers": [
             "am schnellsten"
           ],
@@ -1737,7 +1814,7 @@
             "gut"
           ],
           "explanation": "«gut» → «am besten» (irregolare). Qui vuol dire «la cosa migliore è».",
-          "prompt": "Du fährst ___ mit dem Zug. (gut)",
+          "prompt": "Du fährst ___ mit dem Zug. (la cosa migliore; superlativo di «gut»)",
           "answers": [
             "am besten"
           ],
@@ -1753,7 +1830,7 @@
             "gross"
           ],
           "explanation": "«groß» è un'eccezione: «am größten», con una sola «-ten» (non «am größesten»).",
-          "prompt": "Der Parkplatz am Bahnhof ist ___. (groß)",
+          "prompt": "Der Parkplatz am Bahnhof ist ___. (il più grande, con «am»)",
           "answers": [
             "am größten"
           ],
@@ -1768,12 +1845,15 @@
             "tanken",
             "tankstelle"
           ],
-          "explanation": "«an der Tankstelle» (dove?): dativo. Il verbo all'infinito «tanken» va in fondo dopo «müssen».",
-          "prompt": "Dobbiamo fare benzina al distributore.",
+          "explanation": "Dopo «müssen» l'infinito «tanken» va in fondo. «fare benzina» è una parola sola: «tanken». «die Tankstelle» è femminile.",
+          "prompt": "Dobbiamo fare benzina. Dov'è il distributore?",
           "answers": [
-            "Wir müssen an der Tankstelle tanken."
+            "Wir müssen tanken. Wo ist die Tankstelle?",
+            "Wir müssen Benzin tanken. Wo ist die Tankstelle?",
+            "Wir müssen tanken. Wo ist hier die Tankstelle?",
+            "Wir müssen tanken. Wo liegt die Tankstelle?"
           ],
-          "full": "Wir müssen an der Tankstelle tanken.",
+          "full": "Wir müssen tanken. Wo ist die Tankstelle?",
           "id": "am-schnellsten-t-tanken",
           "skill": "writing",
           "activity": "writing"
@@ -1788,7 +1868,11 @@
           "prompt": "Sull'autostrada c'è un lungo ingorgo.",
           "answers": [
             "Auf der Autobahn ist ein langer Stau.",
-            "Auf der Autobahn gibt es einen langen Stau."
+            "Auf der Autobahn gibt es einen langen Stau.",
+            "Es gibt einen langen Stau auf der Autobahn.",
+            "Es gibt auf der Autobahn einen langen Stau.",
+            "Es ist ein langer Stau auf der Autobahn.",
+            "Ein langer Stau ist auf der Autobahn."
           ],
           "full": "Auf der Autobahn ist ein langer Stau.",
           "id": "am-schnellsten-t-stau",
@@ -1804,7 +1888,8 @@
           "prompt": "C'è un parcheggio qui?",
           "answers": [
             "Gibt es hier einen Parkplatz?",
-            "Gibt es einen Parkplatz hier?"
+            "Gibt es einen Parkplatz hier?",
+            "Ist hier ein Parkplatz?"
           ],
           "full": "Gibt es hier einen Parkplatz?",
           "id": "am-schnellsten-t-parkplatz",
@@ -1837,6 +1922,17 @@
             "die",
             "Fußgänger"
           ],
+          "orders": [
+            [
+              "Schneller",
+              "als",
+              "die",
+              "Fußgänger",
+              "sind",
+              "die",
+              "Radfahrer"
+            ]
+          ],
           "id": "am-schnellsten-r-fussgaenger",
           "skill": "writing",
           "activity": "writing"
@@ -1848,7 +1944,7 @@
             "auto"
           ],
           "explanation": "«am meisten» è il superlativo di «viel». Va bene anche «Im Auto habe ich am meisten Platz».",
-          "prompt": "In auto ho più spazio di tutti.",
+          "prompt": "È in auto che ho più spazio.",
           "words": [
             "am",
             "meisten",
@@ -1876,6 +1972,24 @@
               "am",
               "meisten",
               "Platz"
+            ],
+            [
+              "Ich",
+              "habe",
+              "am",
+              "meisten",
+              "Platz",
+              "im",
+              "Auto"
+            ],
+            [
+              "Am",
+              "meisten",
+              "Platz",
+              "habe",
+              "ich",
+              "im",
+              "Auto"
             ]
           ],
           "id": "am-schnellsten-r-meisten",
@@ -1893,7 +2007,7 @@
             "Oggi la benzina costa meno di ieri.",
             "Oggi la benzina costa più di ieri.",
             "Oggi l'autostrada è più cara di ieri.",
-            "Ieri la benzina costava più di oggi."
+            "Oggi la benzina costa come ieri."
           ],
           "answer": 1,
           "id": "am-schnellsten-h-benzin",
@@ -1919,7 +2033,7 @@
       "title": "La montagna più alta",
       "canDo": "So parlare di geografia e di posti da record.",
       "topic": "education",
-      "grammar": "Davanti a un nome il superlativo prende la desinenza come ogni aggettivo dopo l'articolo determinativo: «der höchste Berg», «die größte Stadt», «das älteste Haus». Il nominativo singolare ha «-e»; l'accusativo maschile, il dativo e il plurale hanno «-en»: «Ich kenne den höchsten Berg», «mit dem schnellsten Zug», «in der größten Stadt», «die höchsten Berge». Dopo d, t, s, z, sch si aggiunge «-este»: «der älteste», «der kürzeste». Per dire «in» un luogo si usa «in» o «auf»: «die größte Stadt in Deutschland», «der höchste Berg auf der Welt».",
+      "grammar": "Davanti a un nome il superlativo prende la desinenza come ogni aggettivo dopo l'articolo determinativo: «der höchste Berg», «die größte Stadt», «das älteste Haus». Il nominativo singolare ha «-e», e così l'accusativo femminile e neutro; l'accusativo maschile, il dativo e il plurale hanno «-en»: «Ich kenne den höchsten Berg», «mit dem schnellsten Zug», «in der größten Stadt», «die höchsten Berge». Anche qui c'è la «e» in più dopo «d, t, s, ß, z, sch» con l'accento: «der älteste», «der kürzeste» (ma «der größte»). L'italiano «di» dopo il superlativo («la più grande della Germania») diventa «in» + luogo: «die größte Stadt in Deutschland». Con «Welt» si dice «auf der Welt».",
       "grammarTag": "superlative-attributive",
       "intro": {
         "text": "Davanti al nome: «der höchste Berg», «die größte Stadt», «das älteste Haus». Accusativo maschile, dativo e plurale: «-en».",
@@ -1992,14 +2106,14 @@
           "pos": "noun",
           "id": "bundesland",
           "term": "Bundesland",
-          "meaning": "Land federale, regione federale",
+          "meaning": "Land, stato federato (in Germania e in Austria)",
           "level": "A2",
           "gender": "neuter",
           "plural": "Bundesländer",
           "examples": [
             {
               "text": "Deutschland hat sechzehn Bundesländer.",
-              "translation": "La Germania ha sedici Länder."
+              "translation": "La Germania ha sedici stati federati."
             }
           ]
         },
@@ -2094,8 +2208,8 @@
           "plural": null,
           "examples": [
             {
-              "text": "Die Schweiz liegt im Westen von Österreich.",
-              "translation": "La Svizzera si trova a ovest dell'Austria."
+              "text": "Köln liegt im Westen von Deutschland.",
+              "translation": "Colonia si trova nell'ovest della Germania."
             }
           ]
         },
@@ -2154,12 +2268,12 @@
             "gross",
             "stadt"
           ],
-          "explanation": "Davanti a «Stadt» (femminile, nominativo) il superlativo prende «-e»: «die größte Stadt». «am» non si usa davanti a un nome.",
+          "explanation": "Davanti a «Stadt» (femminile, nominativo) il superlativo prende «-e»: «die größte Stadt». L'articolo ci vuole, e «am» non si usa davanti a un nome.",
           "prompt": "Berlino è la città più grande della Germania.",
           "options": [
             "Berlin ist die größten Stadt in Deutschland.",
             "Berlin ist die größte Stadt in Deutschland.",
-            "Berlin ist die größtste Stadt in Deutschland.",
+            "Berlin ist größte Stadt in Deutschland.",
             "Berlin ist die am größten Stadt in Deutschland."
           ],
           "answer": 1,
@@ -2212,7 +2326,7 @@
             "stadt"
           ],
           "explanation": "«groß» → «größte» (femminile, dopo «die»). Il superlativo davanti a un nome prende «-e».",
-          "prompt": "Rom ist die ___ Stadt in Italien. (groß)",
+          "prompt": "Rom ist die ___ Stadt in Italien. (la più grande: groß)",
           "answers": [
             "größte"
           ],
@@ -2227,8 +2341,8 @@
             "sehenswuerdigkeit",
             "alt"
           ],
-          "explanation": "«alt» prende l'umlaut e, dopo «d», «-este»: «älteste». «die Sehenswürdigkeit» è femminile.",
-          "prompt": "Das ist die ___ Sehenswürdigkeit in der Stadt. (alt)",
+          "explanation": "«alt» prende l'umlaut e, dopo la «t», «-este»: «älteste». «die Sehenswürdigkeit» è femminile.",
+          "prompt": "Das ist die ___ Sehenswürdigkeit in der Stadt. (la più antica: alt)",
           "answers": [
             "älteste"
           ],
@@ -2262,7 +2376,10 @@
           "prompt": "Berlino è la capitale della Germania.",
           "answers": [
             "Berlin ist die Hauptstadt von Deutschland.",
-            "Die Hauptstadt von Deutschland ist Berlin."
+            "Die Hauptstadt von Deutschland ist Berlin.",
+            "Berlin ist die Hauptstadt Deutschlands.",
+            "Die Hauptstadt Deutschlands ist Berlin.",
+            "Berlin ist Deutschlands Hauptstadt."
           ],
           "full": "Berlin ist die Hauptstadt von Deutschland.",
           "id": "der-hoechste-berg-t-hauptstadt",
@@ -2275,10 +2392,12 @@
             "bundesland"
           ],
           "explanation": "«das Bundesland» al plurale ha l'umlaut: «Bundesländer». «sechzehn» = 16.",
-          "prompt": "La Germania ha sedici Länder.",
+          "prompt": "La Germania ha sedici stati federati.",
           "answers": [
             "Deutschland hat sechzehn Bundesländer.",
-            "Deutschland hat 16 Bundesländer."
+            "Deutschland hat 16 Bundesländer.",
+            "In Deutschland gibt es sechzehn Bundesländer.",
+            "In Deutschland gibt es 16 Bundesländer."
           ],
           "full": "Deutschland hat sechzehn Bundesländer.",
           "id": "der-hoechste-berg-t-bundesland",
@@ -2294,7 +2413,8 @@
           "prompt": "L'Austria non ha costa.",
           "answers": [
             "Österreich hat keine Küste.",
-            "Österreich hat keine Küsten."
+            "Österreich hat keine Küsten.",
+            "In Österreich gibt es keine Küste."
           ],
           "full": "Österreich hat keine Küste.",
           "id": "der-hoechste-berg-t-kueste",
@@ -2327,7 +2447,7 @@
             "gebirge",
             "europa"
           ],
-          "explanation": "«die Alpen» ha solo il plurale. «das Gebirge» è neutro: «ein Gebirge». «in Europa»: i nomi di continente non vogliono l'articolo.",
+          "explanation": "«die Alpen» ha solo il plurale. «das Gebirge» è neutro: «ein Gebirge». «in Europa»: «Europa» non vuole l'articolo.",
           "spoken": "Die Alpen sind ein Gebirge in Europa.",
           "answers": [
             "Die Alpen sind ein Gebirge in Europa."
@@ -2366,7 +2486,7 @@
             "am-liebsten"
           ],
           "explanation": "Il testo confronta due città inventate: «mehr ... als» (più di), «ruhiger, schöner» (comparativi), «genauso warm wie» (uguaglianza), «das älteste Haus» (superlativo davanti a un nome), «am gemütlichsten» (superlativo senza nome).",
-          "passage": "Burgstadt und Lindenau sind zwei Städte. Burgstadt ist eine Großstadt im Westen. In Burgstadt gibt es mehr Verkehr als in Lindenau, aber auch mehr Sehenswürdigkeiten. Das älteste Haus in der Stadt steht am Markt. Lindenau ist eine Kleinstadt im Osten. Die Umgebung ist ruhiger, und die Landschaft ist schöner. Im Süden von Lindenau gibt es viele Felder. Das Klima ist genauso warm wie in Burgstadt. Eva wohnt am liebsten in Lindenau, weil es dort am gemütlichsten ist.",
+          "passage": "Burgstadt und Lindenau sind zwei Städte in Deutschland. Burgstadt ist eine Großstadt im Westen. In Burgstadt gibt es mehr Verkehr als in Lindenau, aber auch mehr Sehenswürdigkeiten. Das älteste Haus in der Stadt steht am Markt. Lindenau ist eine Kleinstadt im Osten. Die Umgebung ist ruhiger, und die Landschaft ist schöner. Im Süden von Lindenau gibt es viele Felder. Das Klima ist genauso warm wie in Burgstadt. Eva wohnt am liebsten in Lindenau, weil sie Kleinstädte am gemütlichsten findet.",
           "questions": [
             {
               "prompt": "Wo liegt Burgstadt?",
@@ -2381,7 +2501,7 @@
               "prompt": "Wo gibt es mehr Verkehr?",
               "options": [
                 "In Lindenau",
-                "In beiden Städten gleich",
+                "Im Süden von Lindenau",
                 "In Burgstadt"
               ],
               "answer": 2
@@ -2389,9 +2509,9 @@
             {
               "prompt": "Warum wohnt Eva am liebsten in Lindenau?",
               "options": [
-                "Dort ist es am gemütlichsten",
-                "Dort ist das Klima wärmer",
-                "Dort gibt es mehr Sehenswürdigkeiten"
+                "Sie findet Kleinstädte am gemütlichsten",
+                "Das Klima ist wärmer",
+                "Es gibt mehr Sehenswürdigkeiten"
               ],
               "answer": 0
             },

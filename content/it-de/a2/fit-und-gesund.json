@@ -4,13 +4,19 @@
   "level": "A2",
   "id": "fit-und-gesund",
   "title": "Stare bene",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns, verbs and adjectives compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 42,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "ich-fuehle-mich-gut",
       "title": "Mi sento bene",
       "canDo": "So dire come mi sento e che cosa faccio per me, con i verbi riflessivi.",
       "topic": "personal",
-      "grammar": "Un verbo riflessivo ha un pronome che torna al soggetto: «ich freue mich», «du freust dich», «er/sie/es freut sich», «wir freuen uns», «ihr freut euch», «sie/Sie freuen sich». Il pronome è quello dell'accusativo; solo alla terza persona (e con «Sie») è «sich». Nel dizionario il verbo si scrive «sich freuen». Attenzione: non sempre coincide con l'italiano. «sich ärgern» = arrabbiarsi, «sich beeilen» = sbrigarsi, «sich ausruhen» = riposarsi. Il pronome non si può omettere: «Ich fühle müde» è sbagliato.",
+      "grammar": "Un verbo riflessivo ha un pronome che torna al soggetto: «ich freue mich», «du freust dich», «er/sie/es freut sich», «wir freuen uns», «ihr freut euch», «sie/Sie freuen sich». Il pronome è quello dell'accusativo; solo alla terza persona (e con «Sie») è «sich». Nel dizionario il verbo si scrive «sich freuen». Spesso coincide con l'italiano: «sich ärgern» = arrabbiarsi, «sich beeilen» = sbrigarsi, «sich ausruhen» = riposarsi. Ma non sempre: «alzarsi» e «svegliarsi» non sono riflessivi in tedesco («Ich stehe auf», «Ich wache auf»). Il pronome non si può omettere: «Ich fühle müde» è sbagliato.",
       "grammarTag": "reflexive-accusative",
       "intro": {
         "text": "Verbo riflessivo: ich ... mich, du ... dich, er/sie/es ... sich, wir ... uns, ihr ... euch, sie/Sie ... sich.",
@@ -21,7 +27,7 @@
           },
           {
             "text": "Wir freuen uns auf den Urlaub.",
-            "translation": "Ci rallegriamo per le vacanze."
+            "translation": "Non vediamo l'ora di andare in vacanza."
           },
           {
             "text": "Meine Mutter ruht sich am Nachmittag aus.",
@@ -61,7 +67,7 @@
           "pos": "verb",
           "id": "freuen",
           "term": "freuen",
-          "meaning": "sich freuen: rallegrarsi, essere contento",
+          "meaning": "sich freuen: essere contento; sich freuen auf: non vedere l'ora di",
           "level": "A2",
           "separable": false,
           "auxiliary": "hat",
@@ -74,7 +80,7 @@
           "examples": [
             {
               "text": "Ich freue mich auf das Wochenende.",
-              "translation": "Sono contento per il fine settimana."
+              "translation": "Non vedo l'ora che arrivi il fine settimana."
             }
           ]
         },
@@ -166,7 +172,7 @@
           "examples": [
             {
               "text": "Ich ärgere mich über den Stau.",
-              "translation": "Mi arrabbio per il traffico."
+              "translation": "Mi arrabbio per l'ingorgo."
             }
           ]
         },
@@ -263,7 +269,7 @@
           "pos": "noun",
           "id": "laune",
           "term": "Laune",
-          "meaning": "umore, buonumore",
+          "meaning": "umore",
           "level": "A2",
           "gender": "feminine",
           "plural": "Launen",
@@ -383,8 +389,8 @@
           "items": [
             "langweilen"
           ],
-          "explanation": "«meine Eltern» = «sie» → «sich». Plurale: stesso «sich» della terza persona singolare.",
-          "prompt": "Meine Eltern langweilen ___ im Urlaub nie. (i miei genitori)",
+          "explanation": "«meine Eltern» = «sie» → «sich». Alla terza persona «sich» vale per il singolare e per il plurale. Con «uns» la frase vorrebbe dire «non ci annoiano mai».",
+          "prompt": "Meine Eltern langweilen ___ im Urlaub nie. (non si annoiano mai)",
           "answers": [
             "sich"
           ],
@@ -555,7 +561,7 @@
       "title": "Mi sono fatto male",
       "canDo": "So raccontare un piccolo incidente con il perfetto dei verbi riflessivi.",
       "topic": "personal",
-      "grammar": "Nel perfetto il pronome riflessivo sta subito dopo «haben» (e dopo il soggetto, se è un pronome): «Ich habe mich verletzt». Il participio resta in fondo. Se la frase comincia con altro, il verbo viene subito: «Gestern habe ich mich verletzt». Nella frase con «weil» tutto va in fondo, ma il pronome segue il soggetto: «weil ich mich verletzt habe». Per dire dove ci si è fatti male si usa «an» con il dativo: «am Knie», «am Finger» (an + dem). I verbi riflessivi quasi sempre vogliono «haben».",
+      "grammar": "Nel perfetto il pronome riflessivo sta subito dopo «haben»: «Ich habe mich verletzt». Il participio resta in fondo. Se la frase comincia con altro, il verbo viene subito; il riflessivo segue il soggetto se è un pronome («Gestern habe ich mich verletzt») e di solito lo precede se è un nome («Gestern hat sich mein Bruder verletzt»). Nella frase con «weil» il verbo coniugato va in fondo, dopo il participio, e il riflessivo segue il soggetto «ich»: «weil ich mich verletzt habe». Per dire dove ci si è fatti male si usa «an» con il dativo: «am Knie», «am Finger» (an + dem). Al perfetto i verbi riflessivi vogliono «haben», anche se in italiano c'è «essere».",
       "grammarTag": "reflexive-word-order",
       "intro": {
         "text": "Perfetto: soggetto + haben + mich + ... + participio. Con «weil»: weil ich mich verletzt habe.",
@@ -640,7 +646,7 @@
           "pos": "verb",
           "id": "stuerzen",
           "term": "stürzen",
-          "meaning": "cadere (da una certa altezza), fare una caduta",
+          "meaning": "cadere (con forza), fare una caduta",
           "level": "A2",
           "separable": false,
           "auxiliary": "sein",
@@ -696,7 +702,7 @@
           "plural": "Finger",
           "examples": [
             {
-              "text": "Ich habe einen Finger verletzt.",
+              "text": "Ich habe mich am Finger verletzt.",
               "translation": "Mi sono fatto male a un dito."
             }
           ]
@@ -814,7 +820,7 @@
             "bein"
           ],
           "explanation": "«mein Bruder» = «er» → «sich». «am Bein» = dove si è fatto male.",
-          "prompt": "Mein Bruder hat ___ am Bein verletzt. (mio fratello)",
+          "prompt": "Mein Bruder hat ___ am Bein verletzt. (si è ferito)",
           "answers": [
             "sich"
           ],
@@ -829,7 +835,7 @@
             "bewegen"
           ],
           "explanation": "Con «ich» il pronome è «mich»: «sich bewegen» = muoversi. Il verbo all'infinito resta in fondo.",
-          "prompt": "Ich kann ___ nicht bewegen. (io)",
+          "prompt": "Ich kann ___ nicht bewegen. (non riesco a muovermi)",
           "answers": [
             "mich"
           ],
@@ -877,7 +883,9 @@
           "explanation": "«kommen» vuole «sein»: «ist gekommen». «der Krankenwagen» è maschile.",
           "prompt": "L'ambulanza è arrivata subito.",
           "answers": [
-            "Der Krankenwagen ist sofort gekommen."
+            "Der Krankenwagen ist sofort gekommen.",
+            "Der Krankenwagen ist sofort angekommen.",
+            "Der Krankenwagen ist gleich gekommen."
           ],
           "full": "Der Krankenwagen ist sofort gekommen.",
           "id": "ich-habe-mich-verletzt-t-krankenwagen",
@@ -935,6 +943,15 @@
               "am",
               "Knie",
               "verletzt"
+            ],
+            [
+              "Am",
+              "Knie",
+              "habe",
+              "ich",
+              "mich",
+              "gestern",
+              "verletzt"
             ]
           ],
           "id": "ich-habe-mich-verletzt-r-verletzt",
@@ -946,7 +963,7 @@
           "items": [
             "verletzen"
           ],
-          "explanation": "Frase completa: «Ich bleibe zu Hause, weil ich mich verletzt habe.» Dopo «weil» il verbo coniugato va in fondo, dopo il participio.",
+          "explanation": "Frase completa: «Ich bleibe zu Hause, weil ich mich verletzt habe.» Dopo «weil» il verbo coniugato va in fondo, dopo il participio. Anche: «Weil ich mich verletzt habe, bleibe ich zu Hause.»",
           "prompt": "Resto a casa perché mi sono ferito.",
           "words": [
             "zu",
@@ -981,6 +998,17 @@
               "ich",
               "zu",
               "Hause"
+            ],
+            [
+              "Zu",
+              "Hause",
+              "bleibe",
+              "ich",
+              "weil",
+              "ich",
+              "mich",
+              "verletzt",
+              "habe"
             ]
           ],
           "id": "ich-habe-mich-verletzt-r-weil",
@@ -1025,10 +1053,10 @@
       "title": "Mi lavo i denti",
       "canDo": "So parlare della cura del corpo e dell'igiene con il riflessivo al dativo.",
       "topic": "personal",
-      "grammar": "Quando nella frase c'è già un complemento oggetto, il pronome riflessivo non è più accusativo ma dativo: «mir» (io), «dir» (tu). Per «er/sie/es», «wir», «ihr», «sie» le forme sono uguali: «sich», «uns», «euch», «sich». Confronta: «Ich wasche mich» (mich) ma «Ich wasche mir die Hände» (mir, perché «die Hände» è l'oggetto). Con le parti del corpo si usa l'articolo, non il possessivo: «mir die Zähne», non «meine Zähne» (anche se «Ich putze meine Zähne» si dice). Anche «sich etwas merken» (ricordare qualcosa) e «sich etwas wünschen» vogliono il dativo.",
+      "grammar": "Quando nella frase c'è già un complemento oggetto, il pronome riflessivo non è più accusativo ma dativo: «mir» (io), «dir» (tu). Per «er/sie/es», «wir», «ihr», «sie» le forme sono uguali: «sich», «uns», «euch», «sich». Confronta: «Ich wasche mich» (mich) ma «Ich wasche mir die Hände» (mir, perché «die Hände» è l'oggetto). Con le parti del corpo si usa di solito l'articolo: «Ich putze mir die Zähne»; «Ich putze meine Zähne» è possibile, ma meno comune. Anche «sich etwas merken» (tenere a mente qualcosa) e «sich etwas wünschen» vogliono il dativo.",
       "grammarTag": "reflexive-dative",
       "intro": {
-        "text": "Con un oggetto accusativo: ich ... mir, du ... dir; er/sie ... sich. Parti del corpo: articolo, non possessivo.",
+        "text": "Con un oggetto accusativo: ich ... mir, du ... dir; er/sie ... sich. Parti del corpo: di solito l'articolo.",
         "examples": [
           {
             "text": "Ich putze mir die Zähne.",
@@ -1072,8 +1100,8 @@
           "plural": "Zahnpasten",
           "examples": [
             {
-              "text": "Die Zahnpasta ist fast leer.",
-              "translation": "Il dentifricio è quasi finito."
+              "text": "Wir brauchen eine neue Zahnpasta.",
+              "translation": "Ci serve un dentifricio nuovo."
             }
           ]
         },
@@ -1105,7 +1133,7 @@
           "examples": [
             {
               "text": "Das Shampoo steht in der Dusche.",
-              "translation": "Lo shampoo è in doccia."
+              "translation": "Lo shampoo è nella doccia."
             }
           ]
         },
@@ -1133,7 +1161,7 @@
           "meaning": "pelle",
           "level": "A2",
           "gender": "feminine",
-          "plural": null,
+          "plural": "Häute",
           "examples": [
             {
               "text": "Ich brauche eine Creme für die Haut.",
@@ -1190,8 +1218,8 @@
           ],
           "examples": [
             {
-              "text": "Nach dem Duschen trockne ich mich ab.",
-              "translation": "Dopo la doccia mi asciugo."
+              "text": "Ich trockne mich schnell ab.",
+              "translation": "Mi asciugo in fretta."
             }
           ]
         },
@@ -1222,7 +1250,7 @@
           "pos": "verb",
           "id": "merken",
           "term": "merken",
-          "meaning": "sich etwas merken: ricordare, tenere a mente",
+          "meaning": "sich etwas merken: tenere a mente, ricordarsi",
           "level": "A2",
           "separable": false,
           "auxiliary": "hat",
@@ -1261,7 +1289,7 @@
             },
             {
               "text": "Ich stelle mir den Urlaub schön vor.",
-              "translation": "Mi immagino le vacanze belle."
+              "translation": "Immagino che la vacanza sarà bella."
             }
           ]
         },
@@ -1404,7 +1432,7 @@
             "putzen",
             "zahn"
           ],
-          "explanation": "Con l'articolo: «Ich putze mir die Zähne». «mir» è dativo perché «die Zähne» è l'oggetto. Anche «meine Zähne» è corretto.",
+          "explanation": "Con l'articolo: «Ich putze mir die Zähne». «mir» è dativo perché «die Zähne» è l'oggetto. Per i denti si usa «putzen», non «waschen». Anche «meine Zähne» è corretto.",
           "prompt": "Mi lavo i denti.",
           "answers": [
             "Ich putze mir die Zähne.",
@@ -1426,7 +1454,10 @@
           "explanation": "«für» vuole sempre l'accusativo: «für die Haut». «die Haut» è femminile; «das Shampoo» è neutro, «die Creme» è femminile.",
           "prompt": "Mi servono shampoo e crema per la pelle.",
           "answers": [
-            "Ich brauche Shampoo und Creme für die Haut."
+            "Ich brauche Shampoo und Creme für die Haut.",
+            "Ich brauche Shampoo und eine Creme für die Haut.",
+            "Ich brauche ein Shampoo und eine Creme für die Haut.",
+            "Ich brauche Shampoo und Hautcreme."
           ],
           "full": "Ich brauche Shampoo und Creme für die Haut.",
           "id": "ich-putze-mir-die-zaehne-t-shampoo",
@@ -1455,7 +1486,7 @@
             "merken"
           ],
           "explanation": "«den Namen» è l'oggetto: «mir». Con un modale il verbo va in fondo all'infinito: «merken». «der Name» → accusativo «den Namen».",
-          "prompt": "Non riesco a ricordare il nome.",
+          "prompt": "Non riesco a tenere a mente il nome.",
           "words": [
             "nicht",
             "merken",
@@ -1474,6 +1505,17 @@
             "nicht",
             "merken"
           ],
+          "orders": [
+            [
+              "Den",
+              "Namen",
+              "kann",
+              "ich",
+              "mir",
+              "nicht",
+              "merken"
+            ]
+          ],
           "id": "ich-putze-mir-die-zaehne-r-merken",
           "skill": "writing",
           "activity": "writing"
@@ -1484,13 +1526,13 @@
             "dusche",
             "badewanne"
           ],
-          "explanation": "«lieber ... als» = preferibilmente. «die Dusche» (doccia), «die Badewanne» (vasca da bagno).",
-          "spoken": "Ich mag die Dusche lieber als die Badewanne.",
+          "explanation": "«praktischer als» = più pratico di. «die Dusche» (doccia), «die Badewanne» (vasca da bagno).",
+          "spoken": "Ich finde die Dusche praktischer als die Badewanne.",
           "options": [
-            "Preferisco la doccia alla vasca.",
-            "Preferisco la vasca alla doccia.",
+            "Trovo la doccia più pratica della vasca.",
+            "Trovo la vasca più pratica della doccia.",
             "La doccia è più cara della vasca.",
-            "Non mi piacciono né la doccia né la vasca."
+            "Trovo la doccia più bella della vasca."
           ],
           "answer": 0,
           "id": "ich-putze-mir-die-zaehne-h-dusche",
@@ -1676,11 +1718,11 @@
           "meaning": "movimento, attività fisica",
           "level": "A2",
           "gender": "feminine",
-          "plural": null,
+          "plural": "Bewegungen",
           "examples": [
             {
               "text": "Bewegung macht mir Spaß.",
-              "translation": "Fare movimento mi diverte."
+              "translation": "Fare movimento mi piace."
             }
           ]
         },
@@ -1709,8 +1751,8 @@
           "level": "A2",
           "examples": [
             {
-              "text": "Ich esse regelmäßig am Morgen.",
-              "translation": "Mangio regolarmente la mattina."
+              "text": "Ich trainiere regelmäßig.",
+              "translation": "Mi alleno regolarmente."
             }
           ],
           "comparative": "regelmäßiger",
@@ -1743,8 +1785,8 @@
           "plural": "Fette",
           "examples": [
             {
-              "text": "Pommes haben viel Fett.",
-              "translation": "Le patatine fritte hanno molto grasso."
+              "text": "In Pommes ist viel Fett.",
+              "translation": "Nelle patatine fritte c'è molto grasso."
             }
           ]
         },
@@ -1861,11 +1903,11 @@
             "obst"
           ],
           "explanation": "«das Vitamin» ha il plurale «Vitamine». Dopo «viele» il plurale.",
-          "prompt": "Im Obst und im Gemüse sind viele ___. (il plurale di «das Vitamin»)",
+          "prompt": "In Obst und Gemüse sind viele ___. (il plurale di «das Vitamin»)",
           "answers": [
             "Vitamine"
           ],
-          "full": "Im Obst und im Gemüse sind viele Vitamine.",
+          "full": "In Obst und Gemüse sind viele Vitamine.",
           "id": "du-solltest-mehr-schlafen-f-vitamine",
           "skill": "writing",
           "activity": "writing"
@@ -1894,7 +1936,9 @@
           "explanation": "«der Ratschlag» è maschile: accusativo «einen Ratschlag». «für» + accusativo: «für mich».",
           "prompt": "Hai un consiglio per me?",
           "answers": [
-            "Hast du einen Ratschlag für mich?"
+            "Hast du einen Ratschlag für mich?",
+            "Hast du einen Rat für mich?",
+            "Hast du einen Tipp für mich?"
           ],
           "full": "Hast du einen Ratschlag für mich?",
           "id": "du-solltest-mehr-schlafen-t-ratschlag",
@@ -1910,7 +1954,8 @@
           "explanation": "«abnehmen» e «zunehmen» sono separabili. Dopo «wollen» l'infinito: «abnehmen». Nella frase con «aber»: «er nimmt zu».",
           "prompt": "Mio zio vuole dimagrire, ma prende peso.",
           "answers": [
-            "Mein Onkel will abnehmen, aber er nimmt zu."
+            "Mein Onkel will abnehmen, aber er nimmt zu.",
+            "Mein Onkel will abnehmen, aber nimmt zu."
           ],
           "full": "Mein Onkel will abnehmen, aber er nimmt zu.",
           "id": "du-solltest-mehr-schlafen-t-abnehmen",
@@ -1923,11 +1968,15 @@
             "gewohnheit",
             "kaffee"
           ],
-          "explanation": "«die Gewohnheit» è femminile: «eine Gewohnheit». «für mich» all'inizio: il verbo «ist» resta al secondo posto.",
+          "explanation": "«die Gewohnheit» è femminile: «eine Gewohnheit». «für mich» all'inizio: il verbo «ist» resta al secondo posto. «am Morgen» = «della mattina»; esiste anche «der Morgenkaffee».",
           "prompt": "Per me il caffè della mattina è un'abitudine.",
           "answers": [
             "Für mich ist der Kaffee am Morgen eine Gewohnheit.",
-            "Für mich ist der Morgenkaffee eine Gewohnheit."
+            "Für mich ist der Morgenkaffee eine Gewohnheit.",
+            "Der Kaffee am Morgen ist für mich eine Gewohnheit.",
+            "Für mich ist Kaffee am Morgen eine Gewohnheit.",
+            "Kaffee am Morgen ist für mich eine Gewohnheit.",
+            "Der Morgenkaffee ist für mich eine Gewohnheit."
           ],
           "full": "Für mich ist der Kaffee am Morgen eine Gewohnheit.",
           "id": "du-solltest-mehr-schlafen-t-gewohnheit",
@@ -2001,7 +2050,7 @@
             "ernaehrung",
             "ungesund"
           ],
-          "explanation": "In «regelmäßig» la «ä» è lunga come una «e» aperta e «ß» è una «s» sorda; la «-g» finale dopo «i» si legge come «ch» di «ich», morbida. In «ungesund» la «s» di «gesund» è sonora, come la «z» di «zero» in italiano del nord. La «r» è in gola, mai arrotolata; in «Ernährung» la «ä» è lunga e «-ung» ha una «ng» nasale.",
+          "explanation": "In «regelmäßig» la «ä» è lunga come una «e» aperta e «ß» è una «s» sorda; la «-ig» finale si legge come «ich», con il «ch» morbido. In «ungesund» l'accento è su «un», la «s» è sonora, come la «s» di «rosa» nell'italiano del nord, e la «d» finale si legge «t». La «r» è in gola, mai arrotolata; in «Ernährung» la «ä» è lunga e in «-ung» la «ng» è un solo suono nasale: la «g» non si sente.",
           "phrase": "Regelmäßig, ungesund, Ernährung.",
           "meaning": "regolarmente, non sano, alimentazione",
           "id": "du-solltest-mehr-schlafen-p-regelmaessig",
@@ -2093,7 +2142,7 @@
           "examples": [
             {
               "text": "Meine Versicherung bezahlt das.",
-              "translation": "La mia assicurazione paga questo."
+              "translation": "La mia assicurazione lo paga."
             }
           ]
         },
@@ -2139,7 +2188,7 @@
           "meaning": "influenza",
           "level": "A2",
           "gender": "feminine",
-          "plural": null,
+          "plural": "Grippen",
           "examples": [
             {
               "text": "Im Winter haben viele Leute die Grippe.",
@@ -2253,12 +2302,12 @@
           "items": [
             "wartezimmer"
           ],
-          "explanation": "«warten» indica dove si sta: «in» + dativo, «im» (in dem). «ins» sarebbe «verso dentro».",
+          "explanation": "«warten» dice dove si sta: «in» + dativo. «das Wartezimmer» è neutro: «in dem» = «im». «ins» risponde a «verso dove?».",
           "prompt": "Aspettiamo in sala d'attesa.",
           "options": [
             "Wir warten ins Wartezimmer.",
             "Wir warten in Wartezimmer.",
-            "Wir warten im Wartezimmern.",
+            "Wir warten in der Wartezimmer.",
             "Wir warten im Wartezimmer."
           ],
           "answer": 3,
@@ -2292,10 +2341,13 @@
             "zahnarzt",
             "wehtun"
           ],
-          "explanation": "«Deshalb» è seguito subito dal verbo: «gehe ich». «zum» = zu dem: «zum Zahnarzt».",
+          "explanation": "«Deshalb» è seguito subito dal verbo: «gehe ich». Lo stesso vuol dire «deswegen», «darum» e «daher». «zum» = zu dem: «zum Zahnarzt».",
           "prompt": "Mir tut ein Zahn weh. ___ gehe ich zum Zahnarzt. (perciò)",
           "answers": [
-            "Deshalb"
+            "Deshalb",
+            "Deswegen",
+            "Darum",
+            "Daher"
           ],
           "full": "Mir tut ein Zahn weh. Deshalb gehe ich zum Zahnarzt.",
           "id": "deshalb-gehe-ich-zum-arzt-f-deshalb",
@@ -2341,7 +2393,8 @@
           "prompt": "Mia madre ha l'influenza.",
           "answers": [
             "Meine Mutter hat die Grippe.",
-            "Meine Mutter hat Grippe."
+            "Meine Mutter hat Grippe.",
+            "Meine Mutter hat eine Grippe."
           ],
           "full": "Meine Mutter hat die Grippe.",
           "id": "deshalb-gehe-ich-zum-arzt-t-grippe",
@@ -2357,7 +2410,8 @@
           "explanation": "«die Versicherung» e «die Untersuchung» sono femminili; accusativo uguale: «die Untersuchung».",
           "prompt": "La mia assicurazione paga la visita.",
           "answers": [
-            "Meine Versicherung bezahlt die Untersuchung."
+            "Meine Versicherung bezahlt die Untersuchung.",
+            "Meine Versicherung zahlt die Untersuchung."
           ],
           "full": "Meine Versicherung bezahlt die Untersuchung.",
           "id": "deshalb-gehe-ich-zum-arzt-t-versicherung",
@@ -2414,6 +2468,21 @@
             "Krankenhaus",
             "gefahren"
           ],
+          "orders": [
+            [
+              "Es",
+              "war",
+              "ein",
+              "Notfall",
+              "ich",
+              "bin",
+              "deshalb",
+              "sofort",
+              "ins",
+              "Krankenhaus",
+              "gefahren"
+            ]
+          ],
           "id": "deshalb-gehe-ich-zum-arzt-r-notfall",
           "skill": "writing",
           "activity": "writing"
@@ -2457,11 +2526,10 @@
             "bewegen",
             "sollen",
             "arzt",
-            "praxis",
-            "termin"
+            "genug"
           ],
-          "explanation": "Il testo è una lettera con una risposta. I consigli sono l'opinione di Herr Weber («sollten Sie»), non una regola medica. «Deshalb» introduce la conseguenza; «sich bewegen» e «sich fühlen» sono riflessivi.",
-          "passage": "Lisa schreibt an eine Zeitung: «Ich bin immer müde. Ich schlafe nur sechs Stunden und ärgere mich oft über die Arbeit. Am Wochenende bleibe ich oft zu Hause. Am Abend esse ich spät und sitze lange vor dem Fernseher. Was sollte ich tun?» Herr Weber meint: «Sie sollten früher ins Bett gehen. Vielleicht sollten Sie sich auch mehr bewegen. Wenn Sie sich nicht besser fühlen, sollten Sie zum Arzt gehen. Deshalb ist ein Termin in der Praxis eine gute Idee.»",
+          "explanation": "Il testo è una lettera a un giornale con la risposta. I consigli sono l'opinione di Herr Weber («sollten Sie»), non una regola medica. «Deshalb» introduce la conseguenza; «sich ärgern», «sich bewegen» e «sich fühlen» sono riflessivi. «früher» qui è il comparativo di «früh»: più presto.",
+          "passage": "Lisa schreibt an eine Zeitung: «Ich bin immer müde. Ich schlafe nur sechs Stunden und ärgere mich oft über die Arbeit. Am Abend esse ich spät und sitze lange vor dem Fernseher. Am Wochenende bleibe ich oft zu Hause. Was soll ich machen?» Herr Weber antwortet: «Sie schlafen nicht genug. Deshalb sollten Sie früher ins Bett gehen. Sie sollten sich auch mehr bewegen. Wenn Sie sich dann nicht besser fühlen, sollten Sie zum Arzt gehen.»",
           "questions": [
             {
               "prompt": "Wie lange schläft Lisa?",
@@ -2473,7 +2541,7 @@
               "answer": 1
             },
             {
-              "prompt": "Was sollte Lisa nach Herrn Weber auch tun?",
+              "prompt": "Was sollte Lisa auch machen?",
               "options": [
                 "Sich mehr bewegen",
                 "Weniger arbeiten",
