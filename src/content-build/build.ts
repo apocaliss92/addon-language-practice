@@ -26,8 +26,8 @@ export interface BuiltContent {
   readonly failed: boolean
 }
 
-/** One unit file is read whole by a phone: it stays under 60 KB, and the catalog the hub lists first under 100 KB. */
-export const UNIT_MAX_BYTES = 60_000
+/** One unit file is read whole by a phone: it stays under 64 KB, and the catalog the hub lists first under 100 KB. */
+export const UNIT_MAX_BYTES = 64_000
 export const CATALOG_MAX_BYTES = 100_000
 
 /** The size limits, for the units of a catalog and the catalog itself. */
