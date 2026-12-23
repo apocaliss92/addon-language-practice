@@ -15,6 +15,7 @@ import type { TodayData } from '../today/use-today.js'
 import { useAppT } from '../use-t.js'
 import { useLearnedLanguage } from '../voice-texts.js'
 import { ListenLine } from '../voice/ListenButton.js'
+import { useLearned } from '../voice/use-learned.js'
 import { ListGroup } from './ListGroup.js'
 import { MistakeLine } from './MistakeLine.js'
 import { useGrammarSpine } from './use-grammar-spine.js'
@@ -59,6 +60,7 @@ function RuleBox({ topic }: { readonly topic: MistakeTopic }): React.JSX.Element
 function TopicScreen({ topic, onBack, onTrain }: { readonly topic: MistakeTopic; readonly onBack: () => void; readonly onTrain: (turns: readonly Turn[]) => void }): React.JSX.Element {
   const t = useAppT()
   const { spacing } = useTheme()
+  const learned = useLearned()
   return (
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={topic.name} subtitle={t('train.mistakesValue', { n: topic.rows.length })} onBack={onBack} />
@@ -67,7 +69,7 @@ function TopicScreen({ topic, onBack, onTrain }: { readonly topic: MistakeTopic;
         <RuleBox topic={topic} />
         <ListGroup title={t('errors.yours')} count={String(topic.rows.length)} testID="errors-topic-mistakes">
           {topic.rows.map((row, i) => (
-            <MistakeLine key={row.id} line={row.line} explanation={row.explanation} wrong={row.wrong} speech={spokenFormOf(row.exercise)} last={i === topic.rows.length - 1} testID={`mistake-${row.id}`} />
+            <MistakeLine key={row.id} line={row.line} explanation={row.explanation} wrong={row.wrong} speech={spokenFormOf(row.exercise, learned)} last={i === topic.rows.length - 1} testID={`mistake-${row.id}`} />
           ))}
         </ListGroup>
       </KitScreenScroll>

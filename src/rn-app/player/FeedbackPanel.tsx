@@ -16,7 +16,9 @@ export interface FeedbackPanelProps {
 
 /**
  * Under an answered exercise: right or not right (icon and words), the right form, why, and whether it comes back. The play
- * button of the right form sits beside it when it is written out (a wrong answer), else at the end of the first line.
+ * button says what is written beside it: next to the right form when that is the text it reads, else on a line of its own
+ * that writes the text (a gender is answered "masculine" and read "der Zug"). With no right form shown (a right answer) it
+ * sits at the end of the first line.
  */
 export function FeedbackPanel({ feedback, speech }: FeedbackPanelProps): React.JSX.Element {
   const t = useAppT()
@@ -37,8 +39,14 @@ export function FeedbackPanel({ feedback, speech }: FeedbackPanelProps): React.J
           <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{t('player.rightForm')}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
             <Text style={{ flex: 1, color: colors.foreground, fontSize: typography.size.xl, fontWeight: typography.weight.bold }}>{feedback.answer}</Text>
-            {play}
+            {speech === feedback.answer ? play : null}
           </View>
+          {speech === null || speech === feedback.answer ? null : (
+            <View testID="feedback-spoken" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+              <Text style={{ flex: 1, color: colors.foreground, fontSize: typography.size.xl }}>{speech}</Text>
+              {play}
+            </View>
+          )}
         </View>
       )}
       <Text style={{ color: colors.foreground, fontSize: typography.size.lg, lineHeight: typography.size.xl + spacing.sm }}>{feedback.explanation}</Text>

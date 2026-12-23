@@ -2,9 +2,17 @@ import type { Exercise } from '../../shared/content-schema.js'
 import type { Mistakes } from '../../shared/mistakes.js'
 import { reviewLine } from './review-line.js'
 import type { GenderLabel } from './grade.js'
+import { choiceSpeechOf, type ItemLookup } from './voice/listen-text.js'
 import { speechTextOf } from './voice/speech-text.js'
+import type { Language } from '../../shared/content-schema.js'
 
 const BLANK = '___'
+
+/** What tells a text of the learned language from one of the learner's: the language of the course (null with no course) and its items. */
+export interface Learned {
+  readonly language: Language | null
+  readonly itemOf: ItemLookup
+}
 
 /** One thing to remember at the end of a lesson: the right form, what the learner had chosen, and what the phone can read. */
 export interface ResultEntry {
@@ -18,14 +26,12 @@ export interface ResultEntry {
 }
 
 /** The text of the course's language that goes with a right answer, or null when the exercise has no such text. */
-export function spokenFormOf(exercise: Exercise): string | null {
+export function spokenFormOf(exercise: Exercise, learned: Learned): string | null {
   const own = speechTextOf(exercise)
   if (own !== null) return own
   switch (exercise.type) {
-    case 'choice': {
-      const option = exercise.options[exercise.answer] ?? ''
-      return exercise.prompt.includes(BLANK) && option !== '' ? exercise.prompt.replace(BLANK, option) : null
-    }
+    case 'choice':
+      return learned.language === null ? null : choiceSpeechOf(exercise, learned.language, learned.itemOf)
     case 'gender':
       return exercise.noun
     case 'idiom-meaning':
@@ -54,9 +60,9 @@ export function titleOf(exercise: Exercise, genderLabel: GenderLabel): string {
 }
 
 /** The entries of the "to remember" list, in the order of the review. */
-export function resultEntries(review: readonly Exercise[], mistakes: Mistakes, genderLabel: GenderLabel): readonly ResultEntry[] {
+export function resultEntries(review: readonly Exercise[], mistakes: Mistakes, genderLabel: GenderLabel, learned: Learned): readonly ResultEntry[] {
   return review.map((exercise) => {
     const wrong = mistakes[exercise.id]?.wrong ?? ''
-    return { id: exercise.id, title: titleOf(exercise, genderLabel), chosen: wrong === '' ? null : wrong, speech: spokenFormOf(exercise) }
+    return { id: exercise.id, title: titleOf(exercise, genderLabel), chosen: wrong === '' ? null : wrong, speech: spokenFormOf(exercise, learned) }
   })
 }

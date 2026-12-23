@@ -14,6 +14,7 @@ import { plural } from '../plural.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
 import { ListenButton } from '../voice/ListenButton.js'
+import { useLearned } from '../voice/use-learned.js'
 
 export interface LessonResultProps {
   readonly lesson: Lesson
@@ -51,7 +52,7 @@ export function LessonResult({ lesson, result, words, score, recovered, mistakes
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
   const genderLabel = (gender: Gender): string => t(`gender.${gender}`)
-  const entries = resultEntries(result.review, mistakes, genderLabel)
+  const entries = resultEntries(result.review, mistakes, genderLabel, useLearned())
   const entryOf = (id: string): ResultEntry | undefined => entries.find((e) => e.id === id)
   // A lesson of only exercises this device cannot do has nothing to count: no "0 of 0", no full bar.
   if (result.total === 0) {

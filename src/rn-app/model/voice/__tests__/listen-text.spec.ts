@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { Item } from '../../../../shared/content-schema.js'
 import * as make from '../../__tests__/make.js'
-import { answerSpeechOf, itemSpeechOf, promptSpeechOf } from '../listen-text.js'
+import { answerSpeechOf, choiceSpeechOf, itemSpeechOf, promptSpeechOf, type ItemLookup } from '../listen-text.js'
 
 const noun: Item = { id: 'haus', kind: 'word', pos: 'noun', term: 'Haus', meaning: 'casa', level: 'A1', gender: 'neuter', plural: 'Häuser', examples: [{ text: 'Das Haus ist alt.', translation: 'La casa è vecchia.' }] }
+
+const none: ItemLookup = () => undefined
+const known: ItemLookup = (id) => (id === 'haus' ? noun : undefined)
 
 describe('what an exercise lets the learner hear BEFORE the answer', () => {
   it('is the text already on screen when hearing it gives nothing away: the noun of a gender, an idiom, a passage', () => {
@@ -26,19 +29,37 @@ describe('what an exercise lets the learner hear BEFORE the answer', () => {
 
 describe('what an exercise lets the learner hear AFTER the answer', () => {
   it('is the right sentence of a fill, a translation and a reorder', () => {
-    expect(answerSpeechOf(make.fill('f', 'Ich fahre mit ___ Zug.', ['dem']), 'de')).toBe('Ich fahre mit dem Zug.')
-    expect(answerSpeechOf(make.translate('t', 'Buongiorno', ['Guten Morgen']), 'de')).toBe('Guten Morgen')
-    expect(answerSpeechOf(make.reorder('o', 'Vado a casa', ['Hause', 'Ich', 'gehe', 'nach'], ['Ich', 'gehe', 'nach', 'Hause']), 'de')).toBe('Ich gehe nach Hause')
+    expect(answerSpeechOf(make.fill('f', 'Ich fahre mit ___ Zug.', ['dem']), 'de', none)).toBe('Ich fahre mit dem Zug.')
+    expect(answerSpeechOf(make.translate('t', 'Buongiorno', ['Guten Morgen']), 'de', none)).toBe('Guten Morgen')
+    expect(answerSpeechOf(make.reorder('o', 'Vado a casa', ['Hause', 'Ich', 'gehe', 'nach'], ['Ich', 'gehe', 'nach', 'Hause']), 'de', none)).toBe('Ich gehe nach Hause')
   })
   it('is the noun with the article of its gender', () => {
-    expect(answerSpeechOf(make.gender('g', 'Haus', 'neuter'), 'de')).toBe('das Haus')
-    expect(answerSpeechOf(make.gender('g', 'Haus', 'neuter'), 'en')).toBe('Haus')
+    expect(answerSpeechOf(make.gender('g', 'Haus', 'neuter'), 'de', none)).toBe('das Haus')
+    expect(answerSpeechOf(make.gender('g', 'Haus', 'neuter'), 'en', none)).toBe('Haus')
   })
-  it('is nothing for a choice (both languages in one text), for pairs (each word has its own button) and for what is already playable', () => {
-    expect(answerSpeechOf(make.choice('c', 'Ich trage ___ Mantel. Quale forma?', ['ein', 'einen'], 1), 'de')).toBeNull()
-    expect(answerSpeechOf(make.match('m', [['rot', 'rosso'], ['gelb', 'giallo'], ['grau', 'grigio']]), 'de')).toBeNull()
-    expect(answerSpeechOf(make.listening('l', 'Guten Abend!', ['Buonasera!', 'Ciao!'], 0), 'de')).toBeNull()
-    expect(answerSpeechOf(make.idiomMeaning('i', 'Da steppt der Bär', ['festa', 'pioggia'], 0), 'de')).toBeNull()
+  it('is the right option of a choice when it is a form of an item the exercise tests', () => {
+    const asks = (options: string[], answer: number, items: string[] = ['haus']): string | null => answerSpeechOf(make.choice('c', 'Come si dice «casa»?', options, answer, items), 'de', known)
+    expect(asks(['Haus', 'Zug'], 0)).toBe('Haus')
+    expect(asks(['der Zug', 'das Haus'], 1)).toBe('das Haus')
+    expect(asks(['Häuser', 'Hause'], 0)).toBe('Häuser')
+    expect(asks(['die Häuser', 'die Hause'], 0)).toBe('die Häuser')
+  })
+  it('is nothing for a choice whose data cannot say the option is in the learned language', () => {
+    const choice = (prompt: string, options: string[], answer: number, items: string[]): ReturnType<typeof make.choice> => make.choice('c', prompt, options, answer, items)
+    // The right option is the meaning, in the learner's language.
+    expect(answerSpeechOf(choice('Was bedeutet «Haus»?', ['casa', 'treno'], 0, ['haus']), 'de', known)).toBeNull()
+    // No item named, or an item this phone does not hold: never guessed from the letters.
+    expect(answerSpeechOf(choice('Come si dice «casa»?', ['Haus', 'Zug'], 0, []), 'de', known)).toBeNull()
+    expect(answerSpeechOf(choice('Come si dice «casa»?', ['Haus', 'Zug'], 0, ['haus']), 'de', none)).toBeNull()
+  })
+  it('is the sentence when the right option of a choice fills its blank', () => {
+    const exercise = make.choice('c', 'Ich fahre mit ___ Zug.', ['das', 'dem'], 1)
+    expect(exercise.type === 'choice' ? choiceSpeechOf(exercise, 'de', none) : null).toBe('Ich fahre mit dem Zug.')
+  })
+  it('is nothing for pairs (each word has its own button) and for what is already playable', () => {
+    expect(answerSpeechOf(make.match('m', [['rot', 'rosso'], ['gelb', 'giallo'], ['grau', 'grigio']]), 'de', none)).toBeNull()
+    expect(answerSpeechOf(make.listening('l', 'Guten Abend!', ['Buonasera!', 'Ciao!'], 0), 'de', none)).toBeNull()
+    expect(answerSpeechOf(make.idiomMeaning('i', 'Da steppt der Bär', ['festa', 'pioggia'], 0), 'de', none)).toBeNull()
   })
 })
 

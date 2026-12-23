@@ -18,6 +18,7 @@ import { Notice } from '../path/Notice.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
 import { ListenLine } from '../voice/ListenButton.js'
+import { useLearned } from '../voice/use-learned.js'
 import { FeedbackPanel } from './FeedbackPanel.js'
 import { GenderBody } from './GenderBody.js'
 import { ListenBody } from './ListenBody.js'
@@ -68,6 +69,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
   const spoken = speechTextOf(exercise)
   // What may be heard now: the text on screen whose sound gives nothing away. The right form is heard only once the answer is checked.
   const heard = promptSpeechOf(exercise)
+  const { itemOf } = useLearned()
 
   const checkAnswer = (given: Answer): void => {
     if (locked) return
@@ -136,7 +138,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
       </KitScreenScroll>
 
       <View style={{ padding: spacing.xl, gap: spacing.lg, borderTopWidth: checked === null ? 1 : 2, borderTopColor: checked === null ? colors.border : checked.feedback.tone === 'good' ? colors.success : colors.danger, backgroundColor: colors.backgroundElevated }}>
-        {checked === null ? null : <FeedbackPanel feedback={checked.feedback} speech={answerSpeechOf(exercise, language)} />}
+        {checked === null ? null : <FeedbackPanel feedback={checked.feedback} speech={answerSpeechOf(exercise, language, itemOf)} />}
         {checked === null ? (
           exercise.type === 'pronunciation' ? null : <Button label={checkLabel} size="lg" disabled={answer === null} onPress={check} testID="check" />
         ) : (

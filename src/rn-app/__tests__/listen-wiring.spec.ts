@@ -61,7 +61,16 @@ describe('hearing never gives the answer away', () => {
   it('reads before the answer only what the prompt model allows, and the right form only in the feedback', () => {
     expect(stage).toContain('const heard = promptSpeechOf(exercise)')
     expect(stage.match(/answerSpeechOf\(/g)).toHaveLength(1)
-    expect(stage).toContain('<FeedbackPanel feedback={checked.feedback} speech={answerSpeechOf(exercise, language)} />')
+    expect(stage).toContain('<FeedbackPanel feedback={checked.feedback} speech={answerSpeechOf(exercise, language, itemOf)} />')
+  })
+  it('puts the button of the feedback beside the text it reads: next to the right form only when that IS the text, else on a line that writes it', () => {
+    const panel = source('../player/FeedbackPanel.tsx')
+    expect(panel).toContain('{speech === feedback.answer ? play : null}')
+    expect(panel).toMatch(/speech === null \|\| speech === feedback\.answer \? null : \(\s*<View testID="feedback-spoken"[^>]*>\s*<Text[^>]*>\{speech\}<\/Text>\s*\{play\}/)
+  })
+  it('tells a learned-language option of a choice from the items of the course, in the result and in the mistakes', () => {
+    expect(source('../player/LessonResult.tsx')).toContain('resultEntries(result.review, mistakes, genderLabel, useLearned())')
+    expect(source('../review/ErrorsScreen.tsx')).toContain('speech={spokenFormOf(row.exercise, learned)}')
   })
   it('lists the words of the pairs only once they are checked, and never on a tile', () => {
     const match = source('../player/MatchBody.tsx')
