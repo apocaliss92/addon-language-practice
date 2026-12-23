@@ -1176,6 +1176,50 @@
         "passive-preterite",
         "adjective-after-sein"
       ]
+    },
+    {
+      "tag": "conditional-unreal",
+      "label": "Wenn ich Zeit hätte, würde ich ...",
+      "dependsOn": [
+        "konjunktiv-haette",
+        "konjunktiv-wuerde",
+        "subordinate-wenn",
+        "subordinate-first"
+      ]
+    },
+    {
+      "tag": "konjunktiv-strong-forms",
+      "label": "käme, ginge, wüsste, gäbe",
+      "dependsOn": [
+        "conditional-unreal",
+        "preterite-strong",
+        "preterite-mixed",
+        "modal-preterite"
+      ]
+    },
+    {
+      "tag": "konjunktiv-advice",
+      "label": "An deiner Stelle würde ich ...",
+      "dependsOn": [
+        "konjunktiv-sollte",
+        "konjunktiv-strong-forms"
+      ]
+    },
+    {
+      "tag": "konjunktiv-wishes",
+      "label": "Wenn ich doch ... könnte!",
+      "dependsOn": [
+        "konjunktiv-strong-forms",
+        "conditional-unreal"
+      ]
+    },
+    {
+      "tag": "konjunktiv-past",
+      "label": "hätte gemacht, wäre gekommen",
+      "dependsOn": [
+        "pluperfect",
+        "konjunktiv-wishes"
+      ]
     }
   ]
 }
