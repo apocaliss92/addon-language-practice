@@ -4,13 +4,19 @@
   "level": "A2",
   "id": "schule-und-beruf",
   "title": "Studio e lavoro",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns, verbs and adjectives compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 37,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "ich-interessiere-mich-fuer",
       "title": "Mi interessa questo lavoro",
       "canDo": "So parlare dei miei interessi e candidarmi per un lavoro.",
       "topic": "work",
-      "grammar": "Molti verbi tedeschi vogliono una preposizione fissa, e il caso che la segue fa parte del verbo. Si impara tutto insieme: «sich interessieren für + accusativo», «sich vorbereiten auf + accusativo», «sich kümmern um + accusativo», «sich erinnern an + accusativo», «achten auf + accusativo», «sich bewerben um + accusativo» (si dice anche «auf eine Stelle»). Dopo questi verbi il caso è sempre l'accusativo, anche con «an» e «auf», che altrove ammettono anche il dativo. La preposizione spesso non è quella italiana: «interessarsi di» è «sich interessieren für», «occuparsi di» è «sich kümmern um», e «aspettare» (senza preposizione) è «warten auf»: «Ich warte auf dich», mai «Ich warte dich». Con una persona la preposizione resta e il pronome è all'accusativo: «Ich warte auf dich.» Il pronome riflessivo non si omette: «Ich interessiere mich für Musik.»",
+      "grammar": "Molti verbi tedeschi vogliono una preposizione fissa, e il caso che la segue fa parte del verbo. Si impara tutto insieme: «sich interessieren für + accusativo», «sich vorbereiten auf + accusativo», «sich kümmern um + accusativo», «sich erinnern an + accusativo», «achten auf + accusativo», «sich bewerben um + accusativo» (si dice anche «auf eine Stelle»). Dopo questi verbi il caso è sempre l'accusativo, anche con «an» e «auf», che altrove ammettono anche il dativo. La preposizione spesso non è quella italiana: «interessarsi di» è «sich interessieren für», «occuparsi di» è «sich kümmern um», e «aspettare» (senza preposizione) è «warten auf»: «Ich warte auf dich», mai «Ich warte dich». Con una persona la preposizione resta e il pronome è all'accusativo: «Ich kümmere mich um dich.»",
       "grammarTag": "verb-preposition-accusative",
       "intro": {
         "text": "Verbo + preposizione fissa + accusativo: sich interessieren für, warten auf, sich kümmern um, sich erinnern an.",
@@ -288,8 +294,8 @@
               "translation": "Ho molti interessi."
             },
             {
-              "text": "Musik ist mein großes Interesse.",
-              "translation": "La musica è il mio grande interesse."
+              "text": "Musik ist mein größtes Interesse.",
+              "translation": "La musica è il mio interesse più grande."
             }
           ]
         },
@@ -489,10 +495,12 @@
             "stelle",
             "firma"
           ],
-          "explanation": "«die Stelle» è femminile: «eine freie Stelle». «die Firma» è l'azienda.",
-          "prompt": "L'azienda ha un posto libero.",
+          "explanation": "«die Stelle» è femminile: «eine freie Stelle». «die Firma» è l'azienda. Si dice anche «eine offene Stelle».",
+          "prompt": "L'azienda ha un posto di lavoro libero.",
           "answers": [
-            "Die Firma hat eine freie Stelle."
+            "Die Firma hat eine freie Stelle.",
+            "Die Firma hat eine offene Stelle.",
+            "Die Firma hat einen freien Arbeitsplatz."
           ],
           "full": "Die Firma hat eine freie Stelle.",
           "id": "ich-interessiere-mich-fuer-t-stelle",
@@ -504,7 +512,7 @@
           "items": [
             "achten"
           ],
-          "explanation": "«achten auf» + accusativo: «auf deine Gesundheit». Con «musst» il verbo «achten» va in fondo. Si può anche cominciare con «Auf deine Gesundheit musst du achten.»",
+          "explanation": "«achten auf» + accusativo: «auf deine Gesundheit». Con «musst» il verbo «achten» va in fondo.",
           "prompt": "Devi fare attenzione alla tua salute.",
           "words": [
             "Gesundheit",
@@ -924,8 +932,8 @@
           "plural": "Teams",
           "examples": [
             {
-              "text": "Mein Team ist freundlich.",
-              "translation": "Il mio team è simpatico."
+              "text": "Mein Team ist sehr nett.",
+              "translation": "Il mio team è molto simpatico."
             },
             {
               "text": "Das Team hat heute eine Besprechung.",
@@ -1075,10 +1083,11 @@
             "beschaeftigen",
             "projekt"
           ],
-          "explanation": "«sich beschäftigen mit» + dativo: «mit dem neuen Projekt». «ich» → «mich». Per «prendersi cura» si userebbe invece «sich kümmern um».",
-          "prompt": "Mi occupo del nuovo progetto.",
+          "explanation": "«sich beschäftigen mit» + dativo: «mit dem neuen Projekt». «ich» → «mich». Con «um» si direbbe «Ich kümmere mich um das neue Projekt».",
+          "prompt": "Mi occupo del nuovo progetto. (verbo + «mit»)",
           "answers": [
-            "Ich beschäftige mich mit dem neuen Projekt."
+            "Ich beschäftige mich mit dem neuen Projekt.",
+            "Mit dem neuen Projekt beschäftige ich mich."
           ],
           "full": "Ich beschäftige mich mit dem neuen Projekt.",
           "id": "ich-traeume-vom-urlaub-t-beschaeftigen",
@@ -1090,12 +1099,11 @@
           "items": [
             "verabreden"
           ],
-          "explanation": "«sich verabreden mit» + dativo. «die Kollegin» → «mit der / meiner / einer Kollegin». «ich» → «mich».",
+          "explanation": "«sich verabreden mit» + dativo. «die Kollegin» → «mit der Kollegin» o «mit meiner Kollegin». «ich» → «mich».",
           "prompt": "Mi do appuntamento con la collega.",
           "answers": [
             "Ich verabrede mich mit meiner Kollegin.",
-            "Ich verabrede mich mit der Kollegin.",
-            "Ich verabrede mich mit einer Kollegin."
+            "Ich verabrede mich mit der Kollegin."
           ],
           "full": "Ich verabrede mich mit meiner Kollegin.",
           "id": "ich-traeume-vom-urlaub-t-verabreden",
@@ -1108,11 +1116,10 @@
             "mitarbeiter",
             "erfahrung"
           ],
-          "explanation": "«der Mitarbeiter» è maschile: «der neue Mitarbeiter». «viel Erfahrung» (singolare, senza articolo) è la forma più comune.",
+          "explanation": "«der Mitarbeiter» è maschile: «der neue Mitarbeiter». «molta esperienza» = «viel Erfahrung», al singolare e senza articolo; «viele Erfahrungen» sarebbe «molte esperienze».",
           "prompt": "Il nuovo collaboratore ha molta esperienza.",
           "answers": [
-            "Der neue Mitarbeiter hat viel Erfahrung.",
-            "Der neue Mitarbeiter hat viele Erfahrungen."
+            "Der neue Mitarbeiter hat viel Erfahrung."
           ],
           "full": "Der neue Mitarbeiter hat viel Erfahrung.",
           "id": "ich-traeume-vom-urlaub-t-erfahrung",
@@ -1126,7 +1133,7 @@
             "teilnehmen",
             "konferenz"
           ],
-          "explanation": "«nimmt ... teil» è separabile: «teil» va in fondo. «an der Konferenz» è dativo. Si può anche cominciare con «An der Konferenz nimmt die Mitarbeiterin teil.»",
+          "explanation": "«nimmt ... teil» è separabile: «teil» va in fondo. «an der Konferenz» è dativo.",
           "prompt": "La collaboratrice partecipa alla conferenza.",
           "words": [
             "Mitarbeiterin",
@@ -1167,7 +1174,7 @@
             "projekt",
             "team"
           ],
-          "explanation": "«das Team» è il gruppo di lavoro, «das Projekt» il progetto. «neues» ha l'ending del neutro dopo «ein».",
+          "explanation": "«das Team» è il gruppo di lavoro, «das Projekt» il progetto. «neues» ha la desinenza del neutro dopo «ein».",
           "spoken": "Das Team hat ein neues Projekt.",
           "options": [
             "Il team ha una nuova conferenza.",
@@ -1214,7 +1221,7 @@
       "title": "Non vedo l'ora",
       "canDo": "So parlare di esami e risultati senza ripetere la cosa.",
       "topic": "education",
-      "grammar": "Quando una cosa è già stata nominata, non si ripete con un pronome: si usa «da» + la preposizione del verbo. «Ich warte auf das Ergebnis.» → «Ich warte darauf.» «Er interessiert sich für Musik.» → «Er interessiert sich dafür.» «Sie träumt von der Prüfung.» → «Sie träumt davon.» «Ich arbeite mit dem Computer.» → «Ich arbeite damit.» Davanti a una vocale si aggiunge una «r»: «da + auf» = «darauf», «da + an» = «daran». Vale solo per le COSE. Per una persona si resta con la preposizione e il pronome: «Ich warte auf ihn», mai «darauf». Non si dice mai «auf es» né «mit es»: «Ich warte auf es» e «Ich schreibe mit es» sono sbagliati. Le forme con «da» stanno in genere in fondo o all'inizio della frase: «Ich freue mich darauf», «Darauf freue ich mich.»",
+      "grammar": "Quando una cosa è già stata nominata, non si ripete con un pronome: si usa «da» + la preposizione del verbo. «Ich warte auf das Ergebnis.» → «Ich warte darauf.» «Er interessiert sich für Musik.» → «Er interessiert sich dafür.» «Sie träumt von der Prüfung.» → «Sie träumt davon.» «Ich arbeite mit dem Computer.» → «Ich arbeite damit.» Davanti a una vocale si aggiunge una «r»: «da + auf» = «darauf», «da + an» = «daran». Vale solo per le COSE. Per una persona si resta con la preposizione e il pronome: «Ich warte auf ihn», mai «darauf». Non si dice mai «auf es» né «mit es»: «Ich warte auf es» e «Ich schreibe mit es» sono sbagliati. Le forme con «da» stanno dopo il verbo e il pronome riflessivo, oppure all'inizio della frase: «Ich freue mich darauf», «Darauf freue ich mich.»",
       "grammarTag": "da-compounds",
       "intro": {
         "text": "da + preposizione per una cosa: auf → darauf, mit → damit, von → davon, für → dafür.",
@@ -1284,7 +1291,7 @@
             },
             {
               "text": "Er träumt davon.",
-              "translation": "Ne sogna."
+              "translation": "Lo sogna."
             }
           ]
         },
@@ -1460,13 +1467,13 @@
             "damit",
             "stift"
           ],
-          "explanation": "«mit» + cosa = «damit». Non si dice «mit es» né «mit das». «darauf» è per «auf».",
+          "explanation": "«mit» + cosa = «damit». Non si dice «mit es» né «mit das», e «mit sie» copia il femminile di «la penna»: in tedesco «der Stift» è maschile, e per una cosa si usa «damit».",
           "prompt": "Scrivo con la penna. Ci scrivo.",
           "options": [
             "Ich schreibe mit dem Stift. Ich schreibe damit.",
             "Ich schreibe mit dem Stift. Ich schreibe mit es.",
             "Ich schreibe mit dem Stift. Ich schreibe mit das.",
-            "Ich schreibe mit dem Stift. Ich schreibe mit darauf."
+            "Ich schreibe mit dem Stift. Ich schreibe mit sie."
           ],
           "answer": 0,
           "id": "ich-freue-mich-darauf-c-damit",
@@ -1479,11 +1486,11 @@
             "davon",
             "traeumen"
           ],
-          "explanation": "«träumen von» → «davon». «von es» non esiste. «darauf» sarebbe «auf».",
-          "prompt": "Sogna la casa. Ne sogna.",
+          "explanation": "«träumen von» → «davon». «von es» e «von das» non si dicono. «darauf» sarebbe «auf».",
+          "prompt": "Sogna la casa. La sogna.",
           "options": [
             "Er träumt vom Haus. Er träumt von es.",
-            "Er träumt vom Haus. Er träumt es davon.",
+            "Er träumt vom Haus. Er träumt von das.",
             "Er träumt vom Haus. Er träumt darauf.",
             "Er träumt vom Haus. Er träumt davon."
           ],
@@ -1499,11 +1506,11 @@
             "ferien"
           ],
           "explanation": "«sich freuen auf» + cosa → «darauf». «sich freuen» è riflessivo: «wir freuen uns».",
-          "prompt": "Die Ferien sind schön. Wir freuen uns ___. (non vediamo l'ora)",
+          "prompt": "Die Ferien beginnen morgen. Wir freuen uns ___. (non vediamo l'ora)",
           "answers": [
             "darauf"
           ],
-          "full": "Die Ferien sind schön. Wir freuen uns darauf.",
+          "full": "Die Ferien beginnen morgen. Wir freuen uns darauf.",
           "id": "ich-freue-mich-darauf-f-darauf",
           "skill": "writing",
           "activity": "writing",
@@ -1541,7 +1548,7 @@
             "traeumen"
           ],
           "explanation": "«träumen von» + cosa → «davon». Con «träumen» la preposizione è sempre «von».",
-          "prompt": "Ich möchte einen guten Abschluss. Ich träume oft ___. (ne sogno)",
+          "prompt": "Ich möchte einen guten Abschluss. Ich träume oft ___. (lo sogno)",
           "answers": [
             "davon"
           ],
@@ -1566,7 +1573,11 @@
           "explanation": "Il perfetto di «bestehen» è «bestanden» (senza ge-, perché comincia con be-). «stolz auf» + accusativo → «stolz darauf».",
           "prompt": "Ho superato l'esame e ne sono orgoglioso.",
           "answers": [
-            "Ich habe die Prüfung bestanden und bin stolz darauf."
+            "Ich habe die Prüfung bestanden und bin stolz darauf.",
+            "Ich habe die Prüfung bestanden und ich bin stolz darauf.",
+            "Ich habe die Prüfung bestanden und bin darauf stolz.",
+            "Ich habe die Prüfung bestanden und ich bin darauf stolz.",
+            "Ich habe die Prüfung bestanden und darauf bin ich stolz."
           ],
           "full": "Ich habe die Prüfung bestanden und bin stolz darauf.",
           "id": "ich-freue-mich-darauf-t-bestehen",
@@ -1579,12 +1590,12 @@
             "ergebnis",
             "note"
           ],
-          "explanation": "«das Ergebnis» è neutro, «die Note» femminile: «eine gute Note». Dopo «ein/eine» l'aggettivo prende -e.",
-          "prompt": "Il risultato è un buon voto.",
+          "explanation": "«das Ergebnis» è neutro, «die Note» femminile: «eine gute Note». Dopo «eine» l'aggettivo prende -e; dopo «sein» non prende niente: «ist gut».",
+          "prompt": "Il risultato è buono, ho un buon voto.",
           "answers": [
-            "Das Ergebnis ist eine gute Note."
+            "Das Ergebnis ist gut, ich habe eine gute Note."
           ],
-          "full": "Das Ergebnis ist eine gute Note.",
+          "full": "Das Ergebnis ist gut, ich habe eine gute Note.",
           "id": "ich-freue-mich-darauf-t-ergebnis",
           "skill": "writing",
           "activity": "writing"
@@ -1719,7 +1730,7 @@
       "title": "Di che cosa parlate?",
       "canDo": "So chiedere di che cosa o di chi si parla.",
       "topic": "work",
-      "grammar": "Per chiedere di una COSA si unisce «wo» alla preposizione del verbo: «über» → «worüber», «auf» → «worauf», «mit» → «womit», «für» → «wofür». Davanti a una vocale si aggiunge una «r»: «wo + über» = «worüber», «wo + auf» = «worauf». «Sie sprechen über das Projekt.» → «Worüber sprechen sie?» «Ich warte auf den Bus.» → «Worauf wartest du?» «Ich schreibe mit dem Stift.» → «Womit schreibst du?» Per una PERSONA si resta con la preposizione e si chiede con «wen» (accusativo) o «wem» (dativo): «Ich warte auf den Kollegen.» → «Auf wen wartest du?» «Ich spreche mit dem Chef.» → «Mit wem sprichst du?» Si dice «auf wen», mai «worauf» per una persona, e «auf wem» è sbagliato: dopo «auf» con «warten» serve l'accusativo. La risposta di solito riprende la preposizione: «Worüber? – Über das Thema.»",
+      "grammar": "Per chiedere di una COSA si unisce «wo» alla preposizione del verbo: «über» → «worüber», «auf» → «worauf», «mit» → «womit», «für» → «wofür». Davanti a una vocale si aggiunge una «r»: «wo + über» = «worüber», «wo + auf» = «worauf». «Sie sprechen über das Projekt.» → «Worüber sprechen sie?» «Ich warte auf den Bus.» → «Worauf wartest du?» «Ich schreibe mit dem Stift.» → «Womit schreibst du?» Per una PERSONA si resta con la preposizione e si chiede con «wen» (accusativo) o «wem» (dativo): «Ich warte auf den Chef.» → «Auf wen wartest du?» «Ich spreche mit dem Chef.» → «Mit wem sprichst du?» Si dice «auf wen», mai «worauf» per una persona, e «auf wem» è sbagliato: dopo «auf» con «warten» serve l'accusativo. La risposta di solito riprende la preposizione: «Worüber? – Über das Thema.»",
       "grammarTag": "wo-compounds",
       "intro": {
         "text": "Cosa: wo + preposizione (worüber, worauf, womit, wofür). Persona: preposizione + wen/wem.",
@@ -1843,7 +1854,7 @@
             },
             {
               "text": "Von wem träumst du?",
-              "translation": "Di chi sogni?"
+              "translation": "Chi sogni?"
             }
           ]
         },
@@ -1927,8 +1938,8 @@
           "plural": "Gespräche",
           "examples": [
             {
-              "text": "Das Gespräch mit dem Chef ist kurz.",
-              "translation": "La conversazione con il capo è breve."
+              "text": "Das Gespräch mit dem Chef ist wichtig.",
+              "translation": "La conversazione con il capo è importante."
             },
             {
               "text": "Wir haben morgen ein Gespräch.",
@@ -1990,11 +2001,11 @@
             "worueber",
             "sprechen"
           ],
-          "explanation": "«sprechen über» + cosa → «worüber» (wo + r + über). «Wor» da solo non esiste, e «Wo ... über» non si separa così.",
-          "prompt": "Parlate del progetto. Di che cosa parlate?",
+          "explanation": "«sprechen über» + cosa → «worüber» (wo + r + über), tutto attaccato all'inizio: la preposizione non resta in fondo. «worauf» sarebbe «auf».",
+          "prompt": "Di che cosa parlate?",
           "options": [
-            "Wor sprecht ihr?",
-            "Was sprecht ihr darüber?",
+            "Worauf sprecht ihr?",
+            "Was sprecht ihr über?",
             "Worüber sprecht ihr?",
             "Wo sprecht ihr über?"
           ],
@@ -2010,7 +2021,7 @@
             "warten"
           ],
           "explanation": "«warten auf» + cosa → «worauf». Davanti a una vocale c'è la «r»: «wo + auf» = «worauf». «worüber» sarebbe «über».",
-          "prompt": "Aspetti il treno. Che cosa aspetti?",
+          "prompt": "Che cosa aspetti?",
           "options": [
             "Worauf wartest du?",
             "Woauf wartest du?",
@@ -2029,7 +2040,7 @@
             "warten"
           ],
           "explanation": "Per una persona si resta con la preposizione: «auf wen». «warten auf» vuole l'accusativo, quindi «wen», non «wem». «worauf» è per le cose.",
-          "prompt": "Aspetta il suo amico. Chi aspetta?",
+          "prompt": "Chi aspetta? (lei, una persona)",
           "options": [
             "Auf wem wartet sie?",
             "Worauf wartet sie?",
@@ -2089,7 +2100,7 @@
             "wem",
             "sprechen"
           ],
-          "explanation": "«mit» vuole sempre il dativo: «mit wem». «Mit wen» non esiste. Il capo è una persona, quindi non «womit».",
+          "explanation": "«mit» vuole sempre il dativo: «mit wem». «Mit wen» è sbagliato. Il capo è una persona, quindi non «womit».",
           "prompt": "Mit ___ sprichst du? – Mit dem Chef. (con chi)",
           "answers": [
             "wem"
@@ -2110,10 +2121,12 @@
             "diskutieren",
             "thema"
           ],
-          "explanation": "«diskutieren über» + accusativo: «über das Thema». «das Thema» è neutro.",
+          "explanation": "«diskutieren über» + accusativo: «über das Thema». «das Thema» è neutro. Si dice anche «das Thema diskutieren», senza preposizione.",
           "prompt": "Discutiamo dell'argomento.",
           "answers": [
-            "Wir diskutieren über das Thema."
+            "Wir diskutieren über das Thema.",
+            "Wir diskutieren das Thema.",
+            "Über das Thema diskutieren wir."
           ],
           "full": "Wir diskutieren über das Thema.",
           "id": "worueber-sprecht-ihr-t-diskutieren",
@@ -2129,7 +2142,8 @@
           "explanation": "«vorschlagen» è separabile: «schlägt ... vor». Alla terza persona la «a» prende l'umlaut: «er schlägt vor».",
           "prompt": "Il capo propone una riunione.",
           "answers": [
-            "Der Chef schlägt eine Besprechung vor."
+            "Der Chef schlägt eine Besprechung vor.",
+            "Der Chef schlägt eine Konferenz vor."
           ],
           "full": "Der Chef schlägt eine Besprechung vor.",
           "id": "worueber-sprecht-ihr-t-vorschlagen",
@@ -2142,11 +2156,11 @@
             "gespraech"
           ],
           "explanation": "«das Gespräch» è neutro. Dopo «mit» c'è il dativo: «mit dem Chef».",
-          "prompt": "La conversazione con il capo è breve.",
+          "prompt": "La conversazione con il capo è importante.",
           "answers": [
-            "Das Gespräch mit dem Chef ist kurz."
+            "Das Gespräch mit dem Chef ist wichtig."
           ],
-          "full": "Das Gespräch mit dem Chef ist kurz.",
+          "full": "Das Gespräch mit dem Chef ist wichtig.",
           "id": "worueber-sprecht-ihr-t-gespraech",
           "skill": "writing",
           "activity": "writing"
@@ -2258,7 +2272,7 @@
       "title": "Chiedo al collega",
       "canDo": "So parlare di persone al lavoro con i nomi deboli.",
       "topic": "work",
-      "grammar": "Alcuni nomi maschili prendono «-(e)n» in tutti i casi tranne il nominativo singolare. Si chiamano nomi deboli: «der Kollege», «der Praktikant», «der Journalist», «der Experte». Nominativo: «Der Praktikant arbeitet hier.» Accusativo: «Ich frage den Praktikanten.» Dativo: «Ich helfe dem Praktikanten.» Genitivo: «das Zimmer des Praktikanten.» Il plurale ha la stessa forma: «die Praktikanten». Attenzione: «der Kollege» diventa «den Kollegen» e «dem Kollegen». Gli errori tipici sono «den Praktikant» e «dem Journalist». I nomi femminili non cambiano: «die Praktikantin», plurale «die Praktikantinnen». Gli altri nomi maschili come «der Chef» restano uguali: «Ich frage den Chef».",
+      "grammar": "Alcuni nomi maschili prendono «-(e)n» in tutti i casi tranne il nominativo singolare. Si chiamano nomi deboli: «der Kollege», «der Praktikant», «der Journalist», «der Experte». Nominativo: «Der Praktikant arbeitet hier.» Accusativo: «Ich frage den Praktikanten.» Dativo: «Ich helfe dem Praktikanten.» Il plurale ha la stessa forma: «die Praktikanten». Attenzione: «der Kollege» diventa «den Kollegen» e «dem Kollegen». Sono deboli anche parole che conosci già: «der Student», «der Tourist», «der Nachbar» («den Nachbarn») e «der Herr» («den Herrn», ma al plurale «die Herren»). Gli errori tipici sono «den Praktikant» e «dem Journalist». I nomi femminili non cambiano: «die Praktikantin», plurale «die Praktikantinnen». Gli altri nomi maschili, come «der Chef», al singolare restano uguali: «Ich frage den Chef».",
       "grammarTag": "weak-nouns",
       "intro": {
         "text": "Nomi deboli maschili: der Praktikant → den/dem Praktikanten. Il femminile non cambia: die Praktikantin.",
@@ -2452,8 +2466,8 @@
           "plural": "Arbeitsplätze",
           "examples": [
             {
-              "text": "Mein Arbeitsplatz ist gut.",
-              "translation": "La mia postazione è buona."
+              "text": "Mein Arbeitsplatz ist sehr ruhig.",
+              "translation": "La mia postazione è molto tranquilla."
             },
             {
               "text": "Ich suche einen neuen Arbeitsplatz.",
@@ -2550,12 +2564,12 @@
           "items": [
             "journalist"
           ],
-          "explanation": "«fragen» vuole l'accusativo: «den Journalisten», con «-en». «dem» sarebbe il dativo.",
+          "explanation": "«fragen» vuole l'accusativo: «den Journalisten», con «-en». «der» è il nominativo, «dem» il dativo: in italiano si dice «chiedere A qualcuno», in tedesco no.",
           "prompt": "Chiediamo al giornalista.",
           "options": [
             "Wir fragen den Journalisten.",
             "Wir fragen den Journalist.",
-            "Wir fragen der Journalisten.",
+            "Wir fragen der Journalist.",
             "Wir fragen dem Journalisten."
           ],
           "answer": 0,
@@ -2569,11 +2583,11 @@
             "experte",
             "helfen"
           ],
-          "explanation": "«helfen» vuole il dativo: «dem Experten», con «-n». «den Experten» sarebbe l'accusativo.",
+          "explanation": "«helfen» vuole il dativo: «dem Experten», con «-n». «den» al singolare sarebbe l'accusativo.",
           "prompt": "Aiuto l'esperto.",
           "options": [
             "Ich helfe dem Experte.",
-            "Ich helfe den Experten.",
+            "Ich helfe den Experte.",
             "Ich helfe der Experten.",
             "Ich helfe dem Experten."
           ],
@@ -2603,7 +2617,7 @@
             "arbeitsplatz",
             "betrieb"
           ],
-          "explanation": "«mein» indica un nome maschile: «der Arbeitsplatz». «Stelle» sarebbe «meine».",
+          "explanation": "«der Arbeitsplatz» è maschile: «mein». Con «Stelle», femminile, sarebbe «meine».",
           "prompt": "Mein ___ ist in einem großen Betrieb. (posto di lavoro)",
           "answers": [
             "Arbeitsplatz"
@@ -2639,10 +2653,12 @@
             "kuendigen",
             "stelle"
           ],
-          "explanation": "«kündigen» vuole l'accusativo: «meine Stelle». «die Stelle» è femminile, quindi «meine».",
+          "explanation": "Quello che si lascia va all'accusativo: «meine Stelle» (femminile). Si può dire anche solo «Ich kündige».",
           "prompt": "Do le dimissioni dal mio lavoro.",
           "answers": [
-            "Ich kündige meine Stelle."
+            "Ich kündige meine Stelle.",
+            "Ich kündige meine Arbeit.",
+            "Ich kündige meinen Arbeitsplatz."
           ],
           "full": "Ich kündige meine Stelle.",
           "id": "ich-frage-den-kollegen-t-kuendigen",
@@ -2658,7 +2674,11 @@
           "explanation": "«das Gehalt» è neutro. «im» = «in dem»: dopo «in» (dove?) il dativo maschile.",
           "prompt": "Lo stipendio nell'azienda è buono.",
           "answers": [
-            "Das Gehalt im Betrieb ist gut."
+            "Das Gehalt im Betrieb ist gut.",
+            "Im Betrieb ist das Gehalt gut.",
+            "Das Gehalt in dem Betrieb ist gut.",
+            "Das Gehalt in der Firma ist gut.",
+            "In der Firma ist das Gehalt gut."
           ],
           "full": "Das Gehalt im Betrieb ist gut.",
           "id": "ich-frage-den-kollegen-t-gehalt",
@@ -2669,14 +2689,14 @@
           "type": "translate",
           "items": [
             "expertin",
-            "journalistin"
+            "journalist"
           ],
-          "explanation": "Per i nomi femminili non cambia nulla: «die Expertin». Dopo «mit» il dativo femminile è «der Journalistin».",
-          "prompt": "L'esperta parla con la giornalista.",
+          "explanation": "«mit» vuole il dativo e «der Journalist» è un nome debole: «mit dem Journalisten». Il femminile non cambia: «die Expertin».",
+          "prompt": "L'esperta parla con il giornalista.",
           "answers": [
-            "Die Expertin spricht mit der Journalistin."
+            "Die Expertin spricht mit dem Journalisten."
           ],
-          "full": "Die Expertin spricht mit der Journalistin.",
+          "full": "Die Expertin spricht mit dem Journalisten.",
           "id": "ich-frage-den-kollegen-t-expertin",
           "skill": "writing",
           "activity": "writing"
@@ -2764,8 +2784,8 @@
             "kollege",
             "praktikum"
           ],
-          "explanation": "Nomi deboli nel testo: «den Kollegen», «dem Praktikanten». Ha parlato «mit dem Praktikanten und der Journalistin».",
-          "passage": "Liebe Anna, heute habe ich mit dem Praktikum angefangen! Ich habe mich gut darauf vorbereitet. Der Betrieb ist groß, und viele Kollegen arbeiten hier. Ein Experte zeigt mir die Arbeit, und ich frage den Kollegen oft. Ich interessiere mich sehr für das Thema. Mittags habe ich mit dem Praktikanten und der Journalistin gesprochen. Sie hat mir einen Vorschlag gemacht: Wir sprechen morgen über das Projekt. Ich freue mich schon darauf! Wie war dein Tag? Dein Paul",
+          "explanation": "Nomi deboli nel testo: «einen Kollegen» (accusativo) e «mit einem Praktikanten» (dativo). «eine Journalistin» è femminile: solo l'articolo cambia, «mit einer Journalistin».",
+          "passage": "Liebe Anna, heute habe ich mit dem Praktikum angefangen! Ich habe mich gut darauf vorbereitet. Der Betrieb ist groß, und viele Kollegen arbeiten hier. Ein Experte zeigt mir die Arbeit, und ich frage oft einen Kollegen. Ich interessiere mich sehr für das Thema. Mittags habe ich mit einem Praktikanten und einer Journalistin gesprochen. Sie hat mir einen Vorschlag gemacht: Wir sprechen morgen über ihr Projekt. Ich freue mich schon darauf! Wie war dein Tag? Dein Paul",
           "questions": [
             {
               "prompt": "Com'è l'azienda?",
@@ -2789,8 +2809,8 @@
               "prompt": "Con chi ha parlato a mezzogiorno?",
               "options": [
                 "Con l'esperto e il capo.",
-                "Solo con la giornalista.",
-                "Con lo stagista e la giornalista."
+                "Solo con una giornalista.",
+                "Con uno stagista e una giornalista."
               ],
               "answer": 2
             }
