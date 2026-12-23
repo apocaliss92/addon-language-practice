@@ -4,6 +4,12 @@
   "level": "B1",
   "id": "geld-und-konsum",
   "title": "Soldi e acquisti",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages, genders, plurals and other forms judged by the reader; «Anzeige», «Schuld», «Steuer», «pleite», «Reklamation», «nirgends», «bezahlen» and the idioms with «Tasche» and «Cent» looked up in DWDS, «mettere mano al portafoglio» in Treccani; Duden not opened; not checked by a native speaker",
+    "fixed": 15,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "der-berater-dem-ich-vertraue",
@@ -150,7 +156,7 @@
           "pos": "noun",
           "id": "schulden",
           "term": "Schulden",
-          "meaning": "debiti (al singolare «die Schuld» è la colpa)",
+          "meaning": "debiti (al singolare «die Schuld» è di solito la colpa)",
           "level": "B1",
           "pluralOnly": true,
           "examples": [
@@ -268,7 +274,7 @@
           "pos": "noun",
           "id": "steuer",
           "term": "Steuer",
-          "meaning": "tassa, imposta",
+          "meaning": "imposta, tassa («das Steuer», neutro, è il volante)",
           "level": "B1",
           "gender": "feminine",
           "plural": "Steuern",
@@ -478,7 +484,8 @@
           "explanation": "«fidarsi di» è «vertrauen» + dativo, senza preposizione: «meinem Berater».",
           "prompt": "Mi fido del mio consulente.",
           "answers": [
-            "Ich vertraue meinem Berater."
+            "Ich vertraue meinem Berater.",
+            "Meinem Berater vertraue ich."
           ],
           "full": "Ich vertraue meinem Berater.",
           "id": "der-berater-dem-ich-vertraue-t-vertraue",
@@ -1151,7 +1158,8 @@
             "Der Versand ist in dem Preis enthalten.",
             "Im Preis ist der Versand enthalten.",
             "Die Lieferung ist im Preis enthalten.",
-            "Im Preis ist die Lieferung enthalten."
+            "Im Preis ist die Lieferung enthalten.",
+            "In dem Preis ist der Versand enthalten."
           ],
           "full": "Der Versand ist im Preis enthalten.",
           "id": "das-geschaeft-in-dem-ich-einkaufe-t-versand",
@@ -1708,7 +1716,7 @@
           "items": [
             "anzeige"
           ],
-          "explanation": "«die Anzeige» ha due sensi: alla polizia è la denuncia, sul giornale o in internet è l'annuncio. Qui lo dice «bei der Polizei».",
+          "explanation": "«die Anzeige» ha due sensi: alla polizia è la denuncia, sul giornale o in internet è l'annuncio. Qui lo dice «bei der Polizei». «eine Anzeige machen» è del parlato; nei testi ufficiali trovi «Anzeige erstatten» (sporgere denuncia).",
           "prompt": "«Sie hat bei der Polizei eine Anzeige gemacht.» Che cosa ha fatto?",
           "optionsIn": "known",
           "options": [
@@ -1853,7 +1861,11 @@
             "Meistens zahlt die Versicherung den Schaden.",
             "Die Versicherung zahlt meistens den Schaden.",
             "Die Versicherung zahlt den Schaden meistens.",
-            "Den Schaden zahlt meistens die Versicherung."
+            "Den Schaden zahlt meistens die Versicherung.",
+            "Normalerweise bezahlt die Versicherung den Schaden.",
+            "Die Versicherung bezahlt normalerweise den Schaden.",
+            "Normalerweise zahlt die Versicherung den Schaden.",
+            "Die Versicherung zahlt normalerweise den Schaden."
           ],
           "full": "Meistens bezahlt die Versicherung den Schaden.",
           "id": "irgendwo-muss-es-sein-t-schaden",
@@ -1947,15 +1959,16 @@
         {
           "type": "listening",
           "items": [
-            "wert"
+            "wert",
+            "niemand"
           ],
-          "explanation": "«suchen nach» + dativo: «nach dem du suchst». Un valore è «hoch», non «groß»: «einen hohen Wert».",
-          "spoken": "Der Ring, nach dem du suchst, hat keinen hohen Wert.",
+          "explanation": "«einer» senza nome è il pronome: «einer der Ringe» = uno degli anelli, con il genitivo plurale. «wo er ist» è una domanda indiretta: il verbo va in fondo. Un valore è «hoch», non «groß»: «einen hohen Wert».",
+          "spoken": "Einer der Ringe hat einen hohen Wert, aber niemand weiß, wo er ist.",
           "options": [
-            "L'anello che hai trovato ha un grande valore.",
-            "L'anello che stai cercando è stato rubato.",
-            "L'anello che stai cercando non ha un grande valore.",
-            "L'anello che hai perso valeva moltissimo."
+            "Nessuno degli anelli ha un grande valore, ma tutti sanno dove sono.",
+            "Uno degli anelli ha un grande valore e qualcuno sa dov'è.",
+            "Uno degli anelli ha un grande valore, ma nessuno sa dov'è.",
+            "Gli anelli non hanno un grande valore, ma nessuno sa dove sono."
           ],
           "answer": 2,
           "id": "irgendwo-muss-es-sein-h-wert",
@@ -2471,7 +2484,11 @@
             "Um zu sparen, verzichte ich auf Luxus.",
             "Ich verzichte auf Luxus, um zu sparen.",
             "Um zu sparen, verzichte ich auf den Luxus.",
-            "Ich verzichte auf den Luxus, um zu sparen."
+            "Ich verzichte auf den Luxus, um zu sparen.",
+            "Um Geld zu sparen, verzichte ich auf Luxus.",
+            "Ich verzichte auf Luxus, um Geld zu sparen.",
+            "Um Geld zu sparen, verzichte ich auf den Luxus.",
+            "Ich verzichte auf den Luxus, um Geld zu sparen."
           ],
           "full": "Um zu sparen, verzichte ich auf Luxus.",
           "id": "etwas-neues-nichts-besonderes-t-luxus",
@@ -2556,6 +2573,16 @@
               "diesem",
               "Geschäft",
               "häufig"
+            ],
+            [
+              "Ich",
+              "kaufe",
+              "häufig",
+              "etwas",
+              "Nützliches",
+              "in",
+              "diesem",
+              "Geschäft"
             ]
           ],
           "id": "etwas-neues-nichts-besonderes-r-nuetzliches",
@@ -2676,7 +2703,7 @@
           ],
           "explanation": "In «üblich» la «ü» è lunga, e la «b» davanti a «l» suona quasi come «p». In «ähnlich» la «ä» è lunga e aperta. In tutte e due le parole «-lich» finisce con il «ch» dolce di «ich».",
           "phrase": "Es ist üblich, ähnliche Produkte zu vergleichen.",
-          "meaning": "È normale confrontare prodotti simili.",
+          "meaning": "È consuetudine confrontare prodotti simili.",
           "id": "etwas-neues-nichts-besonderes-p-ueblich",
           "skill": "speaking",
           "activity": "speaking"
@@ -2688,7 +2715,7 @@
       "title": "Tutto quello che mi serve",
       "canDo": "So dire tutto quello che penso di un acquisto e fare un reclamo semplice.",
       "topic": "public",
-      "grammar": "Dopo «alles», «etwas», «nichts» e dopo il pronome «das» la frase relativa comincia con «was»: «alles, was ich brauche» (tutto quello che mi serve), «nichts, was mir gefällt», «etwas, was ich nicht verstehe», «das, was Sie bestellt haben» (quello che ha ordinato). Lo stesso succede dopo un superlativo usato come nome, «das Beste, was ich tun kann», e quando la relativa si riferisce a tutta la frase: «Das Paket kam zu spät, was mich sehr geärgert hat» (cosa che mi ha fatto arrabbiare). Per i luoghi puoi usare «wo» al posto di preposizione + pronome: «das Geschäft, wo ich einkaufe» = «in dem ich einkaufe». Dopo «dort», «überall» e i nomi di città si usa «wo»: «dort, wo ich wohne», «in Berlin, wo ich arbeite». Se il verbo ha una preposizione fissa, dopo «alles», «etwas», «nichts» si usa «wo(r)-» + preposizione: «etwas, worüber ich mich ärgere», «nichts, wofür ich Geld ausgebe». Due errori tipici: «alles, das» e «alles, dass». «dass» è la congiunzione («Ich weiß, dass ...») e non si riferisce mai a una parola. Dopo «etwas» si trova anche «das» («etwas, das»): è corretto, ma con «was» non sbagli.",
+      "grammar": "Dopo «alles», «etwas», «nichts» e dopo il pronome «das» la frase relativa comincia con «was»: «alles, was ich brauche» (tutto quello che mi serve), «nichts, was mir gefällt», «etwas, was ich nicht verstehe», «das, was Sie bestellt haben» (quello che ha ordinato). Lo stesso succede dopo un superlativo usato come nome, «das Beste, was ich tun kann», e quando la relativa si riferisce a tutta la frase: «Das Paket kam zu spät, was mich sehr geärgert hat» (cosa che mi ha fatto arrabbiare). Per i luoghi puoi usare «wo» al posto di preposizione + pronome: «das Geschäft, wo ich einkaufe» = «in dem ich einkaufe». Dopo «dort», «überall» e i nomi di città si usa «wo»: «dort, wo ich wohne», «in Berlin, wo ich arbeite». Se il verbo ha una preposizione fissa, dopo «alles», «etwas», «nichts» si usa «wo(r)-» + preposizione: «etwas, worüber ich mich ärgere», «nichts, wofür ich Geld ausgebe». Due errori tipici: «alles, das» e «alles, dass». «dass» è la congiunzione («Ich weiß, dass ...»), non un pronome relativo. Dopo «etwas» si trova anche «das» («etwas, das»): è corretto, ma con «was» non sbagli.",
       "grammarTag": "relative-was-wo",
       "intro": {
         "text": "«alles, was», «nichts, was», «etwas, was», «das Beste, was»; per i luoghi «wo»: «dort, wo ich wohne». Non «alles, das» né «alles, dass».",
@@ -2815,18 +2842,18 @@
           "pos": "noun",
           "id": "ersatz",
           "term": "Ersatz",
-          "meaning": "sostituzione; ricambio, sostituto",
+          "meaning": "sostituzione; articolo sostitutivo, sostituto",
           "level": "B1",
           "gender": "masculine",
           "plural": null,
           "examples": [
             {
               "text": "Wir schicken Ihnen sofort Ersatz.",
-              "translation": "Le mandiamo subito un ricambio."
+              "translation": "Le mandiamo subito un articolo sostitutivo."
             },
             {
               "text": "Können Sie mir sagen, wann der Ersatz kommt?",
-              "translation": "Mi sa dire quando arriva il ricambio?"
+              "translation": "Mi sa dire quando arriva l'articolo sostitutivo?"
             }
           ]
         },
@@ -3019,7 +3046,7 @@
           "items": [
             "alles"
           ],
-          "explanation": "Dopo «alles» il pronome relativo è «was». «dass» è la congiunzione, e non si riferisce mai a una parola. Il verbo va in fondo: «weiß».",
+          "explanation": "Dopo «alles» il pronome relativo è «was». «dass» è la congiunzione, non un pronome relativo. Il verbo va in fondo: «weiß».",
           "prompt": "Questo è tutto quello che so.",
           "optionsIn": "learned",
           "options": [
@@ -3157,7 +3184,7 @@
             "reklamation",
             "defekt"
           ],
-          "explanation": "«reklamieren» = fare reclamo; il nome è «die Reklamation». «defekt» si dice degli apparecchi; nel parlato anche «kaputt».",
+          "explanation": "«reklamieren» = fare reclamo; il nome è «die Reklamation». Al banco senti spesso «Ich habe eine Reklamation». «defekt» si dice degli apparecchi; nel parlato anche «kaputt».",
           "prompt": "Vorrei fare un reclamo. L'apparecchio è guasto.",
           "answers": [
             "Ich möchte reklamieren. Das Gerät ist defekt.",
@@ -3171,7 +3198,15 @@
             "Ich würde gerne reklamieren. Das Gerät ist defekt.",
             "Ich würde gerne reklamieren. Das Gerät ist kaputt.",
             "Ich würde gerne eine Reklamation machen. Das Gerät ist defekt.",
-            "Ich würde gerne eine Reklamation machen. Das Gerät ist kaputt."
+            "Ich würde gerne eine Reklamation machen. Das Gerät ist kaputt.",
+            "Ich möchte etwas reklamieren. Das Gerät ist defekt.",
+            "Ich möchte etwas reklamieren. Das Gerät ist kaputt.",
+            "Ich würde gern etwas reklamieren. Das Gerät ist defekt.",
+            "Ich würde gern etwas reklamieren. Das Gerät ist kaputt.",
+            "Ich würde gerne etwas reklamieren. Das Gerät ist defekt.",
+            "Ich würde gerne etwas reklamieren. Das Gerät ist kaputt.",
+            "Ich habe eine Reklamation. Das Gerät ist defekt.",
+            "Ich habe eine Reklamation. Das Gerät ist kaputt."
           ],
           "full": "Ich möchte reklamieren. Das Gerät ist defekt.",
           "id": "alles-was-ich-brauche-t-reklamieren",
@@ -3185,12 +3220,14 @@
             "ersatz"
           ],
           "explanation": "«erstatten» = restituire i soldi a un cliente: la persona al dativo («mir»), la somma all'accusativo. «Ersatz» sta spesso senza articolo.",
-          "prompt": "Mi rimborsa i soldi o mi manda un ricambio?",
+          "prompt": "Mi rimborsa i soldi o mi manda un articolo sostitutivo?",
           "answers": [
             "Erstatten Sie mir das Geld oder schicken Sie mir Ersatz?",
             "Erstatten Sie mir das Geld oder schicken Sie mir einen Ersatz?",
             "Geben Sie mir das Geld zurück oder schicken Sie mir Ersatz?",
-            "Geben Sie mir das Geld zurück oder schicken Sie mir einen Ersatz?"
+            "Geben Sie mir das Geld zurück oder schicken Sie mir einen Ersatz?",
+            "Zahlen Sie mir das Geld zurück oder schicken Sie mir Ersatz?",
+            "Zahlen Sie mir das Geld zurück oder schicken Sie mir einen Ersatz?"
           ],
           "full": "Erstatten Sie mir das Geld oder schicken Sie mir Ersatz?",
           "id": "alles-was-ich-brauche-t-erstatten",
