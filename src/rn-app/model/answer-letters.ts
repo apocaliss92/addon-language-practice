@@ -19,7 +19,7 @@ export interface LetterTiles {
   readonly tiles: readonly string[]
 }
 
-/** Where the cursor is in the field, in the units the field reports. */
+/** A cursor or a selection in the field, in the units the field reports. */
 export interface Caret {
   readonly start: number
   readonly end: number
@@ -42,7 +42,15 @@ const SPECIAL: Readonly<Record<Language, readonly string[]>> = {
 /** What the answer check accepts in place of a letter (`languages/profiles`): the pair dims the letter's tile. */
 const WRITTEN_AS: Readonly<Record<string, string>> = { ae: 'ä', oe: 'ö', ue: 'ü', ss: 'ß' }
 
-const lettersOf = (word: string): readonly string[] => word.match(/[\p{L}\p{N}]/gu) ?? []
+/**
+ * The tiles of one word: its letters, and any mark INSIDE it (the apostrophe of «Dov'è», a hyphen). The answer
+ * check reads such a mark as a word break, so the word spelled without it is another answer. The marks around
+ * a word (a comma, a full stop, quotes) are never graded and get no tile.
+ */
+const lettersOf = (word: string): readonly string[] => Array.from(word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
+
+/** The apostrophes and hyphens a phone keyboard writes, as the plain ones: either dims the tile of the other. */
+const plainMarks = (text: string): string => text.replace(/[\u2018\u2019\u02bc]/gu, "'").replace(/[\u2010\u2011]/gu, '-')
 
 /** A mix of the letters that is not the word itself, unless every order is the word. */
 function mixed(letters: readonly string[], seed: string): readonly string[] {
@@ -59,7 +67,8 @@ function mixed(letters: readonly string[], seed: string): readonly string[] {
 /**
  * The tiles shown under a typed answer, or null when there are none to show (not a typed exercise, or a
  * sentence in a language with no hidden letters). They follow the FIRST accepted answer; the order is fixed
- * by the exercise and the seed, so it holds for one showing and changes when the exercise is asked again.
+ * by the exercise and the seed, so it holds for one showing and changes when the caller's seed does (the lesson
+ * player and the review both put the re-ask in it).
  */
 export function letterTilesOf(exercise: Exercise, language: Language, seed: string): LetterTiles | null {
   const primary = typedAnswers(exercise)?.[0]
@@ -82,8 +91,9 @@ const sameLetter = (tile: string, letter: string): boolean => tile.toLowerCase()
  * takes the first free tile written exactly like it, else one in the other case; ae/oe/ue/ss take the tile of
  * ä/ö/ü/ß when the two letters have no tiles of their own. Letters the word does not have use nothing.
  */
-export function usedTiles(text: string, tiles: readonly string[]): readonly boolean[] {
-  const letters = Array.from(text.normalize('NFC'))
+export function usedTiles(text: string, shown: readonly string[]): readonly boolean[] {
+  const letters = Array.from(plainMarks(text.normalize('NFC')))
+  const tiles = shown.map(plainMarks)
   const owner: (number | null)[] = tiles.map(() => null)
   const tileOf: (number | null)[] = letters.map(() => null)
   const paired = new Set<number>()
@@ -126,10 +136,10 @@ export function usedTiles(text: string, tiles: readonly string[]): readonly bool
   return owner.map((at) => at !== null)
 }
 
-/** The text with a letter written at the cursor (over a selection), or at the end when the field has not said where the cursor is. */
-export function insertLetter(text: string, letter: string, caret: Caret | null): Inserted {
-  const start = Math.min(Math.max(caret?.start ?? text.length, 0), text.length)
-  const end = Math.min(Math.max(caret?.end ?? start, start), text.length)
+/** The text with a letter written at the cursor, over a selection; a cursor past the end is the end. */
+export function insertLetter(text: string, letter: string, caret: Caret): Inserted {
+  const start = Math.min(Math.max(caret.start, 0), text.length)
+  const end = Math.min(Math.max(caret.end, start), text.length)
   return { text: `${text.slice(0, start)}${letter}${text.slice(end)}`, caret: start + letter.length }
 }
 

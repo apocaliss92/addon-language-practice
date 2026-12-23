@@ -80,6 +80,8 @@ export const IT: AppCatalog = {
     'player.typeAnswer': 'Scrivi la risposta',
     'player.letter': 'Lettera {{letter}}',
     'player.letterSpace': 'Spazio',
+    'player.letterApostrophe': 'Apostrofo',
+    'player.letterHyphen': 'Trattino',
     'player.deleteLetter': "Cancella l'ultima lettera",
     'player.listenPrompt': 'Ascolta e scrivi quello che senti',
     'player.listenPick': 'Ascolta e scegli quello che senti',

@@ -118,7 +118,7 @@ export function ReviewSession({ today, onExit }: { readonly today: TodayData; re
       {card !== undefined ? (
         <CardStep key={`${head.id}:${head.again}`} card={card} group={head.group} intervals={intervalsOf(today.progress, head.id, new Date())} saving={saveNotice(practice)} onRate={rate} />
       ) : found !== undefined && !queue.held ? (
-        <ExerciseStep key={`${head.id}:${head.again}`} exercise={found.exercise} language={language} seed={`${day}:${head.id}`} saving={saveNotice(practice)} onOutcome={outcome} onNext={() => queue.next(null)} onSkipGroup={queue.skipGroup} />
+        <ExerciseStep key={`${head.id}:${head.again}`} exercise={found.exercise} language={language} seed={`${day}:${head.id}:${head.again}`} saving={saveNotice(practice)} onOutcome={outcome} onNext={() => queue.next(null)} onSkipGroup={queue.skipGroup} />
       ) : null}
     </View>
   )

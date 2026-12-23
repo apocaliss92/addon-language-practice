@@ -84,7 +84,7 @@ export function FreeSession({ today, title, turns, onExit }: FreeSessionProps): 
       {card !== undefined ? (
         <CardStep key={`${head.id}:${head.again}`} card={card} group="free" intervals={ratingIntervals(today.progress, head.id, new Date(), zone, day)} saving={saveNotice(practice)} onRate={rate} onStop={onExit} />
       ) : found !== undefined && !queue.held ? (
-        <ExerciseStep key={`${head.id}:${head.again}`} exercise={found.exercise} language={language} seed={`${day}:${head.id}`} saving={saveNotice(practice)} onOutcome={outcome} onNext={() => queue.next(null)} onSkipGroup={queue.skipGroup} />
+        <ExerciseStep key={`${head.id}:${head.again}`} exercise={found.exercise} language={language} seed={`${day}:${head.id}:${head.again}`} saving={saveNotice(practice)} onOutcome={outcome} onNext={() => queue.next(null)} onSkipGroup={queue.skipGroup} />
       ) : null}
     </View>
   )

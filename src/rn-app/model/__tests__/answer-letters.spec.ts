@@ -43,9 +43,17 @@ describe('the tiles of a typed answer', () => {
     expect(sorted(tiles.slice(0, -1))).toBe(sorted([...'ambesten']))
   })
 
-  it('leave out what is never graded: the comma and the apostrophe', () => {
+  it('leave out the marks around a word: a comma, a full stop', () => {
     expect(sorted(letterTilesOf(translate(['Nein, danke']), 'de', 's')?.tiles ?? [])).toBe(sorted([...'Neindanke', SPACE_TILE]))
-    expect(sorted(letterTilesOf(fill(["Dov'è"]), 'it', 's')?.tiles ?? [])).toBe(sorted([...'Dovè']))
+    expect(sorted(letterTilesOf(fill(['«Bahnhof».']), 'de', 's')?.tiles ?? [])).toBe(sorted([...'Bahnhof']))
+  })
+
+  it('keep a mark INSIDE a word as a tile of its own: without it the answer is two words to the check', () => {
+    expect(sorted(letterTilesOf(fill(["Dov'è"]), 'it', 's')?.tiles ?? [])).toBe(sorted([...'Dovè', "'"]))
+    expect(letterTilesOf(fill(["Dov'è"]), 'it', 's')?.kind).toBe('exact')
+    expect(sorted(letterTilesOf(fill(['E-Mail']), 'de', 's')?.tiles ?? [])).toBe(sorted([...'EMail', '-']))
+    expect(judgeText('Dovè', ["Dov'è"], { language: 'it' }).verdict).toBe('wrong')
+    expect(judgeText("Dov'è", ["Dov'è"], { language: 'it' }).verdict).toBe('right')
   })
 
   it('of a sentence (three words or more) are only the letters the keyboard hides, per language', () => {
@@ -126,6 +134,14 @@ describe('which tiles the text has used', () => {
     expect(lit('citta', [...'città'])).toBe('à')
   })
 
+  it('takes the apostrophe of the phone keyboard for the tile of the straight one, and the other way round', () => {
+    const word = ['D', 'o', 'v', "'", 'è']
+    expect(lit("Dov'è", word)).toBe('')
+    expect(lit('Dov\u2019è', word)).toBe('')
+    expect(lit('Dovè', word)).toBe("'")
+    expect(lit("l'", ['l', '\u2019'])).toBe('')
+  })
+
   it('uses the space tile for a space', () => {
     const two = ['a', 'm', 'b', 'e', 's', 't', 'e', 'n', SPACE_TILE]
     expect(usedTiles('am', two).at(-1)).toBe(false)
@@ -134,17 +150,16 @@ describe('which tiles the text has used', () => {
   })
 })
 
-describe('typing with the tiles', () => {
-  it('adds a letter at the end, or where the cursor is', () => {
-    expect(insertLetter('Bah', 'n', null)).toEqual({ text: 'Bahn', caret: 4 })
+describe('the two writes of a tile', () => {
+  it('put a letter at the cursor, over a selection, never past the end', () => {
     expect(insertLetter('Bhn', 'a', { start: 1, end: 1 })).toEqual({ text: 'Bahn', caret: 2 })
     expect(insertLetter('Bxxn', 'a', { start: 1, end: 3 })).toEqual({ text: 'Ban', caret: 2 })
     expect(insertLetter('Bah', 'n', { start: 9, end: 9 })).toEqual({ text: 'Bahn', caret: 4 })
   })
 
-  it('deletes the last letter, with its accent when it is decomposed', () => {
+  it('delete the last letter, with its accent when it is decomposed', () => {
     expect(dropLastLetter('Bahn')).toBe('Bah')
-    expect(dropLastLetter('fü')).toBe('f')
+    expect(dropLastLetter('fu\u0308')).toBe('f')
     expect(dropLastLetter('für')).toBe('fü')
     expect(dropLastLetter('am ')).toBe('am')
     expect(dropLastLetter('')).toBe('')

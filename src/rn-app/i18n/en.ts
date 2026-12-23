@@ -80,6 +80,8 @@ export const EN: AppCatalog = {
     'player.typeAnswer': 'Type your answer',
     'player.letter': 'Letter {{letter}}',
     'player.letterSpace': 'Space',
+    'player.letterApostrophe': 'Apostrophe',
+    'player.letterHyphen': 'Hyphen',
     'player.deleteLetter': 'Delete the last letter',
     'player.listenPrompt': 'Listen and write what you hear',
     'player.listenPick': 'Listen and choose what you hear',
