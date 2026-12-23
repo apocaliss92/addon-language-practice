@@ -1,0 +1,344 @@
+/**
+ * WikDict (https://www.wikdict.com, Wiktionary data via DBnary, CC BY-SA 4.0) read into the entries of one
+ * dictionary pack. Two files are read: the bilingual one (`de-it.sqlite3`: a headword, its senses, their
+ * translations, a score and an importance) and, when there is one, the file of the headword's language
+ * (`de.sqlite3`: part of speech, gender, inflected forms). Only German has inflected forms in the source.
+ *
+ * What is left out, each by a rule that is counted in the report:
+ * - `headword`: a headword over 60 characters or with no letter in it;
+ * - `affix`: a prefix, a suffix, a symbol, or a headword that starts or ends with a hyphen;
+ * - `name-only`: a sense of a proper noun, or one glossed as a surname or a first name, whose only
+ *   translation is the headword itself (it says nothing); an entry left with no sense goes with it;
+ * - `vulgar`: an entry whose every sense is marked vulgar in its gloss. An entry with one ordinary sense
+ *   stays whole;
+ * - `duplicate`: a translation the source lists without an entry when an entry of the same headword
+ *   already gives it.
+ */
+import type { DatabaseSync } from 'node:sqlite'
+import type { Gender } from '../shared/content/item.js'
+import { GENDERS } from '../shared/content/item.js'
+import type { Language } from '../shared/content/common.js'
+import { foldWord } from '../shared/dictionary/fold.js'
+import { MAX_KEY_SLUG, wikdictKey, type DictPos } from '../shared/dictionary/ids.js'
+import { lemmaSlug } from '../shared/content/id-format.js'
+
+export interface PackSense {
+  /** What the sense is, in the headword's language, when the source says. */
+  readonly gloss: string | null
+  readonly translations: readonly string[]
+}
+
+export interface PrincipalForms {
+  readonly plural?: string
+  readonly genitive?: string
+  /** Third person singular, present. */
+  readonly present?: string
+  /** Third person singular, preterite. */
+  readonly preterite?: string
+  readonly participle?: string
+}
+
+export interface PackEntry {
+  readonly key: string
+  readonly head: string
+  readonly fold: string
+  readonly pos: DictPos
+  readonly genders: readonly Gender[]
+  readonly forms: PrincipalForms
+  readonly senses: readonly PackSense[]
+  /** The source's importance of the word: what ranks two results of the same kind. */
+  readonly rank: number
+  /** Every inflected form as a search key (folded), without the headword's own. */
+  readonly formFolds: readonly string[]
+}
+
+export const DROP_RULES = ['vulgar', 'affix', 'name-only', 'headword', 'duplicate'] as const
+export type DropRule = (typeof DROP_RULES)[number]
+
+export interface BuildReport {
+  readonly rows: number
+  readonly entries: number
+  readonly senses: number
+  readonly forms: number
+  readonly withGender: number
+  readonly withForms: number
+  readonly dropped: Readonly<Record<DropRule, number>>
+  /** Entries whose key had to be moved because another entry already had it. */
+  readonly keyCollisions: number
+}
+
+export interface WikdictInput {
+  readonly bilingual: DatabaseSync
+  /** The file of the headword's language, or null: no gender, no forms. */
+  readonly mono: DatabaseSync | null
+  readonly head: Language
+  readonly target: Language
+}
+
+export const MAX_HEADWORD = MAX_KEY_SLUG
+const MAX_GLOSS = 160
+
+const str = (value: unknown): string | null => (typeof value === 'string' && value !== '' ? value : null)
+const num = (value: unknown): number => (typeof value === 'number' && Number.isFinite(value) ? value : 0)
+
+/** The source's part-of-speech names (its own, and the ones in an entry's name in German, Italian and English). */
+const POS_NAMES: readonly (readonly [RegExp, DictPos | 'affix'])[] = [
+  [/^(propernoun|proper_noun|nompr|eigenname|nome$|nome_proprio)/, 'proper-noun'],
+  [/^(noun|substantiv|sost)/, 'noun'],
+  [/^(verb|hilfsverb)/, 'verb'],
+  [/^(adjective|adjektiv|agg)/, 'adjective'],
+  [/^(adverb|avv)/, 'adverb'],
+  [/pron/, 'pronoun'],
+  [/^(numeral|number|cardinal|ordinal|numerale|zahl)/, 'numeral'],
+  [/^(preposition|adposition|prep|präposition)/, 'preposition'],
+  [/^(conjunction|konjunktion|cong|subjunktion)/, 'conjunction'],
+  [/^(interjection|interjektion|inter)/, 'interjection'],
+  [/^(phraseologicalunit|proverb|expression|idiom|redewendung|sprichwort|phrase|wortverbindung|loc|espr)/, 'phrase'],
+  [/^(suffix|prefix|affix|infix|symbol|präfix|suffisso|prefisso|letter|buchstabe)/, 'affix'],
+]
+
+function posOf(name: string | null): DictPos | 'affix' {
+  if (name === null) return 'other'
+  const lower = name.toLowerCase()
+  return POS_NAMES.find(([pattern]) => pattern.test(lower))?.[1] ?? 'other'
+}
+
+/** `deu/Hund__Substantiv__1` as its part-of-speech name and its number. */
+function partsOf(lexentry: string): { readonly posName: string | null; readonly number: number } {
+  const parts = lexentry.split('__')
+  const last = parts.at(-1)
+  const number = last !== undefined && /^\d+$/.test(last) ? Number(last) : 1
+  return { posName: parts.length >= 3 ? (parts.at(-2) ?? null) : null, number: Math.min(number, 99) }
+}
+
+const VULGAR: Readonly<Partial<Record<Language, RegExp>>> = {
+  de: /(^|[^\p{L}])(vulgär|derb)([^\p{L}]|$)/iu,
+  it: /(^|[^\p{L}])(volgare|volg\.)([^\p{L}]|$)/iu,
+  en: /(^|[^\p{L}])vulgar([^\p{L}]|$)/iu,
+}
+const NAME_GLOSS = /nachname|familienname|vorname|cognome|nome proprio|surname|given name|family name/i
+const ARTICLES: Readonly<Partial<Record<Language, ReadonlySet<string>>>> = { de: new Set(['der', 'die', 'das', 'den', 'dem', 'des']) }
+const LETTER = /\p{L}/u
+const startsUpper = (word: string): boolean => {
+  const first = word.charAt(0)
+  return first !== first.toLowerCase()
+}
+
+interface FormRow {
+  readonly full: string
+  readonly word: string
+  readonly rank: number | null
+  readonly number: string | null
+  readonly mood: string | null
+  readonly tense: string | null
+  readonly kase: string | null
+}
+
+/**
+ * The rows of an inflection table that are one inflected word. An article before a noun is taken off; a
+ * compound tense (`hätten gefahren`) is not a word; a row that starts with a capital under a headword that
+ * does not is a label of the table (`Perfekt`, `Gerundivum`), never a form.
+ */
+function singleForms(rows: readonly Record<string, unknown>[], head: string, language: Language): FormRow[] {
+  const articles = ARTICLES[language]
+  const out: FormRow[] = []
+  for (const row of rows) {
+    const written = str(row['written'])
+    const full = str(row['full'])
+    if (written === null || full === null) continue
+    const tokens = written.replace(/[!?.,]+$/, '').trim().split(/\s+/)
+    const kept = tokens.length === 2 && articles?.has((tokens[0] ?? '').toLowerCase()) === true ? tokens.slice(1) : tokens
+    const word = kept[0]
+    if (kept.length !== 1 || word === undefined || !LETTER.test(word)) continue
+    if (startsUpper(word) && !startsUpper(head)) continue
+    const rank = row['rank']
+    out.push({ full, word, rank: typeof rank === 'number' ? rank : null, number: str(row['number']), mood: str(row['mood']), tense: str(row['tense']), kase: str(row['kase']) })
+  }
+  return out
+}
+
+const only = (candidates: readonly string[]): string | undefined => {
+  const distinct = [...new Set(candidates)]
+  return distinct.length === 1 ? distinct[0] : undefined
+}
+const THIRD = /^er\/sie\/es /
+const FIRST = /^ich /
+
+/**
+ * The forms a learner is shown. A noun: the nominative plural (the row the source ranks second) and the
+ * genitive singular. A verb, from the rows the source tags with tense and mood; for a verb it does not tag
+ * (most strong verbs), by these rules, each only when exactly one form fits: the participle is the one
+ * participle row that does not end in `-end`; the preterite is the form that is both first and third
+ * person and does not end in `-e` (`fuhr`); the present is the third person form in `-t` that is not the
+ * preterite (`fährt`). When more than one fits, the form is left out, never guessed.
+ */
+function principalForms(forms: readonly FormRow[], head: string, pos: DictPos): PrincipalForms {
+  if (pos === 'noun' || pos === 'proper-noun') {
+    const plural = forms.find((form) => form.rank === 2 && form.word !== head)?.word
+    const genitive = forms.filter((form) => form.number === 'Singular' && form.kase === 'GenitiveCase' && form.word !== head).map((form) => form.word).toSorted()[0]
+    return { ...(plural === undefined ? {} : { plural }), ...(genitive === undefined ? {} : { genitive }) }
+  }
+  if (pos !== 'verb') return {}
+  const third = forms.filter((form) => THIRD.test(form.full))
+  const tagged = (tense: string): string | undefined => only(third.filter((form) => form.tense === tense && form.mood === 'IndicativeMood').map((form) => form.word))
+  const participles = forms.filter((form) => form.mood === 'Participle')
+  const participle = only(participles.filter((form) => form.tense === 'Perfect').map((form) => form.word)) ?? only(participles.filter((form) => form.tense === null && !form.word.endsWith('end')).map((form) => form.word))
+  const first = new Set(forms.filter((form) => FIRST.test(form.full)).map((form) => form.word))
+  const preterite = tagged('Past') ?? only(third.filter((form) => form.tense === null && first.has(form.word) && !form.word.endsWith('e')).map((form) => form.word))
+  const present = tagged('Present') ?? only(third.filter((form) => form.tense === null && form.word.endsWith('t') && form.word !== preterite).map((form) => form.word))
+  return { ...(present === undefined ? {} : { present }), ...(preterite === undefined ? {} : { preterite }), ...(participle === undefined ? {} : { participle }) }
+}
+
+interface Row {
+  readonly lexentry: string | null
+  readonly sense: string | null
+  readonly head: string
+  readonly translations: readonly string[]
+  readonly importance: number
+}
+
+function readRows(db: DatabaseSync): Row[] {
+  const rows: Row[] = []
+  for (const row of db.prepare('SELECT lexentry, sense, written_rep, trans_list, importance FROM translation ORDER BY lexentry, sense_num, score DESC, trans_list').iterate()) {
+    const head = str(row['written_rep'])?.trim()
+    const list = str(row['trans_list'])
+    if (head === undefined || head === '' || list === null) continue
+    const translations = [...new Set(list.split(' | ').map((t) => t.trim()).filter((t) => t !== ''))]
+    if (translations.length === 0) continue
+    const gloss = str(row['sense'])?.split('\n')[0]?.trim() ?? null
+    rows.push({ lexentry: str(row['lexentry']), sense: gloss === null || gloss === '' ? null : gloss.slice(0, MAX_GLOSS), head, translations, importance: num(row['importance']) })
+  }
+  return rows
+}
+
+function groupBy<T>(items: readonly T[], keyOf: (item: T) => string): Map<string, T[]> {
+  const out = new Map<string, T[]>()
+  for (const item of items) {
+    const key = keyOf(item)
+    const bucket = out.get(key)
+    if (bucket === undefined) out.set(key, [item])
+    else bucket.push(item)
+  }
+  return out
+}
+
+/** Senses in the source's order; a sense whose translations an earlier one already has, in the same order, is not repeated. */
+function sensesOf(rows: readonly Row[]): PackSense[] {
+  const seen = new Set<string>()
+  const senses: PackSense[] = []
+  for (const row of rows) {
+    const signature = row.translations.join('\u0000')
+    if (seen.has(signature)) continue
+    seen.add(signature)
+    senses.push({ gloss: row.sense, translations: row.translations })
+  }
+  return senses
+}
+
+const isGender = (value: unknown): value is Gender => GENDERS.some((gender) => gender === value)
+const round = (value: number): number => Math.round(value * 100) / 100
+
+export function readWikdict(input: WikdictInput): { readonly entries: readonly PackEntry[]; readonly report: BuildReport } {
+  const { head: language } = input
+  const rows = readRows(input.bilingual)
+  const dropped: Record<DropRule, number> = { vulgar: 0, affix: 0, 'name-only': 0, headword: 0, duplicate: 0 }
+  const monoEntry = input.mono?.prepare('SELECT part_of_speech AS pos FROM entry WHERE lexentry = ?') ?? null
+  const monoGender = input.mono?.prepare('SELECT DISTINCT gender FROM gender WHERE lexentry = ?') ?? null
+  const monoForms = input.mono?.prepare('SELECT other_written_full AS "full", other_written AS written, rank, number, mood, tense, "case" AS kase FROM form WHERE lexentry = ? ORDER BY rowid') ?? null
+  const vulgar = VULGAR[language]
+  const taken = new Set<string>()
+  let keyCollisions = 0
+  const keyFor = (head: string, pos: DictPos, number: number): string => {
+    let n = number
+    let key = wikdictKey(language, head, pos, n)
+    while (taken.has(key) && n + 100 < 1000) {
+      n += 100
+      key = wikdictKey(language, head, pos, n)
+    }
+    if (n !== number) keyCollisions += 1
+    taken.add(key)
+    return key
+  }
+  const headwordOk = (head: string): boolean => head.length <= MAX_HEADWORD && LETTER.test(head) && lemmaSlug(head) !== ''
+  const entries: PackEntry[] = []
+  /** What the entries of a headword already translate it with. */
+  const said = new Map<string, Set<string>>()
+
+  const withEntry = rows.filter((row): row is Row & { readonly lexentry: string } => row.lexentry !== null)
+  for (const [lexentry, group] of [...groupBy(withEntry, (row) => row.lexentry)].toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+    const head = group[0]?.head
+    if (head === undefined) continue
+    const known = said.get(head) ?? new Set<string>()
+    for (const row of group) for (const translation of row.translations) known.add(translation)
+    said.set(head, known)
+    const parts = partsOf(lexentry)
+    const pos = posOf(str(monoEntry?.get(lexentry)?.['pos']) ?? parts.posName)
+    if (pos === 'affix' || head.startsWith('-') || head.endsWith('-')) {
+      dropped.affix += 1
+      continue
+    }
+    if (!headwordOk(head)) {
+      dropped.headword += 1
+      continue
+    }
+    const kept = group.filter((row) => {
+      const nameOnly = (pos === 'proper-noun' || (row.sense !== null && NAME_GLOSS.test(row.sense))) && row.translations.every((t) => t === head)
+      if (nameOnly) dropped['name-only'] += 1
+      return !nameOnly
+    })
+    if (kept.length === 0) continue
+    if (vulgar !== undefined && kept.every((row) => row.sense !== null && vulgar.test(row.sense))) {
+      dropped.vulgar += 1
+      continue
+    }
+    const forms = monoForms === null ? [] : singleForms(monoForms.all(lexentry), head, language)
+    const fold = foldWord(head)
+    const genders = (monoGender?.all(lexentry) ?? []).map((row) => row['gender']).filter(isGender)
+    entries.push({
+      key: keyFor(head, pos, parts.number),
+      head,
+      fold,
+      pos,
+      genders: GENDERS.filter((gender) => genders.includes(gender)),
+      forms: principalForms(forms, head, pos),
+      senses: sensesOf(kept),
+      rank: round(Math.max(...kept.map((row) => row.importance))),
+      formFolds: [...new Set(forms.map((form) => foldWord(form.word)))].filter((form) => form !== fold).toSorted(),
+    })
+  }
+
+  const withoutEntry = rows.filter((row) => row.lexentry === null)
+  for (const [head, group] of [...groupBy(withoutEntry, (row) => row.head)].toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+    if (head.startsWith('-') || head.endsWith('-')) {
+      dropped.affix += 1
+      continue
+    }
+    if (!headwordOk(head)) {
+      dropped.headword += 1
+      continue
+    }
+    const known = said.get(head)
+    const fresh = [...new Set(group.flatMap((row) => row.translations))].filter((translation) => {
+      const repeat = known?.has(translation) === true
+      if (repeat) dropped.duplicate += 1
+      return !repeat
+    })
+    if (fresh.length === 0) continue
+    entries.push({ key: keyFor(head, 'other', 0), head, fold: foldWord(head), pos: 'other', genders: [], forms: {}, senses: [{ gloss: null, translations: fresh }], rank: round(Math.max(...group.map((row) => row.importance))), formFolds: [] })
+  }
+
+  const sorted = entries.toSorted((a, b) => (a.fold !== b.fold ? (a.fold < b.fold ? -1 : 1) : a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+  return {
+    entries: sorted,
+    report: {
+      rows: rows.length,
+      entries: sorted.length,
+      senses: sorted.reduce((sum, entry) => sum + entry.senses.length, 0),
+      forms: sorted.reduce((sum, entry) => sum + entry.formFolds.length, 0),
+      withGender: sorted.filter((entry) => entry.genders.length > 0).length,
+      withForms: sorted.filter((entry) => Object.keys(entry.forms).length > 0).length,
+      dropped,
+      keyCollisions,
+    },
+  }
+}
