@@ -21,9 +21,11 @@ export function CourseGate({ children }: { readonly children: (course: Course) =
   const { ready, content, pair, progress, needsUpdate, retryContent } = usePractice()
   if (!ready) return <EmptyState icon="calendar" title={t('common.loading')} />
   if (needsUpdate && progress === null) return <EmptyState icon="download" title={t('learn.updateTitle')} body={t('learn.updateBody')} />
-  if (pair === null) return <EmptyState icon="calendar" title={t('today.noPairTitle')} body={t('today.noPairBody')} />
+  const unreachable = <EmptyState icon="wifi-off" tone="danger" title={t('today.failedTitle')} body={t('today.failedBody')} action={{ label: t('common.retry'), onPress: retryContent }} />
+  // With no language chosen, a catalog that could not be read is said first: "choose a language" would send the learner to a list that is empty.
+  if (pair === null) return content === 'unreachable' ? unreachable : <EmptyState icon="calendar" title={t('today.noPairTitle')} body={t('today.noPairBody')} />
   if (progress === null) return <EmptyState icon="calendar" title={t('common.loading')} />
-  if (content === 'unreachable') return <EmptyState icon="wifi-off" tone="danger" title={t('today.failedTitle')} body={t('today.failedBody')} action={{ label: t('common.retry'), onPress: retryContent }} />
+  if (content === 'unreachable') return unreachable
   if (content !== 'ready') return <ContentNotice icon="layers" />
   // What the phone's voice can do decides which exercises a plan holds: until it has answered, "not known" is not "none".
   if (!settled) return <EmptyState icon="calendar" title={t('common.loading')} />

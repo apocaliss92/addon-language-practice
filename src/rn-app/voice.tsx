@@ -4,7 +4,7 @@ import { askAvailability, createVoiceEngine, hookOrStandIn, NO_INPUT, NO_OUTPUT 
 import { splitPair } from '../shared/content-schema.js'
 import { profileOf } from '../shared/languages/index.js'
 import type { DeviceCapabilities } from './capabilities.js'
-import { capabilitiesOf, isSettled, UNKNOWN_VOICE, type VoiceStatus } from './model/voice/status.js'
+import { capabilitiesOf, isVoiceSettled, UNKNOWN_VOICE, type VoiceStatus } from './model/voice/status.js'
 import { usePractice } from './practice.js'
 
 const NAMESPACE = 'language-practice'
@@ -91,7 +91,7 @@ export function VoiceProvider({ tag, children }: { readonly tag: string | null; 
   const value = useMemo<Voice>(
     () => ({
       status,
-      settled: isSettled(status),
+      settled: isVoiceSettled(tag, status),
       caps: capabilitiesOf(status),
       tag,
       recheck,

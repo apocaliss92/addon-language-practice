@@ -5,7 +5,7 @@ import { AppDeclarationSchema } from '@dominevo/types'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { APP_ID, buildApp, PLUGIN_HOST_API } from '../app-source.js'
-import { LANGUAGE_PRACTICE_EVENTS } from '../language-practice.addon.js'
+import { BACKEND_ACCESS, LANGUAGE_PRACTICE_EVENTS } from '../language-practice.addon.js'
 import { PLUGIN_NATIVE_ASSET, PLUGIN_WEB_ASSET, readPluginVersion } from '../plugin-version.js'
 
 const ManifestShape = z.object({
@@ -30,6 +30,12 @@ describe('manifest', () => {
   it('declares the one addon, its app-source capability, and the keyword discovery uses', () => {
     expect(manifest.dominevo.addons.map((a) => [a.id, a.capabilities.map((c) => c.name)])).toEqual([[APP_ID, ['app-source']]])
     expect(manifest.keywords).toContain('dominevo-addon')
+  })
+})
+
+describe('routes', () => {
+  it('are open to a person with a normal login: "authenticated" is for administrators and kept a learner out with a 403', () => {
+    expect(BACKEND_ACCESS).toBe('viewer')
   })
 })
 

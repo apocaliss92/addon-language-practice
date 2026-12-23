@@ -44,6 +44,12 @@ export function listenStateOf(availability: SpeechInputAvailability): ListenStat
 
 export const isSettled = (status: VoiceStatus): boolean => status.speak !== 'unknown' && status.listen !== 'unknown'
 
+/**
+ * Whether a screen may be drawn. With no course there is no language to ask the phone about, so nothing waits for an answer
+ * that would never come (the course could not be read, or no language is chosen yet): waiting there was an endless "Loading".
+ */
+export const isVoiceSettled = (tag: string | null, status: VoiceStatus): boolean => tag === null || isSettled(status)
+
 /** The yes/no the exercise models read: only a state that can do the work lets an exercise through. */
 export function capabilitiesOf(status: VoiceStatus): DeviceCapabilities {
   return { speak: status.speak === 'ready', recognise: status.listen === 'ready' }

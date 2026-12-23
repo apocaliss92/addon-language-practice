@@ -26,6 +26,13 @@ import { readPluginVersion } from './plugin-version.js'
 /** URL namespace of the routes: `/addon/language-practice/backend/*`. */
 export const BACKEND_PREFIX = 'backend'
 
+/**
+ * Who the hub lets through to the routes. A person with a normal login is admitted by `viewer`; `authenticated` admits an administrator
+ * only (and a person with a named feature), so under it a learner who is not an admin got 403 on the catalog and never got past loading.
+ * Every per-user route still answers only for the caller id the hub writes into the request.
+ */
+export const BACKEND_ACCESS = 'viewer'
+
 /** The package root (`dist/..`). The build is ESM, where `__dirname` does not exist. */
 const PACKAGE_DIR = fileURLToPath(new URL('..', import.meta.url))
 const CONTENT_DIR = join(PACKAGE_DIR, 'dist', 'content')
@@ -83,7 +90,7 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
 
     await ctx.dataPlane?.serve({
       prefix: BACKEND_PREFIX,
-      access: 'authenticated',
+      access: BACKEND_ACCESS,
       handler: languageRoutes({
         content: contentSource,
         store,

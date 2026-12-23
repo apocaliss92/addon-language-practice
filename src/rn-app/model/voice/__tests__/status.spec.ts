@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { activityStates, usableActivities } from '../../today/activities.js'
-import { capabilitiesOf, isSettled, listenStateOf, speakStateOf, UNKNOWN_VOICE, type VoiceStatus } from '../status.js'
+import { capabilitiesOf, isSettled, isVoiceSettled, listenStateOf, speakStateOf, UNKNOWN_VOICE, type VoiceStatus } from '../status.js'
 
 const ready: VoiceStatus = { speak: 'ready', listen: 'ready' }
 
@@ -51,5 +51,16 @@ describe('why an activity cannot run', () => {
     expect(usableActivities(on, UNKNOWN_VOICE)).toEqual(['cards'])
     expect(usableActivities(on, { speak: 'ready', listen: 'denied' })).toEqual(['cards', 'listening'])
     expect(usableActivities(on, ready)).toEqual(['cards', 'listening', 'speaking'])
+  })
+})
+
+describe('isVoiceSettled', () => {
+  it('with no course there is nothing to wait for: the phone is never asked about a language that is not there', () => {
+    expect(isVoiceSettled(null, UNKNOWN_VOICE)).toBe(true)
+  })
+
+  it('with a course it waits for the phone, as before', () => {
+    expect(isVoiceSettled('de-DE', UNKNOWN_VOICE)).toBe(false)
+    expect(isVoiceSettled('de-DE', { speak: 'ready', listen: 'ready' })).toBe(true)
   })
 })
