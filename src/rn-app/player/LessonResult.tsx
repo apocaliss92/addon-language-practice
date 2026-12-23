@@ -74,7 +74,7 @@ export function LessonResult({ lesson, result, words, score, recovered, mistakes
   const { colors, spacing, typography } = useTheme()
   const voice = useVoice()
   const genderLabel = (gender: Gender): string => t(`gender.${gender}`)
-  const entries = resultEntries(result.review, mistakes)
+  const entries = resultEntries(result.review, mistakes, genderLabel)
   const entryOf = (id: string): ResultEntry | undefined => entries.find((e) => e.id === id)
   // A lesson of only exercises this device cannot do has nothing to count: no "0 of 0", no full bar.
   if (result.total === 0) {
@@ -116,7 +116,7 @@ export function LessonResult({ lesson, result, words, score, recovered, mistakes
               return (
                 <Row
                   key={exercise.id}
-                  label={reviewLine(exercise, genderLabel)}
+                  label={entry?.title ?? reviewLine(exercise, genderLabel)}
                   description={description === '' ? undefined : description}
                   right={speech === null ? undefined : <PlayAction text={speech} testID={`result-play-${exercise.id}`} />}
                   last={i === result.review.length - 1}

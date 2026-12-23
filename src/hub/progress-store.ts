@@ -21,9 +21,12 @@ export const PROGRESS_COLLECTION = 'language-practice:progress'
 /** One row per (user, pair, shard): `head`, `c00`..`c31`, `l00`..`l31`, `applied`. */
 export const SHARDS_COLLECTION = 'language-practice:progress-shards'
 /** One row per learner: the local day the last reminder was sent. Kept apart from the progress row so marking a day never rewrites progress a phone is saving at the same moment. */
-export const REMINDED_COLLECTION = 'language-practice:reminded'
+/** A collection whose key is one column makes that column the row id, which the engine assigns: every key here has the constant `scope` beside the user (a composite key keeps the caller's own values). */
+export const REMINDED_COLLECTION = 'language-practice:reminder-days'
+const REMINDER_SCOPE = 'reminder'
+const CHOICE_SCOPE = 'pair'
 /** One row per learner: the language pair they work on, so a new phone, a new browser or a cleared storage still opens on it. */
-export const CHOICE_COLLECTION = 'language-practice:choice'
+export const CHOICE_COLLECTION = 'language-practice:pair-choice'
 /** The raw copy of a progress row that could not be read whole, kept before anything is written over it. */
 export const DAMAGED_COLLECTION = 'language-practice:progress-damaged'
 
@@ -172,9 +175,10 @@ export class ProgressStore {
       collection: REMINDED_COLLECTION,
       columns: [
         { name: 'userId', type: 'TEXT', notNull: true },
+        { name: 'scope', type: 'TEXT', notNull: true },
         { name: 'day', type: 'TEXT', notNull: true },
       ],
-      primaryKey: ['userId'],
+      primaryKey: ['userId', 'scope'],
     })
     await this.door.declare({
       collection: DAMAGED_COLLECTION,
@@ -191,22 +195,23 @@ export class ProgressStore {
       collection: CHOICE_COLLECTION,
       columns: [
         { name: 'userId', type: 'TEXT', notNull: true },
+        { name: 'scope', type: 'TEXT', notNull: true },
         { name: 'pair', type: 'TEXT', notNull: true },
       ],
-      primaryKey: ['userId'],
+      primaryKey: ['userId', 'scope'],
     })
     await this.moveOldRows()
   }
 
   /** The pair the learner last chose, or null when none was ever kept here. */
   async getChoice(userId: string): Promise<string | null> {
-    const [row] = await this.door.query(CHOICE_COLLECTION, { userId })
+    const [row] = await this.door.query(CHOICE_COLLECTION, { userId, scope: CHOICE_SCOPE })
     return asString(row?.['pair'])
   }
 
   /** Keeps the learner's choice of pair; the progress rows are never touched. */
   async setChoice(userId: string, pair: string): Promise<void> {
-    await this.door.upsert(CHOICE_COLLECTION, ['userId'], [{ userId, pair }])
+    await this.door.upsert(CHOICE_COLLECTION, ['userId', 'scope'], [{ userId, scope: CHOICE_SCOPE, pair }])
   }
 
   /**
@@ -358,7 +363,7 @@ export class ProgressStore {
 
   /** Writes only the learner's last-reminded day; the progress rows are never touched. */
   async markReminded(userId: string, day: string): Promise<void> {
-    await this.door.upsert(REMINDED_COLLECTION, ['userId'], [{ userId, day }])
+    await this.door.upsert(REMINDED_COLLECTION, ['userId', 'scope'], [{ userId, scope: REMINDER_SCOPE, day }])
   }
 
   /** Everything one user has here (the user is gone). Returns the number of stored shard rows removed. */
