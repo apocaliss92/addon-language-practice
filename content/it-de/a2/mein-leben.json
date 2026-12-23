@@ -4,6 +4,12 @@
   "level": "A2",
   "id": "mein-leben",
   "title": "La storia della mia vita",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 31,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "im-jahr-zweitausend",
@@ -288,13 +294,13 @@
           "items": [
             "million"
           ],
-          "explanation": "«Million» è femminile: «eine Million». Una migliaio è «tausend», senza articolo: «tausend Euro». «Hunderttausend» è centomila.",
-          "prompt": "1.000.000 in tedesco si dice:",
+          "explanation": "«Million» è femminile e si scrive a parte: «eine Million». Il resto è una parola sola, con le unità prima delle decine: 365 = «dreihundertfünfundsechzig». «dreihundertsechsundfünfzig» è 356. «Mille» si dice «tausend», senza articolo.",
+          "prompt": "1.000.365 in tedesco si dice:",
           "options": [
-            "hunderttausend",
-            "eine Tausend",
-            "zehntausend",
-            "eine Million"
+            "ein Million dreihundertfünfundsechzig",
+            "eine Million dreihundertsechsundfünfzig",
+            "eine Million dreihundertsechzigfünf",
+            "eine Million dreihundertfünfundsechzig"
           ],
           "answer": 3,
           "id": "im-jahr-zweitausend-c-million",
@@ -319,7 +325,7 @@
             "hochzeit"
           ],
           "explanation": "«die Hochzeit» è la festa di nozze; il verbo è «heiraten». Il plurale è «Hochzeiten».",
-          "prompt": "Die ___ von Anna und Tom ist im Juni. (matrimonio)",
+          "prompt": "Die ___ von Anna und Tom ist im Juni. (nozze, la festa)",
           "answers": [
             "Hochzeit"
           ],
@@ -379,12 +385,15 @@
           "items": [
             "tausend"
           ],
-          "explanation": "«tausend» non ha articolo: «tausend Gramm». Dopo la parola «Gramm» non cambia: dopo un numero il plurale resta «Gramm».",
+          "explanation": "«tausend» non ha articolo: «tausend Gramm»; si dice anche «eintausend». Dopo un numero «Gramm» non cambia mai.",
           "prompt": "Un chilo ha mille grammi.",
           "answers": [
             "Ein Kilo hat tausend Gramm.",
             "Ein Kilo hat eintausend Gramm.",
-            "Ein Kilo hat 1000 Gramm."
+            "Ein Kilo hat 1000 Gramm.",
+            "Ein Kilogramm hat tausend Gramm.",
+            "Ein Kilo sind tausend Gramm.",
+            "Tausend Gramm sind ein Kilo."
           ],
           "full": "Ein Kilo hat tausend Gramm.",
           "id": "im-jahr-zweitausend-t-tausend",
@@ -397,10 +406,11 @@
             "dorf",
             "geboren"
           ],
-          "explanation": "«in einem Dorf»: «in» con il luogo vuole il dativo. «geboren sein» con «sein».",
+          "explanation": "«in einem Dorf»: «in» con il luogo vuole il dativo. «geboren» vuole «sein»: «ist geboren». Si sente anche «wurde geboren».",
           "prompt": "Mia sorella è nata in un paese.",
           "answers": [
-            "Meine Schwester ist in einem Dorf geboren."
+            "Meine Schwester ist in einem Dorf geboren.",
+            "Meine Schwester wurde in einem Dorf geboren."
           ],
           "full": "Meine Schwester ist in einem Dorf geboren.",
           "id": "im-jahr-zweitausend-t-dorf-geboren",
@@ -412,10 +422,10 @@
           "items": [
             "heiraten"
           ],
-          "explanation": "«heiraten» si forma con «haben»: «hat geheiratet». Il participio va in fondo. Se cominci con l'anno, il verbo resta secondo: «Im Jahr 2020 hat Mia geheiratet».",
+          "explanation": "2020 si legge «zweitausendzwanzig». «heiraten» si forma con «haben»: «hat geheiratet», con il participio in fondo. Se cominci con l'anno, il verbo resta secondo: «Im Jahr 2020 hat Mia geheiratet».",
           "prompt": "Mia si è sposata nel 2020.",
           "words": [
-            "2020",
+            "zweitausendzwanzig",
             "geheiratet",
             "hat",
             "im",
@@ -427,14 +437,14 @@
             "hat",
             "im",
             "Jahr",
-            "2020",
+            "zweitausendzwanzig",
             "geheiratet"
           ],
           "orders": [
             [
               "Im",
               "Jahr",
-              "2020",
+              "zweitausendzwanzig",
               "hat",
               "Mia",
               "geheiratet"
@@ -669,7 +679,9 @@
               "text": "Tom ist in Mia verliebt.",
               "translation": "Tom è innamorato di Mia."
             }
-          ]
+          ],
+          "comparative": "verliebter",
+          "superlative": "am verliebtesten"
         },
         {
           "kind": "word",
@@ -793,16 +805,19 @@
             "damals",
             "frueher"
           ],
-          "explanation": "«damals» è «allora, a quel tempo». Anche «früher» è giusto: «una volta, in passato». «Student» senza articolo: è una professione.",
-          "prompt": "___ war ich noch Student. (allora)",
+          "explanation": "«damals» è «allora, a quel tempo» e rimanda a un momento già nominato; «früher» è «una volta, in passato». Nel parlato si dice anche «da». «Student» è senza articolo, come i mestieri.",
+          "prompt": "Früher habe ich in Rom gewohnt. ___ war ich noch Student. (allora, a quel tempo)",
           "answers": [
             "Damals",
-            "Früher"
+            "Da"
           ],
-          "full": "Damals war ich noch Student.",
+          "full": "Früher habe ich in Rom gewohnt. Damals war ich noch Student.",
           "id": "vor-drei-jahren-f-damals",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "others": [
+            "Früher"
+          ]
         },
         {
           "type": "fill",
@@ -825,10 +840,13 @@
           "items": [
             "partner"
           ],
-          "explanation": "«der Partner» è maschile. «gern» va dopo il verbo coniugato.",
+          "explanation": "«der Partner» è maschile. «gern» (o «gerne») va dopo il verbo coniugato. È giusto anche «Mein Freund», che può voler dire «il mio ragazzo».",
           "prompt": "Il mio compagno cucina volentieri.",
           "answers": [
-            "Mein Partner kocht gern."
+            "Mein Partner kocht gern.",
+            "Mein Partner kocht gerne.",
+            "Mein Freund kocht gern.",
+            "Mein Freund kocht gerne."
           ],
           "full": "Mein Partner kocht gern.",
           "id": "vor-drei-jahren-t-partner",
@@ -840,7 +858,7 @@
           "items": [
             "partnerin"
           ],
-          "explanation": "«die Partnerin» è la compagna. «Freundin» è giusto, ma dice di più «amica o fidanzata». La forma maschile è «der Partner».",
+          "explanation": "«die Partnerin» è la compagna; il maschile è «der Partner». È giusto anche «meine Freundin», che vuol dire «la mia ragazza» o «la mia amica».",
           "prompt": "Eva è la mia compagna.",
           "answers": [
             "Eva ist meine Partnerin.",
@@ -861,7 +879,9 @@
           "prompt": "Ho conosciuto Eva due mesi fa.",
           "answers": [
             "Ich habe Eva vor zwei Monaten kennengelernt.",
-            "Vor zwei Monaten habe ich Eva kennengelernt."
+            "Vor zwei Monaten habe ich Eva kennengelernt.",
+            "Ich habe Eva vor zwei Monaten kennen gelernt.",
+            "Vor zwei Monaten habe ich Eva kennen gelernt."
           ],
           "full": "Ich habe Eva vor zwei Monaten kennengelernt.",
           "id": "vor-drei-jahren-t-kennengelernt",
@@ -906,6 +926,16 @@
               "nach",
               "Rom",
               "gefahren"
+            ],
+            [
+              "Nach",
+              "Rom",
+              "sind",
+              "wir",
+              "vor",
+              "drei",
+              "Jahren",
+              "gefahren"
             ]
           ],
           "id": "vor-drei-jahren-r-rom",
@@ -936,7 +966,16 @@
           ],
           "id": "vor-drei-jahren-r-monate",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Drei",
+              "Monate",
+              "dauert",
+              "der",
+              "Kurs"
+            ]
+          ]
         },
         {
           "type": "listening",
@@ -963,7 +1002,7 @@
       "title": "Da grande volevo...",
       "canDo": "So dire che cosa volevo diventare e che cosa dovevo fare.",
       "topic": "personal",
-      "grammar": "Per parlare del passato i verbi modali usano il Präteritum, più comodo del Perfekt: «wollen» → «wollte», «können» → «konnte», «müssen» → «musste». Sono forme senza dieresi, anche se l'infinito ce l'ha. Le desinenze: ich wollte, du wolltest, er wollte, wir wollten, ihr wolltet, sie wollten (ich ed er sono uguali). L'altro verbo resta all'infinito, in fondo: «Ich wollte Pilot werden». Con «werden» (diventare) il mestiere non ha articolo. In una frase con «weil» il modale coniugato chiude la frase: «..., weil ich fliegen wollte».",
+      "grammar": "Per parlare del passato i verbi modali usano il Präteritum, più comodo del Perfekt: «wollen» → «wollte», «können» → «konnte», «müssen» → «musste». Sono forme senza dieresi, anche se «können» e «müssen» ce l'hanno. Le desinenze: ich wollte, du wolltest, er wollte, wir wollten, ihr wolltet, sie wollten (ich ed er sono uguali). L'altro verbo resta all'infinito, in fondo: «Ich wollte Pilot werden». Con «werden» (diventare) il mestiere non ha articolo. In una frase con «weil» il modale coniugato chiude la frase: «..., weil ich fliegen wollte».",
       "grammarTag": "modal-preterite",
       "intro": {
         "text": "I modali al passato: «wollte, konnte, musste», senza dieresi. Il verbo che segue è all'infinito, in fondo alla frase.",
@@ -974,11 +1013,11 @@
           },
           {
             "text": "Gestern konnte ich nicht kommen.",
-            "translation": "Ieri non potevo venire."
+            "translation": "Ieri non sono potuto venire."
           },
           {
             "text": "Ich musste lange arbeiten.",
-            "translation": "Dovevo lavorare a lungo."
+            "translation": "Ho dovuto lavorare a lungo."
           }
         ]
       },
@@ -1264,7 +1303,7 @@
             "koennen"
           ],
           "explanation": "Il Präteritum di «können» è «konnte»: niente dieresi. Con «ich» e «er» la forma è uguale.",
-          "prompt": "Gestern ___ ich nicht kommen. (können)",
+          "prompt": "Gestern ___ ich nicht kommen. (können, al passato)",
           "answers": [
             "konnte"
           ],
@@ -1359,7 +1398,7 @@
             "pilotin",
             "werden"
           ],
-          "explanation": "Si scrive: «Mia wollte Pilotin werden, weil sie gern fliegt». Dopo «weil» il verbo «fliegt» va in fondo. Anche la frase con «weil» può venire prima: «Weil sie gern fliegt, wollte Mia Pilotin werden».",
+          "explanation": "Si scrive con la virgola: «Mia wollte Pilotin werden, weil sie gern fliegt». Dopo «weil» il verbo «fliegt» va in fondo. Anche la frase con «weil» può venire prima: «Weil Mia gern fliegt, wollte sie Pilotin werden».",
           "prompt": "Mia voleva diventare pilota perché le piace volare.",
           "words": [
             "weil",
@@ -1391,6 +1430,26 @@
               "Mia",
               "Pilotin",
               "werden"
+            ],
+            [
+              "Weil",
+              "Mia",
+              "gern",
+              "fliegt",
+              "wollte",
+              "sie",
+              "Pilotin",
+              "werden"
+            ],
+            [
+              "Pilotin",
+              "wollte",
+              "Mia",
+              "werden",
+              "weil",
+              "sie",
+              "gern",
+              "fliegt"
             ]
           ],
           "id": "ich-wollte-pilot-werden-r-pilotin",
@@ -1426,6 +1485,13 @@
               "war",
               "früher",
               "arm"
+            ],
+            [
+              "Arm",
+              "war",
+              "die",
+              "Familie",
+              "früher"
             ]
           ],
           "id": "ich-wollte-pilot-werden-r-arm",
@@ -1488,8 +1554,8 @@
           "plural": "Regeln",
           "examples": [
             {
-              "text": "In meinem Haus gibt es viele Regeln.",
-              "translation": "In casa mia ci sono molte regole."
+              "text": "Zu Hause gibt es viele Regeln.",
+              "translation": "A casa ci sono molte regole."
             }
           ]
         },
@@ -1666,7 +1732,7 @@
           "examples": [
             {
               "text": "In meiner Jugend habe ich Fußball gespielt.",
-              "translation": "Nella mia giovinezza ho giocato a calcio."
+              "translation": "In gioventù giocavo a calcio."
             }
           ]
         },
@@ -1768,14 +1834,17 @@
             "fernsehen"
           ],
           "explanation": "Il Präteritum di «dürfen» è «durfte». Il verbo «fernsehen» resta all'infinito, in fondo.",
-          "prompt": "Mein Bruder ___ fernsehen, ich nicht. (dürfen)",
+          "prompt": "Mein Bruder ___ fernsehen, ich nicht. (dürfen, al passato)",
           "answers": [
             "durfte"
           ],
           "full": "Mein Bruder durfte fernsehen, ich nicht.",
           "id": "das-durfte-ich-nicht-f-durfte-fernsehen",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "others": [
+            "darf"
+          ]
         },
         {
           "type": "fill",
@@ -1815,8 +1884,8 @@
             "fernsehen",
             "duerfen"
           ],
-          "explanation": "Qui «se» vuol dire «ogni volta che»: «wenn». Dopo la virgola il verbo viene prima del soggetto: «durfte ich». «fernsehen» è in fondo.",
-          "prompt": "Se ero bravo, potevo guardare la TV.",
+          "explanation": "Qui «se» vuol dire «ogni volta che»: «wenn». «potevo» = avevo il permesso: «durfte». Dopo la virgola il verbo viene prima del soggetto: «durfte ich». «fernsehen» è in fondo.",
+          "prompt": "Se ero bravo, potevo guardare la TV. (con «dürfen»)",
           "answers": [
             "Wenn ich brav war, durfte ich fernsehen.",
             "Ich durfte fernsehen, wenn ich brav war."
@@ -1833,10 +1902,14 @@
             "teenager",
             "frech"
           ],
-          "explanation": "«der Teenager» è maschile; al singolare e al plurale è uguale. «manchmal» sta prima di «frech».",
+          "explanation": "«der Teenager» è maschile; al singolare e al plurale è uguale. In tedesco il secondo «ist» si può lasciare fuori. «manchmal» sta prima di «frech».",
           "prompt": "Mio figlio è un adolescente e a volte è sfacciato.",
           "answers": [
-            "Mein Sohn ist ein Teenager und manchmal frech."
+            "Mein Sohn ist ein Teenager und manchmal frech.",
+            "Mein Sohn ist ein Teenager und ist manchmal frech.",
+            "Mein Sohn ist ein Teenager und manchmal ist er frech.",
+            "Mein Sohn ist ein Teenager und er ist manchmal frech.",
+            "Mein Sohn ist Teenager und manchmal frech."
           ],
           "full": "Mein Sohn ist ein Teenager und manchmal frech.",
           "id": "das-durfte-ich-nicht-t-teenager",
@@ -1876,6 +1949,24 @@
               "Vater",
               "mit",
               "mir",
+              "geschimpft"
+            ],
+            [
+              "Mein",
+              "Vater",
+              "hat",
+              "mit",
+              "mir",
+              "oft",
+              "geschimpft"
+            ],
+            [
+              "Mit",
+              "mir",
+              "hat",
+              "mein",
+              "Vater",
+              "oft",
               "geschimpft"
             ]
           ],
@@ -1922,13 +2013,13 @@
           "items": [
             "jugend"
           ],
-          "explanation": "«Jugend» è la giovinezza; l'infanzia è «Kindheit». «habe ... gespielt» è il Perfekt di «spielen».",
+          "explanation": "«Jugend» è la giovinezza; l'infanzia è «Kindheit». «habe ... gespielt» è il Perfekt di «spielen»: in italiano qui si usa l'imperfetto.",
           "spoken": "In meiner Jugend habe ich Fußball gespielt.",
           "options": [
-            "Nella mia infanzia ho giocato a calcio.",
-            "Nella mia giovinezza ho guardato il calcio.",
-            "Nella mia giovinezza ho giocato a calcio.",
-            "Nella mia giovinezza ho giocato a tennis."
+            "Da bambino giocavo a calcio.",
+            "In gioventù guardavo il calcio.",
+            "In gioventù giocavo a calcio.",
+            "In gioventù giocavo a tennis."
           ],
           "answer": 2,
           "id": "das-durfte-ich-nicht-h-jugend",
@@ -1959,7 +2050,7 @@
       "grammar": "«Als» vuol dire «quando» e si usa per una cosa successa una volta sola nel passato, o per un periodo: «Als ich klein war, hatte ich eine Puppe». Per una cosa che si ripete ogni volta si usa «wenn», in genere con «immer»: «Immer wenn ich traurig war, habe ich geweint». «Als» apre una frase subordinata: il verbo coniugato va in fondo, la virgola chiude la frase e nella principale il verbo viene prima del soggetto: «Als ich klein war, hatte ich ...». Nel passato l'italiano dice «quando» per tutto: il tedesco sceglie tra «als» e «wenn».",
       "grammarTag": "conjunction-als",
       "intro": {
-        "text": "«als» = quando, una volta sola o un periodo del passato. «wenn» = ogni volta che. In tedesco non c'è un imperfetto: si usa il Perfekt, e «war» e «hatte».",
+        "text": "«als» = quando, una volta sola o un periodo del passato. «wenn» = ogni volta che. Dove l'italiano usa l'imperfetto, nel parlato il tedesco usa il Perfekt; con «sein», «haben» e i modali usa «war», «hatte», «wollte».",
         "examples": [
           {
             "text": "Als ich klein war, hatte ich einen Hund.",
@@ -1967,7 +2058,7 @@
           },
           {
             "text": "Als wir in Rom waren, haben wir viel gesehen.",
-            "translation": "Quando eravamo a Roma, abbiamo visto molto."
+            "translation": "Quando eravamo a Roma, abbiamo visto molte cose."
           },
           {
             "text": "Immer wenn ich traurig war, habe ich gesungen.",
@@ -2208,7 +2299,7 @@
             "als"
           ],
           "explanation": "Dopo la frase con «als» viene il verbo («haben»), poi il soggetto («wir»). «im Kindergarten» e «auf dem Spielplatz» rispondono a «wo?»: dativo.",
-          "prompt": "Quando eravamo all'asilo, abbiamo giocato sul parco giochi.",
+          "prompt": "Quando eravamo all'asilo, giocavamo al parco giochi.",
           "options": [
             "Als wir im Kindergarten waren, wir haben auf dem Spielplatz gespielt.",
             "Als wir waren im Kindergarten, haben wir auf dem Spielplatz gespielt.",
@@ -2258,15 +2349,18 @@
             "als",
             "puppe"
           ],
-          "explanation": "Un periodo del passato, una volta sola: «als». «wenn» sarebbe «ogni volta che».",
-          "prompt": "___ ich klein war, hatte ich eine Puppe. (quando, nel passato)",
+          "explanation": "Un periodo del passato, una volta sola: «als». «wenn» sarebbe «ogni volta che». «Puppen» è il plurale di «die Puppe».",
+          "prompt": "___ Eva sechs Jahre alt war, hatte sie viele Puppen. (quando)",
           "answers": [
             "Als"
           ],
-          "full": "Als ich klein war, hatte ich eine Puppe.",
+          "full": "Als Eva sechs Jahre alt war, hatte sie viele Puppen.",
           "id": "als-ich-klein-war-f-als-puppe",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "others": [
+            "Wenn"
+          ]
         },
         {
           "type": "fill",
@@ -2290,13 +2384,15 @@
             "maerchen",
             "erzaehlen"
           ],
-          "explanation": "«erzählen» comincia con «er-»: il participio è «erzählt», senza «ge-». La persona che ascolta è al dativo: «mir».",
+          "explanation": "«erzählen» comincia con «er-»: il participio è «erzählt», senza «ge-». «Opa» è più familiare di «Großvater». La persona che ascolta è al dativo: «mir».",
           "prompt": "Mio nonno mi ha raccontato una fiaba.",
           "answers": [
             "Mein Opa hat mir ein Märchen erzählt.",
             "Ein Märchen hat mir mein Opa erzählt.",
             "Ein Märchen hat mein Opa mir erzählt.",
-            "Mir hat mein Opa ein Märchen erzählt."
+            "Mir hat mein Opa ein Märchen erzählt.",
+            "Mein Großvater hat mir ein Märchen erzählt.",
+            "Ein Märchen hat mir mein Großvater erzählt."
           ],
           "full": "Mein Opa hat mir ein Märchen erzählt.",
           "id": "als-ich-klein-war-t-maerchen",
@@ -2312,7 +2408,9 @@
           "explanation": "«verstecken» comincia con «ver-»: niente «ge-», «versteckt». «im Keller»: dativo, risponde a «wo?». «im» è «in dem».",
           "prompt": "Abbiamo nascosto il regalo in cantina.",
           "answers": [
-            "Wir haben das Geschenk im Keller versteckt."
+            "Wir haben das Geschenk im Keller versteckt.",
+            "Im Keller haben wir das Geschenk versteckt.",
+            "Das Geschenk haben wir im Keller versteckt."
           ],
           "full": "Wir haben das Geschenk im Keller versteckt.",
           "id": "als-ich-klein-war-t-verstecken",
@@ -2331,7 +2429,10 @@
           "prompt": "Quando mia nonna era giovane, aveva una fattoria.",
           "answers": [
             "Als meine Oma jung war, hatte sie einen Bauernhof.",
-            "Meine Oma hatte einen Bauernhof, als sie jung war."
+            "Meine Oma hatte einen Bauernhof, als sie jung war.",
+            "Als sie jung war, hatte meine Oma einen Bauernhof.",
+            "Als meine Großmutter jung war, hatte sie einen Bauernhof.",
+            "Meine Großmutter hatte einen Bauernhof, als sie jung war."
           ],
           "full": "Als meine Oma jung war, hatte sie einen Bauernhof.",
           "id": "als-ich-klein-war-t-bauernhof",
@@ -2373,7 +2474,7 @@
           "explanation": "«neben dem Kindergarten» = accanto all'asilo. «der Spielplatz» è il parco giochi, maschile.",
           "spoken": "Der Spielplatz ist neben dem Kindergarten.",
           "options": [
-            "L'asilo è accanto al parco giochi.",
+            "L'asilo è accanto alla scuola.",
             "Il parco giochi è dietro l'asilo.",
             "Il parco giochi è accanto all'asilo.",
             "Il parco giochi è davanti alla scuola."

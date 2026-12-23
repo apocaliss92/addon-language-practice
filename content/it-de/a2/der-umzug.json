@@ -4,24 +4,30 @@
   "level": "A2",
   "id": "der-umzug",
   "title": "Cambiare casa",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 40,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "wohin-mit-dem-sofa",
       "title": "Dove mettiamo il divano?",
       "canDo": "So dire dove va portato un mobile durante un trasloco.",
       "topic": "personal",
-      "grammar": "Le preposizioni «an, auf, hinter, neben, über, unter, vor, zwischen» e «in» rispondono a due domande. Con «Wo?» (dove si trova qualcosa) il nome è al dativo: «Das Sofa ist an der Wand». Con «Wohin?» (dove va, dove lo porto) il nome è all'accusativo: «Das Sofa kommt an die Wand». Ora la regola è completa: al maschile «den», al femminile «die», al neutro «das», al plurale «die». Contrazioni: «in das» → «ins», «an das» → «ans», «auf das» → «aufs». Con il dativo: «an dem» → «am», «in dem» → «im». Per chiedere dove va qualcosa si dice «Wohin kommt das Sofa?».",
+      "grammar": "Le preposizioni «an, auf, hinter, neben, über, unter, vor, zwischen» e «in» rispondono a due domande. Con «Wo?» (dove si trova qualcosa) il nome è al dativo: «Das Sofa steht an der Wand». Con «Wohin?» (dove va, dove lo porto) il nome è all'accusativo: «Das Sofa kommt an die Wand». Ora la regola è completa: al maschile «den», al femminile «die», al neutro «das», al plurale «die». Contrazioni: «in das» → «ins», «an das» → «ans», «auf das» → «aufs». Con il dativo: «an dem» → «am», «in dem» → «im». Per chiedere dove va qualcosa si dice «Wohin kommt das Sofa?».",
       "grammarTag": "two-way-prepositions-motion",
       "intro": {
         "text": "«Wo?» = dativo (stato). «Wohin?» = accusativo (moto). Maschile: den; femminile: die; neutro: das; plurale: die.",
         "examples": [
           {
-            "text": "Das Sofa ist an der Wand.",
-            "translation": "Il divano è alla parete."
+            "text": "Das Sofa steht an der Wand.",
+            "translation": "Il divano è contro la parete."
           },
           {
             "text": "Das Sofa kommt an die Wand.",
-            "translation": "Il divano va alla parete."
+            "translation": "Il divano va contro la parete."
           },
           {
             "text": "Wir tragen den Karton in den Keller.",
@@ -205,12 +211,12 @@
           "pos": "adverb",
           "id": "oben",
           "term": "oben",
-          "meaning": "sopra, in alto",
+          "meaning": "sopra, di sopra, in alto",
           "level": "A2",
           "examples": [
             {
               "text": "Das Schlafzimmer ist oben.",
-              "translation": "La camera da letto è sopra."
+              "translation": "La camera da letto è di sopra."
             }
           ]
         },
@@ -219,12 +225,12 @@
           "pos": "adverb",
           "id": "unten",
           "term": "unten",
-          "meaning": "sotto, in basso",
+          "meaning": "sotto, di sotto, in basso",
           "level": "A2",
           "examples": [
             {
               "text": "Die Küche ist unten.",
-              "translation": "La cucina è sotto."
+              "translation": "La cucina è di sotto."
             }
           ]
         }
@@ -255,13 +261,13 @@
             "karton",
             "treppe"
           ],
-          "explanation": "«Wohin?»: accusativo. «die Treppe» è femminile singolare: «unter die Treppe». «Treppen» sarebbe il plurale.",
+          "explanation": "«Wohin?»: accusativo. «die Treppe» è femminile singolare: «unter die Treppe». Con «unter der Treppe» si direbbe dove si trova.",
           "prompt": "Lo scatolone va sotto la scala.",
           "options": [
             "Der Karton kommt unter der Treppe.",
             "Der Karton kommt unter die Treppe.",
             "Der Karton kommt unter den Treppe.",
-            "Der Karton kommt unter die Treppen."
+            "Der Karton kommt unter das Treppe."
           ],
           "answer": 1,
           "id": "wohin-mit-dem-sofa-c-treppe",
@@ -304,7 +310,7 @@
             "karton"
           ],
           "explanation": "Dove va lo scatolone? «Wohin?»: accusativo. «der Keller» è maschile: «in den Keller».",
-          "prompt": "Der Karton kommt ___ Keller. (in)",
+          "prompt": "Der Karton kommt ___ Keller. (in + articolo: dove va?)",
           "answers": [
             "in den"
           ],
@@ -319,7 +325,7 @@
             "dach"
           ],
           "explanation": "Qui il gatto sta già sul tetto: «Wo?», dativo. «das Dach» è neutro: «auf dem Dach». Se salta sul tetto: «aufs Dach».",
-          "prompt": "Die Katze sitzt ___ Dach. (sopra)",
+          "prompt": "Die Katze sitzt ___ Dach. (su + articolo: dove sta?)",
           "answers": [
             "auf dem"
           ],
@@ -349,8 +355,8 @@
             "oben",
             "unten"
           ],
-          "explanation": "«oben» = sopra, in alto; «unten» = sotto, in basso. Non cambiano mai forma.",
-          "prompt": "Das Schlafzimmer ist ___, die Küche ist unten. (sopra)",
+          "explanation": "«oben» = sopra, di sopra; «unten» = sotto, di sotto. Non cambiano mai forma.",
+          "prompt": "Das Schlafzimmer ist ___, die Küche ist unten. (di sopra)",
           "answers": [
             "oben"
           ],
@@ -365,9 +371,10 @@
             "flur"
           ],
           "explanation": "Dove va il tavolo? «Wohin?»: accusativo. «der Flur» è maschile: «in den Flur».",
-          "prompt": "Il tavolo va in corridoio.",
+          "prompt": "Il tavolo va in corridoio. (con «kommen»)",
           "answers": [
-            "Der Tisch kommt in den Flur."
+            "Der Tisch kommt in den Flur.",
+            "Der Tisch kommt in den Korridor."
           ],
           "full": "Der Tisch kommt in den Flur.",
           "id": "wohin-mit-dem-sofa-t-flur",
@@ -380,11 +387,13 @@
             "dach",
             "springen"
           ],
-          "explanation": "Il gatto va sul tetto: «Wohin?», accusativo, neutro «das Dach». «auf das» si contrae in «aufs». «Katze» è femminile; il gatto maschio è «Kater».",
+          "explanation": "Il gatto va sul tetto: «Wohin?», accusativo, neutro «das Dach». «auf das» si contrae in «aufs». Il gatto in generale è «die Katze», femminile; il maschio è «der Kater».",
           "prompt": "Il gatto salta sul tetto.",
           "answers": [
             "Die Katze springt auf das Dach.",
-            "Die Katze springt aufs Dach."
+            "Die Katze springt aufs Dach.",
+            "Der Kater springt auf das Dach.",
+            "Der Kater springt aufs Dach."
           ],
           "full": "Die Katze springt auf das Dach.",
           "id": "wohin-mit-dem-sofa-t-dach-springen",
@@ -834,10 +843,11 @@
             "setzen",
             "sessel"
           ],
-          "explanation": "«setzen» = mettere a sedere, con l'accusativo. «der Sessel» è maschile: «auf den Sessel». «das Kind» è neutro.",
-          "prompt": "Metto il bambino sulla poltrona.",
+          "explanation": "«setzen» = mettere a sedere, con l'accusativo. «der Sessel» è maschile: «auf den Sessel»; si dice anche «in den Sessel». «das Kind» è neutro.",
+          "prompt": "Metto a sedere il bambino sulla poltrona.",
           "answers": [
-            "Ich setze das Kind auf den Sessel."
+            "Ich setze das Kind auf den Sessel.",
+            "Ich setze das Kind in den Sessel."
           ],
           "full": "Ich setze das Kind auf den Sessel.",
           "id": "stellen-und-legen-t-sessel",
@@ -868,7 +878,16 @@
           ],
           "id": "stellen-und-legen-r-vorhang",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Am",
+              "Fenster",
+              "hängt",
+              "der",
+              "Vorhang"
+            ]
+          ]
         },
         {
           "type": "reorder",
@@ -897,7 +916,27 @@
           ],
           "id": "stellen-und-legen-r-stecken",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Die",
+              "Schlüssel",
+              "steckt",
+              "Mia",
+              "in",
+              "die",
+              "Tasche"
+            ],
+            [
+              "In",
+              "die",
+              "Tasche",
+              "steckt",
+              "Mia",
+              "die",
+              "Schlüssel"
+            ]
+          ]
         },
         {
           "type": "listening",
@@ -925,7 +964,7 @@
       "title": "Il contratto d'affitto",
       "canDo": "So parlare di affitto, spese e contratto.",
       "topic": "public",
-      "grammar": "Cinque preposizioni vogliono sempre l'accusativo, anche con un nome senza movimento: «für» (per), «durch» (attraverso), «gegen» (contro), «um» (intorno a) e «ohne» (senza). Il maschile cambia: «für den Vermieter», «durch den Park», «gegen den Plan», «um den Tisch». Femminile, neutro e plurale restano uguali: «für die Wohnung», «für das Kind». I pronomi sono quelli dell'accusativo: für mich, dich, ihn, sie, es, uns, euch, Sie. Non cambiano mai, a differenza di «in» o «auf», che hanno due casi.",
+      "grammar": "Cinque preposizioni vogliono sempre l'accusativo, anche quando non c'è movimento: «für» (per), «durch» (attraverso), «gegen» (contro), «um» (intorno a) e «ohne» (senza). Il maschile cambia: «für den Vermieter», «durch den Park», «gegen den Plan», «um den Tisch». Femminile, neutro e plurale restano uguali: «für die Wohnung», «für das Kind». I pronomi sono quelli dell'accusativo: für mich, dich, ihn, sie, es, uns, euch, sie, Sie. Non cambiano mai, a differenza di «in» o «auf», che hanno due casi.",
       "grammarTag": "accusative-prepositions",
       "intro": {
         "text": "«für, durch, gegen, um, ohne» + sempre accusativo. Solo il maschile cambia: der → den.",
@@ -1271,10 +1310,11 @@
           "items": [
             "mieter"
           ],
-          "explanation": "«der Mieter» è l'inquilino, maschile. «bezahlen» vuole l'accusativo: «die Miete».",
+          "explanation": "«der Mieter» è l'inquilino, maschile. «bezahlen» (o «zahlen») vuole l'accusativo: «die Miete».",
           "prompt": "L'inquilino paga l'affitto.",
           "answers": [
-            "Der Mieter bezahlt die Miete."
+            "Der Mieter bezahlt die Miete.",
+            "Der Mieter zahlt die Miete."
           ],
           "full": "Der Mieter bezahlt die Miete.",
           "id": "fuer-die-wohnung-t-mieter",
@@ -1289,7 +1329,8 @@
           "explanation": "La forma femminile ha «-in»: «die Vermieterin». Al plurale «Vermieterinnen» con doppia «n».",
           "prompt": "La padrona di casa è molto gentile.",
           "answers": [
-            "Die Vermieterin ist sehr nett."
+            "Die Vermieterin ist sehr nett.",
+            "Die Vermieterin ist sehr freundlich."
           ],
           "full": "Die Vermieterin ist sehr nett.",
           "id": "fuer-die-wohnung-t-vermieterin",
@@ -1307,7 +1348,11 @@
           "prompt": "Le spese per il riscaldamento le paga l'inquilino.",
           "answers": [
             "Die Kosten für die Heizung bezahlt der Mieter.",
-            "Der Mieter bezahlt die Kosten für die Heizung."
+            "Der Mieter bezahlt die Kosten für die Heizung.",
+            "Die Kosten für die Heizung zahlt der Mieter.",
+            "Der Mieter zahlt die Kosten für die Heizung.",
+            "Die Heizkosten bezahlt der Mieter.",
+            "Der Mieter bezahlt die Heizkosten."
           ],
           "full": "Die Kosten für die Heizung bezahlt der Mieter.",
           "id": "fuer-die-wohnung-t-kosten",
@@ -1343,7 +1388,36 @@
           "id": "fuer-die-wohnung-r-schluessel",
           "grammarTag": "accusative-pronouns",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Der",
+              "Vermieter",
+              "hat",
+              "für",
+              "uns",
+              "einen",
+              "Schlüssel"
+            ],
+            [
+              "Für",
+              "uns",
+              "hat",
+              "der",
+              "Vermieter",
+              "einen",
+              "Schlüssel"
+            ],
+            [
+              "Einen",
+              "Schlüssel",
+              "hat",
+              "der",
+              "Vermieter",
+              "für",
+              "uns"
+            ]
+          ]
         },
         {
           "type": "reorder",
@@ -1373,7 +1447,36 @@
           ],
           "id": "fuer-die-wohnung-r-vertrag",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Wir",
+              "haben",
+              "für",
+              "ein",
+              "Jahr",
+              "einen",
+              "Vertrag"
+            ],
+            [
+              "Für",
+              "ein",
+              "Jahr",
+              "haben",
+              "wir",
+              "einen",
+              "Vertrag"
+            ],
+            [
+              "Einen",
+              "Vertrag",
+              "haben",
+              "wir",
+              "für",
+              "ein",
+              "Jahr"
+            ]
+          ]
         },
         {
           "type": "listening",
@@ -1401,7 +1504,7 @@
       "title": "Con i vicini",
       "canDo": "So parlare dei vicini e di chi abita nel palazzo.",
       "topic": "personal",
-      "grammar": "Al dativo plurale l'articolo è sempre «den» e il nome prende una «-n»: «mit den Kindern» (Kind → Kinder → Kindern), «mit den Freunden», «bei den Bewohnern». Non si aggiunge la «-n» se il plurale finisce già in «-n» o in «-s»: «mit den Nachbarn», «mit den Frauen», «mit den Autos». Attenzione ai plurali uguali al singolare: «der Partner» → «die Partner» → «mit den Partnern». Le preposizioni con il dativo sono quelle dell'A1: «mit, von, zu, aus, nach, seit».",
+      "grammar": "Al dativo plurale l'articolo è sempre «den» e il nome prende una «-n»: «mit den Kindern» (Kind → Kinder → Kindern), «mit den Freunden», «von den Bewohnern». Non si aggiunge la «-n» se il plurale finisce già in «-n» o in «-s»: «mit den Nachbarn», «mit den Frauen», «mit den Autos». Attenzione ai plurali uguali al singolare: «der Partner» → «die Partner» → «mit den Partnern». Le preposizioni con il dativo sono quelle dell'A1: «mit, von, zu, aus, nach, seit».",
       "grammarTag": "dative-plural",
       "intro": {
         "text": "Dativo plurale: den + nome + «-n» («mit den Kindern»). Nessuna «-n» in più se il plurale finisce già in «-n» o «-s»: «den Nachbarn», «den Autos».",
@@ -1606,8 +1709,8 @@
           "preterite": "teilte",
           "examples": [
             {
-              "text": "Wir teilen die Küche.",
-              "translation": "Condividiamo la cucina."
+              "text": "Wir teilen die Küche mit den Nachbarn.",
+              "translation": "Condividiamo la cucina con i vicini."
             }
           ]
         },
@@ -1616,7 +1719,7 @@
           "pos": "noun",
           "id": "wohngemeinschaft",
           "term": "Wohngemeinschaft",
-          "meaning": "casa condivisa, coinquilini",
+          "meaning": "casa condivisa, appartamento condiviso",
           "level": "A2",
           "gender": "feminine",
           "plural": "Wohngemeinschaften",
@@ -1640,7 +1743,7 @@
             "Wir spielen mit den Kinder.",
             "Wir spielen mit den Kindern.",
             "Wir spielen mit die Kinder.",
-            "Wir spielen mit den Kinders."
+            "Wir spielen mit dem Kindern."
           ],
           "answer": 1,
           "id": "mit-den-nachbarn-c-kindern",
@@ -1656,7 +1759,7 @@
           "prompt": "Siamo andati con le auto.",
           "options": [
             "Wir sind mit den Autosn gefahren.",
-            "Wir sind mit den Autoen gefahren.",
+            "Wir sind mit die Autos gefahren.",
             "Wir sind mit den Autos gefahren.",
             "Wir sind mit den Auto gefahren."
           ],
@@ -1676,7 +1779,7 @@
           "options": [
             "Ich spreche mit den Bewohner.",
             "Ich spreche mit die Bewohnern.",
-            "Ich spreche mit den Bewohnerns.",
+            "Ich spreche mit dem Bewohnern.",
             "Ich spreche mit den Bewohnern."
           ],
           "answer": 3,
@@ -1748,7 +1851,7 @@
             "stoeren"
           ],
           "explanation": "«stören» vuole l'accusativo: «mich». «nicht» sta in fondo. «der Lärm» è maschile e non ha plurale.",
-          "prompt": "Il rumore non mi disturba.",
+          "prompt": "Il chiasso non mi disturba.",
           "answers": [
             "Der Lärm stört mich nicht."
           ],
@@ -1766,7 +1869,8 @@
           "prompt": "Salutiamo i vicini ogni giorno.",
           "answers": [
             "Wir grüßen die Nachbarn jeden Tag.",
-            "Wir grüßen jeden Tag die Nachbarn."
+            "Wir grüßen jeden Tag die Nachbarn.",
+            "Jeden Tag grüßen wir die Nachbarn."
           ],
           "full": "Wir grüßen die Nachbarn jeden Tag.",
           "id": "mit-den-nachbarn-t-gruessen",
@@ -1779,11 +1883,15 @@
             "teilen",
             "wohngemeinschaft"
           ],
-          "explanation": "«die Wohngemeinschaft» è femminile: «in der Wohngemeinschaft» (dativo, «wo?»). «teilen» vuole l'accusativo: «die Küche».",
+          "explanation": "«die Wohngemeinschaft» è femminile: «in der Wohngemeinschaft» (dativo, «wo?»). «teilen» vuole l'accusativo: «die Küche»; si dice spesso «wir teilen uns die Küche». Nel parlato la casa condivisa è «die WG».",
           "prompt": "Nella casa condivisa dividiamo la cucina.",
           "answers": [
             "In der Wohngemeinschaft teilen wir die Küche.",
-            "Wir teilen die Küche in der Wohngemeinschaft."
+            "Wir teilen die Küche in der Wohngemeinschaft.",
+            "In der Wohngemeinschaft teilen wir uns die Küche.",
+            "Wir teilen uns die Küche in der Wohngemeinschaft.",
+            "In der WG teilen wir die Küche.",
+            "In der WG teilen wir uns die Küche."
           ],
           "full": "In der Wohngemeinschaft teilen wir die Küche.",
           "id": "mit-den-nachbarn-t-teilen",
@@ -1793,27 +1901,66 @@
         {
           "type": "reorder",
           "items": [
-            "hochhaus"
+            "hochhaus",
+            "kind"
           ],
-          "explanation": "«in einem Hochhaus»: dove si abita è il dativo. «das Hochhaus» è neutro: «einem».",
-          "prompt": "Abitiamo in un palazzo alto.",
+          "explanation": "«mit den Kindern»: dativo plurale, con «den» e la «-n» sul nome. «in einem Hochhaus»: dove si abita è al dativo; «das Hochhaus» è neutro.",
+          "prompt": "Abitiamo con i bambini in un palazzo alto.",
           "words": [
             "einem",
+            "Kindern",
             "wohnen",
+            "den",
             "Wir",
             "Hochhaus",
+            "mit",
             "in"
           ],
           "answer": [
             "Wir",
             "wohnen",
+            "mit",
+            "den",
+            "Kindern",
             "in",
             "einem",
             "Hochhaus"
           ],
           "id": "mit-den-nachbarn-r-hochhaus",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Wir",
+              "wohnen",
+              "in",
+              "einem",
+              "Hochhaus",
+              "mit",
+              "den",
+              "Kindern"
+            ],
+            [
+              "Mit",
+              "den",
+              "Kindern",
+              "wohnen",
+              "wir",
+              "in",
+              "einem",
+              "Hochhaus"
+            ],
+            [
+              "In",
+              "einem",
+              "Hochhaus",
+              "wohnen",
+              "wir",
+              "mit",
+              "den",
+              "Kindern"
+            ]
+          ]
         },
         {
           "type": "listening",
@@ -1855,7 +2002,7 @@
       "title": "Come si fa?",
       "canDo": "So spiegare come si fa un lavoro di casa e chi lo fa.",
       "topic": "personal",
-      "grammar": "«man» corrisponde al «si» impersonale italiano: «Man trennt den Müll» = si separa la spazzatura. Vuole il verbo alla terza persona singolare, come «er»: «man putzt», «man muss», «man kann». Non confonderlo con «der Mann» (l'uomo): «man» ha una sola «n» e non ha né articolo né plurale. Si usa per regole e abitudini generali: «Hier wischt man den Boden nicht nass.»",
+      "grammar": "«man» corrisponde al «si» impersonale italiano: «Man trennt den Müll» = si separa la spazzatura. Vuole il verbo alla terza persona singolare, come «er»: «man putzt», «man muss», «man kann». Non confonderlo con «der Mann» (l'uomo): «man» ha una sola «n» e non ha né articolo né plurale. Si usa per regole e abitudini generali: «Am Samstag wischt man den Boden». Se il soggetto si ripete, si ripete «man», mai «er»: «Wenn man müde ist, schläft man».",
       "grammarTag": "pronoun-man",
       "intro": {
         "text": "«man» = si impersonale, con il verbo alla terza persona singolare: «Man trennt den Müll».",
@@ -1926,7 +2073,7 @@
           "examples": [
             {
               "text": "Ich wische den Boden am Samstag.",
-              "translation": "Lavo il pavimento il sabato."
+              "translation": "Sabato lavo il pavimento."
             }
           ]
         },
@@ -1963,7 +2110,9 @@
               "text": "Die Küche ist sauber.",
               "translation": "La cucina è pulita."
             }
-          ]
+          ],
+          "comparative": "sauberer",
+          "superlative": "am saubersten"
         },
         {
           "kind": "word",
@@ -1977,7 +2126,9 @@
               "text": "Das Geschirr ist schmutzig.",
               "translation": "I piatti sono sporchi."
             }
-          ]
+          ],
+          "comparative": "schmutziger",
+          "superlative": "am schmutzigsten"
         },
         {
           "kind": "word",
@@ -2110,15 +2261,16 @@
         {
           "type": "choice",
           "items": [
-            "staubsauger"
+            "staubsauger",
+            "sauber"
           ],
-          "explanation": "«der Staubsauger» è maschile: dopo «mit» il dativo è «dem». «putzen» vuole l'accusativo: «den Boden».",
+          "explanation": "«der Staubsauger» è maschile: dopo «mit» il dativo è «dem». «sauber machen» = pulire, con l'accusativo: «den Boden».",
           "prompt": "Con l'aspirapolvere si pulisce il pavimento.",
           "options": [
-            "Mit den Staubsauger putzt man den Boden.",
-            "Mit dem Staubsauger putzt man den Boden.",
-            "Mit dem Staubsauger putzt man dem Boden.",
-            "Mit der Staubsauger putzt man den Boden."
+            "Mit den Staubsauger macht man den Boden sauber.",
+            "Mit dem Staubsauger macht man den Boden sauber.",
+            "Mit dem Staubsauger macht man dem Boden sauber.",
+            "Mit der Staubsauger macht man den Boden sauber."
           ],
           "answer": 1,
           "id": "wie-macht-man-das-c-staubsauger",
@@ -2165,7 +2317,7 @@
             "man"
           ],
           "explanation": "«man» = si impersonale. Il verbo «trennt» è alla terza persona singolare.",
-          "prompt": "In Deutschland trennt ___ den Müll. (si)",
+          "prompt": "In Deutschland trennt ___ den Müll. (si, impersonale)",
           "answers": [
             "man"
           ],
@@ -2179,11 +2331,10 @@
           "items": [
             "giessen"
           ],
-          "explanation": "Dopo «wer» il verbo va alla terza persona singolare: «gießt». «gießen» ha la «ß»: va bene anche «giesst».",
+          "explanation": "Dopo «wer» il verbo va alla terza persona singolare: «gießt». Si scrive con la «ß»; se non hai la «ß» sulla tastiera, scrivi «ss».",
           "prompt": "Wer ___ die Pflanzen im Wohnzimmer? (gießen)",
           "answers": [
-            "gießt",
-            "giesst"
+            "gießt"
           ],
           "full": "Wer gießt die Pflanzen im Wohnzimmer?",
           "id": "wie-macht-man-das-f-giessen",
@@ -2201,7 +2352,9 @@
             "Ich bügle das Hemd jeden Sonntag.",
             "Jeden Sonntag bügle ich das Hemd.",
             "Ich bügele das Hemd jeden Sonntag.",
-            "Jeden Sonntag bügele ich das Hemd."
+            "Jeden Sonntag bügele ich das Hemd.",
+            "Ich bügle jeden Sonntag das Hemd.",
+            "Ich bügele jeden Sonntag das Hemd."
           ],
           "full": "Ich bügle das Hemd jeden Sonntag.",
           "id": "wie-macht-man-das-t-buegeln",
@@ -2214,12 +2367,15 @@
             "waschmittel",
             "man"
           ],
-          "explanation": "«man» = si impersonale: «kauft» è alla terza persona. «das Waschmittel» è neutro e il plurale è uguale al singolare.",
+          "explanation": "«man» = si impersonale: «kauft» è alla terza persona. Se parli del detersivo in generale, in tedesco l'articolo non serve: «Waschmittel».",
           "prompt": "Dove si compra il detersivo?",
           "answers": [
-            "Wo kauft man das Waschmittel?"
+            "Wo kauft man Waschmittel?",
+            "Wo kauft man das Waschmittel?",
+            "Wo kann man Waschmittel kaufen?",
+            "Wo kann man das Waschmittel kaufen?"
           ],
-          "full": "Wo kauft man das Waschmittel?",
+          "full": "Wo kauft man Waschmittel?",
           "id": "wie-macht-man-das-t-waschmittel",
           "skill": "writing",
           "activity": "writing"
@@ -2300,7 +2456,7 @@
             "trennen",
             "muell"
           ],
-          "explanation": "«Müll» ha la «ü» lunga e la «ll» finale come una «l» sola. «trennt» ha il suono «tr» come in italiano.",
+          "explanation": "«Müll» ha la «ü» breve: labbra come per la «u», lingua come per la «i». La «ll» si legge come una «l» sola. In «trennt» la «r» si pronuncia in gola, non con la punta della lingua.",
           "phrase": "Man trennt den Müll.",
           "meaning": "Si separa la spazzatura.",
           "id": "wie-macht-man-das-p-muell",
@@ -2319,8 +2475,8 @@
             "sauber",
             "haushalt"
           ],
-          "explanation": "Leggi con calma. Le regole della casa sono tutte con «man»: si pulisce, si separa, si lavano i piatti.",
-          "passage": "Wir sind vier Leute in einer Wohngemeinschaft. Bei uns gibt es Regeln. Man putzt die Küche jeden Tag. Am Samstag macht man den Haushalt zusammen: Einer nimmt den Staubsauger, ein anderer wischt den Boden. Man trennt den Müll und bringt ihn in den Hof. Das Geschirr spült man sofort. Das Waschmittel teilen wir. Am Abend kocht man oft zusammen. Wenn man etwas nicht weiß, fragt man einfach. So bleibt die Wohnung sauber.",
+          "explanation": "Leggi con calma. Quasi tutte le regole sono con «man»: si pulisce, si separa, si lavano i piatti. «in den Hof» e «in den Schrank» dicono dove va una cosa, «im Bad» dove sta.",
+          "passage": "Wir sind vier Leute in einer Wohngemeinschaft. Für die Wohnung gibt es Regeln. Man putzt die Küche jeden Tag. Am Samstag macht man den Haushalt zusammen. Lena nimmt den Staubsauger und Max wischt den Boden. Man trennt den Müll und bringt ihn in den Hof. Nach dem Essen spült man das Geschirr und stellt es in den Schrank. Das Waschmittel steht im Bad und ist für alle. Am Abend kocht man oft zusammen. Die Wohnung ist immer sauber.",
           "questions": [
             {
               "prompt": "Quante persone vivono nella casa condivisa?",
@@ -2341,7 +2497,7 @@
               "answer": 1
             },
             {
-              "prompt": "Che cosa si fa subito dopo mangiato?",
+              "prompt": "Che cosa si fa dopo mangiato?",
               "options": [
                 "Si lavano i piatti",
                 "Si butta il detersivo",
