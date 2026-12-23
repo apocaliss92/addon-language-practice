@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Pressable, Text, View } from 'react-native'
-import { useKitTheme } from '@dominevo/viewer-kit'
+import { Icon, useKitTheme } from '@dominevo/viewer-kit'
 
 export type OptionState = 'idle' | 'selected' | 'right' | 'wrong'
 
@@ -56,6 +56,51 @@ export function WordChip({ label, onPress, ghost = false, disabled = false }: Wo
       }}
     >
       <Text style={{ color: ghost ? colors.foregroundDisabled : colors.foreground, fontSize: typography.size.lg }}>{label}</Text>
+    </Pressable>
+  )
+}
+
+/** The smallest side a finger can hit. */
+export const TOUCH_TARGET = 44
+
+export interface LetterTileProps {
+  /** What the tile shows. */
+  readonly glyph: string
+  /** What a screen reader says. */
+  readonly label: string
+  readonly onPress: () => void
+  /** Already in the answer: dimmed, and not pressable. */
+  readonly used?: boolean
+  readonly disabled?: boolean
+  /** A key drawn as an icon (the space), wider than a letter; `glyph` is then not shown. */
+  readonly icon?: string
+  readonly testID?: string
+}
+
+/** One letter of a typed answer: a square key under the field. */
+export function LetterTile({ glyph, label, onPress, used = false, disabled = false, icon, testID }: LetterTileProps): React.JSX.Element {
+  const { colors, radius, spacing, typography } = useKitTheme()
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: disabled || used }}
+      disabled={disabled || used}
+      onPress={onPress}
+      {...(testID === undefined ? {} : { testID })}
+      style={{
+        width: icon === undefined ? TOUCH_TARGET : TOUCH_TARGET + spacing.xl,
+        height: TOUCH_TARGET + spacing.sm,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: radius.lg,
+        borderWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: colors.surfaceHover,
+        opacity: used ? 0.3 : 1,
+      }}
+    >
+      {icon === undefined ? <Text style={{ color: colors.foreground, fontSize: typography.size.xl, fontWeight: typography.weight.medium }}>{glyph}</Text> : <Icon name={icon} size={typography.size.xl} color={colors.foreground} />}
     </Pressable>
   )
 }

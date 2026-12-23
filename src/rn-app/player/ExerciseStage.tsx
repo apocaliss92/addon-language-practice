@@ -3,6 +3,7 @@ import { Text, View } from 'react-native'
 import { KitScreenScroll } from '@dominevo/viewer-kit'
 import { Button } from '../kit.js'
 import type { Exercise, Language } from '../../shared/content-schema.js'
+import { letterTilesOf } from '../model/answer-letters.js'
 import { checkStep } from '../model/check-answer.js'
 import { choiceOrder, shuffledOrder } from '../model/choice-order.js'
 import { answerOf, emptyDraft, type Draft } from '../model/draft.js'
@@ -64,6 +65,8 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
   const locked = checked !== null
   const options = optionsOf(exercise)
   const order = useMemo(() => choiceOrder(exercise, seed), [exercise, seed])
+  // The letters under a typed answer: mixed once for this showing, never again while the learner types.
+  const letters = useMemo(() => letterTilesOf(exercise, language, seed), [exercise, language, seed])
   const rightOrder = useMemo(() => (exercise.type === 'match' ? shuffledOrder(exercise.pairs.length, `${exercise.id}:${seed}`) : []), [exercise, seed])
   const group = groupOf(exercise)
   const spoken = speechTextOf(exercise)
@@ -116,7 +119,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
           <GenderBody language={language} picked={draft.gender} right={checked === null ? null : [exercise.answer, ...(exercise.alsoAnswer === undefined ? [] : [exercise.alsoAnswer])]} onPick={(gender) => setDraft({ ...draft, gender })} />
         ) : null}
         {exercise.type === 'fill' || exercise.type === 'translate' || exercise.type === 'dictation' || exercise.type === 'idiom-complete' ? (
-          <TextBody value={draft.text} locked={locked} tall={exercise.type === 'translate'} onChange={(text) => setDraft({ ...draft, text })} onSubmit={check} />
+          <TextBody value={draft.text} locked={locked} tall={exercise.type === 'translate'} letters={letters} onChange={(text) => setDraft({ ...draft, text })} onSubmit={check} />
         ) : null}
         {exercise.type === 'reorder' ? <ReorderBody words={exercise.words} built={draft.built} locked={locked} onChange={(built) => setDraft({ ...draft, built })} /> : null}
         {exercise.type === 'match' ? <MatchBody pairs={exercise.pairs} state={draft.match} rightOrder={rightOrder} checked={locked} onChange={(match) => setDraft({ ...draft, match })} /> : null}

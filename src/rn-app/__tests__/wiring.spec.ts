@@ -68,3 +68,24 @@ describe('the voice screen says "no speech" once', () => {
     expect(source('../voice/VoiceScreen.tsx')).not.toContain('voice.body.no-speech')
   })
 })
+
+describe('the letters under a typed answer', () => {
+  const stage = source('../player/ExerciseStage.tsx')
+  const body = source('../player/TextBody.tsx')
+  it('are mixed once per showing, from the exercise and the seed, and handed to the field', () => {
+    expect(stage).toContain('useMemo(() => letterTilesOf(exercise, language, seed), [exercise, language, seed])')
+    expect(stage).toMatch(/<TextBody [^>]*letters=\{letters\}/)
+  })
+  it('are dimmed from the text itself, with no state of their own', () => {
+    expect(body).toContain('usedTiles(value, letters.tiles)')
+    expect(body).not.toContain('useState')
+  })
+  it('are locked with the field after the check, and the delete button goes', () => {
+    expect(body).toContain('editable={!locked}')
+    expect(body).toContain('disabled={locked}')
+    expect(body).toContain("exact && !locked && value !== ''")
+  })
+  it('keep the Check button above the keyboard in the review too', () => {
+    expect(source('../today/ExerciseStep.tsx')).toMatch(/<KeyboardAvoidingView[^>]*>\s+<ExerciseStage/)
+  })
+})
