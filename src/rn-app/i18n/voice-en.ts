@@ -90,6 +90,7 @@ export const VOICE_EN: Readonly<Record<string, string>> = {
   'voice.list.automatic': 'Automatic',
   'voice.list.automaticNow': 'Now it is {{name}}: {{detail}}',
   'voice.list.synthetic': 'Synthetic voices',
+  'voice.list.sampleFailed': 'The phone could not play this voice. Try again.',
   'voice.list.gone': 'The voice you chose is no longer on this phone. Using the automatic one.',
   'voice.list.better': "Siri voices cannot be used by other apps. Better voices are downloaded from the phone's settings, under spoken content.",
   'voice.kind.premium': 'Premium',

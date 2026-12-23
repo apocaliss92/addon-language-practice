@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createPlayback } from '../playback.js'
+import { createPlayback, stopIfCurrent } from '../playback.js'
 
 describe('what is playing', () => {
   it('is one thing at a time: a second start replaces the first', () => {
@@ -44,5 +44,18 @@ describe('what is playing', () => {
     leave()
     playback.start('b')
     expect(calls).toBe(2)
+  })
+})
+
+describe('a button leaving the screen', () => {
+  it('stops what it was reading, and leaves alone what another button reads or nothing at all', () => {
+    const playback = createPlayback()
+    const stops: string[] = []
+    stopIfCurrent(playback, 'a', () => stops.push('idle'))
+    playback.start('b')
+    stopIfCurrent(playback, 'a', () => stops.push('other'))
+    playback.start('a')
+    stopIfCurrent(playback, 'a', () => stops.push('own'))
+    expect(stops).toEqual(['own'])
   })
 })

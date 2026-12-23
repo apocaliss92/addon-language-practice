@@ -254,6 +254,16 @@ describe('a play', () => {
     ])
   })
 
+  it('a sample the phone refuses fails and is logged, and is never read by another voice', async () => {
+    const { said, logs, engine } = rig(async (input) => (input.voiceId === undefined ? 'done' : 'error'))
+    expect(await engine.speak('Hallo', { place: 'settings.sample', voiceId: 'sample-voice' })).toBe('error')
+    expect(said.map((input) => input.voiceId)).toEqual(['sample-voice'])
+    expect(logs).toEqual([
+      { kind: 'sample-failed', place: 'settings.sample', voiceId: 'sample-voice', status: 'error' },
+      { kind: 'play', place: 'settings.sample', voiceId: 'sample-voice', status: 'error', length: 5, slow: false },
+    ])
+  })
+
   it('shows its button as playing until it ends, and a second play takes its place', async () => {
     const first = deferred<SpeakStatus>()
     const second = deferred<SpeakStatus>()

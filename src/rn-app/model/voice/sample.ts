@@ -1,3 +1,4 @@
+import type { SpeakStatus } from '@dominevo/viewer-kit'
 import type { Language } from '../../../shared/content-schema.js'
 
 /** The short sentence every voice reads in the settings, in the language it speaks: the same for all, so the voices compare. */
@@ -15,3 +16,12 @@ export const NAMED_REGIONS: readonly string[] = ['NL', 'BE', 'DE', 'AT', 'CH', '
 
 /** The translation key of a region's name, or null when the app has none and the code itself is shown. */
 export const regionKeyOf = (region: string | null): string | null => (region !== null && NAMED_REGIONS.includes(region) ? `voice.region.${region}` : null)
+
+/**
+ * The rows of the voice page whose sample failed, after one more play: a play the phone could not make (an error, the
+ * sound taken by something else) marks its row; one that was heard, or stopped by the listener, clears it.
+ */
+export function sampleFailuresAfter(failed: readonly string[], row: string, status: SpeakStatus): readonly string[] {
+  const others = failed.filter((id) => id !== row)
+  return status === 'error' || status === 'busy' ? [...others, row] : others
+}

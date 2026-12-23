@@ -2,7 +2,7 @@ import type { Exercise } from '../../shared/content-schema.js'
 import type { Mistakes } from '../../shared/mistakes.js'
 import { reviewLine } from './review-line.js'
 import type { GenderLabel } from './grade.js'
-import { choiceSpeechOf, type ItemLookup } from './voice/listen-text.js'
+import { choiceSpeechOf, genderSpeechOf, type ItemLookup } from './voice/listen-text.js'
 import { speechTextOf } from './voice/speech-text.js'
 import type { Language } from '../../shared/content-schema.js'
 
@@ -33,7 +33,7 @@ export function spokenFormOf(exercise: Exercise, learned: Learned): string | nul
     case 'choice':
       return learned.language === null ? null : choiceSpeechOf(exercise, learned.language, learned.itemOf)
     case 'gender':
-      return exercise.noun
+      return learned.language === null ? exercise.noun : genderSpeechOf(exercise, learned.language)
     case 'idiom-meaning':
       return exercise.idiom
     case 'fill':

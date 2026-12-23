@@ -49,3 +49,8 @@ export function createPlayback(): Playback {
     },
   }
 }
+
+/** A button leaving the screen ends what IT was reading, and leaves alone what another button reads. */
+export function stopIfCurrent(playback: Playback, key: string, stop: () => void): void {
+  if (playback.current() === key) stop()
+}

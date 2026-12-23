@@ -68,7 +68,10 @@ export interface SpeakRequest {
   readonly slow?: boolean
   /** The button that shows this play as running; a play without one still ends the play before it. */
   readonly key?: string
-  /** A voice for this play only (a sample in the settings); without it the app's voice is used. */
+  /**
+   * A voice for this play only (a sample in the settings); without it the app's voice is used. A sample is never read by
+   * another voice: when the phone refuses this one the play fails, so the listener is not told a voice it did not hear.
+   */
   readonly voiceId?: string
 }
 
@@ -76,6 +79,7 @@ export interface SpeakRequest {
 export type VoiceLog =
   | { readonly kind: 'play'; readonly place: string; readonly voiceId: string | null; readonly status: SpeakStatus; readonly length: number; readonly slow: boolean }
   | { readonly kind: 'fallback'; readonly place: string; readonly reason: 'voice-failed'; readonly voiceId: string }
+  | { readonly kind: 'sample-failed'; readonly place: string; readonly voiceId: string; readonly status: SpeakStatus }
 
 export interface VoiceEngine {
   readonly speak: (text: string, request: SpeakRequest) => Promise<SpeakStatus>
@@ -121,13 +125,15 @@ export function createVoiceEngine({ host, tag, onRecheck, voiceId, playback, log
       const wanted = sample ?? voiceId()
       let used = wanted
       let status = await say(text, language, slow, wanted)
-      // A voice the phone refuses (it was removed since it was listed) is not a reason to stay silent: the phone's own choice reads it.
-      if (status === 'error' && wanted !== null && alive && playback.holds(ticket)) {
+      // A voice the phone refuses (it was removed since it was listed) is not a reason to stay silent: the phone's own choice
+      // reads it. Not for a sample: it exists to say which voice is heard, so another voice in its place would lie.
+      if (status === 'error' && sample === undefined && wanted !== null && alive && playback.holds(ticket)) {
         log({ kind: 'fallback', place, reason: 'voice-failed', voiceId: wanted })
         used = null
         status = await say(text, language, slow, null)
       }
       playback.end(ticket)
+      if (sample !== undefined && (status === 'error' || status === 'busy')) log({ kind: 'sample-failed', place, voiceId: sample, status })
       log({ kind: 'play', place, voiceId: used, status, length: text.length, slow })
       return status
     },

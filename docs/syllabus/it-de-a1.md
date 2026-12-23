@@ -8,7 +8,7 @@ Design only: no lesson is written here and no repository was changed. German ter
 
 Why this size:
 - One grammar point a lesson. A1 needs 59 points; four lessons (`was-traegst-du`, `welche-farbe`, `mein-kopf-tut-weh`, `einen-termin-machen`) return to an earlier point with a new field of words. That gives 63 lessons.
-- 5 or 6 lessons a unit. The pilot is 38.7 KB as built for 5 lessons of 8 items on average. With 12 items a lesson is about 8.5 KB, so 6 lessons are about 51 KB and 7 would touch the 60 KB limit: 6 is the maximum.
+- 5 or 6 lessons a unit. The pilot is 38.7 KB as built for 5 lessons of 8 items on average. With 12 items a lesson is about 8.5 KB, so 6 lessons are about 51 KB and 7 would be about 60 KB, too close to the 64 kB limit: 6 is the maximum.
 - 11.7 new items a lesson on average, 12 at most. This is denser than the pilot (8) and close to the ceiling, because of the 5,000-word goal: with 12 to 14 exercises, several exercises must practise two or three items. If batch 1 feels heavy, cut words from the word-field lessons (animals, colours, clothes, compounds) first; no grammar point depends on them.
 
 Proposed split of the 350 lessons (only A1 is designed here):

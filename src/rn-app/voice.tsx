@@ -54,6 +54,7 @@ const useInput: () => KitSpeechInput = hookOrStandIn(useSpeechInput, useNoInput)
 /** A play and a fallback in the log: the place, the voice, the status and the length of the text. The text is never logged. */
 function logVoice(event: VoiceLog): void {
   if (event.kind === 'fallback') logger.warn(NAMESPACE, 'voice fallback', { place: event.place, reason: event.reason, voiceId: event.voiceId })
+  else if (event.kind === 'sample-failed') logger.warn(NAMESPACE, 'voice sample failed', { place: event.place, voiceId: event.voiceId, status: event.status })
   else logger.info(NAMESPACE, 'play', { place: event.place, voiceId: event.voiceId, status: event.status, length: event.length, slow: event.slow })
 }
 

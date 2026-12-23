@@ -90,6 +90,7 @@ export const VOICE_IT: Readonly<Record<string, string>> = {
   'voice.list.automatic': 'Automatica',
   'voice.list.automaticNow': 'Ora è {{name}}: {{detail}}',
   'voice.list.synthetic': 'Voci sintetiche',
+  'voice.list.sampleFailed': 'Il telefono non è riuscito a far sentire questa voce. Riprova.',
   'voice.list.gone': 'La voce che avevi scelto non è più su questo telefono. Uso quella automatica.',
   'voice.list.better': 'Le voci di Siri non possono essere usate dalle altre app. Voci migliori si scaricano dalle impostazioni del telefono, nella lettura ad alta voce.',
   'voice.kind.premium': 'Premium',

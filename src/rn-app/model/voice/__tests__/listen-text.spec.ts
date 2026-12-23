@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Item } from '../../../../shared/content-schema.js'
 import * as make from '../../__tests__/make.js'
-import { answerSpeechOf, choiceSpeechOf, itemSpeechOf, promptSpeechOf, type ItemLookup } from '../listen-text.js'
+import { answerSpeechOf, itemSpeechOf, promptSpeechOf, type ItemLookup } from '../listen-text.js'
 
 const noun: Item = { id: 'haus', kind: 'word', pos: 'noun', term: 'Haus', meaning: 'casa', level: 'A1', gender: 'neuter', plural: 'Häuser', examples: [{ text: 'Das Haus ist alt.', translation: 'La casa è vecchia.' }] }
 
@@ -65,9 +65,9 @@ describe('what an exercise lets the learner hear AFTER the answer', () => {
     expect(asks('neither')).toBeNull()
   })
 
-  it('is the sentence when the right option of a choice fills its blank', () => {
-    const exercise = make.choice('c', 'Ich fahre mit ___ Zug.', ['das', 'dem'], 1)
-    expect(exercise.type === 'choice' ? choiceSpeechOf(exercise, 'de', none) : null).toBe('Ich fahre mit dem Zug.')
+  it('never reads the prompt of a choice written before the field, blank or not: it may carry the known language', () => {
+    expect(answerSpeechOf(make.choice('c', 'Ich trage ___ Mantel. Quale forma?', ['ein', 'einen'], 1), 'de', none)).toBeNull()
+    expect(answerSpeechOf(make.choice('c', 'Ich fahre mit ___ Zug.', ['das', 'dem'], 1), 'de', none)).toBeNull()
   })
   it('is nothing for pairs (each word has its own button) and for what is already playable', () => {
     expect(answerSpeechOf(make.match('m', [['rot', 'rosso'], ['gelb', 'giallo'], ['grau', 'grigio']]), 'de', none)).toBeNull()

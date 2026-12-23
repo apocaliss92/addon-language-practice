@@ -96,7 +96,7 @@ describe('B7 the first lock', () => {
 })
 
 describe('B8 sizes', () => {
-  it('refuses a unit over 60 KB and a catalog over 100 KB', () => {
+  it('refuses a unit over 64 kB and a catalog over 100 KB', () => {
     const huge = withExercise(0, (e) => ({ ...e, explanation: 'x'.repeat(UNIT_MAX_BYTES) }))
     expect(codes(build({ unit: huge }).findings)).toContain('unit-size')
     const catalog = build().catalog

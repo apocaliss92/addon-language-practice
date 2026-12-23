@@ -1,4 +1,3 @@
-import { BLANK } from '../../../shared/content/exercise.js'
 import type { Exercise, Item, Language } from '../../../shared/content-schema.js'
 import { profileOf, shownTerm, withArticle } from '../../../shared/languages/index.js'
 
@@ -34,15 +33,14 @@ function learnedForms(item: Item, language: Language): readonly string[] {
 /**
  * The right option of a choice, when the DATA says it is a text of the learned language. The exercise says which
  * language its options are in: learned, and the option is read exactly as written, also when it names no item; known
- * or neither, and there is nothing to read. An exercise written before that field falls back on what else the data
- * holds: the sentence, when the option fills a blank of it; else the option when it is a form of an item it tests.
- * The language of an option is never guessed from its letters.
+ * or neither, and there is nothing to read. An exercise written before that field (a unit kept on the phone) is read
+ * only when its right option is a form of an item it tests. Its prompt is never read, blank or not: a prompt may carry
+ * a question in the learner's language. The language of an option is never guessed from its letters.
  */
 export function choiceSpeechOf(exercise: Extract<Exercise, { readonly type: 'choice' }>, language: Language, itemOf: ItemLookup): string | null {
   const option = exercise.options[exercise.answer] ?? ''
   if (option === '') return null
   if (exercise.optionsIn !== undefined) return exercise.optionsIn === 'learned' ? option : null
-  if (exercise.prompt.includes(BLANK)) return exercise.prompt.replace(BLANK, option)
   const tested = exercise.items.flatMap((id) => itemOf(id) ?? [])
   return tested.some((item) => learnedForms(item, language).includes(option)) ? option : null
 }
@@ -62,13 +60,17 @@ export function answerSpeechOf(exercise: Exercise, language: Language, itemOf: I
       return exercise.full
     case 'reorder':
       return exercise.answer.join(' ')
-    case 'gender': {
-      const article = profileOf(language).articleFor(exercise.noun, exercise.answer)
-      return article === null ? exercise.noun : withArticle(article, exercise.noun)
-    }
+    case 'gender':
+      return genderSpeechOf(exercise, language)
     default:
       return null
   }
+}
+
+/** The noun of a gender exercise with the article that was asked, as the phone reads it; the noun alone in a language without articles. */
+export function genderSpeechOf(exercise: Extract<Exercise, { readonly type: 'gender' }>, language: Language): string {
+  const article = profileOf(language).articleFor(exercise.noun, exercise.answer)
+  return article === null ? exercise.noun : withArticle(article, exercise.noun)
 }
 
 /** What the phone reads for a word, a phrase or an idiom: the text written for the phone, else the word as a card writes it (a noun with its article). */

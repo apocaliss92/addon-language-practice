@@ -18,6 +18,15 @@ describe('the one play button', () => {
   it('draws nothing on a phone with no voice, never a dead button', () => {
     expect(button).toContain("if (!caps.speak || text.trim() === '') return null")
   })
+  it('ends its own play when it leaves the screen: the cleanup of an effect, nothing on mount', () => {
+    expect(button).toContain('useEffect(() => () => stopIfCurrent(playback, key, stopSpeaking), [playback, key, stopSpeaking])')
+  })
+  it('a sample that fails says so on its own row, and every sample reports how it ended', () => {
+    const list = source('../voice/VoiceList.tsx')
+    expect(list.match(/onStatus=\{heard\(/g)).toHaveLength(2)
+    expect(list).toContain("failed.includes(row) ? t('voice.list.sampleFailed') : text")
+    expect(button).toContain('.then((status) => onStatus?.(status))')
+  })
   it('plays through the shared playback, so starting one ends the other', () => {
     expect(button).toContain('playback.current() === key')
     expect(button).toContain('void speak(text, { place, key')
