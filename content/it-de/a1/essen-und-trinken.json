@@ -1,0 +1,2429 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A1",
+  "id": "essen-und-trinken",
+  "title": "Mangiare e bere",
+  "lessons": [
+    {
+      "id": "ich-trinke-einen-tee",
+      "title": "Bevo un tè",
+      "canDo": "So dire che cosa bevo, compro e mi serve.",
+      "topic": "personal",
+      "grammar": "il maschile come oggetto: den, einen, keinen, meinen",
+      "grammarTag": "accusative-masculine",
+      "intro": {
+        "text": "Il nome che si beve, si compra o serve è l'oggetto del verbo. Se è maschile, l'articolo cambia: der → den, ein → einen, kein → keinen, mein → meinen. Ich trinke einen Tee; ich kaufe den Käse. Il femminile, il neutro e il plurale non cambiano: eine Milch, ein Brot, keine Äpfel. Il soggetto resta uguale: «Der Kaffee ist gut». Le sostanze come «Wasser» e «Milch» si dicono spesso senza articolo: «Ich trinke Wasser». Il suono «pf» di «Apfel» si pronuncia in un colpo solo.",
+        "examples": [
+          {
+            "text": "Ich trinke einen Tee.",
+            "translation": "Bevo un tè."
+          },
+          {
+            "text": "Ich kaufe einen Apfel und ein Brot.",
+            "translation": "Compro una mela e un pane."
+          },
+          {
+            "text": "Ich brauche keinen Saft.",
+            "translation": "Non ho bisogno di succo."
+          },
+          {
+            "text": "Ich trinke Wasser.",
+            "translation": "Bevo acqua."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "trinken",
+          "term": "trinken",
+          "meaning": "bere",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "getrunken",
+          "preterite": "trank",
+          "examples": [
+            {
+              "text": "Ich trinke einen Tee.",
+              "translation": "Bevo un tè."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "kaufen",
+          "term": "kaufen",
+          "meaning": "comprare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gekauft",
+          "preterite": "kaufte",
+          "examples": [
+            {
+              "text": "Ich kaufe einen Apfel.",
+              "translation": "Compro una mela."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "brauchen",
+          "term": "brauchen",
+          "meaning": "avere bisogno di",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gebraucht",
+          "preterite": "brauchte",
+          "examples": [
+            {
+              "text": "Ich brauche keinen Kaffee.",
+              "translation": "Non ho bisogno di caffè."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kaffee",
+          "term": "Kaffee",
+          "meaning": "caffè",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Kaffees",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Kaffee ist gut.",
+              "translation": "Il caffè è buono."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tee",
+          "term": "Tee",
+          "meaning": "tè",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Tees",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich trinke einen Tee.",
+              "translation": "Bevo un tè."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "saft",
+          "term": "Saft",
+          "meaning": "succo",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Säfte",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Saft ist süß.",
+              "translation": "Il succo è dolce."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "apfel",
+          "term": "Apfel",
+          "meaning": "mela",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Äpfel",
+          "illustrable": true,
+          "contrast": [
+            "pf"
+          ],
+          "examples": [
+            {
+              "text": "Der Apfel ist klein.",
+              "translation": "La mela è piccola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kaese",
+          "term": "Käse",
+          "meaning": "formaggio",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Käse",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich kaufe den Käse.",
+              "translation": "Compro il formaggio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "brot",
+          "term": "Brot",
+          "meaning": "pane",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Brote",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Brot ist gut.",
+              "translation": "Il pane è buono."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ei",
+          "term": "Ei",
+          "meaning": "uovo",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Eier",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich brauche ein Ei.",
+              "translation": "Ho bisogno di un uovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wasser",
+          "term": "Wasser",
+          "meaning": "acqua",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": null,
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich trinke Wasser.",
+              "translation": "Bevo acqua."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "milch",
+          "term": "Milch",
+          "meaning": "latte",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": null,
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Milch ist hier.",
+              "translation": "Il latte è qui."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ich-trinke-einen-tee-einen-kaffee",
+          "items": [
+            "trinken",
+            "kaffee"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Kaffee» è maschile e qui è l'oggetto di «trinke»: «ein» diventa «einen». Si dice «Ich trinke einen Kaffee».",
+          "type": "choice",
+          "prompt": "Ich trinke ___ Kaffee. Quale parola va bene per «un»?",
+          "options": [
+            "ein",
+            "einen",
+            "eine"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-trinke-einen-tee-den-kaese",
+          "items": [
+            "kaufen",
+            "kaese"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Käse» è maschile e qui è l'oggetto di «kaufe»: «der» diventa «den». Il soggetto resterebbe «der Käse».",
+          "type": "choice",
+          "prompt": "Ich kaufe ___ Käse. Quale parola va bene per «il»?",
+          "options": [
+            "der",
+            "den",
+            "die"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-trinke-einen-tee-einen-tee",
+          "items": [
+            "trinken",
+            "tee"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Tee» è maschile e qui è l'oggetto del verbo, quindi «einen».",
+          "type": "fill",
+          "prompt": "Ich trinke ___ Tee. (un)",
+          "answers": [
+            "einen"
+          ],
+          "full": "Ich trinke einen Tee.",
+          "others": [
+            "ein",
+            "eine"
+          ]
+        },
+        {
+          "id": "ich-trinke-einen-tee-eine-milch",
+          "items": [
+            "brauchen",
+            "milch"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Milch» è femminile e qui «eine» non cambia. Solo il maschile prende la «-n».",
+          "type": "fill",
+          "prompt": "Ich brauche ___ Milch. (una)",
+          "answers": [
+            "eine"
+          ],
+          "full": "Ich brauche eine Milch.",
+          "others": [
+            "einen"
+          ]
+        },
+        {
+          "id": "ich-trinke-einen-tee-keinen-saft",
+          "items": [
+            "trinken",
+            "saft"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«kein» segue lo schema di «ein»: con il maschile come oggetto diventa «keinen».",
+          "type": "fill",
+          "prompt": "Ich trinke ___ Saft. (nessun)",
+          "answers": [
+            "keinen"
+          ],
+          "full": "Ich trinke keinen Saft.",
+          "others": [
+            "kein",
+            "keine"
+          ]
+        },
+        {
+          "id": "ich-trinke-einen-tee-einen-apfel",
+          "items": [
+            "kaufen",
+            "apfel"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Apfel» è maschile (in italiano «mela» è femminile), e qui è l'oggetto: «einen Apfel».",
+          "type": "translate",
+          "prompt": "Compro una mela.",
+          "answers": [
+            "Ich kaufe einen Apfel"
+          ],
+          "full": "Ich kaufe einen Apfel."
+        },
+        {
+          "id": "ich-trinke-einen-tee-ei-und-milch",
+          "items": [
+            "brauchen",
+            "ei",
+            "milch"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Ei» è neutro e qui non cambia: «ein Ei». «Milch» è una sostanza e si dice senza articolo.",
+          "type": "translate",
+          "prompt": "Ho bisogno di un uovo e di latte.",
+          "answers": [
+            "Ich brauche ein Ei und Milch"
+          ],
+          "full": "Ich brauche ein Ei und Milch."
+        },
+        {
+          "id": "ich-trinke-einen-tee-ich-trinke-kaffee",
+          "items": [
+            "trinken",
+            "kaffee"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il verbo è al secondo posto e «einen» sta davanti a «Kaffee».",
+          "type": "reorder",
+          "prompt": "Bevo un caffè.",
+          "words": [
+            "trinke",
+            "Ich",
+            "Kaffee",
+            "einen"
+          ],
+          "answer": [
+            "Ich",
+            "trinke",
+            "einen",
+            "Kaffee"
+          ]
+        },
+        {
+          "id": "ich-trinke-einen-tee-hear-apfel",
+          "items": [
+            "kaufen",
+            "apfel",
+            "ei"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Apfel» è la mela, «Ei» è l'uovo. Si dice «einen Apfel» (maschile) ma «ein Ei» (neutro).",
+          "type": "listening",
+          "spoken": "Ich kaufe einen Apfel und ein Ei.",
+          "options": [
+            "Compro un formaggio e un uovo.",
+            "Compro una mela e un uovo.",
+            "Compro una mela e del latte."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-trinke-einen-tee-hear-wasser",
+          "items": [
+            "brauchen",
+            "wasser"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Wasser» è l'acqua e si dice senza articolo. «brauchen» significa avere bisogno.",
+          "type": "listening",
+          "spoken": "Ich brauche Wasser.",
+          "options": [
+            "Ho bisogno di latte.",
+            "Ho bisogno di caffè.",
+            "Ho bisogno di acqua."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-trinke-einen-tee-gender-brot",
+          "items": [
+            "brot"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«das Brot» è neutro, anche se in italiano «il pane» è maschile: il genere si impara con il nome.",
+          "type": "gender",
+          "noun": "Brot",
+          "answer": "neuter"
+        },
+        {
+          "id": "ich-trinke-einen-tee-dict-kein-kaffee",
+          "items": [
+            "kaffee",
+            "mein",
+            "mutter"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«trinkt» è la forma di «sie» (lei). «Kaffee» è maschile e oggetto, quindi «keinen».",
+          "type": "dictation",
+          "spoken": "Meine Mutter trinkt keinen Kaffee.",
+          "answers": [
+            "Meine Mutter trinkt keinen Kaffee"
+          ]
+        },
+        {
+          "id": "ich-trinke-einen-tee-pron-apfel",
+          "items": [
+            "apfel"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "La «pf» si dice come una «p» e una «f» insieme, in un solo soffio, sia all'inizio (Pferd) sia dentro la parola (Apfel).",
+          "type": "pronunciation",
+          "phrase": "Ein Apfel und ein Pferd.",
+          "meaning": "Una mela e un cavallo."
+        }
+      ]
+    },
+    {
+      "id": "was-isst-du",
+      "title": "Che cosa mangi?",
+      "canDo": "So dire che cosa mangio, prendo, leggo e vedo.",
+      "topic": "personal",
+      "grammar": "verbi con «e» → «i» o «ie» con du e er",
+      "grammarTag": "stem-change-e-i",
+      "intro": {
+        "text": "Alcuni verbi cambiano la vocale con «du» e «er»: essen → du isst, er isst; nehmen → du nimmst, er nimmt; sprechen → du sprichst, er spricht; lesen → du liest, er liest; sehen → du siehst, er sieht. Con «ich», «wir» e «sie» (loro) la vocale resta: ich esse, wir essen. Non tutti i verbi lo fanno: «trinken» resta regolare, du trinkst. Si impara il verbo con le sue forme. Ricorda che il maschile oggetto prende «den» o «einen». Attenzione alla vocale: in «liest» è lunga, in «isst» è breve.",
+        "examples": [
+          {
+            "text": "Du isst Obst.",
+            "translation": "Mangi frutta."
+          },
+          {
+            "text": "Er nimmt einen Salat.",
+            "translation": "Lui prende un'insalata."
+          },
+          {
+            "text": "Sprichst du Deutsch?",
+            "translation": "Parli tedesco?"
+          },
+          {
+            "text": "Ich esse kein Fleisch.",
+            "translation": "Non mangio carne."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "essen",
+          "term": "essen",
+          "meaning": "mangiare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gegessen",
+          "preterite": "aß",
+          "present": {
+            "du": "isst",
+            "er": "isst"
+          },
+          "contrast": [
+            "vocale breve: isst"
+          ],
+          "examples": [
+            {
+              "text": "Du isst Obst.",
+              "translation": "Mangi frutta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "nehmen",
+          "term": "nehmen",
+          "meaning": "prendere",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "genommen",
+          "preterite": "nahm",
+          "present": {
+            "du": "nimmst",
+            "er": "nimmt"
+          },
+          "examples": [
+            {
+              "text": "Er nimmt einen Salat.",
+              "translation": "Lui prende un'insalata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "sprechen",
+          "term": "sprechen",
+          "meaning": "parlare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gesprochen",
+          "preterite": "sprach",
+          "present": {
+            "du": "sprichst",
+            "er": "spricht"
+          },
+          "examples": [
+            {
+              "text": "Sprichst du Deutsch?",
+              "translation": "Parli tedesco?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "lesen",
+          "term": "lesen",
+          "meaning": "leggere",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gelesen",
+          "preterite": "las",
+          "present": {
+            "du": "liest",
+            "er": "liest"
+          },
+          "contrast": [
+            "vocale lunga: liest"
+          ],
+          "examples": [
+            {
+              "text": "Sie liest ein Buch.",
+              "translation": "Lei legge un libro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "sehen",
+          "term": "sehen",
+          "meaning": "vedere",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gesehen",
+          "preterite": "sah",
+          "present": {
+            "du": "siehst",
+            "er": "sieht"
+          },
+          "examples": [
+            {
+              "text": "Du siehst den Hund.",
+              "translation": "Vedi il cane."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fleisch",
+          "term": "Fleisch",
+          "meaning": "carne",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": null,
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich esse kein Fleisch.",
+              "translation": "Non mangio carne."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wurst",
+          "term": "Wurst",
+          "meaning": "salsiccia, salume",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Würste",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Wurst ist gut.",
+              "translation": "La salsiccia è buona."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gemuese",
+          "term": "Gemüse",
+          "meaning": "verdura",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": null,
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Gemüse ist hier.",
+              "translation": "La verdura è qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "obst",
+          "term": "Obst",
+          "meaning": "frutta",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": null,
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Du isst Obst.",
+              "translation": "Mangi frutta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "salat",
+          "term": "Salat",
+          "meaning": "insalata",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Salate",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Er nimmt einen Salat.",
+              "translation": "Lui prende un'insalata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "reis",
+          "term": "Reis",
+          "meaning": "riso",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": null,
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Der Reis ist gut.",
+              "translation": "Il riso è buono."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "vegetarisch",
+          "term": "vegetarisch",
+          "meaning": "vegetariano",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der Salat ist vegetarisch.",
+              "translation": "L'insalata è vegetariana."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "was-isst-du-du-isst",
+          "items": [
+            "essen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «du» la «e» di «essen» diventa «i»: «du isst». «esst» è la forma di «ihr» (voi).",
+          "type": "choice",
+          "prompt": "Come si dice «tu mangi»?",
+          "options": [
+            "du isst",
+            "du esst",
+            "du essen"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "was-isst-du-paul-nimmt",
+          "items": [
+            "nehmen",
+            "salat"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «er» (e con un nome singolare) «nehmen» diventa «nimmt». «nehmt» è per «ihr», «nehmen» per «wir» e «sie» (loro).",
+          "type": "choice",
+          "prompt": "Paul ___ einen Salat. Quale forma è giusta?",
+          "options": [
+            "nimmt",
+            "nehmt",
+            "nehmen"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "was-isst-du-du-isst-obst",
+          "items": [
+            "essen",
+            "obst",
+            "gemuese"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «du» il verbo è «isst»: la «e» diventa «i». Con «wir» sarebbe «essen».",
+          "type": "fill",
+          "prompt": "Du ___ Obst und Gemüse. (mangi)",
+          "answers": [
+            "isst"
+          ],
+          "full": "Du isst Obst und Gemüse.",
+          "others": [
+            "esst",
+            "essen"
+          ]
+        },
+        {
+          "id": "was-isst-du-er-spricht",
+          "items": [
+            "sprechen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«sprechen» cambia la «e» in «i»: «er spricht», «du sprichst». Con «ich» resta «ich spreche».",
+          "type": "fill",
+          "prompt": "Er ___ Deutsch. (parla)",
+          "answers": [
+            "spricht"
+          ],
+          "full": "Er spricht Deutsch.",
+          "others": [
+            "sprecht",
+            "sprechst"
+          ]
+        },
+        {
+          "id": "was-isst-du-du-siehst",
+          "items": [
+            "sehen",
+            "hund"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«sehen» cambia in «du siehst» e «er sieht». «der Hund» è maschile e oggetto, quindi «den Hund».",
+          "type": "fill",
+          "prompt": "Du ___ den Hund. (vedi)",
+          "answers": [
+            "siehst"
+          ],
+          "full": "Du siehst den Hund.",
+          "others": [
+            "sehst",
+            "seht"
+          ]
+        },
+        {
+          "id": "was-isst-du-isst-du-fleisch",
+          "items": [
+            "essen",
+            "fleisch"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Nella domanda il verbo è al primo posto: «Isst du Fleisch?». «Fleisch» si dice senza articolo.",
+          "type": "translate",
+          "prompt": "Mangi carne?",
+          "answers": [
+            "Isst du Fleisch"
+          ],
+          "full": "Isst du Fleisch?"
+        },
+        {
+          "id": "was-isst-du-er-nimmt-salat",
+          "items": [
+            "nehmen",
+            "salat"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«nimmt» è la forma di «er». «Salat» è maschile e oggetto, quindi «den Salat».",
+          "type": "translate",
+          "prompt": "Lui prende l'insalata.",
+          "answers": [
+            "Er nimmt den Salat"
+          ],
+          "full": "Er nimmt den Salat."
+        },
+        {
+          "id": "was-isst-du-schwester-vegetarisch",
+          "items": [
+            "vegetarisch",
+            "essen",
+            "schwester"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo «isst» non ci sono articoli: «isst vegetarisch» significa che mangia vegetariano. «isst» è la forma di «sie» (lei).",
+          "type": "translate",
+          "prompt": "Mia sorella mangia vegetariano.",
+          "answers": [
+            "Meine Schwester isst vegetarisch"
+          ],
+          "full": "Meine Schwester isst vegetarisch."
+        },
+        {
+          "id": "was-isst-du-er-isst-reis",
+          "items": [
+            "essen",
+            "reis",
+            "gemuese"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il verbo «isst» è al secondo posto. «Reis» e «Gemüse» si dicono senza articolo.",
+          "type": "reorder",
+          "prompt": "Lui mangia riso e verdura.",
+          "words": [
+            "isst",
+            "Gemüse",
+            "Er",
+            "und",
+            "Reis"
+          ],
+          "answer": [
+            "Er",
+            "isst",
+            "Reis",
+            "und",
+            "Gemüse"
+          ],
+          "orders": [
+            [
+              "Er",
+              "isst",
+              "Gemüse",
+              "und",
+              "Reis"
+            ]
+          ]
+        },
+        {
+          "id": "was-isst-du-hear-wurst",
+          "items": [
+            "nehmen",
+            "wurst"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«nimmst» è la forma di «du». «Wurst» è la salsiccia o il salume.",
+          "type": "listening",
+          "spoken": "Du nimmst die Wurst.",
+          "options": [
+            "Tu prendi la salsiccia.",
+            "Lui prende la salsiccia.",
+            "Tu prendi l'insalata."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "was-isst-du-dict-spricht-liest",
+          "items": [
+            "sprechen",
+            "lesen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«spricht» e «liest» sono forme di «er»: la «e» cambia in «i» e in «ie».",
+          "type": "dictation",
+          "spoken": "Er spricht Deutsch und liest viele Bücher.",
+          "answers": [
+            "Er spricht Deutsch und liest viele Bücher"
+          ]
+        },
+        {
+          "id": "was-isst-du-gender-salat",
+          "items": [
+            "salat"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«der Salat» è maschile (in italiano «l'insalata» è femminile). Qui lo vedi come oggetto: «den Salat».",
+          "type": "gender",
+          "noun": "Salat",
+          "answer": "masculine"
+        },
+        {
+          "id": "was-isst-du-pron-liest-isst",
+          "items": [
+            "lesen",
+            "essen"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "In «liest» la vocale è lunga («ie» si legge come una «i» tirata); in «isst» è breve e secca. Una vocale lunga o breve può cambiare la parola.",
+          "type": "pronunciation",
+          "phrase": "Er liest und sie isst.",
+          "meaning": "Lui legge e lei mangia."
+        }
+      ]
+    },
+    {
+      "id": "im-cafe",
+      "title": "Al bar",
+      "canDo": "So ordinare qualcosa al bar con gentilezza.",
+      "topic": "personal",
+      "grammar": "«möchte» e l'infinito in fondo alla frase",
+      "grammarTag": "moechten-bracket",
+      "intro": {
+        "text": "«möchten» (vorrei) è la forma gentile per chiedere qualcosa: ich möchte, du möchtest, er möchte, wir möchten, Sie möchten. Se aggiungi un altro verbo, va in fondo alla frase all'infinito: Ich möchte einen Kaffee trinken. La frase fa come una cornice: «möchte» al secondo posto, l'infinito alla fine. Senza secondo verbo basta il nome: Ich möchte einen Kaffee, bitte. «mit» (con) e «ohne» (senza) qui li usiamo con le sostanze, senza articolo: mit Milch, ohne Zucker. Con l'articolo il nome dopo «mit» cambia, ma lo vedrai più avanti.",
+        "examples": [
+          {
+            "text": "Ich möchte einen Kaffee, bitte.",
+            "translation": "Vorrei un caffè, per favore."
+          },
+          {
+            "text": "Ich möchte einen Tee trinken.",
+            "translation": "Vorrei bere un tè."
+          },
+          {
+            "text": "Ich möchte einen Kaffee mit Milch.",
+            "translation": "Vorrei un caffè con latte."
+          },
+          {
+            "text": "Möchten Sie die Speisekarte?",
+            "translation": "Desidera il menù?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "moechten",
+          "term": "möchten",
+          "meaning": "volere, desiderare (gentile)",
+          "level": "A1",
+          "separable": false,
+          "present": {
+            "ich": "möchte",
+            "du": "möchtest",
+            "er": "möchte",
+            "wir": "möchten",
+            "ihr": "möchtet",
+            "sie": "möchten"
+          },
+          "examples": [
+            {
+              "text": "Ich möchte einen Kaffee.",
+              "translation": "Vorrei un caffè."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "cafe",
+          "term": "Café",
+          "meaning": "bar, caffè (locale)",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Cafés",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Café ist hier.",
+              "translation": "Il bar è qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kuchen",
+          "term": "Kuchen",
+          "meaning": "torta, dolce",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Kuchen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich möchte einen Kuchen.",
+              "translation": "Vorrei una torta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "eis",
+          "term": "Eis",
+          "meaning": "gelato; ghiaccio",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": null,
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Möchtest du ein Eis?",
+              "translation": "Vuoi un gelato?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tasse",
+          "term": "Tasse",
+          "meaning": "tazza",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Tassen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Tasse ist klein.",
+              "translation": "La tazza è piccola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "glas",
+          "term": "Glas",
+          "meaning": "bicchiere; vetro",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Gläser",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Glas ist hier.",
+              "translation": "Il bicchiere è qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zucker",
+          "term": "Zucker",
+          "meaning": "zucchero",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": null,
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich möchte keinen Zucker.",
+              "translation": "Non vorrei zucchero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "mit",
+          "term": "mit",
+          "meaning": "con",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich möchte einen Tee mit Milch.",
+              "translation": "Vorrei un tè con latte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "ohne",
+          "term": "ohne",
+          "meaning": "senza",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich trinke Kaffee ohne Zucker.",
+              "translation": "Bevo il caffè senza zucchero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "speisekarte",
+          "term": "Speisekarte",
+          "meaning": "menù, carta",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Speisekarten",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Speisekarte ist hier.",
+              "translation": "Il menù è qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rechnung",
+          "term": "Rechnung",
+          "meaning": "conto, fattura",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Rechnungen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Rechnung ist hier.",
+              "translation": "Il conto è qui."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "zahlen-bitte",
+          "term": "Zahlen, bitte!",
+          "meaning": "Il conto, per favore!",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Zahlen, bitte!",
+              "translation": "Il conto, per favore!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "im-cafe-moechte-tee",
+          "items": [
+            "moechten",
+            "tee"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Con «ich» la forma è «möchte», non «möchten». «Tee» è maschile e oggetto: «einen Tee».",
+          "type": "choice",
+          "prompt": "Vuoi ordinare gentilmente un tè. Quale frase è giusta?",
+          "options": [
+            "Ich möchte einen Tee, bitte.",
+            "Ich möchten einen Tee, bitte.",
+            "Ich möchte ein Tee, bitte."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "im-cafe-ohne-zucker",
+          "items": [
+            "ohne",
+            "zucker"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«ohne» significa senza, «mit» significa con. Dopo «ohne» qui il nome resta com'è: «ohne Zucker».",
+          "type": "choice",
+          "prompt": "Come si dice «senza zucchero»?",
+          "options": [
+            "mit Zucker",
+            "ohne Zuckers",
+            "ohne Zucker"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "im-cafe-mit-milch",
+          "items": [
+            "mit"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«mit» è «con». Qui lo usiamo davanti a una sostanza senza articolo: «mit Milch».",
+          "type": "fill",
+          "prompt": "Ich möchte einen Kaffee ___ Milch. (con)",
+          "answers": [
+            "mit"
+          ],
+          "full": "Ich möchte einen Kaffee mit Milch.",
+          "others": [
+            "ohne"
+          ]
+        },
+        {
+          "id": "im-cafe-ein-eis",
+          "items": [
+            "eis",
+            "moechten"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Eis» è neutro: «ein Eis». Significa gelato, ma anche ghiaccio.",
+          "type": "fill",
+          "prompt": "Möchtest du ein ___? (gelato)",
+          "answers": [
+            "Eis"
+          ],
+          "full": "Möchtest du ein Eis?",
+          "others": [
+            "Kuchen"
+          ]
+        },
+        {
+          "id": "im-cafe-glas-tasse",
+          "items": [
+            "glas",
+            "tasse"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«die Tasse» è femminile, «das Glas» è neutro. Si distinguono per l'articolo.",
+          "type": "fill",
+          "prompt": "Das Glas ist groß und die ___ ist klein. (tazza)",
+          "answers": [
+            "Tasse"
+          ],
+          "full": "Das Glas ist groß und die Tasse ist klein.",
+          "others": [
+            "Glas"
+          ]
+        },
+        {
+          "id": "im-cafe-tee-mit-zucker",
+          "items": [
+            "moechten",
+            "mit",
+            "zucker"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«möchte» è la forma di «ich». «einen Tee» perché «Tee» è maschile e oggetto. Davanti a «Zucker» non serve l'articolo.",
+          "type": "translate",
+          "prompt": "Vorrei un tè con zucchero.",
+          "answers": [
+            "Ich möchte einen Tee mit Zucker"
+          ],
+          "full": "Ich möchte einen Tee mit Zucker."
+        },
+        {
+          "id": "im-cafe-moechtest-du",
+          "items": [
+            "moechten",
+            "kaffee"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «möchte» il secondo verbo va in fondo alla frase, all'infinito: «möchtest du ... trinken». Si può dire anche senza articolo.",
+          "type": "translate",
+          "prompt": "Vuoi bere un caffè?",
+          "answers": [
+            "Möchtest du einen Kaffee trinken",
+            "Möchtest du Kaffee trinken"
+          ],
+          "full": "Möchtest du einen Kaffee trinken?"
+        },
+        {
+          "id": "im-cafe-kuchen-essen",
+          "items": [
+            "moechten",
+            "kuchen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «möchte» c'è una cornice: «möchte» è al secondo posto e «essen» chiude la frase.",
+          "type": "reorder",
+          "prompt": "Vorrei mangiare una torta.",
+          "words": [
+            "Kuchen",
+            "möchte",
+            "essen",
+            "einen",
+            "Ich"
+          ],
+          "answer": [
+            "Ich",
+            "möchte",
+            "einen",
+            "Kuchen",
+            "essen"
+          ]
+        },
+        {
+          "id": "im-cafe-hear-rechnung",
+          "items": [
+            "rechnung"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Rechnung» è il conto e «Speisekarte» è il menù.",
+          "type": "listening",
+          "spoken": "Die Rechnung, bitte!",
+          "options": [
+            "Il conto, per favore!",
+            "Il menù, per favore!",
+            "Una tazza, per favore!"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "im-cafe-hear-kuchen",
+          "items": [
+            "moechten",
+            "kuchen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Möchten Sie» è la forma di cortesia: «Desidera?». «Kuchen» è la torta.",
+          "type": "listening",
+          "spoken": "Möchten Sie einen Kuchen?",
+          "options": [
+            "Desidera un gelato?",
+            "Desidera un tè?",
+            "Desidera una torta?"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "im-cafe-dict-speisekarte",
+          "items": [
+            "speisekarte"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Speisekarte» è il menù ed è femminile: «die Speisekarte».",
+          "type": "dictation",
+          "spoken": "Hier ist die Speisekarte.",
+          "answers": [
+            "Hier ist die Speisekarte"
+          ]
+        },
+        {
+          "id": "im-cafe-pron-zahlen-bitte",
+          "items": [
+            "zahlen-bitte"
+          ],
+          "skill": "speaking",
+          "activity": "speaking",
+          "explanation": "«Zahlen» comincia con il suono «ts»: la «z» tedesca si legge come «ts». La «ah» è lunga.",
+          "type": "pronunciation",
+          "phrase": "Zahlen, bitte!",
+          "meaning": "Il conto, per favore!"
+        },
+        {
+          "id": "im-cafe-plural-cafe",
+          "items": [
+            "cafe"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Il plurale di «Café» è «Cafés», con «-s», come per molte parole di origine straniera.",
+          "type": "choice",
+          "prompt": "Qual è il plurale di «das Café»?",
+          "options": [
+            "die Cafe",
+            "die Cafén",
+            "die Cafés"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "ein-kilo-aepfel",
+      "title": "Un chilo di mele",
+      "canDo": "So chiedere una quantità e il prezzo.",
+      "topic": "personal",
+      "grammar": "la quantità si dice senza «di»",
+      "grammarTag": "quantity-no-preposition",
+      "intro": {
+        "text": "Dopo una quantità non c'è «di»: ein Kilo Äpfel, eine Packung Milch, eine Dose Tomaten. Il nome dopo la misura ha la sua forma normale: plurale per le cose che si contano (Äpfel), singolare per le sostanze (Milch). Dopo un numero «Kilo», «Gramm», «Euro» e «Cent» di solito non cambiano: zwei Kilo, hundert Gramm, zehn Euro, zwanzig Cent. Il prezzo si chiede con «Was kostet das?». Con più cose il verbo è al plurale: «Die Tomaten kosten zwei Euro».",
+        "examples": [
+          {
+            "text": "Ich brauche ein Kilo Äpfel.",
+            "translation": "Ho bisogno di un chilo di mele."
+          },
+          {
+            "text": "Eine Packung Milch, bitte.",
+            "translation": "Una confezione di latte, per favore."
+          },
+          {
+            "text": "Was kostet das?",
+            "translation": "Quanto costa?"
+          },
+          {
+            "text": "Das kostet zehn Euro.",
+            "translation": "Costa dieci euro."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kilo",
+          "term": "Kilo",
+          "meaning": "chilo",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Kilos",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich brauche ein Kilo Äpfel.",
+              "translation": "Ho bisogno di un chilo di mele."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gramm",
+          "term": "Gramm",
+          "meaning": "grammo",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Gramme",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Hundert Gramm Käse, bitte.",
+              "translation": "Cento grammi di formaggio, per favore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "packung",
+          "term": "Packung",
+          "meaning": "confezione",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Packungen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Eine Packung Milch, bitte.",
+              "translation": "Una confezione di latte, per favore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "dose",
+          "term": "Dose",
+          "meaning": "lattina, scatola",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Dosen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich kaufe eine Dose Tomaten.",
+              "translation": "Compro una scatola di pomodori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kartoffel",
+          "term": "Kartoffel",
+          "meaning": "patata",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Kartoffeln",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Kartoffeln sind billig.",
+              "translation": "Le patate sono economiche."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tomate",
+          "term": "Tomate",
+          "meaning": "pomodoro",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Tomaten",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Tomate ist klein.",
+              "translation": "Il pomodoro è piccolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "euro",
+          "term": "Euro",
+          "meaning": "euro",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Euros",
+          "illustrable": false,
+          "examples": [
+            {
+              "text": "Das kostet zehn Euro.",
+              "translation": "Costa dieci euro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "cent",
+          "term": "Cent",
+          "meaning": "centesimo",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Cents",
+          "illustrable": false,
+          "examples": [
+            {
+              "text": "Das kostet zwanzig Cent.",
+              "translation": "Costa venti centesimi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "kosten",
+          "term": "kosten",
+          "meaning": "costare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gekostet",
+          "preterite": "kostete",
+          "examples": [
+            {
+              "text": "Was kostet das?",
+              "translation": "Quanto costa?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "billig",
+          "term": "billig",
+          "meaning": "economico, a buon prezzo",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Die Tomaten sind billig.",
+              "translation": "I pomodori sono economici."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "teuer",
+          "term": "teuer",
+          "meaning": "caro, costoso",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Das ist sehr teuer.",
+              "translation": "È molto caro."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "was-kostet-das",
+          "term": "Was kostet das?",
+          "meaning": "Quanto costa?",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Was kostet das?",
+              "translation": "Quanto costa?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ein-kilo-aepfel-ein-kilo-aepfel",
+          "items": [
+            "kilo",
+            "apfel"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Dopo una misura non c'è «di»: «ein Kilo Äpfel». Il nome segue la misura nella sua forma plurale.",
+          "type": "choice",
+          "prompt": "Come si dice «un chilo di mele»?",
+          "options": [
+            "ein Kilo Apfel",
+            "ein Kilo Äpfel",
+            "ein Kilo Äpfeln"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ein-kilo-aepfel-was-kostet",
+          "items": [
+            "was-kostet-das",
+            "kosten"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Was kostet das?» è la domanda per il prezzo. «wer» chiede di una persona.",
+          "type": "choice",
+          "prompt": "Come chiedi il prezzo di una cosa («Quanto costa?»)?",
+          "options": [
+            "Wie kostet das?",
+            "Was kostet das?",
+            "Wer kostet das?"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ein-kilo-aepfel-ein-kilo",
+          "items": [
+            "kilo",
+            "apfel"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Kilo» è neutro: «ein Kilo». Dopo la misura viene il nome senza preposizione.",
+          "type": "fill",
+          "prompt": "Ich kaufe ein ___ Äpfel. (chilo)",
+          "answers": [
+            "Kilo"
+          ],
+          "full": "Ich kaufe ein Kilo Äpfel.",
+          "others": [
+            "Gramm"
+          ]
+        },
+        {
+          "id": "ein-kilo-aepfel-zwei-packungen",
+          "items": [
+            "packung",
+            "milch",
+            "brauchen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo «zwei» «Packung» è plurale: «zwei Packungen». «Milch» segue senza «di».",
+          "type": "fill",
+          "prompt": "Ich brauche zwei ___ Milch. (confezioni)",
+          "answers": [
+            "Packungen"
+          ],
+          "full": "Ich brauche zwei Packungen Milch.",
+          "others": [
+            "Packung"
+          ]
+        },
+        {
+          "id": "ein-kilo-aepfel-eine-dose",
+          "items": [
+            "dose",
+            "tomate"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Dose» è femminile: «eine Dose». «Tomaten» segue senza preposizione.",
+          "type": "fill",
+          "prompt": "Eine ___ Tomaten, bitte. (scatola)",
+          "answers": [
+            "Dose"
+          ],
+          "full": "Eine Dose Tomaten, bitte.",
+          "others": [
+            "Dosen"
+          ]
+        },
+        {
+          "id": "ein-kilo-aepfel-billig-tomaten",
+          "items": [
+            "billig",
+            "teuer",
+            "tomate"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«billig» è economico, il contrario di «teuer» (caro). Dopo «sind» non cambia.",
+          "type": "fill",
+          "prompt": "Die Tomaten sind nicht teuer, sie sind ___. (economici)",
+          "answers": [
+            "billig"
+          ],
+          "full": "Die Tomaten sind nicht teuer, sie sind billig.",
+          "others": [
+            "teuer"
+          ]
+        },
+        {
+          "id": "ein-kilo-aepfel-kilo-kartoffeln",
+          "items": [
+            "kilo",
+            "kartoffel"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Kartoffeln» è plurale e segue la misura senza «di».",
+          "type": "translate",
+          "prompt": "Un chilo di patate, per favore.",
+          "answers": [
+            "Ein Kilo Kartoffeln, bitte"
+          ],
+          "full": "Ein Kilo Kartoffeln, bitte."
+        },
+        {
+          "id": "ein-kilo-aepfel-zehn-euro",
+          "items": [
+            "kosten",
+            "euro"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Dopo un numero «Euro» resta uguale: «zehn Euro», non «zehn Euros». Il verbo «kostet» è singolare perché il soggetto è «das».",
+          "type": "translate",
+          "prompt": "Costa dieci euro.",
+          "answers": [
+            "Das kostet zehn Euro",
+            "Es kostet zehn Euro"
+          ],
+          "full": "Das kostet zehn Euro."
+        },
+        {
+          "id": "ein-kilo-aepfel-kilo-tomaten",
+          "items": [
+            "kilo",
+            "tomate",
+            "kosten",
+            "euro"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Ein Kilo Tomaten» è il soggetto e sta davanti a «kostet». «zwei Euro» non cambia.",
+          "type": "reorder",
+          "prompt": "Un chilo di pomodori costa due euro.",
+          "words": [
+            "Kilo",
+            "kostet",
+            "Euro",
+            "Tomaten",
+            "Ein",
+            "zwei"
+          ],
+          "answer": [
+            "Ein",
+            "Kilo",
+            "Tomaten",
+            "kostet",
+            "zwei",
+            "Euro"
+          ]
+        },
+        {
+          "id": "ein-kilo-aepfel-hear-gramm",
+          "items": [
+            "gramm",
+            "kaese"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Gramm» è il grammo e resta «Gramm» dopo «hundert». «Käse» è il formaggio.",
+          "type": "listening",
+          "spoken": "Hundert Gramm Käse, bitte.",
+          "options": [
+            "Un chilo di formaggio, per favore.",
+            "Cento grammi di salame, per favore.",
+            "Cento grammi di formaggio, per favore."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ein-kilo-aepfel-hear-teuer",
+          "items": [
+            "teuer",
+            "sehr"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«teuer» è caro e «billig» è economico: sono opposti.",
+          "type": "listening",
+          "spoken": "Das ist sehr teuer.",
+          "options": [
+            "È molto caro.",
+            "È molto buono.",
+            "È molto economico."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "ein-kilo-aepfel-dict-dose",
+          "items": [
+            "dose",
+            "kosten",
+            "euro"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Dopo «drei» «Euro» non cambia. «Dose» è femminile.",
+          "type": "dictation",
+          "spoken": "Die Dose kostet drei Euro.",
+          "answers": [
+            "Die Dose kostet drei Euro"
+          ]
+        },
+        {
+          "id": "ein-kilo-aepfel-dict-cent",
+          "items": [
+            "cent",
+            "kosten"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "Dopo il numero «Cent» resta uguale: «zwanzig Cent».",
+          "type": "dictation",
+          "spoken": "Das kostet zwanzig Cent.",
+          "answers": [
+            "Das kostet zwanzig Cent"
+          ]
+        },
+        {
+          "id": "ein-kilo-aepfel-quantity-match",
+          "items": [
+            "kilo",
+            "gramm",
+            "packung",
+            "dose",
+            "kartoffel",
+            "tomate"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "Sono le misure e due verdure che trovi al mercato. «Dose» è una lattina o una scatola.",
+          "type": "match",
+          "pairs": [
+            {
+              "left": "Kilo",
+              "right": "chilo"
+            },
+            {
+              "left": "Gramm",
+              "right": "grammo"
+            },
+            {
+              "left": "Packung",
+              "right": "confezione"
+            },
+            {
+              "left": "Dose",
+              "right": "lattina"
+            },
+            {
+              "left": "Kartoffel",
+              "right": "patata"
+            },
+            {
+              "left": "Tomate",
+              "right": "pomodoro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ich-esse-gern-suppe",
+      "title": "Che cosa ti piace mangiare?",
+      "canDo": "So dire che cosa mi piace, che cosa preferisco e che è buono.",
+      "topic": "personal",
+      "grammar": "«gern» e «lieber» dopo il verbo",
+      "grammarTag": "gern-lieber",
+      "intro": {
+        "text": "In tedesco «mi piace fare» si dice con «gern» dopo il verbo: Ich esse gern Suppe, ich koche gern. «lieber» dice che preferisci: Ich trinke lieber Tee. Per dire che non ti piace, aggiungi «nicht»: Ich esse nicht gern Fisch. Non c'è una traduzione unica di «mi piace»: dipende dalla frase. Per il sapore c'è «schmecken» con il piatto come soggetto: Die Suppe schmeckt gut, Die Nudeln schmecken lecker. Si può dire anche «gerne». Prima di mangiare si dice «Guten Appetit!».",
+        "examples": [
+          {
+            "text": "Ich esse gern Suppe.",
+            "translation": "Mi piace mangiare la zuppa."
+          },
+          {
+            "text": "Ich trinke lieber Tee.",
+            "translation": "Preferisco bere il tè."
+          },
+          {
+            "text": "Die Nudeln schmecken lecker.",
+            "translation": "La pasta è buona."
+          },
+          {
+            "text": "Guten Appetit!",
+            "translation": "Buon appetito!"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "gern",
+          "term": "gern",
+          "meaning": "volentieri (con un verbo: mi piace)",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich esse gern Suppe.",
+              "translation": "Mi piace mangiare la zuppa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "lieber",
+          "term": "lieber",
+          "meaning": "piuttosto, preferibilmente",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Ich trinke lieber Tee.",
+              "translation": "Preferisco bere il tè."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "kochen",
+          "term": "kochen",
+          "meaning": "cucinare",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gekocht",
+          "preterite": "kochte",
+          "examples": [
+            {
+              "text": "Ich koche gern Nudeln.",
+              "translation": "Mi piace cucinare la pasta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schmecken",
+          "term": "schmecken",
+          "meaning": "avere sapore; essere buono",
+          "level": "A1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschmeckt",
+          "preterite": "schmeckte",
+          "examples": [
+            {
+              "text": "Die Suppe schmeckt gut.",
+              "translation": "La zuppa è buona."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "lecker",
+          "term": "lecker",
+          "meaning": "buono, gustoso",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Die Pizza ist lecker.",
+              "translation": "La pizza è buona."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fruehstueck",
+          "term": "Frühstück",
+          "meaning": "colazione",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Frühstücke",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Frühstück ist lecker.",
+              "translation": "La colazione è buona."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mittagessen",
+          "term": "Mittagessen",
+          "meaning": "pranzo",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Mittagessen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Mittagessen ist hier.",
+              "translation": "Il pranzo è qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abendessen",
+          "term": "Abendessen",
+          "meaning": "cena",
+          "level": "A1",
+          "gender": "neuter",
+          "plural": "Abendessen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Das Abendessen ist gut.",
+              "translation": "La cena è buona."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "suppe",
+          "term": "Suppe",
+          "meaning": "zuppa, minestra",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Suppen",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Suppe ist hier.",
+              "translation": "La zuppa è qui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nudel",
+          "term": "Nudel",
+          "meaning": "pasta (si usa soprattutto al plurale: Nudeln)",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Nudeln",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Ich koche Nudeln.",
+              "translation": "Cucino la pasta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "pizza",
+          "term": "Pizza",
+          "meaning": "pizza",
+          "level": "A1",
+          "gender": "feminine",
+          "plural": "Pizzas",
+          "illustrable": true,
+          "examples": [
+            {
+              "text": "Die Pizza ist gut.",
+              "translation": "La pizza è buona."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "guten-appetit",
+          "term": "Guten Appetit!",
+          "meaning": "Buon appetito!",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Guten Appetit!",
+              "translation": "Buon appetito!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ich-esse-gern-suppe-koche-gern",
+          "items": [
+            "gern",
+            "kochen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«gern» sta dopo il verbo e dice che ti piace. «lieber» dice invece che preferisci.",
+          "type": "choice",
+          "prompt": "Come si dice «mi piace cucinare»?",
+          "options": [
+            "Ich koche lieber.",
+            "Ich gern koche.",
+            "Ich koche gern."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-esse-gern-suppe-trinke-lieber",
+          "items": [
+            "lieber",
+            "trinken",
+            "tee"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«lieber» significa preferire. «gern» dice solo che ti piace.",
+          "type": "choice",
+          "prompt": "Dici che preferisci bere tè. Quale frase?",
+          "options": [
+            "Ich trinke gern Tee.",
+            "Ich trinke Tee nicht gern.",
+            "Ich trinke lieber Tee."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-esse-gern-suppe-esse-gern",
+          "items": [
+            "gern",
+            "suppe"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«gern» sta dopo il verbo e significa che ti piace. Va bene anche «gerne».",
+          "type": "fill",
+          "prompt": "Ich esse ___ Suppe. (mi piace)",
+          "answers": [
+            "gern",
+            "gerne"
+          ],
+          "full": "Ich esse gern Suppe.",
+          "others": [
+            "lieber"
+          ]
+        },
+        {
+          "id": "ich-esse-gern-suppe-lieber-tee",
+          "items": [
+            "lieber",
+            "tee"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Con «lieber» dici che preferisci una cosa all'altra.",
+          "type": "fill",
+          "prompt": "Kaffee ist gut, aber ich trinke ___ Tee. (preferisco)",
+          "answers": [
+            "lieber"
+          ],
+          "full": "Kaffee ist gut, aber ich trinke lieber Tee.",
+          "others": [
+            "gern"
+          ]
+        },
+        {
+          "id": "ich-esse-gern-suppe-nudeln-schmecken",
+          "items": [
+            "schmecken",
+            "nudel",
+            "lecker"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«Nudeln» è plurale, quindi «schmecken». Con una cosa sola: «Die Suppe schmeckt».",
+          "type": "fill",
+          "prompt": "Die Nudeln ___ lecker. (sono buone)",
+          "answers": [
+            "schmecken"
+          ],
+          "full": "Die Nudeln schmecken lecker.",
+          "others": [
+            "schmeckt"
+          ]
+        },
+        {
+          "id": "ich-esse-gern-suppe-nudeln-kochen",
+          "items": [
+            "kochen",
+            "gern",
+            "nudel"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«gern» sta dopo il verbo. Si dice «Nudeln» per la pasta; qui senza articolo.",
+          "type": "translate",
+          "prompt": "Mi piace cucinare la pasta.",
+          "answers": [
+            "Ich koche gern Nudeln",
+            "Ich koche gerne Nudeln"
+          ],
+          "full": "Ich koche gern Nudeln."
+        },
+        {
+          "id": "ich-esse-gern-suppe-suppe-lecker",
+          "items": [
+            "suppe",
+            "lecker"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Qui vanno bene tutte queste frasi. «schmecken» dice che il piatto ha un buon sapore; «ist lecker» o «ist gut» lo dice direttamente.",
+          "type": "translate",
+          "prompt": "La zuppa è buona.",
+          "answers": [
+            "Die Suppe ist lecker",
+            "Die Suppe schmeckt lecker",
+            "Die Suppe schmeckt gut",
+            "Die Suppe ist gut"
+          ],
+          "full": "Die Suppe ist lecker."
+        },
+        {
+          "id": "ich-esse-gern-suppe-pizza-lieber",
+          "items": [
+            "lieber",
+            "pizza",
+            "essen"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "«lieber» sta dopo il verbo e si usa per preferire. «Pizza» senza articolo.",
+          "type": "translate",
+          "prompt": "Preferisco mangiare la pizza.",
+          "answers": [
+            "Ich esse lieber Pizza"
+          ],
+          "full": "Ich esse lieber Pizza."
+        },
+        {
+          "id": "ich-esse-gern-suppe-bruder-kocht",
+          "items": [
+            "kochen",
+            "lieber",
+            "nudel"
+          ],
+          "skill": "writing",
+          "activity": "writing",
+          "explanation": "Il verbo «kocht» è al secondo posto e «lieber» lo segue.",
+          "type": "reorder",
+          "prompt": "Mio fratello preferisce cucinare la pasta.",
+          "words": [
+            "kocht",
+            "Nudeln",
+            "Mein",
+            "lieber",
+            "Bruder"
+          ],
+          "answer": [
+            "Mein",
+            "Bruder",
+            "kocht",
+            "lieber",
+            "Nudeln"
+          ]
+        },
+        {
+          "id": "ich-esse-gern-suppe-hear-appetit",
+          "items": [
+            "guten-appetit"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Guten Appetit!» si dice prima di mangiare.",
+          "type": "listening",
+          "spoken": "Guten Appetit!",
+          "options": [
+            "Buona notte!",
+            "Buon appetito!",
+            "Buona giornata!"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "ich-esse-gern-suppe-hear-abendessen",
+          "items": [
+            "abendessen"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Abendessen» è la cena, «Mittagessen» è il pranzo e «Frühstück» è la colazione.",
+          "type": "listening",
+          "spoken": "Wir essen das Abendessen zusammen.",
+          "options": [
+            "Mangiamo la colazione insieme.",
+            "Mangiamo il pranzo insieme.",
+            "Mangiamo la cena insieme."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "ich-esse-gern-suppe-dict-fruehstueck",
+          "items": [
+            "fruehstueck",
+            "lecker"
+          ],
+          "skill": "listening",
+          "activity": "listening",
+          "explanation": "«Frühstück» è la colazione ed è neutro: «das Frühstück».",
+          "type": "dictation",
+          "spoken": "Das Frühstück ist sehr lecker.",
+          "answers": [
+            "Das Frühstück ist sehr lecker"
+          ]
+        },
+        {
+          "id": "ich-esse-gern-suppe-mittagessen",
+          "items": [
+            "mittagessen"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Mittag» è mezzogiorno: «Mittagessen» è il pranzo, «Abendessen» la cena.",
+          "type": "choice",
+          "prompt": "Quale pasto indica «das Mittagessen»?",
+          "options": [
+            "la colazione",
+            "la cena",
+            "il pranzo"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ]
+}
