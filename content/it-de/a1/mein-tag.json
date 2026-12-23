@@ -4,6 +4,12 @@
   "level": "A1",
   "id": "mein-tag",
   "title": "La mia giornata",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); nouns and verbs compared with German Wiktionary; not checked by a native speaker",
+    "fixed": 15,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "wie-spaet-ist-es",
@@ -13,7 +19,7 @@
       "grammar": "«halb», «Viertel», «vor» e «nach» con l'ora",
       "grammarTag": "clock-time",
       "intro": {
-        "text": "Per chiedere l'ora si dice «Wie spät ist es?» e si risponde «Es ist ... Uhr»: Es ist acht Uhr. Dopo il numero «Uhr» non cambia; l'una è «ein Uhr». Per i quarti: «Viertel nach acht» (le otto e un quarto) e «Viertel vor neun» (le nove meno un quarto). Per i minuti: «zehn nach acht» (le otto e dieci), «zehn vor neun» (le nove meno dieci): «nach» è «dopo», «vor» è «prima». Attenzione a «halb»: «halb acht» sono le sette e mezza, non le otto e mezza, perché «halb» guarda all'ora che sta per arrivare.",
+        "text": "Per chiedere l'ora si dice «Wie spät ist es?» e si risponde «Es ist ... Uhr»: Es ist acht Uhr. Dopo il numero «Uhr» non cambia; l'una è «ein Uhr». Per i quarti: «Viertel nach acht» (le otto e un quarto) e «Viertel vor neun» (le nove meno un quarto). Per i minuti: «zehn nach acht» (le otto e dieci), «zehn vor neun» (le nove meno dieci): «nach» è «dopo», «vor» è «prima». Attenzione a «halb»: «halb acht» sono le sette e mezza (7:30), non le otto e mezza. Il tedesco conta verso l'ora che arriva: manca mezz'ora alle otto.",
         "examples": [
           {
             "text": "Wie spät ist es?",
@@ -176,8 +182,8 @@
           "level": "A1",
           "examples": [
             {
-              "text": "Du bist früh!",
-              "translation": "Sei in anticipo!"
+              "text": "Es ist sehr früh.",
+              "translation": "È molto presto."
             }
           ]
         },
@@ -255,7 +261,7 @@
           "activity": "cards",
           "explanation": "«früh» è «presto» e «spät» è «tardi». «kurz» si dice di una durata o di una lunghezza: breve.",
           "type": "choice",
-          "prompt": "Sono le cinque del mattino. Quale frase è giusta?",
+          "prompt": "Come si dice «È presto»?",
           "options": [
             "Es ist früh.",
             "Es ist spät.",
@@ -266,18 +272,17 @@
         {
           "id": "wie-spaet-ist-es-spaet",
           "items": [
-            "wie-spaet-ist-es",
             "spaet"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Per chiedere l'ora si dice «Wie spät ist es?», letteralmente «quanto tardi è?».",
+          "explanation": "«spät» è «tardi»; il contrario è «früh», presto. Si scrive con «ä».",
           "type": "fill",
-          "prompt": "Wie ___ ist es? (tardi)",
+          "prompt": "Es ist ___, und ich bin müde. (tardi)",
           "answers": [
             "spät"
           ],
-          "full": "Wie spät ist es?"
+          "full": "Es ist spät, und ich bin müde."
         },
         {
           "id": "wie-spaet-ist-es-nach",
@@ -316,12 +321,14 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Le sette e mezza si dicono «halb acht»: «halb» guarda all'ora che sta per arrivare. «halb sieben» sarebbero le sei e mezza.",
+          "explanation": "Le sette e mezza si dicono «halb acht»: manca mezz'ora alle otto. «halb sieben» sarebbero le sei e mezza. È giusto anche «sieben Uhr dreißig», come negli orari ufficiali.",
           "type": "translate",
           "prompt": "Sono le sette e mezza.",
           "answers": [
             "Es ist halb acht",
-            "Halb acht"
+            "Halb acht",
+            "Es ist sieben Uhr dreißig",
+            "Sieben Uhr dreißig"
           ],
           "full": "Es ist halb acht."
         },
@@ -332,7 +339,7 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "La forma da imparare è «Wie spät ist es?». Si sente anche «Wie viel Uhr ist es?», ed è giusto.",
+          "explanation": "«Wie spät ist es?» vuol dire alla lettera «quanto tardi è?». Si dice anche «Wie viel Uhr ist es?», ed è giusto. Oggi «wie viel» si scrive in due parole: «wieviel» è la grafia vecchia.",
           "type": "translate",
           "prompt": "Che ore sono?",
           "answers": [
@@ -591,8 +598,8 @@
           "participle": "ferngesehen",
           "preterite": "sah fern",
           "present": {
-            "du": "siehst",
-            "er": "sieht"
+            "du": "siehst fern",
+            "er": "sieht fern"
           },
           "examples": [
             {
@@ -882,7 +889,7 @@
       "grammar": "«am» con i giorni, «um» con le ore",
       "grammarTag": "time-prepositions",
       "intro": {
-        "text": "Per dire in che giorno succede una cosa si usa «am»: am Montag (lunedì), am Sonntag (domenica), am Wochenende (nel fine settimana). Per dire a che ora si usa «um»: um acht Uhr (alle otto), um halb neun (alle otto e mezza). I giorni sono maschili, «der Montag», ma dopo «am» l'articolo non si scrive. Si chiede «Wann?», quando. La frase può cominciare con il giorno: «Am Montag arbeite ich». Il verbo resta al secondo posto e il soggetto viene dopo; ci torniamo tra poco.",
+        "text": "Per dire in che giorno succede una cosa si usa «am»: am Montag (lunedì), am Sonntag (domenica), am Wochenende (nel fine settimana). Per dire a che ora si usa «um»: um acht Uhr (alle otto), um halb neun (alle otto e mezza). I giorni sono maschili, «der Montag», ma dopo «am» non si aggiunge l'articolo: «am» lo contiene già (an + dem). Si chiede «Wann?», quando. La frase può cominciare con il giorno: «Am Montag arbeite ich». Il verbo resta al secondo posto e il soggetto viene dopo; ci torniamo tra poco.",
         "examples": [
           {
             "text": "Am Montag arbeite ich.",
@@ -1355,7 +1362,7 @@
       "grammar": "tempo all'inizio: il verbo resta al secondo posto",
       "grammarTag": "inversion-after-time",
       "intro": {
-        "text": "Se una frase comincia con un'indicazione di tempo, il verbo resta al secondo posto e il soggetto passa dopo: Heute koche ich. Morgen kaufe ich ein. In italiano si dice anche «Domani io cucino»; in tedesco «Morgen ich koche» non esiste. Lo stesso vale per «zuerst» (prima) e «danach» (dopo). Le parti del giorno si usano con «am»: am Morgen, am Mittag, am Abend. «Heute Abend» è stasera. Attenzione: «der Morgen» con la maiuscola è la mattina, «morgen» con la minuscola è domani; «der Tag» è il giorno.",
+        "text": "Se una frase comincia con un'indicazione di tempo, il verbo resta al secondo posto e il soggetto passa dopo: Heute koche ich. Morgen kaufe ich ein. In italiano si dice anche «Domani io cucino»; in tedesco «Morgen ich koche» non esiste. Lo stesso vale per «zuerst» (prima) e «danach» (dopo). Le parti del giorno si usano con «am»: am Morgen, am Mittag, am Abend. Solo la notte è diversa: in der Nacht. «Heute Abend» è stasera. Attenzione: «der Morgen» con la maiuscola è la mattina, «morgen» con la minuscola è domani; «der Tag» è il giorno.",
         "examples": [
           {
             "text": "Heute lerne ich Deutsch.",
@@ -1602,35 +1609,36 @@
           "id": "zuerst-und-danach-zuerst",
           "items": [
             "zuerst",
-            "danach"
+            "dann"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«zuerst» è «prima, per prima cosa». Il verbo «koche» resta al secondo posto.",
+          "explanation": "«zuerst» è «prima, per prima cosa»; si dice anche solo «erst». Il verbo «esse» resta al secondo posto.",
           "type": "fill",
-          "prompt": "___ koche ich, danach esse ich. (prima)",
+          "prompt": "___ esse ich, dann lerne ich. (prima)",
           "answers": [
-            "Zuerst"
+            "Zuerst",
+            "Erst"
           ],
-          "full": "Zuerst koche ich, danach esse ich."
+          "full": "Zuerst esse ich, dann lerne ich."
         },
         {
           "id": "zuerst-und-danach-danach",
           "items": [
             "danach",
-            "fernsehen"
+            "kochen"
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "«danach» e «dann» vogliono dire «dopo». Dopo di loro il verbo resta secondo: «danach sehe ich».",
+          "explanation": "«danach» e «dann» vogliono dire «dopo, poi»; si dice anche «nachher». Dopo di loro il verbo resta secondo: «danach koche ich».",
           "type": "fill",
-          "prompt": "Zuerst esse ich, ___ sehe ich fern. (dopo)",
+          "prompt": "Zuerst lerne ich, ___ koche ich. (dopo)",
           "answers": [
             "danach",
             "dann",
             "nachher"
           ],
-          "full": "Zuerst esse ich, danach sehe ich fern."
+          "full": "Zuerst lerne ich, danach koche ich."
         },
         {
           "id": "zuerst-und-danach-morgen-noun",
@@ -1775,7 +1783,7 @@
           ],
           "skill": "reading",
           "activity": "cards",
-          "explanation": "Le parti del giorno si usano con «am»: am Morgen, am Mittag, am Abend. «Vormittag» è la parte della mattina prima di mezzogiorno.",
+          "explanation": "Con le parti del giorno si usa «am»: am Morgen, am Mittag, am Abend. Fa eccezione la notte: «in der Nacht». «Vormittag» è la parte della mattina prima di mezzogiorno.",
           "type": "match",
           "pairs": [
             {
@@ -1809,7 +1817,7 @@
     {
       "id": "er-schlaeft-lange",
       "title": "Dormire, andare, cominciare",
-      "canDo": "So dire quando dormo, quando vado al lavoro e con che frequenza.",
+      "canDo": "So dire quando dormo, quando comincia il lavoro e con che frequenza faccio una cosa.",
       "topic": "personal",
       "grammar": "verbi con «a» → «ä» con du e er",
       "grammarTag": "stem-change-a-ae",
@@ -1953,8 +1961,8 @@
           "participle": "angefangen",
           "preterite": "fing an",
           "present": {
-            "du": "fängst",
-            "er": "fängt"
+            "du": "fängst an",
+            "er": "fängt an"
           },
           "examples": [
             {
@@ -2177,14 +2185,18 @@
           ],
           "skill": "writing",
           "activity": "writing",
-          "explanation": "Con «möchte» il verbo «anfangen» resta intero e va in fondo alla frase.",
+          "explanation": "Con «möchte» il verbo «anfangen» resta intero e va in fondo alla frase. «beginnen» vuol dire la stessa cosa.",
           "type": "translate",
           "prompt": "Vorrei cominciare alle otto.",
           "answers": [
             "Ich möchte um acht Uhr anfangen",
             "Ich möchte um acht anfangen",
             "Um acht Uhr möchte ich anfangen",
-            "Um acht möchte ich anfangen"
+            "Um acht möchte ich anfangen",
+            "Ich möchte um acht Uhr beginnen",
+            "Ich möchte um acht beginnen",
+            "Um acht Uhr möchte ich beginnen",
+            "Um acht möchte ich beginnen"
           ],
           "full": "Ich möchte um acht Uhr anfangen."
         },
