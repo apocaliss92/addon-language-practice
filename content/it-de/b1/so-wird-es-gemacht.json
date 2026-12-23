@@ -4,13 +4,19 @@
   "level": "B1",
   "id": "so-wird-es-gemacht",
   "title": "Come si fa",
+  "review": {
+    "date": "2026-12-23",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages, genders, plurals and other forms judged by the reader; «Metzger», «Fleischer», «Ersatzteil», «Handwerk», «Schild», «backen», «Denkmal», «schließen», «erbauen», «vorübergehend» and the idioms with «Hand», «Nagel», «Schnürchen», «Rom», «Ding» and «Handwerk» looked up in DWDS; «Ersatzteil», «Metzger», «Handwerk», «Nagel» and «Nähkästchen» in Duden; «gebackt», «backen» and four idioms in the German Wiktionary; «arte», «piano» and «coda» in Treccani, «Presto e bene raro avviene» in the Italian Wikiquote list of proverbs; not checked by a native speaker",
+    "fixed": 15,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "hier-wird-brot-gebacken",
       "title": "Qui si fa il pane",
       "canDo": "So descrivere come si produce un alimento, passo per passo.",
       "topic": "work",
-      "grammar": "Finora hai detto chi fa una cosa: «Die Fabrik verpackt die Nudeln.» Quando conta l'azione e non chi la compie, il tedesco usa il passivo: «werden» coniugato al secondo posto e il participio passato in fondo. «Die Nudeln werden verpackt» = la pasta viene confezionata. L'oggetto della frase attiva diventa il soggetto, e «werden» si accorda con lui: «das Brot wird», «die Brote werden». L'ausiliare è «werden»: non «kommen», come l'italiano «viene», e non «sein», che indica uno stato (lo vedrai alla fine dell'unità). Il participio lo conosci dal Perfekt: «gemischt», «gebacken»; senza «ge-» con «-ieren» e con i prefissi «ver-», «be-», «er-» («produziert», «verpackt»); con «ge-» in mezzo nei verbi separabili («hergestellt»). L'italiano dice spesso «si»: «qui si fa il pane» è «Hier wird Brot gebacken». Resta possibile anche «man», con il verbo all'attivo: «Man mischt die Zutaten.»",
+      "grammar": "Finora hai detto chi fa una cosa: «Die Fabrik verpackt die Nudeln.» Quando conta l'azione e non chi la compie, il tedesco usa il passivo: «werden» coniugato al secondo posto e il participio passato in fondo. «Die Nudeln werden verpackt» = la pasta viene confezionata. L'oggetto della frase attiva diventa il soggetto, e «werden» si accorda con il nuovo soggetto: «das Brot wird», «die Brote werden». L'ausiliare è «werden»: non «kommen», come l'italiano «viene», e non «sein», che indica uno stato (lo vedrai alla fine dell'unità). Il participio lo conosci dal Perfekt: «gemischt», «gebacken»; senza «ge-» con «-ieren» e con i prefissi «ver-», «be-», «er-» («produziert», «verpackt»); con «ge-» in mezzo nei verbi separabili («hergestellt»). L'italiano dice spesso «si»: «qui si fa il pane» è «Hier wird Brot gebacken». Resta possibile anche «man», con il verbo all'attivo: «Man mischt die Zutaten.»",
       "grammarTag": "passive-present",
       "intro": {
         "text": "Passivo presente: «werden» al secondo posto + participio in fondo. «Das Brot wird gebacken»; «Die Nudeln werden verpackt». Con «man» il verbo resta attivo.",
@@ -384,7 +390,7 @@
             "mischen",
             "zutat"
           ],
-          "explanation": "L'oggetto «die Zutaten» diventa il soggetto: è plurale, quindi «werden». «man» sparisce: nel passivo non si dice chi fa l'azione.",
+          "explanation": "L'oggetto «die Zutaten» diventa il soggetto: è plurale, quindi «werden». «man» sparisce: nel passivo non serve dire chi fa l'azione.",
           "prompt": "«Man mischt die Zutaten in einer großen Maschine.» Quale frase dice la stessa cosa al passivo?",
           "optionsIn": "learned",
           "options": [
@@ -491,7 +497,9 @@
             "Das Getreide wird im Sommer geerntet.",
             "Im Sommer wird das Getreide geerntet.",
             "Getreide wird im Sommer geerntet.",
-            "Im Sommer wird Getreide geerntet."
+            "Im Sommer wird Getreide geerntet.",
+            "Man erntet das Getreide im Sommer.",
+            "Im Sommer erntet man das Getreide."
           ],
           "full": "Das Getreide wird im Sommer geerntet.",
           "id": "hier-wird-brot-gebacken-t-ernte",
@@ -699,7 +707,7 @@
           "pos": "noun",
           "id": "metzger",
           "term": "Metzger",
-          "meaning": "macellaio (parola del sud e dell'ovest; al nord e al centro si dice anche «Fleischer»)",
+          "meaning": "macellaio (parola soprattutto del sud e dell'ovest; al nord e all'est si dice «Fleischer»)",
           "level": "B1",
           "gender": "masculine",
           "plural": "Metzger",
@@ -864,7 +872,7 @@
           "meaning": "mestiere manuale, artigianato",
           "level": "B1",
           "gender": "neuter",
-          "plural": null,
+          "plural": "Handwerke",
           "examples": [
             {
               "text": "Ein Handwerker lernt sein Handwerk in drei Jahren.",
@@ -1416,7 +1424,7 @@
             },
             {
               "text": "Das Museum wurde zwei Jahre lang renoviert.",
-              "translation": "Il museo è stato ristrutturato per due anni."
+              "translation": "I lavori di ristrutturazione del museo sono durati due anni."
             }
           ]
         },
@@ -1815,7 +1823,8 @@
             "Im Jahr 1950 wurde die Firma gegründet.",
             "Die Firma ist 1950 gegründet worden.",
             "Die Firma ist im Jahr 1950 gegründet worden.",
-            "1950 ist die Firma gegründet worden."
+            "1950 ist die Firma gegründet worden.",
+            "Im Jahr 1950 ist die Firma gegründet worden."
           ],
           "full": "Die Firma wurde 1950 gegründet.",
           "id": "das-haus-wurde-gebaut-t-gegruendet",
@@ -2107,7 +2116,7 @@
           "pos": "verb",
           "id": "einbauen",
           "term": "einbauen",
-          "meaning": "inserire, incassare (una finestra, una cucina)",
+          "meaning": "mettere dentro, incassare (un pezzo, una finestra, una cucina)",
           "level": "B1",
           "separable": true,
           "auxiliary": "hat",
@@ -2275,7 +2284,7 @@
           "pos": "noun",
           "id": "ersatzteil",
           "term": "Ersatzteil",
-          "meaning": "pezzo di ricambio (si trova anche «der Ersatzteil»)",
+          "meaning": "pezzo di ricambio (più raro: «der Ersatzteil»)",
           "level": "B1",
           "gender": "neuter",
           "plural": "Ersatzteile",
@@ -2449,7 +2458,8 @@
             "Das Kabel muss gewechselt werden.",
             "Man muss das Kabel austauschen.",
             "Man muss das Kabel ersetzen.",
-            "Man muss das Kabel wechseln."
+            "Man muss das Kabel wechseln.",
+            "Das Kabel muss man austauschen."
           ],
           "full": "Das Kabel muss ausgetauscht werden.",
           "id": "das-muss-erledigt-werden-t-kabel",
@@ -2605,7 +2615,7 @@
           "items": [
             "schraube"
           ],
-          "explanation": "È «die Schraube». Molti nomi in «-e» sono femminili, e fra gli attrezzi ne trovi diversi: «die Schraube», «die Zange», «die Lampe».",
+          "explanation": "È «die Schraube». Molti nomi in «-e» sono femminili, e in officina ne trovi diversi: «die Schraube», «die Zange», «die Lampe».",
           "noun": "Schraube",
           "answer": "feminine",
           "id": "das-muss-erledigt-werden-g-schraube",
@@ -2753,7 +2763,7 @@
           "pos": "noun",
           "id": "schild",
           "term": "Schild",
-          "meaning": "cartello, insegna",
+          "meaning": "cartello, insegna («der Schild», maschile, è lo scudo)",
           "level": "B1",
           "gender": "neuter",
           "plural": "Schilder",
@@ -3079,7 +3089,7 @@
             "voruebergehend",
             "geschlossen"
           ],
-          "explanation": "È uno stato: «ist geschlossen». «vorübergehend» dice che non durerà: lo leggi spesso sui cartelli.",
+          "explanation": "È uno stato: «ist geschlossen». Di un negozio si dice anche «hat geschlossen». «vorübergehend» dice che non durerà: lo leggi spesso sui cartelli.",
           "prompt": "Il negozio è temporaneamente chiuso.",
           "answers": [
             "Der Laden ist vorübergehend geschlossen.",
@@ -3087,7 +3097,9 @@
             "Der Laden hat vorübergehend geschlossen.",
             "Das Geschäft hat vorübergehend geschlossen.",
             "Der Laden ist vorübergehend zu.",
-            "Das Geschäft ist vorübergehend zu."
+            "Das Geschäft ist vorübergehend zu.",
+            "Der Laden hat vorübergehend zu.",
+            "Das Geschäft hat vorübergehend zu."
           ],
           "full": "Der Laden ist vorübergehend geschlossen.",
           "id": "der-laden-ist-geschlossen-t-voruebergehend",
@@ -3126,7 +3138,8 @@
             "Den Notausgang darf man nicht abschließen.",
             "Man darf den Notausgang nicht abschließen.",
             "Der Notausgang darf nicht abgesperrt werden.",
-            "Der Notausgang darf nicht zugeschlossen werden."
+            "Der Notausgang darf nicht zugeschlossen werden.",
+            "Der Notausgang darf nicht verschlossen werden."
           ],
           "full": "Der Notausgang darf nicht abgeschlossen werden.",
           "id": "der-laden-ist-geschlossen-t-notausgang",
@@ -3269,7 +3282,7 @@
             "voruebergehend",
             "sperren"
           ],
-          "explanation": "«vorübergehend» ha l'accento sulla «ü»: vor-Ü-ber-ge-hend. In «gesperrt» la «sp» si legge «schp». «Notausgang» ha l'accento su «Not», con la «o» lunga.",
+          "explanation": "«vorübergehend» ha l'accento sulla «ü»: vo-RÜ-ber-ge-hend. In «gesperrt» la «sp» si legge «schp». «Notausgang» ha l'accento su «Not», con la «o» lunga.",
           "phrase": "Der Notausgang ist vorübergehend gesperrt.",
           "meaning": "L'uscita di emergenza è temporaneamente chiusa.",
           "id": "der-laden-ist-geschlossen-p-notausgang",
