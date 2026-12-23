@@ -244,6 +244,7 @@
           ],
           "explanation": "Dove va il divano? «Wohin?»: accusativo. «die Wand» è femminile, quindi «an die Wand». Con «an der Wand» si direbbe dove si trova.",
           "prompt": "Il divano va contro la parete.",
+          "optionsIn": "learned",
           "options": [
             "Das Sofa kommt an die Wand.",
             "Das Sofa kommt an der Wand.",
@@ -263,6 +264,7 @@
           ],
           "explanation": "«Wohin?»: accusativo. «die Treppe» è femminile singolare: «unter die Treppe». Con «unter der Treppe» si direbbe dove si trova.",
           "prompt": "Lo scatolone va sotto la scala.",
+          "optionsIn": "learned",
           "options": [
             "Der Karton kommt unter der Treppe.",
             "Der Karton kommt unter die Treppe.",
@@ -281,6 +283,7 @@
           ],
           "explanation": "Dove va la lampada? «Wohin?»: accusativo, «an die Decke». «die Decke» è il soffitto, ma anche la coperta.",
           "prompt": "La lampada va al soffitto.",
+          "optionsIn": "learned",
           "options": [
             "Die Lampe kommt an der Decke.",
             "Die Lampe kommt an den Decke.",
@@ -682,6 +685,7 @@
           ],
           "explanation": "Muovo la tazza: «stellen» + accusativo. «der Tisch» è maschile: «auf den Tisch». «stehen» vuol dire essere in piedi.",
           "prompt": "Metto la tazza sul tavolo.",
+          "optionsIn": "learned",
           "options": [
             "Ich stelle die Tasse auf der Tisch.",
             "Ich stehe die Tasse auf den Tisch.",
@@ -700,6 +704,7 @@
           ],
           "explanation": "Il libro sta già lì: «liegen» + dativo, «auf dem Tisch». «legen» è il verbo del movimento: «Ich lege das Buch auf den Tisch».",
           "prompt": "Il libro è sul tavolo.",
+          "optionsIn": "learned",
           "options": [
             "Das Buch liegt auf dem Tisch.",
             "Das Buch liegt auf den Tisch.",
@@ -718,6 +723,7 @@
           ],
           "explanation": "Qui «hängen» vuol dire appendere, con l'accusativo: «an die Wand». «die Wand» è femminile. Con «wir» il verbo finisce in «-en».",
           "prompt": "Appendiamo il quadro alla parete.",
+          "optionsIn": "learned",
           "options": [
             "Wir hängen das Bild an den Wand.",
             "Wir hängen das Bild an die Wand.",
@@ -1202,6 +1208,7 @@
           ],
           "explanation": "«für» vuole l'accusativo: il pronome è «ihn», non «er» né «ihm».",
           "prompt": "Il regalo è per lui.",
+          "optionsIn": "learned",
           "options": [
             "Das Geschenk ist für er.",
             "Das Geschenk ist für ihn.",
@@ -1220,6 +1227,7 @@
           ],
           "explanation": "«durch» vuole sempre l'accusativo. «der Park» è maschile: «durch den Park».",
           "prompt": "Andiamo attraverso il parco.",
+          "optionsIn": "learned",
           "options": [
             "Wir gehen durch dem Park.",
             "Wir gehen durch der Park.",
@@ -1238,6 +1246,7 @@
           ],
           "explanation": "«um» = intorno a, sempre con l'accusativo. «der Tisch» è maschile: «um den Tisch». Con l'ora «um» è «alle»: «um acht Uhr».",
           "prompt": "Siamo seduti intorno al tavolo.",
+          "optionsIn": "learned",
           "options": [
             "Wir sitzen um den Tisch.",
             "Wir sitzen um dem Tisch.",
@@ -1741,6 +1750,7 @@
           ],
           "explanation": "«mit» vuole il dativo. Al plurale: «den» e una «-n» sul nome: «Kinder» → «Kindern».",
           "prompt": "Giochiamo con i bambini.",
+          "optionsIn": "learned",
           "options": [
             "Wir spielen mit den Kinder.",
             "Wir spielen mit den Kindern.",
@@ -1759,6 +1769,7 @@
           ],
           "explanation": "Il plurale «Autos» finisce in «-s»: al dativo non si aggiunge nessuna «-n». «fahren» con un mezzo di trasporto vuole «sein».",
           "prompt": "Siamo andati con le auto.",
+          "optionsIn": "learned",
           "options": [
             "Wir sind mit den Autosn gefahren.",
             "Wir sind mit die Autos gefahren.",
@@ -1778,6 +1789,7 @@
           ],
           "explanation": "Il plurale «Bewohner» non finisce in «-n»: al dativo diventa «Bewohnern». «mit» vuole il dativo, «den» è l'articolo del dativo plurale.",
           "prompt": "Parlo con gli abitanti.",
+          "optionsIn": "learned",
           "options": [
             "Ich spreche mit den Bewohner.",
             "Ich spreche mit die Bewohnern.",
@@ -2249,6 +2261,7 @@
           ],
           "explanation": "«man» vuole la terza persona singolare: «trennt». «der Müll» è maschile e «trennen» vuole l'accusativo: «den Müll».",
           "prompt": "Qui si separa la spazzatura.",
+          "optionsIn": "learned",
           "options": [
             "Hier trennt man den Müll.",
             "Hier trennen man den Müll.",
@@ -2268,6 +2281,7 @@
           ],
           "explanation": "«der Staubsauger» è maschile: dopo «mit» il dativo è «dem». «sauber machen» = pulire, con l'accusativo: «den Boden».",
           "prompt": "Con l'aspirapolvere si pulisce il pavimento.",
+          "optionsIn": "learned",
           "options": [
             "Mit den Staubsauger macht man den Boden sauber.",
             "Mit dem Staubsauger macht man den Boden sauber.",
@@ -2287,6 +2301,7 @@
           ],
           "explanation": "Dopo «aber» la frase principale mantiene l'ordine normale: soggetto e poi verbo in seconda posizione. «sauber» e «schmutzig» restano uguali dopo «ist».",
           "prompt": "La cucina è pulita, ma il bagno è sporco.",
+          "optionsIn": "learned",
           "options": [
             "Die Küche sauber ist, aber das Bad ist schmutzig.",
             "Die Küche ist sauber, aber das Bad schmutzig ist.",

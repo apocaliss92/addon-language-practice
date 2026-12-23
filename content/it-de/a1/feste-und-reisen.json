@@ -246,6 +246,7 @@
           "explanation": "Davanti a un mese si usa «im» (in dem): im Mai. «in» da solo e «am» non vanno con i mesi.",
           "type": "choice",
           "prompt": "Come dici «Compio gli anni a maggio»?",
+          "optionsIn": "learned",
           "options": [
             "Ich habe in Mai Geburtstag.",
             "Ich habe am Mai Geburtstag.",
@@ -263,6 +264,7 @@
           "explanation": "«der März» è marzo e si scrive con l'umlaut. Maggio è «der Mai».",
           "type": "choice",
           "prompt": "Che cosa vuol dire «der März»?",
+          "optionsIn": "known",
           "options": [
             "marzo",
             "maggio",
@@ -281,6 +283,7 @@
           "explanation": "Davanti a un mese si usa «im»: im April. «in» da solo e «am» non vanno con i mesi.",
           "type": "choice",
           "prompt": "Come dici «ad aprile»?",
+          "optionsIn": "learned",
           "options": [
             "in April",
             "im April",
@@ -708,6 +711,7 @@
           "explanation": "Per la data serve l'ordinale, non il numero: «dritte» (da drei, irregolare). Dopo «am» prende -n: «am dritten».",
           "type": "choice",
           "prompt": "Come dici «Il mio compleanno è il tre maggio»?",
+          "optionsIn": "learned",
           "options": [
             "Mein Geburtstag ist am drei Mai.",
             "Mein Geburtstag ist am dritte Mai.",
@@ -725,6 +729,7 @@
           "explanation": "«Herzlichen Glückwunsch!» si dice per un compleanno o una buona notizia. A Natale si dice «Frohe Weihnachten!».",
           "type": "choice",
           "prompt": "Che cosa vuol dire «Herzlichen Glückwunsch!»?",
+          "optionsIn": "known",
           "options": [
             "Auguri!",
             "Buon viaggio!",
@@ -742,6 +747,7 @@
           "explanation": "«Ostern» è Pasqua. Natale è «Weihnachten» e l'ultimo dell'anno è «Silvester».",
           "type": "choice",
           "prompt": "Che cosa vuol dire «Ostern»?",
+          "optionsIn": "known",
           "options": [
             "Natale",
             "San Silvestro",
@@ -1171,6 +1177,7 @@
           "explanation": "Per il tempo serve «es» e il verbo «sein»: «Es ist kalt.» Il tedesco non usa «machen» per questo.",
           "type": "choice",
           "prompt": "Come dici «Fa freddo»?",
+          "optionsIn": "learned",
           "options": [
             "Es macht kalt.",
             "Es ist kalt.",
@@ -1188,6 +1195,7 @@
           "explanation": "«heiß» è molto caldo. «kalt» è freddo, non caldo: è un falso amico.",
           "type": "choice",
           "prompt": "Che cosa vuol dire «heiß»?",
+          "optionsIn": "known",
           "options": [
             "freddo",
             "molto caldo",
@@ -1205,6 +1213,7 @@
           "explanation": "Le stagioni vogliono «im», come i mesi: im Winter, im Sommer.",
           "type": "choice",
           "prompt": "Come dici «In inverno»?",
+          "optionsIn": "learned",
           "options": [
             "In Winter",
             "Am Winter",
@@ -1648,6 +1657,7 @@
           "explanation": "«Sono stato» si rende con «war»: Ich war. Il perfetto con «haben» e «gewesen» non va bene qui.",
           "type": "choice",
           "prompt": "Come dici «Sono stato al mare»?",
+          "optionsIn": "learned",
           "options": [
             "Ich habe am Meer gewesen.",
             "Ich bin am Meer.",
@@ -1665,6 +1675,7 @@
           "explanation": "«der Koffer» è la valigia. Il plurale è uguale: «die Koffer».",
           "type": "choice",
           "prompt": "Che cosa vuol dire «der Koffer»?",
+          "optionsIn": "known",
           "options": [
             "la valigia",
             "il biglietto",
@@ -1682,6 +1693,7 @@
           "explanation": "«der See» è il lago, maschile. Il mare è «das Meer».",
           "type": "choice",
           "prompt": "Che cosa vuol dire «der See»?",
+          "optionsIn": "known",
           "options": [
             "il mare",
             "il lago",
@@ -1699,6 +1711,7 @@
           "explanation": "«leer» è vuoto. Il contrario è «voll».",
           "type": "choice",
           "prompt": "Che cosa vuol dire «leer»?",
+          "optionsIn": "known",
           "options": [
             "pieno",
             "vuoto",
@@ -2110,6 +2123,7 @@
           "explanation": "Il participio «gepackt» sta in fondo alla frase. «den Koffer» è l'accusativo maschile.",
           "type": "choice",
           "prompt": "Come dici «Ho preparato la valigia»?",
+          "optionsIn": "learned",
           "options": [
             "Ich habe den Koffer gepackt.",
             "Ich habe gepackt den Koffer.",
@@ -2127,6 +2141,7 @@
           "explanation": "«nichts» è niente, «etwas» è qualcosa, «alles» è tutto.",
           "type": "choice",
           "prompt": "Che cosa vuol dire «nichts»?",
+          "optionsIn": "known",
           "options": [
             "qualcosa",
             "tutto",
@@ -2144,6 +2159,7 @@
           "explanation": "Il participio di «fragen» è «gefragt» e va in fondo. In italiano si chiede «a» qualcuno; «fragen» vuole l'accusativo, senza preposizione.",
           "type": "choice",
           "prompt": "Come dici «Ho chiesto ad Anna»?",
+          "optionsIn": "learned",
           "options": [
             "Ich habe Anna gefragt.",
             "Ich habe gefragt Anna.",
@@ -2162,6 +2178,7 @@
           "explanation": "«noch nicht» sta prima del participio. «kein» si usa con un nome, non con un verbo.",
           "type": "choice",
           "prompt": "Come dici «Non ho ancora fatto la valigia»?",
+          "optionsIn": "learned",
           "options": [
             "Ich habe nicht noch gepackt.",
             "Ich habe noch nicht gepackt.",
@@ -2600,6 +2617,7 @@
           "explanation": "Con «fahren» verso un luogo il perfetto vuole «sein»: «bin gefahren». Il participio chiude la frase.",
           "type": "choice",
           "prompt": "Come dici «Sono andato a Roma» (in macchina)?",
+          "optionsIn": "learned",
           "options": [
             "Ich habe nach Rom gefahren.",
             "Ich bin nach Rom fahren.",
@@ -2617,6 +2635,7 @@
           "explanation": "«bleiben» vuole «sein»: «bin geblieben». Il participio è «geblieben» e non cambia mai.",
           "type": "choice",
           "prompt": "Come dici «Ieri sono rimasto a casa»?",
+          "optionsIn": "learned",
           "options": [
             "Ich bin gestern zu Hause geblieben.",
             "Ich habe gestern zu Hause geblieben.",
@@ -2634,6 +2653,7 @@
           "explanation": "«vorgestern» è l'altro ieri: due giorni fa. «gestern» è ieri.",
           "type": "choice",
           "prompt": "Che cosa vuol dire «vorgestern»?",
+          "optionsIn": "known",
           "options": [
             "ieri",
             "domani",
@@ -2651,6 +2671,7 @@
           "explanation": "«das Ausland» è l'estero, neutro. Il confine è «die Grenze».",
           "type": "choice",
           "prompt": "Che cosa vuol dire «das Ausland»?",
+          "optionsIn": "known",
           "options": [
             "l'estero",
             "l'aeroporto",

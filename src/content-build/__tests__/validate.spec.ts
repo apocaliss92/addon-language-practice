@@ -81,6 +81,25 @@ describe('answer keys, against the real checker', () => {
     expect(codes(out.findings)).toContain('distractor-accepted')
   })
 
+  it('refuses a choice that does not say which language its options are in, in a lesson and in the placement test', () => {
+    const bare = (e: Exercise): Exercise => {
+      if (e.type !== 'choice') return e
+      const { optionsIn: _dropped, ...rest } = e
+      return rest
+    }
+    const out = build({ unit: withExercise(0, bare) })
+    expect(out.findings.find((f) => f.code === 'choice-options-language')?.severity).toBe('error')
+    expect(out.failed).toBe(true)
+    const placement = samplePlacement()
+    const placed = build({ placement: { ...placement, items: placement.items.map((i) => ({ ...i, exercise: bare(i.exercise) })) } })
+    expect(codes(placed.findings)).toContain('choice-options-language')
+  })
+
+  it('takes "neither" as the answer for options that are in no language', () => {
+    const out = build({ unit: withExercise(0, (e) => (e.type === 'choice' ? { ...e, optionsIn: 'neither' } : e)) })
+    expect(codes(out.findings)).not.toContain('choice-options-language')
+  })
+
   it('refuses a fill whose answer in the blank is not the full sentence', () => {
     const out = build({ unit: withExercise(2, (e) => (e.type === 'fill' ? { ...e, full: 'Der Hund bellt.' } : e)) })
     expect(codes(out.findings)).toContain('full-mismatch')

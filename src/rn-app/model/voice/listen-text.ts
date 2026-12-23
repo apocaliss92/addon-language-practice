@@ -32,14 +32,16 @@ function learnedForms(item: Item, language: Language): readonly string[] {
 }
 
 /**
- * The right option of a choice, when the DATA says it is a text of the learned language: the sentence, when the option
- * fills a blank of it; else the option itself when it is a form of one of the items the exercise tests. The language of
- * an option is never guessed from its letters: a choice that names no item, or whose right option is not a form of its
- * items (a meaning in the learner's language, a free phrase), has nothing to read.
+ * The right option of a choice, when the DATA says it is a text of the learned language. The exercise says which
+ * language its options are in: learned, and the option is read exactly as written, also when it names no item; known
+ * or neither, and there is nothing to read. An exercise written before that field falls back on what else the data
+ * holds: the sentence, when the option fills a blank of it; else the option when it is a form of an item it tests.
+ * The language of an option is never guessed from its letters.
  */
 export function choiceSpeechOf(exercise: Extract<Exercise, { readonly type: 'choice' }>, language: Language, itemOf: ItemLookup): string | null {
   const option = exercise.options[exercise.answer] ?? ''
   if (option === '') return null
+  if (exercise.optionsIn !== undefined) return exercise.optionsIn === 'learned' ? option : null
   if (exercise.prompt.includes(BLANK)) return exercise.prompt.replace(BLANK, option)
   const tested = exercise.items.flatMap((id) => itemOf(id) ?? [])
   return tested.some((item) => learnedForms(item, language).includes(option)) ? option : null

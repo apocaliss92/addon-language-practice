@@ -261,6 +261,7 @@
           "explanation": "«wehtun» si separa: «tut» al secondo posto e «weh» in fondo. «der Kopf» è maschile.",
           "type": "choice",
           "prompt": "Come dici «Mi fa male la testa»?",
+          "optionsIn": "learned",
           "options": [
             "Ich tue weh am Kopf.",
             "Mein Kopf hat weh.",
@@ -278,6 +279,7 @@
           "explanation": "«der Rücken» è la schiena. Il braccio è «der Arm» e la gamba «das Bein».",
           "type": "choice",
           "prompt": "Che cosa vuol dire «der Rücken»?",
+          "optionsIn": "known",
           "options": [
             "la schiena",
             "il braccio",
@@ -295,6 +297,7 @@
           "explanation": "«die Beine» è plurale, quindi il verbo fa «tun». Con un singolare, «tut».",
           "type": "choice",
           "prompt": "Meine Beine ___ weh. Quale forma?",
+          "optionsIn": "learned",
           "options": [
             "tut",
             "tun",
@@ -719,6 +722,7 @@
           "explanation": "«seit zwei Tagen» è un blocco fisso: dopo «seit» c'è il dativo. «von» non va bene in questo senso.",
           "type": "choice",
           "prompt": "Come dici «Ho la febbre da due giorni»?",
+          "optionsIn": "learned",
           "options": [
             "Ich habe Fieber von zwei Tagen.",
             "Ich habe seit zwei Tage Fieber.",
@@ -736,6 +740,7 @@
           "explanation": "«die Praxis» è lo studio del medico. La farmacia è «die Apotheke».",
           "type": "choice",
           "prompt": "Che cosa vuol dire «die Praxis»?",
+          "optionsIn": "known",
           "options": [
             "lo studio medico",
             "la farmacia",
@@ -753,6 +758,7 @@
           "explanation": "«gesund» vuol dire sano, il contrario di «krank».",
           "type": "choice",
           "prompt": "Come dici «Sto bene, non sono malato»?",
+          "optionsIn": "learned",
           "options": [
             "Ich bin krank.",
             "Ich bin müde.",
@@ -1171,6 +1177,7 @@
           "explanation": "L'imperativo con «du» non ha «-st» e di solito non ha il pronome: «Trink!».",
           "type": "choice",
           "prompt": "A un amico dici «Bevi molto tè!» Quale frase?",
+          "optionsIn": "learned",
           "options": [
             "Trinkst viel Tee!",
             "Trink viel Tee!",
@@ -1188,6 +1195,7 @@
           "explanation": "A più amici si usa la forma «ihr» senza pronome: «Bleibt!». «Bleib» è per una persona.",
           "type": "choice",
           "prompt": "Dici a due amici «Restate a casa!» Quale frase?",
+          "optionsIn": "learned",
           "options": [
             "Bleib zu Hause!",
             "Bleibt zu Hause!",
@@ -1205,6 +1213,7 @@
           "explanation": "«nehmen» cambia vocale: «du nimmst» e l'imperativo mantiene la «i»: «Nimm!».",
           "type": "choice",
           "prompt": "Dici a un amico «Prendi una pastiglia!» Quale frase?",
+          "optionsIn": "learned",
           "options": [
             "Nehm eine Tablette!",
             "Nimmst eine Tablette!",
@@ -1632,6 +1641,7 @@
           "explanation": "Con «du» il verbo fa «sollst». «soll» è per «ich», «er», «sie», «es».",
           "type": "choice",
           "prompt": "Der Arzt sagt, du ___ mehr schlafen. Quale forma?",
+          "optionsIn": "learned",
           "options": [
             "soll",
             "sollt",
@@ -1650,6 +1660,7 @@
           "explanation": "Con «ich» il verbo fa «soll». L'infinito «machen» va in fondo alla frase.",
           "type": "choice",
           "prompt": "Come dici «Il medico mi dice di fare sport»?",
+          "optionsIn": "learned",
           "options": [
             "Der Arzt sagt, ich soll Sport machen.",
             "Der Arzt sagt, ich sollen Sport machen.",
@@ -1668,6 +1679,7 @@
           "explanation": "«einmal» vuol dire una volta e «täglich» ogni giorno.",
           "type": "choice",
           "prompt": "Che cosa vuol dire «einmal täglich»?",
+          "optionsIn": "known",
           "options": [
             "una volta alla settimana",
             "una volta al giorno",
@@ -2113,6 +2125,7 @@
           "explanation": "Per un orario si dice «Das passt mir gut». «gefallen» direbbe che ti piace.",
           "type": "choice",
           "prompt": "Come dici «Mi va bene» per un orario?",
+          "optionsIn": "learned",
           "options": [
             "Das passt mich gut.",
             "Das gefällt mir gut.",
@@ -2131,6 +2144,7 @@
           "explanation": "«von» indica l'inizio e «bis» la fine dell'intervallo.",
           "type": "choice",
           "prompt": "Che cosa vuol dire «von acht bis zwölf Uhr»?",
+          "optionsIn": "known",
           "options": [
             "dalle otto alle dodici",
             "dalle dodici alle otto",
@@ -2148,6 +2162,7 @@
           "explanation": "Al telefono lo si dice a chi aspetta: un attimo, per favore.",
           "type": "choice",
           "prompt": "Che cosa vuol dire «Einen Moment, bitte!»?",
+          "optionsIn": "known",
           "options": [
             "Subito!",
             "Un momento fa.",

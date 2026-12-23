@@ -249,6 +249,7 @@
           "explanation": "Con «ich» «können» fa «kann»: «kannst» è di «du». L'altro verbo resta all'infinito, in fondo alla frase.",
           "type": "choice",
           "prompt": "Come si dice «So nuotare»?",
+          "optionsIn": "learned",
           "options": [
             "Ich können schwimmen.",
             "Ich kannst schwimmen.",
@@ -267,6 +268,7 @@
           "explanation": "Con «er» si dice «kann», come con «ich». «können» è la forma di «wir» e «sie» (loro).",
           "type": "choice",
           "prompt": "Quale frase è giusta?",
+          "optionsIn": "learned",
           "options": [
             "Er kann gut tanzen.",
             "Er können gut tanzen.",
@@ -285,6 +287,7 @@
           "explanation": "«spielen» vuol dire giocare, e anche suonare uno strumento.",
           "type": "choice",
           "prompt": "Che cosa significa «Ich spiele Klavier»?",
+          "optionsIn": "known",
           "options": [
             "Suono il pianoforte.",
             "Compro un pianoforte.",
@@ -714,6 +717,7 @@
           "explanation": "Con «ich» «wollen» fa «will». «sehen» è all'infinito in fondo; «Film» è maschile e oggetto: «einen Film».",
           "type": "choice",
           "prompt": "Come dici «Voglio vedere un film»?",
+          "optionsIn": "learned",
           "options": [
             "Ich willst einen Film sehen.",
             "Ich will sehen einen Film.",
@@ -731,6 +735,7 @@
           "explanation": "«langweilig» è noioso, e «interessant» il suo contrario: interessante.",
           "type": "choice",
           "prompt": "Che cosa significa «langweilig»?",
+          "optionsIn": "known",
           "options": [
             "interessante",
             "noioso",
@@ -749,6 +754,7 @@
           "explanation": "Con «du» «wollen» fa «willst». Nella domanda il verbo è per primo e «hören» chiude la frase.",
           "type": "choice",
           "prompt": "Chiedi a un amico: «Vuoi ascoltare musica?»",
+          "optionsIn": "learned",
           "options": [
             "Will du Musik hören?",
             "Willst du Musik hören?",
@@ -1202,6 +1208,7 @@
           "explanation": "«nicht müssen» vuol dire che non è necessario. Per dire che è vietato si usa un altro verbo, che vedremo.",
           "type": "choice",
           "prompt": "Che cosa significa «Du musst nicht kommen»?",
+          "optionsIn": "known",
           "options": [
             "Non devi venire: non è necessario.",
             "Non puoi venire.",
@@ -1219,6 +1226,7 @@
           "explanation": "«fertig» è finito, pronto. «schnell» è veloce, e «leider» è purtroppo.",
           "type": "choice",
           "prompt": "Hai finito di studiare. Che cosa dici?",
+          "optionsIn": "learned",
           "options": [
             "Ich bin schnell.",
             "Ich bin leider.",
@@ -1236,6 +1244,7 @@
           "explanation": "Con «ich» «müssen» fa «muss», senza l'umlaut. «lernen» resta all'infinito.",
           "type": "choice",
           "prompt": "Come dici «Devo studiare»?",
+          "optionsIn": "learned",
           "options": [
             "Ich musst lernen.",
             "Ich muss lernen.",
@@ -1716,6 +1725,7 @@
           "explanation": "«nicht dürfen» vuol dire che è vietato. È diverso da «nicht müssen», che vuol dire non è necessario.",
           "type": "choice",
           "prompt": "Che cosa significa «Du darfst hier nicht rauchen»?",
+          "optionsIn": "known",
           "options": [
             "Non vuoi fumare qui.",
             "Qui non devi fumare per forza.",
@@ -1734,6 +1744,7 @@
           "explanation": "«Darf ich ...?» chiede il permesso. «Muss ich ...?» chiede se è obbligatorio. Con «ich» si dice «darf».",
           "type": "choice",
           "prompt": "Come chiedi il permesso di aprire la finestra?",
+          "optionsIn": "learned",
           "options": [
             "Muss ich das Fenster öffnen?",
             "Darf ich das Fenster öffnen?",
@@ -2213,6 +2224,7 @@
           "explanation": "Dopo «denn» l'ordine è quello normale: soggetto e poi verbo. «muss» è secondo e «lernen» chiude la frase.",
           "type": "choice",
           "prompt": "Quale frase è giusta? «Non vengo, perché devo studiare.»",
+          "optionsIn": "learned",
           "options": [
             "Ich komme nicht, denn ich muss lernen.",
             "Ich komme nicht, denn muss ich lernen.",
@@ -2230,6 +2242,7 @@
           "explanation": "«Tut mir leid» vuol dire mi dispiace. «Viel Spaß!» si dice a chi va a divertirsi.",
           "type": "choice",
           "prompt": "Rifiuti un invito con gentilezza. Che cosa dici?",
+          "optionsIn": "learned",
           "options": [
             "Tut mir leid, ich habe keine Zeit.",
             "Viel Spaß, ich habe keine Zeit.",

@@ -294,6 +294,7 @@
           ],
           "explanation": "«ein Gerät» è neutro, quindi il pronome relativo è «das». Non è «dass» (quello serve dopo «glauben», «sagen»). Il pronome non si omette, e il verbo va in fondo: «das gut funktioniert».",
           "prompt": "Questo è un apparecchio che funziona bene.",
+          "optionsIn": "learned",
           "options": [
             "Das ist ein Gerät, dass gut funktioniert.",
             "Das ist ein Gerät, der gut funktioniert.",
@@ -312,6 +313,7 @@
           ],
           "explanation": "Il pronome relativo segue il genere del nome a cui si riferisce: «der Freund» è maschile, quindi «der». Nella relativa è il soggetto, quindi «der» e non «den». «dass» non è un pronome relativo.",
           "prompt": "Ho un amico che ha una stampante nuova.",
+          "optionsIn": "learned",
           "options": [
             "Ich habe einen Freund, der einen neuen Drucker hat.",
             "Ich habe einen Freund, die einen neuen Drucker hat.",
@@ -330,6 +332,7 @@
           ],
           "explanation": "«Kabel» è qui plurale: il pronome relativo plurale è «die». Il verbo concorda con il plurale («sind», non «ist») e sta in fondo: «die zu kurz sind».",
           "prompt": "Questi sono i cavi che sono troppo corti.",
+          "optionsIn": "learned",
           "options": [
             "Das sind die Kabel, das zu kurz sind.",
             "Das sind die Kabel, die zu kurz ist.",
@@ -775,6 +778,7 @@
           ],
           "explanation": "«die App» è femminile: il pronome relativo è «die». Il pronome non si omette mai, e non si usa «dass». Il soggetto della relativa è «ich», quindi «die» è l'oggetto; il verbo va in fondo.",
           "prompt": "Questa è l'app che uso ogni giorno.",
+          "optionsIn": "learned",
           "options": [
             "Das ist die App ich jeden Tag benutze.",
             "Das ist die App, dass ich jeden Tag benutze.",
@@ -793,6 +797,7 @@
           ],
           "explanation": "«der Film» è maschile e nella relativa è l'oggetto di «gesehen habe»: accusativo maschile, «den». Il soggetto è «ich». L'ausiliare «habe» va in fondo.",
           "prompt": "Questo è il film che ho visto ieri.",
+          "optionsIn": "learned",
           "options": [
             "Das ist der Film, den ich gestern gesehen habe.",
             "Das ist der Film, der ich gestern gesehen habe.",
@@ -812,6 +817,7 @@
           ],
           "explanation": "«das Programm» è neutro: «das». Il Perfekt di «herunterladen» è «heruntergeladen» (verbo separabile: «ge» tra prefisso e radice, forte: «-en»). «habe» va in fondo.",
           "prompt": "Questo è il programma che ho scaricato.",
+          "optionsIn": "learned",
           "options": [
             "Das ist das Programm, das ich herunterladen habe.",
             "Das ist das Programm, den ich heruntergeladen habe.",
@@ -1290,6 +1296,7 @@
           ],
           "explanation": "«der Mann» è maschile: «der». Le virgole sono due. Dopo la seconda il verbo della principale viene subito: «ist Handwerker». Il mestiere non vuole l'articolo.",
           "prompt": "L'uomo che abita accanto è un artigiano.",
+          "optionsIn": "learned",
           "options": [
             "Der Mann, die nebenan wohnt, ist Handwerker.",
             "Der Mann, dass nebenan wohnt, ist Handwerker.",
@@ -1309,6 +1316,7 @@
           ],
           "explanation": "«die Hausmeisterin» è femminile: «die». Nella relativa il verbo va in fondo («uns hilft»). Dopo la seconda virgola la principale riprende con il verbo: «ist sehr hilfsbereit». «dass» non è un pronome relativo.",
           "prompt": "La custode che ci aiuta è molto disponibile.",
+          "optionsIn": "learned",
           "options": [
             "Die Hausmeisterin, die uns hilft, ist sehr hilfsbereit.",
             "Die Hausmeisterin, der uns hilft, ist sehr hilfsbereit.",
@@ -1327,6 +1335,7 @@
           ],
           "explanation": "«der Hammer» è l'oggetto di «suche»: accusativo maschile, «den»; il soggetto è «ich». «liegen» indica dove sta: «auf dem Tisch» (dativo). Dopo la seconda virgola viene il verbo: «liegt».",
           "prompt": "Il martello che cerco è sul tavolo.",
+          "optionsIn": "learned",
           "options": [
             "Der Hammer, der ich suche, liegt auf dem Tisch.",
             "Der Hammer, den ich suche, auf dem Tisch liegt.",
@@ -1795,6 +1804,7 @@
           ],
           "explanation": "«der Föhn» è maschile: la risposta accusativa è «keinen». «keine» è femminile o plurale, «kein» ha bisogno del nome, «keiner» è nominativo.",
           "prompt": "Hai un asciugacapelli? – No, non ne ho.",
+          "optionsIn": "learned",
           "options": [
             "Hast du einen Föhn? – Nein, ich habe keine.",
             "Hast du einen Föhn? – Nein, ich habe kein.",
@@ -1813,6 +1823,7 @@
           ],
           "explanation": "«die Batterie» è femminile: senza il nome resta «eine». «einen» sarebbe maschile, «eins» neutro; «ein» da solo non si può dire.",
           "prompt": "Io ho una batteria. Anche tu ne hai una?",
+          "optionsIn": "learned",
           "options": [
             "Ich habe eine Batterie. Hast du auch eine?",
             "Ich habe eine Batterie. Hast du auch einen?",
@@ -1832,6 +1843,7 @@
           ],
           "explanation": "«der Wecker» è maschile e qui è il soggetto («Einer ist kaputt»): nominativo maschile «einer». «einen» è accusativo, «eins» neutro, «ein» da solo non si dice.",
           "prompt": "Ho due sveglie. Una è rotta.",
+          "optionsIn": "learned",
           "options": [
             "Ich habe zwei Wecker. Eins ist kaputt.",
             "Ich habe zwei Wecker. Einen ist kaputt.",
@@ -2336,6 +2348,7 @@
           ],
           "explanation": "«beim» = «bei dem»: «beim Kochen» = mentre cucino; «das Kochen» è un nome neutro. Dopo «Beim Kochen» (primo posto) viene il verbo: «höre ich». «im» sarebbe «in dem».",
           "prompt": "Mentre cucino ascolto la musica.",
+          "optionsIn": "learned",
           "options": [
             "Beim Kochen ich höre Musik.",
             "Beim Kochen hören ich Musik.",
@@ -2355,6 +2368,7 @@
           ],
           "explanation": "«mit» vuole il dativo: «mit dieser Erklärung» (femminile). Nel Perfekt: «habe ... verstanden», con il participio in fondo. «die Erklärung» e «die Lösung» sono femminili, come i nomi in «-ung» nati da un verbo.",
           "prompt": "Con questa spiegazione ho capito la soluzione.",
+          "optionsIn": "learned",
           "options": [
             "Mit dieser Erklärung habe ich die Lösung verstanden.",
             "Mit diese Erklärung habe ich die Lösung verstanden.",
@@ -2373,6 +2387,7 @@
           ],
           "explanation": "Con «einfach» + infinito si usa «zu» subito prima dell'ultimo verbo: «das Problem zu lösen». Ci vuole la virgola prima dell'infinito con «zu».",
           "prompt": "Non è facile risolvere il problema.",
+          "optionsIn": "learned",
           "options": [
             "Es ist nicht einfach, das Problem lösen.",
             "Es ist nicht einfach, das Problem lösen zu.",

@@ -261,6 +261,7 @@
           "explanation": "«mit» vuole sempre il dativo. «der Bus» è maschile: «dem Bus». «den» è l'accusativo e dopo «mit» non va.",
           "type": "choice",
           "prompt": "Quale forma completa la frase? «Ich fahre mit ___ Bus.»",
+          "optionsIn": "learned",
           "options": [
             "dem",
             "den",
@@ -279,6 +280,7 @@
           "explanation": "«die U-Bahn» è femminile: dopo «mit» il dativo fa «der».",
           "type": "choice",
           "prompt": "Come si completa «Ich fahre mit ___ U-Bahn»?",
+          "optionsIn": "learned",
           "options": [
             "dem",
             "der",
@@ -298,6 +300,7 @@
           "explanation": "A piedi si dice «zu Fuß gehen»: «fahren» è per chi usa un mezzo. «zu Fuß» è un blocco fisso, senza «mit».",
           "type": "choice",
           "prompt": "Come dici «Vado a piedi alla stazione»?",
+          "optionsIn": "learned",
           "options": [
             "Ich fahre zu Fuß zum Bahnhof.",
             "Ich gehe mit Fuß zum Bahnhof.",
@@ -747,6 +750,7 @@
           "explanation": "Con «wohin?» («in» + movimento) si usa l'accusativo. «der Park» è maschile: «den Park». «dem» sarebbe il dativo («im Park»).",
           "type": "choice",
           "prompt": "Wohin gehst du? — Ich gehe in ___ Park. Quale forma?",
+          "optionsIn": "learned",
           "options": [
             "den",
             "dem",
@@ -765,6 +769,7 @@
           "explanation": "«ist» indica dove si trova: «wo?», quindi il dativo. «die Stadt» è femminile: «in der». «in die» è per chi va in città.",
           "type": "choice",
           "prompt": "Anna è già in città. Quale forma completa «Anna ist ___ Stadt»?",
+          "optionsIn": "learned",
           "options": [
             "in die",
             "in der",
@@ -1221,6 +1226,7 @@
           "explanation": "«geradeaus» vuol dire dritto, senza girare. Per girare si usa «abbiegen» con «links» o «rechts».",
           "type": "choice",
           "prompt": "Il passante dice: «Gehen Sie geradeaus.» Che cosa devi fare?",
+          "optionsIn": "known",
           "options": [
             "Girare subito a sinistra",
             "Andare sempre dritto",
@@ -1240,6 +1246,7 @@
           "explanation": "«an der Ampel» è il luogo (il semaforo), «links» la direzione: a sinistra. «ab» in fondo fa parte di «abbiegen».",
           "type": "choice",
           "prompt": "«Biegen Sie an der Ampel links ab.» Dove giri?",
+          "optionsIn": "known",
           "options": [
             "Al semaforo, a sinistra",
             "All'incrocio, a destra",
@@ -1257,6 +1264,7 @@
           "explanation": "«rechts» è destra, «links» è sinistra. Il prefisso «ab» va in fondo alla frase.",
           "type": "choice",
           "prompt": "Quale frase vuol dire «Giri a destra»?",
+          "optionsIn": "learned",
           "options": [
             "Biegen Sie links ab.",
             "Gehen Sie immer geradeaus.",
@@ -1705,6 +1713,7 @@
           "explanation": "Con città e paesi senza articolo si usa «nach»: «nach Italien», «nach Berlin». «zum» serve con un nome con articolo.",
           "type": "choice",
           "prompt": "Wir fahren ___ Italien. Quale parola?",
+          "optionsIn": "learned",
           "options": [
             "zum",
             "nach",
@@ -1722,6 +1731,7 @@
           "explanation": "«der Flughafen» è maschile e ha l'articolo: si usa «zu» → «zum». «nach» è per città e paesi senza articolo.",
           "type": "choice",
           "prompt": "Anna fährt ___ Flughafen. Quale forma?",
+          "optionsIn": "learned",
           "options": [
             "nach",
             "zur",
@@ -1739,6 +1749,7 @@
           "explanation": "«zu Hause» dice dove sei. «nach Hause» dice dove vai: «Ich gehe nach Hause».",
           "type": "choice",
           "prompt": "Ich bin ___ Hause. (Sono a casa: dove sei)",
+          "optionsIn": "learned",
           "options": [
             "zu",
             "nach",
@@ -2172,6 +2183,7 @@
           "explanation": "«die Linie» è femminile: «welche Linie». «welcher» è per i maschili, «welches» per i neutri.",
           "type": "choice",
           "prompt": "___ Linie fährt zum Rathaus? Quale forma?",
+          "optionsIn": "learned",
           "options": [
             "Welcher",
             "Welche",
@@ -2189,6 +2201,7 @@
           "explanation": "«der Bus» è maschile e qui è complemento oggetto: all'accusativo «welchen Bus». «welcher Bus» sarebbe il soggetto.",
           "type": "choice",
           "prompt": "___ Bus nehme ich? (accusativo)",
+          "optionsIn": "learned",
           "options": [
             "Welcher",
             "Welches",
@@ -2207,6 +2220,7 @@
           "explanation": "Qui «der Platz» è la piazza. In altri contesti vuol dire anche posto. «am» è «an dem».",
           "type": "choice",
           "prompt": "Che cosa vuol dire «Platz» in «Das Rathaus ist am Platz»?",
+          "optionsIn": "known",
           "options": [
             "piazza",
             "ponte",
@@ -2596,6 +2610,7 @@
           "explanation": "«die Firma» è l'azienda. Per la firma sotto un documento si dice «die Unterschrift»: attenzione al falso amico.",
           "type": "choice",
           "prompt": "Anna arbeitet in der Firma. Dove lavora Anna?",
+          "optionsIn": "known",
           "options": [
             "In un'azienda",
             "In una scuola",
@@ -2613,6 +2628,7 @@
           "explanation": "Il verbo sta sempre al secondo posto. Se «Jeden Tag» è al primo, il soggetto viene dopo il verbo: «fahre ich».",
           "type": "choice",
           "prompt": "Quale frase ha l'ordine giusto?",
+          "optionsIn": "learned",
           "options": [
             "Jeden Tag ich fahre ins Büro.",
             "Jeden Tag fahre ich ins Büro.",

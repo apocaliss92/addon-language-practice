@@ -251,6 +251,7 @@
           ],
           "explanation": "Dopo «gestern» il verbo resta secondo: «habe ich». Il participio «gelesen» sta in fondo alla frase.",
           "prompt": "Ieri ho letto il giornale.",
+          "optionsIn": "learned",
           "options": [
             "Gestern ich habe die Zeitung gelesen.",
             "Gestern habe ich die Zeitung gelesen.",
@@ -271,6 +272,7 @@
           ],
           "explanation": "«schreiben» è forte: il participio è «geschrieben», non «geschreibt». Con «schreiben» si usa «haben», mai «sein».",
           "prompt": "Ho scritto un messaggio a Lena.",
+          "optionsIn": "learned",
           "options": [
             "Ich habe Lena eine Nachricht geschreibt.",
             "Ich habe Lena eine Nachricht schreiben.",
@@ -784,6 +786,7 @@
           ],
           "explanation": "«abholen» (andare a prendere) è separabile: il «ge-» va in mezzo, «ab-ge-holt». Non si dice «geabholt». In italiano c'è «sono andato», ma «abholen» ha un oggetto (die Kinder) e vuole «haben».",
           "prompt": "Sono andato a prendere i bambini.",
+          "optionsIn": "learned",
           "options": [
             "Ich habe die Kinder geabholt.",
             "Ich habe die Kinder abgeholt.",
@@ -803,6 +806,7 @@
           ],
           "explanation": "«weggehen» indica un movimento: come «gehen» vuole «sein». Il participio è «weggegangen».",
           "prompt": "Mia è andata via presto.",
+          "optionsIn": "learned",
           "options": [
             "Mia hat früh weggegangen.",
             "Mia ist früh geweggegangen.",
@@ -822,6 +826,7 @@
           ],
           "explanation": "Il participio è «aus-ge-macht», tutto in una parola e in fondo alla frase.",
           "prompt": "Ho spento la lampada.",
+          "optionsIn": "learned",
           "options": [
             "Ich habe die Lampe ausgemacht.",
             "Ich habe die Lampe gemacht aus.",
@@ -1313,6 +1318,7 @@
           ],
           "explanation": "«verlieren» comincia con «ver-»: niente «ge-». È un verbo forte: «verloren».",
           "prompt": "Ho perso il portafoglio.",
+          "optionsIn": "learned",
           "options": [
             "Ich habe mein Portemonnaie geverloren.",
             "Ich habe mein Portemonnaie verloren.",
@@ -1332,6 +1338,7 @@
           ],
           "explanation": "«bezahlen» comincia con «be-»: il participio è «bezahlt», senza «ge-».",
           "prompt": "Ho pagato la spesa.",
+          "optionsIn": "learned",
           "options": [
             "Ich habe den Einkauf gebezahlt.",
             "Ich habe den Einkauf bezahlen.",
@@ -1351,6 +1358,7 @@
           ],
           "explanation": "«benutzen» vuole l'accusativo. «der Computer» è maschile: al posto del nome si dice «ihn».",
           "prompt": "Mia hat den Computer benutzt. Ich habe ___ auch benutzt.",
+          "optionsIn": "learned",
           "options": [
             "ihn",
             "er",
@@ -1854,6 +1862,7 @@
           ],
           "explanation": "«einschlafen» è un cambio di stato: «sein». Il participio è «ein-ge-schlafen».",
           "prompt": "Mia si è addormentata presto.",
+          "optionsIn": "learned",
           "options": [
             "Mia hat früh eingeschlafen.",
             "Mia ist früh eingeschlafen.",
@@ -1873,6 +1882,7 @@
           ],
           "explanation": "«rennen» è uno spostamento: «sein». Il participio è irregolare: «gerannt». Per «alla stazione» si dice «zum Bahnhof».",
           "prompt": "Siamo corsi alla stazione.",
+          "optionsIn": "learned",
           "options": [
             "Wir haben zum Bahnhof gerannt.",
             "Wir sind zum Bahnhof gerennt.",
@@ -1893,6 +1903,7 @@
           ],
           "explanation": "«springen» con una direzione («in den Fluss») vuole «sein». Il participio forte è «gesprungen».",
           "prompt": "Lui è saltato nel fiume.",
+          "optionsIn": "learned",
           "options": [
             "Er ist in den Fluss gesprungen.",
             "Er hat in den Fluss gesprungen.",
@@ -1912,6 +1923,7 @@
           ],
           "explanation": "«nach Hause» indica dove vai; «zu Hause» dove sei. «kommen» ha una meta, quindi «sein».",
           "prompt": "Siamo tornati a casa bagnati.",
+          "optionsIn": "learned",
           "options": [
             "Wir sind nass zu Hause gekommen.",
             "Wir haben nass nach Hause gekommen.",
@@ -2328,6 +2340,7 @@
           ],
           "explanation": "La domanda sì/no comincia dal verbo: «Hast du...». «schon» sta prima del participio, che va in fondo. «frühstücken» vuole «haben».",
           "prompt": "Hai già fatto colazione?",
+          "optionsIn": "learned",
           "options": [
             "Hast du gefrühstückt schon?",
             "Hast du schon gefrühstückt?",
@@ -2348,6 +2361,7 @@
           ],
           "explanation": "«noch nicht» (non ancora) sta prima del participio. «schon nicht» non esiste con questo senso.",
           "prompt": "Non ho ancora mangiato.",
+          "optionsIn": "learned",
           "options": [
             "Ich habe schon nicht gegessen.",
             "Ich habe nicht noch gegessen.",
@@ -2368,6 +2382,7 @@
           ],
           "explanation": "«noch nie» = mai. Il participio di «sein» è «gewesen» e vuole «sein». Non si raddoppia la negazione: «nicht nie» è sbagliato.",
           "prompt": "Non sono mai stato allo zoo.",
+          "optionsIn": "learned",
           "options": [
             "Ich bin noch nie im Zoo gewesen.",
             "Ich habe noch nie im Zoo gewesen.",
@@ -2387,6 +2402,7 @@
           ],
           "explanation": "In italiano si dice «mi sono fatto» (essere), in tedesco «duschen» vuole «haben» e ha il participio regolare «geduscht». È giusto anche «Ich habe mich geduscht».",
           "prompt": "Mi sono fatto la doccia.",
+          "optionsIn": "learned",
           "options": [
             "Ich bin mich geduscht.",
             "Ich habe geduschen.",

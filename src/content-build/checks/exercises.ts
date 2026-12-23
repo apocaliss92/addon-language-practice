@@ -146,6 +146,8 @@ function checkOne(ref: ExerciseRef, model: PairModel, items: ReadonlyMap<string,
   switch (exercise.type) {
     case 'choice':
       findings.push(...checkChoiceLike(ref, exercise.prompt, exercise.options, exercise.answer, to))
+      // Without it the app cannot tell whether the right option may be read aloud; `neither` is the explicit "no language".
+      if (exercise.optionsIn === undefined) findings.push(error('choice-options-language', file, `choice ${exercise.id} does not say which language its options are in: set optionsIn to learned, known or neither (digits, a formula)`, [exercise.id]))
       break
     case 'listening':
       findings.push(...checkChoiceLike(ref, '', exercise.options, exercise.answer, known))

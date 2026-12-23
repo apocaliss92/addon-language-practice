@@ -259,6 +259,7 @@
           ],
           "explanation": "L'anno non vuole «in»: «1998» oppure «im Jahr 1998». «Geboren sein» si forma con «sein»: «ich bin geboren».",
           "prompt": "Sono nato nel 1998.",
+          "optionsIn": "learned",
           "options": [
             "Ich bin in 1998 geboren.",
             "Ich bin 1998 geboren.",
@@ -277,6 +278,7 @@
           ],
           "explanation": "«sterben» indica un cambiamento di stato: ausiliare «sein». Il participio è forte: «gestorben».",
           "prompt": "Mia nonna è morta nel 2015.",
+          "optionsIn": "learned",
           "options": [
             "Meine Großmutter hat 2015 gestorben.",
             "Meine Großmutter ist 2015 gestorbt.",
@@ -296,6 +298,7 @@
           ],
           "explanation": "«Million» è femminile e si scrive a parte: «eine Million». Il resto è una parola sola, con le unità prima delle decine: 365 = «dreihundertfünfundsechzig». «dreihundertsechsundfünfzig» è 356. «Mille» si dice «tausend», senza articolo.",
           "prompt": "1.000.365 in tedesco si dice:",
+          "optionsIn": "learned",
           "options": [
             "ein Million dreihundertfünfundsechzig",
             "eine Million dreihundertsechsundfünfzig",
@@ -724,6 +727,7 @@
           ],
           "explanation": "«fa» davanti al tempo si dice «vor» + dativo. Il plurale «Tage» diventa «Tagen» al dativo. Con «seit» il senso sarebbe «da tre giorni».",
           "prompt": "Ho visto Mia tre giorni fa.",
+          "optionsIn": "learned",
           "options": [
             "Ich habe Mia vor drei Tagen gesehen.",
             "Ich habe Mia seit drei Tagen gesehen.",
@@ -742,6 +746,7 @@
           ],
           "explanation": "«Monate» al dativo plurale prende la «-n»: «vor zwei Monaten». «ankommen» è un movimento: ausiliare «sein».",
           "prompt": "Siamo arrivati due mesi fa.",
+          "optionsIn": "learned",
           "options": [
             "Wir sind vor zwei Monate angekommen.",
             "Wir sind vor zwei Monaten angekommen.",
@@ -761,6 +766,7 @@
           ],
           "explanation": "«später» è «più tardi»; «früher» è «una volta, in passato». Il participio «gearbeitet» va in fondo.",
           "prompt": "Mia ha studiato a Roma e più tardi ha lavorato a Milano.",
+          "optionsIn": "learned",
           "options": [
             "Mia hat in Rom studiert und früher in Mailand gearbeitet.",
             "Mia hat in Rom studiert und später in Mailand arbeiten.",
@@ -1235,6 +1241,7 @@
           ],
           "explanation": "Il Präteritum di «wollen» è «wollte». Con «früher» all'inizio il verbo resta secondo: «wollte ich». «werden» è l'infinito e va in fondo; il mestiere non ha articolo.",
           "prompt": "Una volta volevo diventare attrice.",
+          "optionsIn": "learned",
           "options": [
             "Früher ich wollte Schauspielerin werden.",
             "Früher wollte ich werden Schauspielerin.",
@@ -1255,6 +1262,7 @@
           ],
           "explanation": "Dopo «weil» il verbo coniugato è l'ultimo: «arbeiten musste». «musste» non ha dieresi, e «ich» ed «er» hanno la stessa forma. Dopo «weil» c'è una virgola.",
           "prompt": "Ho disdetto perché dovevo lavorare.",
+          "optionsIn": "learned",
           "options": [
             "Ich habe abgesagt, weil ich arbeiten musste.",
             "Ich habe abgesagt, weil ich musste arbeiten.",
@@ -1274,6 +1282,7 @@
           ],
           "explanation": "«werden» indica un cambiamento: ausiliare «sein». Il participio è «geworden». Il mestiere non ha articolo.",
           "prompt": "Mio fratello è diventato medico.",
+          "optionsIn": "learned",
           "options": [
             "Mein Bruder hat Arzt geworden.",
             "Mein Bruder ist Arzt geworden.",
@@ -1763,6 +1772,7 @@
           ],
           "explanation": "«durfte» è il Präteritum di «dürfen», senza dieresi. «Videospiele» è plurale: con «kein» diventa «keine». L'infinito «spielen» va in fondo.",
           "prompt": "Non potevo giocare ai videogiochi.",
+          "optionsIn": "learned",
           "options": [
             "Ich durfte kein Videospiele spielen.",
             "Ich durften keine Videospiele spielen.",
@@ -1781,6 +1791,7 @@
           ],
           "explanation": "Lo diceva un'altra persona: «sollte». Dopo «dass» il verbo coniugato «sollte» è l'ultimo, dopo l'infinito «gehen». La virgola prima di «dass» è obbligatoria.",
           "prompt": "Mio padre ha detto che dovevo andare a letto presto.",
+          "optionsIn": "learned",
           "options": [
             "Mein Vater hat gesagt, dass ich sollte früh ins Bett gehen.",
             "Mein Vater hat gesagt, dass ich früh ins Bett sollte gehen.",
@@ -1800,6 +1811,7 @@
           ],
           "explanation": "«verbieten» comincia con «ver-»: il participio non ha «ge-», è «verboten». La persona è al dativo: «mir».",
           "prompt": "I miei genitori me l'hanno vietato.",
+          "optionsIn": "learned",
           "options": [
             "Meine Eltern haben mir das verboten.",
             "Meine Eltern haben mir das verbieten.",
@@ -2281,6 +2293,7 @@
           ],
           "explanation": "Un periodo del passato, una volta sola: «als». Dopo la subordinata il verbo viene prima del soggetto: «hatte ich». In «als ich klein war» il verbo è in fondo.",
           "prompt": "Quando ero piccola, avevo una bambola.",
+          "optionsIn": "learned",
           "options": [
             "Wenn ich klein war, hatte ich eine Puppe.",
             "Als ich klein war, hatte ich eine Puppe.",
@@ -2301,6 +2314,7 @@
           ],
           "explanation": "Dopo la frase con «als» viene il verbo («haben»), poi il soggetto («wir»). «im Kindergarten» e «auf dem Spielplatz» rispondono a «wo?»: dativo.",
           "prompt": "Quando eravamo all'asilo, giocavamo al parco giochi.",
+          "optionsIn": "learned",
           "options": [
             "Als wir im Kindergarten waren, wir haben auf dem Spielplatz gespielt.",
             "Als wir waren im Kindergarten, haben wir auf dem Spielplatz gespielt.",
@@ -2320,6 +2334,7 @@
           ],
           "explanation": "Ogni volta = «immer wenn», non «als». Il verbo «war» è in fondo; poi il verbo della principale viene prima del soggetto: «habe ich».",
           "prompt": "Ogni volta che ero triste, piangevo.",
+          "optionsIn": "learned",
           "options": [
             "Immer als ich traurig war, habe ich geweint.",
             "Immer wenn ich traurig war, ich habe geweint.",

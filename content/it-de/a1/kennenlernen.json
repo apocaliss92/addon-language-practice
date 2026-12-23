@@ -148,6 +148,7 @@
           "activity": "cards",
           "explanation": "«Hallo» si usa solo quando si incontra qualcuno. Per andare via si dice «Tschüss»: l'italiano «ciao» vale per entrambi, il tedesco no.",
           "prompt": "Incontri un amico e vuoi salutarlo. Quale parola usi?",
+          "optionsIn": "learned",
           "options": [
             "Tschüss",
             "Hallo",
@@ -165,6 +166,7 @@
           "activity": "cards",
           "explanation": "«Morgen» significa mattina, quindi «Guten Morgen» è il saluto del mattino. «Guten Abend» è per la sera e «Gute Nacht» solo per andare a dormire.",
           "prompt": "Sono le otto di mattina. Come saluti?",
+          "optionsIn": "learned",
           "options": [
             "Guten Abend",
             "Gute Nacht",
@@ -199,6 +201,7 @@
           "activity": "cards",
           "explanation": "«Gute Nacht» si dice solo quando si va a dormire, come «buonanotte». «Guten Abend» si dice invece quando si incontra qualcuno la sera.",
           "prompt": "Vai a letto e saluti la tua famiglia. Cosa dici?",
+          "optionsIn": "learned",
           "options": [
             "Gute Nacht",
             "Guten Tag",
@@ -216,6 +219,7 @@
           "activity": "cards",
           "explanation": "Tra amici, andando via, si dice «Tschüss». «Hallo» è solo per salutare all'arrivo e «Gute Nacht» solo prima di dormire.",
           "prompt": "Lasci un amico dopo un caffè. Cosa gli dici?",
+          "optionsIn": "learned",
           "options": [
             "Hallo",
             "Gute Nacht",
@@ -504,6 +508,7 @@
           "activity": "cards",
           "explanation": "«Wie heißt du?» vuol dire «come ti chiami?», ma in tedesco non c'è nessun «ti». «Wie bist du?» chiederebbe invece com'è una persona.",
           "prompt": "Come chiedi a un amico «Come ti chiami?»",
+          "optionsIn": "learned",
           "options": [
             "Wie bist du?",
             "Wie heißt du?",
@@ -522,6 +527,7 @@
           "activity": "cards",
           "explanation": "«ich» è «io» e «heiße» è la forma di «heißen» per «ich»: «Ich heiße Lena» vuol dire «Mi chiamo Lena». In tedesco «ich» va sempre detto; in italiano di solito si omette.",
           "prompt": "Che cosa significa «Ich heiße Lena»?",
+          "optionsIn": "known",
           "options": [
             "Ti chiami Lena",
             "Si chiama Lena",
@@ -556,6 +562,7 @@
           "activity": "cards",
           "explanation": "Si risponde a una presentazione con «Freut mich!», alla lettera «mi fa piacere». «Und du?» è la domanda di ritorno e «Tschüss» è un saluto di congedo.",
           "prompt": "Ti presentano una persona nuova e vuoi dire «piacere!». Cosa dici?",
+          "optionsIn": "learned",
           "options": [
             "Freut mich!",
             "Und du?",
@@ -937,6 +944,7 @@
           "activity": "cards",
           "explanation": "«bin» è «sono» (sein, con «ich») e «müde» è «stanco/a». «Mir geht's schlecht» sarebbe invece «sto male».",
           "prompt": "Che cosa significa «Ich bin müde»?",
+          "optionsIn": "known",
           "options": [
             "Sono stanco/a",
             "Sto male",
@@ -954,6 +962,7 @@
           "activity": "cards",
           "explanation": "«Wie geht's?» è una formula fissa, alla lettera «come va?». «Wie heißt du?» chiede il nome e «Wie bist du?» chiede com'è una persona.",
           "prompt": "Come chiedi a un amico «Come stai?»",
+          "optionsIn": "learned",
           "options": [
             "Wie heißt du?",
             "Wie bist du?",
@@ -1026,6 +1035,7 @@
           "activity": "cards",
           "explanation": "Per dire come stai si usa «Mir geht's gut», alla lettera «a me va bene». «Du bist gut» parla di te, non di come sto, e «heißen» serve solo per i nomi.",
           "prompt": "Un amico ti chiede «Wie geht's?». Stai bene. Cosa rispondi?",
+          "optionsIn": "learned",
           "options": [
             "Du bist gut.",
             "Mir geht's gut.",
@@ -1369,6 +1379,7 @@
           "activity": "cards",
           "explanation": "Con una persona che non conosci si usa «Sie», e il verbo prende la forma «heißen». «Wie heißt du?» è per gli amici; «Wie heißt Sie?» è sbagliato, perché il «Sie» non usa la terza persona singolare come il «Lei» italiano.",
           "prompt": "Chiedi il nome a una signora che non conosci. Cosa dici?",
+          "optionsIn": "learned",
           "options": [
             "Wie heißt du?",
             "Wie heißen Sie?",
@@ -1386,6 +1397,7 @@
           "activity": "cards",
           "explanation": "«Ihnen» è la forma di cortesia di «Sie» e si scrive con la maiuscola. «Wie geht's dir?» e «Wie geht's?» sono per gli amici.",
           "prompt": "Quale domanda è formale?",
+          "optionsIn": "learned",
           "options": [
             "Wie geht es Ihnen?",
             "Hallo, wie geht's dir?",
@@ -1404,6 +1416,7 @@
           "activity": "cards",
           "explanation": "Con un signore sconosciuto si usa «Sie». «sind» è la forma di «sein» per «Sie»; con «du» si dice «bist». «Sind du» o «Sind er» non esistono.",
           "prompt": "Parli con un signore sconosciuto: «Sind ___ Herr Braun?»",
+          "optionsIn": "learned",
           "options": [
             "du",
             "er",
@@ -1804,6 +1817,7 @@
           "activity": "cards",
           "explanation": "Dopo «Wo» il verbo viene subito: Wo - wohnst - du? Il verbo resta al secondo posto anche nelle domande con una parola interrogativa. «Wie wohnst du?» chiede com'è la tua casa, non dove.",
           "prompt": "Come chiedi a un amico «Dove abiti?»",
+          "optionsIn": "learned",
           "options": [
             "Wohnst wo du?",
             "Wo wohnst du?",
@@ -1821,6 +1835,7 @@
           "activity": "cards",
           "explanation": "Quando non hai capito, dici «Wie bitte?», alla lettera «come, per favore?». «Danke» è grazie e «Freut mich» è piacere.",
           "prompt": "Non hai capito bene quello che ti hanno detto. Cosa dici?",
+          "optionsIn": "learned",
           "options": [
             "Danke",
             "Freut mich",
@@ -1839,6 +1854,7 @@
           "activity": "cards",
           "explanation": "Quando qualcuno dice «Danke!», si risponde «Bitte!»: è il «prego» tedesco. «Nein» è no e «Hallo» è un saluto.",
           "prompt": "Un amico ti dice «Danke!». Come rispondi?",
+          "optionsIn": "learned",
           "options": [
             "Nein",
             "Bitte!",

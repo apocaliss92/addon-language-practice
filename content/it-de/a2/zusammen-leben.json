@@ -283,6 +283,7 @@
           ],
           "explanation": "«Was für ein ...?» chiede il tipo. «das Produkt» è neutro: «ein». Non «welcher» (maschile) e non «eine». È una domanda: il verbo sta al secondo posto, «ist das».",
           "prompt": "Che tipo di prodotto è questo?",
+          "optionsIn": "learned",
           "options": [
             "Welcher Produkt ist das?",
             "Was für eine Produkt ist das?",
@@ -301,6 +302,7 @@
           ],
           "explanation": "Al plurale dopo «Was für» non c'è articolo: «Was für Produkte». Il verbo resta al secondo posto: «kaufst du».",
           "prompt": "Che tipo di prodotti compri?",
+          "optionsIn": "learned",
           "options": [
             "Was für Produkte kaufst du?",
             "Was für eine Produkte kaufst du?",
@@ -319,6 +321,7 @@
           ],
           "explanation": "«der Föhn» è l'oggetto di «suchst»: accusativo, «einen». «für» non decide il caso: lo decide il verbo. Domanda: verbo al secondo posto.",
           "prompt": "Che tipo di asciugacapelli cerchi?",
+          "optionsIn": "learned",
           "options": [
             "Was für ein Föhn suchst du?",
             "Was für einem Föhn suchst du?",
@@ -790,6 +793,7 @@
           ],
           "explanation": "Dopo «alle» l'aggettivo prende «-en»: «alle neuen Nachbarn». Il verbo è al plurale: «sind».",
           "prompt": "Tutti i nuovi vicini sono simpatici.",
+          "optionsIn": "learned",
           "options": [
             "Alle neue Nachbarn sind nett.",
             "Alle neuer Nachbarn sind nett.",
@@ -808,6 +812,7 @@
           ],
           "explanation": "Dopo «einige» l'aggettivo prende «-e», come senza articolo: «einige neue Nachbarn». Il verbo è al plurale: «sind». «neuen» va dopo «alle».",
           "prompt": "Alcuni nuovi vicini sono simpatici.",
+          "optionsIn": "learned",
           "options": [
             "Einige neue Nachbarn sind nett.",
             "Einige neuen Nachbarn sind nett.",
@@ -826,6 +831,7 @@
           ],
           "explanation": "«wenige» + plurale = pochi; al singolare si dice «wenig» («wenig Zeit»). «Leute» è plurale: «sprechen». Dopo «drei» anche «Sprachen» è plurale.",
           "prompt": "Solo poche persone parlano tre lingue.",
+          "optionsIn": "learned",
           "options": [
             "Nur wenige Leute sprechen drei Sprache.",
             "Nur wenige Leute spricht drei Sprachen.",
@@ -1312,6 +1318,7 @@
           ],
           "explanation": "Dopo una frase negativa, per correggere si usa «sondern»: «nicht im Garten, sondern im Haus». «und» e «denn» non dicono «ma», e «sondern auch» va solo con «nicht nur».",
           "prompt": "Non festeggiamo in giardino, ma in casa.",
+          "optionsIn": "learned",
           "options": [
             "Wir feiern nicht im Garten, und im Haus.",
             "Wir feiern nicht im Garten, sondern auch im Haus.",
@@ -1331,6 +1338,7 @@
           ],
           "explanation": "«nicht nur ..., sondern auch ...» è una coppia fissa. Il verbo concorda con il soggetto plurale («helfen»), e «nur» al posto di «auch» cambierebbe il senso.",
           "prompt": "Non solo i bambini, ma anche i genitori aiutano.",
+          "optionsIn": "learned",
           "options": [
             "Nicht nur die Kinder, sondern auch die Eltern helfen.",
             "Nicht nur die Kinder, aber auch die Eltern helfen.",
@@ -1350,6 +1358,7 @@
           ],
           "explanation": "«stattfinden» è separabile: «findet» sta al secondo posto, «statt» in fondo. Senza «statt» il verbo non ha senso.",
           "prompt": "La festa di quartiere si svolge sabato.",
+          "optionsIn": "learned",
           "options": [
             "Das Straßenfest statt am Samstag findet.",
             "Das Straßenfest stattfindet am Samstag.",
@@ -1819,6 +1828,7 @@
           ],
           "explanation": "Alla domanda negativa si risponde «Doch» se la risposta è «sì, invece sì». «Nein» confermerebbe che non viene; «Doch, ich komme nicht» è contraddittorio.",
           "prompt": "Non vieni alla festa? – E invece sì, vengo.",
+          "optionsIn": "learned",
           "options": [
             "Kommst du nicht zur Party? – Nein, ich komme.",
             "Kommst du nicht zur Party? – Ja, ich komme nicht.",
@@ -1837,6 +1847,7 @@
           ],
           "explanation": "«zu» vuole il dativo: «zu dem» = «zum». «der Weihnachtsmarkt» è maschile, quindi «zum» (non «zur»). La data si dice «am ersten Dezember»; se apre la frase, il verbo viene subito dopo: «gehen wir».",
           "prompt": "Il primo dicembre andiamo al mercatino di Natale.",
+          "optionsIn": "learned",
           "options": [
             "Am ersten Dezember gehen wir zum Weihnachtsmarkt.",
             "Am ersten Dezember gehen wir zu Weihnachtsmarkt.",
@@ -1855,6 +1866,7 @@
           ],
           "explanation": "«Eigentlich» sta al primo posto, quindi il verbo («habe») viene subito dopo. «Hunger» si nega con «kein-»: «keinen Hunger». Il verbo è «haben», non «sein».",
           "prompt": "In realtà non ho fame.",
+          "optionsIn": "learned",
           "options": [
             "Eigentlich ich habe keinen Hunger.",
             "Eigentlich habe ich nicht Hunger.",
@@ -2337,6 +2349,7 @@
           ],
           "explanation": "Dopo «weil» il verbo coniugato («habe») va in fondo alla sua frase; il participio «entschieden» lo precede. «zu sehen» è un'altra frase, dopo la virgola.",
           "prompt": "Viaggio perché ho deciso di vedere di più.",
+          "optionsIn": "learned",
           "options": [
             "Ich reise, weil ich habe mich entschieden, mehr zu sehen.",
             "Ich reise, weil ich mich entschieden, mehr zu sehen habe.",
@@ -2355,6 +2368,7 @@
           ],
           "explanation": "Dopo «Möglichkeit» si usa «zu + infinito»: «mehr zu lernen». «zu» sta davanti al verbo, che resta all'infinito.",
           "prompt": "Ho la possibilità di imparare di più.",
+          "optionsIn": "learned",
           "options": [
             "Ich habe die Möglichkeit, mehr zu lernen.",
             "Ich habe die Möglichkeit, mehr lernen.",
@@ -2373,6 +2387,7 @@
           ],
           "explanation": "«kein Auto» nega; poi, per correggere, si usa «sondern»: una cosa esclude l'altra. «aber» non corregge.",
           "prompt": "Il mio desiderio non è un'auto, ma un viaggio.",
+          "optionsIn": "learned",
           "options": [
             "Mein Wunsch ist kein Auto, und eine Reise.",
             "Mein Wunsch ist kein Auto, aber eine Reise.",

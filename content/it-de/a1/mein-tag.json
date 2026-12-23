@@ -235,6 +235,7 @@
           "explanation": "«halb zehn» sono le nove e mezza: «halb» dice che manca mezz'ora alle dieci.",
           "type": "choice",
           "prompt": "«Es ist halb zehn»: che ora è?",
+          "optionsIn": "known",
           "options": [
             "Le dieci e mezza.",
             "Le nove e mezza.",
@@ -253,6 +254,7 @@
           "explanation": "«vor» è «prima di»: «Viertel vor neun» è un quarto prima delle nove, cioè le otto e tre quarti. «Viertel nach acht» sono invece le otto e un quarto.",
           "type": "choice",
           "prompt": "Come si dice «le nove meno un quarto»?",
+          "optionsIn": "learned",
           "options": [
             "Viertel nach acht",
             "halb neun",
@@ -270,6 +272,7 @@
           "explanation": "«früh» è «presto» e «spät» è «tardi». «kurz» si dice di una durata o di una lunghezza: breve.",
           "type": "choice",
           "prompt": "Come si dice «È presto»?",
+          "optionsIn": "learned",
           "options": [
             "Es ist früh.",
             "Es ist spät.",
@@ -675,6 +678,7 @@
           "explanation": "Il verbo coniugato è al secondo posto e il prefisso «auf» va in fondo alla frase.",
           "type": "choice",
           "prompt": "Come dici «Mi alzo presto»?",
+          "optionsIn": "learned",
           "options": [
             "Ich aufstehe früh.",
             "Ich stehe auf früh.",
@@ -692,6 +696,7 @@
           "explanation": "«anrufen» si separa: «rufe» è al secondo posto e «an» chiude la frase. La persona che chiami sta all'accusativo: «einen Freund».",
           "type": "choice",
           "prompt": "Come si dice «Chiamo un amico»?",
+          "optionsIn": "learned",
           "options": [
             "Ich rufe einen Freund an.",
             "Ich rufe an einen Freund.",
@@ -709,6 +714,7 @@
           "explanation": "«ausgehen» è uscire, per esempio con gli amici. «aufstehen» è alzarsi e «aufhören» è smettere.",
           "type": "choice",
           "prompt": "Quale verbo vuol dire «uscire per divertirsi»?",
+          "optionsIn": "learned",
           "options": [
             "aufstehen",
             "ausgehen",
@@ -1118,6 +1124,7 @@
           "explanation": "Con un giorno si usa «am»: «am Donnerstag». «um» è per le ore. Il prefisso «ein» resta in fondo alla frase.",
           "type": "choice",
           "prompt": "Come si dice «Il giovedì faccio la spesa»?",
+          "optionsIn": "learned",
           "options": [
             "Ich kaufe am Donnerstag ein.",
             "Ich kaufe um Donnerstag ein.",
@@ -1135,6 +1142,7 @@
           "explanation": "«Wann» chiede il tempo: quando. «was» è «che cosa» e «wo» è «dove».",
           "type": "choice",
           "prompt": "Come chiedi a un amico quando viene?",
+          "optionsIn": "learned",
           "options": [
             "Was kommst du?",
             "Wo kommst du?",
@@ -1152,6 +1160,7 @@
           "explanation": "Dopo il venerdì, «Freitag», viene il sabato: «Samstag». «Sonntag» è la domenica.",
           "type": "choice",
           "prompt": "Quale giorno viene subito dopo il venerdì?",
+          "optionsIn": "learned",
           "options": [
             "Donnerstag",
             "Samstag",
@@ -1571,6 +1580,7 @@
           "explanation": "Se la frase comincia con «Morgen», il verbo resta al secondo posto e il soggetto viene dopo: «Morgen koche ich». In italiano si può dire «Domani io cucino», in tedesco no.",
           "type": "choice",
           "prompt": "Domani cucino. Quale frase è giusta?",
+          "optionsIn": "learned",
           "options": [
             "Morgen ich koche.",
             "Ich morgen koche.",
@@ -1588,6 +1598,7 @@
           "explanation": "Con la minuscola «morgen» è «domani»; con la maiuscola «der Morgen» è la mattina.",
           "type": "choice",
           "prompt": "Che cosa significa «morgen» con la minuscola in «Ich koche morgen Suppe»?",
+          "optionsIn": "known",
           "options": [
             "la mattina",
             "domani",
@@ -1606,6 +1617,7 @@
           "explanation": "Dopo il pomeriggio viene la sera: «der Abend». «der Mittag» è mezzogiorno e viene prima.",
           "type": "choice",
           "prompt": "Quale parte del giorno viene subito dopo «der Nachmittag»?",
+          "optionsIn": "learned",
           "options": [
             "der Abend",
             "der Mittag",
@@ -2098,6 +2110,7 @@
           "explanation": "Con «er» la «a» di «fahren» diventa «ä»: «fährt». Il verbo sta al secondo posto, subito dopo il soggetto.",
           "type": "choice",
           "prompt": "Come si dice «Mio padre non guida mai»?",
+          "optionsIn": "learned",
           "options": [
             "Mein Vater fahrt nie Auto.",
             "Mein Vater nie fährt Auto.",
@@ -2115,6 +2128,7 @@
           "explanation": "Per andare con un mezzo (auto, autobus, treno) si dice «fahren». «gehen» è andare a piedi o andare via.",
           "type": "choice",
           "prompt": "Quale verbo usi per «andare con un mezzo», per esempio in macchina?",
+          "optionsIn": "learned",
           "options": [
             "gehen",
             "fahren",

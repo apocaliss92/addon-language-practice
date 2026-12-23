@@ -22,6 +22,15 @@ describe('content schema v2', () => {
     expect(verb).toMatchObject({ kind: 'word', pos: 'verb' })
   })
 
+  it('lets a choice say which language its options are in, and loads one that does not', () => {
+    const choice = lesson().exercises.find((e) => e.type === 'choice')
+    if (choice === undefined || choice.type !== 'choice') throw new Error('choice')
+    const { optionsIn: _dropped, ...older } = choice
+    expect(ExerciseSchema.safeParse(older).success).toBe(true)
+    for (const optionsIn of ['learned', 'known', 'neither']) expect(ExerciseSchema.safeParse({ ...older, optionsIn }).data).toMatchObject({ optionsIn })
+    expect(ExerciseSchema.safeParse({ ...older, optionsIn: 'german' }).success).toBe(false)
+  })
+
   it('refuses a noun field on a verb', () => {
     const verb = lesson().items.find((i) => i.id === 'aufstehen')
     expect(ItemSchema.safeParse({ ...verb, gender: 'masculine' }).success).toBe(false)

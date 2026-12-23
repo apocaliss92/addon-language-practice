@@ -38,8 +38,24 @@ function checkOptions(e: { readonly options: readonly string[]; readonly answer:
   if (new Set(e.options).size !== e.options.length) ctx.addIssue({ code: 'custom', message: 'duplicate options' })
 }
 
+/**
+ * The language the options of a choice are written in: the learned one, the known one, or neither (digits, a
+ * formula, a spelt-out sound). It decides whether the right option can be read aloud after the answer.
+ */
+export const OPTION_LANGUAGES = ['learned', 'known', 'neither'] as const
+export const OptionLanguageSchema = z.enum(OPTION_LANGUAGES)
+export type OptionLanguage = z.infer<typeof OptionLanguageSchema>
+
 export const ChoiceSchema = z
-  .strictObject({ ...common, type: z.literal('choice'), prompt: text, options, answer: z.number().int().min(0) })
+  .strictObject({
+    ...common,
+    type: z.literal('choice'),
+    prompt: text,
+    /** Optional so a bundle written before the field still loads; the validator asks for it on every choice. */
+    optionsIn: OptionLanguageSchema.optional(),
+    options,
+    answer: z.number().int().min(0),
+  })
   .superRefine(checkOptions)
 
 export const FillSchema = z.strictObject({

@@ -296,6 +296,7 @@
           ],
           "explanation": "Il Präteritum regolare è radice + «-te»: «suchen → suchte». «die Polizei» è singolare («sie»), quindi «suchte». Non si mescola con «hat»: o «hat gesucht» o «suchte».",
           "prompt": "La polizia cercò l'uomo per due ore.",
+          "optionsIn": "learned",
           "options": [
             "Die Polizei suchen den Mann zwei Stunden.",
             "Die Polizei hat suchte den Mann zwei Stunden.",
@@ -315,6 +316,7 @@
           ],
           "explanation": "La radice di «retten» finisce in «-t», quindi si inserisce «e»: «rettete». «die Feuerwehr» è singolare: «rettete», non «retteten». «hat» vuole il participio: «hat gerettet».",
           "prompt": "I vigili del fuoco salvarono il bambino.",
+          "optionsIn": "learned",
           "options": [
             "Die Feuerwehr rettete das Kind.",
             "Die Feuerwehr retteten das Kind.",
@@ -335,6 +337,7 @@
           ],
           "explanation": "«der Bericht» è maschile: all'accusativo «einen Bericht». «über» + accusativo quando si parla di un argomento: «über das Feuer». «das Radio» è neutro, a differenza dell'italiano.",
           "prompt": "Alla radio c'è un resoconto sull'incendio.",
+          "optionsIn": "learned",
           "options": [
             "Im Radio gibt es ein Bericht über das Feuer.",
             "Im Radio gibt es einen Bericht über dem Feuer.",
@@ -834,6 +837,7 @@
           ],
           "explanation": "«stehlen» è un verbo forte: «stahl» (ich/er). Non prende «-te»: «stehlte» non esiste. «gestohlen» è il participio e ha bisogno di «hat».",
           "prompt": "Il ladro rubò una borsa.",
+          "optionsIn": "learned",
           "options": [
             "Der Dieb stehlte eine Tasche.",
             "Der Dieb stohl eine Tasche.",
@@ -854,6 +858,7 @@
           ],
           "explanation": "«weglaufen» è separabile: «lief ... weg», con «weg» in fondo. Dopo «als» il verbo va in fondo e al passato è «kam» (verbo forte), non «kommte».",
           "prompt": "Il ladro scappò quando arrivò la polizia.",
+          "optionsIn": "learned",
           "options": [
             "Der Dieb lief weg, als die Polizei kam.",
             "Der Dieb lief weg, als die Polizei kommte.",
@@ -873,6 +878,7 @@
           ],
           "explanation": "«sehen» → «sah» (verbo forte): niente «-te», quindi né «sehte» né «sahte». «die Zeugin» è singolare: «sah», non «sahen». «der Mann» è l'oggetto: «den Mann».",
           "prompt": "La testimone vide l'uomo.",
+          "optionsIn": "learned",
           "options": [
             "Die Zeugin sehte den Mann.",
             "Die Zeugin sahte den Mann.",
@@ -1381,6 +1387,7 @@
           ],
           "explanation": "«denken» è un verbo misto: «dachte» (cambia la vocale, più «-te»). Non è «denkte». «es» vuole «brennt»; «gedacht» è un participio e senza «habe» non è un passato.",
           "prompt": "Pensavo che bruciasse.",
+          "optionsIn": "learned",
           "options": [
             "Ich denkte, es brennt.",
             "Ich dachte, es brennen.",
@@ -1400,6 +1407,7 @@
           ],
           "explanation": "«wissen → wusste», «brennen → brannte»: vocale nuova più «-te». Dopo «dass» il verbo va in fondo, ed è coniugato: «brannte», non l'infinito «brennen».",
           "prompt": "Sapevo che la candela era accesa.",
+          "optionsIn": "learned",
           "options": [
             "Ich wusste, dass die Kerze brannte.",
             "Ich wisste, dass die Kerze brannte.",
@@ -1418,6 +1426,7 @@
           ],
           "explanation": "«bringen → brachte» (verbo misto). «das Streichholz» fa il plurale con la dieresi: «die Streichhölzer». «der Nachbar» è singolare: «brachte».",
           "prompt": "Il vicino portò i fiammiferi.",
+          "optionsIn": "learned",
           "options": [
             "Der Nachbar bringte die Streichhölzer.",
             "Der Nachbar brachte die Streichholzer.",
@@ -1912,6 +1921,7 @@
           ],
           "explanation": "«Es war einmal» è la formula d'inizio delle fiabe. Dopo «es war» il nome è nominativo: «ein König», non «einen». «es gab» invece vuole l'accusativo: «einen König».",
           "prompt": "C'era una volta un re.",
+          "optionsIn": "learned",
           "options": [
             "Es war einmal einen König.",
             "Es gab einmal ein König.",
@@ -1931,6 +1941,7 @@
           ],
           "explanation": "«finden» è forte: «fand» (non «findete»). «der Wolf» è l'oggetto: accusativo, «einen Wolf». «im Wald» = «in dem Wald»: «in» + articolo si fonde.",
           "prompt": "La principessa trovò un lupo nel bosco.",
+          "optionsIn": "learned",
           "options": [
             "Die Prinzessin fand einen Wolf im Wald.",
             "Die Prinzessin findete einen Wolf im Wald.",
@@ -1950,6 +1961,7 @@
           ],
           "explanation": "«der Held» è maschile e singolare: «war». Dopo «sein» l'aggettivo resta senza desinenza: «mutig».",
           "prompt": "L'eroe era coraggioso.",
+          "optionsIn": "learned",
           "options": [
             "Der Held war mutige.",
             "Die Held war mutig.",
@@ -2437,6 +2449,7 @@
           ],
           "explanation": "Un periodo concluso nel passato: «als». Dopo «als ich klein war,» la frase principale comincia con il verbo: «sah ich». «fernsehen» è separabile: «sah ... fern».",
           "prompt": "Quando ero piccolo, guardavo la tv ogni giorno.",
+          "optionsIn": "learned",
           "options": [
             "Wenn ich klein war, sah ich jeden Tag fern.",
             "Als ich klein war, ich sah jeden Tag fern.",
@@ -2457,6 +2470,7 @@
           ],
           "explanation": "«jedes Mal» (ogni volta) vuole «wenn». Nella secondaria il verbo va in fondo e «einschalten» si riunisce: «einschalte». Poi la principale comincia con il verbo: «kommt Werbung».",
           "prompt": "Ogni volta che accendo la tv, c'è pubblicità.",
+          "optionsIn": "learned",
           "options": [
             "Jedes Mal, wenn ich den Fernseher einschalte, kommt Werbung.",
             "Jedes Mal, als ich den Fernseher einschalte, kommt Werbung.",
@@ -2475,6 +2489,7 @@
           ],
           "explanation": "Un fatto singolo nel passato: «als». «kommen» è forte: «kam» (non «kommte»). Dopo la virgola la principale comincia con il verbo: «war eine Serie».",
           "prompt": "Quando ieri sera sono tornato a casa, c'era una serie in tv.",
+          "optionsIn": "learned",
           "options": [
             "Wenn ich gestern Abend nach Hause kam, war eine Serie im Fernsehen.",
             "Als ich gestern Abend nach Hause kommte, war eine Serie im Fernsehen.",

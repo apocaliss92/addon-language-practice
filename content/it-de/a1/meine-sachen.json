@@ -297,6 +297,7 @@
           "explanation": "«Stuhl» è maschile: «der Stuhl», anche se in italiano «la sedia» è femminile. Il genere non segue l'italiano e va imparato con il nome.",
           "type": "choice",
           "prompt": "Come dici «la sedia»?",
+          "optionsIn": "learned",
           "options": [
             "die Stuhl",
             "der Stuhl",
@@ -314,6 +315,7 @@
           "explanation": "«Buch» è neutro: «das Buch». Il neutro non esiste in italiano, quindi per ogni nome conviene imparare subito l'articolo.",
           "type": "choice",
           "prompt": "Quale articolo ha «Buch» (libro)?",
+          "optionsIn": "learned",
           "options": [
             "das Buch",
             "der Buch",
@@ -331,6 +333,7 @@
           "explanation": "«Ich verstehe nicht» vuol dire non capisco. «Ich weiß nicht» vuol dire non lo so, ed è un'altra cosa.",
           "type": "choice",
           "prompt": "Non hai capito. Che cosa dici?",
+          "optionsIn": "learned",
           "options": [
             "Ich weiß nicht.",
             "Ich bin müde.",
@@ -452,6 +455,7 @@
           "explanation": "«Bild» è neutro (das Bild), quindi si riprende con «es». «Er» è per i nomi maschili, «sie» per i femminili.",
           "type": "choice",
           "prompt": "Das Bild ist gut. ___ ist hier. Quale parola sostituisce «das Bild»?",
+          "optionsIn": "learned",
           "options": [
             "Es",
             "Er",
@@ -781,6 +785,7 @@
           "explanation": "«Tasche» è femminile e prende «eine». «eins» è il numero uno da solo (eins, zwei, drei): davanti a un nome si usa «ein» o «eine».",
           "type": "choice",
           "prompt": "Come dici «una borsa»?",
+          "optionsIn": "learned",
           "options": [
             "ein Tasche",
             "eins Tasche",
@@ -835,6 +840,7 @@
           "explanation": "«Schlüssel» è maschile, anche se «chiave» in italiano è femminile: perciò «ein Schlüssel», non «eine». Il genere non segue l'italiano.",
           "type": "choice",
           "prompt": "Come dici «una chiave»?",
+          "optionsIn": "learned",
           "options": [
             "eine Schlüssel",
             "ein Schlüssel",
@@ -852,6 +858,7 @@
           "explanation": "All'inizio di una parola «st» si legge «scht»: «Stift» suona «schtift». Anche «sp» diventa «schp».",
           "type": "choice",
           "prompt": "Come si legge «st» all'inizio di «Stift»?",
+          "optionsIn": "known",
           "options": [
             "«scht»: la «s» suona come in «scena»",
             "«st», come in «stella»",
@@ -1262,6 +1269,7 @@
           "explanation": "In tedesco si dice come in italiano: «Ich habe Hunger», con «haben» (avere) e senza articolo. Con «bin» la frase è sbagliata: «Hunger» è un nome, non un aggettivo.",
           "type": "choice",
           "prompt": "Come dici «Ho fame»?",
+          "optionsIn": "learned",
           "options": [
             "Ich habe Hunger.",
             "Ich bin Hunger.",
@@ -1281,6 +1289,7 @@
           "explanation": "Con «du» il verbo è «hast»: haben è irregolare. In una domanda sì/no il verbo viene per primo.",
           "type": "choice",
           "prompt": "Come chiedi a un amico «Hai tempo?»",
+          "optionsIn": "learned",
           "options": [
             "Habst du Zeit?",
             "Bist du Zeit?",
@@ -1299,6 +1308,7 @@
           "explanation": "«Frage» è femminile e vuole «eine»: «Ich habe eine Frage». Si usa «haben» (avere), non «sein».",
           "type": "choice",
           "prompt": "Come dici «Ho una domanda»?",
+          "optionsIn": "learned",
           "options": [
             "Ich bin eine Frage.",
             "Ich habe eine Frage.",
@@ -1713,6 +1723,7 @@
           "explanation": "Un nome senza articolo si nega con «kein»: «keine Zeit». «Ich habe nicht Zeit» è l'errore tipico di chi traduce «non» con «nicht».",
           "type": "choice",
           "prompt": "Come dici «Non ho tempo»?",
+          "optionsIn": "learned",
           "options": [
             "Ich habe nicht Zeit.",
             "Ich habe keine Zeit.",
@@ -1767,6 +1778,7 @@
           "explanation": "«Geld» è neutro, quindi «kein Geld». Una sola negazione basta: «nicht kein» non si dice.",
           "type": "choice",
           "prompt": "Come dici «Non ho soldi»?",
+          "optionsIn": "learned",
           "options": [
             "Ich habe kein Geld.",
             "Ich habe keine Geld.",
@@ -1785,6 +1797,7 @@
           "explanation": "«nicht» sta dopo il verbo: «Ich komme nicht». In italiano il «non» viene prima, in tedesco no.",
           "type": "choice",
           "prompt": "Come dici «Non vengo»?",
+          "optionsIn": "learned",
           "options": [
             "Ich nicht komme.",
             "Nicht ich komme.",
@@ -2196,6 +2209,7 @@
           "explanation": "Il plurale di «Buch» è «Bücher»: la «u» diventa «ü» e si aggiunge «-er». L'umlaut cambia la parola e va imparato con il plurale.",
           "type": "choice",
           "prompt": "Qual è il plurale di «das Buch»?",
+          "optionsIn": "learned",
           "options": [
             "die Bucher",
             "die Buchs",
@@ -2213,6 +2227,7 @@
           "explanation": "Il plurale di «Mann» è «Männer»: la «a» diventa «ä» e si aggiunge «-er». Senza l'umlaut il plurale è sbagliato.",
           "type": "choice",
           "prompt": "Qual è il plurale di «der Mann»?",
+          "optionsIn": "learned",
           "options": [
             "die Manne",
             "die Männer",
@@ -2231,6 +2246,7 @@
           "explanation": "Con più di una cosa il verbo è «sind»: «Das sind zwei Hunde». «Das ist» va bene solo con una cosa sola.",
           "type": "choice",
           "prompt": "Come dici «Sono due cani»?",
+          "optionsIn": "learned",
           "options": [
             "Das sind zwei Hunde.",
             "Das ist zwei Hunde.",

@@ -239,6 +239,7 @@
           ],
           "explanation": "Davanti al nome l'aggettivo ha la desinenza: «die rote Jacke» (-e dopo «die» al singolare). «rot» senza desinenza si usa solo dopo «sein», e «roten» è il plurale. «gefallen» vuole il dativo: «mir», non «mich».",
           "prompt": "La giacca rossa mi piace.",
+          "optionsIn": "learned",
           "options": [
             "Die rot Jacke gefällt mir.",
             "Die roten Jacke gefällt mir.",
@@ -258,6 +259,7 @@
           ],
           "explanation": "«der Schal» è maschile. Dopo «der» l'aggettivo prende «-e»: «der blaue Schal». «blauer» non va dopo «der», e «die» non è l'articolo di «Schal».",
           "prompt": "La sciarpa blu è nuova.",
+          "optionsIn": "learned",
           "options": [
             "Der blaue Schal ist neu.",
             "Der blauer Schal ist neu.",
@@ -276,6 +278,7 @@
           ],
           "explanation": "Al plurale l'aggettivo prende «-en»: «die schwarzen Stiefel». Il verbo concorda con il plurale: «sind», non «ist».",
           "prompt": "Gli stivali neri sono nuovi.",
+          "optionsIn": "learned",
           "options": [
             "Die schwarze Stiefel sind neu.",
             "Die schwarz Stiefel sind neu.",
@@ -667,6 +670,7 @@
           ],
           "explanation": "«der Mantel» è maschile. Dopo «ein» l'articolo non mostra il genere, quindi l'aggettivo prende «-er»: «ein neuer Mantel». «-en» è l'accusativo maschile: qui il caso è il nominativo.",
           "prompt": "Questo è un cappotto nuovo.",
+          "optionsIn": "learned",
           "options": [
             "Das ist ein neue Mantel.",
             "Das ist ein neuer Mantel.",
@@ -686,6 +690,7 @@
           ],
           "explanation": "«die Kette» è femminile: «eine schöne Kette». Il femminile ha «-e», non «-er». «ein» è maschile o neutro.",
           "prompt": "Lei ha una bella collana.",
+          "optionsIn": "learned",
           "options": [
             "Sie hat eine schöner Kette.",
             "Sie hat ein schöne Kette.",
@@ -705,6 +710,7 @@
           ],
           "explanation": "«das Kleid» è neutro. Dopo «ein» il neutro prende «-es»: «ein weiches Kleid». «-er» è del maschile.",
           "prompt": "Questo è un vestito morbido.",
+          "optionsIn": "learned",
           "options": [
             "Das ist ein weiches Kleid.",
             "Das ist ein weicher Kleid.",
@@ -1122,6 +1128,7 @@
           ],
           "explanation": "«der Pullover» è maschile e qui è l'oggetto di «suchen»: accusativo, quindi «einen warmen Pullover». L'aggettivo prende «-en». «ein warmer Pullover» è il nominativo.",
           "prompt": "Cerco un maglione caldo.",
+          "optionsIn": "learned",
           "options": [
             "Ich suche einen warme Pullover.",
             "Ich suche ein warmen Pullover.",
@@ -1141,6 +1148,7 @@
           ],
           "explanation": "«der Mantel» è maschile. Oggetto di «nehmen»: accusativo, «den schwarzen Mantel». Dopo «den» l'aggettivo prende «-en». «dem» è il dativo.",
           "prompt": "Prendo il cappotto nero.",
+          "optionsIn": "learned",
           "options": [
             "Ich nehme der schwarze Mantel.",
             "Ich nehme den schwarze Mantel.",
@@ -1160,6 +1168,7 @@
           ],
           "explanation": "«die Jacke» è femminile: all'accusativo non cambia, «eine günstige Jacke». «einen» e «-en» sono solo del maschile.",
           "prompt": "Avete una giacca economica?",
+          "optionsIn": "learned",
           "options": [
             "Haben Sie einen günstige Jacke?",
             "Haben Sie eine günstige Jacke?",
@@ -1557,6 +1566,7 @@
           ],
           "explanation": "«mit» vuole il dativo. Al plurale l'aggettivo prende «-en» e il nome prende «-n»: «den langen Haaren». «die» non è un articolo dativo e «Haare» senza «-n» non è dativo.",
           "prompt": "Questa è la donna con i capelli lunghi.",
+          "optionsIn": "learned",
           "options": [
             "Das ist die Frau mit den langen Haaren.",
             "Das ist die Frau mit den langen Haare.",
@@ -1577,6 +1587,7 @@
           ],
           "explanation": "«die Nase» è femminile; con «mit» il dativo è «der großen Nase». Dopo l'articolo dativo l'aggettivo prende «-en». «dem» è maschile e neutro.",
           "prompt": "L'uomo con il naso grande è il mio insegnante.",
+          "optionsIn": "learned",
           "options": [
             "Der Mann mit der große Nase ist mein Lehrer.",
             "Der Mann mit dem großen Nase ist mein Lehrer.",
@@ -1596,6 +1607,7 @@
           ],
           "explanation": "Dopo «mit» il dativo: «einem kurzen Bart». L'aggettivo prende «-en». «einen» è l'accusativo, che dopo «mit» non si usa.",
           "prompt": "Lui è un uomo con una barba corta.",
+          "optionsIn": "learned",
           "options": [
             "Er ist ein Mann mit einem kurzen Bart.",
             "Er ist ein Mann mit einem kurze Bart.",
@@ -2048,6 +2060,7 @@
           ],
           "explanation": "«der Tee» è maschile e oggetto di «trinken»: accusativo. Senza articolo l'aggettivo prende «-en»: «heißen Tee». «heißer» sarebbe il nominativo.",
           "prompt": "Bevo volentieri tè caldo.",
+          "optionsIn": "learned",
           "options": [
             "Ich trinke gern heißer Tee.",
             "Ich trinke gern heißen Tee.",
@@ -2067,6 +2080,7 @@
           ],
           "explanation": "«das Brot» è neutro. Senza articolo l'aggettivo mostra il genere: neutro «-es», cioè «frisches Brot». «-er» è del maschile e «-e» del femminile.",
           "prompt": "È pane fresco.",
+          "optionsIn": "learned",
           "options": [
             "Das ist frischer Brot.",
             "Das ist frisches Brot.",
@@ -2086,6 +2100,7 @@
           ],
           "explanation": "«die Sachen» è un plurale senza articolo, all'accusativo («es gibt» + accusativo): l'aggettivo prende «-e». «-en» sarebbe il dativo.",
           "prompt": "Qui ci sono cose belle.",
+          "optionsIn": "learned",
           "options": [
             "Hier gibt es schönen Sachen.",
             "Hier gibt es schön Sachen.",

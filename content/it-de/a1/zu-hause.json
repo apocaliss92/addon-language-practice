@@ -254,6 +254,7 @@
           "explanation": "«es gibt» vuol dire c'è e ci sono. Dopo viene l'accusativo: il maschile fa «einen». «Es ist ein Balkon» vuol dire «è un balcone», non «c'è».",
           "type": "choice",
           "prompt": "Come dici in tedesco «C'è un balcone»?",
+          "optionsIn": "learned",
           "options": [
             "Es ist ein Balkon.",
             "Es gibt einen Balkon.",
@@ -273,6 +274,7 @@
           "explanation": "Con «es gibt» il maschile all'accusativo fa «keinen». Per il femminile e il neutro non cambia: «keine Küche», «kein Bad».",
           "type": "choice",
           "prompt": "Come dici «Non c'è un giardino»?",
+          "optionsIn": "learned",
           "options": [
             "Es gibt keinen Garten.",
             "Es gibt kein Garten.",
@@ -290,6 +292,7 @@
           "explanation": "«die Miete» è l'affitto che si paga ogni mese. La stanza si dice «das Zimmer».",
           "type": "choice",
           "prompt": "Che cosa vuol dire «die Miete»?",
+          "optionsIn": "known",
           "options": [
             "la stanza",
             "il mutuo",
@@ -725,6 +728,7 @@
           "explanation": "«das Wohnzimmer» è neutro: «in dem» diventa «im». «in der» è per il femminile.",
           "type": "choice",
           "prompt": "Quale forma completa la frase? «Das Sofa steht ___ Wohnzimmer.»",
+          "optionsIn": "learned",
           "options": [
             "in der",
             "im",
@@ -744,6 +748,7 @@
           "explanation": "«die Küche» è femminile: «in der». «in die» è l'accusativo e vale per chi va in cucina, non per un posto fisso.",
           "type": "choice",
           "prompt": "Quale forma completa la frase? «Der Herd steht ___ Küche.»",
+          "optionsIn": "learned",
           "options": [
             "im",
             "in die",
@@ -763,6 +768,7 @@
           "explanation": "Una cosa distesa «liegt»; una cosa in piedi «steht». Il tappeto sta steso, quindi «liegt».",
           "type": "choice",
           "prompt": "Il tappeto è steso a terra. Quale verbo completa «Der Teppich ___ im Wohnzimmer»?",
+          "optionsIn": "learned",
           "options": [
             "liegt",
             "steht",
@@ -1235,6 +1241,7 @@
           "explanation": "«der Tisch» è maschile e qui risponde a «Wo?»: dativo, «dem». «auf den» sarebbe l'accusativo.",
           "type": "choice",
           "prompt": "Dov'è la chiave? «Der Schlüssel liegt ___ Tisch.»",
+          "optionsIn": "learned",
           "options": [
             "auf dem",
             "auf den",
@@ -1255,6 +1262,7 @@
           "explanation": "«an» è contro una superficie verticale. «die Wand» è femminile: il dativo è «der», quindi «an der Wand».",
           "type": "choice",
           "prompt": "Il quadro tocca la parete. Quale forma completa «Das Bild hängt ___ Wand»?",
+          "optionsIn": "learned",
           "options": [
             "über der",
             "an der",
@@ -1275,6 +1283,7 @@
           "explanation": "«über» vuol dire sopra, senza contatto. «das Sofa» è neutro: dativo «dem».",
           "type": "choice",
           "prompt": "Il quadro sta sopra il divano, senza toccarlo. Quale forma completa «Das Bild hängt ___ Sofa»?",
+          "optionsIn": "learned",
           "options": [
             "auf dem",
             "neben dem",
@@ -1772,6 +1781,7 @@
           "explanation": "«der Tee» (il tè) + «die Tasse» (la tazza): una tazza da tè. L'ultima parola dà il genere: «die Tasse» → «die Teetasse».",
           "type": "choice",
           "prompt": "Da quali parole nasce «Teetasse»?",
+          "optionsIn": "neither",
           "options": [
             "Tee + Tisch",
             "Tee + Tasse",
@@ -1789,6 +1799,7 @@
           "explanation": "Il genere è quello dell'ultima parola: «die Maschine» è femminile, quindi anche «die Kaffeemaschine», anche se «der Kaffee» è maschile.",
           "type": "choice",
           "prompt": "Quale frase sulla macchina del caffè è giusta?",
+          "optionsIn": "learned",
           "options": [
             "Die Kaffeemaschine ist kaputt.",
             "Der Kaffeemaschine ist kaputt.",
@@ -2178,6 +2189,7 @@
           "explanation": "«der Teppich» è maschile e qui è l'oggetto di «finden»: il pronome è «ihn». «er» sarebbe il soggetto.",
           "type": "choice",
           "prompt": "Wie findest du den Teppich? — Ich finde ___ schön. Quale pronome?",
+          "optionsIn": "learned",
           "options": [
             "er",
             "ihn",
@@ -2197,6 +2209,7 @@
           "explanation": "«das Sofa» è neutro: «es». Anche se in italiano «il divano» è maschile, in tedesco conta il genere tedesco.",
           "type": "choice",
           "prompt": "Wie findest du das Sofa? — Ich finde ___ bequem. Quale pronome?",
+          "optionsIn": "learned",
           "options": [
             "es",
             "ihn",
@@ -2215,6 +2228,7 @@
           "explanation": "«ihr» (voi) all'accusativo fa «euch». «dich» è per una persona sola; «uns» è «noi».",
           "type": "choice",
           "prompt": "Dici a due amici: «Vengo a trovarvi sabato». Quale pronome completa «Ich besuche ___ am Samstag»?",
+          "optionsIn": "learned",
           "options": [
             "dich",
             "uns",

@@ -283,6 +283,7 @@
           ],
           "explanation": "«werden» con «es» è «wird». Dopo «werden» viene l'aggettivo, senza desinenza: «es wird dunkel». Il verbo resta al secondo posto.",
           "prompt": "Sono le quattro e si sta facendo buio.",
+          "optionsIn": "learned",
           "options": [
             "Es ist vier Uhr und es werden dunkel.",
             "Es ist vier Uhr und es wirst dunkel.",
@@ -301,6 +302,7 @@
           ],
           "explanation": "Il comparativo si forma con «-er»: «kühler», mai «mehr kühl». Con «es» si dice «wird», e il verbo sta al secondo posto: «Morgen wird es ...».",
           "prompt": "Domani si fa più fresco.",
+          "optionsIn": "learned",
           "options": [
             "Morgen wird es kühler.",
             "Morgen wird es mehr kühl.",
@@ -321,6 +323,7 @@
           ],
           "explanation": "«der Wetterbericht» è maschile, come «der Bericht». «Sturm» e «Nebel» qui sono al singolare, senza articolo.",
           "prompt": "Il bollettino meteo dice: tempesta e nebbia.",
+          "optionsIn": "learned",
           "options": [
             "Die Wetterbericht sagt: Sturm und Nebel.",
             "Das Wetterbericht sagt: Sturm und Nebel.",
@@ -824,6 +827,7 @@
           ],
           "explanation": "«das Einzelzimmer» è neutro, anche se in italiano «camera» è femminile: «ein Einzelzimmer». Con «Morgen» all'inizio il verbo viene subito dopo.",
           "prompt": "Domani prenoto una camera singola.",
+          "optionsIn": "learned",
           "options": [
             "Morgen buche ich eine Einzelzimmer.",
             "Morgen ich buche ein Einzelzimmer.",
@@ -842,6 +846,7 @@
           ],
           "explanation": "Il futuro è «werden» + infinito: «fliegen» resta all'infinito e va in fondo, senza «zu». Con «wir» si dice «werden».",
           "prompt": "Voleremo in estate.",
+          "optionsIn": "learned",
           "options": [
             "Wir werden im Sommer fliegen.",
             "Wir werden im Sommer fliegt.",
@@ -860,6 +865,7 @@
           ],
           "explanation": "«wird» è al secondo posto e l'infinito «regnen» in fondo. Se si comincia con «Wahrscheinlich», il verbo viene subito: «Wahrscheinlich wird es regnen».",
           "prompt": "Probabilmente pioverà.",
+          "optionsIn": "learned",
           "options": [
             "Es wird wahrscheinlich regnet.",
             "Es wahrscheinlich wird regnen.",
@@ -1363,6 +1369,7 @@
           ],
           "explanation": "Il tempo non vuole preposizione: «nächsten Monat», accusativo maschile con «-en». Il verbo viene subito dopo la parola di tempo.",
           "prompt": "Il mese prossimo ho le ferie.",
+          "optionsIn": "learned",
           "options": [
             "In nächsten Monat habe ich Urlaub.",
             "Nächster Monat habe ich Urlaub.",
@@ -1382,6 +1389,7 @@
           ],
           "explanation": "«der Tag» è maschile: all'accusativo «den ganzen Tag», con «-en» sull'aggettivo. «gearbeitet» è il participio.",
           "prompt": "Ho lavorato tutto il giorno.",
+          "optionsIn": "learned",
           "options": [
             "Ich habe den ganzen Tag gearbeitet.",
             "Ich habe der ganze Tag gearbeitet.",
@@ -1401,6 +1409,7 @@
           ],
           "explanation": "«im neuen Fahrplan» è dativo maschile. «es gibt» vuole l'accusativo: «einen direkten Zug», con «-en» su «direkt».",
           "prompt": "Nel nuovo orario c'è un treno diretto.",
+          "optionsIn": "learned",
           "options": [
             "Im neuen Fahrplan gibt es ein direkter Zug.",
             "Im neue Fahrplan gibt es einen direkten Zug.",
@@ -1904,6 +1913,7 @@
           ],
           "explanation": "Per andare su un'isola si dice «auf», non «in». Con «wohin?» segue l'accusativo; «die Insel» è femminile: «auf eine Insel».",
           "prompt": "Andiamo su un'isola.",
+          "optionsIn": "learned",
           "options": [
             "Wir fahren in eine Insel.",
             "Wir fahren auf einen Insel.",
@@ -1923,6 +1933,7 @@
           ],
           "explanation": "«in die Berge»: plurale, accusativo (wohin?). «der Berg» ha il plurale «die Berge». Dopo la virgola la frase principale ha il verbo al secondo posto: «wir fahren».",
           "prompt": "Ti serve la crema solare, andiamo in montagna.",
+          "optionsIn": "learned",
           "options": [
             "Du brauchst Sonnencreme, wir fahren in die Berge.",
             "Du brauchst Sonnencreme, wir fahren in den Berge.",
@@ -1942,6 +1953,7 @@
           ],
           "explanation": "«im Zelt» = «in dem Zelt» (wo?, dativo neutro). «der Campingplatz» è maschile: «auf dem Campingplatz». Non si sta «in Zelt»: serve l'articolo.",
           "prompt": "Dormiamo in tenda al campeggio.",
+          "optionsIn": "learned",
           "options": [
             "Wir schlafen in Zelt auf dem Campingplatz.",
             "Wir schlafen im Zelt auf den Campingplatz.",
@@ -2446,6 +2458,7 @@
           ],
           "explanation": "«trotzdem» occupa il primo posto e il verbo viene subito dopo: «Trotzdem fahren wir weiter». Si può dire anche «Wir fahren trotzdem weiter».",
           "prompt": "Piove. Andiamo avanti lo stesso.",
+          "optionsIn": "learned",
           "options": [
             "Es regnet. Trotzdem wir fahren weiter.",
             "Es regnet. Wir trotzdem fahren weiter.",
@@ -2465,6 +2478,7 @@
           ],
           "explanation": "Il motore rotto è la causa: «deshalb» (perciò), con il verbo subito dopo. «in die Werkstatt» risponde a «wohin?», quindi accusativo: «die Werkstatt» è femminile.",
           "prompt": "Il motore è rotto, perciò andiamo in officina.",
+          "optionsIn": "learned",
           "options": [
             "Der Motor ist kaputt. Deshalb fahren wir in die Werkstatt.",
             "Der Motor ist kaputt. Deshalb wir fahren in die Werkstatt.",
@@ -2484,6 +2498,7 @@
           ],
           "explanation": "«die Kontrolle» è femminile: «eine Kontrolle». «am Zoll» = «an dem Zoll». Il verbo «gibt» resta al secondo posto.",
           "prompt": "Alla dogana c'è un controllo.",
+          "optionsIn": "learned",
           "options": [
             "Am Zoll gibt es ein Kontrolle.",
             "Am Zoll gibt es einen Kontrolle.",

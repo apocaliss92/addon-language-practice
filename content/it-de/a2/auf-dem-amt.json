@@ -303,6 +303,7 @@
           ],
           "explanation": "Per una città si usa «kennen», regolare: «ich kenne». «wissen» vuole un fatto, non un luogo; «ich kann» viene da «können».",
           "prompt": "Conosco la città.",
+          "optionsIn": "learned",
           "options": [
             "Ich weiß die Stadt.",
             "Ich kann die Stadt.",
@@ -322,6 +323,7 @@
           ],
           "explanation": "Un fatto con «dass» vuole «wissen». Dopo «dass» il verbo va in fondo: «... dass das Rathaus geöffnet ist.» Se il verbo è in fondo, «dass» non si può omettere.",
           "prompt": "So che il municipio è aperto.",
+          "optionsIn": "learned",
           "options": [
             "Ich weiß, dass das Rathaus geöffnet ist.",
             "Ich kenne, dass das Rathaus geöffnet ist.",
@@ -341,6 +343,7 @@
           ],
           "explanation": "«kennen» vuole l'accusativo: «sie» per «die Kollegin» (femminile). «ihr» sarebbe dativo, «es» neutro, e «wissen» non va con una persona.",
           "prompt": "Conosci la collega? – Sì, la conosco.",
+          "optionsIn": "learned",
           "options": [
             "Kennst du die Kollegin? – Ja, ich kenne ihr.",
             "Kennst du die Kollegin? – Ja, ich weiß sie.",
@@ -853,6 +856,7 @@
           ],
           "explanation": "Dopo «wo» il verbo va in fondo, e il modale è l'ultimo: «... ausfüllen kann». Il verbo separabile non si divide, perché c'è il modale.",
           "prompt": "Sa dove posso compilare il modulo?",
+          "optionsIn": "learned",
           "options": [
             "Wissen Sie, wo kann ich das Formular ausfüllen?",
             "Wissen Sie, wo ich kann das Formular ausfüllen?",
@@ -871,6 +875,7 @@
           ],
           "explanation": "«Könnten Sie mir sagen» è molto gentile. Dopo «wann» il verbo va in fondo: «... fertig ist». «der Antrag» è maschile.",
           "prompt": "Potrebbe dirmi quando la domanda sarà pronta?",
+          "optionsIn": "learned",
           "options": [
             "Könnten Sie mir sagen, wann der Antrag fertig ist?",
             "Könnten Sie mir sagen, wann ist der Antrag fertig?",
@@ -889,6 +894,7 @@
           ],
           "explanation": "«brauchen für» + cosa → «wofür». Dopo «wofür» il verbo va in fondo: «... braucht». «dafür» riprende una cosa già nominata, non fa una domanda.",
           "prompt": "Sa a che cosa serve la copia?",
+          "optionsIn": "learned",
           "options": [
             "Wissen Sie, wofür braucht man die Kopie?",
             "Wissen Sie, wofür man braucht die Kopie?",
@@ -1381,6 +1387,7 @@
           ],
           "explanation": "Una domanda sì/no indiretta comincia con «ob», non con «wenn» né con «dass». Dopo «ob» il verbo va in fondo: «... geöffnet ist».",
           "prompt": "Non so se la banca è aperta.",
+          "optionsIn": "learned",
           "options": [
             "Ich weiß nicht, wenn die Bank geöffnet ist.",
             "Ich weiß nicht, ob ist die Bank geöffnet.",
@@ -1400,6 +1407,7 @@
           ],
           "explanation": "«ob» apre la domanda indiretta e manda il verbo in fondo. Il modale è l'ultimo: «... abheben kann».",
           "prompt": "Sa se posso prelevare dei soldi qui?",
+          "optionsIn": "learned",
           "options": [
             "Wissen Sie, ob ich hier Geld abheben kann?",
             "Wissen Sie, ob kann ich hier Geld abheben?",
@@ -1418,6 +1426,7 @@
           ],
           "explanation": "Una condizione si apre con «wenn», non con «ob». Dopo la frase con «wenn» il verbo viene subito: «..., hast du ...».",
           "prompt": "Se risparmi ogni mese, hai più soldi.",
+          "optionsIn": "learned",
           "options": [
             "Ob du jeden Monat sparst, hast du mehr Geld.",
             "Wenn du jeden Monat sparst, du hast mehr Geld.",
@@ -1907,6 +1916,7 @@
           ],
           "explanation": "«bei» + dativo dice dove sei: «bei meiner Freundin» (femminile, dativo: «meiner»). «zu» indica il movimento: «Ich gehe zu meiner Freundin.»",
           "prompt": "Oggi sono a casa della mia amica.",
+          "optionsIn": "learned",
           "options": [
             "Ich bin heute zu meiner Freundin.",
             "Ich bin heute bei meine Freundin.",
@@ -1927,6 +1937,7 @@
           ],
           "explanation": "«gegenüber» vuole il dativo: «der Post». «die Post» è femminile, dativo «der». L'articolo non si omette.",
           "prompt": "La banca è di fronte alla posta.",
+          "optionsIn": "learned",
           "options": [
             "Die Bank ist gegenüber der Post.",
             "Die Bank ist gegenüber die Post.",
@@ -1946,6 +1957,7 @@
           ],
           "explanation": "«von» vuole il dativo: «von meiner Schwester» (femminile, dativo: «meiner»). «von» + dativo sostituisce il genitivo.",
           "prompt": "Il pacco di mia sorella è qui.",
+          "optionsIn": "learned",
           "options": [
             "Das Paket von meine Schwester ist hier.",
             "Das Paket von meinen Schwester ist hier.",
@@ -2449,6 +2461,7 @@
           ],
           "explanation": "Dopo «Es ist einfach» serve «zu» + infinito, in fondo alla frase. Con un verbo separabile «zu» va in mezzo: «aus-zu-füllen», tutto attaccato.",
           "prompt": "Non è facile compilare il modulo.",
+          "optionsIn": "learned",
           "options": [
             "Es ist nicht einfach, das Formular zu ausfüllen.",
             "Es ist nicht einfach, das Formular ausfüllen.",
@@ -2469,6 +2482,7 @@
           ],
           "explanation": "Dopo «sollte» non c'è «zu», ma dopo «versuchen» sì: «... rechtzeitig zu schicken». «zu» sta prima dell'infinito.",
           "prompt": "Dovresti provare a mandare la domanda in tempo.",
+          "optionsIn": "learned",
           "options": [
             "Du solltest versuchen, den Antrag rechtzeitig zu schicken.",
             "Du solltest versuchen, den Antrag rechtzeitig schicken.",
@@ -2490,6 +2504,7 @@
           ],
           "explanation": "Dopo «Es ist schwierig» serve «zu» + infinito, e l'infinito va in fondo: «den Brief vom Amt zu verstehen».",
           "prompt": "È difficile capire la lettera dell'ufficio pubblico.",
+          "optionsIn": "learned",
           "options": [
             "Es ist schwierig, den Brief vom Amt verstehen.",
             "Es ist schwierig, verstehen den Brief vom Amt.",

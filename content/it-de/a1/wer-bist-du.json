@@ -273,6 +273,7 @@
           "explanation": "«neun» è il numero nove. «nein» vuol dire no e si pronuncia in modo diverso: la «ei» suona «ai», la «eu» di «neun» suona «oi».",
           "type": "choice",
           "prompt": "Come si scrive in tedesco il numero 9?",
+          "optionsIn": "learned",
           "options": [
             "neun",
             "nein",
@@ -290,6 +291,7 @@
           "explanation": "«zwölf» è dodici. Non confonderlo con «zwei», che è due: iniziano allo stesso modo, ma sono due parole diverse.",
           "type": "choice",
           "prompt": "Quale numero è «zwölf»?",
+          "optionsIn": "neither",
           "options": [
             "2",
             "12",
@@ -308,6 +310,7 @@
           "explanation": "In tedesco la «z» è sempre «ts»: «zehn» si legge «tsen» e «zwei» «tsvai». La «z» tedesca non suona mai «dz», come in «zero».",
           "type": "choice",
           "prompt": "Come si legge la «z» di «zehn» e «zwei»?",
+          "optionsIn": "known",
           "options": [
             "«dz», come nella «z» di «zero»",
             "«s», come nella «s» di «sera»",
@@ -705,6 +708,7 @@
           "explanation": "In tedesco l'età si dice con «sein» (essere), non con «haben»: «Ich bin zwanzig Jahre alt». «Ich habe zwanzig Jahre» è l'errore tipico di chi pensa all'italiano «ho vent'anni».",
           "type": "choice",
           "prompt": "Come dici «Ho vent'anni»?",
+          "optionsIn": "learned",
           "options": [
             "Ich habe zwanzig Jahre.",
             "Ich bin zwanzig alt Jahre.",
@@ -758,6 +762,7 @@
           "explanation": "In tedesco si dice prima l'unità e poi la decina: «ein-und-zwanzig», alla lettera «uno e venti». Si scrive tutto in una parola e «eins» perde la «-s».",
           "type": "choice",
           "prompt": "Come si scrive 21?",
+          "optionsIn": "learned",
           "options": [
             "zwanzigeins",
             "einundzwanzig",
@@ -775,6 +780,7 @@
           "explanation": "«dreißig» è trenta, mentre «dreizehn» è tredici. Le altre decine finiscono in «-zig» (zwanzig), solo «dreißig» ha la «ß», che si legge come una «s» sorda.",
           "type": "choice",
           "prompt": "Quale numero è «dreißig»?",
+          "optionsIn": "neither",
           "options": [
             "3",
             "13",
@@ -792,6 +798,7 @@
           "explanation": "In tedesco «ie» è una «i» lunga: la prima parte di «siebzehn» si legge «siip». «ei», invece, suona «ai», come in «dreizehn» («draitsen»).",
           "type": "choice",
           "prompt": "Come si legge «ie» in «siebzehn»?",
+          "optionsIn": "known",
           "options": [
             "come una «i» lunga",
             "come «ai» di «mai»",
@@ -1253,6 +1260,7 @@
           "explanation": "Una domanda a cui si risponde sì o no inizia con il verbo: «Lernst du Deutsch?». Il soggetto «du» viene subito dopo.",
           "type": "choice",
           "prompt": "Come chiedi a un amico «Impari il tedesco?»",
+          "optionsIn": "learned",
           "options": [
             "Du Deutsch lernst?",
             "Lernst Deutsch du?",
@@ -1271,6 +1279,7 @@
           "explanation": "Con «ich» il verbo finisce in «-e»: ich lerne. La lingua non vuole l'articolo e ha la maiuscola.",
           "type": "choice",
           "prompt": "Come dici «Imparo l'inglese»?",
+          "optionsIn": "learned",
           "options": [
             "Ich lernen Englisch.",
             "Ich lerne Englisch.",
@@ -1288,6 +1297,7 @@
           "explanation": "«auch» è anche, «oder» è o e «nur» è solo. Non vanno confusi: «Ich lerne auch Deutsch» e «Ich lerne nur Deutsch» dicono due cose diverse.",
           "type": "choice",
           "prompt": "Come si dice «anche»?",
+          "optionsIn": "learned",
           "options": [
             "auch",
             "oder",
@@ -1731,6 +1741,7 @@
           "explanation": "Con la professione non si usa l'articolo: «Ich bin Lehrer», non «Ich bin ein Lehrer». In italiano puoi dire anche «sono un insegnante», in tedesco l'articolo non si mette.",
           "type": "choice",
           "prompt": "Come dici «Sono insegnante» (sei un uomo)?",
+          "optionsIn": "learned",
           "options": [
             "Ich bin Lehrer.",
             "Ich bin ein Lehrer.",
@@ -1785,6 +1796,7 @@
           "explanation": "Per una donna si aggiunge «-in»: Arzt diventa Ärztin, con la «Ä». «Ärzte» è il plurale di «Arzt», cioè più medici.",
           "type": "choice",
           "prompt": "Come si dice «dottoressa», una donna medico?",
+          "optionsIn": "learned",
           "options": [
             "Arzt",
             "Ärzte",
@@ -1803,6 +1815,7 @@
           "explanation": "«Was machst du?» vuol dire «che cosa fai?» e si usa anche per chiedere il lavoro. «Wie» chiede il modo e «woher» la provenienza.",
           "type": "choice",
           "prompt": "Come chiedi a un amico che lavoro fa?",
+          "optionsIn": "learned",
           "options": [
             "Wie machst du?",
             "Was machst du?",
@@ -2226,6 +2239,7 @@
           "explanation": "«ihr» è il «voi» fra amici e il verbo finisce in «-t»: ihr wohnt. «Sie» è il «Lei» formale: non si usa per due amici.",
           "type": "choice",
           "prompt": "Parli con due amici, Anna e Paul. Come chiedi «Dove abitate?»",
+          "optionsIn": "learned",
           "options": [
             "Wo wohnen Sie?",
             "Wo wohnt ihr?",
@@ -2280,6 +2294,7 @@
           "explanation": "«Sie» con la maiuscola è il «Lei» di cortesia e vuole il verbo in «-en». «ihr» è il «voi» e «du» è il «tu»: nessuno dei due è formale.",
           "type": "choice",
           "prompt": "Parli con una signora che non conosci. Come chiedi «Lei lavora qui?»",
+          "optionsIn": "learned",
           "options": [
             "Arbeiten Sie hier?",
             "Arbeitet ihr hier?",
@@ -2298,6 +2313,7 @@
           "explanation": "Con «sie» al plurale (loro) il verbo finisce in «-en»: sie kommen. «Sie kommt» vuol dire lei viene (una persona).",
           "type": "choice",
           "prompt": "Anna e Paul (loro, due persone): come dici «Loro vengono dall'Italia»?",
+          "optionsIn": "learned",
           "options": [
             "Sie kommt aus Italien.",
             "Sie kommst aus Italien.",
@@ -2731,6 +2747,7 @@
           "explanation": "«Keller» è il cognome, cioè il «Nachname» (alla lettera «nome dopo»). Il nome di battesimo è il «Vorname», «nome prima».",
           "type": "choice",
           "prompt": "In un modulo, dove scrivi «Keller»?",
+          "optionsIn": "learned",
           "options": [
             "Vorname",
             "Telefonnummer",
@@ -2801,6 +2818,7 @@
           "explanation": "La lettera W si dice «ve», mentre la V si dice «fau» (come la F). In italiano la W è «doppio vu»: in tedesco non si dice così.",
           "type": "choice",
           "prompt": "Come si dice la lettera W («der Buchstabe W») nell'alfabeto tedesco?",
+          "optionsIn": "neither",
           "options": [
             "«ve»",
             "«fau»",

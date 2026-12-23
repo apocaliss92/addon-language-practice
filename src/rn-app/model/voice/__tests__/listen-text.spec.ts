@@ -52,6 +52,19 @@ describe('what an exercise lets the learner hear AFTER the answer', () => {
     expect(answerSpeechOf(choice('Come si dice «casa»?', ['Haus', 'Zug'], 0, []), 'de', known)).toBeNull()
     expect(answerSpeechOf(choice('Come si dice «casa»?', ['Haus', 'Zug'], 0, ['haus']), 'de', none)).toBeNull()
   })
+  it('reads the right option exactly as written when the exercise says its options are in the learned language', () => {
+    expect(answerSpeechOf(make.choice('c', 'Il medico mi visita.', ['Der Arzt untersucht mich.', 'Der Arzt untersuchen mich.'], 0, [], 'learned'), 'de', none)).toBe('Der Arzt untersucht mich.')
+    // A blank in a prompt that also carries a question in the known language: the option, never the prompt.
+    expect(answerSpeechOf(make.choice('b', 'Ich trage ___ Mantel. Quale forma?', ['ein', 'einen'], 1, [], 'learned'), 'de', none)).toBe('einen')
+  })
+
+  it('reads nothing when the exercise says its options are in the known language or in neither', () => {
+    const asks = (optionsIn?: 'known' | 'neither'): string | null => answerSpeechOf(make.choice('c', 'Come si dice «casa»?', ['Haus', 'Zug'], 0, ['haus'], optionsIn), 'de', known)
+    expect(asks()).toBe('Haus')
+    expect(asks('known')).toBeNull()
+    expect(asks('neither')).toBeNull()
+  })
+
   it('is the sentence when the right option of a choice fills its blank', () => {
     const exercise = make.choice('c', 'Ich fahre mit ___ Zug.', ['das', 'dem'], 1)
     expect(exercise.type === 'choice' ? choiceSpeechOf(exercise, 'de', none) : null).toBe('Ich fahre mit dem Zug.')

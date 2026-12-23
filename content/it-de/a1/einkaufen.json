@@ -262,6 +262,7 @@
           "explanation": "«der Mantel» è maschile e qui è complemento oggetto: all'accusativo «einen Mantel».",
           "type": "choice",
           "prompt": "Ich trage ___ Mantel. Quale forma?",
+          "optionsIn": "learned",
           "options": [
             "ein",
             "einen",
@@ -279,6 +280,7 @@
           "explanation": "«die Kleidung» è femminile e di solito si usa al singolare, anche se in italiano diciamo «i vestiti». «der Kleiderschrank» è l'armadio.",
           "type": "choice",
           "prompt": "Quale frase sui vestiti è giusta?",
+          "optionsIn": "learned",
           "options": [
             "Die Kleidungen sind im Kleiderschrank.",
             "Das Kleidung ist im Kleiderschrank.",
@@ -296,6 +298,7 @@
           "explanation": "«anziehen» vuol dire mettersi un capo. Il prefisso «an» va in fondo alla frase.",
           "type": "choice",
           "prompt": "Che cosa vuol dire «Ich ziehe den Mantel an»?",
+          "optionsIn": "known",
           "options": [
             "Mi metto il cappotto.",
             "Compro un cappotto nuovo.",
@@ -696,6 +699,7 @@
           "explanation": "Un pomodoro maturo è rosso: «rot». «blau» è blu e «schwarz» è nero.",
           "type": "choice",
           "prompt": "Die Tomate ist ___. Quale colore?",
+          "optionsIn": "learned",
           "options": [
             "rot",
             "blau",
@@ -713,6 +717,7 @@
           "explanation": "«grün» è verde. Attenzione: «grau» è grigio e «gelb» è giallo.",
           "type": "choice",
           "prompt": "Che colore è «grün»?",
+          "optionsIn": "known",
           "options": [
             "grigio",
             "verde",
@@ -1187,6 +1192,7 @@
           "explanation": "Con «gefallen» la persona è al dativo: «mir». La cosa che piace, «die Jacke», è il soggetto.",
           "type": "choice",
           "prompt": "Die Jacke gefällt ___. (a me)",
+          "optionsIn": "learned",
           "options": [
             "mich",
             "ich",
@@ -1205,6 +1211,7 @@
           "explanation": "A una persona a cui dai del Lei si dice «Ihnen». «dir» è per una persona a cui dai del tu. «helfen» vuole il dativo, e «Sie» non lo è.",
           "type": "choice",
           "prompt": "Una signora che non conosci. Come le chiedi «Posso aiutarla?»",
+          "optionsIn": "learned",
           "options": [
             "Kann ich Ihnen helfen?",
             "Kann ich dir helfen?",
@@ -1222,6 +1229,7 @@
           "explanation": "«passen» dice se un capo va bene come misura. «gefallen» direbbe che piace, «gehören» di chi è.",
           "type": "choice",
           "prompt": "Che cosa vuol dire «Die Hose passt mir nicht»?",
+          "optionsIn": "known",
           "options": [
             "I pantaloni non mi piacciono.",
             "I pantaloni non sono miei.",
@@ -1648,6 +1656,7 @@
           "explanation": "«der Pullover» è maschile e qui è il soggetto: «dieser Pullover». «diesen» serve per il complemento oggetto.",
           "type": "choice",
           "prompt": "___ Pullover ist teuer. Quale forma?",
+          "optionsIn": "learned",
           "options": [
             "Diesen",
             "Dieser",
@@ -1665,6 +1674,7 @@
           "explanation": "«der Mantel» è maschile e complemento oggetto: all'accusativo «diesen Mantel».",
           "type": "choice",
           "prompt": "Ich möchte ___ Mantel anprobieren. Quale forma?",
+          "optionsIn": "learned",
           "options": [
             "dieser",
             "diesen",
@@ -1683,6 +1693,7 @@
           "explanation": "«bar» in questo caso vuol dire in contanti e non ha a che fare con il bar. «die Karte» è qui la carta di credito.",
           "type": "choice",
           "prompt": "Che cosa vuol dire «bar» in «Bar oder mit Karte?»",
+          "optionsIn": "known",
           "options": [
             "al bar",
             "con il caffè",
@@ -2124,6 +2135,7 @@
           "explanation": "La persona che riceve è al dativo. «die Mutter» è femminile: «meiner Mutter».",
           "type": "choice",
           "prompt": "Ich schenke ___ Mutter Blumen. (a mia madre)",
+          "optionsIn": "learned",
           "options": [
             "meine",
             "meinen",
@@ -2142,6 +2154,7 @@
           "explanation": "A lui, al dativo, è «ihm». «der Ring» è maschile e complemento oggetto: «einen Ring».",
           "type": "choice",
           "prompt": "Come dici «Gli regalo un anello»?",
+          "optionsIn": "learned",
           "options": [
             "Ich schenke ihm einen Ring.",
             "Ich schenke ihn einen Ring.",
@@ -2159,6 +2172,7 @@
           "explanation": "«bringen» vuol dire portare a qualcuno. «schicken» vuol dire mandare.",
           "type": "choice",
           "prompt": "Che cosa vuol dire «Ich bringe dir Blumen»?",
+          "optionsIn": "known",
           "options": [
             "Ti compro dei fiori.",
             "Ti porto dei fiori.",

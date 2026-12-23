@@ -246,6 +246,7 @@
           "explanation": "«dein» è «tuo» e «mein» è «mio». «Vater» è maschile e qui «dein» non ha nessuna desinenza.",
           "type": "choice",
           "prompt": "Come si dice «tuo padre»?",
+          "optionsIn": "learned",
           "options": [
             "mein Vater",
             "deine Vater",
@@ -477,6 +478,7 @@
           "explanation": "Il plurale di «Bruder» prende l'umlaut: «die Brüder». Si impara il plurale insieme al nome.",
           "type": "choice",
           "prompt": "Qual è il plurale di «der Bruder»?",
+          "optionsIn": "learned",
           "options": [
             "die Bruder",
             "die Bruders",
@@ -732,6 +734,7 @@
           "explanation": "La proprietaria è Anna, quindi «ihr»; «Katze» è femminile, quindi «ihre». «sein» e «seine» sarebbero di lui.",
           "type": "choice",
           "prompt": "Das ist Anna und das ist ___ Katze. Quale parola manca?",
+          "optionsIn": "learned",
           "options": [
             "seine",
             "ihre",
@@ -977,6 +980,7 @@
           "explanation": "«Enkel» è il nipote (figlio di un figlio), «Onkel» è lo zio. Le due parole si assomigliano: fai attenzione.",
           "type": "choice",
           "prompt": "Quale parola indica il figlio di tuo figlio?",
+          "optionsIn": "learned",
           "options": [
             "der Enkel",
             "der Onkel",
@@ -995,6 +999,7 @@
           "explanation": "I proprietari sono due, Anna e Paul: «loro» si dice «ihr», come «suo (di lei)». «sein» è solo di lui e «dein» è «tuo».",
           "type": "choice",
           "prompt": "Das sind Anna und Paul und das ist ___ Hund. Quale parola significa «il loro»?",
+          "optionsIn": "learned",
           "options": [
             "sein",
             "ihr",
@@ -1239,6 +1244,7 @@
           "explanation": "«sehr» sta davanti all'aggettivo e il verbo «ist» è al secondo posto: «Anna ist sehr nett».",
           "type": "choice",
           "prompt": "Anna è molto gentile. Quale frase è giusta?",
+          "optionsIn": "learned",
           "options": [
             "Anna ist nett sehr.",
             "Anna ist sehr nett.",
@@ -1256,6 +1262,7 @@
           "explanation": "«jung» è giovane. «lustig» è divertente e «ruhig» è tranquillo.",
           "type": "choice",
           "prompt": "Quale parola significa «giovane»?",
+          "optionsIn": "learned",
           "options": [
             "jung",
             "lustig",
@@ -1273,6 +1280,7 @@
           "explanation": "«schön» ha il suono «ö» e significa bello. «schon» con la «o» è un'altra parola e significa «già». «schlank» è snello.",
           "type": "choice",
           "prompt": "Quale parola significa «bello»?",
+          "optionsIn": "learned",
           "options": [
             "schön",
             "schon",
@@ -1683,6 +1691,7 @@
           "explanation": "«wer» è «chi». «wo» è «dove» e «was» è «che cosa».",
           "type": "choice",
           "prompt": "Come si dice «chi» in una domanda?",
+          "optionsIn": "learned",
           "options": [
             "wer",
             "wo",
@@ -1720,6 +1729,7 @@
           "explanation": "Con un nome proprio si aggiunge «-s» e lo si mette davanti: «Pauls Hund». Non servono né l'articolo né una parola per «di».",
           "type": "choice",
           "prompt": "Come si dice «il cane di Paul»?",
+          "optionsIn": "learned",
           "options": [
             "Paul Hund",
             "Pauls der Hund",
@@ -2120,6 +2130,7 @@
           "explanation": "«Hund» è maschile: «unser Hund». La «-e» si aggiunge solo con nomi femminili e con il plurale.",
           "type": "choice",
           "prompt": "Come si dice «il nostro cane»?",
+          "optionsIn": "learned",
           "options": [
             "unser Hund",
             "unsere Hund",
@@ -2138,6 +2149,7 @@
           "explanation": "«Tiere» è plurale, quindi «eure». Quando si aggiunge la desinenza, la «e» interna di «euer» di solito cade.",
           "type": "choice",
           "prompt": "Das sind ___ Tiere. (i vostri) Quale forma?",
+          "optionsIn": "learned",
           "options": [
             "euer",
             "eure",

@@ -41,8 +41,8 @@ export function sampleUnit(): UnitFile {
           { kind: 'word', pos: 'verb', id: 'aufstehen', term: 'aufstehen', meaning: 'alzarsi', level: 'A1', separable: true, examples: [ex('Ich stehe früh auf.', 'Mi alzo presto.')] },
         ],
         exercises: [
-          { ...common('hund-und-katze-hund-wahl', ['hund'], 'reading', 'cards'), type: 'choice', prompt: 'Come si dice «cane»?', options: ['Hund', 'Katze', 'Haus'], answer: 0 },
-          { ...common('hund-und-katze-katze-wahl', ['katze'], 'reading', 'cards'), type: 'choice', prompt: 'Come si dice «gatto»?', options: ['Hund', 'Haus', 'Katze'], answer: 2 },
+          { ...common('hund-und-katze-hund-wahl', ['hund'], 'reading', 'cards'), type: 'choice', optionsIn: 'learned', prompt: 'Come si dice «cane»?', options: ['Hund', 'Katze', 'Haus'], answer: 0 },
+          { ...common('hund-und-katze-katze-wahl', ['katze'], 'reading', 'cards'), type: 'choice', optionsIn: 'learned', prompt: 'Come si dice «gatto»?', options: ['Hund', 'Haus', 'Katze'], answer: 2 },
           { ...common('hund-und-katze-hund-luecke', ['hund'], 'writing', 'writing'), type: 'fill', prompt: 'Der ___ schläft.', answers: ['Hund'], full: 'Der Hund schläft.' },
           { ...common('hund-und-katze-katze-luecke', ['katze'], 'writing', 'writing'), type: 'fill', prompt: 'Die ___ ist klein.', answers: ['Katze'], full: 'Die Katze ist klein.' },
           { ...common('hund-und-katze-katze-uebersetzen', ['katze'], 'writing', 'writing'), type: 'translate', prompt: 'Il gatto dorme.', answers: ['Die Katze schläft.'], full: 'Die Katze schläft.' },
@@ -78,7 +78,7 @@ export function samplePlacement(): PlacementTest {
   return {
     schemaVersion: 2,
     pair: SAMPLE_PAIR,
-    items: [{ level: 'A1', exercise: { ...common('placement-hund', [], 'reading', 'cards'), type: 'choice', prompt: 'Quale parola significa «casa»?', options: ['Haus', 'Katze', 'Hund'], answer: 0 } }],
+    items: [{ level: 'A1', exercise: { ...common('placement-hund', [], 'reading', 'cards'), type: 'choice', optionsIn: 'learned', prompt: 'Quale parola significa «casa»?', options: ['Haus', 'Katze', 'Hund'], answer: 0 } }],
   }
 }
 

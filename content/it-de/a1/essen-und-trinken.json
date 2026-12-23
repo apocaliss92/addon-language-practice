@@ -263,6 +263,7 @@
           "explanation": "«Kaffee» è maschile e qui è l'oggetto di «trinke»: «ein» diventa «einen». Si dice «Ich trinke einen Kaffee».",
           "type": "choice",
           "prompt": "Ich trinke ___ Kaffee. Quale parola va bene per «un»?",
+          "optionsIn": "learned",
           "options": [
             "ein",
             "einen",
@@ -281,6 +282,7 @@
           "explanation": "«Käse» è maschile e qui è l'oggetto di «kaufe»: «der» diventa «den». Il soggetto resterebbe «der Käse».",
           "type": "choice",
           "prompt": "Ich kaufe ___ Käse. Quale parola va bene per «il»?",
+          "optionsIn": "learned",
           "options": [
             "der",
             "den",
@@ -782,6 +784,7 @@
           "explanation": "Con «du» la «e» di «essen» diventa «i»: «du isst». «esst» è la forma di «ihr» (voi).",
           "type": "choice",
           "prompt": "Come si dice «tu mangi»?",
+          "optionsIn": "learned",
           "options": [
             "du isst",
             "du esst",
@@ -800,6 +803,7 @@
           "explanation": "Con «er» (e con un nome singolare) «nehmen» diventa «nimmt». «nehmt» è per «ihr», «nehmen» per «wir» e «sie» (loro).",
           "type": "choice",
           "prompt": "Paul ___ einen Salat. Quale forma è giusta?",
+          "optionsIn": "learned",
           "options": [
             "nehmen",
             "nehmt",
@@ -1253,6 +1257,7 @@
           "explanation": "Con «ich» la forma è «möchte», non «möchten». «Tee» è maschile e oggetto: «einen Tee».",
           "type": "choice",
           "prompt": "Vuoi ordinare gentilmente un tè. Quale frase è giusta?",
+          "optionsIn": "learned",
           "options": [
             "Ich möchte einen Tee, bitte.",
             "Ich möchten einen Tee, bitte.",
@@ -1271,6 +1276,7 @@
           "explanation": "«ohne» significa senza, «mit» significa con. Dopo «ohne» qui il nome resta com'è: «ohne Zucker».",
           "type": "choice",
           "prompt": "Come si dice «senza zucchero»?",
+          "optionsIn": "learned",
           "options": [
             "mit Zucker",
             "ohne Zuckers",
@@ -1473,6 +1479,7 @@
           "explanation": "Il plurale di «Café» è «Cafés», con «-s», come per molte parole di origine straniera.",
           "type": "choice",
           "prompt": "Qual è il plurale di «das Café»?",
+          "optionsIn": "learned",
           "options": [
             "die Cafe",
             "die Cafés",
@@ -1723,6 +1730,7 @@
           "explanation": "Dopo una misura non c'è «di»: «ein Kilo Äpfel». Il nome segue la misura nella sua forma plurale.",
           "type": "choice",
           "prompt": "Come si dice «un chilo di mele»?",
+          "optionsIn": "learned",
           "options": [
             "ein Kilo Apfel",
             "ein Kilo Äpfel",
@@ -1741,6 +1749,7 @@
           "explanation": "«Was kostet das?» è la domanda per il prezzo. «wer» chiede di una persona.",
           "type": "choice",
           "prompt": "Come chiedi il prezzo di una cosa («Quanto costa?»)?",
+          "optionsIn": "learned",
           "options": [
             "Wie kostet das?",
             "Was kostet das?",
@@ -2236,6 +2245,7 @@
           "explanation": "«gern» sta dopo il verbo e dice che ti piace. «lieber» dice invece che preferisci.",
           "type": "choice",
           "prompt": "Come si dice «mi piace cucinare»?",
+          "optionsIn": "learned",
           "options": [
             "Ich koche lieber.",
             "Ich gern koche.",
@@ -2255,6 +2265,7 @@
           "explanation": "«lieber» significa preferire. «gern» dice solo che ti piace.",
           "type": "choice",
           "prompt": "Dici che preferisci bere tè. Quale frase?",
+          "optionsIn": "learned",
           "options": [
             "Ich trinke gern Tee.",
             "Ich trinke Tee nicht gern.",
@@ -2464,6 +2475,7 @@
           "explanation": "«Mittag» è mezzogiorno: «Mittagessen» è il pranzo, «Abendessen» la cena.",
           "type": "choice",
           "prompt": "Quale pasto indica «das Mittagessen»?",
+          "optionsIn": "known",
           "options": [
             "il pranzo",
             "la cena",
