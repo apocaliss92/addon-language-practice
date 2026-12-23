@@ -11,6 +11,17 @@ const passage = make.reading('rd', 'Anna fährt nach Köln.', [
   { prompt: 'Womit?', options: ['Bus', 'Zug', 'Auto'], answer: 1 },
 ])
 
+describe('the draft of a pronunciation', () => {
+  const say = make.pronunciation('p', 'Guten Tag', 'Good day')
+  it('has no answer until the phone has listened', () => {
+    expect(answerOf(say, emptyDraft(say))).toBeNull()
+  })
+  it('is answered by what the phone understood, never by the learner saying so', () => {
+    expect(answerOf(say, { ...emptyDraft(say), spoken: { complete: true } })).toEqual({ kind: 'spoken', complete: true })
+    expect(answerOf(say, { ...emptyDraft(say), spoken: { complete: false } })).toEqual({ kind: 'spoken', complete: false })
+  })
+})
+
 describe('the draft of an exercise', () => {
   it('has no answer until something is entered', () => {
     for (const e of [make.choice('c', 'x', ['a', 'b'], 0), make.fill('f', 'a ___', ['b']), make.reorder('r', 'x', ['b', 'a'], ['a', 'b']), make.gender('g', 'Zug', 'masculine'), pairs, passage]) {

@@ -43,8 +43,9 @@ describe('gradeExercise', () => {
     expect(gradeExercise(reorder, { kind: 'words', value: ['sono', 'Io', 'felice'] }, rules).grade).toBe('wrong')
   })
 
-  it('never scores a pronunciation: said aloud is ungraded, not right', () => {
-    expect(gradeExercise(pronunciation, { kind: 'done' }, rules).grade).toBe('ungraded')
+  it('a pronunciation is right when the phone understood every word, and otherwise never wrong', () => {
+    expect(gradeExercise(pronunciation, { kind: 'spoken', complete: true }, rules).grade).toBe('right')
+    expect(gradeExercise(pronunciation, { kind: 'spoken', complete: false }, rules).grade).toBe('ungraded')
     expect(isRight('ungraded')).toBe(false)
     expect(gradeExercise(choice, { kind: 'text', value: 'gatto' }, rules).grade).toBe('wrong')
     expect(gradeExercise(fill, { kind: 'index', value: 0 }, rules).grade).toBe('wrong')

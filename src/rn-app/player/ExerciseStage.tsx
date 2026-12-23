@@ -7,7 +7,8 @@ import { checkStep } from '../model/check-answer.js'
 import { choiceOrder, shuffledOrder } from '../model/choice-order.js'
 import { answerOf, emptyDraft, type Draft } from '../model/draft.js'
 import { feedbackOf, type Feedback } from '../model/feedback.js'
-import { optionsOf, rightIndexOf } from '../model/grade.js'
+import { optionsOf, rightIndexOf, type Answer } from '../model/grade.js'
+import { speechTextOf } from '../model/voice/speech-text.js'
 import { groupOf, type Session, type SkillGroup, type Step } from '../model/session.js'
 import { continueOnce } from '../model/settle-step.js'
 import type { SaveNotice } from '../model/save-notice.js'
@@ -17,6 +18,8 @@ import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
 import { FeedbackPanel } from './FeedbackPanel.js'
 import { GenderBody } from './GenderBody.js'
+import { ListenBody } from './ListenBody.js'
+import { SpeakBody } from './SpeakBody.js'
 import { MatchBody } from './MatchBody.js'
 import { PickBody } from './PickBody.js'
 import { promptOf } from './prompt.js'
@@ -60,16 +63,20 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
   const order = useMemo(() => choiceOrder(exercise, seed), [exercise, seed])
   const rightOrder = useMemo(() => (exercise.type === 'match' ? shuffledOrder(exercise.pairs.length, `${exercise.id}:${seed}`) : []), [exercise, seed])
   const group = groupOf(exercise)
+  const spoken = speechTextOf(exercise)
 
-  const check = (): void => {
-    if (answer === null || locked) return
-    const { graded, step } = checkStep(exercise, session, answer, language)
+  const checkAnswer = (given: Answer): void => {
+    if (locked) return
+    const { graded, step } = checkStep(exercise, session, given, language)
     if (silent) {
       onSettle(step)
       return
     }
     setChecked({ feedback: feedbackOf(graded, exercise, step.settled.length === 0, (gender) => t(`gender.${gender}`)), step })
     onStore(step)
+  }
+  const check = (): void => {
+    if (answer !== null) checkAnswer(answer)
   }
   // Continue acts once: a second tap before the next exercise replaces this one does nothing.
   const latest = useRef(onAdvance)
@@ -107,13 +114,23 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
         {exercise.type === 'reading' ? (
           <ReadingBody exercise={exercise} picks={draft.picks} checked={locked} onPick={(q, option) => setDraft({ ...draft, picks: draft.picks.map((p, i) => (i === q ? option : p)) })} />
         ) : null}
-        {exercise.type === 'pronunciation' ? <SaidIt said={draft.said} locked={locked} onToggle={() => setDraft({ ...draft, said: !draft.said })} /> : null}
+        {(exercise.type === 'listening' || exercise.type === 'dictation') && spoken !== null ? <ListenBody text={spoken} checked={locked} /> : null}
+        {exercise.type === 'pronunciation' && spoken !== null ? (
+          <SpeakBody
+            phrase={spoken}
+            language={language}
+            locked={locked}
+            // Every word understood is the answer at once; a partly understood try waits for the learner's "that is fine".
+            onHeard={(complete) => (complete ? checkAnswer({ kind: 'spoken', complete }) : setDraft({ ...draft, spoken: { complete } }))}
+            onAccept={() => checkAnswer({ kind: 'spoken', complete: false })}
+          />
+        ) : null}
       </KitScreenScroll>
 
       <View style={{ padding: spacing.xl, gap: spacing.lg, borderTopWidth: checked === null ? 1 : 2, borderTopColor: checked === null ? colors.border : checked.feedback.tone === 'good' ? colors.success : colors.danger, backgroundColor: colors.backgroundElevated }}>
         {checked === null ? null : <FeedbackPanel feedback={checked.feedback} />}
         {checked === null ? (
-          <Button label={checkLabel} size="lg" disabled={answer === null} onPress={check} testID="check" />
+          exercise.type === 'pronunciation' ? null : <Button label={checkLabel} size="lg" disabled={answer === null} onPress={check} testID="check" />
         ) : (
           <Button label={t('player.continue')} size="lg" kind={checked.feedback.tone === 'good' ? 'primary' : 'secondary'} onPress={() => advance(checked.step)} testID="continue" />
         )}
@@ -121,9 +138,4 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
       </View>
     </>
   )
-}
-
-function SaidIt({ said, locked, onToggle }: { readonly said: boolean; readonly locked: boolean; readonly onToggle: () => void }): React.JSX.Element {
-  const t = useAppT()
-  return <Button label={t('player.saidIt')} kind={said ? 'primary' : 'secondary'} disabled={locked} onPress={onToggle} />
 }

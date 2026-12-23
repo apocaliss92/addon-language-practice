@@ -65,9 +65,9 @@ describe('it-de A1 kennenlernen, played through the player grading', () => {
     }
   })
 
-  it('never lets a pronunciation count as right or wrong', () => {
+  it('never lets a pronunciation the phone did not fully understand count as right or wrong', () => {
     for (const exercise of exercises) {
-      if (exercise.type === 'pronunciation') expect(gradeExercise(exercise, { kind: 'done' }, rulesOf(exercise)).grade).toBe('ungraded')
+      if (exercise.type === 'pronunciation') expect(gradeExercise(exercise, { kind: 'spoken', complete: false }, rulesOf(exercise)).grade).toBe('ungraded')
     }
   })
 })

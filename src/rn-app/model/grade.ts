@@ -11,12 +11,12 @@ export type Answer =
   | { readonly kind: 'pairs'; readonly value: readonly (number | null)[] }
   /** A reading: the option picked for each question. */
   | { readonly kind: 'answers'; readonly value: readonly (number | null)[] }
-  /** Pronunciation without speech recognition: the learner says it aloud and confirms. */
-  | { readonly kind: 'done' }
+  /** A pronunciation the phone listened to: `complete` is whether it understood every word. */
+  | { readonly kind: 'spoken'; readonly complete: boolean }
 
 /**
- * How an answer was judged. `ungraded` is a pronunciation the learner confirmed: nothing heard it, so
- * it is never right and never wrong, and it stays out of the score.
+ * How an answer was judged. `ungraded` is a pronunciation the phone did not fully understand and the learner
+ * went on from: a phone that mishears is not a wrong answer, so it is never wrong, and it stays out of the score.
  */
 export type Grade = 'right' | 'right-note' | 'almost' | 'wrong' | 'ungraded'
 
@@ -72,7 +72,7 @@ export function gradeExercise(exercise: Exercise, answer: Answer, rules: TextRul
     case 'gender':
       return graded(answer.kind === 'gender' && (answer.value === exercise.answer || answer.value === exercise.alsoAnswer) ? 'right' : 'wrong')
     case 'pronunciation':
-      return graded(answer.kind === 'done' ? 'ungraded' : 'wrong')
+      return graded(answer.kind !== 'spoken' ? 'wrong' : answer.complete ? 'right' : 'ungraded')
     case 'match':
       return graded(answer.kind === 'pairs' && answer.value.length === exercise.pairs.length && answer.value.every((right, left) => right === left) ? 'right' : 'wrong')
     case 'reading':

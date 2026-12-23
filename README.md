@@ -51,12 +51,16 @@ dominevo deploy .        # to the dev hub, after a build; the addon runs from it
 
 `vite build` empties `dist/`, so the order is fixed: addon, then content, then the app.
 
+## The phone's voice and ears
+
+Listening, dictation and pronunciation use the phone's own voice and speech recognition through the kit's `useSpeechOutput` and `useSpeechInput` (host API 23 and a native release; the app still declares host API 22 and checks that the hooks exist, so an older viewer shows no listening or speaking and the lessons are still complete). Nothing goes through the hub or the browser. The language is the BCP 47 tag of the course's profile (`speechTag` in `src/shared/languages`). What the phone can do is asked per language, not known at first (`src/rn-app/voice.tsx`, `model/voice/`): a screen that depends on it waits for the first answer, a lesson keeps what it was opened with, a lesson finished without the listening exercises stays finished (`LessonRecord.size`), and a skipped listening or speaking holds only for the lesson or review in progress. The microphone permission is asked only when the learner taps the microphone.
+
+Still open: a dialogue exercise with a speaker button per line (the content has no such type), undoing a skip within the same lesson, and an "I have finished" button (the phone ends the listening by itself or the learner cancels).
+
 ## Known gaps (need work outside this repo)
 
 | Gap | Today | Needs |
 | --- | --- | --- |
-| Speaking a sentence (listening exercises) | The sentence is shown; `src/rn-app/capabilities.ts` has the flag. | A text to speech host module (for example `expo-speech`) in `viewer/src/plugins/host-modules.ts`, listed in `RN_PLUGIN_HOST_MODULES` and typed in `packages/viewer-kit/index.d.ts`, with a new host API number. |
-| Scoring pronunciation | Self-assessed ("I said it out loud"). | A speech recognition host module, same files. |
 | Offline course | The course is read online and cached in memory by file hash; no download entry is shown. Progress (a head, 32 card shards, 32 lesson shards and the queue) lives in key-value storage, at most 256 KB per value and about 1 MB for the whole app, measured by a spec at the plan's full size. `src/rn-app/model/file-store.ts` is the interface a download would use. | A file store in the viewer kit (device files, not the key-value store). |
 | Reminder delivery | The addon emits `language-practice/reminder` (payload `userId`, `dueCount`, `title`, `body`) once per learner per local day across all language pairs, with `title` and `body` in the app language the learner had when saving the reminder (English or Italian; English otherwise). The last-reminded day lives in its own collection (`language-practice:reminded`), so sending never rewrites progress. Extra lessons are limited to 5 per learner per hour. | A user-targeted notification target in the notification center (`packages/addon-notifications` or its rule cap), so a rule can send that event to the learner named in `userId`. |
 | Removing a user | `ProgressStore.deleteUser(userId)` exists and is tested; nothing calls it. | A user-removal hook for addons in `packages/types` (the way `device-removal-hook` works for devices). |

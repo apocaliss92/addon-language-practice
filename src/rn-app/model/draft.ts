@@ -9,7 +9,8 @@ export interface Draft {
   readonly text: string
   /** Indices into the exercise's `words`, in the order tapped. */
   readonly built: readonly number[]
-  readonly said: boolean
+  /** What the phone made of the pronunciation, once it has listened. */
+  readonly spoken: { readonly complete: boolean } | null
   readonly match: MatchState
   /** The option picked for each question of a reading. */
   readonly picks: readonly (number | null)[]
@@ -21,7 +22,7 @@ export function emptyDraft(exercise: Exercise): Draft {
     gender: null,
     text: '',
     built: [],
-    said: false,
+    spoken: null,
     match: emptyMatch(exercise.type === 'match' ? exercise.pairs.length : 0),
     picks: exercise.type === 'reading' ? exercise.questions.map(() => null) : [],
   }
@@ -44,7 +45,7 @@ export function answerOf(exercise: Exercise, draft: Draft): Answer | null {
     case 'gender':
       return draft.gender === null ? null : { kind: 'gender', value: draft.gender }
     case 'pronunciation':
-      return draft.said ? { kind: 'done' } : null
+      return draft.spoken === null ? null : { kind: 'spoken', complete: draft.spoken.complete }
     case 'match':
       return isComplete(draft.match) ? { kind: 'pairs', value: draft.match.pairs } : null
     case 'reading':
