@@ -6,6 +6,8 @@ import type { Exercise } from '../../shared/content/exercise.js'
 import type { LessonItem } from '../../shared/content/item.js'
 import { build, codes, italian, severityOf, withExercise, withItems } from './helpers.js'
 
+/** These specs add an item to the sample to test its fields; practising it is the authoring spec's business. */
+const formatCodes = (findings: Parameters<typeof codes>[0]): string[] => codes(findings).filter((c) => c !== 'item-unpractised')
 const FILL = 2
 const REORDER = 5
 const noun = (patch: Record<string, unknown>) => withItems((items) => items.map((i) => (i.id === 'hund' ? ({ ...i, ...patch } as LessonItem) : i)))
@@ -44,7 +46,7 @@ describe('A2 brands and places', () => {
 
 describe('A3 reorder orders are tile sequences', () => {
   it('accepts a second order whose first tile differs only by its capital', () => {
-    const unit = withExercise(REORDER, (e) => (e.type === 'reorder' ? { ...e, words: ['gehe', 'heute', 'Ich'], answer: ['Ich', 'gehe', 'heute'], orders: [['Heute', 'gehe', 'ich']], prompt: 'Vado oggi.' } : e))
+    const unit = withExercise(REORDER, (e) => (e.type === 'reorder' ? { ...e, words: ['bellt', 'heute', 'Hund'], answer: ['Hund', 'bellt', 'heute'], orders: [['Heute', 'bellt', 'hund']], prompt: 'Il cane abbaia oggi.' } : e))
     expect(codes(build({ unit }).findings)).toEqual([])
   })
   it('lets a tile hold several words, in a second order', () => {
@@ -59,9 +61,9 @@ describe('A3 reorder orders are tile sequences', () => {
 
 describe('A4 Sie and sie', () => {
   it('a distinct entry equal to the typed text, capitals included, is wrong; a choice of Sie and sie is valid', () => {
-    const unit = withExercise(0, (e) => (e.type === 'choice' ? { ...e, prompt: 'Quale significa «Lei» (formale)?', options: ['Sie', 'sie', 'du'], answer: 0, distinct: ['sie'] } : e))
+    const unit = withExercise(0, (e) => (e.type === 'choice' ? { ...e, prompt: 'Der Hund: quale significa «Lei» (formale)?', options: ['Sie', 'sie', 'du'], answer: 0, distinct: ['sie'] } : e))
     expect(codes(build({ unit }).findings)).toEqual([])
-    const bare = withExercise(0, (e) => (e.type === 'choice' ? { ...e, prompt: 'Quale significa «Lei» (formale)?', options: ['Sie', 'sie', 'du'], answer: 0 } : e))
+    const bare = withExercise(0, (e) => (e.type === 'choice' ? { ...e, prompt: 'Der Hund: quale significa «Lei» (formale)?', options: ['Sie', 'sie', 'du'], answer: 0 } : e))
     expect(codes(build({ unit: bare }).findings)).toContain('distractor-accepted')
   })
 })
@@ -143,7 +145,7 @@ describe('C12 plural-only nouns', () => {
   const unit = (extra: Record<string, unknown> = {}) => withItems((items) => [...items, { ...eltern, ...extra } as LessonItem])
   const lock = { ...sampleLock(), items: { ...sampleLock().items, eltern: { term: 'Eltern' } } }
   it('has no gender and no plural form, and is valid', () => {
-    expect(codes(build({ unit: unit(), lock }).findings)).toEqual([])
+    expect(formatCodes(build({ unit: unit(), lock }).findings)).toEqual([])
     expect(codes(build({ unit: unit({ gender: 'masculine' }), lock }).findings)).toContain('noun-plural-only')
     expect(codes(build({ unit: unit({ plural: 'Eltern' }), lock }).findings)).toContain('schema')
   })
@@ -186,7 +188,7 @@ describe('C15 optional fields', () => {
     expect(codes(build({ unit: verb({ present: { tu: 'stehst auf' } }) }).findings)).toContain('verb-present-person')
     const adjective = { kind: 'word', pos: 'adjective', id: 'gross', term: 'groß', meaning: 'grande', level: 'A1', comparative: 'größer', superlative: 'am größten', examples: [{ text: 'Der Hund ist groß.', translation: 'Il cane è grande.' }] } as LessonItem
     const unit = withItems((items) => [...items, adjective])
-    expect(codes(build({ unit, lock: { ...sampleLock(), items: { ...sampleLock().items, gross: { term: 'groß' } } } }).findings)).toEqual([])
+    expect(formatCodes(build({ unit, lock: { ...sampleLock(), items: { ...sampleLock().items, gross: { term: 'groß' } } } }).findings)).toEqual([])
     expect(codes(build({ unit: withItems((items) => [...items, { ...adjective, gender: 'masculine' } as LessonItem]) }).findings)).toContain('schema')
   })
 })

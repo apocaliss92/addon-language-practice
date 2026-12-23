@@ -23,7 +23,7 @@ describe('updateLock', () => {
     expect(problems).toEqual([])
     expect(Object.keys(lock.items).toSorted()).toEqual(['aufstehen', 'hund', 'hund-begraben', 'katze'])
     expect(lock.lessons).toEqual(['hund-und-katze'])
-    expect(lock.exercises).toHaveLength(10)
+    expect(lock.exercises).toHaveLength(11)
   })
 
   it('does not drop a published id the content lost, until the command names it', () => {

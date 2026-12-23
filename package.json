@@ -60,6 +60,7 @@
     "test": "vitest run",
     "validate:content": "tsx scripts/validate-content.ts",
     "content:lock": "tsx scripts/lock-ids.ts",
+    "content:answers": "tsx scripts/print-answers.ts",
     "deploy": "dominevo deploy ."
   },
   "peerDependencies": {

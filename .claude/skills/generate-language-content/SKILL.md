@@ -150,6 +150,22 @@ capitalised whole word; countries, cities and nationalities are allowed); `stric
 effect; near-duplicate prompts or example sentences; a separable verb with no example
 that shows it separated.
 
+Authoring checks (`src/content-build/checks/authoring.ts`), each one a mistake a second reader had to correct by hand:
+`item-unpractised` (error: an item a lesson introduces is named by none of its exercises), `fill-hint-is-answer` (error:
+the trailing "(hint)" of a fill contains the answer), `item-not-in-exercise` (error, German only: an item an exercise names has
+no form in its German text, which is its prompt, options, answers, tiles or spoken sentence; a distractor or a word only the
+explanation mentions is not "named"), `reorder-tile-punctuation` (error: a tile ends in `. , ; : ! ?`), and
+`listening-key-unrelated` (warning: the right option shares no word with the translation the course already gives of the spoken
+text, from an item example, an intro example, a translate or a pronunciation exercise).
+A `match` lists the learned language on the LEFT.
+
+After moving the options of any `choice` or `listening` exercise, print the key and READ it line by line; the validator
+cannot tell a right option from the wrong one when the spoken text has no known translation:
+
+```
+npm run content:answers -- it-de/<unit>
+```
+
 Grammar tags are checked against the spine (`grammar-tag-missing`, `grammar-tag-unknown`, `grammar-tag-order`, `grammar-spine-duplicate`, `grammar-spine-order`).
 
 Not checked yet: that a tag is recycled by the lessons the syllabus names, and cross-checks against an open lexicon.

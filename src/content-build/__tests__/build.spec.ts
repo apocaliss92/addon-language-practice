@@ -19,7 +19,7 @@ describe('buildContent', () => {
     const catalog = CatalogSchema.parse(JSON.parse(file('catalog.json')))
     const level = catalog.levels[0]
     const unit = level?.units[0]
-    expect(unit).toMatchObject({ id: 'tiere', lessons: 1, exercises: 10, items: 3, ...stampOf(file('it-de/a1/tiere.json')) })
+    expect(unit).toMatchObject({ id: 'tiere', lessons: 1, exercises: 11, items: 3, ...stampOf(file('it-de/a1/tiere.json')) })
     expect(level?.index).toEqual(stampOf(file('it-de/a1/index.json')))
     expect(level?.idioms).toEqual({ ...stampOf(file('it-de/a1/idioms.json')), count: 1 })
     expect(catalog.placements[0]).toEqual({ pair: 'it-de', ...stampOf(file('it-de/placement.json')) })
@@ -39,7 +39,7 @@ describe('buildContent', () => {
 
   it('serves an index that carries the lesson headers, so the path needs no unit file', () => {
     const index = LevelIndexSchema.parse(JSON.parse(file('it-de/a1/index.json')))
-    expect(index.units[0]?.lessons[0]).toEqual({ id: 'hund-und-katze', title: 'Hund und Katze', canDo: 'Posso nominare due animali.', topic: 'personal', grammar: 'articolo determinativo', exercises: 10, items: 3 })
+    expect(index.units[0]?.lessons[0]).toEqual({ id: 'hund-und-katze', title: 'Hund und Katze', canDo: 'Posso nominare due animali.', topic: 'personal', grammar: 'articolo determinativo', exercises: 11, items: 3 })
     expect(index.units[0]?.hash).toBe(out.catalog.levels[0]?.units[0]?.hash)
   })
 
@@ -60,7 +60,7 @@ describe('buildContent', () => {
   })
 
   it('reports lessons per topic and exercises per skill', () => {
-    expect(coverageOf(out.models)[0]).toMatchObject({ pair: 'it-de', level: 'A1', lessons: 1, topics: { personal: 1 }, skills: { reading: 3, writing: 4, listening: 2, speaking: 1 } })
+    expect(coverageOf(out.models)[0]).toMatchObject({ pair: 'it-de', level: 'A1', lessons: 1, topics: { personal: 1 }, skills: { reading: 3, writing: 5, listening: 2, speaking: 1 } })
   })
 
   it('keeps a 70-unit course catalog far under 100 KB', () => {

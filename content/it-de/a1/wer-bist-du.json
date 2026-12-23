@@ -238,28 +238,28 @@
           "type": "match",
           "pairs": [
             {
-              "left": "2",
-              "right": "zwei"
+              "left": "zwei",
+              "right": "2"
             },
             {
-              "left": "4",
-              "right": "vier"
+              "left": "vier",
+              "right": "4"
             },
             {
-              "left": "5",
-              "right": "fünf"
+              "left": "fünf",
+              "right": "5"
             },
             {
-              "left": "7",
-              "right": "sieben"
+              "left": "sieben",
+              "right": "7"
             },
             {
-              "left": "9",
-              "right": "neun"
+              "left": "neun",
+              "right": "9"
             },
             {
-              "left": "12",
-              "right": "zwölf"
+              "left": "zwölf",
+              "right": "12"
             }
           ]
         },
@@ -767,8 +767,7 @@
         {
           "id": "wie-alt-bist-du-which-thirty",
           "items": [
-            "dreissig",
-            "dreizehn"
+            "dreissig"
           ],
           "skill": "reading",
           "activity": "cards",
@@ -785,8 +784,7 @@
         {
           "id": "wie-alt-bist-du-ie-sound",
           "items": [
-            "siebzehn",
-            "dreizehn"
+            "siebzehn"
           ],
           "skill": "reading",
           "activity": "cards",
@@ -2449,8 +2447,7 @@
           "id": "wir-und-ihr-order-friends",
           "items": [
             "freund",
-            "sein",
-            "wir"
+            "sein"
           ],
           "skill": "writing",
           "activity": "writing",
@@ -2780,7 +2777,6 @@
           "id": "ein-formular-which-firstname",
           "type": "listening",
           "items": [
-            "vorname",
             "buchstabieren"
           ],
           "skill": "listening",
@@ -2803,7 +2799,7 @@
           "activity": "cards",
           "explanation": "La lettera W si dice «ve», mentre la V si dice «fau» (come la F). In italiano la W è «doppio vu»: in tedesco non si dice così.",
           "type": "choice",
-          "prompt": "Come si dice la lettera W nell'alfabeto tedesco?",
+          "prompt": "Come si dice la lettera W («der Buchstabe W») nell'alfabeto tedesco?",
           "options": [
             "«ve»",
             "«fau»",
@@ -2964,8 +2960,7 @@
         {
           "id": "ein-formular-pron-spell",
           "items": [
-            "buchstabieren",
-            "buchstabe"
+            "buchstabieren"
           ],
           "skill": "speaking",
           "activity": "speaking",

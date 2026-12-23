@@ -424,8 +424,7 @@
           "id": "was-ist-das-fill-er",
           "items": [
             "stuhl",
-            "er",
-            "es"
+            "er"
           ],
           "skill": "writing",
           "activity": "writing",
@@ -440,6 +439,24 @@
             "Sie",
             "Es"
           ]
+        },
+        {
+          "id": "was-ist-das-pick-es",
+          "items": [
+            "es",
+            "bild"
+          ],
+          "skill": "reading",
+          "activity": "cards",
+          "explanation": "«Bild» è neutro (das Bild), quindi si riprende con «es». «Er» è per i nomi maschili, «sie» per i femminili.",
+          "type": "choice",
+          "prompt": "Das Bild ist gut. ___ ist hier. Quale parola sostituisce «das Bild»?",
+          "options": [
+            "Es",
+            "Er",
+            "Sie"
+          ],
+          "answer": 0
         },
         {
           "id": "was-ist-das-tr-door",

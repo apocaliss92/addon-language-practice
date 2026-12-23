@@ -51,6 +51,7 @@ export function sampleUnit(): UnitFile {
           { ...common('hund-und-katze-katze-diktat', ['katze'], 'listening', 'listening'), type: 'dictation', spoken: 'Die Katze ist klein.', answers: ['Die Katze ist klein.'] },
           { ...common('hund-und-katze-hund-genus', ['hund'], 'reading', 'cards'), type: 'gender', noun: 'Hund', answer: 'masculine' },
           { ...common('hund-und-katze-hund-sprechen', ['hund'], 'speaking', 'speaking'), type: 'pronunciation', phrase: 'Der Hund schläft.', meaning: 'Il cane dorme.' },
+          { ...common('hund-und-katze-aufstehen-uebersetzen', ['aufstehen'], 'writing', 'writing'), type: 'translate', prompt: 'Mi alzo presto.', answers: ['Ich stehe früh auf.'], full: 'Ich stehe früh auf.' },
         ],
       },
     ],

@@ -1,5 +1,6 @@
 /** Every check of the content validator, for one pair. Errors stop the build; near-duplicates warn. */
 import { error, type Finding } from './findings.js'
+import { checkAuthoring } from './checks/authoring.js'
 import { checkExercises } from './checks/exercises.js'
 import { checkIdFormats, checkIdMap, checkIds, checkLock } from './checks/ids.js'
 import { checkGrammar } from './checks/grammar.js'
@@ -33,6 +34,7 @@ export function validatePair(model: PairModel, tree: PairTree): Finding[] {
     ...checkGrammar(model),
     ...checkItems(model),
     ...checkExercises(model),
+    ...checkAuthoring(model),
     ...checkReview(model),
     ...filesOf(tree).flatMap((f) => checkTextRules(f.file, f.json)),
   ]
