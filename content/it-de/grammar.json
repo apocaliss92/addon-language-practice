@@ -966,6 +966,47 @@
         "yes-no-questions",
         "negation-nicht-kein"
       ]
+    },
+    {
+      "tag": "preterite-narration",
+      "label": "Raccontare al Präteritum",
+      "dependsOn": [
+        "preterite-regular",
+        "preterite-strong",
+        "preterite-or-perfect"
+      ]
+    },
+    {
+      "tag": "preterite-strong-groups",
+      "label": "blieb, fuhr, nahm: i gruppi",
+      "dependsOn": [
+        "preterite-narration",
+        "stem-change-e-i"
+      ]
+    },
+    {
+      "tag": "pluperfect",
+      "label": "hatte gemacht, war gegangen",
+      "dependsOn": [
+        "preterite-war-hatte",
+        "perfect-haben-or-sein"
+      ]
+    },
+    {
+      "tag": "conjunction-nachdem",
+      "label": "nachdem: dopo che",
+      "dependsOn": [
+        "pluperfect",
+        "subordinate-first"
+      ]
+    },
+    {
+      "tag": "conjunction-bevor-waehrend",
+      "label": "bevor, während: prima che, mentre",
+      "dependsOn": [
+        "conjunction-nachdem",
+        "conjunction-als"
+      ]
     }
   ]
 }

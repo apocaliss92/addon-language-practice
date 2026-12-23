@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- German B1 unit 27 for Italian speakers (batch 1, first version): Un nuovo inizio (a written story in the preterite, the strong verbs by vowel group, the pluperfect, nachdem, bevor and während); 5 lessons of 15 items, 65 exercises with a reading passage, 10 idioms and 5 new points on the grammar spine. No second read yet and not checked by a native speaker: the unit carries no review record, so the content build refuses to ship it until the second read is recorded (planning#1396).
+
+### Fixed
+
+- The content check knows the preterite of a separable verb written in one word at the end of a subordinate clause («als ich einzog»): an exercise that practises it is no longer refused as not showing its item (planning#1396).
+
 ### Changed
 
 - A unit of content may take 90,000 bytes (it was 64,000) and is never split; five German A2 adjectives for Italian speakers now store their fixed preposition (zufrieden mit, böse auf, traurig über, glücklich über, verliebt in). No sentence, id or answer changed (planning#1396).
