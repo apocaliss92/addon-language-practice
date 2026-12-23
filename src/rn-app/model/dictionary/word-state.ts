@@ -83,7 +83,10 @@ export function phonePage(words: readonly PhoneWord[], id: string): WordPage | n
 
 const StoredFriendsSchema = z.object({ pair: z.string(), entries: z.array(FalseFriendEntrySchema) })
 
-/** The false friends of a pair as the phone keeps them (one value, the active pair's): a review card warns without the hub. */
+/** Where the phone keeps the false friends of a pair: one value per pair, so changing course never drops the list of the other. */
+export const friendsKey = (pair: string): string => `false-friends:${pair}`
+
+/** The false friends of a pair as the phone keeps them (under `friendsKey`): a review card warns without the hub. */
 export const friendsText = (pair: string, entries: readonly FalseFriendEntry[]): string => JSON.stringify({ pair, entries })
 
 /** The kept list, or null when there is none for this pair or it cannot be read. */

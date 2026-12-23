@@ -11,7 +11,7 @@ import type { GroupId } from '../model/today/plan.js'
 import type { SaveNotice } from '../model/save-notice.js'
 import { SaveNoticeLine } from '../path/SaveNoticeLine.js'
 import { useCardFriends } from '../dictionary/use-dictionary.js'
-import { friendOnCard } from '../model/dictionary/view.js'
+import { cardMeaningOf, friendOnCard } from '../model/dictionary/view.js'
 import { FalseFriendNotice } from '../dictionary/WordParts.js'
 import { GenderBox } from '../review/GenderBox.js'
 import { GROUP_ICONS } from './PlanList.js'
@@ -67,7 +67,7 @@ export function CardStep({ card, group, intervals, saving, onRate, onStop }: Car
               <Text testID="card-group" style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{t(`today.group.${group}`)}</Text>
             </View>
           ) : null}
-          <Text testID="card-meaning" style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{item.meaning}</Text>
+          <Text testID="card-meaning" style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{cardMeaningOf(item, t)}</Text>
           {shown ? (
             <View style={{ gap: spacing.lg }}>
               {article === null ? null : (

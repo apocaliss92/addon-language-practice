@@ -7,12 +7,11 @@ import { ApiError } from '../api.js'
 import { useKitNetwork } from '../kit.js'
 import { createSearchRunner, lessonWordOf, phoneWords, SEARCH_DELAY_MS, type PhoneWord, type SearchRequest, type SearchState } from '../model/dictionary/search.js'
 import { createFriendsKeeper } from '../model/dictionary/view.js'
-import { friendsText, phonePage, storedFriendsOf } from '../model/dictionary/word-state.js'
+import { friendsKey, friendsText, phonePage, storedFriendsOf } from '../model/dictionary/word-state.js'
 import { wordCatalog } from '../model/review/words.js'
 import { usePractice } from '../practice.js'
 
 const NAMESPACE = 'language-practice'
-const FRIENDS_KEY = 'false-friends'
 const said = (error: unknown): string => (error instanceof Error ? error.message : String(error))
 
 export interface DictionaryPair {
@@ -113,7 +112,7 @@ const friendsInMemory = new Map<string, readonly FalseFriendEntry[]>()
 /** The phone's storage once it is ready, and the keeper that writes the hub's list to it: one for the app run, like the list in memory, so an answer is saved whichever screen is open when the storage becomes ready. */
 let phoneStore: ReturnType<typeof useKitStorage> | null = null
 const keeper = createFriendsKeeper<FalseFriendEntry>((pair, entries) => {
-  phoneStore?.setItem(FRIENDS_KEY, friendsText(pair, entries)).catch((error: unknown) => logger.warn(NAMESPACE, 'the false friends could not be kept on the phone', { error: said(error) }))
+  phoneStore?.setItem(friendsKey(pair), friendsText(pair, entries)).catch((error: unknown) => logger.warn(NAMESPACE, 'the false friends could not be kept on the phone', { error: said(error) }))
 })
 
 export interface FalseFriends {
@@ -125,7 +124,7 @@ export interface FalseFriends {
 
 /**
  * The false friends of the active pair. Asked of the hub once per pair and app run, and kept on the phone
- * (one value) so the warning of a review card needs no hub; the kept copy answers while the hub does not.
+ * (one value per pair) so the warning of a review card needs no hub; the kept copy answers while the hub does not.
  * The hub's answer is kept whenever the storage is ready, also when it became ready after the answer.
  */
 export function useFalseFriends(): FalseFriends {
@@ -156,7 +155,7 @@ export function useFalseFriends(): FalseFriends {
       },
       async (error: unknown) => {
         logger.warn(NAMESPACE, `the false friends of ${pair} could not be read from the hub`, { error: said(error) })
-        const kept = store.current.ready ? storedFriendsOf(await store.current.getItem(FRIENDS_KEY).catch(() => null), pair) : null
+        const kept = store.current.ready ? storedFriendsOf(await store.current.getItem(friendsKey(pair)).catch(() => null), pair) : null
         if (current) setSeen(kept === null ? { pair, state: 'failed', entries: [] } : { pair, state: 'kept', entries: kept })
       },
     )

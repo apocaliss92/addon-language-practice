@@ -1,8 +1,8 @@
-import { Linking, Text, View } from 'react-native'
-import { EmptyState, Icon, KitScreenScroll, ScreenToolbar, Section, useNotice } from '@dominevo/viewer-kit'
+import { Linking, Pressable, Text, View } from 'react-native'
+import { EmptyState, Icon, KitScreenScroll, ScreenToolbar, useNotice } from '@dominevo/viewer-kit'
 import { DICTIONARY_SOURCES, type DictionarySource } from '../../shared/dictionary/sources.js'
 import { Button, Row } from '../kit.js'
-import { sourceLinksOf, sourceTextOf } from '../model/dictionary/view.js'
+import { sourceLinksOf, sourceTextOf, type SourceLink } from '../model/dictionary/view.js'
 import { Notice } from '../path/Notice.js'
 import { ListGroup } from '../review/ListGroup.js'
 import { usePushedScreen } from '../pushed-screen.js'
@@ -20,9 +20,23 @@ function Fact({ title, text }: { readonly title: string; readonly text: string }
   )
 }
 
+/** A page of a source: a link (the kit's row is a button), named, with its address written out; it opens in the browser. */
+function LinkRow({ link, last, onOpen }: { readonly link: SourceLink; readonly last: boolean; readonly onOpen: (url: string) => void }): React.JSX.Element {
+  const { colors, spacing, typography } = useTheme()
+  return (
+    <Pressable accessibilityRole="link" accessibilityLabel={link.label} onPress={() => onOpen(link.url)} testID={`source-link-${link.id}`} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg, padding: spacing.xl, borderBottomWidth: last ? 0 : 1, borderBottomColor: colors.border }}>
+      <View style={{ flex: 1, gap: spacing.sm }}>
+        <Text style={{ color: colors.foreground, fontSize: typography.size.lg }}>{link.label}</Text>
+        <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{link.url}</Text>
+      </View>
+      <Icon name="external-link" size={18} color={colors.foregroundMuted} />
+    </Pressable>
+  )
+}
+
 /**
  * A source: its credit, where its data comes from, its licence and what was changed, in the language of the
- * screen (`sourceTextOf`; the licence keeps its own name), then its pages as rows that open them in the
+ * screen (`sourceTextOf`; the licence keeps its own name), then its pages as links that open them in the
  * browser, each with its address written out.
  */
 function SourceCard({ source }: { readonly source: DictionarySource }): React.JSX.Element {
@@ -43,12 +57,10 @@ function SourceCard({ source }: { readonly source: DictionarySource }): React.JS
         <Fact title={t('sources.licence')} text={text.licence} />
         <Fact title={t('sources.changes')} text={text.changes} />
       </View>
-      <View testID={`source-links-${source.id}`}>
-        <Section>
-          {links.map((link, i) => (
-            <Row key={link.id} label={link.label} description={link.url} right={<Icon name="external-link" size={18} color={colors.foregroundMuted} />} onPress={() => open(link.url)} last={i === links.length - 1} testID={`source-link-${link.id}`} />
-          ))}
-        </Section>
+      <View testID={`source-links-${source.id}`} style={{ borderRadius: radius.xl, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}>
+        {links.map((link, i) => (
+          <LinkRow key={link.id} link={link} last={i === links.length - 1} onOpen={open} />
+        ))}
       </View>
     </View>
   )

@@ -3,7 +3,7 @@ import type { FalseFriendEntry, SearchHit, Sense } from '../../../../shared/dict
 import { WIKDICT_SOURCE } from '../../../../shared/dictionary/sources.js'
 import { translatorFor } from '../../../i18n/index.js'
 import type { SearchRequest, SearchState } from '../search.js'
-import { allViewOf, creditOf, createFriendsKeeper, friendOnCard, friendTargetOf, hitDescriptionOf, idiomsViewOf, localiseTags, missingViewOf, removeConfirmOf, removeOffered, senseLinesOf, sourceLinksOf, sourceTextOf, type AllInput, type IdiomSide } from '../view.js'
+import { allViewOf, creditOf, createFriendsKeeper, friendOnCard, friendTargetOf, hitDescriptionOf, idiomsViewOf, localiseTags, missingViewOf, removeConfirmOf, removeOffered, searchInsteadOf, senseLinesOf, sourceLinksOf, sourceTextOf, type AllInput, type IdiomSide } from '../view.js'
 
 const it_ = translatorFor('it')
 const en = translatorFor('en')
@@ -97,6 +97,14 @@ describe('a row of the false friends', () => {
 })
 
 describe('a word that cannot be shown', () => {
+  it('is looked up by the word a row kept when the hub has no page for the id any more, never when the hub was not heard', () => {
+    expect(searchInsteadOf('ready', 'kalt')).toBe('kalt')
+    expect(searchInsteadOf('absent', 'kalt')).toBe('kalt')
+    expect(searchInsteadOf('ready', null)).toBeNull()
+    expect(searchInsteadOf('failed', 'kalt')).toBeNull()
+    expect(searchInsteadOf('offline', 'kalt')).toBeNull()
+  })
+
   it('offers to try again only when the hub did not answer', () => {
     expect(missingViewOf('failed')).toEqual({ icon: 'wifi-off', body: 'word.missing.failed', retry: true })
     expect(missingViewOf('offline')).toEqual({ icon: 'wifi-off', body: 'word.missing.offline', retry: false })
@@ -150,7 +158,31 @@ describe('the tags the source writes in English', () => {
     expect(localiseTags('old (dated)', en)).toBe('old (dated)')
   })
 
+  it('are never shown as the source wrote them: every label the packs hold has a text, in both languages of the app', () => {
+    expect(localiseTags('(coll.) alter Kanten', it_)).toBe('(colloquiale) alter Kanten')
+    expect(localiseTags('dünn (membrane)', it_)).toBe('dünn (membrana)')
+    expect(localiseTags('Farbstoff (soluble colorant)', it_)).toBe('Farbstoff (colorante solubile)')
+    expect(localiseTags('fare il check-in (at a hotel)', it_)).toBe('fare il check-in (in albergo)')
+    expect(localiseTags('(adj.) (cook.) unverzichtbar', it_)).toBe('(agg.) (cucina) unverzichtbar')
+    expect(localiseTags('Farbstoff (soluble colorant)', en)).toBe('Farbstoff (soluble colourant)')
+  })
+
+  it('take out what the source left in parentheses that is no part of the translation: sense numbers, markup, notes in another script', () => {
+    expect(localiseTags('provare (7)', it_)).toBe('provare')
+    expect(localiseTags('inciampo (2,3)', it_)).toBe('inciampo')
+    expect(localiseTags('focolaio (10) (11)', it_)).toBe('focolaio')
+    expect(localiseTags('ascendenza (it)', it_)).toBe('ascendenza')
+    expect(localiseTags('padella (!)', it_)).toBe('padella')
+    expect(localiseTags('corrente, (в помещение) - spiffero, (в море) - corso', it_)).toBe('corrente, spiffero, corso')
+    expect(localiseTags('contatto, aggancio (розетка) - presa elettrica', it_)).toBe('contatto, aggancio presa elettrica')
+    expect(localiseTags('cose connesse (or connessi according to the gender)', it_)).toBe('cose connesse')
+  })
+
   it('leave every other parenthesis as the source wrote it', () => {
+    expect(localiseTags('(mit Gewalt) nehmen', it_)).toBe('(mit Gewalt) nehmen')
+    expect(localiseTags('venir(e) fuori', it_)).toBe('venir(e) fuori')
+    expect(localiseTags('cose (idee, concetti, etc.) connesse', it_)).toBe('cose (idee, concetti, etc.) connesse')
+    expect(localiseTags('essere  sommerso (da)', it_)).toBe('essere  sommerso (da)')
     expect(localiseTags('andare (in macchina)', it_)).toBe('andare (in macchina)')
     expect(localiseTags('dated', it_)).toBe('dated')
   })

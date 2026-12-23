@@ -29,7 +29,7 @@ const PAGE = 40
 const FILTERS = ['all', 'studied', 'idioms', 'friends'] as const
 type Filter = (typeof FILTERS)[number]
 
-type Opened = { readonly kind: 'word'; readonly id: string } | { readonly kind: 'idiom'; readonly idiom: Idiom } | { readonly kind: 'sources' }
+type Opened = { readonly kind: 'word'; readonly id: string; readonly kept: string | null } | { readonly kind: 'idiom'; readonly idiom: Idiom } | { readonly kind: 'sources' }
 
 const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1)
 
@@ -98,7 +98,7 @@ export function DictionaryScreen({ today, course }: DictionaryScreenProps): Reac
   const decks = useIdiomDecks(today.pair)
   const friends = useFalseFriends()
   const idioms = useMemo(() => idiomRows(decks.idioms, progress), [decks.idioms, progress])
-  const openWord = (id: string): void => setOpened({ kind: 'word', id })
+  const openWord = (id: string, kept: string | null = null): void => setOpened({ kind: 'word', id, kept })
   const openIdiom = (id: string): void => {
     const idiom = decks.idioms.find((i) => i.id === id)
     if (idiom !== undefined) setOpened({ kind: 'idiom', idiom })
@@ -107,8 +107,17 @@ export function DictionaryScreen({ today, course }: DictionaryScreenProps): Reac
     next()
     setLimit(PAGE)
   }
+  /** Looks a word up, in the learned language: what a row does when no page can be opened for it. */
+  const lookUp = (word: string): void => {
+    setOpened(null)
+    change(() => {
+      setLang(course.learned)
+      setFilter('all')
+      setText(word)
+    })
+  }
 
-  if (opened?.kind === 'word') return <WordPage id={opened.id} onBack={() => setOpened(null)} onIdiom={openIdiom} />
+  if (opened?.kind === 'word') return <WordPage id={opened.id} onBack={() => setOpened(null)} onIdiom={openIdiom} {...(opened.kept === null ? {} : { kept: { word: opened.kept, onGone: lookUp } })} />
   if (opened?.kind === 'idiom') return <IdiomDetail idiom={opened.idiom} today={today} onBack={() => setOpened(null)} />
   if (opened?.kind === 'sources') return <SourcesScreen onBack={() => setOpened(null)} />
 
@@ -214,13 +223,9 @@ export function DictionaryScreen({ today, course }: DictionaryScreenProps): Reac
       last={last}
       onPress={() => {
         const target = friendTargetOf(entry)
-        if (target.kind === 'word') return openWord(target.id)
-        // No dictionary on this hub has a page for the word: it is looked up, in the learned language.
-        change(() => {
-          setLang(course.learned)
-          setFilter('all')
-          setText(entry.word)
-        })
+        // No dictionary on this hub has a page for the word, or the page it had is gone: the word is looked up.
+        if (target.kind === 'word') openWord(target.id, entry.word)
+        else lookUp(target.text)
       }}
       testID={`dict-friend-${entry.id}`}
     />

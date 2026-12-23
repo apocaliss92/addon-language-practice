@@ -6,6 +6,7 @@
  * removal on the full page only) are tested here, without a renderer.
  */
 import { LEVELS, type Language, type Level } from '../../../shared/content-schema.js'
+import { isDictionaryId } from '../../../shared/dictionary/ids.js'
 import type { FalseFriendEntry, PackState, SearchHit, Sense } from '../../../shared/dictionary/schema.js'
 import { DICTIONARY_SOURCES, type DictionarySource } from '../../../shared/dictionary/sources.js'
 import type { Translate } from '../../i18n/index.js'
@@ -114,6 +115,16 @@ export function friendOnCard<F extends { readonly word: string }>(entries: reado
   return found
 }
 
+/**
+ * What to look up in place of a page that is gone: a row kept on the phone (a false friend) holds the id its
+ * word had, and a dictionary rebuilt since gives the word another id, so the hub answers that it has no such
+ * page. Then the kept word is searched. Null when the hub was not asked or did not answer: that is said on
+ * the page, with its way to ask again.
+ */
+export function searchInsteadOf(why: 'offline' | 'failed' | PackState, kept: string | null): string | null {
+  return why === 'offline' || why === 'failed' ? null : kept
+}
+
 export interface MissingView {
   readonly icon: string
   /** The key of the sentence that says why. */
@@ -144,16 +155,56 @@ export function removeConfirmOf(t: Translate, head: string): RemoveConfirm {
   return { title: t('word.removeTitle', { word: head }), message: t('word.removeBody'), confirmLabel: t('word.remove'), cancelLabel: t('word.removeCancel'), destructive: true }
 }
 
-/** The labels the source writes inside a translation, by the key of their text. Everything else in parentheses is the translation's own. */
-const TAGS: Readonly<Record<string, string>> = { dated: 'dated', vulgar: 'vulgar', 'volg.': 'vulgar', 'adj.': 'adj', 'pl.': 'pl', 'cook.': 'cook', UK: 'uk', US: 'us', ceramics: 'ceramics', pharma: 'pharma' }
+/**
+ * The labels the source writes inside a translation, by the key of their text: every one the four packs of
+ * 2026-11-25 hold that says something in the language of the screen. Read from the packs, not guessed: a
+ * parenthesis there is otherwise a part of the translation itself (`(mit Gewalt) nehmen`, `venir(e) fuori`).
+ */
+const TAGS: Readonly<Record<string, string>> = {
+  dated: 'dated',
+  vulgar: 'vulgar',
+  'volg.': 'vulgar',
+  'coll.': 'colloquial',
+  'adj.': 'adj',
+  'pl.': 'pl',
+  'cook.': 'cook',
+  UK: 'uk',
+  US: 'us',
+  ceramics: 'ceramics',
+  pharma: 'pharma',
+  membrane: 'membrane',
+  'soluble colorant': 'solubleColorant',
+  'at a hotel': 'atHotel',
+}
 
-/** A translation with the source's label tags (`(dated)`) said in the language of the screen. */
+/** What the same packs carry in parentheses that is no part of the translation and says nothing to a learner: leftovers of the source's own markup. */
+const NOISE: readonly string[] = ['it', '!', 'etc.', 'exemple n.2', 'or connessi according to the gender']
+
+/** A reference to a numbered sense of the source (`(7)`, `(2,3)`), or a note in a script neither language of the app is written in. */
+const isNoise = (part: string): boolean => NOISE.includes(part) || /^\d+$/.test(part) || /[\u0370-\u03ff\u0400-\u052f]/.test(part)
+
+/**
+ * A translation with the source's label tags (`(dated)`) said in the language of the screen. A label is
+ * never shown as the source wrote it: one that has a text is translated, one that is noise is taken out
+ * (with the dash the source hangs on it), and a parenthesis that holds anything else is the translation's
+ * own and stays as written.
+ */
 export function localiseTags(text: string, t: Translate): string {
-  return text.replace(/\(([^()]+)\)/g, (whole: string, inner: string) => {
+  const read = text.replace(/\(([^()]+)\)(\s*-\s+)?/g, (whole: string, inner: string, dash: string | undefined) => {
     const parts = inner.split(',').map((part) => part.trim())
-    const keys = parts.map((part) => TAGS[part])
-    return keys.every((key) => key !== undefined) ? `(${keys.map((key) => t(`tag.${key ?? ''}`)).join(', ')})` : whole
+    if (!parts.every((part) => TAGS[part] !== undefined || isNoise(part))) return whole
+    const said = parts.flatMap((part) => {
+      const key = TAGS[part]
+      return key === undefined ? [] : [t(`tag.${key}`)]
+    })
+    return said.length === 0 ? '' : `(${said.join(', ')})${dash ?? ''}`
   })
+  return read === text ? text : read.replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').trim()
+}
+
+/** The meaning a review card shows. A dictionary word's is the source's text, kept with the progress as the source wrote it: its labels are said in the language of the screen. A lesson's meaning is ours and stays as written. */
+export function cardMeaningOf(item: { readonly id: string; readonly meaning: string }, t: Translate): string {
+  return isDictionaryId(item.id) ? localiseTags(item.meaning, t) : item.meaning
 }
 
 export interface SenseLine {

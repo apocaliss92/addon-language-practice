@@ -6,10 +6,13 @@
  * The stamp is checked once, at start. After that a pack is watched two ways, and either one closes its
  * direction for good (until the addon restarts), with one warning, while the searches go on from our own
  * words: a statement or a row that fails, and the file's size, date or inode changing on disk. The file is
- * looked at off the question's path: a question starts one `stat` when the last look is older than
- * `checkEveryMs` and is answered without waiting for it, so no keystroke waits for the disk; a pack
- * overwritten in place answers for that interval at most, then closes. What a `stat` cannot see, a file
- * rewritten with the same size and date, is left to the first statement that fails.
+ * looked at off the question's path: a question starts one `stat` when the last look started at least
+ * `checkEveryMs` ago and none is under way, and is answered without waiting for it, so no keystroke waits
+ * for the disk. Nothing looks at the file between questions. A pack overwritten in place therefore still
+ * answers the questions that arrive before the next look is due, the question that starts that look, and
+ * those that arrive until its `stat` returns; the direction closes then, however long after the overwrite
+ * that is. What a `stat` cannot see, a file rewritten with the same size and date, is left to the first
+ * statement that fails.
  */
 import { readFileSync, statSync } from 'node:fs'
 import { stat } from 'node:fs/promises'
