@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "items": [
+    {
+      "level": "A1",
+      "exercise": {
+        "id": "placement-a1-1",
+        "type": "choice",
+        "items": [],
+        "skill": "reading",
+        "activity": "cards",
+        "explanation": "«das Buch» è neutro: «Das Buch».",
+        "prompt": "Quale parola manca? «___ Buch ist neu.»",
+        "options": [
+          "Der",
+          "Die",
+          "Das"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "level": "A1",
+      "exercise": {
+        "id": "placement-a1-2",
+        "type": "fill",
+        "items": [],
+        "skill": "writing",
+        "activity": "writing",
+        "explanation": "Con «wir» il verbo finisce in -en: «wohnen».",
+        "prompt": "Wir ___ in Berlin. (abitiamo)",
+        "answers": [
+          "wohnen"
+        ],
+        "full": "Wir wohnen in Berlin."
+      }
+    },
+    {
+      "level": "A1",
+      "exercise": {
+        "id": "placement-a1-3",
+        "type": "choice",
+        "items": [],
+        "skill": "reading",
+        "activity": "cards",
+        "explanation": "«Zeit» è femminile e il «nicht» non si usa davanti a un nome: «keine Zeit».",
+        "prompt": "Quale parola manca? «Ich habe ___ Zeit.» (non ho tempo)",
+        "options": [
+          "nicht",
+          "kein",
+          "keine"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "level": "A1",
+      "exercise": {
+        "id": "placement-a1-4",
+        "type": "choice",
+        "items": [],
+        "skill": "reading",
+        "activity": "cards",
+        "explanation": "«der Hund» è maschile e qui è il complemento oggetto: l'accusativo è «den Hund».",
+        "prompt": "Quale parola manca? «Ich sehe ___ Hund.»",
+        "options": [
+          "der",
+          "den",
+          "dem"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "level": "A1",
+      "exercise": {
+        "id": "placement-a1-5",
+        "type": "reorder",
+        "items": [],
+        "skill": "writing",
+        "activity": "writing",
+        "explanation": "Il verbo sta al secondo posto: dopo «Heute» viene «lerne», poi «ich».",
+        "prompt": "Oggi imparo il tedesco.",
+        "words": [
+          "Deutsch",
+          "lerne",
+          "Heute",
+          "ich"
+        ],
+        "answer": [
+          "Heute",
+          "lerne",
+          "ich",
+          "Deutsch"
+        ]
+      }
+    },
+    {
+      "level": "A1",
+      "exercise": {
+        "id": "placement-a1-6",
+        "type": "fill",
+        "items": [],
+        "skill": "writing",
+        "activity": "writing",
+        "explanation": "«können» con l'infinito in fondo: «Ich kann schwimmen».",
+        "prompt": "Ich ___ schwimmen. (so)",
+        "answers": [
+          "kann"
+        ],
+        "full": "Ich kann schwimmen."
+      }
+    },
+    {
+      "level": "A1",
+      "exercise": {
+        "id": "placement-a1-7",
+        "type": "translate",
+        "items": [],
+        "skill": "writing",
+        "activity": "writing",
+        "explanation": "«aufstehen» si separa: «stehe ... auf» con il prefisso in fondo.",
+        "prompt": "Mi alzo alle sette.",
+        "answers": [
+          "Ich stehe um sieben Uhr auf",
+          "Ich stehe um sieben auf",
+          "Um sieben Uhr stehe ich auf",
+          "Um sieben stehe ich auf"
+        ],
+        "full": "Ich stehe um sieben Uhr auf."
+      }
+    },
+    {
+      "level": "A1",
+      "exercise": {
+        "id": "placement-a1-8",
+        "type": "fill",
+        "items": [],
+        "skill": "writing",
+        "activity": "writing",
+        "explanation": "Il perfetto: «habe» al secondo posto e il participio «gekauft» in fondo.",
+        "prompt": "Gestern habe ich ein Buch ___. (comprato)",
+        "answers": [
+          "gekauft"
+        ],
+        "full": "Gestern habe ich ein Buch gekauft."
+      }
+    }
+  ]
+}
