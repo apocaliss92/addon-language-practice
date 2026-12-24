@@ -21,9 +21,9 @@ export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = 
     ...['Motor', 'Lager', 'Picknick', 'Briefkasten', 'Laden', 'Streik', 'Schwager', 'Passwort'],
     // A second plural by region or in everyday speech: Jungen / Jungs, Dinge / Dinger, Cremes / Cremen, Wagen / Wägen, Waggons / Waggone.
     ...['Junge', 'Ding', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon'],
-    // After a number the word stays as it is: `drei Euro`, `zwei Stück`, `zehn Grad`, `drei Paar Schuhe`, `zwei Bier`, `zwei Kaffee`.
+    // After a number the word stays as it is: `drei Euro`, `zwei Stück`, `zehn Grad`, `drei Paar Schuhe`, `zwei Bier`, `zwei Kaffee`, `zehn Prozent`.
     // `Glas` is asked: the card writes the article (`die ___`), and with it only `Gläser` is right.
-    ...['Euro', 'Cent', 'Gramm', 'Kilo', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee'],
+    ...['Euro', 'Cent', 'Gramm', 'Kilo', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee', 'Prozent'],
   ]),
   comparative: new Set([
     // nasser / nässer, gesünder / gesunder.
@@ -57,12 +57,13 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Einsamkeit', 'Verzweiflung'],
   ...['Verdacht', 'Flucht', 'Inflation', 'Nachfrage', 'Gedächtnis', 'Abitur'],
   ...['Teilnahme', 'Suche', 'Dauer', 'Service', 'Verständnis', 'Einigung'],
+  ...['Bevölkerung', 'Einwanderung', 'Politik', 'Integration', 'Gleichberechtigung', 'Toleranz', 'Gewalt', 'Würde', 'Frieden'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])
 
-/** Adjectives whose comparative is written in the content and hardly ever said: the dictionary marks it rare (`bereiter`, `erleichterter`, `machbarer`). */
-export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig', 'machbar'])
+/** Adjectives whose comparative is written in the content and hardly ever said: the dictionary marks it rare (`bereiter`, `erleichterter`, `machbarer`, `freiwilliger`). */
+export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig', 'machbar', 'freiwillig'])
 
 /**
  * Adjectives with two superlatives as right as each other (`am genauesten`, `am genausten`). The superlative is never asked, only written

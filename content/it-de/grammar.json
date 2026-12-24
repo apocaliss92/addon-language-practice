@@ -1504,6 +1504,31 @@
         "relative-dative",
         "genitive-articles"
       ]
+    },
+    {
+      "tag": "numbers-fractions-percent",
+      "label": "ein Drittel, die Hälfte, 20 Prozent",
+      "dependsOn": [
+        "numbers-hundreds-years",
+        "genitive-articles"
+      ]
+    },
+    {
+      "tag": "comparison-clause",
+      "label": "mehr, als ich dachte",
+      "dependsOn": [
+        "comparative-er-als",
+        "comparison-so-wie",
+        "subordinate-verb-cluster"
+      ]
+    },
+    {
+      "tag": "word-order-midfield",
+      "label": "sie ihm, dem Bürgermeister die Liste, morgen zum Rathaus",
+      "dependsOn": [
+        "time-manner-place",
+        "pronoun-order"
+      ]
     }
   ]
 }

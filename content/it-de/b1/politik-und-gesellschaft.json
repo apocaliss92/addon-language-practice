@@ -1,0 +1,3348 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B1",
+  "id": "politik-und-gesellschaft",
+  "title": "Società e partecipazione",
+  "lessons": [
+    {
+      "id": "ein-drittel-der-bevoelkerung",
+      "title": "Un terzo della popolazione",
+      "canDo": "So leggere una statistica: metà, un terzo, il venti per cento, in aumento di...",
+      "topic": "public",
+      "grammar": "Le frazioni sono nomi, di norma neutri: al numero si aggiunge «-tel», «ein Drittel», «ein Viertel», «ein Fünftel», e da venti in poi «-stel». Al plurale non cambiano: «zwei Drittel». La metà è «die Hälfte»; «halb» è l'aggettivo: «ein halbes Jahr». La cosa di cui si parla segue al genitivo, oppure con «von»: «ein Drittel der Bevölkerung», «die Hälfte von ihnen». Dopo un numero «Prozent» resta com'è e non ha l'articolo: «zwanzig Prozent», «20 Prozent der Einwohner». Dove l'italiano mette la virgola la mette anche il tedesco: «3,5 Prozent» si legge «drei Komma fünf Prozent». Per dire quanto è una quantità si usa «betragen»: «Der Anteil beträgt 20 Prozent». Con «steigen» e «sinken» la preposizione cambia il senso: «um» dice di quanto, «auf» dice dove si arriva. «Die Zahl ist um fünf Prozent gestiegen»: è aumentata del cinque per cento. «Die Zahl ist auf fünf Prozent gestiegen»: è arrivata al cinque per cento. Il punto di partenza si dà con «von»: «von 10 auf 15 Prozent».",
+      "grammarTag": "numbers-fractions-percent",
+      "intro": {
+        "text": "«ein Drittel», «die Hälfte» + genitivo: «ein Drittel der Bevölkerung». «20 Prozent», senza articolo e senza plurale. «um 5 Prozent steigen» = del 5; «auf 5 Prozent» = al 5.",
+        "examples": [
+          {
+            "text": "Ein Drittel der Bevölkerung ist unter dreißig.",
+            "translation": "Un terzo della popolazione ha meno di trent'anni."
+          },
+          {
+            "text": "Zwanzig Prozent der Einwohner sind unter sechzehn.",
+            "translation": "Il venti per cento degli abitanti ha meno di sedici anni."
+          },
+          {
+            "text": "Die Zahl der Einwohner ist um drei Prozent gestiegen.",
+            "translation": "Il numero degli abitanti è aumentato del tre per cento."
+          },
+          {
+            "text": "Der Anteil ist von 10 auf 15 Prozent gestiegen.",
+            "translation": "La quota è passata dal 10 al 15 per cento."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bevoelkerung",
+          "term": "Bevölkerung",
+          "meaning": "popolazione (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Bevölkerungen",
+          "examples": [
+            {
+              "text": "Die wachsende Bevölkerung braucht mehr Wohnungen.",
+              "translation": "La popolazione in crescita ha bisogno di più case."
+            },
+            {
+              "text": "Die Hälfte der Bevölkerung lebt in großen Städten.",
+              "translation": "Metà della popolazione vive nelle grandi città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "prozent",
+          "term": "Prozent",
+          "meaning": "per cento; percentuale (dopo un numero resta «Prozent»)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Prozente",
+          "examples": [
+            {
+              "text": "Zehn Prozent der Studenten kommen mit dem Fahrrad.",
+              "translation": "Il dieci per cento degli studenti viene in bicicletta."
+            },
+            {
+              "text": "Die Preise sind um drei Prozent gestiegen.",
+              "translation": "I prezzi sono aumentati del tre per cento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "haelfte",
+          "term": "Hälfte",
+          "meaning": "metà",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Hälften",
+          "examples": [
+            {
+              "text": "Die Hälfte der Einwohner wohnt in der Innenstadt.",
+              "translation": "Metà degli abitanti abita in centro."
+            },
+            {
+              "text": "Um halb acht war erst die Hälfte der Gäste da.",
+              "translation": "Alle sette e mezza c'era solo metà degli ospiti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "drittel",
+          "term": "Drittel",
+          "meaning": "terzo (la terza parte)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Drittel",
+          "examples": [
+            {
+              "text": "Ein Drittel der Kinder kommt mit dem Bus.",
+              "translation": "Un terzo dei bambini viene in autobus."
+            },
+            {
+              "text": "Zwei Drittel der Gäste sind schon gegangen.",
+              "translation": "Due terzi degli ospiti sono già andati via."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "statistik",
+          "term": "Statistik",
+          "meaning": "statistica",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Statistiken",
+          "examples": [
+            {
+              "text": "Die Statistik zeigt, dass die Zahl der Einwohner steigt.",
+              "translation": "La statistica mostra che il numero degli abitanti aumenta."
+            },
+            {
+              "text": "In der Statistik stehen tausend Zahlen, aber keine Namen.",
+              "translation": "Nella statistica ci sono mille numeri, ma nessun nome."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "etwa",
+          "term": "etwa",
+          "meaning": "circa, più o meno",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Die Stadt hat etwa vierzigtausend Einwohner.",
+              "translation": "La città ha circa quarantamila abitanti."
+            },
+            {
+              "text": "Die Fahrt dauert etwa eine halbe Stunde.",
+              "translation": "Il viaggio dura circa mezz'ora."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "ungefaehr",
+          "term": "ungefähr",
+          "meaning": "all'incirca, più o meno",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ungefähr die Hälfte der Studenten lernt Italienisch.",
+              "translation": "All'incirca metà degli studenti studia italiano."
+            },
+            {
+              "text": "Wir sind ungefähr um acht da.",
+              "translation": "Arriviamo più o meno alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "buerger",
+          "term": "Bürger",
+          "meaning": "cittadino (una donna: «die Bürgerin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Bürger",
+          "examples": [
+            {
+              "text": "Alle Bürger dürfen ihre Meinung sagen.",
+              "translation": "Tutti i cittadini possono dire la loro opinione."
+            },
+            {
+              "text": "Die Bürger wünschen sich mehr Busse.",
+              "translation": "I cittadini vorrebbero più autobus."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "armut",
+          "term": "Armut",
+          "meaning": "povertà (solo al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Viele Familien leben in Armut.",
+              "translation": "Molte famiglie vivono in povertà."
+            },
+            {
+              "text": "Die Armut in der Stadt hat zugenommen.",
+              "translation": "La povertà in città è aumentata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einwanderung",
+          "term": "Einwanderung",
+          "meaning": "immigrazione (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Einwanderungen",
+          "examples": [
+            {
+              "text": "Durch die Einwanderung ist die Bevölkerung gewachsen.",
+              "translation": "Con l'immigrazione la popolazione è cresciuta."
+            },
+            {
+              "text": "Über die Einwanderung wird viel diskutiert.",
+              "translation": "Dell'immigrazione si discute molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einwanderer",
+          "term": "Einwanderer",
+          "meaning": "immigrato (una donna: «die Einwanderin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Einwanderer",
+          "examples": [
+            {
+              "text": "Viele Einwanderer lernen schnell Deutsch.",
+              "translation": "Molti immigrati imparano in fretta il tedesco."
+            },
+            {
+              "text": "Mein Großvater kam als Einwanderer in dieses Land.",
+              "translation": "Mio nonno venne in questo paese da immigrato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fluechtling",
+          "term": "Flüchtling",
+          "meaning": "profugo, rifugiato",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Flüchtlinge",
+          "examples": [
+            {
+              "text": "Die Flüchtlinge sind vor dem Krieg geflohen.",
+              "translation": "I profughi sono fuggiti dalla guerra."
+            },
+            {
+              "text": "Unsere Nachbarn helfen Flüchtlingen bei der Suche nach einer Wohnung.",
+              "translation": "I nostri vicini aiutano i profughi a cercare una casa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "betragen",
+          "term": "betragen",
+          "meaning": "ammontare a, essere di (una quantità)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "betragen",
+          "preterite": "betrug",
+          "present": {
+            "du": "beträgst",
+            "er": "beträgt"
+          },
+          "examples": [
+            {
+              "text": "Die Miete beträgt achthundert Euro im Monat.",
+              "translation": "L'affitto è di ottocento euro al mese."
+            },
+            {
+              "text": "Der Anteil der Frauen betrug damals nur zehn Prozent.",
+              "translation": "La quota delle donne era allora solo del dieci per cento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "doppelt",
+          "term": "doppelt",
+          "meaning": "doppio; «doppelt so … wie»: il doppio di",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Hier ist die Miete doppelt so hoch wie bei uns.",
+              "translation": "Qui l'affitto è alto il doppio che da noi."
+            },
+            {
+              "text": "Heute kommen doppelt so viele Touristen wie früher.",
+              "translation": "Oggi viene il doppio dei turisti di una volta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "insgesamt",
+          "term": "insgesamt",
+          "meaning": "in tutto, complessivamente",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Insgesamt haben zweihundert Personen geantwortet.",
+              "translation": "In tutto hanno risposto duecento persone."
+            },
+            {
+              "text": "Im ganzen Land leben insgesamt neun Millionen Menschen.",
+              "translation": "In tutto il paese vivono complessivamente nove milioni di persone."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "prozent"
+          ],
+          "explanation": "Dopo un numero «Prozent» resta al singolare e non ha l'articolo. Gli abitanti seguono al genitivo: «der Einwohner».",
+          "prompt": "«Il venti per cento degli abitanti ha meno di sedici anni.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Zwanzig Prozente der Einwohner sind unter sechzehn.",
+            "Zwanzig für hundert der Einwohner sind unter sechzehn.",
+            "Zwanzig Prozent der Einwohner sind unter sechzehn.",
+            "Das zwanzig Prozent von Einwohner sind unter sechzehn."
+          ],
+          "answer": 2,
+          "id": "ein-drittel-der-bevoelkerung-c-prozent",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "prozent"
+          ],
+          "explanation": "«von … auf …» dà il punto di partenza e il punto di arrivo. «um 15 Prozent» direbbe invece di quanto è aumentata.",
+          "prompt": "«Der Anteil ist von 10 auf 15 Prozent gestiegen.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "La quota era del 10 per cento e adesso è del 15.",
+            "La quota è aumentata del 15 per cento.",
+            "La quota è scesa dal 15 al 10 per cento.",
+            "La quota è aumentata del 10 per cento in 15 anni."
+          ],
+          "answer": 0,
+          "id": "ein-drittel-der-bevoelkerung-c-um-auf",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "haelfte"
+          ],
+          "explanation": "La metà è un nome: «die Hälfte». «halb» è l'aggettivo e sta davanti a un nome: «eine halbe Stunde».",
+          "prompt": "Quale parola manca? «___ der Einwohner wohnt in der Innenstadt.» (metà)",
+          "optionsIn": "learned",
+          "options": [
+            "Die Halbe",
+            "Das Halb",
+            "Die halbe von",
+            "Die Hälfte"
+          ],
+          "answer": 3,
+          "id": "ein-drittel-der-bevoelkerung-c-haelfte",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "betragen"
+          ],
+          "explanation": "«betragen» cambia la vocale come «tragen»: «es beträgt». Al preterito fa «betrug».",
+          "prompt": "Die Miete ___ achthundert Euro im Monat. (betragen, Präsens)",
+          "answers": [
+            "beträgt"
+          ],
+          "full": "Die Miete beträgt achthundert Euro im Monat.",
+          "id": "ein-drittel-der-bevoelkerung-f-betraegt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "drittel",
+            "bevoelkerung"
+          ],
+          "explanation": "«drei» + «-tel» dà «Drittel», con due «t». È neutro: «ein Drittel», «das Drittel».",
+          "prompt": "Ein ___ der Bevölkerung ist unter dreißig. (un terzo)",
+          "answers": [
+            "Drittel"
+          ],
+          "full": "Ein Drittel der Bevölkerung ist unter dreißig.",
+          "id": "ein-drittel-der-bevoelkerung-f-drittel",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "prozent"
+          ],
+          "explanation": "«um» dice di quanto una cosa aumenta o cala: «um drei Prozent steigen». «auf drei Prozent» vorrebbe dire che arriva al tre per cento.",
+          "prompt": "Die Preise sind ___ drei Prozent gestiegen. (del tre per cento)",
+          "answers": [
+            "um"
+          ],
+          "full": "Die Preise sind um drei Prozent gestiegen.",
+          "id": "ein-drittel-der-bevoelkerung-f-um",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "doppelt"
+          ],
+          "explanation": "«doppelt so hoch wie»: come «so … wie», con «doppelt» davanti. Non «doppelt höher».",
+          "prompt": "Qui l'affitto è alto il doppio che da noi.",
+          "answers": [
+            "Hier ist die Miete doppelt so hoch wie bei uns.",
+            "Die Miete ist hier doppelt so hoch wie bei uns."
+          ],
+          "full": "Hier ist die Miete doppelt so hoch wie bei uns.",
+          "id": "ein-drittel-der-bevoelkerung-t-doppelt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "etwa",
+            "ungefaehr"
+          ],
+          "explanation": "«etwa» e «ungefähr» stanno davanti al numero. «vierzigtausend» si scrive in una parola sola.",
+          "prompt": "La città ha circa quarantamila abitanti.",
+          "answers": [
+            "Die Stadt hat etwa vierzigtausend Einwohner.",
+            "Die Stadt hat etwa 40 000 Einwohner.",
+            "Die Stadt hat etwa 40.000 Einwohner.",
+            "Die Stadt hat etwa 40000 Einwohner.",
+            "Die Stadt hat ungefähr vierzigtausend Einwohner.",
+            "Die Stadt hat ungefähr 40 000 Einwohner.",
+            "Die Stadt hat ungefähr 40.000 Einwohner.",
+            "Die Stadt hat ungefähr 40000 Einwohner."
+          ],
+          "full": "Die Stadt hat etwa vierzigtausend Einwohner.",
+          "id": "ein-drittel-der-bevoelkerung-t-etwa",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "insgesamt"
+          ],
+          "explanation": "«Insgesamt» al primo posto, poi subito il verbo: «haben». Il participio sta in fondo.",
+          "prompt": "In tutto hanno risposto duecento persone.",
+          "words": [
+            "Personen",
+            "zweihundert",
+            "haben",
+            "Insgesamt",
+            "geantwortet"
+          ],
+          "answer": [
+            "Insgesamt",
+            "haben",
+            "zweihundert",
+            "Personen",
+            "geantwortet"
+          ],
+          "orders": [
+            [
+              "zweihundert",
+              "Personen",
+              "haben",
+              "Insgesamt",
+              "geantwortet"
+            ]
+          ],
+          "id": "ein-drittel-der-bevoelkerung-r-insgesamt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "armut"
+          ],
+          "explanation": "«ein Viertel der Familien»: la frazione, poi il genitivo. «in Armut leben», senza articolo.",
+          "prompt": "In questa città un quarto delle famiglie vive in povertà.",
+          "words": [
+            "Viertel",
+            "in",
+            "lebt",
+            "ein",
+            "In",
+            "Stadt",
+            "der",
+            "Familien",
+            "dieser",
+            "Armut"
+          ],
+          "answer": [
+            "In",
+            "dieser",
+            "Stadt",
+            "lebt",
+            "ein",
+            "Viertel",
+            "der",
+            "Familien",
+            "in",
+            "Armut"
+          ],
+          "orders": [
+            [
+              "ein",
+              "Viertel",
+              "der",
+              "Familien",
+              "lebt",
+              "In",
+              "dieser",
+              "Stadt",
+              "in",
+              "Armut"
+            ],
+            [
+              "In",
+              "Armut",
+              "lebt",
+              "in",
+              "dieser",
+              "Stadt",
+              "ein",
+              "Viertel",
+              "der",
+              "Familien"
+            ]
+          ],
+          "id": "ein-drittel-der-bevoelkerung-r-armut",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "einwanderung",
+            "einwanderer",
+            "fluechtling",
+            "statistik"
+          ],
+          "explanation": "«ein Viertel von ihnen»: un quarto di loro. «dreißigtausend» è trentamila. «Flüchtlinge» ha l'accento sulla prima sillaba.",
+          "spoken": "Die Statistik zeigt: Unsere Stadt hat etwa dreißigtausend Einwohner. Ein Viertel von ihnen sind Einwanderer. Im letzten Jahr sind außerdem dreihundert Flüchtlinge in die Stadt gekommen. Über die Einwanderung wird hier viel gesprochen.",
+          "options": [
+            "Metà degli abitanti è immigrata, e l'anno scorso sono arrivati anche trecento profughi.",
+            "Un quarto degli abitanti è immigrato, e l'anno scorso sono arrivati anche trecento profughi.",
+            "Un quarto degli abitanti è immigrato, e l'anno scorso trecento profughi sono ripartiti.",
+            "La città ha tremila abitanti, e un quarto di loro sono profughi."
+          ],
+          "answer": 1,
+          "id": "ein-drittel-der-bevoelkerung-h-einwanderung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "prozent"
+          ],
+          "explanation": "«das Prozent», neutro. Con un numero però non ha né articolo né plurale: «fünf Prozent».",
+          "noun": "Prozent",
+          "answer": "neuter",
+          "id": "ein-drittel-der-bevoelkerung-g-prozent",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "buerger"
+          ],
+          "explanation": "In «Bürger» e «dürfen» c'è la «ü»: le labbra di una «u» e la lingua di una «i».",
+          "spoken": "Alle Bürger dürfen ihre Meinung sagen.",
+          "answers": [
+            "Alle Bürger dürfen ihre Meinung sagen."
+          ],
+          "id": "ein-drittel-der-bevoelkerung-d-buerger",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "mehr-als-ich-dachte",
+      "title": "Più di quanto pensassi",
+      "canDo": "So confrontare la realtà con quello che mi aspettavo, in una frase intera.",
+      "topic": "public",
+      "grammar": "Dopo un comparativo, «als» può introdurre una frase intera: il verbo va in fondo e davanti ad «als» si mette la virgola. «Es kamen mehr Wähler, als ich dachte»: sono venuti più elettori di quanto pensassi. L'italiano dice «di quanto» e spesso aggiunge un «non» che non nega niente, «più di quanto non pensassi»: in tedesco quel «non» non c'è. Dopo «so» la frase comincia con «wie»: «Die Diskussion war so lang, wie ich erwartet hatte». Anche «anders» vuole «als»: «Es kam anders, als wir dachten», è andata diversamente da come pensavamo. Se dopo «als» o «wie» non c'è un verbo, la virgola non si mette: «mehr als gestern», «so lang wie gestern». Quello che ci si aspettava viene prima di quello che è successo: per questo nella frase con «als» si trova spesso il piuccheperfetto, «als ich erwartet hatte». Con «denken» e «glauben» basta il preterito: «als ich dachte». In questa lezione «wählen» non è scegliere una cosa qualsiasi, ma votare ed eleggere: «die Wahl» è l'elezione, «die Stimme» il voto.",
+      "grammarTag": "comparison-clause",
+      "intro": {
+        "text": "Comparativo + virgola + «als» + frase con il verbo in fondo: «mehr, als ich dachte». Dopo «so»: «wie». Nessun «nicht» per il «non» italiano.",
+        "examples": [
+          {
+            "text": "Es kamen mehr Wähler, als ich dachte.",
+            "translation": "Sono venuti più elettori di quanto pensassi."
+          },
+          {
+            "text": "Die Diskussion war so lang, wie ich erwartet hatte.",
+            "translation": "La discussione è stata lunga come mi aspettavo."
+          },
+          {
+            "text": "Die Regierung hat weniger erreicht, als sie versprochen hatte.",
+            "translation": "Il governo ha ottenuto meno di quanto aveva promesso."
+          },
+          {
+            "text": "Es kam anders, als wir dachten.",
+            "translation": "È andata diversamente da come pensavamo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "waehler",
+          "term": "Wähler",
+          "meaning": "elettore (una donna: «die Wählerin»); «wählen» qui è votare, eleggere",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Wähler",
+          "examples": [
+            {
+              "text": "Die Wähler haben entschieden.",
+              "translation": "Gli elettori hanno deciso."
+            },
+            {
+              "text": "Viele Wähler wissen noch nicht, wen sie wählen.",
+              "translation": "Molti elettori non sanno ancora chi votare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "partei",
+          "term": "Partei",
+          "meaning": "partito (non «partita»)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Parteien",
+          "examples": [
+            {
+              "text": "Welche Partei hat die Wahl gewonnen?",
+              "translation": "Quale partito ha vinto le elezioni?"
+            },
+            {
+              "text": "Keine Partei hat allein die Mehrheit.",
+              "translation": "Nessun partito ha la maggioranza da solo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "regierung",
+          "term": "Regierung",
+          "meaning": "governo",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Regierungen",
+          "examples": [
+            {
+              "text": "Die Regierung hat ein neues Gesetz vorgeschlagen.",
+              "translation": "Il governo ha proposto una nuova legge."
+            },
+            {
+              "text": "Nach der Wahl gibt es eine neue Regierung.",
+              "translation": "Dopo le elezioni c'è un nuovo governo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "parlament",
+          "term": "Parlament",
+          "meaning": "parlamento",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Parlamente",
+          "examples": [
+            {
+              "text": "Das Parlament stimmt morgen über das Gesetz ab.",
+              "translation": "Il parlamento vota domani sulla legge."
+            },
+            {
+              "text": "Im Parlament wurde lange diskutiert.",
+              "translation": "In parlamento si è discusso a lungo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "politiker",
+          "term": "Politiker",
+          "meaning": "politico (una donna: «die Politikerin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Politiker",
+          "examples": [
+            {
+              "text": "Der Politiker antwortete auf die Fragen der Bürger.",
+              "translation": "Il politico rispose alle domande dei cittadini."
+            },
+            {
+              "text": "Die Politikerin sprach länger, als wir erwartet hatten.",
+              "translation": "La politica parlò più a lungo di quanto ci aspettavamo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "politik",
+          "term": "Politik",
+          "meaning": "politica (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Politiken",
+          "examples": [
+            {
+              "text": "Meine Schwester interessiert sich sehr für Politik.",
+              "translation": "Mia sorella si interessa molto di politica."
+            },
+            {
+              "text": "Über Politik sprechen wir zu Hause selten.",
+              "translation": "Di politica a casa parliamo di rado."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kanzler",
+          "term": "Kanzler",
+          "meaning": "cancelliere: il capo del governo in Germania e in Austria (una donna: «die Kanzlerin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Kanzler",
+          "examples": [
+            {
+              "text": "Der Kanzler leitet die Regierung.",
+              "translation": "Il cancelliere guida il governo."
+            },
+            {
+              "text": "Die Kanzlerin sprach im Parlament über das neue Gesetz.",
+              "translation": "La cancelliera parlò in parlamento della nuova legge."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "minister",
+          "term": "Minister",
+          "meaning": "ministro (una donna: «die Ministerin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Minister",
+          "examples": [
+            {
+              "text": "Der Minister für Verkehr besucht heute unsere Stadt.",
+              "translation": "Il ministro dei trasporti visita oggi la nostra città."
+            },
+            {
+              "text": "Die Ministerin hat den Vorschlag abgelehnt.",
+              "translation": "La ministra ha respinto la proposta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "buergermeister",
+          "term": "Bürgermeister",
+          "meaning": "sindaco (una donna: «die Bürgermeisterin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Bürgermeister",
+          "examples": [
+            {
+              "text": "Der Bürgermeister begrüßt die neuen Einwohner.",
+              "translation": "Il sindaco dà il benvenuto ai nuovi abitanti."
+            },
+            {
+              "text": "Die Bürgermeisterin wurde mit zwei Dritteln der Stimmen gewählt.",
+              "translation": "La sindaca è stata eletta con due terzi dei voti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "staat",
+          "term": "Staat",
+          "meaning": "Stato",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Staaten",
+          "examples": [
+            {
+              "text": "Der Staat bezahlt die Schulen.",
+              "translation": "Lo Stato paga le scuole."
+            },
+            {
+              "text": "Viele Staaten haben den Vertrag unterschrieben.",
+              "translation": "Molti Stati hanno firmato il trattato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "demokratie",
+          "term": "Demokratie",
+          "meaning": "democrazia",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Demokratien",
+          "examples": [
+            {
+              "text": "In einer Demokratie wählen die Bürger das Parlament.",
+              "translation": "In una democrazia i cittadini eleggono il parlamento."
+            },
+            {
+              "text": "Ohne freie Wahlen gibt es keine Demokratie.",
+              "translation": "Senza elezioni libere non c'è democrazia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wahlkampf",
+          "term": "Wahlkampf",
+          "meaning": "campagna elettorale",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Wahlkämpfe",
+          "examples": [
+            {
+              "text": "Im Wahlkampf sprechen die Kandidaten mit vielen Bürgern.",
+              "translation": "In campagna elettorale i candidati parlano con molti cittadini."
+            },
+            {
+              "text": "Der Wahlkampf dauerte länger, als wir erwartet hatten.",
+              "translation": "La campagna elettorale è durata più di quanto ci aspettavamo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "macht",
+          "term": "Macht",
+          "meaning": "potere; al plurale «die Mächte» sono le potenze, gli Stati forti",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Mächte",
+          "examples": [
+            {
+              "text": "Die Partei ist seit zehn Jahren an der Macht.",
+              "translation": "Il partito è al potere da dieci anni."
+            },
+            {
+              "text": "Der Bürgermeister hat weniger Macht, als viele glauben.",
+              "translation": "Il sindaco ha meno potere di quanto molti credono."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "regieren",
+          "term": "regieren",
+          "meaning": "governare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "regiert",
+          "preterite": "regierte",
+          "examples": [
+            {
+              "text": "Wer regiert das Land nach der Wahl?",
+              "translation": "Chi governa il paese dopo le elezioni?"
+            },
+            {
+              "text": "Die Partei hat acht Jahre regiert.",
+              "translation": "Il partito ha governato otto anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abstimmen",
+          "term": "abstimmen",
+          "meaning": "votare (über + accusativo: su una proposta); «für» o «gegen etwas stimmen»: votare a favore o contro",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgestimmt",
+          "preterite": "stimmte ab",
+          "governs": {
+            "case": "accusative",
+            "preposition": "über"
+          },
+          "examples": [
+            {
+              "text": "Wir stimmen jetzt über den Vorschlag ab.",
+              "translation": "Adesso votiamo sulla proposta."
+            },
+            {
+              "text": "Zwei Drittel haben für den Vorschlag gestimmt.",
+              "translation": "Due terzi hanno votato a favore della proposta."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "waehler"
+          ],
+          "explanation": "«mehr …, als ich dachte»: «als» apre la frase e il verbo va in fondo. Il «non» dell'italiano «di quanto non pensassi» in tedesco non si dice.",
+          "prompt": "«Sono venuti più elettori di quanto pensassi.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Es sind mehr Wähler gekommen, als ich nicht dachte.",
+            "Es sind mehr Wähler gekommen, als ich dachte.",
+            "Es sind mehr Wähler gekommen von was ich dachte.",
+            "Es sind mehr Wähler gekommen, als dachte ich."
+          ],
+          "answer": 1,
+          "id": "mehr-als-ich-dachte-c-waehler",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "partei"
+          ],
+          "explanation": "«die Partei» è il partito. La partita è «das Spiel», la festa «die Party» o «das Fest».",
+          "prompt": "In «Welche Partei hat die Wahl gewonnen?» che cos'è «die Partei»?",
+          "optionsIn": "known",
+          "options": [
+            "la partita",
+            "la festa",
+            "la partenza",
+            "il partito"
+          ],
+          "answer": 3,
+          "id": "mehr-als-ich-dachte-c-partei",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "politiker"
+          ],
+          "explanation": "Dopo un comparativo, «länger», la frase comincia con «als». «wie» si usa dopo «so»: «so lange, wie».",
+          "prompt": "Quale parola manca? «Der Politiker hat länger gesprochen, ___ wir erwartet hatten.»",
+          "optionsIn": "learned",
+          "options": [
+            "als",
+            "wie",
+            "dass",
+            "von was"
+          ],
+          "answer": 0,
+          "id": "mehr-als-ich-dachte-c-als",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "abstimmen"
+          ],
+          "explanation": "«abstimmen» è separabile: «ge» va tra «ab» e «stimmt». Si vota «über» + accusativo.",
+          "prompt": "Das Parlament hat gestern über das Gesetz ___. (abstimmen, Perfekt)",
+          "answers": [
+            "abgestimmt"
+          ],
+          "full": "Das Parlament hat gestern über das Gesetz abgestimmt.",
+          "id": "mehr-als-ich-dachte-f-abgestimmt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "buergermeister"
+          ],
+          "explanation": "«wurde … gewählt»: è stata eletta. Qui «wählen» è eleggere, e «die Stimmen» sono i voti.",
+          "prompt": "Die Bürgermeisterin wurde mit vierzig Prozent der Stimmen ___. (wählen, Partizip)",
+          "answers": [
+            "gewählt"
+          ],
+          "full": "Die Bürgermeisterin wurde mit vierzig Prozent der Stimmen gewählt.",
+          "id": "mehr-als-ich-dachte-f-gewaehlt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wahlkampf"
+          ],
+          "explanation": "Dopo «so» + aggettivo la frase comincia con «wie». «als» segue un comparativo: «länger, als wir erwartet hatten».",
+          "prompt": "Der Wahlkampf war so lang, ___ wir erwartet hatten. (dopo «so»)",
+          "answers": [
+            "wie"
+          ],
+          "full": "Der Wahlkampf war so lang, wie wir erwartet hatten.",
+          "id": "mehr-als-ich-dachte-f-wie",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "politik"
+          ],
+          "explanation": "«interessanter, als ich dachte»: virgola, «als», verbo in fondo. Nessun «nicht».",
+          "prompt": "La politica è più interessante di quanto pensassi.",
+          "answers": [
+            "Politik ist interessanter, als ich dachte.",
+            "Politik ist interessanter, als ich gedacht habe.",
+            "Politik ist interessanter, als ich gedacht hatte.",
+            "Politik ist interessanter, als ich glaubte.",
+            "Politik ist interessanter, als ich geglaubt habe.",
+            "Politik ist interessanter, als ich geglaubt hatte.",
+            "Die Politik ist interessanter, als ich dachte.",
+            "Die Politik ist interessanter, als ich gedacht habe.",
+            "Die Politik ist interessanter, als ich gedacht hatte.",
+            "Die Politik ist interessanter, als ich glaubte.",
+            "Die Politik ist interessanter, als ich geglaubt habe.",
+            "Die Politik ist interessanter, als ich geglaubt hatte."
+          ],
+          "full": "Politik ist interessanter, als ich dachte.",
+          "id": "mehr-als-ich-dachte-t-politik",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "demokratie",
+            "parlament"
+          ],
+          "explanation": "«In einer Demokratie» occupa il primo posto, quindi il verbo viene subito dopo e poi il soggetto: «wählen die Bürger».",
+          "prompt": "In una democrazia i cittadini eleggono il parlamento.",
+          "answers": [
+            "In einer Demokratie wählen die Bürger das Parlament.",
+            "Die Bürger wählen in einer Demokratie das Parlament."
+          ],
+          "full": "In einer Demokratie wählen die Bürger das Parlament.",
+          "id": "mehr-als-ich-dachte-t-demokratie",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "regierung"
+          ],
+          "explanation": "«weniger …, als sie versprochen hatte»: la promessa viene prima, per questo sta bene il piuccheperfetto.",
+          "prompt": "Il governo ha ottenuto meno di quanto aveva promesso.",
+          "answers": [
+            "Die Regierung hat weniger erreicht, als sie versprochen hatte.",
+            "Die Regierung hat weniger erreicht, als sie versprochen hat.",
+            "Die Regierung hat weniger erreicht, als sie versprach.",
+            "Die Regierung erreichte weniger, als sie versprochen hatte.",
+            "Die Regierung erreichte weniger, als sie versprochen hat.",
+            "Die Regierung erreichte weniger, als sie versprach."
+          ],
+          "full": "Die Regierung hat weniger erreicht, als sie versprochen hatte.",
+          "id": "mehr-als-ich-dachte-t-regierung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "staat"
+          ],
+          "explanation": "«weniger Geld, als viele glauben»: dopo «als» il verbo «glauben» va in fondo.",
+          "prompt": "Lo Stato ha meno soldi di quanto molti credono.",
+          "words": [
+            "als",
+            "glauben",
+            "viele",
+            "Geld",
+            "Der",
+            "hat",
+            "weniger",
+            "Staat"
+          ],
+          "answer": [
+            "Der",
+            "Staat",
+            "hat",
+            "weniger",
+            "Geld",
+            "als",
+            "viele",
+            "glauben"
+          ],
+          "id": "mehr-als-ich-dachte-r-staat",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "kanzler",
+            "minister"
+          ],
+          "explanation": "«Minister» non cambia al plurale: «ein Minister», «zwei Minister». Il verbo è al plurale: «besuchen».",
+          "prompt": "Il cancelliere e due ministri visitano oggi la nostra città.",
+          "words": [
+            "Minister",
+            "und",
+            "heute",
+            "Der",
+            "unsere",
+            "Kanzler",
+            "Stadt",
+            "besuchen",
+            "zwei"
+          ],
+          "answer": [
+            "Der",
+            "Kanzler",
+            "und",
+            "zwei",
+            "Minister",
+            "besuchen",
+            "heute",
+            "unsere",
+            "Stadt"
+          ],
+          "orders": [
+            [
+              "heute",
+              "besuchen",
+              "Der",
+              "Kanzler",
+              "und",
+              "zwei",
+              "Minister",
+              "unsere",
+              "Stadt"
+            ],
+            [
+              "unsere",
+              "Stadt",
+              "besuchen",
+              "heute",
+              "Der",
+              "Kanzler",
+              "und",
+              "zwei",
+              "Minister"
+            ],
+            [
+              "zwei",
+              "Minister",
+              "und",
+              "Der",
+              "Kanzler",
+              "besuchen",
+              "heute",
+              "unsere",
+              "Stadt"
+            ]
+          ],
+          "id": "mehr-als-ich-dachte-r-kanzler",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "wahlkampf",
+            "macht",
+            "regieren"
+          ],
+          "explanation": "«länger, als ich erwartet hatte»: più a lungo di quanto mi aspettavo. «an der Macht bleiben»: restare al potere.",
+          "spoken": "Der Wahlkampf hat länger gedauert, als ich erwartet hatte. Viele Wähler haben in dieser Zeit ihre Meinung geändert. Trotzdem bleibt dieselbe Partei an der Macht und regiert weiter.",
+          "options": [
+            "La campagna è durata meno del previsto, e resta al potere lo stesso partito.",
+            "La campagna è durata più del previsto, e adesso governa un altro partito.",
+            "La campagna è durata più del previsto e molti elettori hanno cambiato idea, ma resta al potere lo stesso partito.",
+            "Molti elettori hanno cambiato idea, e per questo si vota un'altra volta."
+          ],
+          "answer": 2,
+          "id": "mehr-als-ich-dachte-h-wahlkampf",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "parlament"
+          ],
+          "explanation": "«das Parlament», neutro, come molti nomi che finiscono in «-ment»: «das Dokument», «das Instrument».",
+          "noun": "Parlament",
+          "answer": "neuter",
+          "id": "mehr-als-ich-dachte-g-parlament",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "wer-gibt-wem-was",
+      "title": "Chi dà che cosa a chi",
+      "canDo": "So mettere in ordine una frase lunga con persona, cosa, tempo, motivo e luogo.",
+      "topic": "public",
+      "grammar": "Tra il verbo coniugato e la fine della frase c'è spesso molto materiale, e il tedesco lo mette in un ordine abbastanza fisso. Con due nomi, di solito la persona al dativo viene prima della cosa all'accusativo: «Ich überreiche dem Bürgermeister die Liste». I pronomi stanno subito dopo il verbo, prima dei nomi: «Ich überreiche ihm die Liste», «Ich überreiche sie dem Bürgermeister». Con due pronomi l'accusativo precede il dativo: «Ich überreiche sie ihm». Le altre indicazioni seguono di solito l'ordine quando, perché, come, dove: «Wir gehen morgen wegen des Lärms zusammen zum Rathaus». Il tempo viene quindi prima del luogo: «Ich fahre morgen nach Hause», non «nach Hause morgen». Quello che è nuovo o più importante tende verso la fine: per questo un nome con «ein» sta spesso dopo l'indicazione di tempo, «Der Verein organisiert jedes Jahr ein Fest». Al primo posto può andare quasi ogni elemento, ma allora il soggetto passa dopo il verbo: «Morgen überreichen wir dem Bürgermeister die Liste».",
+      "grammarTag": "word-order-midfield",
+      "intro": {
+        "text": "Pronomi prima dei nomi; dativo prima dell'accusativo, ma «sie ihm» con due pronomi. Poi quando, perché, come, dove: «morgen wegen des Lärms zusammen zum Rathaus».",
+        "examples": [
+          {
+            "text": "Wir überreichen dem Bürgermeister morgen die Unterschriften.",
+            "translation": "Domani consegniamo le firme al sindaco."
+          },
+          {
+            "text": "Wir überreichen sie ihm morgen im Rathaus.",
+            "translation": "Gliele consegniamo domani in municipio."
+          },
+          {
+            "text": "Der Verein organisiert jedes Jahr ein Fest.",
+            "translation": "L'associazione organizza una festa ogni anno."
+          },
+          {
+            "text": "Ich gehe morgen mit der Initiative zum Rathaus.",
+            "translation": "Domani vado al municipio con il comitato."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ehrenamt",
+          "term": "Ehrenamt",
+          "meaning": "incarico volontario, attività di volontariato non pagata",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Ehrenämter",
+          "examples": [
+            {
+              "text": "Sie hat ein Ehrenamt bei der Feuerwehr.",
+              "translation": "Fa volontariato dai vigili del fuoco."
+            },
+            {
+              "text": "Für sein Ehrenamt braucht er zwei Abende in der Woche.",
+              "translation": "Per il suo volontariato gli servono due sere alla settimana."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verein",
+          "term": "Verein",
+          "meaning": "associazione, società (sportiva, culturale)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Vereine",
+          "examples": [
+            {
+              "text": "Mein Bruder ist Mitglied in einem Verein.",
+              "translation": "Mio fratello è socio di un'associazione."
+            },
+            {
+              "text": "Der Verein organisiert jedes Jahr ein Fest.",
+              "translation": "L'associazione organizza una festa ogni anno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "initiative",
+          "term": "Initiative",
+          "meaning": "iniziativa; anche un comitato di cittadini",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Initiativen",
+          "examples": [
+            {
+              "text": "Die Initiative sammelt Unterschriften gegen den Lärm.",
+              "translation": "Il comitato raccoglie firme contro il rumore."
+            },
+            {
+              "text": "Die Idee kam von einer Initiative der Eltern.",
+              "translation": "L'idea è venuta da un'iniziativa dei genitori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "organisation",
+          "term": "Organisation",
+          "meaning": "organizzazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Organisationen",
+          "examples": [
+            {
+              "text": "Die Organisation hilft Kindern auf der ganzen Welt.",
+              "translation": "L'organizzazione aiuta i bambini in tutto il mondo."
+            },
+            {
+              "text": "Die Organisation des Festes hat viel Zeit gekostet.",
+              "translation": "L'organizzazione della festa ha richiesto molto tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "demonstration",
+          "term": "Demonstration",
+          "meaning": "manifestazione, corteo",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Demonstrationen",
+          "examples": [
+            {
+              "text": "Zur Demonstration kamen etwa zweitausend Menschen.",
+              "translation": "Alla manifestazione sono venute circa duemila persone."
+            },
+            {
+              "text": "Die Demonstration beginnt um drei am Rathaus.",
+              "translation": "La manifestazione comincia alle tre al municipio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "demonstrieren",
+          "term": "demonstrieren",
+          "meaning": "manifestare (für + accusativo: per; gegen + accusativo: contro)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "demonstriert",
+          "preterite": "demonstrierte",
+          "examples": [
+            {
+              "text": "Die Jugendlichen demonstrieren für mehr Busse.",
+              "translation": "I ragazzi manifestano per avere più autobus."
+            },
+            {
+              "text": "Viele Menschen haben gestern vor dem Rathaus demonstriert.",
+              "translation": "Ieri molte persone hanno manifestato davanti al municipio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "protestieren",
+          "term": "protestieren",
+          "meaning": "protestare (gegen + accusativo: contro)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "protestiert",
+          "preterite": "protestierte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "gegen"
+          },
+          "examples": [
+            {
+              "text": "Die Nachbarn protestieren gegen den Lärm.",
+              "translation": "I vicini protestano contro il rumore."
+            },
+            {
+              "text": "Sie hat beim Chef gegen die Entscheidung protestiert.",
+              "translation": "Ha protestato con il capo contro la decisione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "protest",
+          "term": "Protest",
+          "meaning": "protesta",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Proteste",
+          "examples": [
+            {
+              "text": "Der Protest der Eltern hatte Erfolg.",
+              "translation": "La protesta dei genitori ha avuto successo."
+            },
+            {
+              "text": "Aus Protest blieben viele Mitarbeiter zu Hause.",
+              "translation": "Per protesta molti dipendenti rimasero a casa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "engagieren",
+          "term": "engagieren",
+          "meaning": "sich engagieren für + accusativo: impegnarsi per",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "engagiert",
+          "preterite": "engagierte",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "für"
+          },
+          "examples": [
+            {
+              "text": "Sie engagiert sich seit Jahren für die Umwelt.",
+              "translation": "Si impegna da anni per l'ambiente."
+            },
+            {
+              "text": "Viele junge Leute engagieren sich in einem Verein.",
+              "translation": "Molti giovani si impegnano in un'associazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einsetzen",
+          "term": "einsetzen",
+          "meaning": "sich einsetzen für + accusativo: darsi da fare per, battersi per",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingesetzt",
+          "preterite": "setzte ein",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "für"
+          },
+          "examples": [
+            {
+              "text": "Der Verein setzt sich für alte Menschen ein.",
+              "translation": "L'associazione si dà da fare per gli anziani."
+            },
+            {
+              "text": "Sie hat sich sehr für uns eingesetzt.",
+              "translation": "Si è data molto da fare per noi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beteiligen",
+          "term": "beteiligen",
+          "meaning": "sich beteiligen an + dativo: partecipare a, prendere parte a",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beteiligt",
+          "preterite": "beteiligte",
+          "reflexive": true,
+          "governs": {
+            "case": "dative",
+            "preposition": "an"
+          },
+          "examples": [
+            {
+              "text": "An der Demonstration haben sich viele Familien beteiligt.",
+              "translation": "Alla manifestazione hanno partecipato molte famiglie."
+            },
+            {
+              "text": "Möchtest du dich an dem Geschenk beteiligen?",
+              "translation": "Vuoi partecipare al regalo?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ueberreichen",
+          "term": "überreichen",
+          "meaning": "consegnare (in modo solenne o ufficiale)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "überreicht",
+          "preterite": "überreichte",
+          "examples": [
+            {
+              "text": "Die Kinder überreichen der Lehrerin Blumen.",
+              "translation": "I bambini consegnano dei fiori alla maestra."
+            },
+            {
+              "text": "Wir haben dem Bürgermeister gestern die Unterschriften überreicht.",
+              "translation": "Ieri abbiamo consegnato le firme al sindaco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "freiwillig",
+          "term": "freiwillig",
+          "meaning": "volontario, di propria volontà",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Sie arbeitet freiwillig am Wochenende.",
+              "translation": "Lavora di sua volontà nel fine settimana."
+            },
+            {
+              "text": "Die freiwilligen Helfer bekommen kein Geld.",
+              "translation": "Gli aiutanti volontari non ricevono soldi."
+            }
+          ],
+          "comparative": "freiwilliger",
+          "superlative": "am freiwilligsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ehrenamtlich",
+          "term": "ehrenamtlich",
+          "meaning": "a titolo volontario, senza compenso",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Er arbeitet ehrenamtlich in einem Verein für Jugendliche.",
+              "translation": "Lavora come volontario in un'associazione per ragazzi."
+            },
+            {
+              "text": "Die ehrenamtliche Arbeit macht ihr Freude.",
+              "translation": "Il lavoro di volontariato le dà gioia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "sozial",
+          "term": "sozial",
+          "meaning": "sociale",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Sie sucht einen sozialen Beruf.",
+              "translation": "Cerca una professione nel sociale."
+            },
+            {
+              "text": "Der Verein unterstützt viele soziale Projekte.",
+              "translation": "L'associazione sostiene molti progetti sociali."
+            }
+          ],
+          "comparative": "sozialer",
+          "superlative": "am sozialsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "ueberreichen"
+          ],
+          "explanation": "Il pronome «sie» sta subito dopo il verbo, prima del nome «dem Bürgermeister».",
+          "prompt": "Parli di una lista: «die Liste». «La consegno domani al sindaco.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Ich überreiche dem Bürgermeister sie morgen.",
+            "Ich überreiche morgen dem Bürgermeister sie.",
+            "Ich sie überreiche morgen dem Bürgermeister.",
+            "Ich überreiche sie morgen dem Bürgermeister."
+          ],
+          "answer": 3,
+          "id": "wer-gibt-wem-was-c-pronomen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "demonstration"
+          ],
+          "explanation": "«die Demonstration» è qui la manifestazione di piazza. Il verbo è «demonstrieren»: «gegen den Lärm demonstrieren».",
+          "prompt": "«Am Samstag gibt es eine Demonstration gegen den Lärm.» Che cosa c'è sabato?",
+          "optionsIn": "known",
+          "options": [
+            "Una prova per misurare il rumore.",
+            "Una manifestazione contro il rumore.",
+            "Una riunione del comune sul rumore.",
+            "Una festa rumorosa in piazza."
+          ],
+          "answer": 1,
+          "id": "wer-gibt-wem-was-c-demonstration",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "initiative"
+          ],
+          "explanation": "Prima il tempo, «morgen», poi con chi, «mit der Initiative», e alla fine il luogo: «zum Rathaus».",
+          "prompt": "«Domani vado al municipio con il comitato.» Quale frase ha l'ordine normale?",
+          "optionsIn": "learned",
+          "options": [
+            "Ich gehe zum Rathaus morgen mit der Initiative.",
+            "Ich gehe mit der Initiative zum Rathaus morgen.",
+            "Ich gehe morgen mit der Initiative zum Rathaus.",
+            "Ich morgen gehe mit der Initiative zum Rathaus."
+          ],
+          "answer": 2,
+          "id": "wer-gibt-wem-was-c-zeit-ort",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "einsetzen"
+          ],
+          "explanation": "«sich einsetzen» è separabile: «ein» va in fondo alla frase. La persona o la causa segue con «für» + accusativo.",
+          "prompt": "Der Verein setzt sich für alte Menschen ___. (sich einsetzen)",
+          "answers": [
+            "ein"
+          ],
+          "full": "Der Verein setzt sich für alte Menschen ein.",
+          "id": "wer-gibt-wem-was-f-ein",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "protestieren"
+          ],
+          "explanation": "«protestieren gegen» + accusativo: «gegen den Lärm».",
+          "prompt": "Die Nachbarn protestieren ___ den Lärm. (preposizione)",
+          "answers": [
+            "gegen"
+          ],
+          "full": "Die Nachbarn protestieren gegen den Lärm.",
+          "id": "wer-gibt-wem-was-f-gegen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "engagieren"
+          ],
+          "explanation": "I verbi in «-ieren» non prendono «ge-»: «engagiert». Si legge alla francese: la seconda «g» suona come quella finale di «garage».",
+          "prompt": "Sie hat sich viele Jahre für die Umwelt ___. (sich engagieren, Perfekt)",
+          "answers": [
+            "engagiert"
+          ],
+          "full": "Sie hat sich viele Jahre für die Umwelt engagiert.",
+          "id": "wer-gibt-wem-was-f-engagiert",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "freiwillig",
+            "ehrenamtlich"
+          ],
+          "explanation": "«ehrenamtlich» dice che il lavoro non è pagato; «freiwillig» che nessuno obbliga a farlo. Qui vanno bene tutti e due.",
+          "prompt": "Molti soci lavorano come volontari.",
+          "answers": [
+            "Viele Mitglieder arbeiten ehrenamtlich.",
+            "Viele Mitglieder arbeiten freiwillig."
+          ],
+          "full": "Viele Mitglieder arbeiten ehrenamtlich.",
+          "id": "wer-gibt-wem-was-t-freiwillig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verein"
+          ],
+          "explanation": "Il tempo, «jedes Jahr», viene prima della cosa nuova con «ein»: «jedes Jahr ein Fest».",
+          "prompt": "L'associazione organizza una festa ogni anno.",
+          "answers": [
+            "Der Verein organisiert jedes Jahr ein Fest.",
+            "Jedes Jahr organisiert der Verein ein Fest."
+          ],
+          "full": "Der Verein organisiert jedes Jahr ein Fest.",
+          "id": "wer-gibt-wem-was-t-verein",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ueberreichen",
+            "initiative"
+          ],
+          "explanation": "La persona al dativo, «dem Bürgermeister», viene prima della cosa all'accusativo, «die Unterschriften». Il participio chiude la frase.",
+          "prompt": "Ieri il comitato ha consegnato le firme al sindaco.",
+          "words": [
+            "überreicht",
+            "hat",
+            "die",
+            "Initiative",
+            "Unterschriften",
+            "gestern",
+            "Bürgermeister",
+            "Die",
+            "dem"
+          ],
+          "answer": [
+            "Die",
+            "Initiative",
+            "hat",
+            "dem",
+            "Bürgermeister",
+            "gestern",
+            "die",
+            "Unterschriften",
+            "überreicht"
+          ],
+          "orders": [
+            [
+              "Die",
+              "Initiative",
+              "hat",
+              "gestern",
+              "dem",
+              "Bürgermeister",
+              "die",
+              "Unterschriften",
+              "überreicht"
+            ],
+            [
+              "gestern",
+              "hat",
+              "Die",
+              "Initiative",
+              "dem",
+              "Bürgermeister",
+              "die",
+              "Unterschriften",
+              "überreicht"
+            ],
+            [
+              "Die",
+              "Unterschriften",
+              "hat",
+              "die",
+              "Initiative",
+              "dem",
+              "Bürgermeister",
+              "gestern",
+              "überreicht"
+            ],
+            [
+              "Die",
+              "Unterschriften",
+              "hat",
+              "die",
+              "Initiative",
+              "gestern",
+              "dem",
+              "Bürgermeister",
+              "überreicht"
+            ],
+            [
+              "dem",
+              "Bürgermeister",
+              "hat",
+              "Die",
+              "Initiative",
+              "gestern",
+              "die",
+              "Unterschriften",
+              "überreicht"
+            ]
+          ],
+          "id": "wer-gibt-wem-was-r-unterschriften",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "organisation"
+          ],
+          "explanation": "«der Organisation» è dativo: a chi. La somma, all'accusativo, sta alla fine.",
+          "prompt": "Ogni anno doniamo cento euro all'organizzazione.",
+          "words": [
+            "Jahr",
+            "Wir",
+            "hundert",
+            "jedes",
+            "spenden",
+            "Euro",
+            "der",
+            "Organisation"
+          ],
+          "answer": [
+            "Wir",
+            "spenden",
+            "der",
+            "Organisation",
+            "jedes",
+            "Jahr",
+            "hundert",
+            "Euro"
+          ],
+          "orders": [
+            [
+              "Wir",
+              "spenden",
+              "jedes",
+              "Jahr",
+              "der",
+              "Organisation",
+              "hundert",
+              "Euro"
+            ],
+            [
+              "jedes",
+              "Jahr",
+              "spenden",
+              "Wir",
+              "der",
+              "Organisation",
+              "hundert",
+              "Euro"
+            ],
+            [
+              "der",
+              "Organisation",
+              "spenden",
+              "Wir",
+              "jedes",
+              "Jahr",
+              "hundert",
+              "Euro"
+            ]
+          ],
+          "id": "wer-gibt-wem-was-r-spenden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ehrenamtlich"
+          ],
+          "explanation": "Quando, come, dove: «seit zwei Jahren», «ehrenamtlich», «bei der Feuerwehr».",
+          "prompt": "Da due anni lavora come volontario dai vigili del fuoco.",
+          "words": [
+            "ehrenamtlich",
+            "seit",
+            "der",
+            "arbeitet",
+            "Feuerwehr",
+            "Jahren",
+            "zwei",
+            "bei",
+            "Er"
+          ],
+          "answer": [
+            "Er",
+            "arbeitet",
+            "seit",
+            "zwei",
+            "Jahren",
+            "ehrenamtlich",
+            "bei",
+            "der",
+            "Feuerwehr"
+          ],
+          "orders": [
+            [
+              "seit",
+              "zwei",
+              "Jahren",
+              "arbeitet",
+              "Er",
+              "ehrenamtlich",
+              "bei",
+              "der",
+              "Feuerwehr"
+            ],
+            [
+              "ehrenamtlich",
+              "arbeitet",
+              "Er",
+              "seit",
+              "zwei",
+              "Jahren",
+              "bei",
+              "der",
+              "Feuerwehr"
+            ],
+            [
+              "bei",
+              "der",
+              "Feuerwehr",
+              "arbeitet",
+              "Er",
+              "seit",
+              "zwei",
+              "Jahren",
+              "ehrenamtlich"
+            ]
+          ],
+          "id": "wer-gibt-wem-was-r-feuerwehr",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "protest",
+            "demonstrieren",
+            "beteiligen",
+            "sozial"
+          ],
+          "explanation": "«für einen neuen Kindergarten demonstrieren»: manifestare per averlo. «sich daran beteiligen»: parteciparvi.",
+          "spoken": "Am Samstag demonstrieren die Eltern vor dem Rathaus für einen neuen Kindergarten. Der Protest beginnt um zehn Uhr. Auch viele soziale Vereine beteiligen sich daran.",
+          "options": [
+            "Sabato i genitori manifestano davanti al municipio per un nuovo asilo, e partecipano anche molte associazioni.",
+            "Sabato i genitori festeggiano davanti al municipio il nuovo asilo, insieme a molte associazioni.",
+            "Sabato le associazioni protestano contro il nuovo asilo, e i genitori restano a casa.",
+            "Sabato alle dieci il comune presenta il nuovo asilo ai genitori e alle associazioni."
+          ],
+          "answer": 0,
+          "id": "wer-gibt-wem-was-h-protest",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "ehrenamt"
+          ],
+          "explanation": "«Ehrenamt» è una parola composta: «Ehre», onore, e «Amt», incarico. L'accento sta sulla prima «e», lunga.",
+          "spoken": "Sie hat ein Ehrenamt bei der Feuerwehr.",
+          "answers": [
+            "Sie hat ein Ehrenamt bei der Feuerwehr."
+          ],
+          "id": "wer-gibt-wem-was-d-ehrenamt",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "wegen-trotz-weil-obwohl",
+      "title": "Causa e contrasto, in tre modi",
+      "canDo": "So esprimere la stessa causa o lo stesso contrasto con una frase, un avverbio o un nome.",
+      "topic": "public",
+      "grammar": "La stessa causa si può dire in tre modi. Con una frase secondaria e «weil», che manda il verbo in fondo: «Weil es regnete, kamen wenige Leute». Con due frasi principali e l'avverbio «deshalb», che occupa il primo posto e vuole subito il verbo: «Es regnete, deshalb kamen wenige Leute». Con un nome e la preposizione «wegen», che vuole il genitivo: «Wegen des Regens kamen wenige Leute». Per il contrasto i tre modi sono «obwohl», «trotzdem» e «trotz»: «Obwohl es regnete, kamen viele Leute», «Es regnete, trotzdem kamen viele Leute», «Trotz des Regens kamen viele Leute». Attenzione a non scambiare le parole: «trotz» sta davanti a un nome, «trotzdem» apre una frase principale, «obwohl» una secondaria. Nella lingua parlata dopo «wegen» e «trotz» si sente anche il dativo, «wegen dem Regen»; nei testi scritti si usa il genitivo. Il modo con il nome è il più breve ed è frequente nei giornali; quello con «weil» e «obwohl» è il più comune quando si parla.",
+      "grammarTag": "genitive-prepositions",
+      "intro": {
+        "text": "Causa: «weil» + verbo in fondo, «deshalb» + verbo, «wegen» + genitivo. Contrasto: «obwohl», «trotzdem», «trotz» + genitivo.",
+        "examples": [
+          {
+            "text": "Weil es regnete, kamen wenige Leute.",
+            "translation": "Poiché pioveva, è venuta poca gente."
+          },
+          {
+            "text": "Wegen des Regens kamen wenige Leute.",
+            "translation": "A causa della pioggia è venuta poca gente."
+          },
+          {
+            "text": "Es regnete, trotzdem kamen viele Leute.",
+            "translation": "Pioveva, eppure è venuta molta gente."
+          },
+          {
+            "text": "Trotz des Regens kamen viele Leute.",
+            "translation": "Nonostante la pioggia è venuta molta gente."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gleichberechtigung",
+          "term": "Gleichberechtigung",
+          "meaning": "parità di diritti (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Gleichberechtigungen",
+          "examples": [
+            {
+              "text": "Die Gleichberechtigung von Frauen und Männern steht im Gesetz.",
+              "translation": "La parità di diritti tra donne e uomini è scritta nella legge."
+            },
+            {
+              "text": "Sie setzt sich für die Gleichberechtigung ein.",
+              "translation": "Si batte per la parità di diritti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gerechtigkeit",
+          "term": "Gerechtigkeit",
+          "meaning": "giustizia (il valore: ciò che è giusto)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Gerechtigkeiten",
+          "examples": [
+            {
+              "text": "Gerechtigkeit ist ihr sehr wichtig.",
+              "translation": "La giustizia per lei è molto importante."
+            },
+            {
+              "text": "Die Menschen wünschen sich mehr Gerechtigkeit.",
+              "translation": "La gente vorrebbe più giustizia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "diskriminierung",
+          "term": "Diskriminierung",
+          "meaning": "discriminazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Diskriminierungen",
+          "examples": [
+            {
+              "text": "Diskriminierung wegen der Herkunft ist verboten.",
+              "translation": "La discriminazione per l'origine è vietata."
+            },
+            {
+              "text": "Das Gesetz schützt alle Menschen vor Diskriminierung.",
+              "translation": "La legge protegge tutte le persone dalla discriminazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "integration",
+          "term": "Integration",
+          "meaning": "integrazione (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Integrationen",
+          "examples": [
+            {
+              "text": "Die Sprache ist wichtig für die Integration.",
+              "translation": "La lingua è importante per l'integrazione."
+            },
+            {
+              "text": "Der Verein hilft bei der Integration der Flüchtlinge.",
+              "translation": "L'associazione aiuta nell'integrazione dei profughi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "toleranz",
+          "term": "Toleranz",
+          "meaning": "tolleranza (in questo senso al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Toleranzen",
+          "examples": [
+            {
+              "text": "In unserer Schule ist Toleranz sehr wichtig.",
+              "translation": "Nella nostra scuola la tolleranza è molto importante."
+            },
+            {
+              "text": "Sie spricht mit den Jugendlichen über Toleranz.",
+              "translation": "Parla di tolleranza con i ragazzi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gewalt",
+          "term": "Gewalt",
+          "meaning": "violenza (in questo senso al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Gewalten",
+          "examples": [
+            {
+              "text": "Der Protest blieb ohne Gewalt.",
+              "translation": "La protesta è rimasta senza violenza."
+            },
+            {
+              "text": "Die Jugendlichen diskutieren über Gewalt in der Gesellschaft.",
+              "translation": "I ragazzi discutono della violenza nella società."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "frieden",
+          "term": "Frieden",
+          "meaning": "pace (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Frieden",
+          "examples": [
+            {
+              "text": "Nach dem Krieg kam endlich der Frieden.",
+              "translation": "Dopo la guerra venne finalmente la pace."
+            },
+            {
+              "text": "Die Menschen wünschen sich Frieden.",
+              "translation": "La gente desidera la pace."
+            }
+          ],
+          "genitive": "Friedens"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "menschenrechte",
+          "term": "Menschenrechte",
+          "meaning": "diritti umani (al singolare: «das Menschenrecht»)",
+          "level": "B1",
+          "pluralOnly": true,
+          "examples": [
+            {
+              "text": "Die Menschenrechte gelten für alle Menschen.",
+              "translation": "I diritti umani valgono per tutte le persone."
+            },
+            {
+              "text": "Die Organisation setzt sich für die Menschenrechte ein.",
+              "translation": "L'organizzazione si batte per i diritti umani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wuerde",
+          "term": "Würde",
+          "meaning": "dignità (in questo senso al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Würden",
+          "examples": [
+            {
+              "text": "Jeder Mensch hat seine Würde.",
+              "translation": "Ogni persona ha la sua dignità."
+            },
+            {
+              "text": "Auch alte Menschen wollen in Würde leben.",
+              "translation": "Anche gli anziani vogliono vivere con dignità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "diskriminieren",
+          "term": "diskriminieren",
+          "meaning": "discriminare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "diskriminiert",
+          "preterite": "diskriminierte",
+          "examples": [
+            {
+              "text": "Niemand darf wegen seiner Herkunft diskriminiert werden.",
+              "translation": "Nessuno può essere discriminato per la sua origine."
+            },
+            {
+              "text": "Das Gesetz verbietet es, Menschen zu diskriminieren.",
+              "translation": "La legge vieta di discriminare le persone."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "benachteiligen",
+          "term": "benachteiligen",
+          "meaning": "svantaggiare, penalizzare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "benachteiligt",
+          "preterite": "benachteiligte",
+          "examples": [
+            {
+              "text": "Die neue Regel benachteiligt kleine Vereine.",
+              "translation": "La nuova regola penalizza le piccole associazioni."
+            },
+            {
+              "text": "Sie fühlt sich bei der Arbeit benachteiligt.",
+              "translation": "Sul lavoro si sente penalizzata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "kaempfen",
+          "term": "kämpfen",
+          "meaning": "lottare, combattere (für + accusativo: per; gegen + accusativo: contro)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gekämpft",
+          "preterite": "kämpfte",
+          "examples": [
+            {
+              "text": "Sie kämpfen für gleichen Lohn.",
+              "translation": "Lottano per avere la stessa paga."
+            },
+            {
+              "text": "Die Initiative kämpft gegen die Armut in der Stadt.",
+              "translation": "Il comitato lotta contro la povertà in città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kampf",
+          "term": "Kampf",
+          "meaning": "lotta; combattimento",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Kämpfe",
+          "examples": [
+            {
+              "text": "Der Kampf gegen die Armut ist nicht vorbei.",
+              "translation": "La lotta contro la povertà non è finita."
+            },
+            {
+              "text": "Nach einem langen Kampf hat sie ihr Recht bekommen.",
+              "translation": "Dopo una lunga lotta ha ottenuto ciò che le spettava."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verteidigen",
+          "term": "verteidigen",
+          "meaning": "difendere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verteidigt",
+          "preterite": "verteidigte",
+          "examples": [
+            {
+              "text": "Sie verteidigt ihre Meinung ruhig und klar.",
+              "translation": "Difende la sua opinione con calma e chiarezza."
+            },
+            {
+              "text": "Die Bürger verteidigen ihre Rechte.",
+              "translation": "I cittadini difendono i loro diritti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "friedlich",
+          "term": "friedlich",
+          "meaning": "pacifico, tranquillo",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Die Demonstration war friedlich.",
+              "translation": "La manifestazione è stata pacifica."
+            },
+            {
+              "text": "Die Nachbarn haben den Streit gemeinsam und friedlich gelöst.",
+              "translation": "I vicini hanno risolto la lite insieme e in modo pacifico."
+            }
+          ],
+          "comparative": "friedlicher",
+          "superlative": "am friedlichsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "gewalt"
+          ],
+          "explanation": "«deshalb» e «wegen» danno la causa. «trotz», «obwohl» e «trotzdem» direbbero un contrasto.",
+          "prompt": "Quale frase dice la stessa cosa di «Es gab Gewalt, deshalb kam die Polizei.»?",
+          "optionsIn": "learned",
+          "options": [
+            "Trotz der Gewalt kam die Polizei.",
+            "Obwohl es Gewalt gab, kam die Polizei.",
+            "Wegen der Gewalt kam die Polizei.",
+            "Es gab Gewalt, trotzdem kam die Polizei."
+          ],
+          "answer": 2,
+          "id": "wegen-trotz-weil-obwohl-c-gewalt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "wuerde"
+          ],
+          "explanation": "«die Würde», con la maiuscola, è la dignità. Da non confondere con «würde», la forma di «werden»: «ich würde gern kommen».",
+          "prompt": "In «Jeder Mensch hat seine Würde.» che cos'è «die Würde»?",
+          "optionsIn": "known",
+          "options": [
+            "la dignità",
+            "il desiderio",
+            "il dovere",
+            "la condizione"
+          ],
+          "answer": 0,
+          "id": "wegen-trotz-weil-obwohl-c-wuerde",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "frieden"
+          ],
+          "explanation": "Davanti a un nome al genitivo, «des Krieges», ci vuole la preposizione «trotz». «obwohl» e «trotzdem» aprono una frase con il verbo.",
+          "prompt": "Quale parola manca? «___ des Krieges hofften die Menschen auf Frieden.»",
+          "optionsIn": "learned",
+          "options": [
+            "Obwohl",
+            "Trotzdem",
+            "Deshalb",
+            "Trotz"
+          ],
+          "answer": 3,
+          "id": "wegen-trotz-weil-obwohl-c-frieden",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kaempfen"
+          ],
+          "explanation": "«kämpfen gegen» + accusativo: contro. «kämpfen für» + accusativo: per.",
+          "prompt": "Die Initiative kämpft ___ die Armut in der Stadt. (contro)",
+          "answers": [
+            "gegen"
+          ],
+          "full": "Die Initiative kämpft gegen die Armut in der Stadt.",
+          "id": "wegen-trotz-weil-obwohl-f-gegen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "diskriminieren"
+          ],
+          "explanation": "«wegen» dà il motivo e vuole il genitivo: «wegen seiner Herkunft».",
+          "prompt": "Niemand darf ___ seiner Herkunft diskriminiert werden. (a causa di)",
+          "answers": [
+            "wegen"
+          ],
+          "full": "Niemand darf wegen seiner Herkunft diskriminiert werden.",
+          "id": "wegen-trotz-weil-obwohl-f-wegen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "benachteiligen"
+          ],
+          "explanation": "I verbi con «be-» non prendono «ge-»: «benachteiligt». Dentro c'è «der Nachteil», lo svantaggio.",
+          "prompt": "Die neue Regel hat kleine Vereine ___. (benachteiligen, Perfekt)",
+          "answers": [
+            "benachteiligt"
+          ],
+          "full": "Die neue Regel hat kleine Vereine benachteiligt.",
+          "id": "wegen-trotz-weil-obwohl-f-benachteiligt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gerechtigkeit",
+            "kaempfen"
+          ],
+          "explanation": "«kämpfen für» + accusativo. Con i nomi astratti come «Gerechtigkeit» l'articolo spesso non si mette.",
+          "prompt": "Lottiamo per la giustizia.",
+          "answers": [
+            "Wir kämpfen für Gerechtigkeit.",
+            "Wir kämpfen für die Gerechtigkeit."
+          ],
+          "full": "Wir kämpfen für Gerechtigkeit.",
+          "id": "wegen-trotz-weil-obwohl-t-gerechtigkeit",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "friedlich"
+          ],
+          "explanation": "«trotz» + genitivo: «trotz des Regens». «der Regen» prende «-s» al genitivo.",
+          "prompt": "Nonostante la pioggia la manifestazione è rimasta pacifica.",
+          "answers": [
+            "Trotz des Regens blieb die Demonstration friedlich.",
+            "Trotz des Regens ist die Demonstration friedlich geblieben.",
+            "Trotz dem Regen blieb die Demonstration friedlich.",
+            "Trotz dem Regen ist die Demonstration friedlich geblieben.",
+            "Die Demonstration blieb trotz des Regens friedlich.",
+            "Die Demonstration blieb trotz dem Regen friedlich.",
+            "Die Demonstration ist trotz des Regens friedlich geblieben.",
+            "Die Demonstration ist trotz dem Regen friedlich geblieben."
+          ],
+          "full": "Trotz des Regens blieb die Demonstration friedlich.",
+          "id": "wegen-trotz-weil-obwohl-t-friedlich",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verteidigen"
+          ],
+          "explanation": "«verteidigen» vuole l'accusativo: «ihre Rechte». Il participio è «verteidigt», senza «ge-».",
+          "prompt": "I cittadini difendono i loro diritti.",
+          "answers": [
+            "Die Bürger verteidigen ihre Rechte."
+          ],
+          "full": "Die Bürger verteidigen ihre Rechte.",
+          "id": "wegen-trotz-weil-obwohl-t-verteidigen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "integration"
+          ],
+          "explanation": "«Deshalb» al primo posto, poi subito il verbo e solo dopo il soggetto: «bietet der Verein». «an» di «anbieten» va in fondo.",
+          "prompt": "Per questo l'associazione offre corsi per l'integrazione.",
+          "words": [
+            "die",
+            "Deshalb",
+            "Verein",
+            "bietet",
+            "der",
+            "an",
+            "für",
+            "Kurse",
+            "Integration"
+          ],
+          "answer": [
+            "Deshalb",
+            "bietet",
+            "der",
+            "Verein",
+            "Kurse",
+            "für",
+            "die",
+            "Integration",
+            "an"
+          ],
+          "orders": [
+            [
+              "der",
+              "Verein",
+              "bietet",
+              "Deshalb",
+              "Kurse",
+              "für",
+              "die",
+              "Integration",
+              "an"
+            ]
+          ],
+          "id": "wegen-trotz-weil-obwohl-r-integration",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "menschenrechte",
+            "gleichberechtigung"
+          ],
+          "explanation": "«gehören zu» + dativo: al dativo plurale il nome prende «-n», «den Menschenrechten».",
+          "prompt": "La parità di diritti fa parte dei diritti umani.",
+          "words": [
+            "Menschenrechten",
+            "gehört",
+            "zu",
+            "den",
+            "Die",
+            "Gleichberechtigung"
+          ],
+          "answer": [
+            "Die",
+            "Gleichberechtigung",
+            "gehört",
+            "zu",
+            "den",
+            "Menschenrechten"
+          ],
+          "orders": [
+            [
+              "zu",
+              "den",
+              "Menschenrechten",
+              "gehört",
+              "Die",
+              "Gleichberechtigung"
+            ]
+          ],
+          "id": "wegen-trotz-weil-obwohl-r-menschenrechte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "toleranz",
+            "kampf",
+            "diskriminierung"
+          ],
+          "explanation": "«Deshalb besucht uns …»: per questo viene a trovarci. «der Kampf gegen»: la lotta contro.",
+          "spoken": "In der Schule sprechen wir diese Woche über Toleranz. Deshalb besucht uns eine Frau, die für eine Organisation arbeitet. Sie erzählt vom Kampf gegen Diskriminierung.",
+          "options": [
+            "A scuola questa settimana c'è stata una lite, e una donna di un'organizzazione viene a parlarne.",
+            "A scuola questa settimana si parla di tolleranza, e una donna di un'organizzazione racconta la lotta contro la discriminazione.",
+            "Una donna racconta di essere stata discriminata a scuola, e per questo ha cambiato lavoro.",
+            "A scuola questa settimana si parla di tolleranza, ma la donna dell'organizzazione non può venire."
+          ],
+          "answer": 1,
+          "id": "wegen-trotz-weil-obwohl-h-toleranz",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "frieden"
+          ],
+          "explanation": "«der Frieden», maschile. Al genitivo fa «des Friedens»: «die Zeit des Friedens».",
+          "noun": "Frieden",
+          "answer": "masculine",
+          "id": "wegen-trotz-weil-obwohl-g-frieden",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "es-ist-viel-erreicht-worden",
+      "title": "Si è ottenuto molto",
+      "canDo": "So riassumere che cosa è stato deciso e ottenuto in una città o in un paese.",
+      "topic": "public",
+      "grammar": "Per riassumere che cosa è stato fatto si usa il passivo al perfetto: «sein» + participio + «worden». «Der Platz ist für Autos gesperrt worden»: la piazza è stata chiusa alle auto. Alla fine sta «worden», senza «ge-»: «geworden» vuol dire «diventato», «Der Platz ist schöner geworden». L'ausiliare è «sein», non «haben». In una frase secondaria «ist» va in fondo, dopo «worden»: «Ich habe gelesen, dass viel erreicht worden ist». Chi ha agito, se lo si vuole dire, segue con «von»: «Der Bau ist von der Gemeinde genehmigt worden». Spesso però non lo si dice affatto, e allora il passivo rende il «si» italiano: «Es ist viel erreicht worden», si è ottenuto molto; «Darüber ist lange verhandelt worden», se ne è trattato a lungo. Nei testi scritti, per raccontare i fatti uno dopo l'altro, si trova più spesso il preterito: «Der Bau wurde genehmigt». Il perfetto guarda al risultato di oggi: la cosa è fatta.",
+      "grammarTag": "passive-perfect",
+      "intro": {
+        "text": "«sein» + participio + «worden»: «Der Bau ist genehmigt worden». Non «geworden», non «hat». Senza soggetto: «Es ist viel erreicht worden».",
+        "examples": [
+          {
+            "text": "Der Bau ist von der Gemeinde genehmigt worden.",
+            "translation": "La costruzione è stata autorizzata dal comune."
+          },
+          {
+            "text": "Es ist viel erreicht worden.",
+            "translation": "Si è ottenuto molto."
+          },
+          {
+            "text": "Darüber ist lange verhandelt worden.",
+            "translation": "Se ne è trattato a lungo."
+          },
+          {
+            "text": "Ich habe gelesen, dass ein neues Verbot beschlossen worden ist.",
+            "translation": "Ho letto che è stato deciso un nuovo divieto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "reform",
+          "term": "Reform",
+          "meaning": "riforma",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Reformen",
+          "examples": [
+            {
+              "text": "Die Reform der Schule wurde lange diskutiert.",
+              "translation": "La riforma della scuola è stata discussa a lungo."
+            },
+            {
+              "text": "Nach der Reform zahlen Familien weniger Steuern.",
+              "translation": "Dopo la riforma le famiglie pagano meno tasse."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "massnahme",
+          "term": "Maßnahme",
+          "meaning": "misura, provvedimento",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Maßnahmen",
+          "examples": [
+            {
+              "text": "Die Stadt plant Maßnahmen gegen den Lärm.",
+              "translation": "La città progetta misure contro il rumore."
+            },
+            {
+              "text": "Diese Maßnahme kostet viel Geld.",
+              "translation": "Questo provvedimento costa molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "beschluss",
+          "term": "Beschluss",
+          "meaning": "delibera, decisione (di un consiglio, di un'assemblea)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Beschlüsse",
+          "examples": [
+            {
+              "text": "Gegen den Beschluss gab es Proteste.",
+              "translation": "Contro la delibera ci sono state proteste."
+            },
+            {
+              "text": "Der Beschluss gilt ab dem ersten Januar.",
+              "translation": "La delibera vale dal primo gennaio."
+            }
+          ],
+          "genitive": "Beschlusses"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verhandlung",
+          "term": "Verhandlung",
+          "meaning": "trattativa",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Verhandlungen",
+          "examples": [
+            {
+              "text": "Die Verhandlungen dauerten drei Tage.",
+              "translation": "Le trattative sono durate tre giorni."
+            },
+            {
+              "text": "Nach langen Verhandlungen gab es endlich eine Entscheidung.",
+              "translation": "Dopo lunghe trattative si è finalmente arrivati a una decisione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verhandeln",
+          "term": "verhandeln",
+          "meaning": "trattare, negoziare (über + accusativo: su)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verhandelt",
+          "preterite": "verhandelte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "über"
+          },
+          "examples": [
+            {
+              "text": "Die Stadt verhandelt mit der Firma über den Preis.",
+              "translation": "La città tratta con l'azienda sul prezzo."
+            },
+            {
+              "text": "Über die Löhne wird noch verhandelt.",
+              "translation": "Sulle paghe si sta ancora trattando."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vereinbarung",
+          "term": "Vereinbarung",
+          "meaning": "accordo, intesa",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Vereinbarungen",
+          "examples": [
+            {
+              "text": "Die Vereinbarung gilt für zwei Jahre.",
+              "translation": "L'accordo vale per due anni."
+            },
+            {
+              "text": "Beide Seiten haben die Vereinbarung unterschrieben.",
+              "translation": "Le due parti hanno firmato l'accordo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vereinbaren",
+          "term": "vereinbaren",
+          "meaning": "concordare, fissare (un appuntamento, un prezzo)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vereinbart",
+          "preterite": "vereinbarte",
+          "examples": [
+            {
+              "text": "Wir haben einen Termin vereinbart.",
+              "translation": "Abbiamo fissato un appuntamento."
+            },
+            {
+              "text": "Sie haben einen festen Preis vereinbart.",
+              "translation": "Hanno concordato un prezzo fisso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verbesserung",
+          "term": "Verbesserung",
+          "meaning": "miglioramento",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Verbesserungen",
+          "examples": [
+            {
+              "text": "Der neue Radweg ist eine große Verbesserung.",
+              "translation": "La nuova pista ciclabile è un grande miglioramento."
+            },
+            {
+              "text": "Die Bürger schlagen Verbesserungen vor.",
+              "translation": "I cittadini propongono miglioramenti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "finanzieren",
+          "term": "finanzieren",
+          "meaning": "finanziare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "finanziert",
+          "preterite": "finanzierte",
+          "examples": [
+            {
+              "text": "Die Gemeinde finanziert das Projekt mit Steuern.",
+              "translation": "Il comune finanzia il progetto con le tasse."
+            },
+            {
+              "text": "Wer finanziert den neuen Spielplatz?",
+              "translation": "Chi finanzia il nuovo parco giochi?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einfuehren",
+          "term": "einführen",
+          "meaning": "introdurre (una regola, un prodotto)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingeführt",
+          "preterite": "führte ein",
+          "examples": [
+            {
+              "text": "Die Stadt hat eine neue Fahrkarte für Jugendliche eingeführt.",
+              "translation": "La città ha introdotto un nuovo biglietto per i ragazzi."
+            },
+            {
+              "text": "Nächstes Jahr wird eine neue Regel eingeführt.",
+              "translation": "L'anno prossimo viene introdotta una nuova regola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abschaffen",
+          "term": "abschaffen",
+          "meaning": "abolire, eliminare",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgeschafft",
+          "preterite": "schaffte ab",
+          "examples": [
+            {
+              "text": "Die Gebühr ist abgeschafft worden.",
+              "translation": "La tariffa è stata abolita."
+            },
+            {
+              "text": "Viele Kinder wollen die Hausaufgaben abschaffen.",
+              "translation": "Molti bambini vogliono abolire i compiti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "umsetzen",
+          "term": "umsetzen",
+          "meaning": "attuare, mettere in pratica",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "umgesetzt",
+          "preterite": "setzte um",
+          "examples": [
+            {
+              "text": "Der Plan wird im nächsten Jahr umgesetzt.",
+              "translation": "Il piano viene attuato l'anno prossimo."
+            },
+            {
+              "text": "Die Idee ist gut, aber schwer umzusetzen.",
+              "translation": "L'idea è buona, ma difficile da mettere in pratica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "genehmigen",
+          "term": "genehmigen",
+          "meaning": "autorizzare, approvare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "genehmigt",
+          "preterite": "genehmigte",
+          "examples": [
+            {
+              "text": "Die Gemeinde hat den Bau genehmigt.",
+              "translation": "Il comune ha autorizzato la costruzione."
+            },
+            {
+              "text": "Der Urlaub ist vom Chef genehmigt worden.",
+              "translation": "Le ferie sono state approvate dal capo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verbot",
+          "term": "Verbot",
+          "meaning": "divieto",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Verbote",
+          "examples": [
+            {
+              "text": "Auf dem Platz gilt ein Verbot für Autos.",
+              "translation": "Nella piazza vale un divieto per le auto."
+            },
+            {
+              "text": "Trotz des Verbots parken dort viele.",
+              "translation": "Nonostante il divieto molti parcheggiano lì."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gemeinde",
+          "term": "Gemeinde",
+          "meaning": "comune (l'ente e il suo territorio); anche: comunità",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Gemeinden",
+          "examples": [
+            {
+              "text": "Die Gemeinde hat dreitausend Einwohner.",
+              "translation": "Il comune ha tremila abitanti."
+            },
+            {
+              "text": "Die Gemeinde entscheidet morgen über den Bau der Schule.",
+              "translation": "Il comune decide domani sulla costruzione della scuola."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "genehmigen"
+          ],
+          "explanation": "Passivo al perfetto: «ist» + participio + «worden». «geworden» è «diventato», e l'ausiliare non è «haben».",
+          "prompt": "«Il progetto è stato approvato.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Das Projekt ist genehmigt geworden.",
+            "Das Projekt ist genehmigt worden.",
+            "Das Projekt hat genehmigt worden.",
+            "Das Projekt ist worden genehmigt."
+          ],
+          "answer": 1,
+          "id": "es-ist-viel-erreicht-worden-c-genehmigt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "beschluss",
+            "gemeinde"
+          ],
+          "explanation": "«der Beschluss» è il nome di «beschließen». Dopo «gegen den» ci vuole un nome maschile al singolare.",
+          "prompt": "Quale parola manca? «Gegen den ___ der Gemeinde gab es Proteste.»",
+          "optionsIn": "learned",
+          "options": [
+            "Beschließen",
+            "Beschlossen",
+            "Beschlüsse",
+            "Beschluss"
+          ],
+          "answer": 3,
+          "id": "es-ist-viel-erreicht-worden-c-beschluss",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "abschaffen"
+          ],
+          "explanation": "«abschaffen» è abolire; il contrario è «einführen». «ist … worden» parla di una cosa già fatta.",
+          "prompt": "«Die Gebühr ist abgeschafft worden.» Che cosa è successo?",
+          "optionsIn": "known",
+          "options": [
+            "La tariffa è stata abolita.",
+            "La tariffa è stata introdotta.",
+            "La tariffa è stata aumentata.",
+            "La tariffa sarà abolita."
+          ],
+          "answer": 0,
+          "id": "es-ist-viel-erreicht-worden-c-abgeschafft",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "umsetzen"
+          ],
+          "explanation": "Nel passivo «werden» fa «worden», senza «ge-»: «ist umgesetzt worden».",
+          "prompt": "Der Plan ist im letzten Jahr umgesetzt ___. (Passiv, Perfekt)",
+          "answers": [
+            "worden"
+          ],
+          "full": "Der Plan ist im letzten Jahr umgesetzt worden.",
+          "id": "es-ist-viel-erreicht-worden-f-worden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "einfuehren"
+          ],
+          "explanation": "«einführen» è separabile: «ge» va tra «ein» e «führt».",
+          "prompt": "Die neue Regel ist im Januar ___ worden. (einführen)",
+          "answers": [
+            "eingeführt"
+          ],
+          "full": "Die neue Regel ist im Januar eingeführt worden.",
+          "id": "es-ist-viel-erreicht-worden-f-eingefuehrt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verhandeln"
+          ],
+          "explanation": "«verhandeln über» + accusativo: l'argomento. La persona con cui si tratta segue con «mit».",
+          "prompt": "Die Stadt verhandelt mit der Firma ___ den Preis. (preposizione)",
+          "answers": [
+            "über"
+          ],
+          "full": "Die Stadt verhandelt mit der Firma über den Preis.",
+          "id": "es-ist-viel-erreicht-worden-f-ueber",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "reform"
+          ],
+          "explanation": "«ist … erreicht worden»: passivo al perfetto, senza dire chi. Così il tedesco rende il «si» italiano.",
+          "prompt": "Con la riforma si è ottenuto molto.",
+          "answers": [
+            "Mit der Reform ist viel erreicht worden.",
+            "Durch die Reform ist viel erreicht worden.",
+            "Mit der Reform wurde viel erreicht.",
+            "Durch die Reform wurde viel erreicht.",
+            "Mit der Reform hat man viel erreicht.",
+            "Durch die Reform hat man viel erreicht.",
+            "Man hat mit der Reform viel erreicht.",
+            "Man hat durch die Reform viel erreicht.",
+            "Es ist mit der Reform viel erreicht worden.",
+            "Es ist durch die Reform viel erreicht worden.",
+            "Es wurde mit der Reform viel erreicht.",
+            "Es wurde durch die Reform viel erreicht."
+          ],
+          "full": "Mit der Reform ist viel erreicht worden.",
+          "id": "es-ist-viel-erreicht-worden-t-reform",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "vereinbaren"
+          ],
+          "explanation": "«einen Termin vereinbaren»: fissare un appuntamento. I verbi con «ver-» non prendono «ge-»: «vereinbart».",
+          "prompt": "Abbiamo fissato un appuntamento.",
+          "answers": [
+            "Wir haben einen Termin vereinbart.",
+            "Wir vereinbarten einen Termin."
+          ],
+          "full": "Wir haben einen Termin vereinbart.",
+          "id": "es-ist-viel-erreicht-worden-t-vereinbart",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "massnahme",
+            "finanzieren"
+          ],
+          "explanation": "«die Maßnahme», plurale «die Maßnahmen». Dopo «Wer» il verbo sta alla terza persona singolare: «finanziert».",
+          "prompt": "Chi finanzia queste misure?",
+          "answers": [
+            "Wer finanziert diese Maßnahmen?"
+          ],
+          "full": "Wer finanziert diese Maßnahmen?",
+          "id": "es-ist-viel-erreicht-worden-t-massnahme",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "verbot"
+          ],
+          "explanation": "«Trotz des Verbots»: «trotz» + genitivo, al primo posto; poi subito il verbo.",
+          "prompt": "Nonostante il divieto molte auto parcheggiano lì.",
+          "words": [
+            "viele",
+            "Autos",
+            "dort",
+            "Trotz",
+            "parken",
+            "des",
+            "Verbots"
+          ],
+          "answer": [
+            "Trotz",
+            "des",
+            "Verbots",
+            "parken",
+            "dort",
+            "viele",
+            "Autos"
+          ],
+          "orders": [
+            [
+              "dort",
+              "parken",
+              "Trotz",
+              "des",
+              "Verbots",
+              "viele",
+              "Autos"
+            ],
+            [
+              "viele",
+              "Autos",
+              "parken",
+              "dort",
+              "Trotz",
+              "des",
+              "Verbots"
+            ],
+            [
+              "viele",
+              "Autos",
+              "parken",
+              "Trotz",
+              "des",
+              "Verbots",
+              "dort"
+            ],
+            [
+              "Trotz",
+              "des",
+              "Verbots",
+              "parken",
+              "viele",
+              "Autos",
+              "dort"
+            ],
+            [
+              "dort",
+              "parken",
+              "viele",
+              "Autos",
+              "Trotz",
+              "des",
+              "Verbots"
+            ]
+          ],
+          "id": "es-ist-viel-erreicht-worden-r-verbot",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "verhandlung"
+          ],
+          "explanation": "«ist … gefunden worden»: il participio e «worden» stanno in fondo, in quest'ordine.",
+          "prompt": "Dopo lunghe trattative è stata trovata una soluzione.",
+          "words": [
+            "ist",
+            "langen",
+            "Nach",
+            "gefunden",
+            "eine",
+            "Lösung",
+            "Verhandlungen",
+            "worden"
+          ],
+          "answer": [
+            "Nach",
+            "langen",
+            "Verhandlungen",
+            "ist",
+            "eine",
+            "Lösung",
+            "gefunden",
+            "worden"
+          ],
+          "orders": [
+            [
+              "eine",
+              "Lösung",
+              "ist",
+              "Nach",
+              "langen",
+              "Verhandlungen",
+              "gefunden",
+              "worden"
+            ]
+          ],
+          "id": "es-ist-viel-erreicht-worden-r-verhandlung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "vereinbarung",
+            "verbesserung",
+            "finanzieren"
+          ],
+          "explanation": "«eine Vereinbarung unterschreiben»: firmare un accordo. «finanzieren»: mettere i soldi.",
+          "spoken": "Die Gemeinde und der Verein haben eine Vereinbarung unterschrieben. Die Gemeinde finanziert den neuen Spielplatz, und die Mitglieder bauen ihn selbst. Alle sprechen von einer Verbesserung.",
+          "options": [
+            "L'associazione paga il nuovo parco giochi e il comune lo costruisce.",
+            "Il comune e l'associazione non hanno trovato un accordo sul parco giochi.",
+            "Il comune paga il nuovo parco giochi e i soci dell'associazione lo costruiscono da sé.",
+            "Il comune chiude il vecchio parco giochi, e i soci protestano."
+          ],
+          "answer": 2,
+          "id": "es-ist-viel-erreicht-worden-h-vereinbarung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "gemeinde",
+            "genehmigen"
+          ],
+          "explanation": "In «genehmigt» l'accento cade su «neh», con una «e» lunga. La «g» finale di «-ig-» davanti a «t» suona come «ch» in «ich».",
+          "spoken": "Die Gemeinde hat den Bau genehmigt.",
+          "answers": [
+            "Die Gemeinde hat den Bau genehmigt."
+          ],
+          "id": "es-ist-viel-erreicht-worden-d-gemeinde",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "gemeinde",
+            "verbot",
+            "massnahme",
+            "umsetzen"
+          ],
+          "explanation": "Nel testo trovi tre numeri, «zwei Drittel», «70 Prozent» e «die Hälfte»; due frasi con «mehr, als …»; «wegen» e «trotz» con il genitivo; e il passivo al perfetto: «ist beschlossen worden», «sind gebaut worden».",
+          "passage": "Ein Platz für alle. Der Marktplatz von Birkental war viele Jahre ein Parkplatz. Wegen des Verkehrs konnte man dort kaum sitzen oder spielen. Vor drei Jahren gründete eine Gruppe von Bürgern eine Initiative. Ihr Ziel war ein Platz ohne Autos. In wenigen Wochen sammelte sie 1200 Unterschriften. Das waren mehr, als sie erwartet hatte. Nicht alle fanden die Idee gut. Viele Händler hatten Angst, Kunden zu verlieren. Trotz der Proteste durften am Ende alle Bürger der Gemeinde abstimmen. Etwa zwei Drittel der Wähler stimmten für den Vorschlag. So ist ein Verbot für Autos beschlossen worden. Die Maßnahme wurde im Sommer danach umgesetzt. Die Gemeinde finanzierte Bäume, Blumen und einen Spielplatz. Für die Kunden sind neue Parkplätze in der Nähe gebaut worden. Heute sitzen auf dem Platz mehr Menschen, als man früher dort sah. Eine Umfrage zeigt: 70 Prozent der Einwohner sind mit dem Ergebnis zufrieden. Auch viele Händler haben ihre Meinung geändert. Die Hälfte von ihnen verkauft heute mehr als vorher. Einige wünschen sich aber immer noch die alten Parkplätze zurück. Die Initiative arbeitet weiter. Sie setzt sich jetzt für sichere Radwege ein.",
+          "questions": [
+            {
+              "prompt": "Perché è nata l'iniziativa?",
+              "options": [
+                "Perché i commercianti volevano più parcheggi.",
+                "Perché in piazza, con tutto quel traffico, non si poteva quasi stare.",
+                "Perché il comune voleva costruire nuovi parcheggi."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Come si è arrivati al divieto per le auto?",
+              "options": [
+                "Con un voto dei cittadini: circa due terzi a favore.",
+                "Con una decisione del sindaco, contro il parere dei cittadini.",
+                "Con una raccolta di firme dei commercianti."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa è cambiato per i commercianti?",
+              "options": [
+                "Tutti vendono meno di prima.",
+                "Molti hanno chiuso il negozio.",
+                "Metà di loro vende più di prima."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Perché, secondo te, sono stati costruiti nuovi parcheggi lì vicino?",
+              "options": [
+                "Perché in piazza mancava il posto per il mercato.",
+                "Per venire incontro ai commercianti, che temevano di perdere clienti.",
+                "Perché l'iniziativa lo aveva chiesto con le sue firme."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "es-ist-viel-erreicht-worden-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
