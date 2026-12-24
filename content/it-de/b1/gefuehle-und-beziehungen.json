@@ -4,6 +4,12 @@
   "level": "B1",
   "id": "gefuehle-und-beziehungen",
   "title": "Sentimenti e relazioni",
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; «verrückt auf / nach» (umgangssprachlich), «leiden an / unter» with a state of mind and the idioms «jemandem das Herz brechen» (no mark), «jemandem sein Herz ausschütten», «sich etwas zu Herzen nehmen», «die kalte Schulter zeigen» (umgangssprachlich), «Schmetterlinge im Bauch haben», «bis über beide Ohren verliebt sein» and «auf derselben Wellenlänge liegen» compared by the reader with the cached Duden pages; the particle «halt» and its regions, and the entries «jmdm. das Herz brechen» (umgangssprachlich), «jmdm. die kalte Schulter zeigen», «auf einer Wellenlänge liegen», «ein goldenes Herz haben», «sich etw. zu Herzen nehmen», «die Zeit heilt alle Wunden» and «Liebe macht blind» with the cached DWDS pages; «il tempo risana ogni piaga», «il tempo è un gran medico», «innamorato cotto», «aprire il cuore», «cuore d'oro», «spezzare il cuore» and «sfogarsi con» with Treccani; «l'amore è cieco», «avere le farfalle nello stomaco», «essere sulla stessa lunghezza d'onda», «il tempo guarisce tutte le ferite», the sense of «prendersi a cuore», the form «ein Herz aus Gold haben», the plurals Einsamkeiten and Verzweiflungen marked as rare, the superlatives «am treuesten» and «am frohesten», the wrong option «Komm sofort vorbei!» for a warm and light invitation and other usages judged by the reader; not checked by a native speaker",
+    "fixed": 14,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "das-ist-mir-gelungen",
@@ -517,7 +523,7 @@
           "items": [
             "danken"
           ],
-          "explanation": "«danken» vuole il dativo, e «Herr» prende la «-n» in tutti i casi tranne il nominativo: «Herrn Weber».",
+          "explanation": "«danken» vuole il dativo, e «Herr» al singolare prende la «-n» in tutti i casi tranne il nominativo: «Herrn Weber».",
           "prompt": "Wir danken ___ Weber für das Gespräch. (al signor)",
           "answers": [
             "Herrn"
@@ -561,7 +567,9 @@
             "Uns ist es gelungen, eine Lösung zu finden.",
             "Uns ist gelungen, eine Lösung zu finden.",
             "Wir haben es geschafft, eine Lösung zu finden.",
-            "Wir konnten eine Lösung finden."
+            "Wir konnten eine Lösung finden.",
+            "Es gelang uns, eine Lösung zu finden.",
+            "Uns gelang es, eine Lösung zu finden."
           ],
           "full": "Es ist uns gelungen, eine Lösung zu finden.",
           "id": "das-ist-mir-gelungen-t-gelingen",
@@ -713,7 +721,7 @@
       "title": "Ci conosciamo da anni",
       "canDo": "So parlare di ciò che due persone fanno l'una con l'altra.",
       "topic": "personal",
-      "grammar": "Quando due persone fanno la stessa cosa l'una all'altra, il tedesco usa il pronome riflessivo al plurale: «Wir kennen uns» (ci conosciamo), «Sie lieben sich» (si amano), «Wo trefft ihr euch?» (dove vi incontrate?). Al posto del riflessivo si può usare «einander» (l'un l'altro), un po' più scelto: «Wir helfen einander». Mai tutti e due insieme: «Wir helfen uns einander» è sbagliato. Dopo una preposizione il riflessivo non va bene: la preposizione si attacca a «einander» e forma una parola sola. «Wir reden miteinander» (parliamo tra noi), «Wir lernen viel voneinander» (impariamo molto l'uno dall'altro), «Sie sind füreinander da» (ci sono l'uno per l'altro). Attenzione a «vertragen»: «Ich vertrage keinen Kaffee» vuol dire che il caffè mi fa male, «Wir vertragen uns gut» che andiamo d'accordo. «sich verlieben» vuole «in» con l'accusativo, «sich verloben» vuole «mit» con il dativo.",
+      "grammar": "Quando due persone fanno la stessa cosa l'una all'altra, il tedesco usa il pronome riflessivo al plurale: «Wir kennen uns» (ci conosciamo), «Sie lieben sich» (si amano), «Wo trefft ihr euch?» (dove vi incontrate?). Al posto del riflessivo si può usare «einander» (l'un l'altro), un po' più scelto: «Wir helfen einander». Mai tutti e due insieme: «Wir helfen uns einander» è sbagliato. Dopo una preposizione, per dire «l'un l'altro», il riflessivo non va bene: la preposizione si attacca a «einander» e forma una parola sola. «Wir reden miteinander» (parliamo tra noi), «Wir lernen viel voneinander» (impariamo molto l'uno dall'altro), «Sie sind füreinander da» (ci sono l'uno per l'altro). Attenzione a «vertragen»: «Ich vertrage keinen Kaffee» vuol dire che il caffè mi fa male, «Wir vertragen uns gut» che andiamo d'accordo. «sich verlieben» vuole «in» con l'accusativo, «sich verloben» vuole «mit» con il dativo.",
       "grammarTag": "reciprocal-einander",
       "intro": {
         "text": "L'un l'altro: «Wir kennen uns» o «Wir kennen einander». Con una preposizione: «miteinander, voneinander, füreinander».",
@@ -1064,7 +1072,7 @@
           "items": [
             "einander"
           ],
-          "explanation": "Si dice «Wir helfen einander» oppure «Wir helfen uns», mai con tutti e due. «sich» vale solo per «sie».",
+          "explanation": "Si dice «Wir helfen einander» oppure «Wir helfen uns», mai con tutti e due. «sich» vale solo per la terza persona.",
           "prompt": "«Ci aiutiamo a vicenda.» Quale frase è giusta?",
           "optionsIn": "learned",
           "options": [
@@ -1251,6 +1259,20 @@
               "Wir",
               "Zeit",
               "füreinander"
+            ],
+            [
+              "Wir",
+              "haben",
+              "füreinander",
+              "immer",
+              "Zeit"
+            ],
+            [
+              "Zeit",
+              "füreinander",
+              "haben",
+              "Wir",
+              "immer"
             ]
           ],
           "id": "wir-kennen-uns-seit-jahren-r-fuereinander",
@@ -1346,7 +1368,7 @@
       "title": "Fiero di te",
       "canDo": "So dire di che cosa sono contento, fiero, sorpreso o preoccupato.",
       "topic": "personal",
-      "grammar": "Come i verbi, anche molti aggettivi vogliono una preposizione fissa, e spesso non è quella dell'italiano. Con l'accusativo: «stolz auf» (fiero di), «wütend auf» (arrabbiato con), «gespannt auf» (curioso di), «froh über» (contento di), «besorgt um» (preoccupato per), «bekannt für» (famoso per). Con il dativo: «begeistert von» (entusiasta di), «überrascht von» (sorpreso da), «überzeugt von» (convinto di), «interessiert an» (interessato a), «einverstanden mit» (d'accordo con), «zufrieden mit» (soddisfatto di), «beliebt bei» (amato da), «verrückt nach» (pazzo di). L'italiano «di» non è quasi mai «von»: «Ich bin stolz auf dich», non «von dir». Per una cosa già nominata si usa «da-»: «Ich bin damit einverstanden». Davanti a una frase: «Ich bin froh darüber, dass du da bist»; con «froh» il «darüber» si lascia spesso via. La domanda si fa con «wo-» per le cose, «Worauf bist du stolz?», e con la preposizione per le persone: «Auf wen bist du wütend?».",
+      "grammar": "Come i verbi, anche molti aggettivi vogliono una preposizione fissa, e spesso non è quella dell'italiano. Con l'accusativo: «stolz auf» (fiero di), «wütend auf» (arrabbiato con), «gespannt auf» (curioso di), «froh über» (contento di), «besorgt um» (preoccupato per), «bekannt für» (famoso per). Con il dativo: «begeistert von» (entusiasta di), «überrascht von» (sorpreso da), «überzeugt von» (convinto di), «interessiert an» (interessato a), «einverstanden mit» (d'accordo con), «zufrieden mit» (soddisfatto di), «beliebt bei» (amato da), «verrückt nach» (pazzo di). L'italiano «di» è «von» solo con alcuni aggettivi: «Ich bin stolz auf dich», non «von dir». Per una cosa già nominata si usa «da-»: «Ich bin damit einverstanden». Davanti a una frase: «Ich bin froh darüber, dass du da bist»; con «froh» il «darüber» spesso si omette. La domanda si fa con «wo-» per le cose, «Worauf bist du stolz?», e con la preposizione per le persone: «Auf wen bist du wütend?».",
       "grammarTag": "adjective-preposition",
       "intro": {
         "text": "Ogni aggettivo ha la sua preposizione: «stolz auf, froh über, besorgt um» con l'accusativo, «begeistert von, zufrieden mit, interessiert an» con il dativo.",
@@ -1635,7 +1657,7 @@
           "pos": "adjective",
           "id": "verrueckt",
           "term": "verrückt",
-          "meaning": "pazzo, matto (nach + dat.: di, per)",
+          "meaning": "pazzo, matto (colloquiale; nach + dat.: di, per)",
           "level": "B1",
           "governs": {
             "case": "dative",
@@ -1759,7 +1781,7 @@
           "items": [
             "verrueckt"
           ],
-          "explanation": "«verrückt nach» con il dativo: andare matti per qualcosa o per qualcuno. Nel parlato si sente anche «auf».",
+          "explanation": "«verrückt nach» con il dativo: andare matti per qualcosa o per qualcuno. Il Duden dà anche «verrückt auf», con l'accusativo.",
           "prompt": "Meine Schwester ist verrückt ___ Schokolade. (per)",
           "answers": [
             "nach",
@@ -1846,7 +1868,11 @@
             "Auf deine neue Wohnung sind wir gespannt.",
             "Auf deine neue Wohnung sind wir neugierig.",
             "Auf dein neues Haus sind wir gespannt.",
-            "Auf dein neues Haus sind wir neugierig."
+            "Auf dein neues Haus sind wir neugierig.",
+            "Wir sind auf deine neue Wohnung gespannt.",
+            "Wir sind auf deine neue Wohnung neugierig.",
+            "Wir sind auf dein neues Haus gespannt.",
+            "Wir sind auf dein neues Haus neugierig."
           ],
           "full": "Wir sind gespannt auf deine neue Wohnung.",
           "id": "stolz-auf-dich-t-gespannt",
@@ -2012,7 +2038,7 @@
             "besorgt",
             "verrueckt"
           ],
-          "explanation": "Sei aggettivi con la loro preposizione. Solo «überrascht von» somiglia all'italiano.",
+          "explanation": "Sei aggettivi con la loro preposizione: «von» corrisponde a «di» o a «da», le altre non si indovinano dall'italiano.",
           "pairs": [
             {
               "left": "begeistert von",
@@ -2050,7 +2076,7 @@
       "title": "Dai, passa a trovarci",
       "canDo": "So capire e usare doch, mal, ja, eben e denn per dare il tono giusto a una frase.",
       "topic": "personal",
-      "grammar": "Nel parlato i tedeschi mettono nella frase delle piccole parole che non cambiano il fatto, ma il tono. Non si traducono parola per parola e non portano mai l'accento. «doch» in un invito lo rende caldo: «Komm doch herein!» (dai, entra!). «mal» rende leggera una richiesta: «Hör mal!» (senti un po'), «Kannst du mal kommen?». Insieme: «Komm doch mal vorbei!» (dai, passa a trovarci!). «ja» dice che la cosa è nota a tutti e due: «Du kennst ihn ja» (tanto lo conosci). «denn» rende una domanda più interessata e meno secca: «Wie heißt du denn?» (ma come ti chiami?). «eben» e «halt» dicono che una cosa è così e non si può cambiare: «Das ist eben so», «Dann nehmen wir halt den Bus» (e allora prendiamo l'autobus, pazienza). «halt» viene dal sud, ma si sente sempre di più anche al nord. Queste parole stanno dopo il verbo e dopo i pronomi; «doch» e «ja» vengono prima di «mal». Senza di loro la frase resta giusta, ma suona più dura.",
+      "grammar": "Nel parlato i tedeschi mettono nella frase delle piccole parole che non cambiano il fatto, ma il tono. Non si traducono parola per parola e di solito non portano l'accento. «doch» in un invito lo rende caldo: «Komm doch herein!» (dai, entra!). «mal» rende leggera una richiesta: «Hör mal!» (senti un po'), «Kannst du mal kommen?». Insieme: «Komm doch mal vorbei!» (dai, passa a trovarci!). «ja» dice che la cosa è nota a tutti e due: «Du kennst ihn ja» (tanto lo conosci). «denn» rende una domanda più interessata e meno secca: «Wie heißt du denn?» (ma come ti chiami?). «eben» e «halt» dicono che una cosa è così e non si può cambiare: «Das ist eben so», «Dann nehmen wir halt den Bus» (e allora prendiamo l'autobus, pazienza). «halt» viene dal sud, ma si sente sempre di più anche al nord. Queste parole stanno dopo il verbo e dopo i pronomi; «doch» e «ja» vengono prima di «mal». Senza di loro la frase resta giusta, ma suona più dura.",
       "grammarTag": "modal-particles",
       "intro": {
         "text": "Piccole parole senza accento che danno il tono: «Komm doch mal vorbei!», «Was machst du denn hier?», «Das ist eben so».",
@@ -2115,7 +2141,7 @@
           "pos": "other",
           "id": "halt",
           "term": "halt",
-          "meaning": "è così, pazienza (come «eben»; soprattutto al sud)",
+          "meaning": "è così, pazienza (come «eben»; soprattutto nel sud della Germania, in Austria e in Svizzera)",
           "level": "B1",
           "examples": [
             {
@@ -2178,7 +2204,7 @@
             },
             {
               "text": "Wir kommen später, wir haben nämlich noch Besuch.",
-              "translation": "Arriviamo più tardi, abbiamo infatti ancora ospiti."
+              "translation": "Arriviamo più tardi, perché abbiamo ancora ospiti."
             }
           ]
         },
@@ -2261,7 +2287,7 @@
           "pos": "noun",
           "id": "ton",
           "term": "Ton",
-          "meaning": "tono; suono",
+          "meaning": "tono; suono, nota",
           "level": "B1",
           "gender": "masculine",
           "plural": "Töne",
@@ -2272,7 +2298,7 @@
             },
             {
               "text": "Das Lied beginnt mit einem hohen Ton.",
-              "translation": "La canzone comincia con un suono acuto."
+              "translation": "La canzone comincia con una nota acuta."
             }
           ]
         },
@@ -2475,7 +2501,9 @@
           "prompt": "Il tuo tono non mi piace.",
           "answers": [
             "Dein Ton gefällt mir nicht.",
-            "Mir gefällt dein Ton nicht."
+            "Mir gefällt dein Ton nicht.",
+            "Ich mag deinen Ton nicht.",
+            "Deinen Ton mag ich nicht."
           ],
           "full": "Dein Ton gefällt mir nicht.",
           "id": "komm-doch-mal-vorbei-t-ton",
@@ -2537,7 +2565,29 @@
             "Bei der Party gab es eine sehr schöne Stimmung.",
             "Bei der Party gab es eine sehr gute Stimmung.",
             "Bei der Feier gab es eine sehr schöne Stimmung.",
-            "Bei der Feier gab es eine sehr gute Stimmung."
+            "Bei der Feier gab es eine sehr gute Stimmung.",
+            "Beim Fest war die Stimmung sehr schön.",
+            "Beim Fest war die Stimmung sehr gut.",
+            "Die Stimmung beim Fest war sehr schön.",
+            "Die Stimmung beim Fest war sehr gut.",
+            "Die Stimmung war beim Fest sehr schön.",
+            "Die Stimmung war beim Fest sehr gut.",
+            "Beim Fest gab es eine sehr schöne Stimmung.",
+            "Beim Fest gab es eine sehr gute Stimmung.",
+            "Auf dem Fest war eine sehr schöne Stimmung.",
+            "Auf dem Fest war eine sehr gute Stimmung.",
+            "Auf der Party war eine sehr schöne Stimmung.",
+            "Auf der Party war eine sehr gute Stimmung.",
+            "Auf der Feier war eine sehr schöne Stimmung.",
+            "Auf der Feier war eine sehr gute Stimmung.",
+            "Bei dem Fest war eine sehr schöne Stimmung.",
+            "Bei dem Fest war eine sehr gute Stimmung.",
+            "Beim Fest war eine sehr schöne Stimmung.",
+            "Beim Fest war eine sehr gute Stimmung.",
+            "Bei der Party war eine sehr schöne Stimmung.",
+            "Bei der Party war eine sehr gute Stimmung.",
+            "Bei der Feier war eine sehr schöne Stimmung.",
+            "Bei der Feier war eine sehr gute Stimmung."
           ],
           "full": "Auf dem Fest war die Stimmung sehr schön.",
           "id": "komm-doch-mal-vorbei-t-stimmung",
@@ -3086,7 +3136,7 @@
             "leiden",
             "einsamkeit"
           ],
-          "explanation": "«leiden unter» per quello che fa soffrire. «leiden an» si usa soprattutto per le malattie, ma va bene anche qui.",
+          "explanation": "«leiden unter» per quello che fa soffrire. «leiden an» si usa soprattutto per le malattie; con uno stato d'animo il Duden dà tutte e due.",
           "prompt": "Viele alte Menschen leiden ___ Einsamkeit. (di)",
           "answers": [
             "unter",
@@ -3270,6 +3320,18 @@
               "findet",
               "Er",
               "Trost"
+            ],
+            [
+              "Trost",
+              "findet",
+              "Er",
+              "weder",
+              "bei",
+              "Freunden",
+              "noch",
+              "in",
+              "der",
+              "Arbeit"
             ]
           ],
           "id": "nicht-mehr-und-nie-wieder-r-trost",
@@ -3325,7 +3387,7 @@
             "froh",
             "mal"
           ],
-          "explanation": "Nel testo trovi le parole dell'unità: «wütend auf», «es tut mir leid», «hör mir zu», «besorgt um», «nicht mehr», «gar nicht», «miteinander», e le particelle «doch», «mal», «ja».",
+          "explanation": "Nel testo trovi le parole dell'unità: «wütend auf», «es tut mir leid», «hör mir zu», «besorgt um», «nicht mehr», «gar nicht», «miteinander», e le particelle «doch», «mal», «ja». In «uns aufeinander verlassen» «uns» fa parte del verbo «sich verlassen».",
           "passage": "Lena schrieb ihrer Freundin: „Liebe Marta, ich bin wütend auf dich. Gestern habe ich eine Stunde vor dem Kino auf dich gewartet. Du hast nicht angerufen und mir auch nicht geschrieben. Wir kennen uns doch seit zwanzig Jahren! Früher konnten wir uns aufeinander verlassen. Jetzt bin ich enttäuscht von dir und möchte dich nicht mehr sehen. Deine Lena“ Marta antwortete: „Liebe Lena, es tut mir so leid! Hör mir bitte mal zu! Meine Mutter ist gestern gestürzt, und ich bin mit ihr ins Krankenhaus gefahren. Ich war sehr besorgt um sie und habe an nichts anderes gedacht. Du kennst mich ja: Mein Handy war zu Hause, und deine Nummer ist mir nicht eingefallen. Ich wollte dir gar nicht wehtun. Du fehlst mir. Komm doch morgen vorbei, dann reden wir miteinander! Deine Marta“ Am nächsten Tag stand Lena mit Blumen vor Martas Tür. Die Freundinnen umarmten einander lange. Lena war nicht mehr wütend, sie war nur noch froh.",
           "questions": [
             {
