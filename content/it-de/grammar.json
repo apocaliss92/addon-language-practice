@@ -1387,6 +1387,49 @@
         "perfect-questions-negation",
         "pronoun-jemand-irgend"
       ]
+    },
+    {
+      "tag": "participle-past-adjective",
+      "label": "das gestohlene Auto",
+      "dependsOn": [
+        "adjective-endings-definite",
+        "adjective-endings-indefinite",
+        "perfect-strong-participles",
+        "passive-state"
+      ]
+    },
+    {
+      "tag": "participle-present-adjective",
+      "label": "die steigenden Preise",
+      "dependsOn": [
+        "participle-past-adjective"
+      ]
+    },
+    {
+      "tag": "adjective-as-noun",
+      "label": "der Bekannte, ein Bekannter",
+      "dependsOn": [
+        "participle-present-adjective",
+        "adjective-endings-indefinite",
+        "adjective-after-etwas"
+      ]
+    },
+    {
+      "tag": "passive-perfect",
+      "label": "ist gebaut worden",
+      "dependsOn": [
+        "passive-preterite",
+        "perfect-sein"
+      ]
+    },
+    {
+      "tag": "werden-overview",
+      "label": "werden: tre usi",
+      "dependsOn": [
+        "passive-perfect",
+        "future-prediction",
+        "werden-present"
+      ]
     }
   ]
 }

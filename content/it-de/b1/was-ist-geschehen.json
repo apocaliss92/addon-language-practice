@@ -1,0 +1,3269 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B1",
+  "id": "was-ist-geschehen",
+  "title": "Cronaca e attualità",
+  "lessons": [
+    {
+      "id": "das-gestohlene-auto",
+      "title": "L'auto rubata",
+      "canDo": "So capire un titolo di cronaca con un participio usato come aggettivo.",
+      "topic": "public",
+      "grammar": "Il participio passato può stare davanti a un nome, come un aggettivo, e allora prende le desinenze dell'aggettivo: «Das Auto ist gestohlen» → «das gestohlene Auto», «ein gestohlenes Auto», «mit dem gestohlenen Auto». In italiano il participio segue il nome (l'auto rubata); in tedesco sta prima, fra l'articolo e il nome. Di solito ha senso passivo: «der verhaftete Mann» è l'uomo che è stato arrestato. Con i verbi che fanno il perfetto con «sein» ha senso attivo: «der geflohene Dieb» è il ladro che è fuggito, «das verschwundene Bild» il quadro che è sparito. I titoli dei giornali ne sono pieni e spesso omettono l'articolo: «Gestohlenes Auto gefunden». Dopo «sein» il participio resta senza desinenza: «Das Auto ist gestohlen».",
+      "grammarTag": "participle-past-adjective",
+      "intro": {
+        "text": "Il participio passato davanti al nome prende le desinenze dell'aggettivo: «das gestohlene Auto», «ein gestohlenes Auto», «der verhaftete Mann».",
+        "examples": [
+          {
+            "text": "Die Polizei hat das gestohlene Auto gefunden.",
+            "translation": "La polizia ha trovato l'auto rubata."
+          },
+          {
+            "text": "Ein verhafteter Dieb hat alles erzählt.",
+            "translation": "Un ladro arrestato ha raccontato tutto."
+          },
+          {
+            "text": "Von dem verschwundenen Bild fehlt jede Spur.",
+            "translation": "Del quadro sparito non c'è nessuna traccia."
+          },
+          {
+            "text": "Das Fenster ist aufgebrochen: das aufgebrochene Fenster.",
+            "translation": "La finestra è forzata: la finestra forzata."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einbruch",
+          "term": "Einbruch",
+          "meaning": "furto con scasso, effrazione (in + acc.: in)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Einbrüche",
+          "examples": [
+            {
+              "text": "Nach dem Einbruch fehlte der ganze Schmuck.",
+              "translation": "Dopo il furto mancavano tutti i gioielli."
+            },
+            {
+              "text": "In unserer Straße gab es schon drei Einbrüche.",
+              "translation": "Nella nostra via ci sono già stati tre furti con scasso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einbrecher",
+          "term": "Einbrecher",
+          "meaning": "ladro (che entra in una casa o in un negozio), scassinatore",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Einbrecher",
+          "examples": [
+            {
+              "text": "Der Einbrecher kam durch den Keller.",
+              "translation": "Il ladro è entrato dalla cantina."
+            },
+            {
+              "text": "Ein lauter Alarm hat die Einbrecher gestört.",
+              "translation": "Un allarme rumoroso ha disturbato i ladri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einbrechen",
+          "term": "einbrechen",
+          "meaning": "entrare per rubare (in + acc.: in)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "eingebrochen",
+          "preterite": "brach ein",
+          "present": {
+            "du": "brichst ein",
+            "er": "bricht ein"
+          },
+          "governs": {
+            "case": "accusative",
+            "preposition": "in"
+          },
+          "examples": [
+            {
+              "text": "Gestern ist jemand in unser Haus eingebrochen.",
+              "translation": "Ieri qualcuno è entrato a rubare in casa nostra."
+            },
+            {
+              "text": "Die Diebe brachen nachts in die Bank ein.",
+              "translation": "I ladri entrarono di notte nella banca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "taeter",
+          "term": "Täter",
+          "meaning": "autore di un reato, colpevole",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Täter",
+          "examples": [
+            {
+              "text": "Die Polizei sucht den Täter noch.",
+              "translation": "La polizia cerca ancora il colpevole."
+            },
+            {
+              "text": "Die Täter trugen Handschuhe.",
+              "translation": "I colpevoli portavano i guanti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verbrechen",
+          "term": "Verbrechen",
+          "meaning": "crimine, delitto",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Verbrechen",
+          "examples": [
+            {
+              "text": "Ein Einbruch ist ein Verbrechen.",
+              "translation": "Un furto con scasso è un crimine."
+            },
+            {
+              "text": "In dieser Stadt gibt es wenige Verbrechen.",
+              "translation": "In questa città ci sono pochi crimini."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verdacht",
+          "term": "Verdacht",
+          "meaning": "sospetto (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Verdachte",
+          "examples": [
+            {
+              "text": "Die Polizei hat einen Verdacht.",
+              "translation": "La polizia ha un sospetto."
+            },
+            {
+              "text": "Der Nachbar steht unter Verdacht.",
+              "translation": "Il vicino è sospettato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "tot",
+          "term": "tot",
+          "meaning": "morto",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Dieb ließ einen toten Vogel im Garten liegen.",
+              "translation": "Il ladro lasciò un uccello morto in giardino."
+            },
+            {
+              "text": "Zum Glück ist niemand tot oder verletzt.",
+              "translation": "Per fortuna nessuno è morto o ferito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verhaften",
+          "term": "verhaften",
+          "meaning": "arrestare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verhaftet",
+          "preterite": "verhaftete",
+          "examples": [
+            {
+              "text": "Die Polizei hat zwei Männer verhaftet.",
+              "translation": "La polizia ha arrestato due uomini."
+            },
+            {
+              "text": "Der verhaftete Mann sagt nichts.",
+              "translation": "L'uomo arrestato non dice niente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "festnehmen",
+          "term": "festnehmen",
+          "meaning": "fermare (lo fa la polizia), catturare",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "festgenommen",
+          "preterite": "nahm fest",
+          "present": {
+            "du": "nimmst fest",
+            "er": "nimmt fest"
+          },
+          "examples": [
+            {
+              "text": "Die Polizei nahm den Dieb am Bahnhof fest.",
+              "translation": "La polizia fermò il ladro alla stazione."
+            },
+            {
+              "text": "Der festgenommene Mann ist zwanzig Jahre alt.",
+              "translation": "L'uomo fermato ha vent'anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "fliehen",
+          "term": "fliehen",
+          "meaning": "fuggire, scappare (vor + dat.: da)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "geflohen",
+          "preterite": "floh",
+          "examples": [
+            {
+              "text": "Der Täter ist mit einem Fahrrad geflohen.",
+              "translation": "Il colpevole è fuggito in bicicletta."
+            },
+            {
+              "text": "Die Diebe flohen vor der Polizei in den Wald.",
+              "translation": "I ladri fuggirono dalla polizia nel bosco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "flucht",
+          "term": "Flucht",
+          "meaning": "fuga (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Fluchten",
+          "examples": [
+            {
+              "text": "Der Dieb ist noch auf der Flucht.",
+              "translation": "Il ladro è ancora in fuga."
+            },
+            {
+              "text": "Auf der Flucht verlor er seine Tasche.",
+              "translation": "Durante la fuga perse la borsa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entdecken",
+          "term": "entdecken",
+          "meaning": "scoprire",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "entdeckt",
+          "preterite": "entdeckte",
+          "examples": [
+            {
+              "text": "Eine Nachbarin hat den Einbruch entdeckt.",
+              "translation": "Una vicina ha scoperto il furto."
+            },
+            {
+              "text": "Die Polizei entdeckte das gestohlene Geld im Keller.",
+              "translation": "La polizia scoprì il denaro rubato in cantina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beobachten",
+          "term": "beobachten",
+          "meaning": "osservare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beobachtet",
+          "preterite": "beobachtete",
+          "examples": [
+            {
+              "text": "Ein Zeuge hat die Diebe beobachtet.",
+              "translation": "Un testimone ha osservato i ladri."
+            },
+            {
+              "text": "Die Polizei beobachtet das Haus seit Tagen.",
+              "translation": "La polizia osserva la casa da giorni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verfolgen",
+          "term": "verfolgen",
+          "meaning": "inseguire; seguire con attenzione",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verfolgt",
+          "preterite": "verfolgte",
+          "examples": [
+            {
+              "text": "Ein Polizist verfolgte den Dieb durch den Park.",
+              "translation": "Un poliziotto inseguì il ladro attraverso il parco."
+            },
+            {
+              "text": "Die Polizei verfolgt mehrere Spuren.",
+              "translation": "La polizia segue diverse piste."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "spur",
+          "term": "Spur",
+          "meaning": "traccia, pista; sulla strada: corsia",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Spuren",
+          "examples": [
+            {
+              "text": "Im Garten fand die Polizei frische Spuren.",
+              "translation": "In giardino la polizia trovò tracce fresche."
+            },
+            {
+              "text": "Von den Tätern fehlt jede Spur.",
+              "translation": "Dei colpevoli non c'è nessuna traccia."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "stehlen"
+          ],
+          "explanation": "Il participio sta prima del nome e prende la desinenza dell'aggettivo: dopo «das» è «-e». Senza desinenza, o dopo il nome, è sbagliato.",
+          "prompt": "«La polizia ha trovato la bicicletta rubata.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Die Polizei hat das gestohlen Fahrrad gefunden.",
+            "Die Polizei hat das Fahrrad gestohlene gefunden.",
+            "Die Polizei hat das gestohlene Fahrrad gefunden.",
+            "Die Polizei hat das gestohlenes Fahrrad gefunden."
+          ],
+          "answer": 2,
+          "id": "das-gestohlene-auto-c-endung",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "fliehen",
+            "verhaften",
+            "taeter"
+          ],
+          "explanation": "«fliehen» fa il perfetto con «sein»: il participio ha senso attivo (che è fuggito). «verhaften» ha un oggetto: senso passivo (che è stato arrestato).",
+          "prompt": "«Der geflohene Täter» e «der verhaftete Täter»: che cosa vogliono dire?",
+          "optionsIn": "known",
+          "options": [
+            "Il primo è fuggito, il secondo è stato arrestato.",
+            "Il primo sta fuggendo, il secondo sta arrestando qualcuno.",
+            "Tutti e due sono stati arrestati mentre fuggivano.",
+            "Il primo è stato messo in fuga, il secondo ha arrestato qualcuno."
+          ],
+          "answer": 0,
+          "id": "das-gestohlene-auto-c-sinn",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "verhaften"
+          ],
+          "explanation": "I verbi con «ver-», «be-», «ent-» non prendono «ge-»: «verhaftet», «beobachtet», «entdeckt», «verfolgt».",
+          "prompt": "Quale frase al perfetto è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Die Polizei hat den Täter geverhaftet.",
+            "Die Polizei hat den Täter vergehaftet.",
+            "Die Polizei hat den Täter verhaften.",
+            "Die Polizei hat den Täter verhaftet."
+          ],
+          "answer": 3,
+          "id": "das-gestohlene-auto-c-ohne-ge",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "fliehen"
+          ],
+          "explanation": "Dopo «mit dem» l'aggettivo, e quindi anche il participio, prende «-en»: «mit dem gestohlenen Auto».",
+          "prompt": "Die Diebe sind mit dem ___ Auto geflohen. (gestohlen)",
+          "answers": [
+            "gestohlenen"
+          ],
+          "full": "Die Diebe sind mit dem gestohlenen Auto geflohen.",
+          "id": "das-gestohlene-auto-f-dativ",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "gestohlene",
+            "gestohlenes"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "festnehmen"
+          ],
+          "explanation": "All'accusativo maschile la desinenza è «-en»: «einen gesuchten Mann», un uomo ricercato.",
+          "prompt": "Die Polizei hat einen ___ Mann festgenommen. (gesucht)",
+          "answers": [
+            "gesuchten"
+          ],
+          "full": "Die Polizei hat einen gesuchten Mann festgenommen.",
+          "id": "das-gestohlene-auto-f-ein",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "gesuchte",
+            "gesuchter"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "einbrechen"
+          ],
+          "explanation": "«einbrechen in» vuole l'accusativo, perché c'è un movimento verso l'interno: «ins Museum». Il perfetto si fa con «sein».",
+          "prompt": "Die Täter sind nachts ___ Museum eingebrochen. (in + articolo: dove sono entrati?)",
+          "answers": [
+            "ins",
+            "in das"
+          ],
+          "full": "Die Täter sind nachts ins Museum eingebrochen.",
+          "id": "das-gestohlene-auto-f-einbrechen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "im"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "taeter",
+            "verhaften"
+          ],
+          "explanation": "«verhaftet» sta davanti al nome e dopo «der» prende «-e»: «der verhaftete Täter». Va bene anche «der festgenommene Täter».",
+          "prompt": "Il colpevole arrestato ha vent'anni.",
+          "answers": [
+            "Der verhaftete Täter ist zwanzig Jahre alt.",
+            "Der verhaftete Täter ist zwanzig.",
+            "Der verhaftete Täter ist 20 Jahre alt.",
+            "Der verhaftete Täter ist 20.",
+            "Der festgenommene Täter ist zwanzig Jahre alt.",
+            "Der festgenommene Täter ist zwanzig.",
+            "Der festgenommene Täter ist 20 Jahre alt.",
+            "Der festgenommene Täter ist 20."
+          ],
+          "full": "Der verhaftete Täter ist zwanzig Jahre alt.",
+          "id": "das-gestohlene-auto-t-taeter",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "beobachten"
+          ],
+          "explanation": "«beobachten» comincia con «be-» e non prende «ge-»: «hat beobachtet». «davanti alla banca» è «vor der Bank», con il dativo.",
+          "prompt": "Una testimone ha osservato due uomini davanti alla banca.",
+          "answers": [
+            "Eine Zeugin hat zwei Männer vor der Bank beobachtet.",
+            "Eine Zeugin hat vor der Bank zwei Männer beobachtet.",
+            "Eine Zeugin beobachtete zwei Männer vor der Bank.",
+            "Eine Zeugin beobachtete vor der Bank zwei Männer.",
+            "Vor der Bank hat eine Zeugin zwei Männer beobachtet.",
+            "Vor der Bank beobachtete eine Zeugin zwei Männer."
+          ],
+          "full": "Eine Zeugin hat zwei Männer vor der Bank beobachtet.",
+          "id": "das-gestohlene-auto-t-beobachten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "flucht",
+            "dieb"
+          ],
+          "explanation": "«in fuga» si dice «auf der Flucht», con «auf» e il dativo.",
+          "prompt": "Il ladro è ancora in fuga.",
+          "answers": [
+            "Der Dieb ist noch auf der Flucht.",
+            "Der Dieb ist immer noch auf der Flucht.",
+            "Der Dieb ist noch immer auf der Flucht."
+          ],
+          "full": "Der Dieb ist noch auf der Flucht.",
+          "id": "das-gestohlene-auto-t-flucht",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "verfolgen",
+            "spur"
+          ],
+          "explanation": "«eine Spur verfolgen» = seguire una pista. Il verbo sta al secondo posto: «Die Polizei verfolgt seit gestern eine neue Spur».",
+          "prompt": "Da ieri la polizia segue una nuova pista.",
+          "words": [
+            "neue",
+            "seit",
+            "Polizei",
+            "Die",
+            "Spur",
+            "verfolgt",
+            "eine",
+            "gestern"
+          ],
+          "answer": [
+            "Die",
+            "Polizei",
+            "verfolgt",
+            "seit",
+            "gestern",
+            "eine",
+            "neue",
+            "Spur"
+          ],
+          "orders": [
+            [
+              "seit",
+              "gestern",
+              "verfolgt",
+              "Die",
+              "Polizei",
+              "eine",
+              "neue",
+              "Spur"
+            ],
+            [
+              "eine",
+              "neue",
+              "Spur",
+              "verfolgt",
+              "Die",
+              "Polizei",
+              "seit",
+              "gestern"
+            ]
+          ],
+          "id": "das-gestohlene-auto-r-spur",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "verdacht",
+            "tot",
+            "verbrechen",
+            "einbrecher",
+            "entdecken"
+          ],
+          "explanation": "«ein toter Mann»: l'aggettivo «tot» con la desinenza. «den Verdacht haben, dass …» = sospettare che.",
+          "spoken": "In einem Haus am Fluss wurde gestern ein toter Mann entdeckt. Die Polizei hat den Verdacht, dass es kein Unfall war, sondern ein Verbrechen. Ein Nachbar hatte in der Nacht einen Einbrecher gesehen.",
+          "options": [
+            "In una casa è stato arrestato un ladro; la polizia pensa che un vicino sia morto in un incidente.",
+            "In una casa è stato trovato un uomo morto; la polizia sospetta un crimine, e un vicino aveva visto un ladro.",
+            "Un uomo è morto in un incidente sul fiume; la polizia non ha nessun sospetto.",
+            "Un vicino ha scoperto un ladro morto in casa sua e ha chiamato la polizia."
+          ],
+          "answer": 1,
+          "id": "das-gestohlene-auto-h-verdacht",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "einbruch"
+          ],
+          "explanation": "«der Einbruch», plurale «die Einbrüche». Viene dal verbo «einbrechen», come «der Einbrecher».",
+          "noun": "Einbruch",
+          "answer": "masculine",
+          "id": "das-gestohlene-auto-g-einbruch",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "einbruch",
+            "melden"
+          ],
+          "explanation": "«wurde gemeldet» è il passivo al Präteritum: fu segnalato. In «Einbruch» senti la «ch» di «Buch».",
+          "spoken": "Der Einbruch wurde am Morgen gemeldet.",
+          "answers": [
+            "Der Einbruch wurde am Morgen gemeldet."
+          ],
+          "id": "das-gestohlene-auto-d-gemeldet",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "die-steigenden-preise",
+      "title": "I prezzi in aumento",
+      "canDo": "So leggere una notizia di economia con forme come steigend e wachsend.",
+      "topic": "work",
+      "grammar": "Il participio presente si forma dall'infinito più «-d»: «steigen» → «steigend», «wachsen» → «wachsend», «sinken» → «sinkend». Davanti a un nome prende le desinenze dell'aggettivo: «die steigenden Preise», «ein wachsendes Unternehmen», «bei sinkender Nachfrage». Dice che cosa sta succedendo in quel momento: «die steigenden Preise» sono i prezzi che salgono, in aumento. Il participio passato guarda invece a un fatto concluso: «die gestiegenen Preise» sono i prezzi che sono già saliti. In italiano si usa spesso una frase relativa o un'espressione come «in aumento», «in calo», «in crescita». Attenzione: con «sein» il participio presente non forma un tempo del verbo. «Sto leggendo» non è «Ich bin lesend», ma «Ich lese gerade».",
+      "grammarTag": "participle-present-adjective",
+      "intro": {
+        "text": "Infinito + «-d» + desinenza dell'aggettivo: «die steigenden Preise» (i prezzi in aumento), «ein wachsendes Unternehmen» (un'impresa in crescita).",
+        "examples": [
+          {
+            "text": "Die steigenden Preise machen vielen Familien Sorgen.",
+            "translation": "I prezzi in aumento preoccupano molte famiglie."
+          },
+          {
+            "text": "Ein wachsendes Unternehmen braucht neue Mitarbeiter.",
+            "translation": "Un'impresa in crescita ha bisogno di nuovi collaboratori."
+          },
+          {
+            "text": "Bei sinkender Nachfrage fallen die Preise.",
+            "translation": "Quando la domanda cala, i prezzi scendono."
+          },
+          {
+            "text": "Ich lese gerade einen Bericht über den Markt.",
+            "translation": "Sto leggendo una relazione sul mercato."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wirtschaft",
+          "term": "Wirtschaft",
+          "meaning": "economia",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Wirtschaft des Landes wächst langsam.",
+              "translation": "L'economia del paese cresce lentamente."
+            },
+            {
+              "text": "In der Zeitung steht viel über die Wirtschaft.",
+              "translation": "Sul giornale c'è molto sull'economia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "inflation",
+          "term": "Inflation",
+          "meaning": "inflazione (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Inflationen",
+          "examples": [
+            {
+              "text": "Wegen der Inflation wird alles teurer.",
+              "translation": "A causa dell'inflazione tutto diventa più caro."
+            },
+            {
+              "text": "Bei hoher Inflation verliert das Geld an Wert.",
+              "translation": "Con un'inflazione alta il denaro perde valore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umsatz",
+          "term": "Umsatz",
+          "meaning": "fatturato, giro d'affari",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Umsätze",
+          "examples": [
+            {
+              "text": "Der Umsatz der Firma ist gestiegen.",
+              "translation": "Il fatturato della ditta è salito."
+            },
+            {
+              "text": "Im Sommer macht das Restaurant den meisten Umsatz.",
+              "translation": "D'estate il ristorante fa il fatturato più alto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "export",
+          "term": "Export",
+          "meaning": "esportazione",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Exporte",
+          "examples": [
+            {
+              "text": "Der Export von Maschinen ist wichtig für das Land.",
+              "translation": "L'esportazione di macchine è importante per il paese."
+            },
+            {
+              "text": "Die Exporte sind in diesem Jahr gesunken.",
+              "translation": "Quest'anno le esportazioni sono calate."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "import",
+          "term": "Import",
+          "meaning": "importazione",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Importe",
+          "examples": [
+            {
+              "text": "Der Import von Öl kostet viel Geld.",
+              "translation": "L'importazione di petrolio costa molto denaro."
+            },
+            {
+              "text": "Das Land braucht viele Importe.",
+              "translation": "Il paese ha bisogno di molte importazioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "handel",
+          "term": "Handel",
+          "meaning": "commercio (mit + dat.: di, con)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Handel mit dem Ausland wächst.",
+              "translation": "Il commercio con l'estero cresce."
+            },
+            {
+              "text": "Sie arbeitet seit Jahren im Handel.",
+              "translation": "Lavora da anni nel commercio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "unternehmen",
+          "term": "Unternehmen",
+          "meaning": "impresa, azienda",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Unternehmen",
+          "examples": [
+            {
+              "text": "Das Unternehmen hat zweihundert Mitarbeiter.",
+              "translation": "L'impresa ha duecento collaboratori."
+            },
+            {
+              "text": "Viele kleine Unternehmen suchen neue Mitarbeiter.",
+              "translation": "Molte piccole imprese cercano nuovi collaboratori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "unternehmer",
+          "term": "Unternehmer",
+          "meaning": "imprenditore",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Unternehmer",
+          "examples": [
+            {
+              "text": "Der junge Unternehmer hat schon zwei Firmen gegründet.",
+              "translation": "Il giovane imprenditore ha già fondato due ditte."
+            },
+            {
+              "text": "Viele Unternehmer sprechen über die hohen Kosten.",
+              "translation": "Molti imprenditori parlano dei costi alti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "industrie",
+          "term": "Industrie",
+          "meaning": "industria",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Industrien",
+          "examples": [
+            {
+              "text": "Die Industrie braucht billige Energie.",
+              "translation": "L'industria ha bisogno di energia a basso costo."
+            },
+            {
+              "text": "In dieser Stadt gibt es wenig Industrie.",
+              "translation": "In questa città c'è poca industria."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nachfrage",
+          "term": "Nachfrage",
+          "meaning": "domanda, richiesta sul mercato (nach + dat.: di; quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Nachfragen",
+          "examples": [
+            {
+              "text": "Die Nachfrage nach Fahrrädern steigt.",
+              "translation": "La domanda di biciclette sale."
+            },
+            {
+              "text": "Für dieses Produkt gibt es keine Nachfrage.",
+              "translation": "Per questo prodotto non c'è domanda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wachstum",
+          "term": "Wachstum",
+          "meaning": "crescita",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Das Wachstum der Wirtschaft ist schwach.",
+              "translation": "La crescita dell'economia è debole."
+            },
+            {
+              "text": "Die Firma plant ein schnelles Wachstum.",
+              "translation": "La ditta progetta una crescita rapida."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "konkurrenz",
+          "term": "Konkurrenz",
+          "meaning": "concorrenza",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Konkurrenz verkauft das Produkt billiger.",
+              "translation": "La concorrenza vende il prodotto a meno."
+            },
+            {
+              "text": "Auf diesem Markt ist die Konkurrenz groß.",
+              "translation": "Su questo mercato la concorrenza è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "investieren",
+          "term": "investieren",
+          "meaning": "investire (in + acc.: in)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "investiert",
+          "preterite": "investierte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "in"
+          },
+          "examples": [
+            {
+              "text": "Das Unternehmen investiert viel Geld in neue Maschinen.",
+              "translation": "L'impresa investe molto denaro in macchine nuove."
+            },
+            {
+              "text": "Wir haben in ein kleines Restaurant investiert.",
+              "translation": "Abbiamo investito in un piccolo ristorante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entwickeln",
+          "term": "entwickeln",
+          "meaning": "sviluppare; sich entwickeln: svilupparsi",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "entwickelt",
+          "preterite": "entwickelte",
+          "examples": [
+            {
+              "text": "Die Firma entwickelt ein neues Produkt.",
+              "translation": "La ditta sviluppa un nuovo prodotto."
+            },
+            {
+              "text": "Der Markt hat sich gut entwickelt.",
+              "translation": "Il mercato si è sviluppato bene."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "entwicklung",
+          "term": "Entwicklung",
+          "meaning": "sviluppo, andamento",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Entwicklungen",
+          "examples": [
+            {
+              "text": "Die Entwicklung der Preise macht vielen Sorgen.",
+              "translation": "L'andamento dei prezzi preoccupa molti."
+            },
+            {
+              "text": "Die Zeitung berichtet über die Entwicklung der Wirtschaft.",
+              "translation": "Il giornale riferisce sullo sviluppo dell'economia."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "markt"
+          ],
+          "explanation": "Infinito «wachsen» + «-d» + desinenza: dopo «ein» il maschile prende «-er». Il participio sta prima del nome e non prende «ge-».",
+          "prompt": "«Un mercato in crescita.» Quale forma è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "ein wachsend Markt",
+            "ein wachsender Markt",
+            "ein Markt wachsender",
+            "ein gewachsender Markt"
+          ],
+          "answer": 1,
+          "id": "die-steigenden-preise-c-bildung",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "kosten-costs"
+          ],
+          "explanation": "Il participio presente («steigend») dice che cosa succede adesso; il participio passato («gestiegen») dice che cosa è già successo.",
+          "prompt": "«die steigenden Kosten» e «die gestiegenen Kosten»: che differenza c'è?",
+          "optionsIn": "known",
+          "options": [
+            "I primi sono già saliti, i secondi stanno salendo.",
+            "Nessuna: sono due modi di dire la stessa cosa.",
+            "I primi salgono poco, i secondi salgono molto.",
+            "I primi stanno salendo, i secondi sono già saliti."
+          ],
+          "answer": 3,
+          "id": "die-steigenden-preise-c-sinn",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "wirtschaft"
+          ],
+          "explanation": "Il tedesco non ha «stare + gerundio»: si usa il presente, spesso con «gerade». «sein» + participio presente non è un tempo del verbo.",
+          "prompt": "«Sto leggendo un articolo sull'economia.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Ich lese gerade einen Artikel über die Wirtschaft.",
+            "Ich bin lesend einen Artikel über die Wirtschaft.",
+            "Ich bin einen Artikel über die Wirtschaft lesend.",
+            "Ich lesend gerade einen Artikel über die Wirtschaft."
+          ],
+          "answer": 0,
+          "id": "die-steigenden-preise-c-gerade",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "inflation",
+            "preis"
+          ],
+          "explanation": "«steigen» + «-d» + desinenza: al dativo plurale, dopo «den», è «-en»: «an den steigenden Preisen».",
+          "prompt": "An den ___ Preisen sieht man die Inflation. (steigen: che stanno salendo)",
+          "answers": [
+            "steigenden"
+          ],
+          "full": "An den steigenden Preisen sieht man die Inflation.",
+          "id": "die-steigenden-preise-f-preise",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "steigende",
+            "steigend"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "nachfrage",
+            "unternehmen"
+          ],
+          "explanation": "Senza articolo l'aggettivo porta la desinenza dell'articolo: dativo femminile «-er», come in «der». Quindi «bei wachsender Nachfrage».",
+          "prompt": "Bei ___ Nachfrage muss das Unternehmen mehr produzieren. (wachsen)",
+          "answers": [
+            "wachsender"
+          ],
+          "full": "Bei wachsender Nachfrage muss das Unternehmen mehr produzieren.",
+          "id": "die-steigenden-preise-f-nachfrage",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wachsende",
+            "wachsenden"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "investieren",
+            "unternehmer"
+          ],
+          "explanation": "«investieren in» vuole l'accusativo: «in junge Firmen», «in neue Maschinen».",
+          "prompt": "Der Unternehmer investiert sein Geld ___ junge Firmen. (preposizione)",
+          "answers": [
+            "in"
+          ],
+          "full": "Der Unternehmer investiert sein Geld in junge Firmen.",
+          "id": "die-steigenden-preise-f-investieren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "an",
+            "auf",
+            "bei"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "umsatz",
+            "unternehmen"
+          ],
+          "explanation": "«in crescita» diventa un participio presente davanti al nome: «einen wachsenden Umsatz», all'accusativo maschile con «-en».",
+          "prompt": "L'impresa ha un fatturato in crescita.",
+          "answers": [
+            "Das Unternehmen hat einen wachsenden Umsatz.",
+            "Das Unternehmen hat einen steigenden Umsatz.",
+            "Die Firma hat einen wachsenden Umsatz.",
+            "Die Firma hat einen steigenden Umsatz."
+          ],
+          "full": "Das Unternehmen hat einen wachsenden Umsatz.",
+          "id": "die-steigenden-preise-t-umsatz",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "konkurrenz"
+          ],
+          "explanation": "«crescente» = «wachsend»: dopo «die» al singolare prende «-e». «für» vuole l'accusativo: «für die kleinen Geschäfte».",
+          "prompt": "La concorrenza crescente è un problema per i piccoli negozi.",
+          "answers": [
+            "Die wachsende Konkurrenz ist ein Problem für die kleinen Geschäfte.",
+            "Die wachsende Konkurrenz ist ein Problem für die kleinen Läden.",
+            "Die wachsende Konkurrenz ist ein Problem für kleine Geschäfte.",
+            "Die wachsende Konkurrenz ist ein Problem für kleine Läden.",
+            "Die steigende Konkurrenz ist ein Problem für die kleinen Geschäfte.",
+            "Die steigende Konkurrenz ist ein Problem für die kleinen Läden.",
+            "Die steigende Konkurrenz ist ein Problem für kleine Geschäfte.",
+            "Die steigende Konkurrenz ist ein Problem für kleine Läden."
+          ],
+          "full": "Die wachsende Konkurrenz ist ein Problem für die kleinen Geschäfte.",
+          "id": "die-steigenden-preise-t-konkurrenz",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "industrie",
+            "entwickeln",
+            "produkt"
+          ],
+          "explanation": "«entwickeln» è regolare. Senza articolo, al plurale, l'aggettivo prende «-e»: «neue Produkte».",
+          "prompt": "L'industria sviluppa nuovi prodotti.",
+          "answers": [
+            "Die Industrie entwickelt neue Produkte."
+          ],
+          "full": "Die Industrie entwickelt neue Produkte.",
+          "id": "die-steigenden-preise-t-entwickeln",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "konkurrenz",
+            "preis"
+          ],
+          "explanation": "Dopo «je» il verbo va in fondo; dopo «desto» + comparativo viene subito il verbo: «desto niedriger sind die Preise».",
+          "prompt": "Più forte è la concorrenza, più bassi sono i prezzi.",
+          "words": [
+            "Preise",
+            "die",
+            "Konkurrenz",
+            "die",
+            "Je",
+            "niedriger",
+            "stärker",
+            "ist",
+            "desto",
+            "sind"
+          ],
+          "answer": [
+            "Je",
+            "stärker",
+            "die",
+            "Konkurrenz",
+            "ist",
+            "desto",
+            "niedriger",
+            "sind",
+            "die",
+            "Preise"
+          ],
+          "id": "die-steigenden-preise-r-je-desto",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "handel",
+            "wirtschaft"
+          ],
+          "explanation": "«die Wirtschaft des Landes»: il genitivo «des Landes» segue il nome. «mit» vuole il dativo: «mit dem Ausland».",
+          "prompt": "Il commercio con l'estero è importante per l'economia del paese.",
+          "words": [
+            "für",
+            "Landes",
+            "dem",
+            "des",
+            "die",
+            "Ausland",
+            "Wirtschaft",
+            "Handel",
+            "Der",
+            "wichtig",
+            "mit",
+            "ist"
+          ],
+          "answer": [
+            "Der",
+            "Handel",
+            "mit",
+            "dem",
+            "Ausland",
+            "ist",
+            "wichtig",
+            "für",
+            "die",
+            "Wirtschaft",
+            "des",
+            "Landes"
+          ],
+          "orders": [
+            [
+              "für",
+              "die",
+              "Wirtschaft",
+              "des",
+              "Landes",
+              "ist",
+              "Der",
+              "Handel",
+              "mit",
+              "dem",
+              "Ausland",
+              "wichtig"
+            ],
+            [
+              "wichtig",
+              "für",
+              "die",
+              "Wirtschaft",
+              "des",
+              "Landes",
+              "ist",
+              "Der",
+              "Handel",
+              "mit",
+              "dem",
+              "Ausland"
+            ]
+          ],
+          "id": "die-steigenden-preise-r-handel",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "export",
+            "import",
+            "investieren",
+            "entwicklung"
+          ],
+          "explanation": "«der Export ist gestiegen» (è salito), «der Import ist gesunken» (è sceso). «investieren in» + accusativo.",
+          "spoken": "Die Wirtschaft des Landes wächst wieder. Der Export ist gestiegen, der Import ist gesunken. Viele Unternehmen investieren in neue Maschinen und suchen Mitarbeiter. Das ist eine gute Entwicklung.",
+          "options": [
+            "L'economia è in calo: le esportazioni sono scese, e molte imprese non investono più e mandano via il personale.",
+            "Le importazioni sono salite più delle esportazioni, ma le imprese comprano lo stesso macchine nuove.",
+            "L'economia cresce di nuovo: le esportazioni sono salite, le importazioni sono scese, e molte imprese investono e cercano personale.",
+            "Molte imprese vendono le loro macchine all'estero, e per questo le esportazioni crescono."
+          ],
+          "answer": 2,
+          "id": "die-steigenden-preise-h-wachstum",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "wachstum"
+          ],
+          "explanation": "«das Wachstum», senza plurale. Viene dal verbo «wachsen», crescere.",
+          "noun": "Wachstum",
+          "answer": "neuter",
+          "id": "die-steigenden-preise-g-wachstum",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "die-verletzten-und-die-reisenden",
+      "title": "I feriti e i viaggiatori",
+      "canDo": "So parlare di persone con un aggettivo usato come nome: un conoscente, i feriti, i tedeschi.",
+      "topic": "public",
+      "grammar": "Un aggettivo o un participio può diventare un nome di persona: si scrive con la maiuscola, ma continua a declinarsi come un aggettivo. Per questo la forma cambia con l'articolo: «der Bekannte», ma «ein Bekannter»; «die Bekannte», «eine Bekannte»; al plurale «die Bekannten», ma senza articolo «Bekannte», «viele Bekannte», «zwei Bekannte». All'accusativo e al dativo: «Ich treffe einen Bekannten», «mit einem Bekannten», «mit einer Bekannten». Funzionano così molti participi: «der Verletzte» (da «verletzt»), «der Angestellte», «der Vorgesetzte», «der Reisende» (da «reisend»). Anche «der Deutsche» è un aggettivo usato come nome: «ein Deutscher», «eine Deutsche», «die Deutschen», «viele Deutsche». «der Beamte» fa «ein Beamter», ma il femminile è «die Beamtin». Nel vocabolario trovi queste parole nella forma che segue «der».",
+      "grammarTag": "adjective-as-noun",
+      "intro": {
+        "text": "Un aggettivo usato come nome si scrive maiuscolo e si declina come un aggettivo: «der Bekannte», «ein Bekannter», «die Bekannten», «viele Bekannte».",
+        "examples": [
+          {
+            "text": "Ein Bekannter von mir ist Deutscher.",
+            "translation": "Un mio conoscente è tedesco."
+          },
+          {
+            "text": "Die Verletzten sind schon im Krankenhaus.",
+            "translation": "I feriti sono già in ospedale."
+          },
+          {
+            "text": "Viele Reisende warten am Bahnhof.",
+            "translation": "Molti viaggiatori aspettano alla stazione."
+          },
+          {
+            "text": "Die Reisenden haben nichts Neues gehört.",
+            "translation": "I viaggiatori non hanno saputo niente di nuovo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bekannte",
+          "term": "Bekannte",
+          "meaning": "conoscente (come un aggettivo: ein Bekannter, eine Bekannte)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Bekannten",
+          "examples": [
+            {
+              "text": "Ein Bekannter von mir arbeitet bei der Polizei.",
+              "translation": "Un mio conoscente lavora nella polizia."
+            },
+            {
+              "text": "Auf der Feier habe ich viele Bekannte getroffen.",
+              "translation": "Alla festa ho incontrato molti conoscenti."
+            }
+          ],
+          "genitive": "Bekannten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verwandte",
+          "term": "Verwandte",
+          "meaning": "parente (come un aggettivo: ein Verwandter, eine Verwandte)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Verwandten",
+          "examples": [
+            {
+              "text": "Meine Verwandten wohnen alle im Ausland.",
+              "translation": "I miei parenti abitano tutti all'estero."
+            },
+            {
+              "text": "Ein Verwandter hat uns zur Hochzeit eingeladen.",
+              "translation": "Un parente ci ha invitati al matrimonio."
+            }
+          ],
+          "genitive": "Verwandten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erwachsene",
+          "term": "Erwachsene",
+          "meaning": "adulto (come un aggettivo: ein Erwachsener)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Erwachsenen",
+          "examples": [
+            {
+              "text": "Der Film ist nur für Erwachsene.",
+              "translation": "Il film è solo per adulti."
+            },
+            {
+              "text": "Erwachsene denken oft an ihre Jugend.",
+              "translation": "Gli adulti pensano spesso alla loro giovinezza."
+            }
+          ],
+          "genitive": "Erwachsenen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "jugendliche",
+          "term": "Jugendliche",
+          "meaning": "ragazzo, adolescente (come un aggettivo: ein Jugendlicher)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Jugendlichen",
+          "examples": [
+            {
+              "text": "Zwei Jugendliche haben den Unfall gesehen.",
+              "translation": "Due ragazzi hanno visto l'incidente."
+            },
+            {
+              "text": "Für Jugendliche unter sechzehn Jahren ist das verboten.",
+              "translation": "Per i ragazzi sotto i sedici anni è vietato."
+            }
+          ],
+          "genitive": "Jugendlichen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "deutsche",
+          "term": "Deutsche",
+          "meaning": "tedesco, tedesca: la persona (come un aggettivo: ein Deutscher, eine Deutsche)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Deutschen",
+          "examples": [
+            {
+              "text": "Ihr Mann ist Deutscher.",
+              "translation": "Suo marito è tedesco."
+            },
+            {
+              "text": "Viele Deutsche machen Urlaub in Italien.",
+              "translation": "Molti tedeschi fanno le vacanze in Italia."
+            }
+          ],
+          "genitive": "Deutschen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "angestellte",
+          "term": "Angestellte",
+          "meaning": "impiegato, dipendente (come un aggettivo: ein Angestellter)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Angestellten",
+          "examples": [
+            {
+              "text": "Die Bank hat zwanzig Angestellte.",
+              "translation": "La banca ha venti dipendenti."
+            },
+            {
+              "text": "Ein Angestellter der Firma hat den Dieb gesehen.",
+              "translation": "Un dipendente della ditta ha visto il ladro."
+            }
+          ],
+          "genitive": "Angestellten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "beamte",
+          "term": "Beamte",
+          "meaning": "funzionario, impiegato statale (ein Beamter; femminile: die Beamtin)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Beamten",
+          "examples": [
+            {
+              "text": "Der Beamte hat meinen Pass kontrolliert.",
+              "translation": "Il funzionario ha controllato il mio passaporto."
+            },
+            {
+              "text": "Mein Großvater war Beamter.",
+              "translation": "Mio nonno era impiegato statale."
+            }
+          ],
+          "genitive": "Beamten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "arbeitslose",
+          "term": "Arbeitslose",
+          "meaning": "disoccupato (come un aggettivo: ein Arbeitsloser)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Arbeitslosen",
+          "examples": [
+            {
+              "text": "Die Zahl der Arbeitslosen ist gesunken.",
+              "translation": "Il numero dei disoccupati è sceso."
+            },
+            {
+              "text": "Als Arbeitsloser hat er wenig Geld.",
+              "translation": "Da disoccupato ha pochi soldi."
+            }
+          ],
+          "genitive": "Arbeitslosen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verletzte",
+          "term": "Verletzte",
+          "meaning": "ferito (come un aggettivo: ein Verletzter)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Verletzten",
+          "examples": [
+            {
+              "text": "Bei dem Unfall gab es drei Verletzte.",
+              "translation": "Nell'incidente ci sono stati tre feriti."
+            },
+            {
+              "text": "Der Krankenwagen brachte die Verletzten ins Krankenhaus.",
+              "translation": "L'ambulanza portò i feriti in ospedale."
+            }
+          ],
+          "genitive": "Verletzten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tote",
+          "term": "Tote",
+          "meaning": "morto: la persona (come un aggettivo: ein Toter)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Toten",
+          "examples": [
+            {
+              "text": "Zum Glück gab es keine Toten.",
+              "translation": "Per fortuna non ci sono stati morti."
+            },
+            {
+              "text": "Die Polizei hat den Toten im Wald gefunden.",
+              "translation": "La polizia ha trovato il morto nel bosco."
+            }
+          ],
+          "genitive": "Toten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "reisende",
+          "term": "Reisende",
+          "meaning": "viaggiatore (come un aggettivo: ein Reisender)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Reisenden",
+          "examples": [
+            {
+              "text": "Die Reisenden warten seit zwei Stunden am Bahnhof.",
+              "translation": "I viaggiatori aspettano da due ore alla stazione."
+            },
+            {
+              "text": "Ein Reisender hat seinen Koffer im Zug vergessen.",
+              "translation": "Un viaggiatore ha dimenticato la valigia sul treno."
+            }
+          ],
+          "genitive": "Reisenden"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fremde",
+          "term": "Fremde",
+          "meaning": "estraneo, sconosciuto; forestiero (come un aggettivo: ein Fremder)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Fremden",
+          "examples": [
+            {
+              "text": "Ein Fremder hat an der Tür geklingelt.",
+              "translation": "Uno sconosciuto ha suonato alla porta."
+            },
+            {
+              "text": "Kinder sollen nicht mit Fremden sprechen.",
+              "translation": "I bambini non devono parlare con gli sconosciuti."
+            }
+          ],
+          "genitive": "Fremden"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vorgesetzte",
+          "term": "Vorgesetzte",
+          "meaning": "superiore, capo sul lavoro (come un aggettivo: ein Vorgesetzter)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Vorgesetzten",
+          "examples": [
+            {
+              "text": "Meine Vorgesetzte ist sehr freundlich.",
+              "translation": "La mia superiore è molto gentile."
+            },
+            {
+              "text": "Er muss zuerst seinen Vorgesetzten fragen.",
+              "translation": "Deve prima chiedere al suo superiore."
+            }
+          ],
+          "genitive": "Vorgesetzten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kranke",
+          "term": "Kranke",
+          "meaning": "malato (come un aggettivo: ein Kranker)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Kranken",
+          "examples": [
+            {
+              "text": "Die Ärztin besucht die Kranken jeden Morgen.",
+              "translation": "La dottoressa visita i malati ogni mattina."
+            },
+            {
+              "text": "Ein Kranker braucht viel Ruhe.",
+              "translation": "Un malato ha bisogno di molto riposo."
+            }
+          ],
+          "genitive": "Kranken"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "obdachlose",
+          "term": "Obdachlose",
+          "meaning": "senzatetto (come un aggettivo: ein Obdachloser)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Obdachlosen",
+          "examples": [
+            {
+              "text": "In dieser Stadt leben viele Obdachlose.",
+              "translation": "In questa città vivono molti senzatetto."
+            },
+            {
+              "text": "Sie bringt den Obdachlosen warmes Essen.",
+              "translation": "Porta ai senzatetto cibo caldo."
+            }
+          ],
+          "genitive": "Obdachlosen"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "bekannte"
+          ],
+          "explanation": "Dopo «ein» il maschile prende «-er», come un aggettivo: «ein Bekannter».",
+          "prompt": "«Un mio conoscente lavora in banca.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Ein Bekannte von mir arbeitet bei der Bank.",
+            "Einer Bekannter von mir arbeitet bei der Bank.",
+            "Ein Bekannten von mir arbeitet bei der Bank.",
+            "Ein Bekannter von mir arbeitet bei der Bank."
+          ],
+          "answer": 3,
+          "id": "die-verletzten-und-die-reisenden-c-ein",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "deutsche"
+          ],
+          "explanation": "Senza articolo il plurale finisce in «-e»: «viele Deutsche», «zwei Deutsche». Con l'articolo è «die Deutschen».",
+          "prompt": "«Molti tedeschi passano le vacanze in Italia.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Viele Deutschen verbringen den Urlaub in Italien.",
+            "Viele Deutsche verbringen den Urlaub in Italien.",
+            "Viele Deutscher verbringen den Urlaub in Italien.",
+            "Viel Deutsche verbringen den Urlaub in Italien."
+          ],
+          "answer": 1,
+          "id": "die-verletzten-und-die-reisenden-c-deutsche",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "vorgesetzte"
+          ],
+          "explanation": "«der Vorgesetzte» è il superiore: «mein Vorgesetzter», «meine Vorgesetzte», «mit meinem Vorgesetzten».",
+          "prompt": "Chi è «der Vorgesetzte»?",
+          "optionsIn": "known",
+          "options": [
+            "Il collega che lavora accanto a te.",
+            "La persona che è stata assunta per ultima.",
+            "La persona che sul lavoro ti dà le istruzioni: il tuo capo.",
+            "Il cliente più importante della ditta."
+          ],
+          "answer": 2,
+          "id": "die-verletzten-und-die-reisenden-c-vorgesetzte",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verletzte",
+            "krankenwagen"
+          ],
+          "explanation": "Dopo l'articolo «die» il plurale finisce in «-en»: «die Verletzten», «die zwei Verletzten». Senza articolo: «zwei Verletzte».",
+          "prompt": "Der Krankenwagen hat die zwei ___ ins Krankenhaus gebracht. (verletzt)",
+          "answers": [
+            "Verletzten"
+          ],
+          "full": "Der Krankenwagen hat die zwei Verletzten ins Krankenhaus gebracht.",
+          "id": "die-verletzten-und-die-reisenden-f-verletzten",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Verletzte",
+            "Verletzter"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "reisende"
+          ],
+          "explanation": "Dopo «ein» il maschile prende «-er»: «ein Reisender». Con «der»: «der Reisende».",
+          "prompt": "Ein ___ hat seinen Koffer im Zug vergessen. (reisend)",
+          "answers": [
+            "Reisender"
+          ],
+          "full": "Ein Reisender hat seinen Koffer im Zug vergessen.",
+          "id": "die-verletzten-und-die-reisenden-f-reisender",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Reisende",
+            "Reisenden"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "erwachsene"
+          ],
+          "explanation": "«für» vuole l'accusativo; senza articolo il plurale finisce in «-e»: «für Erwachsene».",
+          "prompt": "Dieser Film ist nicht für Kinder, sondern nur für ___. (erwachsen)",
+          "answers": [
+            "Erwachsene"
+          ],
+          "full": "Dieser Film ist nicht für Kinder, sondern nur für Erwachsene.",
+          "id": "die-verletzten-und-die-reisenden-f-erwachsene",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Erwachsenen",
+            "Erwachsener"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verwandte"
+          ],
+          "explanation": "Dopo «meine» il plurale finisce in «-en»: «meine Verwandten». Senza articolo sarebbe «Verwandte».",
+          "prompt": "I miei parenti abitano all'estero.",
+          "answers": [
+            "Meine Verwandten wohnen im Ausland.",
+            "Meine Verwandten leben im Ausland."
+          ],
+          "full": "Meine Verwandten wohnen im Ausland.",
+          "id": "die-verletzten-und-die-reisenden-t-verwandte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "arbeitslose"
+          ],
+          "explanation": "«der Arbeitslosen» è un genitivo plurale: dopo l'articolo l'aggettivo usato come nome finisce in «-en».",
+          "prompt": "Il numero dei disoccupati è sceso.",
+          "answers": [
+            "Die Zahl der Arbeitslosen ist gesunken.",
+            "Die Zahl der Arbeitslosen ist gefallen.",
+            "Die Zahl der Arbeitslosen sank.",
+            "Die Zahl der Arbeitslosen fiel."
+          ],
+          "full": "Die Zahl der Arbeitslosen ist gesunken.",
+          "id": "die-verletzten-und-die-reisenden-t-arbeitslose",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "fremde",
+            "retten"
+          ],
+          "explanation": "«ein Fremder»: dopo «ein» il maschile prende «-er». Con l'articolo determinativo sarebbe «der Fremde».",
+          "prompt": "Uno sconosciuto ha salvato il bambino.",
+          "answers": [
+            "Ein Fremder hat das Kind gerettet.",
+            "Ein Fremder hat den Jungen gerettet.",
+            "Ein Fremder rettete das Kind.",
+            "Ein Fremder rettete den Jungen."
+          ],
+          "full": "Ein Fremder hat das Kind gerettet.",
+          "id": "die-verletzten-und-die-reisenden-t-fremde",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "jugendliche",
+            "unfall"
+          ],
+          "explanation": "Senza articolo, dopo un numero, il plurale finisce in «-e»: «zwei Jugendliche». Con l'articolo: «die zwei Jugendlichen».",
+          "prompt": "Due ragazzi hanno visto l'incidente e hanno chiamato la polizia.",
+          "words": [
+            "Polizei",
+            "gerufen",
+            "und",
+            "haben",
+            "Zwei",
+            "den",
+            "Jugendliche",
+            "gesehen",
+            "Unfall",
+            "die"
+          ],
+          "answer": [
+            "Zwei",
+            "Jugendliche",
+            "haben",
+            "den",
+            "Unfall",
+            "gesehen",
+            "und",
+            "die",
+            "Polizei",
+            "gerufen"
+          ],
+          "id": "die-verletzten-und-die-reisenden-r-jugendliche",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "obdachlose"
+          ],
+          "explanation": "«viele Obdachlose»: senza articolo il plurale finisce in «-e». Il verbo resta al secondo posto: «Im Winter schlafen …».",
+          "prompt": "D'inverno molti senzatetto dormono alla stazione.",
+          "words": [
+            "Winter",
+            "Im",
+            "schlafen",
+            "am",
+            "Bahnhof",
+            "Obdachlose",
+            "viele"
+          ],
+          "answer": [
+            "Im",
+            "Winter",
+            "schlafen",
+            "viele",
+            "Obdachlose",
+            "am",
+            "Bahnhof"
+          ],
+          "orders": [
+            [
+              "viele",
+              "Obdachlose",
+              "schlafen",
+              "Im",
+              "Winter",
+              "am",
+              "Bahnhof"
+            ],
+            [
+              "am",
+              "Bahnhof",
+              "schlafen",
+              "Im",
+              "Winter",
+              "viele",
+              "Obdachlose"
+            ]
+          ],
+          "id": "die-verletzten-und-die-reisenden-r-obdachlose",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "tote",
+            "angestellte",
+            "verletzte"
+          ],
+          "explanation": "«einen Toten» (accusativo), «vier Verletzte» (plurale senza articolo), «ein Angestellter» (nominativo dopo «ein»).",
+          "spoken": "Bei einem Unfall am Bahnhof gab es heute einen Toten und vier Verletzte. Ein Angestellter des Bahnhofs hat sofort den Krankenwagen gerufen. Viele Reisende mussten lange warten.",
+          "options": [
+            "In un incidente alla stazione ci sono stati un morto e quattro feriti; un dipendente ha chiamato subito l'ambulanza.",
+            "In un incidente alla stazione ci sono stati quattro morti e un ferito; i viaggiatori hanno chiamato l'ambulanza.",
+            "Un dipendente della stazione è morto in un incidente; quattro viaggiatori lo hanno aiutato.",
+            "Alla stazione non c'è stato nessun ferito, ma molti viaggiatori hanno aspettato l'ambulanza."
+          ],
+          "answer": 0,
+          "id": "die-verletzten-und-die-reisenden-h-unfall",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "beamte",
+            "kranke"
+          ],
+          "explanation": "«der Beamte» e «die Kranke» sono nomi: si scrivono con la maiuscola. «die Kranke» è una donna malata.",
+          "spoken": "Der Beamte fragt die Kranke nach ihrem Ausweis.",
+          "answers": [
+            "Der Beamte fragt die Kranke nach ihrem Ausweis."
+          ],
+          "id": "die-verletzten-und-die-reisenden-d-beamte",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "er-ist-verurteilt-worden",
+      "title": "È stato condannato",
+      "canDo": "So riferire a voce che cosa è stato fatto: è stato arrestato, è stata condannata.",
+      "topic": "public",
+      "grammar": "Il perfetto del passivo si forma con «sein» + participio + «worden»: «Der Dieb ist verhaftet worden» = il ladro è stato arrestato. «worden» è il participio di «werden» senza «ge-», e si usa solo nel passivo. Quando «werden» significa diventare, il participio resta «geworden»: «Er ist Richter geworden». L'ausiliare è sempre «sein», mai «haben», e non si mettono insieme «wurde» e «worden». Il significato è lo stesso di «Der Dieb wurde verhaftet»: parlando si preferisce il perfetto, nei testi scritti e nelle notizie il Präteritum. Chi compie l'azione si aggiunge con «von» + dativo: «Er ist von der Polizei verhaftet worden». Nella frase secondaria «ist» va in fondo, dopo «worden»: «Ich habe gehört, dass er verurteilt worden ist».",
+      "grammarTag": "passive-perfect",
+      "intro": {
+        "text": "Passivo al perfetto: «sein» + participio + «worden». «Der Dieb ist verhaftet worden» = il ladro è stato arrestato.",
+        "examples": [
+          {
+            "text": "Der Einbrecher ist gestern verhaftet worden.",
+            "translation": "Lo scassinatore è stato arrestato ieri."
+          },
+          {
+            "text": "Die Frau ist zu einer hohen Strafe verurteilt worden.",
+            "translation": "La donna è stata condannata a una pena alta."
+          },
+          {
+            "text": "Hast du gehört, dass der Täter gefunden worden ist?",
+            "translation": "Hai sentito che il colpevole è stato trovato?"
+          },
+          {
+            "text": "Mein Bruder ist Richter geworden.",
+            "translation": "Mio fratello è diventato giudice."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gericht-court",
+          "term": "Gericht",
+          "meaning": "tribunale (la stessa parola è anche: piatto, pietanza)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Gerichte",
+          "examples": [
+            {
+              "text": "Er steht morgen vor Gericht.",
+              "translation": "Domani compare in tribunale."
+            },
+            {
+              "text": "Das Gericht glaubt dem Zeugen.",
+              "translation": "Il tribunale crede al testimone."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "richter",
+          "term": "Richter",
+          "meaning": "giudice",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Richter",
+          "examples": [
+            {
+              "text": "Der Richter stellt dem Zeugen viele Fragen.",
+              "translation": "Il giudice fa molte domande al testimone."
+            },
+            {
+              "text": "Vor dem Richter hat er alles erzählt.",
+              "translation": "Davanti al giudice ha raccontato tutto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anwalt",
+          "term": "Anwalt",
+          "meaning": "avvocato",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Anwälte",
+          "examples": [
+            {
+              "text": "Ich muss zuerst mit meinem Anwalt sprechen.",
+              "translation": "Devo prima parlare con il mio avvocato."
+            },
+            {
+              "text": "Unterschreiben Sie nichts ohne Ihren Anwalt!",
+              "translation": "Non firmi niente senza il Suo avvocato!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "prozess",
+          "term": "Prozess",
+          "meaning": "processo (anche quello in tribunale)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Prozesse",
+          "examples": [
+            {
+              "text": "Der Prozess gegen den Einbrecher beginnt im Mai.",
+              "translation": "Il processo contro lo scassinatore comincia a maggio."
+            },
+            {
+              "text": "Der Prozess hat drei Wochen gedauert.",
+              "translation": "Il processo è durato tre settimane."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "urteil",
+          "term": "Urteil",
+          "meaning": "sentenza; giudizio",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Urteile",
+          "examples": [
+            {
+              "text": "Das Gericht spricht morgen das Urteil.",
+              "translation": "Il tribunale pronuncia domani la sentenza."
+            },
+            {
+              "text": "Das Urteil war ein Fehler, sagt der Anwalt.",
+              "translation": "La sentenza è stata un errore, dice l'avvocato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "strafe",
+          "term": "Strafe",
+          "meaning": "pena, punizione; multa",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Strafen",
+          "examples": [
+            {
+              "text": "Für dieses Verbrechen gibt es hohe Strafen.",
+              "translation": "Per questo crimine ci sono pene alte."
+            },
+            {
+              "text": "Er musste eine Strafe von hundert Euro zahlen.",
+              "translation": "Dovette pagare una multa di cento euro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gefaengnis",
+          "term": "Gefängnis",
+          "meaning": "prigione, carcere",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Gefängnisse",
+          "examples": [
+            {
+              "text": "Der Täter muss für drei Jahre ins Gefängnis.",
+              "translation": "Il colpevole deve andare in prigione per tre anni."
+            },
+            {
+              "text": "Sie hat ihren Bruder im Gefängnis besucht.",
+              "translation": "Ha fatto visita a suo fratello in carcere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gesetz",
+          "term": "Gesetz",
+          "meaning": "legge",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Gesetze",
+          "examples": [
+            {
+              "text": "Das neue Gesetz gilt ab Januar.",
+              "translation": "La nuova legge vale da gennaio."
+            },
+            {
+              "text": "Nach dem Gesetz ist das verboten.",
+              "translation": "Secondo la legge è vietato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "recht",
+          "term": "Recht",
+          "meaning": "diritto (auf + acc.: a)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Rechte",
+          "examples": [
+            {
+              "text": "Jede Person hat das Recht auf einen Anwalt.",
+              "translation": "Ogni persona ha diritto a un avvocato."
+            },
+            {
+              "text": "Auch Kinder haben Rechte.",
+              "translation": "Anche i bambini hanno dei diritti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schuld",
+          "term": "Schuld",
+          "meaning": "colpa (an + dat.: di)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Es ist nicht meine Schuld.",
+              "translation": "Non è colpa mia."
+            },
+            {
+              "text": "Der Fahrer hat keine Schuld an dem Unfall.",
+              "translation": "L'autista non ha colpa dell'incidente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "beweis",
+          "term": "Beweis",
+          "meaning": "prova (für + acc.: di)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Beweise",
+          "examples": [
+            {
+              "text": "Das Foto ist ein wichtiger Beweis.",
+              "translation": "La foto è una prova importante."
+            },
+            {
+              "text": "Bei einer Kontrolle hat die Polizei Beweise gefunden.",
+              "translation": "Durante un controllo la polizia ha trovato delle prove."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beweisen",
+          "term": "beweisen",
+          "meaning": "dimostrare, provare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bewiesen",
+          "preterite": "bewies",
+          "examples": [
+            {
+              "text": "Der Anwalt will beweisen, dass der Mann nichts gestohlen hat.",
+              "translation": "L'avvocato vuole dimostrare che l'uomo non ha rubato niente."
+            },
+            {
+              "text": "Das Gericht konnte seine Schuld nicht beweisen.",
+              "translation": "Il tribunale non poté dimostrare la sua colpa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verurteilen",
+          "term": "verurteilen",
+          "meaning": "condannare (zu + dat.: a)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verurteilt",
+          "preterite": "verurteilte",
+          "governs": {
+            "case": "dative",
+            "preposition": "zu"
+          },
+          "examples": [
+            {
+              "text": "Das Gericht hat ihn zu zwei Jahren Gefängnis verurteilt.",
+              "translation": "Il tribunale lo ha condannato a due anni di carcere."
+            },
+            {
+              "text": "Der Richter verurteilte die Frau zu einer Strafe von tausend Euro.",
+              "translation": "Il giudice condannò la donna a una multa di mille euro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bestrafen",
+          "term": "bestrafen",
+          "meaning": "punire",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bestraft",
+          "preterite": "bestrafte",
+          "examples": [
+            {
+              "text": "Wer sich nicht an die Regeln hält, wird bestraft.",
+              "translation": "Chi non rispetta le regole viene punito."
+            },
+            {
+              "text": "Die Eltern haben den Jungen nicht bestraft.",
+              "translation": "I genitori non hanno punito il ragazzo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "schuldig",
+          "term": "schuldig",
+          "meaning": "colpevole",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Mann ist schuldig, sagt das Gericht.",
+              "translation": "L'uomo è colpevole, dice il tribunale."
+            },
+            {
+              "text": "Sie fühlt sich schuldig.",
+              "translation": "Si sente in colpa."
+            }
+          ],
+          "comparative": "schuldiger",
+          "superlative": "am schuldigsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "verurteilen"
+          ],
+          "explanation": "Passivo al perfetto: «sein» + participio + «worden». Nel passivo il participio di «werden» perde «ge-», e l'ausiliare non è mai «haben».",
+          "prompt": "«Il ladro è stato condannato.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Der Dieb ist verurteilt geworden.",
+            "Der Dieb hat verurteilt worden.",
+            "Der Dieb ist verurteilt worden.",
+            "Der Dieb wurde verurteilt worden."
+          ],
+          "answer": 2,
+          "id": "er-ist-verurteilt-worden-c-worden",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "anwalt"
+          ],
+          "explanation": "Qui «werden» significa diventare: il participio è «geworden». «worden» si usa solo dopo un altro participio, nel passivo.",
+          "prompt": "«Mio fratello è diventato avvocato.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Mein Bruder ist Anwalt geworden.",
+            "Mein Bruder ist Anwalt worden.",
+            "Mein Bruder hat Anwalt geworden.",
+            "Mein Bruder wurde Anwalt geworden."
+          ],
+          "answer": 0,
+          "id": "er-ist-verurteilt-worden-c-geworden",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "schuld"
+          ],
+          "explanation": "«die Schuld» è la colpa e non ha plurale; «die Schulden», sempre al plurale, sono i debiti.",
+          "prompt": "«Er hat Schuld» e «Er hat Schulden»: che differenza c'è?",
+          "optionsIn": "known",
+          "options": [
+            "Nel primo caso ha debiti, nel secondo ha colpa.",
+            "È la stessa cosa, al singolare e al plurale.",
+            "Nel primo caso ha un solo debito, nel secondo ne ha molti.",
+            "Nel primo caso ha colpa, nel secondo ha debiti."
+          ],
+          "answer": 3,
+          "id": "er-ist-verurteilt-worden-c-schulden",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gefaengnis"
+          ],
+          "explanation": "«ist … gebracht worden» = è stato portato. Dopo un participio, nel passivo, la forma è «worden», senza «ge-».",
+          "prompt": "Der Täter ist gestern ins Gefängnis gebracht ___. (passivo al perfetto)",
+          "answers": [
+            "worden"
+          ],
+          "full": "Der Täter ist gestern ins Gefängnis gebracht worden.",
+          "id": "er-ist-verurteilt-worden-f-worden",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "geworden",
+            "werden",
+            "gewesen"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "strafe"
+          ],
+          "explanation": "Il passivo al perfetto vuole «sein»: «ist verurteilt worden». «wurde» sta da solo, senza «worden»: «wurde verurteilt».",
+          "prompt": "Die Fahrerin ___ zu einer hohen Strafe verurteilt worden. (ausiliare)",
+          "answers": [
+            "ist"
+          ],
+          "full": "Die Fahrerin ist zu einer hohen Strafe verurteilt worden.",
+          "id": "er-ist-verurteilt-worden-f-sein",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hat",
+            "wurde",
+            "wird"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bestrafen"
+          ],
+          "explanation": "Parlando si dice «ist nicht bestraft worden»; in un testo scritto va bene anche «wurde nicht bestraft».",
+          "prompt": "Il ragazzo non è stato punito.",
+          "answers": [
+            "Der Junge ist nicht bestraft worden.",
+            "Der Junge wurde nicht bestraft.",
+            "Man hat den Jungen nicht bestraft."
+          ],
+          "full": "Der Junge ist nicht bestraft worden.",
+          "id": "er-ist-verurteilt-worden-t-bestrafen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "beweis"
+          ],
+          "explanation": "«der Beweis», plurale «die Beweise». La negazione di un nome senza articolo è «kein»: «keine Beweise».",
+          "prompt": "La polizia non ha prove.",
+          "answers": [
+            "Die Polizei hat keine Beweise."
+          ],
+          "full": "Die Polizei hat keine Beweise.",
+          "id": "er-ist-verurteilt-worden-t-beweis",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "richter",
+            "schuldig"
+          ],
+          "explanation": "«schuldig» = colpevole. Dopo «dass» il verbo va in fondo: «dass der Mann schuldig ist».",
+          "prompt": "Il giudice dice che l'uomo è colpevole.",
+          "answers": [
+            "Der Richter sagt, dass der Mann schuldig ist.",
+            "Der Richter sagt, der Mann ist schuldig."
+          ],
+          "full": "Der Richter sagt, dass der Mann schuldig ist.",
+          "id": "er-ist-verurteilt-worden-t-schuldig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gesetz"
+          ],
+          "explanation": "Nella frase secondaria il verbo coniugato va in fondo: prima il participio, poi «worden», poi «ist».",
+          "prompt": "Ho sentito che la legge è stata cambiata.",
+          "words": [
+            "Gesetz",
+            "gehört",
+            "worden",
+            "habe",
+            "ist",
+            "das",
+            "dass",
+            "geändert",
+            "Ich"
+          ],
+          "answer": [
+            "Ich",
+            "habe",
+            "gehört",
+            "dass",
+            "das",
+            "Gesetz",
+            "geändert",
+            "worden",
+            "ist"
+          ],
+          "id": "er-ist-verurteilt-worden-r-nebensatz",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "recht",
+            "person"
+          ],
+          "explanation": "«das Recht auf» + accusativo: «auf einen Anwalt». «Jede Person hat das Recht auf einen Anwalt».",
+          "prompt": "Ogni persona ha diritto a un avvocato.",
+          "words": [
+            "auf",
+            "Anwalt",
+            "einen",
+            "Recht",
+            "Jede",
+            "hat",
+            "das",
+            "Person"
+          ],
+          "answer": [
+            "Jede",
+            "Person",
+            "hat",
+            "das",
+            "Recht",
+            "auf",
+            "einen",
+            "Anwalt"
+          ],
+          "id": "er-ist-verurteilt-worden-r-recht",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "prozess",
+            "beweisen",
+            "urteil"
+          ],
+          "explanation": "«ist bewiesen worden» = è stata dimostrata; «ist gesprochen worden» = è stata pronunciata. «das Urteil sprechen» = pronunciare la sentenza.",
+          "spoken": "Der Prozess gegen den Einbrecher ist zu Ende. Seine Schuld ist bewiesen worden. Heute ist das Urteil gesprochen worden: zwei Jahre Gefängnis. Sein Anwalt ist damit nicht zufrieden.",
+          "options": [
+            "Il processo comincia oggi: l'avvocato vuole dimostrare in due anni che l'uomo non ha colpa.",
+            "Il processo è finito: la colpa è stata dimostrata e l'uomo ha avuto due anni di carcere; il suo avvocato non è contento.",
+            "Il processo è finito senza una sentenza, perché la colpa non è stata dimostrata.",
+            "L'uomo è in carcere da due anni e il suo avvocato è contento della sentenza."
+          ],
+          "answer": 1,
+          "id": "er-ist-verurteilt-worden-h-prozess",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "gericht-court"
+          ],
+          "explanation": "«das Gericht», plurale «die Gerichte»: il tribunale. La stessa parola, sempre neutra, indica anche un piatto, una pietanza.",
+          "noun": "Gericht",
+          "answer": "neuter",
+          "id": "er-ist-verurteilt-worden-g-gericht",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "match",
+          "items": [
+            "richter",
+            "urteil",
+            "gesetz",
+            "beweis",
+            "strafe"
+          ],
+          "explanation": "Cinque parole del tribunale: chi giudica, che cosa decide, in base a che cosa, con che cosa, e che cosa segue.",
+          "pairs": [
+            {
+              "left": "der Richter",
+              "right": "il giudice"
+            },
+            {
+              "left": "das Urteil",
+              "right": "la sentenza"
+            },
+            {
+              "left": "das Gesetz",
+              "right": "la legge"
+            },
+            {
+              "left": "der Beweis",
+              "right": "la prova"
+            },
+            {
+              "left": "die Strafe",
+              "right": "la pena"
+            }
+          ],
+          "id": "er-ist-verurteilt-worden-m-recht",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "werden-wird-wurde",
+      "title": "Tre volte werden",
+      "canDo": "So riconoscere se werden significa diventare, esprime il futuro o forma il passivo.",
+      "topic": "public",
+      "grammar": "«werden» ha tre usi, e per riconoscerli basta guardare che cosa lo accompagna. Con un nome o un aggettivo significa diventare: «Sie wird Journalistin», «Es wird dunkel»; al perfetto «Sie ist Journalistin geworden». Con un infinito in fondo alla frase esprime il futuro o una supposizione: «Die Zeitung wird morgen darüber berichten». Con un participio in fondo alla frase forma il passivo: «Der Artikel wird morgen veröffentlicht», al Präteritum «wurde veröffentlicht», al perfetto «ist veröffentlicht worden». Attenzione a due errori frequenti: «Er wird Reporter» non è un passivo, e non vuol dire «vuole fare il reporter»: volere è «wollen», «Er will Reporter werden». E «will» non è il futuro: «Er will kommen» = vuole venire; «Er wird kommen» = verrà.",
+      "grammarTag": "werden-overview",
+      "intro": {
+        "text": "«werden» + nome o aggettivo = diventare; + infinito = futuro; + participio = passivo: «Sie wird Journalistin», «Sie wird berichten», «Der Artikel wird veröffentlicht».",
+        "examples": [
+          {
+            "text": "Meine Tochter wird Journalistin.",
+            "translation": "Mia figlia diventa giornalista."
+          },
+          {
+            "text": "Die Zeitung wird morgen über den Vorfall berichten.",
+            "translation": "Domani il giornale riferirà dell'episodio."
+          },
+          {
+            "text": "Der Artikel wird morgen veröffentlicht.",
+            "translation": "L'articolo viene pubblicato domani."
+          },
+          {
+            "text": "Das Interview ist gestern veröffentlicht worden.",
+            "translation": "L'intervista è stata pubblicata ieri."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schlagzeile",
+          "term": "Schlagzeile",
+          "meaning": "titolo di giornale, titolone",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Schlagzeilen",
+          "examples": [
+            {
+              "text": "Die Schlagzeile steht ganz oben auf der Seite.",
+              "translation": "Il titolo sta in cima alla pagina."
+            },
+            {
+              "text": "Ich lese morgens nur die Schlagzeilen.",
+              "translation": "La mattina leggo solo i titoli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "meldung",
+          "term": "Meldung",
+          "meaning": "notizia breve, comunicato; segnalazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Meldungen",
+          "examples": [
+            {
+              "text": "Die Meldung kam heute Morgen im Radio.",
+              "translation": "La notizia è arrivata stamattina alla radio."
+            },
+            {
+              "text": "Die Zeitung bringt jeden Tag kurze Meldungen aus der Stadt.",
+              "translation": "Il giornale porta ogni giorno brevi notizie dalla città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "presse",
+          "term": "Presse",
+          "meaning": "stampa: i giornali e chi ci lavora",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Presse berichtet seit Tagen über den Prozess.",
+              "translation": "La stampa riferisce da giorni sul processo."
+            },
+            {
+              "text": "Der Unternehmer will nicht mit der Presse sprechen.",
+              "translation": "L'imprenditore non vuole parlare con la stampa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "reporter",
+          "term": "Reporter",
+          "meaning": "reporter, cronista",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Reporter",
+          "examples": [
+            {
+              "text": "Ein Reporter wartet vor dem Gericht.",
+              "translation": "Un cronista aspetta davanti al tribunale."
+            },
+            {
+              "text": "Die Reporter stellen dem Anwalt viele Fragen.",
+              "translation": "I cronisti fanno molte domande all'avvocato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "redaktion",
+          "term": "Redaktion",
+          "meaning": "redazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Redaktionen",
+          "examples": [
+            {
+              "text": "Die Redaktion bekommt jeden Tag viele Briefe.",
+              "translation": "La redazione riceve ogni giorno molte lettere."
+            },
+            {
+              "text": "Sie arbeitet in der Redaktion einer Zeitung.",
+              "translation": "Lavora nella redazione di un giornale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "interview",
+          "term": "Interview",
+          "meaning": "intervista",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Interviews",
+          "examples": [
+            {
+              "text": "Der Richter gibt keine Interviews.",
+              "translation": "Il giudice non dà interviste."
+            },
+            {
+              "text": "Im Interview spricht sie über ihre Jugend.",
+              "translation": "Nell'intervista parla della sua giovinezza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umfrage",
+          "term": "Umfrage",
+          "meaning": "sondaggio",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Umfragen",
+          "examples": [
+            {
+              "text": "Die Zeitung hat eine Umfrage gemacht.",
+              "translation": "Il giornale ha fatto un sondaggio."
+            },
+            {
+              "text": "Nach einer aktuellen Umfrage sind viele mit dem Gesetz nicht zufrieden.",
+              "translation": "Secondo un sondaggio recente molti non sono contenti della legge."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ereignis",
+          "term": "Ereignis",
+          "meaning": "avvenimento, evento",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Ereignisse",
+          "examples": [
+            {
+              "text": "Das Fest war das wichtigste Ereignis des Jahres.",
+              "translation": "La festa è stata l'avvenimento più importante dell'anno."
+            },
+            {
+              "text": "Der Artikel berichtet über die Ereignisse der letzten Nacht.",
+              "translation": "L'articolo riferisce degli avvenimenti della notte scorsa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vorfall",
+          "term": "Vorfall",
+          "meaning": "episodio, fatto spiacevole",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Vorfälle",
+          "examples": [
+            {
+              "text": "Die Polizei untersucht den Vorfall.",
+              "translation": "La polizia indaga sull'episodio."
+            },
+            {
+              "text": "Nach dem Vorfall blieb die Schule zwei Tage geschlossen.",
+              "translation": "Dopo l'episodio la scuola rimase chiusa due giorni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "geschehen",
+          "term": "geschehen",
+          "meaning": "accadere, succedere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "geschehen",
+          "preterite": "geschah",
+          "present": {
+            "er": "geschieht"
+          },
+          "examples": [
+            {
+              "text": "Was ist geschehen?",
+              "translation": "Che cosa è accaduto?"
+            },
+            {
+              "text": "Der Unfall geschah kurz nach sieben Uhr.",
+              "translation": "L'incidente accadde poco dopo le sette."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ereignen",
+          "term": "ereignen",
+          "meaning": "sich ereignen: verificarsi, avere luogo",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "ereignet",
+          "preterite": "ereignete",
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Der Unfall hat sich auf der Autobahn ereignet.",
+              "translation": "L'incidente si è verificato in autostrada."
+            },
+            {
+              "text": "In dieser Nacht ereignete sich noch ein Einbruch.",
+              "translation": "Quella notte si verificò un altro furto con scasso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "veroeffentlichen",
+          "term": "veröffentlichen",
+          "meaning": "pubblicare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "veröffentlicht",
+          "preterite": "veröffentlichte",
+          "examples": [
+            {
+              "text": "Die Zeitung hat das Foto nicht veröffentlicht.",
+              "translation": "Il giornale non ha pubblicato la foto."
+            },
+            {
+              "text": "Der Bericht wird morgen veröffentlicht.",
+              "translation": "La relazione viene pubblicata domani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "behaupten",
+          "term": "behaupten",
+          "meaning": "affermare, sostenere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "behauptet",
+          "preterite": "behauptete",
+          "examples": [
+            {
+              "text": "Der Mann behauptet, dass er nichts gesehen hat.",
+              "translation": "L'uomo afferma di non aver visto niente."
+            },
+            {
+              "text": "Die Zeitung behauptete das Gegenteil.",
+              "translation": "Il giornale affermò il contrario."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "mitteilen",
+          "term": "mitteilen",
+          "meaning": "comunicare, far sapere (+ dat.: a)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "mitgeteilt",
+          "preterite": "teilte mit",
+          "examples": [
+            {
+              "text": "Die Polizei hat mitgeteilt, dass der Täter verhaftet worden ist.",
+              "translation": "La polizia ha comunicato che il colpevole è stato arrestato."
+            },
+            {
+              "text": "Bitte teilen Sie uns Ihre neue Adresse mit.",
+              "translation": "La preghiamo di comunicarci il Suo nuovo indirizzo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erscheinen",
+          "term": "erscheinen",
+          "meaning": "uscire (di giornali e libri); apparire",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "erschienen",
+          "preterite": "erschien",
+          "examples": [
+            {
+              "text": "Die Zeitung erscheint jeden Morgen.",
+              "translation": "Il giornale esce ogni mattina."
+            },
+            {
+              "text": "Sein neues Buch ist im Mai erschienen.",
+              "translation": "Il suo nuovo libro è uscito a maggio."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "veroeffentlichen"
+          ],
+          "explanation": "In fondo alla frase c'è un participio («veröffentlicht»): «werden» + participio = passivo.",
+          "prompt": "«Der Artikel wird morgen veröffentlicht.» Che cosa fa qui «wird»?",
+          "optionsIn": "known",
+          "options": [
+            "Significa diventare: l'articolo diventa pubblico domani.",
+            "Forma il passivo: l'articolo viene pubblicato domani.",
+            "Forma il futuro: l'articolo pubblicherà qualcosa domani.",
+            "Significa volere: l'articolo vuole uscire domani."
+          ],
+          "answer": 1,
+          "id": "werden-wird-wurde-c-passiv",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "reporter"
+          ],
+          "explanation": "«werden» + nome = diventare. «Vuole fare il reporter» sarebbe «Er will Reporter werden».",
+          "prompt": "«Ihr Sohn wird Reporter.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Suo figlio vuole fare il reporter.",
+            "Suo figlio viene intervistato da un reporter.",
+            "Suo figlio è stato reporter.",
+            "Suo figlio diventa reporter."
+          ],
+          "answer": 3,
+          "id": "werden-wird-wurde-c-werden",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "presse",
+            "ereignis"
+          ],
+          "explanation": "Futuro: «werden» al secondo posto e l'infinito in fondo, senza «zu». Con il participio «berichtet» sarebbe un passivo, che qui non ha senso.",
+          "prompt": "«Domani la stampa riferirà dell'avvenimento.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Die Presse wird morgen über das Ereignis berichten.",
+            "Die Presse wird morgen über das Ereignis berichtet.",
+            "Die Presse wird morgen über das Ereignis zu berichten.",
+            "Die Presse wird berichten morgen über das Ereignis."
+          ],
+          "answer": 0,
+          "id": "werden-wird-wurde-c-zukunft",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "geschehen"
+          ],
+          "explanation": "«geschehen» è irregolare: «es geschieht», «es geschah», «es ist geschehen». Si usa solo alla terza persona.",
+          "prompt": "Der Unfall ___ gestern kurz nach sieben Uhr. (geschehen, Präteritum)",
+          "answers": [
+            "geschah"
+          ],
+          "full": "Der Unfall geschah gestern kurz nach sieben Uhr.",
+          "id": "werden-wird-wurde-f-geschehen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "geschieht",
+            "geschehen"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "umfrage"
+          ],
+          "explanation": "Dopo un participio, nel passivo, il participio di «werden» è «worden»: «ist veröffentlicht worden».",
+          "prompt": "Die Umfrage ist letzte Woche veröffentlicht ___. (werden)",
+          "answers": [
+            "worden"
+          ],
+          "full": "Die Umfrage ist letzte Woche veröffentlicht worden.",
+          "id": "werden-wird-wurde-f-worden",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "geworden",
+            "werden"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "mitteilen",
+            "redaktion",
+            "interview"
+          ],
+          "explanation": "«mitteilen» è separabile: «teilt» al secondo posto, «mit» alla fine della frase principale.",
+          "prompt": "Die Redaktion ___ mit, dass das Interview am Samstag erscheint. (mitteilen)",
+          "answers": [
+            "teilt"
+          ],
+          "full": "Die Redaktion teilt mit, dass das Interview am Samstag erscheint.",
+          "id": "werden-wird-wurde-f-mitteilen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "teilen",
+            "teile"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "schlagzeile"
+          ],
+          "explanation": "«die Schlagzeile» è il titolo di una notizia sul giornale. «di oggi» = «von heute».",
+          "prompt": "Hai letto il titolo di oggi?",
+          "answers": [
+            "Hast du die Schlagzeile von heute gelesen?",
+            "Hast du heute die Schlagzeile gelesen?"
+          ],
+          "full": "Hast du die Schlagzeile von heute gelesen?",
+          "id": "werden-wird-wurde-t-schlagzeile",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "behaupten",
+            "journalist",
+            "nachricht"
+          ],
+          "explanation": "«behaupten, dass …»: chi afferma qualcosa non l'ha ancora dimostrato. Dopo «dass» il verbo va in fondo.",
+          "prompt": "Il giornalista afferma che la notizia è vera.",
+          "answers": [
+            "Der Journalist behauptet, dass die Nachricht wahr ist.",
+            "Der Journalist behauptet, dass die Nachricht stimmt.",
+            "Der Journalist behauptet, dass die Meldung wahr ist.",
+            "Der Journalist behauptet, dass die Meldung stimmt.",
+            "Der Journalist behauptet, die Nachricht ist wahr.",
+            "Der Journalist behauptet, die Nachricht stimmt.",
+            "Der Journalist behauptet, die Meldung ist wahr.",
+            "Der Journalist behauptet, die Meldung stimmt."
+          ],
+          "full": "Der Journalist behauptet, dass die Nachricht wahr ist.",
+          "id": "werden-wird-wurde-t-behaupten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "erscheinen",
+            "zeitung"
+          ],
+          "explanation": "Di un giornale o di un libro si dice «erscheinen»: «Die Zeitung erscheint jeden Morgen».",
+          "prompt": "Il giornale esce ogni mattina.",
+          "answers": [
+            "Die Zeitung erscheint jeden Morgen.",
+            "Jeden Morgen erscheint die Zeitung."
+          ],
+          "full": "Die Zeitung erscheint jeden Morgen.",
+          "id": "werden-wird-wurde-t-erscheinen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "vorfall",
+            "ereignen"
+          ],
+          "explanation": "«sich ereignen» fa il perfetto con «haben»: «hat sich ereignet». «sich» segue subito il verbo coniugato.",
+          "prompt": "L'episodio si è verificato ieri sera.",
+          "words": [
+            "gestern",
+            "Abend",
+            "Der",
+            "ereignet",
+            "sich",
+            "hat",
+            "Vorfall"
+          ],
+          "answer": [
+            "Der",
+            "Vorfall",
+            "hat",
+            "sich",
+            "gestern",
+            "Abend",
+            "ereignet"
+          ],
+          "orders": [
+            [
+              "gestern",
+              "Abend",
+              "hat",
+              "sich",
+              "Der",
+              "Vorfall",
+              "ereignet"
+            ],
+            [
+              "gestern",
+              "Abend",
+              "hat",
+              "Der",
+              "Vorfall",
+              "sich",
+              "ereignet"
+            ]
+          ],
+          "id": "werden-wird-wurde-r-vorfall",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "meldung",
+            "redaktion"
+          ],
+          "explanation": "«ankommen» fa il perfetto con «sein» e vuole il dativo dopo «in»: «in der Redaktion angekommen».",
+          "prompt": "La notizia è arrivata stamattina in redazione.",
+          "words": [
+            "Morgen",
+            "ist",
+            "der",
+            "Die",
+            "Redaktion",
+            "Meldung",
+            "angekommen",
+            "in",
+            "heute"
+          ],
+          "answer": [
+            "Die",
+            "Meldung",
+            "ist",
+            "heute",
+            "Morgen",
+            "in",
+            "der",
+            "Redaktion",
+            "angekommen"
+          ],
+          "orders": [
+            [
+              "heute",
+              "Morgen",
+              "ist",
+              "Die",
+              "Meldung",
+              "in",
+              "der",
+              "Redaktion",
+              "angekommen"
+            ]
+          ],
+          "id": "werden-wird-wurde-r-meldung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "umfrage",
+            "redaktion",
+            "veroeffentlichen"
+          ],
+          "explanation": "«wird … veröffentlichen»: «werden» + infinito = futuro. «immer weniger» = sempre meno.",
+          "spoken": "Nach einer aktuellen Umfrage lesen immer weniger junge Leute eine Zeitung. Die meisten bekommen ihre Nachrichten aus dem Internet. Die Redaktion wird deshalb mehr Artikel online veröffentlichen.",
+          "options": [
+            "Secondo un sondaggio i giovani leggono più giornali di prima; per questo la redazione pubblica meno articoli online.",
+            "La redazione ha fatto un sondaggio online, ma i giovani non hanno risposto.",
+            "Secondo un sondaggio sempre meno giovani leggono il giornale; per questo la redazione pubblicherà più articoli online.",
+            "Gli articoli online sono diventati più cari, e per questo i giovani leggono il giornale."
+          ],
+          "answer": 2,
+          "id": "werden-wird-wurde-h-umfrage",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "meldung",
+            "presse",
+            "erscheinen"
+          ],
+          "explanation": "«erscheinen» fa il perfetto con «sein»: «ist erschienen». In «Presse» la «e» finale si sente.",
+          "spoken": "Die Meldung ist heute in der Presse erschienen.",
+          "answers": [
+            "Die Meldung ist heute in der Presse erschienen."
+          ],
+          "id": "werden-wird-wurde-d-presse",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "einbruch",
+            "taeter",
+            "fremde",
+            "vorfall",
+            "redaktion"
+          ],
+          "explanation": "Nella notizia i fatti sono al Präteritum («wurde verhaftet»); nella lettera, più vicina al parlato, c'è il perfetto («verhaftet worden ist»). Nella lettera «werden» compare in tutti e tre gli usi: «wird gefunden» (passivo), «wird vorsichtiger» (diventa), «werden … hängen» (futuro).",
+          "passage": "Einbruch im Museum am Markt. In der Nacht zum Sonntag brachen zwei Männer in das Museum am Markt ein. Sie kamen durch ein aufgebrochenes Fenster und stahlen drei alte Bilder. Eine Nachbarin hörte den Alarm und rief die Polizei. Ein Täter wurde noch in der Nacht verhaftet. Der andere floh mit einem gestohlenen Auto. Verletzte gab es nicht. Die Polizei verfolgt eine neue Spur. Zwei Tage später schrieb die Nachbarin an die Redaktion: „Guten Tag, Herr Weber! Ihren Artikel über den Einbruch habe ich gern gelesen. Eine Sache fehlt aber. Nicht ich habe den Alarm zuerst gehört, sondern mein Sohn. Er ist davon aufgewacht und hat mich gerufen. Dann haben wir zwei Fremde mit einer Taschenlampe gesehen. Ich bin froh, dass ein Täter verhaftet worden ist. Hoffentlich wird auch der andere bald gefunden. Die steigende Zahl der Einbrüche macht uns Sorgen. Seit diesem Vorfall wird in unserer Straße jeder vorsichtiger. Die Bilder werden bestimmt bald wieder im Museum hängen. Mit freundlichen Grüßen Jana Brandt“",
+          "questions": [
+            {
+              "prompt": "Come sono entrati i ladri nel museo?",
+              "options": [
+                "Dalla porta, con una chiave rubata.",
+                "Da una finestra forzata.",
+                "Dal tetto, durante la notte."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Che cosa è successo ai due colpevoli?",
+              "options": [
+                "Uno è stato arrestato, l'altro è fuggito.",
+                "Tutti e due sono stati arrestati la notte stessa.",
+                "Tutti e due sono fuggiti con i quadri."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Perché Jana Brandt scrive alla redazione?",
+              "options": [
+                "Perché non vuole che il suo nome compaia sul giornale.",
+                "Perché l'articolo dice che ha visto i ladri, ma non è vero.",
+                "Perché nell'articolo manca un particolare: l'allarme l'ha sentito prima suo figlio."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa si capisce dalla lettera di Jana Brandt?",
+              "options": [
+                "Che conosce di persona i due colpevoli.",
+                "Che nella sua via la gente teme altri furti.",
+                "Che i quadri sono già tornati al museo."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "werden-wird-wurde-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
