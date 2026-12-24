@@ -54,6 +54,7 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
   ...['Wirklichkeit', 'Sicherheit', 'Himmel', 'Vergangenheit', 'Klimawandel', 'Erwärmung', 'Verbrauch', 'Anzahl', 'Zunahme', 'Sonnenenergie', 'Windkraft'],
   ...['Erdöl', 'Atomkraft', 'Nahverkehr', 'Trockenheit', 'Spam', 'Privatsphäre', 'Betrug', 'Mitte', 'Gastfreundschaft', 'Herkunft'],
+  ...['Einsamkeit', 'Verzweiflung'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])
