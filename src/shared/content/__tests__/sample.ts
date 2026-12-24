@@ -69,6 +69,7 @@ export function sampleLock(): IdsLock {
     items: { hund: { term: 'Hund' }, katze: { term: 'Katze' }, aufstehen: { term: 'aufstehen' } },
     lessons: ['hund-und-katze'],
     exercises: ['hund-und-katze-hund-wahl'],
+    stories: {},
     removed: [],
     renamed: [],
   }

@@ -72,9 +72,13 @@ export function checkLock(model: PairModel): Finding[] {
   }
   lostOf('lesson', lock.lessons, lessons)
   lostOf('exercise', lock.exercises, exercises)
+  const chapters = new Set(model.stories.flatMap(({ story }) => story.chapters.map((c) => c.id)))
+  const stories = new Set(model.stories.map(({ story }) => story.id))
+  lostOf('story', Object.keys(lock.stories), stories)
+  lostOf('chapter', Object.values(lock.stories).flat(), chapters)
 
   for (const id of removed) {
-    if (items.has(id) || lessons.has(id) || exercises.has(id)) findings.push(error('lock-reused', file, `${id} was removed and must not be used again`, [id]))
+    if (items.has(id) || lessons.has(id) || exercises.has(id) || stories.has(id) || chapters.has(id)) findings.push(error('lock-reused', file, `${id} was removed and must not be used again`, [id]))
   }
   const progressRenames = model.idMap?.map.renames ?? {}
   /** Where a rename chain ends: `danke` to `dankee` to `dankeee` is `dankeee`; a cycle stops where it closes. */

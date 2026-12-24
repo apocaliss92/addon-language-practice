@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A2",
+  "id": "klavier-um-neun",
+  "after": "im-restaurant",
+  "title": "Klavier um neun",
+  "titleTranslation": "Pianoforte alle nove",
+  "summary": "Emil ha appena cambiato casa. Ogni sera alle nove qualcuno suona il pianoforte al piano di sopra, ma lì non abita nessuno.",
+  "names": [
+    "Emil",
+    "Krüger",
+    "Nowak"
+  ],
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Reread sentence by sentence by its own author, a language model; the forms of the new words compared with German Wiktionary. Not yet read by an independent second reader or a native speaker",
+    "fixed": 0,
+    "dropped": 0
+  },
+  "chapters": [
+    {
+      "id": "klavier-um-neun-musik",
+      "title": "Musik am Abend",
+      "titleTranslation": "Musica di sera",
+      "paragraphs": [
+        [
+          {
+            "text": "Emil ist vor einer Woche umgezogen.",
+            "translation": "Una settimana fa Emil ha cambiato casa."
+          },
+          {
+            "text": "Seine Wohnung hat zwei Zimmer und einen Balkon.",
+            "translation": "Il suo appartamento ha due stanze e un balcone."
+          },
+          {
+            "text": "Er ist sehr zufrieden, weil die Wohnung hell und ruhig ist.",
+            "translation": "È molto contento, perché l'appartamento è luminoso e tranquillo."
+          }
+        ],
+        [
+          {
+            "text": "Am Montag sitzt Emil am Abend auf dem Sofa und liest.",
+            "translation": "Lunedì sera Emil è seduto sul divano e legge."
+          },
+          {
+            "text": "Um neun Uhr hört er plötzlich Musik.",
+            "translation": "Alle nove sente all'improvviso della musica."
+          },
+          {
+            "text": "Oben spielt ein Nachbar Klavier.",
+            "translation": "Al piano di sopra un vicino suona il pianoforte."
+          },
+          {
+            "text": "Emil findet das schön, denn er hört gern Musik.",
+            "translation": "A Emil piace, perché ascolta volentieri la musica."
+          },
+          {
+            "text": "Aber der Nachbar spielt immer nur ein Lied, und er macht immer einen Fehler.",
+            "translation": "Però il vicino suona sempre e solo una canzone, e fa sempre un errore."
+          }
+        ],
+        [
+          {
+            "text": "Am Dienstag um neun hört er das Lied wieder.",
+            "translation": "Martedì alle nove sente di nuovo la canzone."
+          },
+          {
+            "text": "Am Mittwoch auch.",
+            "translation": "Mercoledì anche."
+          },
+          {
+            "text": "Immer das Lied, und immer der Fehler!",
+            "translation": "Sempre la canzone, e sempre l'errore!"
+          }
+        ],
+        [
+          {
+            "text": "Am Donnerstag trifft Emil Frau Krüger auf der Treppe.",
+            "translation": "Giovedì Emil incontra la signora Krüger sulle scale."
+          },
+          {
+            "text": "Sie wohnt unten im Haus.",
+            "translation": "Lei abita al piano di sotto."
+          },
+          {
+            "text": "„Spielen Sie Klavier?“, fragt sie. „Ich höre jeden Abend Musik, und ich kann nicht schlafen.“",
+            "translation": "«Lei suona il pianoforte?» chiede. «Ogni sera sento della musica e non riesco a dormire.»"
+          },
+          {
+            "text": "„Nein, ich habe kein Klavier“, antwortet Emil.",
+            "translation": "«No, non ho un pianoforte» risponde Emil."
+          },
+          {
+            "text": "„Ich glaube, dass die Musik aus der Wohnung über mir kommt.“",
+            "translation": "«Credo che la musica venga dall'appartamento sopra di me.»"
+          }
+        ],
+        [
+          {
+            "text": "Frau Krüger sagt zuerst nichts.",
+            "translation": "All'inizio la signora Krüger non dice niente."
+          },
+          {
+            "text": "„Das ist nicht möglich“, sagt sie dann leise.",
+            "translation": "«Non è possibile» dice poi a bassa voce."
+          },
+          {
+            "text": "„Über Ihnen wohnt niemand. Die Wohnung ist seit einem Jahr leer.“",
+            "translation": "«Sopra di Lei non abita nessuno. L'appartamento è vuoto da un anno.»"
+          }
+        ]
+      ],
+      "words": [
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "niemand",
+          "term": "niemand",
+          "meaning": "nessuno",
+          "level": "A2",
+          "examples": [
+            {
+              "text": "„Über Ihnen wohnt niemand. Die Wohnung ist seit einem Jahr leer.“",
+              "translation": "«Sopra di Lei non abita nessuno. L'appartamento è vuoto da un anno.»"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Perché a Emil piace la sua nuova casa?",
+          "options": [
+            "È grande e costa poco",
+            "È luminosa e tranquilla",
+            "È vicina al lavoro"
+          ],
+          "answer": 1,
+          "explanation": "«weil die Wohnung hell und ruhig ist»."
+        },
+        {
+          "prompt": "Che cosa c'è di strano nella musica?",
+          "options": [
+            "Ogni sera cambia la canzone",
+            "Si sente solo di mattina",
+            "La canzone è sempre la stessa, con un errore"
+          ],
+          "answer": 2,
+          "explanation": "«Immer das Lied, und immer der Fehler!»"
+        },
+        {
+          "prompt": "Perché la signora Krüger dice «Das ist nicht möglich»?",
+          "options": [
+            "L'appartamento di sopra è vuoto da un anno",
+            "Nella casa nessuno ha un pianoforte",
+            "Emil le ha detto una bugia"
+          ],
+          "answer": 0,
+          "explanation": "«Über Ihnen wohnt niemand»: nessuno potrebbe suonare lì."
+        }
+      ]
+    },
+    {
+      "id": "klavier-um-neun-treppe",
+      "title": "Auf der Treppe",
+      "titleTranslation": "Sulle scale",
+      "paragraphs": [
+        [
+          {
+            "text": "Emil und Frau Krüger haben eine Idee.",
+            "translation": "Emil e la signora Krüger hanno un'idea."
+          },
+          {
+            "text": "Am Freitag kommt sie um Viertel vor neun zu ihm.",
+            "translation": "Venerdì lei va da lui alle nove meno un quarto."
+          },
+          {
+            "text": "Sie hat eine Lampe mitgebracht, weil das Licht auf der Treppe kaputt ist.",
+            "translation": "Ha portato una lampada, perché la luce sulle scale è rotta."
+          },
+          {
+            "text": "Emil macht Tee, und dann warten sie.",
+            "translation": "Emil prepara il tè e poi aspettano."
+          }
+        ],
+        [
+          {
+            "text": "Um neun Uhr beginnt die Musik.",
+            "translation": "Alle nove comincia la musica."
+          },
+          {
+            "text": "Sie gehen langsam nach oben und bleiben vor der Tür stehen.",
+            "translation": "Salgono piano e si fermano davanti alla porta."
+          },
+          {
+            "text": "Die Tür ist zu, aber unter der Tür sehen sie Licht.",
+            "translation": "La porta è chiusa, ma sotto la porta vedono della luce."
+          },
+          {
+            "text": "„Vielleicht ist es ein Dieb“, sagt Frau Krüger leise.",
+            "translation": "«Forse è un ladro» dice piano la signora Krüger."
+          },
+          {
+            "text": "„Ein Dieb spielt kein Klavier!“, antwortet Emil und muss lachen.",
+            "translation": "«Un ladro non suona il pianoforte!» risponde Emil, e gli viene da ridere."
+          }
+        ],
+        [
+          {
+            "text": "Emil klingelt.",
+            "translation": "Emil suona il campanello."
+          },
+          {
+            "text": "Sofort hört die Musik auf.",
+            "translation": "La musica smette subito."
+          },
+          {
+            "text": "Dann ist auch das Licht aus.",
+            "translation": "Poi anche la luce è spenta."
+          },
+          {
+            "text": "Niemand öffnet die Tür.",
+            "translation": "Nessuno apre la porta."
+          },
+          {
+            "text": "Sie warten fünf Minuten, aber sie hören nichts mehr.",
+            "translation": "Aspettano cinque minuti, ma non sentono più niente."
+          }
+        ],
+        [
+          {
+            "text": "Auf der Treppe sieht Frau Krüger etwas auf dem Boden.",
+            "translation": "Sulle scale la signora Krüger vede qualcosa per terra."
+          },
+          {
+            "text": "Es ist ein Handschuh.",
+            "translation": "È un guanto."
+          },
+          {
+            "text": "Er ist groß, alt und grün.",
+            "translation": "È grande, vecchio e verde."
+          },
+          {
+            "text": "„Den habe ich schon gesehen!“, sagt sie. „Aber ich weiß nicht mehr, wo.“",
+            "translation": "«Questo l'ho già visto!» dice. «Ma non ricordo più dove.»"
+          },
+          {
+            "text": "Emil nimmt den Handschuh mit, und Frau Krüger geht nach Hause.",
+            "translation": "Emil prende con sé il guanto e la signora Krüger torna a casa."
+          },
+          {
+            "text": "In der Nacht kann Emil lange nicht schlafen.",
+            "translation": "Di notte Emil non riesce a dormire per molto tempo."
+          },
+          {
+            "text": "Wer spielt oben Klavier?",
+            "translation": "Chi suona il pianoforte di sopra?"
+          }
+        ]
+      ],
+      "words": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "licht",
+          "term": "Licht",
+          "meaning": "luce",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Lichter",
+          "examples": [
+            {
+              "text": "Sie hat eine Lampe mitgebracht, weil das Licht auf der Treppe kaputt ist.",
+              "translation": "Ha portato una lampada, perché la luce sulle scale è rotta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "dieb",
+          "term": "Dieb",
+          "meaning": "ladro",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Diebe",
+          "examples": [
+            {
+              "text": "„Vielleicht ist es ein Dieb“, sagt Frau Krüger leise.",
+              "translation": "«Forse è un ladro» dice piano la signora Krüger."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "handschuh",
+          "term": "Handschuh",
+          "meaning": "guanto",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Handschuhe",
+          "examples": [
+            {
+              "text": "Es ist ein Handschuh.",
+              "translation": "È un guanto."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Perché la signora Krüger porta una lampada?",
+          "options": [
+            "Sulle scale la luce non funziona",
+            "Vuole regalarla a Emil",
+            "Ha paura dei ladri"
+          ],
+          "answer": 0,
+          "explanation": "«weil das Licht auf der Treppe kaputt ist»."
+        },
+        {
+          "prompt": "Perché Emil ride?",
+          "options": [
+            "La canzone è allegra",
+            "Trova buffa l'idea di un ladro che suona",
+            "La signora Krüger cade sulle scale"
+          ],
+          "answer": 1,
+          "explanation": "«Ein Dieb spielt doch kein Klavier!»: un ladro non si farebbe sentire."
+        },
+        {
+          "prompt": "Che cosa trovano sulle scale?",
+          "options": [
+            "Una chiave",
+            "Una lettera",
+            "Un vecchio guanto verde"
+          ],
+          "answer": 2,
+          "explanation": "«Es ist ein Handschuh. Er ist groß, alt und grün.»"
+        }
+      ]
+    },
+    {
+      "id": "klavier-um-neun-lied",
+      "title": "Das Lied",
+      "titleTranslation": "La canzone",
+      "paragraphs": [
+        [
+          {
+            "text": "Am Samstag ist es kalt.",
+            "translation": "Sabato fa freddo."
+          },
+          {
+            "text": "Emil bringt den Müll nach unten.",
+            "translation": "Emil porta giù la spazzatura."
+          },
+          {
+            "text": "Im Hof arbeitet Herr Nowak, der Hausmeister.",
+            "translation": "In cortile lavora il signor Nowak, il portinaio."
+          },
+          {
+            "text": "Er trägt nur einen Handschuh, und der Handschuh ist grün.",
+            "translation": "Porta un solo guanto, e il guanto è verde."
+          }
+        ],
+        [
+          {
+            "text": "Emil geht in seine Wohnung und kommt mit dem Handschuh zurück.",
+            "translation": "Emil va nel suo appartamento e torna con il guanto."
+          },
+          {
+            "text": "„Suchen Sie den?“, fragt er.",
+            "translation": "«Cerca questo?» chiede."
+          },
+          {
+            "text": "Herr Nowak antwortet nicht sofort.",
+            "translation": "Il signor Nowak non risponde subito."
+          },
+          {
+            "text": "Dann sagt er leise: „Bitte sagen Sie meiner Frau nichts!“",
+            "translation": "Poi dice piano: «Per favore, non dica niente a mia moglie!»"
+          }
+        ],
+        [
+          {
+            "text": "„In der Wohnung oben steht noch ein Klavier“, erzählt er.",
+            "translation": "«Nell'appartamento di sopra c'è ancora un pianoforte» racconta."
+          },
+          {
+            "text": "„Als ich ein Kind war, wollte ich Klavier lernen, aber wir hatten kein Geld. Jetzt übe ich jeden Abend, weil meine Frau am Freitag Geburtstag hat. Es ist ihr Lied.“",
+            "translation": "«Quando ero bambino volevo imparare a suonare il pianoforte, ma non avevamo soldi. Adesso mi esercito ogni sera, perché venerdì mia moglie compie gli anni. È la sua canzone.»"
+          },
+          {
+            "text": "„Und was denkt Ihre Frau?“",
+            "translation": "«E Sua moglie che cosa pensa?»"
+          },
+          {
+            "text": "„Sie denkt, dass ich im Keller arbeite.“",
+            "translation": "«Pensa che io lavori in cantina.»"
+          },
+          {
+            "text": "Emil lacht. „Früher habe ich auch Klavier gespielt. Ich kann Ihnen helfen. Den Fehler habe ich schon oft gehört!“",
+            "translation": "Emil ride. «Una volta suonavo anch'io il pianoforte. Posso aiutarLa. L'errore l'ho già sentito tante volte!»"
+          }
+        ],
+        [
+          {
+            "text": "Am Freitag stehen viele Nachbarn oben in der Wohnung.",
+            "translation": "Venerdì molti vicini sono di sopra, nell'appartamento."
+          },
+          {
+            "text": "Frau Nowak versteht nichts.",
+            "translation": "La signora Nowak non capisce niente."
+          },
+          {
+            "text": "Ihr Mann sitzt am Klavier und ist sehr nervös.",
+            "translation": "Suo marito è seduto al pianoforte ed è molto nervoso."
+          },
+          {
+            "text": "Dann spielt er das Lied, und er macht keinen Fehler.",
+            "translation": "Poi suona la canzone e non fa nessun errore."
+          },
+          {
+            "text": "„Wo hast du das gelernt?“, fragt seine Frau.",
+            "translation": "«Dove l'hai imparato?» chiede sua moglie."
+          },
+          {
+            "text": "„Im Keller“, sagt Herr Nowak, und Emil muss lachen.",
+            "translation": "«In cantina» dice il signor Nowak, e a Emil viene da ridere."
+          }
+        ],
+        [
+          {
+            "text": "Auch Frau Krüger ist zufrieden.",
+            "translation": "Anche la signora Krüger è contenta."
+          },
+          {
+            "text": "„Das war sehr schön“, sagt sie. „Aber üben Sie bitte nicht mehr um neun!“",
+            "translation": "«È stato molto bello» dice. «Ma per favore non si eserciti più alle nove!»"
+          }
+        ]
+      ],
+      "words": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hausmeister",
+          "term": "Hausmeister",
+          "meaning": "custode, portinaio tuttofare",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Hausmeister",
+          "examples": [
+            {
+              "text": "Im Hof arbeitet Herr Nowak, der Hausmeister.",
+              "translation": "In cortile lavora il signor Nowak, il portinaio."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Come capisce Emil chi suona?",
+          "options": [
+            "Lo vede entrare di sopra",
+            "Il signor Nowak porta un solo guanto verde",
+            "Glielo dice la signora Krüger"
+          ],
+          "answer": 1,
+          "explanation": "Il guanto trovato sulle scale è l'altro del paio."
+        },
+        {
+          "prompt": "Perché il signor Nowak si esercita di nascosto?",
+          "options": [
+            "Prepara una sorpresa per il compleanno della moglie",
+            "Il pianoforte è rubato",
+            "Ha paura della signora Krüger"
+          ],
+          "answer": 0,
+          "explanation": "«weil meine Frau am Freitag Geburtstag hat. Es ist ihr Lied.»"
+        },
+        {
+          "prompt": "Perché Emil ride quando sente «Im Keller»?",
+          "options": [
+            "In cantina c'è un altro pianoforte",
+            "Il signor Nowak ha sbagliato di nuovo",
+            "Sa che il signor Nowak si è esercitato di sopra"
+          ],
+          "answer": 2,
+          "explanation": "La moglie credeva che lui lavorasse in cantina; Emil conosce la verità."
+        }
+      ]
+    }
+  ]
+}
