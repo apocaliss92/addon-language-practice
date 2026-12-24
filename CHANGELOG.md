@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### For the learner
+
+- **The reminder asks you a few words.** The daily reminder now reaches you by itself, with no rule to set up, and asks you to guess the meaning of some of the words that are due: answer in the notification and the word is reviewed as in the app. Two buttons send it again in one hour or tomorrow morning; a tap opens the day's review. How many words it asks, none to ten, is a new row in Settings under the reminder's time (three to start with). Where the app does not show questions and buttons yet (Android), the reminder says the same in its text (planning#1504).
+
+### Changed
+
+- The study reminder is raised to the learner through the notification centre (`notification-send.raise`) and takes answers through `notification-answers`; the app declares the landing target kind `review`. Needs the hub server named in `dominevo.requires.server`; on an older hub no reminder is sent and the log says which server is needed (planning#1504).
+
+### Removed
+
+- The event kind `language-practice/reminder`. A notification rule written on it no longer fires and can be deleted: the reminder does not need one (planning#1504).
+
 ## [0.6.0] - 2026-12-24
 
 ### For the learner
