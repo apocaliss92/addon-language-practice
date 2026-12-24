@@ -19,6 +19,8 @@ import {
   ActivitiesSchema,
   activitiesFrom,
   DaySchema,
+  GuessWordsSchema,
+  guessWordsOf,
   IdSchema,
   laterCard,
   LessonRecordSchema,
@@ -67,6 +69,8 @@ export const ProgressOpSchema = z.discriminatedUnion('op', [
     basedOn: z.number().int().min(0),
     level: LevelSchema.nullable().optional(),
     reminder: ReminderSchema.optional(),
+    /** How many words the reminder asks. An app from before the setting does not say, and the hub's value stays. */
+    guessWords: GuessWordsSchema.optional(),
     reviewMinutes: ReviewMinutesSchema.optional(),
     activities: ActivitiesSchema.optional(),
     /** How many activities the author knew; an older app does not say, and its list leaves the newer ones as they are. */
@@ -94,6 +98,8 @@ export const AckSchema = z.object({
     settingsRev: z.number().int().min(0),
     level: LevelSchema.nullable(),
     reminder: ReminderSchema,
+    /** How many words the reminder asks (absent from an older hub: the phone keeps its own). */
+    guessWords: GuessWordsSchema.optional(),
     reviewMinutes: ReviewMinutesSchema,
     activities: ActivitiesSchema,
     /** How many activities the hub knows (absent from an older hub). */
@@ -128,6 +134,7 @@ export function ackOf(progress: Progress, applied: number, ops: readonly Progres
       settingsRev: progress.settingsRev,
       level: progress.level,
       reminder: progress.reminder,
+      guessWords: guessWordsOf(progress),
       reviewMinutes: progress.reviewMinutes,
       activities: progress.activities,
       activitiesKnown: ACTIVITIES.length,
@@ -175,15 +182,18 @@ function applyOne(progress: Progress, op: ProgressOp): Progress {
       return { ...progress, notes: mergeNotes(progress.notes, op.notes) }
     case 'stories':
       return { ...progress, stories: mergeStories(progress.stories, op.stories) }
-    case 'settings':
+    case 'settings': {
+      const guessWords = op.guessWords ?? progress.guessWords
       return {
         ...progress,
         level: op.level === undefined ? progress.level : op.level,
         reminder: op.reminder ?? progress.reminder,
+        ...(guessWords === undefined ? {} : { guessWords }),
         reviewMinutes: op.reviewMinutes ?? progress.reviewMinutes,
         activities: op.activities === undefined ? progress.activities : activitiesFrom(op.activities, op.activitiesKnown, progress.activities),
         settingsRev: progress.settingsRev + 1,
       }
+    }
   }
 }
 
@@ -318,13 +328,15 @@ export function diffOps(before: Progress, after: Progress, newId: () => string):
   const reminder = JSON.stringify(before.reminder) !== JSON.stringify(after.reminder)
   const reviewMinutes = before.reviewMinutes !== after.reviewMinutes
   const activities = JSON.stringify(before.activities) !== JSON.stringify(after.activities)
-  if (level || reminder || reviewMinutes || activities) {
+  const guessWords = after.guessWords !== undefined && before.guessWords !== after.guessWords
+  if (level || reminder || reviewMinutes || activities || guessWords) {
     ops.push({
       op: 'settings',
       id: newId(),
       basedOn: after.settingsRev,
       ...(level ? { level: after.level } : {}),
       ...(reminder ? { reminder: after.reminder } : {}),
+      ...(guessWords ? { guessWords: after.guessWords } : {}),
       ...(reviewMinutes ? { reviewMinutes: after.reviewMinutes } : {}),
       ...(activities ? { activities: after.activities, activitiesKnown: ACTIVITIES.length } : {}),
     })

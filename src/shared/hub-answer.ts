@@ -17,11 +17,11 @@ const ProgressAnswerSchema = z.object({
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 
-/** The document as read, without a count of activities the answer never gave: reading alone would fill in this version's. */
+/** The document as read, without what the answer never gave (the count of activities, the words a reminder asks): reading alone would fill in this version's. */
 function asAnswered(read: Progress, raw: unknown): Progress {
-  if (isRecord(raw) && typeof raw['activitiesKnown'] === 'number') return read
-  const { activitiesKnown: _filledIn, ...rest } = read
-  return rest
+  const said = (key: string): boolean => isRecord(raw) && typeof raw[key] === 'number'
+  const { activitiesKnown, guessWords, ...rest } = read
+  return { ...rest, ...(said('activitiesKnown') && activitiesKnown !== undefined ? { activitiesKnown } : {}), ...(said('guessWords') && guessWords !== undefined ? { guessWords } : {}) }
 }
 
 export function fetchedFrom(raw: unknown, pair: string, now: Date, deviceZone: string): FetchedProgress {

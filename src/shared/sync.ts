@@ -151,11 +151,14 @@ function takeBatch(outbox: readonly ProgressOp[]): { readonly batch: readonly Pr
   return { batch: outbox.slice(0, count), rest: outbox.slice(count) }
 }
 
-function withHubSettings(progress: Progress, hub: Pick<Progress, 'level' | 'reminder' | 'reviewMinutes' | 'activities' | 'activitiesKnown' | 'settingsRev'>): Progress {
+function withHubSettings(progress: Progress, hub: Pick<Progress, 'level' | 'reminder' | 'guessWords' | 'reviewMinutes' | 'activities' | 'activitiesKnown' | 'settingsRev'>): Progress {
+  // A hub from before the words to guess does not say them: the phone's own value stands.
+  const guessWords = hub.guessWords ?? progress.guessWords
   return {
     ...progress,
     level: hub.level,
     reminder: hub.reminder,
+    ...(guessWords === undefined ? {} : { guessWords }),
     reviewMinutes: hub.reviewMinutes,
     activities: activitiesFrom(hub.activities, hub.activitiesKnown, progress.activities),
     settingsRev: hub.settingsRev,
@@ -165,11 +168,13 @@ function withHubSettings(progress: Progress, hub: Pick<Progress, 'level' | 'remi
 /**
  * The hub's document as this phone sees it. A document that does not say how many review activities it knew
  * says nothing about the ones added since: for those the phone's own choice stands, so an answer that does
- * not know a setting neither changes it nor looks like a difference to send back.
+ * not know a setting neither changes it nor looks like a difference to send back. The same holds for the
+ * words a reminder asks (`guessWords`), which a hub from before them leaves out.
  */
 function asSeenFrom(remote: Progress, local: Progress): Progress {
-  if (remote.activitiesKnown !== undefined) return remote
-  return { ...remote, activities: activitiesFrom(remote.activities, undefined, local.activities), activitiesKnown: ACTIVITIES.length }
+  const guessed = remote.guessWords !== undefined || local.guessWords === undefined ? remote : { ...remote, guessWords: local.guessWords }
+  if (guessed.activitiesKnown !== undefined) return guessed
+  return { ...guessed, activities: activitiesFrom(guessed.activities, undefined, local.activities), activitiesKnown: ACTIVITIES.length }
 }
 
 /**

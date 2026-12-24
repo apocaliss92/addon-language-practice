@@ -67,6 +67,7 @@ function migratedSettingsOps(pair: string, progress: Progress, now: Date, newId:
     ...defaults,
     level: progress.level,
     reminder: progress.reminder,
+    ...(progress.guessWords === undefined ? {} : { guessWords: progress.guessWords }),
     reviewMinutes: progress.reviewMinutes,
     activities: progress.activities,
     settingsRev: progress.settingsRev,

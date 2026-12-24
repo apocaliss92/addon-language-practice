@@ -144,6 +144,12 @@ export function recordReviewMinutes(progress: Progress, day: string, deviceId: s
   return { ...progress, reviewMinutesToday: mine, updatedAt: now.toISOString() }
 }
 
+/** How many words a reminder asks the learner to guess when none was chosen. */
+export const DEFAULT_GUESS_WORDS = 3
+export const MAX_GUESS_WORDS = 10
+/** The words a reminder asks: 0 (a plain reminder) to `MAX_GUESS_WORDS`. */
+export const GuessWordsSchema = z.number().int().min(0).max(MAX_GUESS_WORDS)
+
 export const ReminderSchema = z.object({
   enabled: z.boolean(),
   /** Local time, `HH:MM`. */
@@ -215,6 +221,11 @@ export const ProgressSchema = z.object({
   /** Per story id, the chapters read and the place reached (see `story-progress.ts`). Absent in documents an older app wrote. */
   stories: StoriesProgressSchema.default({}),
   reminder: ReminderSchema,
+  /**
+   * How many words the reminder asks the learner to guess (see `guessWordsOf`). It is a field of its own, not of
+   * `reminder`: an app from before it saves the reminder whole, and would erase it there. Absent in documents an older app wrote.
+   */
+  guessWords: GuessWordsSchema.optional(),
   /** How long the daily review is. Lessons are not timed. */
   reviewMinutes: ReviewMinutesSchema,
   /** The minutes of daily review done on one local day; it holds for that day only (see `reviewMinutesOn`). */
@@ -250,6 +261,7 @@ export function emptyProgress(pair: string, now: Date): Progress {
     notes: {},
     stories: {},
     reminder: DEFAULT_REMINDER,
+    guessWords: DEFAULT_GUESS_WORDS,
     reviewMinutes: DEFAULT_REVIEW_MINUTES,
     reviewMinutesToday: null,
     activities: ACTIVITIES,
@@ -674,6 +686,17 @@ export function setReminder(progress: Progress, reminder: Reminder, now: Date): 
   return stamped({ ...progress, reminder }, now)
 }
 
+/** The words a reminder asks: what the learner chose, or `DEFAULT_GUESS_WORDS` for a document that does not say. */
+export function guessWordsOf(progress: Pick<Progress, 'guessWords'>): number {
+  return progress.guessWords ?? DEFAULT_GUESS_WORDS
+}
+
+/** Sets how many words the reminder asks, held to 0..`MAX_GUESS_WORDS`. */
+export function setGuessWords(progress: Progress, count: number, now: Date): Progress {
+  const guessWords = Math.min(MAX_GUESS_WORDS, Math.max(0, Math.trunc(count)))
+  return stamped({ ...progress, guessWords }, now)
+}
+
 export function setReviewMinutes(progress: Progress, minutes: ReviewMinutes, now: Date): Progress {
   return stamped({ ...progress, reviewMinutes: minutes }, now)
 }
@@ -693,7 +716,7 @@ export function laterCard(a: StoredCard, b: StoredCard): StoredCard {
 }
 
 function settingsKey(progress: Progress): string {
-  return JSON.stringify([progress.level, progress.reminder, progress.reviewMinutes, progress.activities])
+  return JSON.stringify([progress.level, progress.reminder, progress.reviewMinutes, progress.activities, progress.guessWords ?? null])
 }
 
 /**
@@ -723,6 +746,8 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   }
   const settings = a.settingsRev !== b.settingsRev ? (a.settingsRev > b.settingsRev ? a : b) : settingsKey(a) >= settingsKey(b) ? a : b
   const bounded = boundWords(unionWords(a.words, b.words), cards)
+  // A copy that does not say how many words to guess (an older app wrote it) says nothing about it: the other copy's value stands.
+  const guessWords = settings.guessWords ?? (settings === a ? b : a).guessWords
   return {
     schemaVersion: PROGRESS_SCHEMA_VERSION,
     pair: a.pair,
@@ -736,6 +761,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     notes: mergeNotes(a.notes, b.notes),
     stories: mergeStories(a.stories, b.stories),
     reminder: settings.reminder,
+    ...(guessWords === undefined ? {} : { guessWords }),
     reviewMinutes: settings.reviewMinutes,
     reviewMinutesToday: mergeReviewToday(a.reviewMinutesToday, b.reviewMinutesToday),
     activities: settings.activities,
