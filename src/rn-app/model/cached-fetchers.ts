@@ -5,18 +5,8 @@
  * this read (the learner keeps a unit by opening a lesson in it or downloading it).
  */
 import { CatalogSchema, ContentUnreadableError, IdiomDeckSchema, LevelIndexSchema, UnitFileSchema, contentOrThrow, readContent, type Catalog, type CatalogLevel, type IdiomDeck, type LevelIndex, type UnitFile } from '../../shared/content-schema.js'
-import type { ContentCache } from './content-cache.js'
+import { parsed, type ContentCache } from './content-cache.js'
 import type { LevelFetchers } from './level-loader.js'
-
-/** The kept text as a value, or null when it does not read (a half-written or older file is a miss, never a crash). */
-function parsed<T>(text: string | null, read: (raw: unknown) => T): T | null {
-  if (text === null) return null
-  try {
-    return read(JSON.parse(text))
-  } catch {
-    return null
-  }
-}
 
 export function cachedFetchers(online: LevelFetchers, cache: ContentCache): LevelFetchers {
   /** The hub's answer, kept; or, when the hub did not answer, the kept copy (a damaged or newer file is the hub's answer, not an outage). */
@@ -48,7 +38,10 @@ export function cachedFetchers(online: LevelFetchers, cache: ContentCache): Leve
 
 /** Every file hash the catalog names, across all its language pairs. */
 const hashesOf = (catalog: Catalog): ReadonlySet<string> =>
-  new Set(catalog.levels.flatMap((l) => [l.index.hash, ...l.units.map((u) => u.hash), ...(l.idioms === null ? [] : [l.idioms.hash])]))
+  new Set([
+    ...catalog.levels.flatMap((l) => [l.index.hash, ...l.units.map((u) => u.hash), ...(l.idioms === null ? [] : [l.idioms.hash])]),
+    ...catalog.stories.flatMap((s) => [s.index.hash, ...s.files.map((f) => f.hash)]),
+  ])
 
 /** The catalog from the hub, kept; when the hub cannot be reached the kept one answers. A catalog the app cannot read is the hub's answer, not an outage. */
 export async function catalogThroughCache(ask: () => Promise<Catalog>, cache: ContentCache | null): Promise<Catalog> {

@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { NewerDocument } from '../progress-store.js'
 import { languageRoutes, type RouteDeps } from '../routes.js'
 import { ProgressSchema, emptyProgress } from '../../shared/progress.js'
-import { ackOf, type ProgressOp } from '../../shared/progress-ops.js'
+import { OP_KINDS, ackOf, type ProgressOp } from '../../shared/progress-ops.js'
 import { finishLesson } from '../../shared/__tests__/fixtures.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
@@ -35,6 +35,7 @@ async function start(overrides: Partial<RouteDeps> = {}): Promise<{ url: string;
       },
     },
     extra: { run: async () => ({ ok: false, reason: 'no-model' }) },
+    dictionary: { search: () => ({ hits: [], nextOffset: null, full: false, pack: 'absent', inflected: false }), word: () => ({ found: false, full: false, pack: 'absent' }), falseFriends: () => [], sources: () => ({ sources: [], packs: [] }), pack: { status: (pair) => ({ pair, installed: false, update: false, job: { kind: 'idle' } }), ask: (pair) => ({ pair, installed: false, update: false, job: { kind: 'idle' } }) } },
     ...overrides,
   }
   const handler = languageRoutes(deps)
@@ -56,6 +57,8 @@ const FILES: Readonly<Record<string, string>> = {
   'en-it/a1/idioms.json': '{"idioms":[]}',
   'en-it/placement.json': '{"items":[]}',
   'en-it/grammar.json': '{"points":[]}',
+  'en-it/stories/index.json': '{"stories":[]}',
+  'en-it/stories/the-key.json': '{"title":"The key"}',
 }
 
 describe('content routes', () => {
@@ -68,6 +71,8 @@ describe('content routes', () => {
       ['idioms/en-it/a1', 'en-it/a1/idioms.json'],
       ['placement/en-it', 'en-it/placement.json'],
       ['grammar/en-it', 'en-it/grammar.json'],
+      ['stories/en-it', 'en-it/stories/index.json'],
+      ['story/en-it/the-key', 'en-it/stories/the-key.json'],
     ] as const) {
       const res = await fetch(`${url}/${route}`)
       const expected = Buffer.from(FILES[path] ?? '', 'utf8')
@@ -96,6 +101,16 @@ describe('progress routes', () => {
   it('refuses a caller the hub did not identify', async () => {
     const { url } = await start()
     expect((await fetch(`${url}/progress?pair=en-it`)).status).toBe(401)
+  })
+
+  it('says which operations it takes with every answer, changed or not, so a phone knows when to send a note it kept', async () => {
+    const { url } = await start({ store: { get: async () => ({ ...emptyProgress('en-it', NOW), rev: 7 }), apply: async () => ACK, getChoice: async () => null, setChoice: async () => undefined } })
+    const Takes = z.object({ takes: z.array(z.string()), notModified: z.boolean() })
+    const whole = Takes.parse(await (await fetch(`${url}/progress?pair=en-it&rev=6`, { headers: asUser('u1') })).json())
+    expect(whole).toMatchObject({ notModified: false, takes: [...OP_KINDS] })
+    expect(whole.takes).toContain('notes')
+    const same = Takes.parse(await (await fetch(`${url}/progress?pair=en-it&rev=7`, { headers: asUser('u1') })).json())
+    expect(same).toMatchObject({ notModified: true, takes: [...OP_KINDS] })
   })
 
   it('reads the caller own progress, and null when there is none', async () => {

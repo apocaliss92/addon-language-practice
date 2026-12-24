@@ -97,10 +97,10 @@ describe('the exercises a mode asks', () => {
 
 describe('the modes', () => {
   it('Listening and Speaking say why they cannot run here, Cards and Writing run', () => {
-    const states = modeStates({ speak: 'unsupported', listen: 'unsupported' })
+    const states = modeStates({ speak: 'unsupported', listen: 'unsupported' }, 'en-it')
     expect(states.map((s) => [s.id, s.reason])).toEqual([['cards', null], ['listening', 'voice-unsupported'], ['writing', null], ['speaking', 'not-recognised']])
   })
   it('a phone that can do both lists no reason', () => {
-    expect(modeStates({ speak: 'ready', listen: 'ready' }).every((s) => s.reason === null)).toBe(true)
+    expect(modeStates({ speak: 'ready', listen: 'ready' }, 'en-it').every((s) => s.reason === null)).toBe(true)
   })
 })

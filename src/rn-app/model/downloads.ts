@@ -57,6 +57,9 @@ export function unitRefsOf(catalog: Catalog | null, pair: string | null, modules
       const levelId = levelIdOf(entry.pair, entry.level)
       const read = modules.find((m) => m.id === levelId)?.units ?? []
       const left = gaps[levelId] ?? []
-      return entry.units.map((unit) => ({ entry, id: unit.id, hash: unit.hash, bytes: unit.bytes, title: read.find((u) => u.id === unit.id)?.title ?? left.find((g) => g.id === unit.id)?.title ?? unit.id }))
+      const stories = catalog.stories.find((s) => s.pair === pair)?.files ?? []
+      /** A unit brings the stories placed after it. */
+      const weight = (id: string): number => stories.filter((s) => s.after === id).reduce((sum, s) => sum + s.bytes, 0)
+      return entry.units.map((unit) => ({ entry, id: unit.id, hash: unit.hash, bytes: unit.bytes + weight(unit.id), title: read.find((u) => u.id === unit.id)?.title ?? left.find((g) => g.id === unit.id)?.title ?? unit.id }))
     })
 }

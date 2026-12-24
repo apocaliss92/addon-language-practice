@@ -29,6 +29,8 @@ const common = {
   grammarTag: GrammarTagSchema.optional(),
   /** What the phone speaks when it differs from the visible text. */
   speech: text.optional(),
+  /** The prompt in the known language, written smaller under it. */
+  gloss: text.optional(),
 }
 
 const options = z.array(text).min(2).max(6)

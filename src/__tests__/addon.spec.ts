@@ -1,17 +1,20 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { AppDeclarationSchema } from '@dominevo/types'
+import { fileURLToPath } from 'node:url'
+import { AppDeclarationSchema, validateAddonDataFolders } from '@dominevo/types'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { APP_ID, buildApp, PLUGIN_HOST_API } from '../app-source.js'
-import { BACKEND_ACCESS, CONTENT_PATH, LANGUAGE_PRACTICE_EVENTS } from '../language-practice.addon.js'
+import { buildContent } from '../content-build/build.js'
+import { readTree } from '../content-build/read-tree.js'
+import { BACKEND_ACCESS, CONTENT_PATH, DICTIONARY_DIR, LANGUAGE_PRACTICE_EVENTS } from '../language-practice.addon.js'
 import { PLUGIN_NATIVE_ASSET, PLUGIN_WEB_ASSET, readPluginVersion } from '../plugin-version.js'
 
 const ManifestShape = z.object({
   version: z.string(),
   keywords: z.array(z.string()),
-  dominevo: z.object({ addons: z.array(z.object({ id: z.string(), capabilities: z.array(z.object({ name: z.string() })) })) }),
+  dominevo: z.object({ addons: z.array(z.object({ id: z.string(), capabilities: z.array(z.object({ name: z.string() })), dataFolders: z.unknown() })) }),
 })
 const manifest = ManifestShape.parse(JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')))
 
@@ -30,6 +33,12 @@ describe('manifest', () => {
   it('declares the one addon, its app-source capability, and the keyword discovery uses', () => {
     expect(manifest.dominevo.addons.map((a) => [a.id, a.capabilities.map((c) => c.name)])).toEqual([[APP_ID, ['app-source']]])
     expect(manifest.keywords).toContain('dominevo-addon')
+  })
+
+  it('keeps the dictionary packs out of the system backup: they are rebuildable data, and an undeclared folder is always archived', () => {
+    const folders = validateAddonDataFolders(APP_ID, manifest.dominevo.addons[0]?.dataFolders)
+    // The two names the README's replacement uses while a new set of packs is put in place are 76 MB each.
+    expect(folders.map((folder) => [folder.path, folder.policy])).toEqual([[DICTIONARY_DIR, 'never'], [`${DICTIONARY_DIR}.new`, 'never'], [`${DICTIONARY_DIR}.old`, 'never']])
   })
 })
 
@@ -107,8 +116,14 @@ describe('the served content', () => {
     for (const path of ['catalog.json', 'it-de/placement.json', 'en-it/id-map.json', 'it-de/grammar.json', 'it-de/a1/index.json', 'it-de/a1/kennenlernen.json', 'it-de/a1/idioms.json']) expect(CONTENT_PATH.test(path), path).toBe(true)
   })
 
+  it('lets through every file the build of the real course writes, the stories and their list included', () => {
+    const built = buildContent(readTree(fileURLToPath(new URL('../../content', import.meta.url))), new Date(0))
+    expect(built.files.some((file) => file.path === 'it-de/stories/index.json')).toBe(true)
+    expect(built.files.filter((file) => !CONTENT_PATH.test(file.path)).map((file) => file.path)).toEqual([])
+  }, 120_000)
+
   it('refuses a path that leaves the content folder', () => {
-    for (const path of ['../secret.json', 'it-de/../../x.json', 'it-de/grammar.json/x', 'it-de/a1/../grammar.txt']) expect(CONTENT_PATH.test(path), path).toBe(false)
+    for (const path of ['../secret.json', 'it-de/../../x.json', 'it-de/grammar.json/x', 'it-de/a1/../grammar.txt', 'it-de/stories/../grammar.json', 'it-de/stories/a/b.json', 'stories/index.json']) expect(CONTENT_PATH.test(path), path).toBe(false)
   })
 })
 
@@ -122,5 +137,22 @@ describe('the phone', () => {
     expect(practice).toMatch(/withCurrentIds\(current, newId\)[\s\S]{0,80}commit\(moved\)/)
     expect(practice).toContain('adoptRemote(applyIdMap(latest.progress, map)')
     expect(readFileSync(new URL('../rn-app/practice.tsx', import.meta.url), 'utf8')).toContain('setCatalogAsk(catalogAskOf(error))')
+  })
+})
+
+describe('the dictionary', () => {
+  const source = readFileSync(new URL('../language-practice.addon.ts', import.meta.url), 'utf8')
+  it('opens its packs under the data folder of the addon, the one the manifest keeps out of the backup', () => {
+    expect(source).toContain('openInstalledPacks(join(ctx.dataDir, DICTIONARY_DIR)')
+    expect(source).toContain('createPackDownloads({ dir: join(ctx.dataDir, DICTIONARY_DIR), baseUrl: PACK_RELEASE_URL, pinned: PINNED_PACKS,')
+  })
+
+  it('answers from the same served content as the lessons and the same packs it credits, and says what it could not read', () => {
+    expect(source).toMatch(/createDictionary\(\{ content: contentSource, packs, falseFriends: falseFriendsOf, log: \(message\) => ctx\.logger\.warn\(message\) \}\)/)
+    expect(source).toMatch(/dictionary: \{ search: dictionary\.search, word: dictionary\.word, [^\n]*sources: \(\) => packs\.sources\(\), pack: \{ status: downloads\.status, ask: downloads\.ask \} \}/)
+  })
+
+  it('closes the packs when the addon stops, so a replaced file is not held open', () => {
+    expect(source).toMatch(/onShutdown\(\)[\s\S]{0,200}await this\.downloads\?\.stop\(\)[\s\S]{0,80}this\.packs\?\.close\(\)/)
   })
 })

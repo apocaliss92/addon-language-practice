@@ -2,8 +2,7 @@ import { View } from 'react-native'
 import { KitScreenScroll, ScreenToolbar, Section } from '@dominevo/viewer-kit'
 import { Button, Row, useKitNetwork } from '../kit.js'
 import type { Idiom } from '../../shared/content-schema.js'
-import { ACTIVITIES } from '../../shared/progress.js'
-import { usableActivities } from '../model/today/activities.js'
+import { activitiesOf } from '../model/today/activities.js'
 import { Notice } from '../path/Notice.js'
 import { plural } from '../plural.js'
 import { useTheme } from '../theme.js'
@@ -40,7 +39,7 @@ export function TodayHome({ today, idiom, onStart, onActivities, onIdiom, onLess
   const offline = useKitNetwork()?.kind === 'offline'
   const { finished } = today.summary
   const started = today.plan.done > 0
-  const on = usableActivities(today.progress.activities, today.voice).length
+  const on = today.activities.length
   const lesson = today.lesson
   return (
     <View style={{ flex: 1 }}>
@@ -57,7 +56,7 @@ export function TodayHome({ today, idiom, onStart, onActivities, onIdiom, onLess
           </Section>
         )}
         <Section>
-          <Row icon="sliders-horizontal" label={t('today.activities')} value={t('today.activitiesCount', { on, total: ACTIVITIES.length })} onPress={onActivities} last testID="today-activities" />
+          <Row icon="sliders-horizontal" label={t('today.activities')} value={t('today.activitiesCount', { on, total: activitiesOf(today.pair).length })} onPress={onActivities} last testID="today-activities" />
         </Section>
         {finished ? null : <Button label={t(started ? 'today.resume' : 'today.start')} onPress={onStart} size="lg" testID="today-start" />}
         <PlanList stats={today.stats} started={started} finished={finished} />

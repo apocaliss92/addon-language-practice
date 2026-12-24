@@ -74,7 +74,7 @@ describe('a phone that held the old ids before the map arrived', () => {
     fetch: async () => fetched,
     send: async (_pair, batch) => {
       sent.push(...batch)
-      return { rev: 5, applied: batch.length, settings: emptyProgress(PAIR, NOW) }
+      return { rev: 5, applied: batch.length, settings: emptyProgress(PAIR, NOW), words: {}, notes: {} }
     },
   })
   const ids = (p: Progress): string[] => [...Object.keys(p.completed), ...Object.keys(p.cards)].toSorted()

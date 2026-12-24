@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { keysOf } from '../../../shared/layout.js'
-import { addWords, emptyProgress, reviewWord, type Progress } from '../../../shared/progress.js'
-import { ackOf, diffOps, type ProgressOp } from '../../../shared/progress-ops.js'
+import { addWords, emptyProgress, reviewWord, writeNote, type Progress } from '../../../shared/progress.js'
+import { OP_KINDS, ackOf, diffOps, type ProgressOp } from '../../../shared/progress-ops.js'
 import { serialiseState } from '../../../shared/local-state.js'
 import { RATING } from '../../../shared/fsrs.js'
-import { applyLocalChange, OpsRejected, type SyncPort, type SyncState } from '../../../shared/sync.js'
+import { applyLocalChange, OpsRejected, runSync, type SyncPort, type SyncState } from '../../../shared/sync.js'
+import { placeInStory } from '../../../shared/story-progress.js'
 import { finishLesson } from '../../../shared/__tests__/fixtures.js'
 import { cleanLeftovers, cleanOrphans, legacyKeysOf, leavePair, loadPair, migrateLegacy, persistPair, type KeyValues } from '../phone-store.js'
 
@@ -64,6 +65,12 @@ describe('the phone layout', () => {
     expect(loaded.state.progress.completed['l1']?.best).toBe(0.9)
     expect(Object.keys(loaded.state.progress.cards)).toHaveLength(40)
     expect(loaded.state.outbox).toEqual(state.outbox)
+  })
+
+  it('reads back the place in a story', async () => {
+    const store = fake()
+    await persistPair(store, null, stateOf(placeInStory(words(1), 'the-key', { chapter: 'the-key-one', paragraph: 3 }, NOW)))
+    expect((await loadPair(store, 'en-it', NOW, 'UTC', newId)).state.progress.stories['the-key']).toMatchObject({ chapter: 'the-key-one', paragraph: 3 })
   })
 
   it('a write that fails for lack of space is reported, loses nothing in memory and does not throw', async () => {
@@ -154,6 +161,45 @@ describe('leaving a pair', () => {
     const refuses: SyncPort = { ...okPort, send: async () => { throw new Error('503') } }
     expect(await leavePair(store, 'en-it', refuses, newId, NOW, 'UTC')).toBe(false)
     expect(store.data.has(keysOf('en-it').head)).toBe(true)
+  })
+})
+
+describe('leaving a pair with a note the hub cannot take yet', () => {
+  /** The phone and the hub agree on everything, at this revision, but for the note written since. */
+  const synced: Progress = { ...words(3), rev: 3 }
+  const noted = (): Progress => {
+    const next = writeNote(synced, 'w1', 'come il cane di Anna', NOW)
+    if (next === null) throw new Error('full')
+    return next
+  }
+  /** A hub from before notes refuses a batch with one and says nothing of what it takes; an updated one says it. */
+  const hub = (taken: ProgressOp[], updated: boolean): SyncPort => ({
+    fetch: async (_pair, rev) => ({ progress: rev === synced.rev ? null : synced, notModified: rev === synced.rev, ...(updated ? { takes: OP_KINDS } : {}) }),
+    send: async (_pair, ops) => {
+      if (!updated && ops.some((op) => op.op === 'notes')) throw new OpsRejected('invalid operations')
+      taken.push(...ops)
+      return { ...ackOf(synced, 0), rev: synced.rev }
+    },
+  })
+
+  it('keeps the pair and the note after the syncs of a day and however often it is asked, and lets it go once the updated hub has the note', async () => {
+    const store = fake()
+    const older: ProgressOp[] = []
+    let state = applyLocalChange({ progress: synced, outbox: [] }, noted(), newId)
+    await persistPair(store, null, state)
+    for (let pass = 0; pass < 3; pass += 1) {
+      const result = await runSync(state, hub(older, false), newId, NOW)
+      await persistPair(store, state, result.state)
+      state = result.state
+    }
+    expect(await leavePair(store, 'en-it', hub(older, false), newId, NOW, 'UTC')).toBe(false)
+    expect(await leavePair(store, 'en-it', hub(older, false), newId, NOW, 'UTC')).toBe(false)
+    expect((await loadPair(store, 'en-it', NOW, 'UTC', newId)).state.progress.notes['w1']?.text).toBe('come il cane di Anna')
+    expect(older).toEqual([])
+    const current: ProgressOp[] = []
+    expect(await leavePair(store, 'en-it', hub(current, true), newId, NOW, 'UTC')).toBe(true)
+    expect(current.flatMap((op) => (op.op === 'notes' ? Object.values(op.notes).map((note) => note.text) : []))).toEqual(['come il cane di Anna'])
+    expect([...store.data.keys()].filter((k) => k.startsWith('p3:en-it'))).toEqual([])
   })
 })
 

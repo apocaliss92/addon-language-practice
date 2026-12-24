@@ -25,6 +25,8 @@ export interface LessonResultProps {
   readonly score: number | null
   /** Mistakes of this sitting answered right on a later ask. */
   readonly recovered: number
+  /** Exercises passed over without an answer (a lesson done before): nothing about them is a result. */
+  readonly passed: number
   /** The mistakes list: what the learner chose is read from it. */
   readonly mistakes: Mistakes
   readonly next: Lesson | null
@@ -48,7 +50,7 @@ function Stat({ value, label }: { readonly value: number; readonly label: string
  * The end of a lesson: right and wrong over the whole lesson, what to review (the right form and why), what
  * was skipped (never a mistake), and the way on to the next lesson.
  */
-export function LessonResult({ lesson, result, words, score, recovered, mistakes, next, saving, onBack, onDone, onNext }: LessonResultProps): React.JSX.Element {
+export function LessonResult({ lesson, result, words, score, recovered, passed, mistakes, next, saving, onBack, onDone, onNext }: LessonResultProps): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
   const genderLabel = (gender: Gender): string => t(`gender.${gender}`)
@@ -63,6 +65,8 @@ export function LessonResult({ lesson, result, words, score, recovered, mistakes
       </View>
     )
   }
+  // Every exercise passed over: there is no result of today to show, so no row of zeros and no score as if it were earned now.
+  const looked = passed > 0 && result.right + result.wrong + result.skipped === 0
   return (
     <View style={{ flex: 1 }}>
       <ScreenToolbar title={lesson.title} subtitle={t('player.progress', { n: result.total, total: result.total })} onBack={onBack} />
@@ -73,16 +77,20 @@ export function LessonResult({ lesson, result, words, score, recovered, mistakes
         <SaveNoticeLine notice={saving} />
         <View style={{ gap: spacing.sm }}>
           <Text accessibilityRole="header" style={{ color: colors.foreground, fontSize: typography.size.xxxl, fontWeight: typography.weight.bold }}>
-            {t('result.title')}
+            {t(looked ? 'result.lookedTitle' : 'result.title')}
           </Text>
           <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.xl }}>{lesson.canDo}</Text>
-          {score === null ? null : <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{t('result.score', { score: percent(score) })}</Text>}
+          {score === null ? null : <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{t(passed > 0 ? 'result.best' : 'result.score', { score: percent(score) })}</Text>}
         </View>
-        <View style={{ flexDirection: 'row', gap: spacing.lg }}>
-          <Stat value={words} label={t('result.words')} />
-          <Stat value={result.right} label={t('result.right')} />
-          <Stat value={result.wrong} label={t('result.wrong')} />
-        </View>
+        {looked ? (
+          <Text style={{ color: colors.foreground, fontSize: typography.size.lg }}>{t('result.lookedBody')}</Text>
+        ) : (
+          <View style={{ flexDirection: 'row', gap: spacing.lg }}>
+            <Stat value={words} label={plural(t, 'result.words', words)} />
+            <Stat value={result.right} label={plural(t, 'result.right', result.right)} />
+            <Stat value={result.wrong} label={plural(t, 'result.wrong', result.wrong)} />
+          </View>
+        )}
         {recovered === 0 ? null : <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{plural(t, 'result.recovered', recovered)}</Text>}
         {result.review.length === 0 ? null : (
           <Section title={t('result.toReview')}>
@@ -103,8 +111,9 @@ export function LessonResult({ lesson, result, words, score, recovered, mistakes
             })}
           </Section>
         )}
-        {result.skipped === 0 && words === 0 ? null : (
+        {looked || (result.skipped === 0 && words === 0 && passed === 0) ? null : (
           <Section>
+            {passed === 0 ? null : <Row icon="info" label={plural(t, 'result.passed', passed)} description={t('result.passedNote')} last={result.skipped === 0 && words === 0} testID="result-passed" />}
             {result.skipped === 0 ? null : <Row icon="mic-off" label={plural(t, 'result.skipped', result.skipped)} description={t('result.skippedNote')} last={words === 0} />}
             {words === 0 ? null : <Row icon="repeat" label={plural(t, 'result.reviewWords', words)} description={t('result.reviewWordsNote')} last testID="result-words" />}
           </Section>

@@ -8,6 +8,7 @@ import { LearnSection } from '../LearnSection.js'
 import type { Turn } from '../model/today/run.js'
 import { useToday, type TodayData } from '../today/use-today.js'
 import { useAppT } from '../use-t.js'
+import { StoriesScreen } from '../stories/StoriesScreen.js'
 import { ErrorsScreen } from './ErrorsScreen.js'
 import { FreeSession } from './FreeSession.js'
 import { IdiomsScreen } from './IdiomsScreen.js'
@@ -19,6 +20,7 @@ type Where =
   | { readonly kind: 'words' }
   | { readonly kind: 'errors' }
   | { readonly kind: 'idioms' }
+  | { readonly kind: 'stories' }
   | { readonly kind: 'lesson' }
   | { readonly kind: 'session'; readonly title: string; readonly turns: readonly Turn[] }
 
@@ -59,8 +61,10 @@ function ReviewLoaded({ today }: { readonly today: TodayData }): React.JSX.Eleme
       return <ErrorsScreen today={today} onBack={home} onTrain={(turns) => setWhere({ kind: 'session', title: t('errors.title'), turns })} />
     case 'idioms':
       return <IdiomsScreen today={today} mine onBack={home} />
+    case 'stories':
+      return <StoriesScreen onBack={home} />
     default:
-      return <ReviewHome today={today} onSession={(title, turns) => setWhere({ kind: 'session', title, turns })} onWords={() => setWhere({ kind: 'words' })} onErrors={() => setWhere({ kind: 'errors' })} onIdioms={() => setWhere({ kind: 'idioms' })} />
+      return <ReviewHome today={today} onSession={(title, turns) => setWhere({ kind: 'session', title, turns })} onWords={() => setWhere({ kind: 'words' })} onErrors={() => setWhere({ kind: 'errors' })} onIdioms={() => setWhere({ kind: 'idioms' })} onStories={() => setWhere({ kind: 'stories' })} />
   }
 }
 

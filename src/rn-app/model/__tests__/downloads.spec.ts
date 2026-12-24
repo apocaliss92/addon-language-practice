@@ -51,7 +51,7 @@ describe('the units of a pair', () => {
     pair, from: 'en', to: 'it', level, title: level, version: '1', index: { bytes: 1, hash: '0000000000000001' },
     units: [{ id: `${level}-one`, bytes: 600_000, hash: `${level}aaaaaaaaaaaaaa`, lessons: 1, exercises: 1, items: 1 }], idioms: null,
   })
-  const catalog: Catalog = { schemaVersion: 2, generatedAt: 'x', levels: [entry('A1', 'en-it'), entry('A2', 'en-it'), entry('A1', 'de-it')], placements: [], grammars: [] }
+  const catalog: Catalog = { schemaVersion: 2, generatedAt: 'x', levels: [entry('A1', 'en-it'), entry('A2', 'en-it'), entry('A1', 'de-it')], placements: [], grammars: [], stories: [] }
   const unit = UnitFileSchema.parse(JSON.parse(readFileSync(new URL('../../../../content/en-it/a1/meeting-people.json', import.meta.url), 'utf8')))
   const read: LevelContent = { id: levelIdOf('en-it', 'A1'), from: 'en', to: 'it', level: 'A1', title: 'A1', version: '1', units: [{ ...unit, id: 'A1-one', title: 'Meeting people' }] }
 
@@ -60,5 +60,19 @@ describe('the units of a pair', () => {
     expect(refs.map((r) => [r.id, r.title, r.bytes])).toEqual([['A1-one', 'Meeting people', 600_000], ['A2-one', 'At the doctor', 600_000]])
     expect(unitRefsOf(catalog, 'en-it', [], {}).map((r) => r.title)).toEqual(['A1-one', 'A2-one'])
     expect(unitRefsOf(null, 'en-it', [], {})).toEqual([])
+  })
+
+  it('weighs a unit with the stories placed after it, of its own pair only', () => {
+    const story = (id: string, after: string, bytes: number): Catalog['stories'][number]['files'][number] => ({ id, after, level: 'A1', bytes, hash: `${id}aaaaaaaaaaaaaaaa`.slice(0, 16) })
+    const index = { bytes: 9_000, hash: '0000000000000002' }
+    const withStories: Catalog = {
+      ...catalog,
+      stories: [
+        { pair: 'en-it', index, files: [story('one', 'A1-one', 20_000), story('two', 'A1-one', 5_000), story('three', 'elsewhere', 70_000)] },
+        { pair: 'de-it', index, files: [story('four', 'A1-one', 300_000)] },
+      ],
+    }
+    expect(unitRefsOf(withStories, 'en-it', [], {}).map((r) => [r.id, r.bytes])).toEqual([['A1-one', 625_000], ['A2-one', 600_000]])
+    expect(unitRefsOf(withStories, 'de-it', [], {}).map((r) => [r.id, r.bytes])).toEqual([['A1-one', 900_000]])
   })
 })

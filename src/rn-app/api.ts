@@ -2,10 +2,15 @@ import { useMemo, useRef } from 'react'
 import { z } from 'zod'
 import { logger, useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
 import { CatalogSchema, ExerciseSchema, GrammarSpineSchema, IdiomDeckSchema, LevelIndexSchema, contentOrThrow, readContent, readPlacement, readUnit, type Catalog, type CatalogLevel, type Exercise, type GrammarSpine, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
+import { FalseFriendsReplySchema, SearchReplySchema, SourcesReplySchema, WordReplySchema, type FalseFriendEntry, type SearchReply, type SourcesReply, type WordReply } from '../shared/dictionary/schema.js'
+import { PackStatusSchema, type PackAction, type PackStatus } from '../shared/dictionary/download.js'
+import { dictionaryPaths } from './model/dictionary/paths.js'
+import type { SearchRequest } from './model/dictionary/search.js'
+import { readStory, readStoryIndex, type StoryFetchers } from './model/stories/fetch.js'
 import type { LevelFetchers } from './model/level-loader.js'
 import { loadIdMaps, pairsOfCatalog } from '../shared/id-maps.js'
 import { PairSchema } from '../shared/progress.js'
-import { readProgress } from '../shared/progress-read.js'
+import { fetchedFrom } from '../shared/hub-answer.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { AckSchema, type Ack, type ProgressOp } from '../shared/progress-ops.js'
 import { AppNeedsUpdate, OpsRejected, type FetchedProgress } from '../shared/sync.js'
@@ -22,7 +27,6 @@ export class ApiError extends Error {
 }
 
 // The document is read part by part: one part this build cannot read never hides the rest.
-const ProgressAnswerSchema = z.object({ progress: z.unknown(), notModified: z.boolean() })
 const ChoiceAnswerSchema = z.object({ pair: z.string().nullable() })
 const AckAnswerSchema = z.object({ ack: AckSchema })
 const ExtraAnswerSchema = z.union([
@@ -38,11 +42,23 @@ export interface ExtraLessonInput {
   readonly topic: Topic
 }
 
+export interface DictionaryApi {
+  search(request: SearchRequest, offset: number): Promise<SearchReply>
+  word(pair: string, id: string): Promise<WordReply>
+  falseFriends(pair: string): Promise<readonly FalseFriendEntry[]>
+  sources(): Promise<SourcesReply>
+  /** The download of the packs of a pair, on the hub: its state, and a step a person asked for. */
+  pack(pair: string): Promise<PackStatus>
+  packAsk(pair: string, action: PackAction): Promise<PackStatus>
+}
+
 /** Everything the app asks of the hub. Each call throws on a network failure or a non-2xx answer. */
 export interface LanguageApi {
   catalog(): Promise<Catalog>
   /** The three content requests, each by the name the catalog lists; `loadLevel` and `loadIdioms` (model/level-loader) cache them by hash. */
   readonly files: LevelFetchers
+  /** The stories of a pair and each one of them. Only for a pair the catalog lists some for. */
+  readonly stories: StoryFetchers
   placement(pair: string): Promise<PlacementTest>
   /** The grammar spine of a pair (the labels of its grammar points). Only for a pair the catalog lists one for: the hub answers 404 otherwise. */
   grammar(pair: string): Promise<GrammarSpine>
@@ -54,6 +70,8 @@ export interface LanguageApi {
   /** The pair the person chose last, kept on the hub so it follows them to a new phone or browser; null when none is kept. */
   choice(): Promise<string | null>
   chooseOnHub(pair: string): Promise<void>
+  /** The dictionary (`dictionary/*`): every answer is read by the shared schema, so a hub that answers something else is a failure, never a half-drawn page. */
+  readonly dictionary: DictionaryApi
 }
 
 /**
@@ -119,13 +137,14 @@ export function useLanguageApi(): LanguageApi {
         },
         idioms: async (entry) => contentOrThrow(readContent(IdiomDeckSchema, json(await request(`/idioms/${levelPath(entry)}`)))),
       },
+      stories: {
+        storyIndex: async (pair) => readStoryIndex(json(await request(`/stories/${encodeURIComponent(pair)}`))),
+        story: async (pair, id) => readStory(json(await request(`/story/${encodeURIComponent(pair)}/${encodeURIComponent(id)}`))),
+      },
       placement: async (pair) => contentOrThrow(readPlacement(json(await request(`/placement/${encodeURIComponent(pair)}`)))),
       grammar: async (pair) => contentOrThrow(readContent(GrammarSpineSchema, json(await request(`/grammar/${encodeURIComponent(pair)}`)))),
       progress: async (pair, knownRev) => {
-        const answer = ProgressAnswerSchema.parse(json(await requestProgress(`/progress?pair=${encodeURIComponent(pair)}&rev=${knownRev}`)))
-        if (answer.notModified) return { progress: null, notModified: true }
-        const read = answer.progress === null ? null : readProgress(answer.progress, pair, new Date(), deviceTimeZone())
-        return { progress: read === null ? null : read.progress, notModified: false }
+        return fetchedFrom(json(await requestProgress(`/progress?pair=${encodeURIComponent(pair)}&rev=${knownRev}`)), pair, new Date(), deviceTimeZone())
       },
       sendOps: async (pair, ops) => {
         try {
@@ -141,6 +160,14 @@ export function useLanguageApi(): LanguageApi {
       },
       chooseOnHub: async (pair) => {
         await request('/choice', { method: 'POST', body: JSON.stringify({ pair }) })
+      },
+      dictionary: {
+        search: async (query, offset) => SearchReplySchema.parse(json(await request(dictionaryPaths.search(query, offset)))),
+        word: async (pair, id) => WordReplySchema.parse(json(await request(dictionaryPaths.word(pair, id)))),
+        falseFriends: async (pair) => FalseFriendsReplySchema.parse(json(await request(dictionaryPaths.falseFriends(pair)))).entries,
+        sources: async () => SourcesReplySchema.parse(json(await request(dictionaryPaths.sources))),
+        pack: async (pair) => PackStatusSchema.parse(json(await request(dictionaryPaths.pack(pair)))),
+        packAsk: async (pair, action) => PackStatusSchema.parse(json(await request(dictionaryPaths.packAsk, { method: 'POST', body: JSON.stringify({ pair, action }) }))),
       },
       extraLesson: async (input) => ExtraAnswerSchema.parse(json(await request('/extra-lesson', { method: 'POST', body: JSON.stringify(input) }))),
     }

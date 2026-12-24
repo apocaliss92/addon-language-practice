@@ -77,7 +77,7 @@ const modules: readonly LevelContent[] = [
 const context: TopicContext = {
   lessons: lessonFactsOf(modules),
   spine: new Map([['mit-dative', 'mit, zu, aus + dativo'], ['weil', 'Perché: weil, denn']]),
-  names: { articles: `Articoli: ${articleNamesOf(profileOf('de'))}`, meaning: 'Cosa significano le parole', spelling: 'Come si scrive', other: 'Altri errori' },
+  names: { articles: `Articoli: ${articleNamesOf(profileOf('de'))}`, meaning: 'Cosa significano le parole', spelling: 'Come si scrive', sentences: 'Verbi con la preposizione', forms: 'Le forme delle parole', other: 'Altri errori' },
 }
 
 const AT = (minute: number): Date => new Date(`2030-03-01T10:${String(minute).padStart(2, '0')}:00Z`)

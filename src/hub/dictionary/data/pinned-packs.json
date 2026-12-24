@@ -1,0 +1,45 @@
+{
+  "release": "dictionary-packs-v3",
+  "format": 3,
+  "source": "wikdict",
+  "sourceDate": "2026-11-25",
+  "licence": "CC BY-SA 4.0",
+  "packs": [
+    {
+      "file": "de-it.sqlite",
+      "head": "de",
+      "target": "it",
+      "bytes": 31739904,
+      "sha256": "3e64d926344de93644a09735f37b7d707da5e647571e3f882f2c48aee9811b98",
+      "entries": 65321,
+      "forms": 250817
+    },
+    {
+      "file": "it-de.sqlite",
+      "head": "it",
+      "target": "de",
+      "bytes": 10301440,
+      "sha256": "4e140ea9833296e50ae209c8a479673c63ab208acf0f19ecbefa254b04baab95",
+      "entries": 52633,
+      "forms": 0
+    },
+    {
+      "file": "en-it.sqlite",
+      "head": "en",
+      "target": "it",
+      "bytes": 19349504,
+      "sha256": "a0ee0be149269693b6575489ced9ea046bb4a30ea67f3b779aa28b85f41d7ab2",
+      "entries": 88164,
+      "forms": 0
+    },
+    {
+      "file": "it-en.sqlite",
+      "head": "it",
+      "target": "en",
+      "bytes": 14110720,
+      "sha256": "27ff178f3bd6f961b6bd2c2e9f07c9ed52a3b8fce40068cc7b03887cc08e156e",
+      "entries": 71616,
+      "forms": 0
+    }
+  ]
+}

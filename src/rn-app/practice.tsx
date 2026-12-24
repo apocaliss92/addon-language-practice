@@ -10,6 +10,7 @@ import { useLanguageApi, type LanguageApi } from './api.js'
 import { ContentCache } from './model/content-cache.js'
 import { cachedFetchers, catalogThroughCache } from './model/cached-fetchers.js'
 import { unitRefsOf, type UnitRef } from './model/downloads.js'
+import { useStoryShelf, type PairStories } from './use-story-shelf.js'
 import { useDownloads, type Downloads } from './use-downloads.js'
 import { useFileStore } from './use-file-store.js'
 import { HashCache, catalogAskOf, contentStateOf, keepEqualLevels, loadIdioms, loadLevelsTolerant, type ContentProgress, type ContentState, type UnreadableLevel } from './model/level-loader.js'
@@ -38,6 +39,8 @@ export interface Practice {
   readonly gapsByLevel: Readonly<Record<string, readonly UnitGap[]>>
   /** Units on the phone and the download queue; null where the host has no file system (nothing can be kept). */
   readonly downloads: Downloads | null
+  /** The stories of the active pair; null while the catalog is not read, or when it lists none. */
+  readonly stories: PairStories | null
   /** Every unit of the active pair, with its size. */
   readonly unitRefs: readonly UnitRef[]
   /** The learner opened a lesson: its unit is kept on the phone as read, no request. */
@@ -243,6 +246,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   /** What the phone holds for the active pair, as far as it is known; null before the first read and after a failed move. */
   const syncing = useRef(false)
   const syncAgain = useRef(false)
+  const waitingLogged = useRef(0)
   /** Operations of changes made while a sync was in flight; the sync's result does not contain them. */
   const during = useRef<readonly ProgressOp[]>([])
   const deviceId = useRef(Math.random().toString(36).slice(2, 8))
@@ -315,6 +319,12 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
         setSyncPending(pending)
         if (result.error instanceof AppNeedsUpdate) setNeedsUpdate(true)
         if (result.rejected > 0) logger.warn('language-practice', 'the hub refused some changes for good; each was dropped alone, the rest landed', { rejected: String(result.rejected), reasons: result.refused.map((r) => `${r.op.op}: ${r.reason}`).join('; ') })
+        // Said when the number changes, not at every sync against a hub that still cannot take them.
+        if (result.error === null && result.waiting !== waitingLogged.current) {
+          waitingLogged.current = result.waiting
+          if (result.waiting > 0) logger.warn('language-practice', 'the hub does not take some kinds of change yet; they stay on this phone and are sent once it does', { waiting: String(result.waiting), kinds: [...new Set(result.state.outbox.map((op) => op.op))].join(', ') })
+          else logger.info('language-practice', 'the hub now takes the changes that were waiting on this phone', {})
+        }
         if (result.error !== null) logger.warn('language-practice', 'progress kept on the phone; the hub did not take it', { error: messageOf(result.error) })
       } while (syncAgain.current)
     } finally {
@@ -416,6 +426,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
 
   const unitRefs = useMemo(() => unitRefsOf(catalog, pair, modules, gapsByLevel), [catalog, pair, modules, gapsByLevel])
   const downloads = useDownloads(cache, api.files, unitRefs)
+  const stories = useStoryShelf(api.stories, cache, catalog, pair, unitRefs, downloads)
   const keepUnitOf = useCallback(
     (lessonId: string): void => {
       const unit = modules.flatMap((m) => m.units).find((u) => u.lessons.some((l) => l.id === lessonId))
@@ -426,8 +437,8 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   )
 
   const value = useMemo<Practice>(
-    () => ({ ready, api, catalog, content, missingUnits, gapsByLevel, downloads, unitRefs, keepUnitOf, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, loadIdioms: readIdioms }),
-    [ready, api, catalog, content, missingUnits, gapsByLevel, downloads, unitRefs, keepUnitOf, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, readIdioms],
+    () => ({ ready, api, catalog, content, missingUnits, gapsByLevel, downloads, stories, unitRefs, keepUnitOf, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, loadIdioms: readIdioms }),
+    [ready, api, catalog, content, missingUnits, gapsByLevel, downloads, stories, unitRefs, keepUnitOf, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, readIdioms],
   )
   return <PracticeContext.Provider value={value}>{children}</PracticeContext.Provider>
 }

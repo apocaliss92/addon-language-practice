@@ -7,9 +7,11 @@
  * sends the queue in bounded batches.
  */
 import { applyIdMap, applyIdMapToOps, idMapOf } from './id-maps.js'
-import { emptyProgress, mergeLessonRecords, mergeProgress, type LessonRecord, type Progress, type StoredCard } from './progress.js'
+import { ACTIVITIES, activitiesFrom, emptyProgress, mergeLessonRecords, mergeProgress, type LessonRecord, type Progress, type StoredCard } from './progress.js'
 import { mergeMistake, type Mistake } from './mistakes.js'
-import { MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_MISTAKES_PER_OP, MAX_OPS_PER_BATCH, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
+import { mergeStories, type StoryRecords } from './story-progress.js'
+import { squeezedDatedOps, withHubDates, withKeptDatedOps } from './dated-ops.js'
+import { FIRST_OP_KINDS, MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_MISTAKES_PER_OP, MAX_OPS_PER_BATCH, MAX_STORIES_PER_OP, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
 
 export interface SyncState {
   readonly progress: Progress
@@ -30,6 +32,11 @@ export interface FetchedProgress {
   readonly progress: Progress | null
   /** The hub's revision still equals the one asked about: nothing to merge. */
   readonly notModified: boolean
+  /**
+   * The kinds of operation the hub said it takes. Absent from a hub that does not say: it is then sent only
+   * the kinds every hub has taken (`FIRST_OP_KINDS`).
+   */
+  readonly takes?: readonly string[]
 }
 
 export interface SyncPort {
@@ -54,6 +61,11 @@ export interface SyncResult {
   readonly rejected: number
   /** The refused operations and the hub's reason, for the log. */
   readonly refused: readonly RefusedOp[]
+  /**
+   * Operations of a kind this hub does not take yet, left in the queue unsent: they go the first time the hub
+   * says it takes them. Zero when the hub could not be asked.
+   */
+  readonly waiting: number
 }
 
 export interface RefusedOp {
@@ -83,6 +95,7 @@ export function coalesceOutbox(outbox: readonly ProgressOp[], newId: () => strin
   const days = new Set<string>()
   const daily = new Map<string, Set<string>>()
   const mistakes = new Map<string, Mistake>()
+  let stories: StoryRecords = {}
   for (const op of outbox) {
     if (op.op === 'cards') for (const [id, card] of Object.entries(op.cards)) cards.set(id, card)
     else if (op.op === 'lesson') {
@@ -94,7 +107,8 @@ export function coalesceOutbox(outbox: readonly ProgressOp[], newId: () => strin
         const have = mistakes.get(id)
         mistakes.set(id, have === undefined ? entry : mergeMistake(have, entry))
       }
-    } else if (op.op === 'daily') daily.set(op.day, new Set([...(daily.get(op.day) ?? []), ...op.blocks]))
+    } else if (op.op === 'stories') stories = mergeStories(stories, op.stories)
+    else if (op.op === 'daily') daily.set(op.day, new Set([...(daily.get(op.day) ?? []), ...op.blocks]))
   }
   const out: ProgressOp[] = []
   for (const [lessonId, { id, record }] of lessons) out.push({ op: 'lesson', id, lessonId, record })
@@ -103,8 +117,11 @@ export function coalesceOutbox(outbox: readonly ProgressOp[], newId: () => strin
   const dayList = [...days].toSorted()
   for (let i = 0; i < dayList.length; i += MAX_DAYS_PER_OP) out.push({ op: 'days', id: newId(), days: dayList.slice(i, i + MAX_DAYS_PER_OP) })
   for (const [day, blocks] of daily) out.push({ op: 'daily', id: newId(), day, blocks: [...blocks].slice(0, 50) })
+  const storyEntries = Object.entries(stories)
+  for (let i = 0; i < storyEntries.length; i += MAX_STORIES_PER_OP) out.push({ op: 'stories', id: newId(), stories: Object.fromEntries(storyEntries.slice(i, i + MAX_STORIES_PER_OP)) })
   const mistakeEntries = [...mistakes]
   for (let i = 0; i < mistakeEntries.length; i += MAX_MISTAKES_PER_OP) out.push({ op: 'mistakes', id: newId(), entries: Object.fromEntries(mistakeEntries.slice(i, i + MAX_MISTAKES_PER_OP)) })
+  out.push(...squeezedDatedOps(outbox, newId))
   return coalesceSettings([...out, ...outbox.filter((op) => op.op === 'settings')])
 }
 
@@ -134,15 +151,25 @@ function takeBatch(outbox: readonly ProgressOp[]): { readonly batch: readonly Pr
   return { batch: outbox.slice(0, count), rest: outbox.slice(count) }
 }
 
-function withHubSettings(progress: Progress, hub: Pick<Progress, 'level' | 'reminder' | 'reviewMinutes' | 'activities' | 'settingsRev'>): Progress {
+function withHubSettings(progress: Progress, hub: Pick<Progress, 'level' | 'reminder' | 'reviewMinutes' | 'activities' | 'activitiesKnown' | 'settingsRev'>): Progress {
   return {
     ...progress,
     level: hub.level,
     reminder: hub.reminder,
     reviewMinutes: hub.reviewMinutes,
-    activities: hub.activities,
+    activities: activitiesFrom(hub.activities, hub.activitiesKnown, progress.activities),
     settingsRev: hub.settingsRev,
   }
+}
+
+/**
+ * The hub's document as this phone sees it. A document that does not say how many review activities it knew
+ * says nothing about the ones added since: for those the phone's own choice stands, so an answer that does
+ * not know a setting neither changes it nor looks like a difference to send back.
+ */
+function asSeenFrom(remote: Progress, local: Progress): Progress {
+  if (remote.activitiesKnown !== undefined) return remote
+  return { ...remote, activities: activitiesFrom(remote.activities, undefined, local.activities), activitiesKnown: ACTIVITIES.length }
 }
 
 /**
@@ -160,7 +187,8 @@ function adoptAck(progress: Progress, ack: Ack, outbox: readonly ProgressOp[]): 
   const settled = hasPendingSettings(outbox) ? progress : withHubSettings(progress, ack.settings)
   // Our own batch moved the hub revision by one: when that is all that moved, nobody else wrote.
   const ours = ack.rev === progress.rev + (ack.applied > 0 ? 1 : 0)
-  return ours ? { ...settled, rev: ack.rev } : settled
+  const dated = withHubDates(settled, ack, outbox)
+  return ours ? { ...dated, rev: ack.rev } : dated
 }
 
 /**
@@ -184,10 +212,14 @@ export async function runSync(initial: SyncState, port: SyncPort, newId: () => s
   const refused: RefusedOp[] = []
   const pair = progress.pair
   const wasDirty = state.dirty === true
+  /** Null until the hub answered: nothing is sent before. */
+  let takes: readonly string[] | null = null
+  const sendable = (): readonly ProgressOp[] => outbox.filter((op) => takes !== null && takes.includes(op.op))
   const result = (error: unknown): SyncResult => {
     // Only a clean, whole pass clears the flag. A refused operation is dropped for good, so after a clean pass nothing is left to retry.
     const dirty = error !== null && (wasDirty || refused.length > 0)
-    return { state: { progress, outbox, ...(dirty ? { dirty: true } : {}) }, error, rejected: refused.length, refused }
+    const waiting = takes === null ? 0 : outbox.length - sendable().length
+    return { state: { progress, outbox, ...(dirty ? { dirty: true } : {}) }, error, rejected: refused.length, refused, waiting }
   }
   const leave = (ops: readonly ProgressOp[]): void => {
     outbox = outbox.filter((op) => !ops.includes(op))
@@ -214,13 +246,15 @@ export async function runSync(initial: SyncState, port: SyncPort, newId: () => s
   try {
     // A queue that cannot be trusted asks for the hub's whole document, whatever revision the phone holds.
     const fetched = await port.fetch(pair, wasDirty ? 0 : progress.rev)
+    takes = fetched.takes ?? FIRST_OP_KINDS
     if (!fetched.notModified || wasDirty) {
       // A hub that has not read the map yet may still hold the old ids: they are moved before the two documents meet.
-      const remote = fetched.progress === null ? emptyProgress(pair, now) : applyIdMap(fetched.progress, idMapOf(pair))
+      const remote = fetched.progress === null ? emptyProgress(pair, now) : asSeenFrom(applyIdMap(fetched.progress, idMapOf(pair)), progress)
       progress = fetched.progress === null ? progress : adoptRemote(progress, remote, outbox)
-      outbox = diffOps(remote, progress, newId)
+      outbox = withKeptDatedOps(outbox, diffOps(remote, progress, newId), newId)
     }
-    while (outbox.length > 0) await sendBatch(takeBatch(outbox).batch)
+    // An operation of a kind this hub does not take is neither sent nor dropped: it waits for a hub that takes it.
+    while (sendable().length > 0) await sendBatch(takeBatch(sendable()).batch)
     return result(null)
   } catch (error) {
     return result(error)

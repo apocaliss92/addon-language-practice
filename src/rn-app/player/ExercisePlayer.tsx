@@ -5,8 +5,8 @@ import type { Exercise, Language } from '../../shared/content-schema.js'
 import type { LessonRecord } from '../../shared/progress.js'
 import type { DeviceCapabilities } from '../capabilities.js'
 import { openLesson } from '../model/lesson-open.js'
-import { MAX_ASKS, attemptOf, currentExercise, progressOf, summarise, type Session, type SessionSummary, type Settled, type SkillGroup, type Step } from '../model/session.js'
-import { mountFlow, settleAndAdvance, skipAndAdvance, type FlowEnds } from '../model/player-flow.js'
+import { MAX_ASKS, attemptOf, currentExercise, goBack, progressOf, summarise, type Session, type SessionSummary, type Settled, type SkillGroup, type Step } from '../model/session.js'
+import { mountFlow, passAndAdvance, settleAndAdvance, skipAndAdvance, type FlowEnds } from '../model/player-flow.js'
 import { advanceStep, storeStep } from '../model/settle-step.js'
 import type { SaveNotice } from '../model/save-notice.js'
 import { Bar } from '../path/Bar.js'
@@ -33,6 +33,8 @@ export interface ExercisePlayerProps {
   readonly onExit: () => void
   /** Placement shows no right answer and asks nothing twice: the learner is being placed, not taught. */
   readonly silent?: boolean
+  /** The lesson was finished before: every exercise can be passed over with "Next", which stores nothing. Never in a silent run. */
+  readonly passable?: boolean
   /** The "Not saved" line, when an answer is not safely stored. */
   readonly saving?: SaveNotice | null
 }
@@ -42,7 +44,7 @@ export interface ExercisePlayerProps {
  * back before the end. Exercises this device cannot do (no voice, no speech recognition) are never shown and never
  * stored. Every answer is stored as it is checked, so leaving at any point resumes at the next exercise.
  */
-export function ExercisePlayer({ title, exercises, language, caps, onFinish, onSettled, record, onExit, silent = false, saving = null }: ExercisePlayerProps): React.JSX.Element {
+export function ExercisePlayer({ title, exercises, language, caps, onFinish, onSettled, record, onExit, silent = false, passable = false, saving = null }: ExercisePlayerProps): React.JSX.Element {
   const t = useAppT()
   const { spacing } = useTheme()
   const [opened] = useState(() => openLesson(exercises, record, caps, silent ? 1 : MAX_ASKS))
@@ -68,7 +70,7 @@ export function ExercisePlayer({ title, exercises, language, caps, onFinish, onS
         <Bar fraction={total === 0 ? 0 : done / total} />
       </View>
       {exercise === null ? null : (
-        <ExerciseStage key={`${exercise.id}:${attemptOf(session, exercise.id)}`} exercise={exercise} session={session} language={language} seed={`${title}:${attemptOf(session, exercise.id)}`} silent={silent} saving={saving} onStore={store} onAdvance={advance} onSettle={(step) => settleAndAdvance(step, ends)} onSkip={skip} />
+        <ExerciseStage key={`${exercise.id}:${attemptOf(session, exercise.id)}`} exercise={exercise} session={session} language={language} seed={`${title}:${attemptOf(session, exercise.id)}`} silent={silent} saving={saving} onStore={store} onAdvance={advance} onSettle={(step) => settleAndAdvance(step, ends)} onSkip={skip} pass={passable && !silent ? { onNext: () => passAndAdvance(session, ends), onBack: session.back.length === 0 ? null : () => setSession(goBack(session)) } : null} />
       )}
     </KeyboardAvoidingView>
   )

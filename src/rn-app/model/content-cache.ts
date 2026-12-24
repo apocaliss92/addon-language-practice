@@ -1,6 +1,6 @@
 /**
  * What the phone keeps of the course so it opens with no network: the catalog, the level indexes and
- * the idiom decks (small, kept whenever they are read) and the unit files the learner opened or downloaded.
+ * the idiom decks and the list of the stories (small, kept whenever they are read), the stories opened and the unit files the learner opened or downloaded.
  * Files are named by the hash the catalog lists, so a changed file is a new name and an old one is never
  * read as the new. Every write is best effort: a full or missing store leaves the app working online.
  */
@@ -8,7 +8,17 @@ import { UnitFileSchema, contentOrThrow, readContent } from '../../shared/conten
 import type { UnitStatus } from './download-queue.js'
 import { FileStoreError, type FileStore, type WriteFailure } from './file-store.js'
 
-export type CacheKind = 'index' | 'unit' | 'idioms'
+export type CacheKind = 'index' | 'unit' | 'idioms' | 'stories' | 'story'
+
+/** The kept text as a value, or null when it does not read (a half-written or older file is a miss, never a crash). */
+export function parsed<T>(text: string | null, read: (raw: unknown) => T): T | null {
+  if (text === null) return null
+  try {
+    return read(JSON.parse(text))
+  } catch {
+    return null
+  }
+}
 
 const nameOf = (kind: CacheKind, hash: string): string => `${kind}-${hash}.json`
 const CATALOG = 'catalog.json'
@@ -60,7 +70,7 @@ export class ContentCache {
       return
     }
     for (const name of names) {
-      const match = /^(index|unit|idioms)-(.+)\.json$/.exec(name)
+      const match = /^(index|unit|idioms|stories|story)-(.+)\.json$/.exec(name)
       const hash = match?.[2]
       if (match === null || hash === undefined || referenced.has(hash)) continue
       try {

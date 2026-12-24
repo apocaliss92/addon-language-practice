@@ -28,7 +28,7 @@ function Status({ row }: { readonly row: IdiomRow }): React.JSX.Element {
 }
 
 /** The right of an idiom's row: its level and state, then its play button. Pressing the button reads the idiom and does not open it. */
-function IdiomRight({ row }: { readonly row: IdiomRow }): React.JSX.Element {
+export function IdiomRight({ row }: { readonly row: IdiomRow }): React.JSX.Element {
   const { spacing } = useTheme()
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>

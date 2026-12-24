@@ -8,8 +8,12 @@ import type { z } from 'zod'
 import { LevelSchema } from './content-schema.js'
 import { applyIdMap, idMapOf } from './id-maps.js'
 import { capMistakes, MistakeSchema } from './mistakes.js'
+import { isDictionaryId } from './dictionary/ids.js'
+import { capWords, StoredWordSchema } from './dictionary/review-words.js'
+import { capNotes, NoteSchema } from './notes.js'
 import {
   ACTIVITIES,
+  activitiesFrom,
   DaySchema,
   DEFAULT_REMINDER,
   DEFAULT_REVIEW_MINUTES,
@@ -26,6 +30,7 @@ import {
   StoredCardSchema,
   type Progress,
 } from './progress.js'
+import { capStories, StoryRecordSchema } from './story-progress.js'
 import { FALLBACK_ZONE, zoneFromUtcOffset } from './time-zone.js'
 
 export interface DroppedPart {
@@ -147,17 +152,28 @@ function readOr<S extends z.ZodType>(schema: S, value: unknown, fallback: z.infe
  * Ids this version does not know are ignored; a set with nothing left (an id that no longer exists, such as
  * a retired activity, was all that was stored) means "everything on", and is not damage.
  */
-function readActivities(value: unknown, dropped: DroppedPart[]): Progress['activities'] {
+function readActivities(value: unknown, known: unknown, dropped: DroppedPart[]): Progress['activities'] {
   if (value === undefined) return ACTIVITIES
   if (!Array.isArray(value) || value.some((id) => typeof id !== 'string')) {
     dropped.push({ part: 'activities', count: 1 })
     return ACTIVITIES
   }
-  const known = ACTIVITIES.filter((id) => value.includes(id))
-  return known.length === 0 ? ACTIVITIES : known
+  const chosen = value.filter((id): id is string => typeof id === 'string')
+  const on = activitiesFrom(chosen, typeof known === 'number' ? known : undefined)
+  // Nothing of what was chosen exists any more: the choice is gone, not "only the new ones".
+  return ACTIVITIES.some((id) => chosen.includes(id)) ? on : ACTIVITIES
 }
 
 const count = (value: unknown): number => (typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : 0)
+
+/** The dictionary words in review; an entry under an id that is not a dictionary word is dropped like an unreadable one. */
+function readWords(value: unknown, dropped: DroppedPart[]): Progress['words'] {
+  const read = readMap(value, StoredWordSchema, 'words', dropped)
+  const bad = Object.keys(read).filter((id) => !isDictionaryId(id))
+  if (bad.length === 0) return read
+  dropped.push({ part: 'words', count: bad.length })
+  return Object.fromEntries(Object.entries(read).filter(([id]) => isDictionaryId(id)))
+}
 
 /**
  * Reads one stored value as a progress. `fallbackPair` stands in for a missing pair (the row key knows
@@ -185,10 +201,14 @@ export function readProgress(raw: unknown, fallbackPair: string | null, now: Dat
     days: normalizeDays(readDays(source['days'], dropped)),
     daily: normalizeDaily(readDaily(source['daily'], dropped)),
     mistakes: capMistakes(readMap(source['mistakes'], MistakeSchema, 'mistakes', dropped)),
+    words: capWords(readWords(source['words'], dropped)),
+    notes: capNotes(readMap(source['notes'], NoteSchema, 'notes', dropped)),
+    stories: capStories(readMap(source['stories'], StoryRecordSchema, 'stories', dropped)),
     reminder: readOr(ReminderSchema, source['reminder'], DEFAULT_REMINDER, 'reminder', dropped),
     reviewMinutes: readOr(ReviewMinutesSchema, source['reviewMinutes'], DEFAULT_REVIEW_MINUTES, 'reviewMinutes', dropped),
     reviewMinutesToday: readOr(ReviewTodaySchema, source['reviewMinutesToday'] ?? null, null, 'reviewMinutesToday', dropped),
-    activities: readActivities(source['activities'], dropped),
+    activities: readActivities(source['activities'], source['activitiesKnown'], dropped),
+    activitiesKnown: ACTIVITIES.length,
     settingsRev: count(source['settingsRev']),
     rev: count(source['rev']),
     updatedAt: typeof updatedAt === 'string' && updatedAt.length > 0 ? updatedAt : now.toISOString(),

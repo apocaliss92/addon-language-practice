@@ -1,0 +1,70 @@
+/**
+ * The words of the course that have a second form as right as the one the content stores, by what would be asked. Asking
+ * for one of them would call a right answer wrong, so they are not asked. Reviewed by hand against the stored forms;
+ * a word added to the course with two right forms belongs here.
+ */
+import type { FormKind } from './form-cards.js'
+
+export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = {
+  // backst / bäckst; ich handle / handele, and the like.
+  present: new Set(['backen', 'handeln', 'zweifeln', 'lagern', 'erweitern']),
+  // The perfect of a modal verb is normally made with its infinitive (hat kommen können), not with the stored participle; gesendet / gesandt.
+  perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen', 'senden']),
+  // backte / buk, sendete / sandte.
+  preterite: new Set(['backen', 'senden']),
+  plural: new Set([
+    // Pizzas / Pizzen, Konten / Kontos, Balkone / Balkons.
+    ...['Pizza', 'Konto', 'Balkon', 'Karton', 'Parfüm', 'Zahnpasta', 'Denkmal', 'Geschmack', 'Park', 'Schal', 'Stau', 'Thema', 'Risiko', 'Visum', 'Wort', 'Taxi', 'Onkel'],
+    // A second plural the dictionaries list beside the stored one: Motoren / Motore, Lager / Läger, Picknicks / Picknicke, Briefkästen / Briefkasten, Läden / Laden,
+    // Streiks / Streike, Schwäger / Schwager, Passwörter / Passworte.
+    // `Mund` is asked: its other plurals are marked rare or poetic, and a second form counts only when a dictionary lists it unmarked.
+    ...['Motor', 'Lager', 'Picknick', 'Briefkasten', 'Laden', 'Streik', 'Schwager', 'Passwort'],
+    // A second plural by region or in everyday speech: Jungen / Jungs, Dinge / Dinger, Cremes / Cremen, Wagen / Wägen, Waggons / Waggone.
+    ...['Junge', 'Ding', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon'],
+    // After a number the word stays as it is: `drei Euro`, `zwei Stück`, `zehn Grad`, `drei Paar Schuhe`, `zwei Bier`, `zwei Kaffee`.
+    // `Glas` is asked: the card writes the article (`die ___`), and with it only `Gläser` is right.
+    ...['Euro', 'Cent', 'Gramm', 'Kilo', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee'],
+  ]),
+  comparative: new Set([
+    // nasser / nässer, gesünder / gesunder.
+    ...['nass', 'glatt', 'schmal', 'gesund', 'ungesund'],
+    // The `e` of the ending may go where a dictionary lists both: sauberer / saubrer, leckerer / leckrer, sicherer / sichrer, bitterer / bittrer.
+    // `trocken` is asked like `offen` and `selten`: no dictionary lists `trockner`. So is `wenig`: `minder` is a word of its own.
+    ...['sauber', 'lecker', 'sicher', 'bitter'],
+  ]),
+}
+
+/**
+ * Verbs that make the perfect with both auxiliaries, by meaning, by object or by region: the auxiliary is written and
+ * only the participle is asked. `Er ist nach Rom gefahren` and `er hat den Bus gefahren`, `ist geflogen` and
+ * `hat die Maschine geflogen`, `ich habe gefroren` and `der See ist gefroren`, `ist gelaufen` and `hat sich eine Blase gelaufen`.
+ */
+export const EITHER_AUXILIARY: ReadonlySet<string> = new Set([
+  ...['schwimmen', 'tauchen', 'klettern', 'joggen', 'stehen', 'liegen', 'sitzen', 'hängen', 'fahren', 'fliegen', 'frieren', 'laufen'],
+  // `Das Eis ist geschmolzen` and `die Sonne hat das Eis geschmolzen`, `das Haus ist verbrannt` and `er hat den Brief verbrannt`, `hat` or `ist gesurft`.
+  ...['schmelzen', 'verbrennen', 'surfen'],
+])
+
+/**
+ * Nouns whose plural is written in the content and hardly ever said: the months and the days of the week (`jeden Mittwoch`,
+ * `mittwochs`), and the nouns whose own meaning tells the learner they are nearly always singular (`Herkünfte`, `Verbräuche`).
+ */
+export const RARE_PLURALS: ReadonlySet<string> = new Set([
+  ...['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'],
+  ...['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+  ...['Wirklichkeit', 'Sicherheit', 'Himmel', 'Vergangenheit', 'Klimawandel', 'Erwärmung', 'Verbrauch', 'Anzahl', 'Zunahme', 'Sonnenenergie', 'Windkraft'],
+  ...['Erdöl', 'Atomkraft', 'Nahverkehr', 'Trockenheit', 'Spam', 'Privatsphäre', 'Betrug', 'Mitte', 'Gastfreundschaft', 'Herkunft'],
+  ...['Einsamkeit', 'Verzweiflung'],
+  ...['Verdacht', 'Flucht', 'Inflation', 'Nachfrage', 'Gedächtnis', 'Abitur'],
+  // The dictionary marks the plural rare: `Frühstücke`.
+  'Frühstück',
+])
+
+/** Adjectives whose comparative is written in the content and hardly ever said: the dictionary marks it rare (`bereiter`, `erleichterter`, `machbarer`). */
+export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig', 'machbar'])
+
+/**
+ * Adjectives with two superlatives as right as each other (`am genauesten`, `am genausten`). The superlative is never asked, only written
+ * under the comparative; for these it is left out, as the perfect of `senden` is under its preterite.
+ */
+export const TWO_RIGHT_SUPERLATIVES: ReadonlySet<string> = new Set(['genau', 'ungenau'])

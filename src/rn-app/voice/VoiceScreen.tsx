@@ -10,10 +10,11 @@ import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
 import { useVoice } from '../voice.js'
 import { useLearnedLanguage, voiceWordsOf } from '../voice-texts.js'
+import { ReadySteps } from './ReadySteps.js'
 import { VoiceList } from './VoiceList.js'
 
 const SPEAK_STATE: Readonly<Record<SpeakState, string>> = { unknown: 'checking', ready: 'ready', 'no-voice': 'install', unsupported: 'unsupported' }
-const LISTEN_STATE: Readonly<Record<ListenState, string>> = { unknown: 'checking', ready: 'ready', 'no-language': 'no-language', unsupported: 'unsupported', denied: 'denied' }
+const LISTEN_STATE: Readonly<Record<ListenState, string>> = { unknown: 'checking', ready: 'ready', 'not-ready': 'not-ready', 'no-language': 'no-language', unsupported: 'unsupported', denied: 'denied' }
 
 /** Left of a skill: a green check when the phone can do it, else an outlined disc with a hint of what is missing. */
 function SkillDisc({ ready, icon, label }: { readonly ready: boolean; readonly icon: string; readonly label: string }): React.JSX.Element {
@@ -81,6 +82,7 @@ export function VoiceScreen({ onBack }: { readonly onBack: () => void }): React.
             ))}
           </Section>
         ) : null}
+        {voice.status.listen === 'not-ready' ? <ReadySteps words={words} /> : null}
         {voice.status.listen === 'denied' ? (
           <View style={{ gap: spacing.lg }}>
             <Notice icon="mic-off" text={t('voice.body.denied')} />

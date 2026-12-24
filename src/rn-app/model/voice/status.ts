@@ -6,8 +6,8 @@ import type { DeviceCapabilities } from '../../capabilities.js'
  * it is not an answer, so nothing reads it as "absent" (a screen waits, a list says "checking").
  */
 export type SpeakState = 'unknown' | 'ready' | 'no-voice' | 'unsupported'
-/** What its speech recognition can do. `denied` is a permission the learner refused; one never asked is `ready`. */
-export type ListenState = 'unknown' | 'ready' | 'no-language' | 'unsupported' | 'denied'
+/** What its speech recognition can do. `denied` is a permission the learner refused; one never asked is `ready`. `not-ready` is a phone that knows the language and has dictation or its speech files to turn on (`not-ready.ts`). */
+export type ListenState = 'unknown' | 'ready' | 'not-ready' | 'no-language' | 'unsupported' | 'denied'
 
 export interface VoiceStatus {
   readonly speak: SpeakState
@@ -50,7 +50,11 @@ export const isSettled = (status: VoiceStatus): boolean => status.speak !== 'unk
  */
 export const isVoiceSettled = (tag: string | null, status: VoiceStatus): boolean => tag === null || isSettled(status)
 
-/** The yes/no the exercise models read: only a state that can do the work lets an exercise through. */
+/**
+ * The yes/no the exercise models read: a state that can do the work lets an exercise through, and so does one the learner can
+ * fix on the phone, because the exercise itself then says how. A lesson keeps the value it opened with, so a phone made
+ * ready half-way finds its speaking exercises there.
+ */
 export function capabilitiesOf(status: VoiceStatus): DeviceCapabilities {
-  return { speak: status.speak === 'ready', recognise: status.listen === 'ready' }
+  return { speak: status.speak === 'ready', recognise: status.listen === 'ready' || status.listen === 'not-ready' }
 }

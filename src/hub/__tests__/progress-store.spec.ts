@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { NewerDocument, ProgressStore, SHARDS_COLLECTION, TooManyIds, type StoreDoor } from '../progress-store.js'
 import { memoryDoor } from './memory-door.js'
-import { addWords, emptyProgress, setReminder, reviewWord, DEFAULT_REMINDER, type Progress } from '../../shared/progress.js'
+import { addDictionaryWord, addWords, emptyProgress, setReminder, reviewWord, DEFAULT_REMINDER, type Progress, writeNote } from '../../shared/progress.js'
 import { diffOps, type ProgressOp } from '../../shared/progress-ops.js'
 import { RATING } from '../../shared/fsrs.js'
+import { placeInStory, readStoryChapter } from '../../shared/story-progress.js'
 import { finishLesson } from '../../shared/__tests__/fixtures.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
@@ -63,6 +64,15 @@ describe('ProgressStore', () => {
     expect(got?.completed['l1']?.best).toBe(0.9)
     expect(got?.days).toEqual(['2026-03-10'])
     expect(got?.rev).toBe(1)
+  })
+
+  it('keeps the place in a story, and the chapters two devices read of it', async () => {
+    const { store } = await fresh()
+    const phone = readStoryChapter(emptyProgress('it-de', NOW), 'der-brief', 'eins', 'zwei', NOW)
+    const tablet = placeInStory(emptyProgress('it-de', NOW), 'der-brief', { chapter: 'drei', paragraph: 4 }, new Date(NOW.getTime() + 1000))
+    await store.apply('u1', 'it-de', opsFor(phone))
+    await store.apply('u1', 'it-de', opsFor(tablet))
+    expect((await store.get('u1', 'it-de'))?.stories['der-brief']).toMatchObject({ read: ['eins'], chapter: 'drei', paragraph: 4 })
   })
 
   it('keeps each user apart', async () => {
@@ -386,5 +396,40 @@ describe('a learner past any course', () => {
     for (const id of ['l1', 'l2', 'l3', 'l4']) lessons = finishLesson(lessons, id, 0.9, NOW, 'UTC')
     await expect(store.apply('u1', 'en-it', opsFor(lessons))).rejects.toThrow(/too many lessons/)
     expect(door.rows.filter((r) => r['userId'] === 'u1')).toEqual([])
+  })
+})
+
+describe('ProgressStore and dictionary words in review', () => {
+  it('keeps a dictionary word and its card across a reload, in a stored value of its own', async () => {
+    const { door, store } = await fresh()
+    const added = addDictionaryWord(addWords(emptyProgress('it-de', NOW), [{ id: 'hund:recognise' }], NOW), 'wd.de.fahren.0000001', { term: 'fahren', meaning: 'andare, guidare', pos: 'verb' }, NOW)
+    if (!added.ok) throw new Error(added.reason)
+    await store.apply('u1', 'it-de', opsFor(added.progress))
+    const read = await store.get('u1', 'it-de')
+    expect(read?.words).toEqual(added.progress.words)
+    expect(Object.keys(read?.cards ?? {}).toSorted()).toEqual(['hund:recognise', 'wd.de.fahren.0000001:recognise'])
+    const shards = (await door.query(SHARDS_COLLECTION, { userId: 'u1', pair: 'it-de' })).map((row) => String(row['shard']))
+    expect(shards).toContain('w')
+  })
+
+  it('a learner with no dictionary word has no such value', async () => {
+    const { door, store } = await fresh()
+    await store.apply('u1', 'it-de', opsFor(addWords(emptyProgress('it-de', NOW), [{ id: 'hund:recognise' }], NOW)))
+    const shards = (await door.query(SHARDS_COLLECTION, { userId: 'u1', pair: 'it-de' })).map((row) => String(row['shard']))
+    expect(shards).not.toContain('w')
+    expect((await store.get('u1', 'it-de'))?.words).toEqual({})
+  })
+})
+
+describe('ProgressStore and the notes on the cards', () => {
+  it('keeps a note across a reload, in a stored value of its own that no other learner reads', async () => {
+    const { door, store } = await fresh()
+    const noted = writeNote(emptyProgress('it-de', NOW), 'hund', 'come hound', NOW)
+    if (noted === null) throw new Error('no room')
+    await store.apply('u1', 'it-de', opsFor(noted))
+    expect((await store.get('u1', 'it-de'))?.notes).toEqual(noted.notes)
+    expect(await store.get('u2', 'it-de')).toBeNull()
+    const shards = (await door.query(SHARDS_COLLECTION, { userId: 'u1', pair: 'it-de' })).map((row) => String(row['shard']))
+    expect(shards).toContain('n')
   })
 })

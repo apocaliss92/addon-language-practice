@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A1",
+  "id": "die-postkarte",
+  "after": "feste-und-reisen",
+  "title": "Die Postkarte",
+  "titleTranslation": "La cartolina",
+  "summary": "Paul riceve una cartolina firmata solo «M.»: qualcuno verrà a cena da lui sabato. Ma chi?",
+  "names": [
+    { "name": "Paul", "kind": "person" },
+    { "name": "Markus", "kind": "person" },
+    { "name": "Max", "kind": "person" },
+    { "name": "Martin", "kind": "person" },
+    { "name": "Sofia", "kind": "person" },
+    { "name": "Sommer", "kind": "person" },
+    { "name": "M", "kind": "person" },
+    { "name": "Parkstraße", "kind": "place" }
+  ],
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author): every sentence, translation, word note and question; not checked by a native speaker",
+    "fixed": 4,
+    "dropped": 0
+  },
+  "chapters": [
+    {
+      "id": "die-postkarte-dein-m",
+      "title": "Dein M.",
+      "titleTranslation": "Tuo M.",
+      "paragraphs": [
+        [
+          {
+            "text": "Es ist Dienstag, und es regnet.",
+            "translation": "È martedì e piove."
+          },
+          {
+            "text": "Paul kommt müde von der Arbeit nach Hause.",
+            "translation": "Paul torna a casa stanco dal lavoro."
+          },
+          {
+            "text": "Vor der Tür liegt eine Postkarte.",
+            "translation": "Davanti alla porta c'è una cartolina."
+          },
+          {
+            "text": "Auf dem Bild sind ein Strand und das Meer.",
+            "translation": "Nella foto ci sono una spiaggia e il mare."
+          }
+        ],
+        [
+          {
+            "text": "Paul liest: „Hallo! Das Wetter auf der Insel ist toll. Am Samstag komme ich nach Hause. Um sieben Uhr besuche ich dich. Ich habe Lust auf Nudeln! Dein M.“",
+            "translation": "Paul legge: «Ciao! Il tempo sull'isola è fantastico. Sabato torno a casa. Alle sette vengo a trovarti. Ho voglia di pasta! Tuo M.»"
+          },
+          {
+            "text": "Auf der Karte steht eine Adresse: Parkstraße 5.",
+            "translation": "Sulla cartolina c'è un indirizzo: Parkstraße 5."
+          },
+          {
+            "text": "Die Adresse ist richtig, aber es steht kein Name auf der Karte.",
+            "translation": "L'indirizzo è giusto, ma sulla cartolina non c'è nessun nome."
+          }
+        ],
+        [
+          {
+            "text": "Wer ist M.?",
+            "translation": "Chi è M.?"
+          },
+          {
+            "text": "Paul ruft seinen Freund Markus an.",
+            "translation": "Paul telefona al suo amico Markus."
+          },
+          {
+            "text": "„Hast du mir eine Postkarte geschickt?“, fragt er.",
+            "translation": "«Mi hai mandato una cartolina?» chiede."
+          },
+          {
+            "text": "„Nein“, antwortet Markus und lacht. „Ich bin im Büro und nicht am Meer.“",
+            "translation": "«No» risponde Markus e ride. «Sono in ufficio, non al mare.»"
+          }
+        ],
+        [
+          {
+            "text": "Dann ruft Paul Max an.",
+            "translation": "Poi Paul telefona a Max."
+          },
+          {
+            "text": "Max ist sein Cousin, und er ist krank.",
+            "translation": "Max è suo cugino, ed è malato."
+          },
+          {
+            "text": "Er hat Fieber und liegt im Bett.",
+            "translation": "Ha la febbre ed è a letto."
+          },
+          {
+            "text": "„Ich habe dir nichts geschrieben“, sagt er.",
+            "translation": "«Non ti ho scritto niente» dice."
+          },
+          {
+            "text": "„Und am Samstag möchte ich nur schlafen!“",
+            "translation": "«E sabato voglio soltanto dormire!»"
+          },
+          {
+            "text": "Paul legt die Karte auf den Tisch.",
+            "translation": "Paul mette la cartolina sul tavolo."
+          },
+          {
+            "text": "M. ist nicht Markus, und M. ist nicht Max.",
+            "translation": "M. non è Markus e M. non è Max."
+          }
+        ]
+      ],
+      "words": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "legen",
+          "term": "legen",
+          "meaning": "mettere, posare (disteso)",
+          "level": "A1",
+          "separable": false,
+          "participle": "gelegt",
+          "preterite": "legte",
+          "auxiliary": "hat",
+          "examples": [
+            {
+              "text": "Paul legt die Karte auf den Tisch.",
+              "translation": "Paul mette la cartolina sul tavolo."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Che cosa manca sulla cartolina?",
+          "options": [
+            "L'indirizzo",
+            "Il nome di chi la riceve",
+            "Il giorno della visita"
+          ],
+          "answer": 1,
+          "explanation": "«Es steht kein Name auf der Karte»: c'è solo l'indirizzo."
+        },
+        {
+          "prompt": "Che cosa vuole mangiare M.?",
+          "options": [
+            "Pasta",
+            "Pizza",
+            "Torta"
+          ],
+          "answer": 0,
+          "explanation": "«Ich habe Lust auf Nudeln!»"
+        },
+        {
+          "prompt": "Perché non può essere stato Max?",
+          "options": [
+            "È al mare",
+            "È in ufficio",
+            "È malato ed è a letto"
+          ],
+          "answer": 2,
+          "explanation": "«Er hat Fieber und liegt im Bett»: Max non è in viaggio."
+        }
+      ]
+    },
+    {
+      "id": "die-postkarte-nudeln",
+      "title": "Nudeln am Samstag",
+      "titleTranslation": "Pasta di sabato",
+      "paragraphs": [
+        [
+          {
+            "text": "Am Freitag spricht Paul mit Frau Sommer.",
+            "translation": "Venerdì Paul parla con la signora Sommer."
+          },
+          {
+            "text": "Sie ist seine Nachbarin.",
+            "translation": "È la sua vicina."
+          },
+          {
+            "text": "Sie ist schon alt, und ihre Ideen sind immer gut.",
+            "translation": "È già anziana e le sue idee sono sempre buone."
+          },
+          {
+            "text": "Paul zeigt ihr die Postkarte.",
+            "translation": "Paul le mostra la cartolina."
+          },
+          {
+            "text": "Sie nimmt ihre Brille und liest.",
+            "translation": "Lei prende gli occhiali e legge."
+          }
+        ],
+        [
+          {
+            "text": "„Wie schön, Sie haben am Samstag Besuch!“, sagt sie.",
+            "translation": "«Che bello, sabato ha visite!» dice."
+          },
+          {
+            "text": "„Aber wer ist M.?“, fragt Paul.",
+            "translation": "«Ma chi è M.?» chiede Paul."
+          },
+          {
+            "text": "„Das sehen Sie am Samstag. Kochen Sie Nudeln, und dann warten Sie!“",
+            "translation": "«Lo vedrà sabato. Cucini la pasta e poi aspetti!»"
+          }
+        ],
+        [
+          {
+            "text": "Am Samstag steht Paul früh auf und geht auf den Markt.",
+            "translation": "Sabato Paul si alza presto e va al mercato."
+          },
+          {
+            "text": "Er kauft Nudeln, Tomaten und Käse.",
+            "translation": "Compra pasta, pomodori e formaggio."
+          },
+          {
+            "text": "Dann räumt er das Wohnzimmer auf und putzt das Bad.",
+            "translation": "Poi mette in ordine il soggiorno e pulisce il bagno."
+          },
+          {
+            "text": "Um sechs Uhr geht er in die Küche.",
+            "translation": "Alle sei va in cucina."
+          },
+          {
+            "text": "Er kocht sehr viele Nudeln, denn M. hat vielleicht viel Hunger.",
+            "translation": "Cucina moltissima pasta, perché forse M. ha molta fame."
+          }
+        ],
+        [
+          {
+            "text": "Um sieben Uhr sind die Nudeln fertig.",
+            "translation": "Alle sette la pasta è pronta."
+          },
+          {
+            "text": "Auf dem Tisch stehen zwei Gläser und eine Flasche Wasser.",
+            "translation": "Sul tavolo ci sono due bicchieri e una bottiglia d'acqua."
+          },
+          {
+            "text": "Paul sitzt auf dem Sofa und wartet.",
+            "translation": "Paul è seduto sul divano e aspetta."
+          },
+          {
+            "text": "Er sieht oft auf die Uhr.",
+            "translation": "Guarda spesso l'orologio."
+          },
+          {
+            "text": "Es ist zehn nach sieben, und M. ist noch nicht gekommen.",
+            "translation": "Sono le sette e dieci e M. non è ancora arrivato."
+          },
+          {
+            "text": "„M. hat mich vergessen“, sagt Paul.",
+            "translation": "«M. si è dimenticato di me» dice Paul."
+          },
+          {
+            "text": "Aber dann klingelt es.",
+            "translation": "Ma poi suonano alla porta."
+          }
+        ]
+      ],
+      "words": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "besuch",
+          "term": "Besuch",
+          "meaning": "visita, visite; anche gli ospiti",
+          "level": "A1",
+          "gender": "masculine",
+          "plural": "Besuche",
+          "examples": [
+            {
+              "text": "„Wie schön, Sie haben am Samstag Besuch!“, sagt sie.",
+              "translation": "«Che bello, sabato ha visite!» dice."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "klingeln",
+          "term": "klingeln",
+          "meaning": "suonare il campanello; «es klingelt»: suonano alla porta",
+          "level": "A1",
+          "separable": false,
+          "participle": "geklingelt",
+          "preterite": "klingelte",
+          "auxiliary": "hat",
+          "examples": [
+            {
+              "text": "Aber dann klingelt es.",
+              "translation": "Ma poi suonano alla porta."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Che cosa consiglia la signora Sommer?",
+          "options": [
+            "Di telefonare a M.",
+            "Di uscire sabato sera",
+            "Di cucinare e di aspettare"
+          ],
+          "answer": 2,
+          "explanation": "«Kochen Sie Nudeln, und dann warten Sie!»"
+        },
+        {
+          "prompt": "Perché Paul cucina tanta pasta?",
+          "options": [
+            "M. forse ha molta fame",
+            "Viene anche la signora Sommer",
+            "Ha invitato Max e Markus"
+          ],
+          "answer": 0,
+          "explanation": "«denn M. hat vielleicht viel Hunger»."
+        },
+        {
+          "prompt": "Che cosa succede alle sette e dieci?",
+          "options": [
+            "M. telefona",
+            "Non è ancora arrivato nessuno",
+            "Paul va a letto"
+          ],
+          "answer": 1,
+          "explanation": "«M. ist noch nicht gekommen»: Paul aspetta e guarda l'orologio."
+        }
+      ]
+    },
+    {
+      "id": "die-postkarte-wer-ist-m",
+      "title": "Wer ist M.?",
+      "titleTranslation": "Chi è M.?",
+      "paragraphs": [
+        [
+          {
+            "text": "Paul öffnet die Tür.",
+            "translation": "Paul apre la porta."
+          },
+          {
+            "text": "Vor ihm steht ein Mann.",
+            "translation": "Davanti a lui c'è un uomo."
+          },
+          {
+            "text": "Er hat einen Koffer.",
+            "translation": "Ha una valigia."
+          },
+          {
+            "text": "Paul hat ihn noch nie gesehen.",
+            "translation": "Paul non l'ha mai visto."
+          },
+          {
+            "text": "„Guten Abend“, sagt der Mann. „Wer sind Sie? Und wo ist Sofia?“",
+            "translation": "«Buonasera» dice l'uomo. «Lei chi è? E dov'è Sofia?»"
+          },
+          {
+            "text": "„Ich heiße Paul, und das ist meine Wohnung.“",
+            "translation": "«Mi chiamo Paul e questo è il mio appartamento.»"
+          }
+        ],
+        [
+          {
+            "text": "Der Mann antwortet nicht.",
+            "translation": "L'uomo non risponde."
+          },
+          {
+            "text": "Dann sieht er die Karte auf dem Tisch.",
+            "translation": "Poi vede la cartolina sul tavolo."
+          },
+          {
+            "text": "„Das ist meine Postkarte! Ich bin Martin. Ich habe sie Sofia geschickt.“",
+            "translation": "«Quella è la mia cartolina! Sono Martin. L'ho mandata a Sofia.»"
+          },
+          {
+            "text": "„Sie wohnt seit April in der Parkstraße. Ich war noch nie hier.“",
+            "translation": "«Abita in Parkstraße da aprile. Io non ci sono mai stato.»"
+          },
+          {
+            "text": "„Das Haus ist richtig“, sagt Paul. „Aber Sofia wohnt über mir. Sie haben den Namen vergessen!“",
+            "translation": "«La casa è giusta» dice Paul. «Ma Sofia abita sopra di me. Lei ha dimenticato il nome!»"
+          }
+        ],
+        [
+          {
+            "text": "Jetzt kommt Sofia nach Hause.",
+            "translation": "Adesso Sofia torna a casa."
+          },
+          {
+            "text": "„Martin! Du bist schon hier? Du hast mir nichts geschrieben!“",
+            "translation": "«Martin! Sei già qui? Non mi hai scritto niente!»"
+          },
+          {
+            "text": "Paul gibt ihr die Karte.",
+            "translation": "Paul le dà la cartolina."
+          },
+          {
+            "text": "Sie liest und lacht laut.",
+            "translation": "Lei legge e ride forte."
+          },
+          {
+            "text": "„Du hast Lust auf Nudeln? Mein Kühlschrank ist leer!“",
+            "translation": "«Hai voglia di pasta? Il mio frigorifero è vuoto!»"
+          },
+          {
+            "text": "„Aber ich habe gekocht“, sagt Paul. „Kommt, die Nudeln sind fertig!“",
+            "translation": "«Ma ho cucinato io» dice Paul. «Venite, la pasta è pronta!»"
+          }
+        ],
+        [
+          {
+            "text": "Sie essen zusammen, und die Nudeln schmecken sehr gut.",
+            "translation": "Mangiano insieme e la pasta è molto buona."
+          },
+          {
+            "text": "Um acht klingelt es wieder.",
+            "translation": "Alle otto suonano di nuovo."
+          },
+          {
+            "text": "Es ist Frau Sommer, und sie hat einen Kuchen.",
+            "translation": "È la signora Sommer e ha una torta."
+          },
+          {
+            "text": "„Und?“, fragt sie. „Wer ist M.?“",
+            "translation": "«Allora?» chiede. «Chi è M.?»"
+          },
+          {
+            "text": "„Mein Freund“, sagt Sofia.",
+            "translation": "«Il mio ragazzo» dice Sofia."
+          },
+          {
+            "text": "„Und jetzt auch mein Freund“, sagt Paul.",
+            "translation": "«E adesso anche amico mio» dice Paul."
+          }
+        ]
+      ],
+      "words": [],
+      "questions": [
+        {
+          "prompt": "Per chi era la cartolina?",
+          "options": [
+            "Per la signora Sommer",
+            "Per Sofia, che abita sopra Paul",
+            "Per Markus, l'amico di Paul"
+          ],
+          "answer": 1,
+          "explanation": "«Ich habe sie Sofia geschickt»; Paul spiega: «Sofia wohnt über mir»."
+        },
+        {
+          "prompt": "Perché la cartolina è arrivata da Paul?",
+          "options": [
+            "L'indirizzo era sbagliato",
+            "Sofia è in vacanza",
+            "Martin non ha scritto il nome di Sofia"
+          ],
+          "answer": 2,
+          "explanation": "«Sie haben den Namen vergessen!»: la casa era giusta, mancava il nome."
+        },
+        {
+          "prompt": "Perché mangiano tutti da Paul?",
+          "options": [
+            "Il frigorifero di Sofia è vuoto e Paul ha già cucinato",
+            "Sofia non sa cucinare",
+            "Martin ha portato la cena"
+          ],
+          "answer": 0,
+          "explanation": "«Mein Kühlschrank ist leer!», dice Sofia; e Paul: «Aber ich habe gekocht»."
+        }
+      ]
+    }
+  ]
+}

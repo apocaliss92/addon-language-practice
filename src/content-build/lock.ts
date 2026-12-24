@@ -30,6 +30,7 @@ export function updateLock(model: PairModel, previous: IdsLock | null, changes: 
   const items = new Map(itemsOf(model).map((r) => [r.item.id, r.item.term]))
   const lessons = new Set(lessonsOf(model).map((r) => r.lesson.id))
   const exercises = new Set(exercisesOf(model).filter((r) => r.order !== null).map((r) => r.exercise.id))
+  const stories = new Map(model.stories.map(({ story }) => [story.id, story.chapters.map((c) => c.id)]))
   const removed = new Map((previous?.removed ?? []).map((r) => [r.id, r.reason]))
 
   const itemLock: Record<string, { term: string }> = { ...(previous?.items ?? {}) }
@@ -66,8 +67,19 @@ export function updateLock(model: PairModel, previous: IdsLock | null, changes: 
   }
   const lessonIds = keep(previous?.lessons ?? [], lessons, 'lesson')
   const exerciseIds = keep(previous?.exercises ?? [], exercises, 'exercise')
+  const storyLock = new Map(Object.entries(previous?.stories ?? {}))
+  for (const [id, chapters] of stories) {
+    if (removed.has(id)) problems.push(`${id} was removed and cannot be published again`)
+    else storyLock.set(id, keep(storyLock.get(id) ?? [], new Set(chapters), 'chapter'))
+  }
+  for (const id of [...storyLock.keys()]) {
+    if (stories.has(id)) continue
+    if (removals[id] === undefined && !removed.has(id)) problems.push(`story ${id} is gone; name it with --remove ${id}=<reason>`)
+    else storyLock.delete(id)
+  }
+  const chapterIds = new Set([...stories.values()].flat())
   for (const [id, reason] of Object.entries(removals)) {
-    const live = items.has(id) || lessons.has(id) || exercises.has(id)
+    const live = stories.has(id) || chapterIds.has(id) || items.has(id) || lessons.has(id) || exercises.has(id)
     if (live) problems.push(`${id} is still in the content, it cannot be removed`)
     else removed.set(id, reason)
   }
@@ -79,6 +91,7 @@ export function updateLock(model: PairModel, previous: IdsLock | null, changes: 
     items: Object.fromEntries(Object.entries(itemLock).toSorted(([a], [b]) => a.localeCompare(b))),
     lessons: dropped(lessonIds),
     exercises: dropped(exerciseIds),
+    stories: Object.fromEntries([...storyLock].map(([id, chapters]): [string, string[]] => [id, dropped(chapters)]).toSorted(([a], [b]) => a.localeCompare(b))),
     removed: [...removed].map(([id, reason]) => ({ id, reason })).toSorted((a, b) => a.id.localeCompare(b.id)),
     renamed: [...renamed].map(([from, to]) => ({ from, to })).toSorted((a, b) => a.from.localeCompare(b.from)),
   }

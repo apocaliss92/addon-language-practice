@@ -3,6 +3,8 @@ import { Text, View } from 'react-native'
 import { KitScreenScroll } from '@dominevo/viewer-kit'
 import { Button } from '../kit.js'
 import type { Exercise, Language } from '../../shared/content-schema.js'
+import { formKindOf } from '../../shared/forms/form-cards.js'
+import { letterTilesOf } from '../model/answer-letters.js'
 import { checkStep } from '../model/check-answer.js'
 import { choiceOrder, shuffledOrder } from '../model/choice-order.js'
 import { answerOf, emptyDraft, type Draft } from '../model/draft.js'
@@ -20,6 +22,7 @@ import { useAppT } from '../use-t.js'
 import { ListenLine } from '../voice/ListenButton.js'
 import { useLearned } from '../voice/use-learned.js'
 import { FeedbackPanel } from './FeedbackPanel.js'
+import { PluralPrompt, pluralNounOf } from './FormPrompt.js'
 import { GenderBody } from './GenderBody.js'
 import { ListenBody } from './ListenBody.js'
 import { SpeakBody } from './SpeakBody.js'
@@ -27,6 +30,7 @@ import { MatchBody } from './MatchBody.js'
 import { PickBody } from './PickBody.js'
 import { promptOf } from './prompt.js'
 import { ReadingBody } from './ReadingBody.js'
+import { PassButtons, type PassActions } from './PassButtons.js'
 import { ReorderBody } from './ReorderBody.js'
 import { TextBody } from './TextBody.js'
 
@@ -46,6 +50,8 @@ export interface ExerciseStageProps {
   /** Store and move on in one go (a silent run): the move happens even if the store fails. */
   readonly onSettle: (step: Step) => void
   readonly onSkip: (group: SkillGroup) => void
+  /** A lesson already done: go on without answering, and back to the one just passed over. Null or absent where every exercise is to be answered. */
+  readonly pass?: PassActions | null
 }
 
 /** What was checked: how it was judged, what the panel says, and the session as it will be after Continue. */
@@ -55,7 +61,7 @@ interface Checked {
 }
 
 /** One exercise: its answer area, the Check button, the panel after it, and the skip when the exercise is one a learner may skip. Keyed by exercise and attempt, so the draft starts empty each time. */
-export function ExerciseStage({ exercise, session, language, seed, silent, saving, onStore, onAdvance, onSettle, onSkip }: ExerciseStageProps): React.JSX.Element {
+export function ExerciseStage({ exercise, session, language, seed, silent, saving, onStore, onAdvance, onSettle, onSkip, pass = null }: ExerciseStageProps): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(exercise))
@@ -64,12 +70,15 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
   const locked = checked !== null
   const options = optionsOf(exercise)
   const order = useMemo(() => choiceOrder(exercise, seed), [exercise, seed])
+  // The letters under a typed answer: mixed once for this showing, never again while the learner types.
+  const letters = useMemo(() => letterTilesOf(exercise, language, seed), [exercise, language, seed])
   const rightOrder = useMemo(() => (exercise.type === 'match' ? shuffledOrder(exercise.pairs.length, `${exercise.id}:${seed}`) : []), [exercise, seed])
   const group = groupOf(exercise)
   const spoken = speechTextOf(exercise)
   // What may be heard now: the text on screen whose sound gives nothing away. The right form is heard only once the answer is checked.
   const heard = promptSpeechOf(exercise)
   const { itemOf } = useLearned()
+  const plural = pluralNounOf(exercise, itemOf)
 
   const checkAnswer = (given: Answer): void => {
     if (locked) return
@@ -100,14 +109,17 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
         {session.skipped.map((skipped) => (
           <Notice key={skipped} icon="mic-off" text={t(`player.skipped.${skipped}`)} testID={`skipped-${skipped}`} />
         ))}
-        <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>{t(`player.kind.${exercise.type}`)}</Text>
-        {exercise.type === 'match' ? null : heard === null ? (
+        <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>{t(formKindOf(exercise.id) === null ? `player.kind.${exercise.type}` : 'player.kind.form')}</Text>
+        {exercise.type === 'match' ? null : plural !== null ? (
+          <PluralPrompt prompt={promptOf(exercise, t)} noun={plural} language={language} />
+        ) : heard === null ? (
           <Text style={promptStyle}>{promptOf(exercise, t)}</Text>
         ) : (
           <ListenLine text={heard} place={`exercise.${exercise.type}`} top={exercise.type === 'reading'} testID="prompt-play">
             <Text style={promptStyle}>{promptOf(exercise, t)}</Text>
           </ListenLine>
         )}
+        {exercise.gloss === undefined ? null : <Text testID="prompt-gloss" style={{ color: colors.foregroundMuted, fontSize: typography.size.xl }}>{exercise.gloss}</Text>}
 
         {options !== null && exercise.type !== 'reading' ? (
           <PickBody options={options} order={order} picked={draft.index} answer={checked === null ? null : rightIndexOf(exercise)} onPick={(index) => setDraft({ ...draft, index })} />
@@ -116,7 +128,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
           <GenderBody language={language} picked={draft.gender} right={checked === null ? null : [exercise.answer, ...(exercise.alsoAnswer === undefined ? [] : [exercise.alsoAnswer])]} onPick={(gender) => setDraft({ ...draft, gender })} />
         ) : null}
         {exercise.type === 'fill' || exercise.type === 'translate' || exercise.type === 'dictation' || exercise.type === 'idiom-complete' ? (
-          <TextBody value={draft.text} locked={locked} tall={exercise.type === 'translate'} onChange={(text) => setDraft({ ...draft, text })} onSubmit={check} />
+          <TextBody value={draft.text} locked={locked} tall={exercise.type === 'translate'} letters={letters} onChange={(text) => setDraft({ ...draft, text })} onSubmit={check} />
         ) : null}
         {exercise.type === 'reorder' ? <ReorderBody words={exercise.words} built={draft.built} locked={locked} onChange={(built) => setDraft({ ...draft, built })} /> : null}
         {exercise.type === 'match' ? <MatchBody pairs={exercise.pairs} state={draft.match} rightOrder={rightOrder} checked={locked} onChange={(match) => setDraft({ ...draft, match })} /> : null}
@@ -144,6 +156,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
         ) : (
           <Button label={t('player.continue')} size="lg" onPress={() => advance(checked.step)} testID="continue" />
         )}
+        {pass === null || checked !== null ? null : <PassButtons {...pass} />}
         {group !== null && checked === null ? <Button label={t(`player.skip.${group}`)} kind="secondary" onPress={() => onSkip(group)} testID={`skip-${group}`} /> : null}
       </View>
     </>

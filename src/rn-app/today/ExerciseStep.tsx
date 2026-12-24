@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { KeyboardAvoidingView, Platform } from 'react-native'
 import { currentExercise, skipGroup, startSession, type Outcome, type SkillGroup, type Step } from '../model/session.js'
 import type { Exercise, Language } from '../../shared/content-schema.js'
 import type { SaveNotice } from '../model/save-notice.js'
@@ -36,5 +37,10 @@ export function ExerciseStep({ exercise, language, seed, saving, onOutcome, onNe
     onNext()
   }
   if (currentExercise(session) === null) return null
-  return <ExerciseStage exercise={exercise} session={session} language={language} seed={seed} silent={false} saving={saving} onStore={store} onAdvance={onNext} onSettle={storeAndNext} onSkip={skip} />
+  // As in the lesson player: with the keyboard up, the Check button stays above it.
+  return (
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <ExerciseStage exercise={exercise} session={session} language={language} seed={seed} silent={false} saving={saving} onStore={store} onAdvance={onNext} onSettle={storeAndNext} onSkip={skip} />
+    </KeyboardAvoidingView>
+  )
 }
