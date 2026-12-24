@@ -206,7 +206,7 @@ export const EN: AppCatalog = {
     'path.startLesson': 'Start: {{title}}',
     'path.continueLesson': 'Continue: {{title}}',
     'path.exercisesDone': '{{done}} of {{total}}',
-    'path.levelDone': 'You have finished every unit of {{level}} published so far.',
+    'path.levelDone': 'You have finished every unit of {{level}}.',
     'path.allDone': 'all done',
     'path.halfway': '1 half-way',
     'path.doneCount.one': '{{n}} done',
