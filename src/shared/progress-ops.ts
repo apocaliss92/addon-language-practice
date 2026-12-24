@@ -12,6 +12,7 @@ import { capMistakes, mergeMistake, MistakeSchema, type Mistake } from './mistak
 import { isDictionaryId } from './dictionary/ids.js'
 import { boundWords, mergeWord, StoredWordSchema, type StoredWord } from './dictionary/review-words.js'
 import { mergeNotes, NoteSchema, type Note } from './notes.js'
+import { clampStories, mergeStories, StoryRecordSchema } from './story-progress.js'
 import { dayKey } from './time-zone.js'
 import {
   ACTIVITIES,
@@ -37,6 +38,7 @@ export const MAX_DAYS_PER_OP = 60
 export const MAX_MISTAKES_PER_OP = 50
 export const MAX_WORDS_PER_OP = 50
 export const MAX_NOTES_PER_OP = 50
+export const MAX_STORIES_PER_OP = 50
 export const MAX_OPS_PER_BATCH = 100
 /** The hub remembers this many applied operation ids per document. */
 export const APPLIED_IDS_KEPT = 300
@@ -57,6 +59,7 @@ export const ProgressOpSchema = z.discriminatedUnion('op', [
   }),
   /** Notes the learner wrote or took away, by item id. */
   z.object({ op: z.literal('notes'), id: OpIdSchema, notes: z.record(IdSchema, NoteSchema).refine((n) => Object.keys(n).length <= MAX_NOTES_PER_OP, 'too many notes') }),
+  z.object({ op: z.literal('stories'), id: OpIdSchema, stories: z.record(IdSchema, StoryRecordSchema).refine((s) => Object.keys(s).length <= MAX_STORIES_PER_OP, 'too many stories') }),
   z.object({
     op: z.literal('settings'),
     id: OpIdSchema,
@@ -77,7 +80,7 @@ export type OpKind = ProgressOp['op']
 export const FIRST_OP_KINDS: readonly OpKind[] = ['lesson', 'cards', 'days', 'daily', 'mistakes', 'words', 'settings']
 
 /** The kinds this version takes, as a hub says with every answer about a pair's progress. */
-export const OP_KINDS: readonly OpKind[] = [...FIRST_OP_KINDS, 'notes']
+export const OP_KINDS: readonly OpKind[] = [...FIRST_OP_KINDS, 'notes', 'stories']
 
 export const OpBatchSchema = z.object({ ops: z.array(ProgressOpSchema).max(MAX_OPS_PER_BATCH) })
 export type OpBatch = z.infer<typeof OpBatchSchema>
@@ -170,6 +173,8 @@ function applyOne(progress: Progress, op: ProgressOp): Progress {
     }
     case 'notes':
       return { ...progress, notes: mergeNotes(progress.notes, op.notes) }
+    case 'stories':
+      return { ...progress, stories: mergeStories(progress.stories, op.stories) }
     case 'settings':
       return {
         ...progress,
@@ -240,6 +245,8 @@ export function clampOp(op: ProgressOp, now: Date): ProgressOp | null {
       for (const [id, note] of Object.entries(op.notes)) notes[id] = note.at > now.toISOString() ? { ...note, at: now.toISOString() } : note
       return { ...op, notes }
     }
+    case 'stories':
+      return { ...op, stories: clampStories(op.stories, now) }
     case 'lesson':
       return op.record.at > now.toISOString() ? { ...op, record: { ...op.record, at: now.toISOString() } } : op
     case 'settings':
@@ -305,6 +312,8 @@ export function diffOps(before: Progress, after: Progress, newId: () => string):
   for (const group of chunks(changedWords, MAX_WORDS_PER_OP)) ops.push({ op: 'words', id: newId(), words: Object.fromEntries(group) })
   const changedNotes = Object.entries(after.notes).filter(([id, note]) => JSON.stringify(before.notes[id]) !== JSON.stringify(note))
   for (const group of chunks(changedNotes, MAX_NOTES_PER_OP)) ops.push({ op: 'notes', id: newId(), notes: Object.fromEntries(group) })
+  const changedStories = Object.entries(after.stories).filter(([id, record]) => JSON.stringify(before.stories[id]) !== JSON.stringify(record))
+  for (const group of chunks(changedStories, MAX_STORIES_PER_OP)) ops.push({ op: 'stories', id: newId(), stories: Object.fromEntries(group) })
   const level = JSON.stringify(before.level) !== JSON.stringify(after.level)
   const reminder = JSON.stringify(before.reminder) !== JSON.stringify(after.reminder)
   const reviewMinutes = before.reviewMinutes !== after.reviewMinutes

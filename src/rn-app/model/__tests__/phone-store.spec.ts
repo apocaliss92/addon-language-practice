@@ -5,6 +5,7 @@ import { OP_KINDS, ackOf, diffOps, type ProgressOp } from '../../../shared/progr
 import { serialiseState } from '../../../shared/local-state.js'
 import { RATING } from '../../../shared/fsrs.js'
 import { applyLocalChange, OpsRejected, runSync, type SyncPort, type SyncState } from '../../../shared/sync.js'
+import { placeInStory } from '../../../shared/story-progress.js'
 import { finishLesson } from '../../../shared/__tests__/fixtures.js'
 import { cleanLeftovers, cleanOrphans, legacyKeysOf, leavePair, loadPair, migrateLegacy, persistPair, type KeyValues } from '../phone-store.js'
 
@@ -64,6 +65,12 @@ describe('the phone layout', () => {
     expect(loaded.state.progress.completed['l1']?.best).toBe(0.9)
     expect(Object.keys(loaded.state.progress.cards)).toHaveLength(40)
     expect(loaded.state.outbox).toEqual(state.outbox)
+  })
+
+  it('reads back the place in a story', async () => {
+    const store = fake()
+    await persistPair(store, null, stateOf(placeInStory(words(1), 'the-key', { chapter: 'the-key-one', paragraph: 3 }, NOW)))
+    expect((await loadPair(store, 'en-it', NOW, 'UTC', newId)).state.progress.stories['the-key']).toMatchObject({ chapter: 'the-key-one', paragraph: 3 })
   })
 
   it('a write that fails for lack of space is reported, loses nothing in memory and does not throw', async () => {

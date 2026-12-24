@@ -8,6 +8,7 @@ import { CatalogSchema, type Catalog, type CatalogLevel } from '../shared/conten
 import type { FileStamp, LessonHeader, LevelIndex } from '../shared/content/lesson.js'
 import { error, hasErrors, type Finding } from './findings.js'
 import { modelOf, type LevelModel, type PairModel } from './model.js'
+import { builtStories } from './stories.js'
 import type { ContentTree } from './tree.js'
 import { validatePair } from './validate.js'
 
@@ -32,6 +33,13 @@ export interface BuiltContent {
  */
 export const UNIT_MAX_BYTES = 90_000
 export const CATALOG_MAX_BYTES = 100_000
+/** One story, three chapters with their translation: well under a unit. */
+export const STORY_MAX_BYTES = 40_000
+/**
+ * The list of the stories of a pair, read whole before any story opens: never more than one story may take.
+ * Every story adds its words by lesson to it; past this the list is to be split by level, not trimmed.
+ */
+export const STORY_INDEX_MAX_BYTES = 40_000
 
 /** The size limits, for the units of a catalog and the catalog itself. */
 export function sizeFindings(catalog: Catalog): Finding[] {
@@ -41,6 +49,12 @@ export function sizeFindings(catalog: Catalog): Finding[] {
       if (unit.bytes > UNIT_MAX_BYTES) {
         findings.push(error('unit-size', `${level.pair}/${level.level.toLowerCase()}/${unit.id}.json`, `unit ${unit.id} is ${unit.bytes} bytes, over the ${UNIT_MAX_BYTES} bytes a unit may take; shorten its explanations or examples, a unit is not split`, [unit.id]))
       }
+    }
+  }
+  for (const { pair, index, files } of catalog.stories) {
+    if (index.bytes > STORY_INDEX_MAX_BYTES) findings.push(error('story-index-size', `${pair}/stories/index.json`, `the list of the stories is ${index.bytes} bytes, over the ${STORY_INDEX_MAX_BYTES} it may take`))
+    for (const story of files) {
+      if (story.bytes > STORY_MAX_BYTES) findings.push(error('story-size', `${pair}/stories/${story.id}.json`, `story ${story.id} is ${story.bytes} bytes, over the ${STORY_MAX_BYTES} it may take`, [story.id]))
     }
   }
   const bytes = Buffer.byteLength(JSON.stringify(catalog), 'utf8')
@@ -106,6 +120,7 @@ export function buildContent(tree: ContentTree, now: Date): BuiltContent {
   const levels: CatalogLevel[] = []
   const placements: Catalog['placements'] = []
   const grammars: Catalog['grammars'] = []
+  const stories: Catalog['stories'] = []
   const models: PairModel[] = []
   const seen = new Set<string>()
 
@@ -130,11 +145,16 @@ export function buildContent(tree: ContentTree, now: Date): BuiltContent {
       files.push({ path: `${model.pair}/grammar.json`, content })
       grammars.push({ pair: model.pair, ...stampOf(content) })
     }
+    const told = builtStories(model, stampOf)
+    if (told !== null) {
+      files.push(...told.files)
+      stories.push(told.catalog)
+    }
     if (model.idMap !== null) files.push({ path: `${model.pair}/id-map.json`, content: JSON.stringify(model.idMap.map) })
   }
 
   levels.sort((a, b) => a.pair.localeCompare(b.pair) || levelIndex(a.level) - levelIndex(b.level))
-  const catalog = CatalogSchema.parse({ schemaVersion: CONTENT_SCHEMA_VERSION, generatedAt: now.toISOString(), levels, placements, grammars })
+  const catalog = CatalogSchema.parse({ schemaVersion: CONTENT_SCHEMA_VERSION, generatedAt: now.toISOString(), levels, placements, grammars, stories })
   files.push({ path: 'catalog.json', content: JSON.stringify(catalog) })
   findings.push(...sizeFindings(catalog))
   return { catalog, files, findings, models, failed: hasErrors(findings) }

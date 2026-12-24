@@ -92,8 +92,8 @@ describe('where a note is kept', () => {
 
   it('a document written before notes existed has none, and an entry that cannot be read leaves the others', () => {
     const { head } = layoutOf(start())
-    expect(assemble('it-de', { head, cards: [], lessons: [], mistakes: null, words: null, notes: null }, NOW)?.progress.notes).toEqual({})
-    const read = assemble('it-de', { head, cards: [], lessons: [], mistakes: null, words: null, notes: JSON.stringify({ hund: { text: 'come hound', at: 'x' }, katze: { text: 7 } }) }, NOW, 'UTC')
+    expect(assemble('it-de', { head, cards: [], lessons: [], mistakes: null, words: null, notes: null, stories: null }, NOW)?.progress.notes).toEqual({})
+    const read = assemble('it-de', { head, cards: [], lessons: [], mistakes: null, words: null, notes: JSON.stringify({ hund: { text: 'come hound', at: 'x' }, katze: { text: 7 } }), stories: null }, NOW, 'UTC')
     expect(Object.keys(read?.progress.notes ?? {})).toEqual(['hund'])
     expect(read?.dropped).toEqual([{ part: 'notes', count: 1 }])
   })

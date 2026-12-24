@@ -63,4 +63,4 @@ if (Object.keys(args.renames).length > 0) {
   const map = withRenames(model.idMap?.map ?? null, pair, args.renames)
   writeFileSync(join(CONTENT, pair, 'id-map.json'), `${JSON.stringify(IdMapSchema.parse(map), null, 2)}\n`)
 }
-console.log(`${pair}: ${Object.keys(lock.items).length} items, ${lock.lessons.length} lessons, ${lock.exercises.length} exercises, ${lock.removed.length} removed, ${lock.renamed.length} renamed -> ${lockFile}`)
+console.log(`${pair}: ${Object.keys(lock.items).length} items, ${lock.lessons.length} lessons, ${lock.exercises.length} exercises, ${Object.keys(lock.stories).length} stories, ${lock.removed.length} removed, ${lock.renamed.length} renamed -> ${lockFile}`)

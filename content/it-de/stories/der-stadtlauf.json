@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A2",
+  "id": "der-stadtlauf",
+  "after": "auf-dem-amt",
+  "title": "Der Stadtlauf",
+  "titleTranslation": "La corsa in città",
+  "summary": "Jana non corre da anni, ma scommette con un collega: fra otto settimane farà cinque chilometri.",
+  "names": [
+    { "name": "Jana", "kind": "person" },
+    { "name": "Timo", "kind": "person" },
+    { "name": "Albers", "kind": "person" }
+  ],
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author): every sentence, translation, word note and question; not checked by a native speaker",
+    "fixed": 2,
+    "dropped": 0
+  },
+  "chapters": [
+    {
+      "id": "der-stadtlauf-wette",
+      "title": "Die Wette",
+      "titleTranslation": "La scommessa",
+      "paragraphs": [
+        [
+          {
+            "text": "Jana arbeitet in einem kleinen Büro.",
+            "translation": "Jana lavora in un piccolo ufficio."
+          },
+          {
+            "text": "Sie sitzt jeden Tag acht Stunden am Computer, und am Abend sitzt sie auf dem Sofa.",
+            "translation": "Ogni giorno sta seduta otto ore al computer, e la sera sta seduta sul divano."
+          },
+          {
+            "text": "Deshalb tut ihr oft der Rücken weh.",
+            "translation": "Per questo le fa spesso male la schiena."
+          },
+          {
+            "text": "„Sie müssen sich mehr bewegen“, hat die Ärztin gesagt.",
+            "translation": "«Deve muoversi di più» ha detto la dottoressa."
+          }
+        ],
+        [
+          {
+            "text": "In der Mittagspause spricht Jana mit Timo.",
+            "translation": "Durante la pausa pranzo Jana parla con Timo."
+          },
+          {
+            "text": "Timo ist ihr Kollege.",
+            "translation": "Timo è un suo collega."
+          },
+          {
+            "text": "Er ist jünger als Jana und macht viel Sport.",
+            "translation": "È più giovane di Jana e fa molto sport."
+          },
+          {
+            "text": "„In acht Wochen ist der Stadtlauf“, sagt er. „Fünf Kilometer durch die Stadt. Ich laufe immer mit.“",
+            "translation": "«Fra otto settimane c'è la corsa in città» dice. «Cinque chilometri attraverso la città. Io partecipo sempre.»"
+          },
+          {
+            "text": "„Fünf Kilometer? Das schaffe ich nie!“",
+            "translation": "«Cinque chilometri? Non ce la farò mai!»"
+          },
+          {
+            "text": "„Das glaube ich auch“, sagt Timo und lacht.",
+            "translation": "«Lo credo anch'io» dice Timo e ride."
+          }
+        ],
+        [
+          {
+            "text": "Jana findet das nicht lustig.",
+            "translation": "Jana non lo trova divertente."
+          },
+          {
+            "text": "„Gut, ich laufe mit! Machen wir eine Wette!“, sagt sie laut.",
+            "translation": "«Bene, corro anch'io! Facciamo una scommessa!» dice ad alta voce."
+          },
+          {
+            "text": "„Wenn ich im Ziel ankomme, kochst du für das Büro.“",
+            "translation": "«Se arrivo al traguardo, cucini tu per l'ufficio.»"
+          },
+          {
+            "text": "„Und wenn nicht?“",
+            "translation": "«E se no?»"
+          },
+          {
+            "text": "„Dann koche ich.“",
+            "translation": "«Allora cucino io.»"
+          },
+          {
+            "text": "Timo gibt ihr die Hand.",
+            "translation": "Timo le dà la mano."
+          }
+        ],
+        [
+          {
+            "text": "Am Abend sucht Jana ihre alten Sportschuhe.",
+            "translation": "La sera Jana cerca le sue vecchie scarpe da ginnastica."
+          },
+          {
+            "text": "Sie liegen unten im Schrank, unter einem dicken Pullover.",
+            "translation": "Sono in basso nell'armadio, sotto un maglione pesante."
+          },
+          {
+            "text": "Jana zieht sie an und läuft einmal um den Tisch.",
+            "translation": "Jana le mette e fa un giro di corsa intorno al tavolo."
+          },
+          {
+            "text": "Dann setzt sie sich wieder auf das Sofa.",
+            "translation": "Poi si siede di nuovo sul divano."
+          }
+        ]
+      ],
+      "words": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wette",
+          "term": "Wette",
+          "meaning": "scommessa",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Wetten",
+          "examples": [
+            {
+              "text": "„Gut, ich laufe mit! Machen wir eine Wette!“, sagt sie laut.",
+              "translation": "«Bene, corro anch'io! Facciamo una scommessa!» dice ad alta voce."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mittagspause",
+          "term": "Mittagspause",
+          "meaning": "pausa pranzo",
+          "level": "A2",
+          "gender": "feminine",
+          "plural": "Mittagspausen",
+          "examples": [
+            {
+              "text": "In der Mittagspause spricht Jana mit Timo.",
+              "translation": "Durante la pausa pranzo Jana parla con Timo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stadtlauf",
+          "term": "Stadtlauf",
+          "meaning": "corsa podistica in città",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Stadtläufe",
+          "examples": [
+            {
+              "text": "„In acht Wochen ist der Stadtlauf“, sagt er. „Fünf Kilometer durch die Stadt. Ich laufe immer mit.“",
+              "translation": "«Fra otto settimane c'è la corsa in città» dice. «Cinque chilometri attraverso la città. Io partecipo sempre.»"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ziel",
+          "term": "Ziel",
+          "meaning": "traguardo; anche meta, obiettivo",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": "Ziele",
+          "examples": [
+            {
+              "text": "„Wenn ich im Ziel ankomme, kochst du für das Büro.“",
+              "translation": "«Se arrivo al traguardo, cucini tu per l'ufficio.»"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sportschuh",
+          "term": "Sportschuh",
+          "meaning": "scarpa da ginnastica",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Sportschuhe",
+          "examples": [
+            {
+              "text": "Am Abend sucht Jana ihre alten Sportschuhe.",
+              "translation": "La sera Jana cerca le sue vecchie scarpe da ginnastica."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Perché a Jana fa male la schiena?",
+          "options": [
+            "Ha corso troppo",
+            "Sta seduta quasi tutto il giorno",
+            "È caduta dalle scale"
+          ],
+          "answer": 1,
+          "explanation": "«Sie sitzt jeden Tag acht Stunden am Computer»; «Deshalb» introduce la conseguenza."
+        },
+        {
+          "prompt": "Perché Jana decide di partecipare?",
+          "options": [
+            "La dottoressa l'ha iscritta",
+            "Vuole vincere un premio",
+            "Timo non crede che ce la farà e ride"
+          ],
+          "answer": 2,
+          "explanation": "«Das glaube ich auch», dice Timo e ride; Jana non lo trova divertente."
+        },
+        {
+          "prompt": "Che cosa succede se Jana arriva al traguardo?",
+          "options": [
+            "Timo cucina per l'ufficio",
+            "Jana cucina per l'ufficio",
+            "Timo le compra delle scarpe nuove"
+          ],
+          "answer": 0,
+          "explanation": "«Wenn ich im Ziel ankomme, kochst du für das Büro.»"
+        }
+      ]
+    },
+    {
+      "id": "der-stadtlauf-park",
+      "title": "Im Park",
+      "titleTranslation": "Nel parco",
+      "paragraphs": [
+        [
+          {
+            "text": "Am Samstag geht Jana früh in den Park.",
+            "translation": "Sabato Jana va presto al parco."
+          },
+          {
+            "text": "Es ist ein kalter Morgen, und sie läuft sehr schnell.",
+            "translation": "È una mattina fredda e lei corre molto forte."
+          },
+          {
+            "text": "Nach drei Minuten kann sie nicht mehr.",
+            "translation": "Dopo tre minuti non ce la fa più."
+          },
+          {
+            "text": "Müde setzt sie sich auf eine Bank und will nach Hause gehen.",
+            "translation": "Stanca, si siede su una panchina e vuole tornare a casa."
+          }
+        ],
+        [
+          {
+            "text": "Dann läuft ein alter Mann an der Bank vorbei.",
+            "translation": "Poi un uomo anziano passa di corsa davanti alla panchina."
+          },
+          {
+            "text": "Er ist sicher älter als ihr Vater, und er läuft sehr langsam.",
+            "translation": "È sicuramente più vecchio di suo padre e corre molto piano."
+          },
+          {
+            "text": "Nach zehn Minuten kommt er wieder, und nach zwanzig Minuten auch.",
+            "translation": "Dopo dieci minuti ripassa, e dopo venti minuti anche."
+          },
+          {
+            "text": "Dann bleibt er vor Jana stehen.",
+            "translation": "Poi si ferma davanti a Jana."
+          },
+          {
+            "text": "„Sie sind zu schnell gelaufen“, sagt er freundlich. „Zuerst muss man langsam laufen. Kommen Sie, wir laufen zusammen!“",
+            "translation": "«Ha corso troppo forte» dice gentilmente. «All'inizio bisogna correre piano. Venga, corriamo insieme!»"
+          }
+        ],
+        [
+          {
+            "text": "Der Mann heißt Albers und ist ein guter Lehrer.",
+            "translation": "L'uomo si chiama Albers ed è un buon insegnante."
+          },
+          {
+            "text": "Jana und er treffen sich jetzt jeden Dienstag und jeden Samstag.",
+            "translation": "Adesso Jana e lui si incontrano ogni martedì e ogni sabato."
+          },
+          {
+            "text": "Zuerst laufen sie zwei Minuten und gehen dann eine Minute.",
+            "translation": "All'inizio corrono due minuti e poi camminano per un minuto."
+          },
+          {
+            "text": "Nach fünf Wochen läuft Jana zwanzig Minuten ohne Pause.",
+            "translation": "Dopo cinque settimane Jana corre venti minuti senza pausa."
+          },
+          {
+            "text": "Ihr Rücken tut nicht mehr weh, und sie schläft besser als früher.",
+            "translation": "La schiena non le fa più male e dorme meglio di prima."
+          }
+        ],
+        [
+          {
+            "text": "„Warum helfen Sie mir?“, fragt sie Herrn Albers.",
+            "translation": "«Perché mi aiuta?» chiede al signor Albers."
+          },
+          {
+            "text": "„Weil ich auch einmal so müde auf einer Bank gesessen habe“, antwortet er.",
+            "translation": "«Perché anch'io una volta ero seduto così stanco su una panchina» risponde."
+          },
+          {
+            "text": "Im Büro spricht Jana nicht über das Training.",
+            "translation": "In ufficio Jana non parla dell'allenamento."
+          },
+          {
+            "text": "„Trainierst du auch?“, fragt Timo.",
+            "translation": "«Ti alleni anche tu?» chiede Timo."
+          },
+          {
+            "text": "„Ein bisschen“, sagt Jana.",
+            "translation": "«Un po'» dice Jana."
+          }
+        ]
+      ],
+      "words": [],
+      "questions": [
+        {
+          "prompt": "Perché dopo tre minuti Jana non ce la fa più?",
+          "options": [
+            "È partita troppo forte",
+            "Le fa male un piede",
+            "Fa troppo caldo"
+          ],
+          "answer": 0,
+          "explanation": "«Sie sind zu schnell gelaufen», le spiega il signor Albers."
+        },
+        {
+          "prompt": "Come si allenano all'inizio?",
+          "options": [
+            "Corrono venti minuti senza pausa",
+            "Alternano corsa e camminata",
+            "Camminano soltanto"
+          ],
+          "answer": 1,
+          "explanation": "«Zuerst laufen sie zwei Minuten und gehen dann eine Minute.»"
+        },
+        {
+          "prompt": "Che cosa sa Timo dell'allenamento?",
+          "options": [
+            "Che Jana si allena con il signor Albers",
+            "Che Jana ha già smesso",
+            "Quasi niente: Jana dice solo «Ein bisschen»"
+          ],
+          "answer": 2,
+          "explanation": "«Im Büro spricht Jana nicht über das Training.»"
+        }
+      ]
+    },
+    {
+      "id": "der-stadtlauf-fuenf-kilometer",
+      "title": "Fünf Kilometer",
+      "titleTranslation": "Cinque chilometri",
+      "paragraphs": [
+        [
+          {
+            "text": "Endlich ist es Sonntag.",
+            "translation": "Finalmente è domenica."
+          },
+          {
+            "text": "Mehr als hundert Leute stehen auf dem Platz vor dem Rathaus.",
+            "translation": "Più di cento persone sono sulla piazza davanti al municipio."
+          },
+          {
+            "text": "Timo trägt neue Schuhe und eine rote Mütze.",
+            "translation": "Timo porta scarpe nuove e un berretto rosso."
+          },
+          {
+            "text": "„Bis später im Ziel!“, ruft er und läuft schnell los.",
+            "translation": "«A più tardi al traguardo!» grida e parte di corsa."
+          }
+        ],
+        [
+          {
+            "text": "Jana ärgert sich nicht.",
+            "translation": "Jana non si arrabbia."
+          },
+          {
+            "text": "Sie läuft langsam und denkt an Herrn Albers.",
+            "translation": "Corre piano e pensa al signor Albers."
+          },
+          {
+            "text": "Ein Kilometer, zwei Kilometer, drei Kilometer: Es geht gut!",
+            "translation": "Un chilometro, due chilometri, tre chilometri: va bene!"
+          },
+          {
+            "text": "Dann sieht sie einen Mann mit einer roten Mütze.",
+            "translation": "Poi vede un uomo con un berretto rosso."
+          },
+          {
+            "text": "Er sitzt auf dem Boden und kann nicht aufstehen.",
+            "translation": "È seduto per terra e non riesce ad alzarsi."
+          }
+        ],
+        [
+          {
+            "text": "„Timo! Hast du dich verletzt?“",
+            "translation": "«Timo! Ti sei fatto male?»"
+          },
+          {
+            "text": "„Mein Fuß tut weh. Ich war zu schnell, und die neuen Schuhe sind zu klein.“",
+            "translation": "«Mi fa male il piede. Sono andato troppo forte e le scarpe nuove sono troppo piccole.»"
+          },
+          {
+            "text": "Das Ziel ist nicht mehr weit, aber Jana bleibt stehen.",
+            "translation": "Il traguardo non è più lontano, ma Jana si ferma."
+          },
+          {
+            "text": "Sie hilft ihm. „Komm, wir gehen zusammen. Es ist nur noch ein Kilometer.“",
+            "translation": "Lo aiuta. «Dai, camminiamo insieme. Manca solo un chilometro.»"
+          }
+        ],
+        [
+          {
+            "text": "Nach zwanzig Minuten kommen sie im Ziel an, langsam, aber zusammen.",
+            "translation": "Dopo venti minuti arrivano al traguardo, piano, ma insieme."
+          },
+          {
+            "text": "Hier wartet Herr Albers.",
+            "translation": "Qui li aspetta il signor Albers."
+          },
+          {
+            "text": "Hinter ihm hängt ein altes Foto: ein junger Mann im Ziel.",
+            "translation": "Dietro di lui è appesa una vecchia foto: un giovane al traguardo."
+          },
+          {
+            "text": "„Das sind Sie!“, ruft Jana.",
+            "translation": "«Ma è Lei!» esclama Jana."
+          },
+          {
+            "text": "„Ja“, sagt er. „Vor vielen Jahren habe ich den Stadtlauf gewonnen. Aber heute bin ich stolz auf Sie!“",
+            "translation": "«Sì» dice lui. «Tanti anni fa ho vinto la corsa in città. Ma oggi sono orgoglioso di Lei!»"
+          }
+        ],
+        [
+          {
+            "text": "„Und wer kocht jetzt?“, fragt Timo.",
+            "translation": "«E adesso chi cucina?» chiede Timo."
+          },
+          {
+            "text": "„Du natürlich“, sagt Jana. „Ich bin im Ziel. Aber ich helfe dir.“",
+            "translation": "«Tu, naturalmente» dice Jana. «Sono arrivata al traguardo. Però ti aiuto.»"
+          }
+        ]
+      ],
+      "words": [],
+      "questions": [
+        {
+          "prompt": "Perché Timo si ferma?",
+          "options": [
+            "È stanco di correre",
+            "Gli fa male il piede",
+            "Aspetta Jana"
+          ],
+          "answer": 1,
+          "explanation": "«Mein Fuß tut weh. Ich war zu schnell, und die neuen Schuhe sind zu klein.»"
+        },
+        {
+          "prompt": "Chi è il giovane nella vecchia foto?",
+          "options": [
+            "Timo",
+            "Il padre di Jana",
+            "Il signor Albers"
+          ],
+          "answer": 2,
+          "explanation": "«Das sind Sie!», esclama Jana, e il signor Albers conferma: tanti anni fa ha vinto la corsa."
+        },
+        {
+          "prompt": "Chi ha vinto la scommessa?",
+          "options": [
+            "Timo, perché era più veloce",
+            "Jana, perché è arrivata al traguardo",
+            "Nessuno: hanno camminato"
+          ],
+          "answer": 1,
+          "explanation": "La scommessa era solo arrivare: «Ich bin im Ziel», quindi cucina Timo."
+        }
+      ]
+    }
+  ]
+}

@@ -25,6 +25,8 @@ export interface PairKeys {
   readonly words: string
   /** The learner's notes on their cards, one value of its own as well. */
   readonly notes: string
+  /** The stories read and the place in each. */
+  readonly stories: string
   /** Every key a pair can have (heads, outbox and all shards), for removing a pair. */
   readonly all: () => readonly string[]
 }
@@ -34,15 +36,16 @@ export function keysOf(pair: string): PairKeys {
   const cards = (shard: number): string => `${base}:c${shardName(shard)}`
   const lessons = (shard: number): string => `${base}:l${shardName(shard)}`
   const shards = Array.from({ length: SHARD_COUNT }, (_, i) => i)
-  return { head: `${base}:head`, outbox: `${base}:outbox`, dirty: `${base}:dirty`, cards, lessons, mistakes: `${base}:m`, words: `${base}:w`, notes: `${base}:n`, all: () => [`${base}:head`, `${base}:outbox`, `${base}:dirty`, `${base}:m`, `${base}:w`, `${base}:n`, ...shards.map(cards), ...shards.map(lessons)] }
+  const single = [`${base}:head`, `${base}:outbox`, `${base}:dirty`, `${base}:m`, `${base}:w`, `${base}:n`, `${base}:s`]
+  return { head: `${base}:head`, outbox: `${base}:outbox`, dirty: `${base}:dirty`, cards, lessons, mistakes: `${base}:m`, words: `${base}:w`, notes: `${base}:n`, stories: `${base}:s`, all: () => [...single, ...shards.map(cards), ...shards.map(lessons)] }
 }
 
 const OUTCOME_CODE: Readonly<Record<LessonOutcome, string>> = { right: 'r', wrong: 'w', ungraded: 'u', skipped: 's' }
 const OUTCOME_OF: Readonly<Record<string, LessonOutcome>> = { r: 'right', w: 'wrong', u: 'ungraded', s: 'skipped' }
 
-/** Everything of a progress but the cards, the lesson records, the mistakes list, the dictionary words and the notes. */
+/** Everything of a progress but the cards, the lesson records, the mistakes list, the dictionary words, the notes and the stories. */
 export function headOf(progress: Progress): string {
-  const { cards: _cards, completed: _completed, mistakes: _mistakes, words: _words, notes: _notes, ...head } = progress
+  const { cards: _cards, completed: _completed, mistakes: _mistakes, words: _words, notes: _notes, stories: _stories, ...head } = progress
   return JSON.stringify(head)
 }
 
@@ -82,6 +85,7 @@ function decodeLessons(text: string): { readonly records: Record<string, LessonR
 }
 
 const encodeMistakes = (mistakes: Progress['mistakes']): string | null => (Object.keys(mistakes).length === 0 ? null : JSON.stringify(mistakes))
+const encodeStories = (stories: Progress['stories']): string | null => (Object.keys(stories).length === 0 ? null : JSON.stringify(stories))
 const encodeWords = (words: Progress['words']): string | null => (Object.keys(words).length === 0 ? null : JSON.stringify(words))
 const encodeNotes = (notes: Progress['notes']): string | null => (Object.keys(notes).length === 0 ? null : JSON.stringify(notes))
 
@@ -96,6 +100,8 @@ export interface Layout {
   readonly words: string | null
   /** The notes, null while there is none. */
   readonly notes: string | null
+  /** The stories, null while none was opened. */
+  readonly stories: string | null
 }
 
 function group<T>(entries: Readonly<Record<string, T>>, shardOfKey: (id: string) => number): Map<number, Record<string, T>> {
@@ -114,7 +120,7 @@ const cardShardOf = (cardId: string): number => shardOf(cardItemOf(cardId))
 export function layoutOf(progress: Progress): Layout {
   const cards = new Map([...group(progress.cards, cardShardOf)].map(([shard, bucket]) => [shard, encodeCardShard(bucket)]))
   const lessons = new Map([...group(progress.completed, shardOf)].map(([shard, bucket]) => [shard, encodeLessons(bucket)]))
-  return { head: headOf(progress), cards, lessons, mistakes: encodeMistakes(progress.mistakes), words: encodeWords(progress.words), notes: encodeNotes(progress.notes) }
+  return { head: headOf(progress), cards, lessons, mistakes: encodeMistakes(progress.mistakes), words: encodeWords(progress.words), notes: encodeNotes(progress.notes), stories: encodeStories(progress.stories) }
 }
 
 /**
@@ -129,17 +135,18 @@ export interface StoredTexts {
   readonly mistakes: string | null
   readonly words: string | null
   readonly notes: string | null
+  readonly stories: string | null
 }
 
 /** A layout as the texts `assemble` reads. */
-export const textsOf = (layout: Layout): StoredTexts => ({ head: layout.head, cards: [...layout.cards.values()], lessons: [...layout.lessons.values()], mistakes: layout.mistakes, words: layout.words, notes: layout.notes })
+export const textsOf = (layout: Layout): StoredTexts => ({ head: layout.head, cards: [...layout.cards.values()], lessons: [...layout.lessons.values()], mistakes: layout.mistakes, words: layout.words, notes: layout.notes, stories: layout.stories })
 
 /**
  * What a stored pair reads as: the head, then every card and lesson shard found. A part that cannot be
  * read is left out and named in `dropped`; `null` only when the head itself is unreadable.
  */
 export function assemble(pair: string, texts: StoredTexts, now: Date, deviceZone: string = FALLBACK_ZONE): ReadProgress | null {
-  const { head, cards: cardTexts, lessons: lessonTexts, mistakes: mistakesText, words: wordsText, notes: notesText } = texts
+  const { head, cards: cardTexts, lessons: lessonTexts, mistakes: mistakesText, words: wordsText, notes: notesText, stories: storiesText } = texts
   let headValue: unknown
   try {
     headValue = JSON.parse(head)
@@ -176,7 +183,8 @@ export function assemble(pair: string, texts: StoredTexts, now: Date, deviceZone
   const mistakes = parsed(mistakesText, 'mistakes')
   const words = parsed(wordsText, 'words')
   const notes = parsed(notesText, 'notes')
-  const read = readProgress({ ...headValue, cards, completed, mistakes, words, notes }, pair, now, deviceZone)
+  const stories = parsed(storiesText, 'stories')
+  const read = readProgress({ ...headValue, cards, completed, mistakes, words, notes, stories }, pair, now, deviceZone)
   return read === null ? null : { ...read, dropped: [...dropped, ...read.dropped] }
 }
 
@@ -205,6 +213,8 @@ export function valuesToWrite(before: Progress | null, after: Progress): Map<str
   if (before === null ? words !== null : encodeWords(before.words) !== words) writes.set(keys.words, words)
   const notes = encodeNotes(after.notes)
   if (before === null ? notes !== null : encodeNotes(before.notes) !== notes) writes.set(keys.notes, notes)
+  const stories = encodeStories(after.stories)
+  if (before === null ? stories !== null : encodeStories(before.stories) !== stories) writes.set(keys.stories, stories)
   for (const shard of cardShards) {
     const bucket = Object.fromEntries(Object.entries(after.cards).filter(([id]) => cardShardOf(id) === shard))
     writes.set(keys.cards(shard), Object.keys(bucket).length === 0 ? null : encodeCardShard(bucket))

@@ -12,6 +12,7 @@
 import { z } from 'zod'
 import { newCard, reviewCard, type CardState, type FsrsCard, type Rating } from './fsrs.js'
 import { ACTIVITIES, LanguageSchema, LevelSchema, type ActivityId } from './content-schema.js'
+import { mergeStories, StoriesProgressSchema } from './story-progress.js'
 import { answerEntry, capMistakes, effectiveMistake, mergeMistakes, MistakesSchema } from './mistakes.js'
 import { isDictionaryId } from './dictionary/ids.js'
 import { MAX_REVIEW_WORDS, boundWords, changedAt, isLiveWord, unionWords, ReviewWordsSchema, wordCardOf, wordOfCard, type ReviewWord } from './dictionary/review-words.js'
@@ -211,6 +212,8 @@ export const ProgressSchema = z.object({
   words: ReviewWordsSchema.default({}),
   /** The learner's own notes on their cards, by item id (see `notes.ts`). Absent in documents an older app wrote. */
   notes: z.record(IdSchema, NoteSchema).default({}),
+  /** Per story id, the chapters read and the place reached (see `story-progress.ts`). Absent in documents an older app wrote. */
+  stories: StoriesProgressSchema.default({}),
   reminder: ReminderSchema,
   /** How long the daily review is. Lessons are not timed. */
   reviewMinutes: ReviewMinutesSchema,
@@ -245,6 +248,7 @@ export function emptyProgress(pair: string, now: Date): Progress {
     mistakes: {},
     words: {},
     notes: {},
+    stories: {},
     reminder: DEFAULT_REMINDER,
     reviewMinutes: DEFAULT_REVIEW_MINUTES,
     reviewMinutesToday: null,
@@ -329,7 +333,8 @@ export function practisedOn(progress: Progress, day: string): boolean {
   return progress.days.includes(day)
 }
 
-function practised(progress: Progress, now: Date, zone: string): Progress {
+/** Today counts as a practised day. */
+export function practised(progress: Progress, now: Date, zone: string): Progress {
   const today = dayKey(now, zone)
   if (progress.days.includes(today)) return progress
   return { ...progress, days: normalizeDays([...progress.days, today]) }
@@ -729,6 +734,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     mistakes: mergeMistakes(a.mistakes, b.mistakes),
     words: bounded.words,
     notes: mergeNotes(a.notes, b.notes),
+    stories: mergeStories(a.stories, b.stories),
     reminder: settings.reminder,
     reviewMinutes: settings.reviewMinutes,
     reviewMinutesToday: mergeReviewToday(a.reviewMinutesToday, b.reviewMinutesToday),

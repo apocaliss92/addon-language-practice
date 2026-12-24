@@ -18,6 +18,16 @@ function source(root: string, relative: string): SourceFile | null {
 
 const dirs = (path: string): string[] => readdirSync(path).filter((name) => statSync(join(path, name)).isDirectory()).toSorted()
 
+/** The JSON files of a directory, in name order; none when it does not exist. */
+function filesIn(root: string, relative: string, skip: readonly string[] = []): SourceFile[] {
+  const path = join(root, relative)
+  if (!existsSync(path)) return []
+  return readdirSync(path)
+    .filter((f) => f.endsWith('.json') && !skip.includes(f))
+    .toSorted()
+    .flatMap((f) => source(root, `${relative}/${f}`) ?? [])
+}
+
 export function readTree(root: string): ContentTree {
   const pairs: PairTree[] = []
   for (const pair of existsSync(root) ? dirs(root).filter((d) => PAIR_DIR.test(d)) : []) {
@@ -25,16 +35,10 @@ export function readTree(root: string): ContentTree {
     for (const level of dirs(join(root, pair)).filter((d) => LEVEL_DIR.test(d))) {
       const index = source(root, `${pair}/${level}/index.json`)
       if (index === null) continue
-      const units = readdirSync(join(root, pair, level))
-        .filter((f) => f.endsWith('.json') && f !== 'index.json' && f !== 'idioms.json')
-        .toSorted()
-        .flatMap((f) => {
-          const unit = source(root, `${pair}/${level}/${f}`)
-          return unit === null ? [] : [unit]
-        })
+      const units = filesIn(root, `${pair}/${level}`, ['index.json', 'idioms.json'])
       levels.push({ level, index, units, idioms: source(root, `${pair}/${level}/idioms.json`) })
     }
-    pairs.push({ pair, lock: source(root, `${pair}/ids.lock.json`), idMap: source(root, `${pair}/id-map.json`), placement: source(root, `${pair}/placement.json`), grammar: source(root, `${pair}/grammar.json`), levels })
+    pairs.push({ pair, lock: source(root, `${pair}/ids.lock.json`), idMap: source(root, `${pair}/id-map.json`), placement: source(root, `${pair}/placement.json`), grammar: source(root, `${pair}/grammar.json`), stories: filesIn(root, `${pair}/stories`), levels })
   }
   return { pairs }
 }

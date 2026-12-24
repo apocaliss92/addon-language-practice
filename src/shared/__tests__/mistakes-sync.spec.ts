@@ -82,8 +82,8 @@ describe('the mistakes list at rest', () => {
 
   it('reads back whole, and an unreadable value is dropped and named', () => {
     const layout = layoutOf(answered)
-    expect(assemble('en-it', { head: layout.head, cards: [], lessons: [], mistakes: layout.mistakes, words: null, notes: null }, NOW, 'UTC')?.progress.mistakes).toEqual(answered.mistakes)
-    const broken = assemble('en-it', { head: layout.head, cards: [], lessons: [], mistakes: '{nope', words: null, notes: null }, NOW, 'UTC')
+    expect(assemble('en-it', { head: layout.head, cards: [], lessons: [], mistakes: layout.mistakes, words: null, notes: null, stories: null }, NOW, 'UTC')?.progress.mistakes).toEqual(answered.mistakes)
+    const broken = assemble('en-it', { head: layout.head, cards: [], lessons: [], mistakes: '{nope', words: null, notes: null, stories: null }, NOW, 'UTC')
     expect(broken?.dropped).toEqual([{ part: 'mistakes', count: 1 }])
   })
 

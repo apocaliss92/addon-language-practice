@@ -285,7 +285,7 @@ export class ProgressStore {
       return { read: isNewer(oldRead) ? oldRead : null, values }
     }
     const pick = (letter: string): string[] => [...values].filter(([name]) => name.startsWith(letter)).map(([, value]) => value)
-    return { read: assemble(pair, { head, cards: pick('c'), lessons: pick('l'), mistakes: pick('m')[0] ?? null, words: pick('w')[0] ?? null, notes: pick('n')[0] ?? null }, this.now()), values }
+    return { read: assemble(pair, { head, cards: pick('c'), lessons: pick('l'), mistakes: pick('m')[0] ?? null, words: pick('w')[0] ?? null, notes: pick('n')[0] ?? null, stories: pick('s')[0] ?? null }, this.now()), values }
   }
 
   /** Writes the given stored values (a null removes the shard) and the applied ids; the head row carries the reminder column. */

@@ -20,6 +20,8 @@ export interface PairTree {
   readonly placement: SourceFile | null
   /** The pair's grammar spine; absent for a pair that has none (its lessons then need no tag). */
   readonly grammar?: SourceFile | null
+  /** The files of `stories/`; absent for a pair that has none. */
+  readonly stories?: readonly SourceFile[]
   readonly levels: readonly LevelTree[]
 }
 

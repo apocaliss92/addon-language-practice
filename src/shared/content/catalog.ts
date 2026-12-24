@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { CONTENT_SCHEMA_VERSION, LanguageSchema, LevelSchema, PairIdSchema, text } from './common.js'
 import { ContentIdSchema } from './common.js'
 import { FileStampSchema } from './lesson.js'
+import { CatalogStoriesSchema } from './story.js'
 
 export const CatalogUnitSchema = FileStampSchema.extend({
   id: ContentIdSchema,
@@ -36,6 +37,8 @@ export const CatalogSchema = z.strictObject({
   placements: z.array(FileStampSchema.extend({ pair: PairIdSchema })),
   /** The grammar spine of each pair that has one (`<pair>/grammar.json`). */
   grammars: z.array(FileStampSchema.extend({ pair: PairIdSchema })).default([]),
+  /** The stories of each pair that has some (`<pair>/stories/`). */
+  stories: z.array(CatalogStoriesSchema).default([]),
 })
 export type Catalog = z.infer<typeof CatalogSchema>
 
@@ -47,6 +50,8 @@ export const IdsLockSchema = z.strictObject({
   items: z.record(ContentIdSchema, z.strictObject({ term: text })),
   lessons: z.array(ContentIdSchema),
   exercises: z.array(ContentIdSchema),
+  /** Story id to the ids of its chapters: a learner's place in a story is written against them. */
+  stories: z.record(ContentIdSchema, z.array(ContentIdSchema)).default({}),
   /** Ids that were published and have been taken away on purpose, with the reason. They are never reused. */
   removed: z.array(z.strictObject({ id: ContentIdSchema, reason: text })),
   /**

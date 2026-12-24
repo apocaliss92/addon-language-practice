@@ -10,6 +10,7 @@ import type { Item } from '../shared/content/item.js'
 import { IdiomDeckSchema, LevelSourceSchema, PlacementTestSchema, UnitFileSchema, type IdiomDeck, type Lesson, type LevelSource, type PlacementTest, type UnitFile } from '../shared/content/lesson.js'
 import { GrammarSpineSchema, type GrammarSpine } from '../shared/content/grammar.js'
 import { IdsLockSchema, IdMapSchema, type IdMap, type IdsLock } from '../shared/content/catalog.js'
+import { StorySchema, type Story } from '../shared/content/story.js'
 import { error, type Finding } from './findings.js'
 import type { PairTree, SourceFile } from './tree.js'
 
@@ -21,6 +22,11 @@ export interface LevelModel {
   readonly deck: { readonly file: string; readonly deck: IdiomDeck } | null
 }
 
+export interface StoryRef {
+  readonly file: string
+  readonly story: Story
+}
+
 export interface PairModel {
   readonly pair: string
   readonly from: Language
@@ -30,6 +36,8 @@ export interface PairModel {
   readonly placement: { readonly file: string; readonly test: PlacementTest } | null
   /** The grammar spine, when the pair has one: every lesson then carries a tag of it. */
   readonly grammar: { readonly file: string; readonly spine: GrammarSpine } | null
+  /** The stories, by their place in the course. */
+  readonly stories: readonly StoryRef[]
   readonly levels: readonly LevelModel[]
   /** A `ids.lock.json` file exists (it may have failed its schema, which is reported once, on its own). */
   readonly lockPresent: boolean
@@ -151,6 +159,14 @@ export function modelOf(tree: PairTree, findings: Finding[]): PairModel | null {
     levels.push({ level: level.data, index, indexFile: lt.index.file, units, deck: deck === null || lt.idioms === null ? null : { file: lt.idioms.file, deck } })
   }
   levels.sort((a, b) => levelIndex(a.level) - levelIndex(b.level))
+  const stories: StoryRef[] = []
+  for (const source of tree.stories ?? []) {
+    const story = parseFile(StorySchema, source, findings)
+    if (story === null) incomplete = true
+    else stories.push({ file: source.file, story })
+  }
+  const unitIds = levels.flatMap((l) => l.index.units.map((u) => u.id))
+  stories.sort((a, b) => unitIds.indexOf(a.story.after) - unitIds.indexOf(b.story.after) || a.story.id.localeCompare(b.story.id))
   return {
     pair: tree.pair,
     from: parts.from,
@@ -159,6 +175,7 @@ export function modelOf(tree: PairTree, findings: Finding[]): PairModel | null {
     idMap: map === null || tree.idMap === null ? null : { file: tree.idMap.file, map },
     placement: placement === null || tree.placement === null ? null : { file: tree.placement.file, test: placement },
     grammar: grammar === null || tree.grammar === undefined || tree.grammar === null ? null : { file: tree.grammar.file, spine: grammar },
+    stories,
     levels,
     lockPresent: tree.lock !== null,
     incomplete: incomplete || (tree.placement !== null && placement === null) || (tree.grammar !== undefined && tree.grammar !== null && grammar === null),

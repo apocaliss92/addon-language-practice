@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "A2",
+  "id": "die-graue-katze",
+  "after": "zusammen-leben",
+  "title": "Die graue Katze",
+  "titleTranslation": "La gatta grigia",
+  "summary": "Ogni sera alle sei una gatta grigia mangia dalla signora Berger. Poi, un giorno, non viene più.",
+  "names": [
+    { "name": "Berger", "kind": "person" },
+    { "name": "Yilmaz", "kind": "person" },
+    { "name": "Ben", "kind": "person" },
+    { "name": "Elif", "kind": "person" },
+    { "name": "Minka", "kind": "person" },
+    { "name": "Bruno", "kind": "person" },
+    { "name": "Professor", "kind": "person" },
+    { "name": "Lindenplatz", "kind": "place" }
+  ],
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author): every sentence, translation, word note and question; not checked by a native speaker",
+    "fixed": 9,
+    "dropped": 0
+  },
+  "chapters": [
+    {
+      "id": "die-graue-katze-minka",
+      "title": "Minka",
+      "titleTranslation": "Minka",
+      "paragraphs": [
+        [
+          {
+            "text": "In dem Haus am Lindenplatz wohnten sechs Familien, aber sie kannten sich nicht gut.",
+            "translation": "Nel palazzo di Lindenplatz abitavano sei famiglie, ma non si conoscevano bene."
+          },
+          {
+            "text": "Man grüßte sich auf der Treppe, und das war alles.",
+            "translation": "Ci si salutava sulle scale, e questo era tutto."
+          },
+          {
+            "text": "Unten wohnte Frau Berger.",
+            "translation": "Al piano terra abitava la signora Berger."
+          },
+          {
+            "text": "Sie lebte allein, und oft war es sehr ruhig in ihrer Wohnung.",
+            "translation": "Viveva da sola, e spesso nel suo appartamento c'era molto silenzio."
+          }
+        ],
+        [
+          {
+            "text": "An einem Abend im Oktober regnete es stark.",
+            "translation": "Una sera di ottobre pioveva forte."
+          },
+          {
+            "text": "Plötzlich saß eine graue Katze auf dem Balkon.",
+            "translation": "All'improvviso sul balcone c'era una gatta grigia."
+          },
+          {
+            "text": "Sie war nass und sah müde aus.",
+            "translation": "Era bagnata e aveva l'aria stanca."
+          },
+          {
+            "text": "Frau Berger öffnete die Tür und gab der Katze ein Stück Fisch.",
+            "translation": "La signora Berger aprì la porta e diede alla gatta un pezzo di pesce."
+          },
+          {
+            "text": "Dann schlief die Katze auf dem Sofa ein.",
+            "translation": "Poi la gatta si addormentò sul divano."
+          },
+          {
+            "text": "„Du heißt jetzt Minka“, sagte Frau Berger leise.",
+            "translation": "«Adesso ti chiami Minka» disse piano la signora Berger."
+          }
+        ],
+        [
+          {
+            "text": "Danach kam Minka jeden Abend um sechs.",
+            "translation": "Da allora Minka veniva ogni sera alle sei."
+          },
+          {
+            "text": "Sie aß ein bisschen, sie schlief zwei Stunden, und dann wollte sie wieder nach draußen.",
+            "translation": "Mangiava un po', dormiva due ore e poi voleva di nuovo uscire."
+          },
+          {
+            "text": "Frau Berger kaufte einen Korb und das beste Futter, das es im Supermarkt gab.",
+            "translation": "La signora Berger comprò una cesta e il miglior cibo per gatti che c'era al supermercato."
+          },
+          {
+            "text": "Nur eine Sache verstand sie nicht: Minka hatte nie viel Hunger, aber sie wurde immer dicker.",
+            "translation": "Solo una cosa non capiva: Minka non aveva mai molta fame, eppure diventava sempre più grassa."
+          }
+        ],
+        [
+          {
+            "text": "Frau Berger erzählte der Katze jeden Abend von der Arbeit im Garten und von früher.",
+            "translation": "Ogni sera la signora Berger raccontava alla gatta del lavoro in giardino e dei tempi passati."
+          },
+          {
+            "text": "Minka hörte immer zu.",
+            "translation": "Minka ascoltava sempre."
+          },
+          {
+            "text": "Aber an einem Montag im Dezember wartete Frau Berger lange.",
+            "translation": "Ma un lunedì di dicembre la signora Berger aspettò a lungo."
+          },
+          {
+            "text": "Es wurde sieben, es wurde acht, und der Korb blieb leer.",
+            "translation": "Si fecero le sette, si fecero le otto, e la cesta rimase vuota."
+          },
+          {
+            "text": "Auch am Dienstag kam Minka nicht.",
+            "translation": "Neanche martedì Minka venne."
+          }
+        ]
+      ],
+      "words": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "korb",
+          "term": "Korb",
+          "meaning": "cesta, cestino",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Körbe",
+          "examples": [
+            {
+              "text": "Frau Berger kaufte einen Korb und das beste Futter, das es im Supermarkt gab.",
+              "translation": "La signora Berger comprò una cesta e il miglior cibo per gatti che c'era al supermercato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "futter",
+          "term": "Futter",
+          "meaning": "cibo per animali",
+          "level": "A2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Frau Berger kaufte einen Korb und das beste Futter, das es im Supermarkt gab.",
+              "translation": "La signora Berger comprò una cesta e il miglior cibo per gatti che c'era al supermercato."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Com'era la vita nel palazzo all'inizio?",
+          "options": [
+            "I vicini mangiavano spesso insieme",
+            "I vicini litigavano per la gatta",
+            "I vicini si salutavano, ma si conoscevano poco"
+          ],
+          "answer": 2,
+          "explanation": "«Man grüßte sich auf der Treppe, und das war alles.»"
+        },
+        {
+          "prompt": "Che cosa non capisce la signora Berger?",
+          "options": [
+            "Minka mangia poco, ma ingrassa",
+            "Minka non vuole dormire",
+            "Minka ha paura della pioggia"
+          ],
+          "answer": 0,
+          "explanation": "«Minka hatte nie viel Hunger, aber sie wurde immer dicker.»"
+        },
+        {
+          "prompt": "Che cosa succede un lunedì di dicembre?",
+          "options": [
+            "Minka si ammala",
+            "Minka non viene",
+            "Minka porta un altro gatto"
+          ],
+          "answer": 1,
+          "explanation": "«der Korb blieb leer»: la cesta resta vuota."
+        }
+      ]
+    },
+    {
+      "id": "die-graue-katze-drei-zettel",
+      "title": "Drei Zettel",
+      "titleTranslation": "Tre biglietti",
+      "paragraphs": [
+        [
+          {
+            "text": "Am Mittwoch schrieb Frau Berger einen Zettel: „Wo ist Minka? Meine graue Katze ist seit Montag weg. Bitte klingeln Sie bei Berger.“",
+            "translation": "Mercoledì la signora Berger scrisse un biglietto: «Dov'è Minka? La mia gatta grigia è sparita da lunedì. Per favore suonate da Berger.»"
+          },
+          {
+            "text": "Sie wollte ihn unten im Haus an die Wand hängen.",
+            "translation": "Voleva appenderlo al muro giù all'ingresso."
+          },
+          {
+            "text": "Aber an der Wand hingen schon zwei Zettel.",
+            "translation": "Ma al muro c'erano già due biglietti."
+          }
+        ],
+        [
+          {
+            "text": "Auf dem Zettel von Familie Yilmaz stand: „Unsere Katze Bruno ist weg! Sie ist grau und hat grüne Augen.“",
+            "translation": "Sul biglietto della famiglia Yilmaz c'era scritto: «Il nostro gatto Bruno è sparito! È grigio e ha gli occhi verdi.»"
+          },
+          {
+            "text": "Auf dem Zettel von Ben stand: „Wer hat meine Katze gesehen? Sie heißt Professor, ist grau und klug und isst gern Käse.“",
+            "translation": "Sul biglietto di Ben c'era scritto: «Chi ha visto il mio gatto? Si chiama Professor, è grigio e intelligente e mangia volentieri il formaggio.»"
+          },
+          {
+            "text": "Frau Berger las die Zettel und dachte lange nach.",
+            "translation": "La signora Berger lesse i biglietti e ci pensò a lungo."
+          },
+          {
+            "text": "Dann klingelte sie bei Familie Yilmaz.",
+            "translation": "Poi suonò alla porta della famiglia Yilmaz."
+          }
+        ],
+        [
+          {
+            "text": "„Haben Sie Bruno gefunden?“, fragte Herr Yilmaz sofort.",
+            "translation": "«Ha trovato Bruno?» chiese subito il signor Yilmaz."
+          },
+          {
+            "text": "„Nein“, sagte Frau Berger. „Aber ich glaube, dass Ihr Bruno auch meine Minka ist.“",
+            "translation": "«No» disse la signora Berger. «Ma credo che il Suo Bruno sia anche la mia Minka.»"
+          },
+          {
+            "text": "Zusammen gingen sie zu Ben, der ganz oben wohnte.",
+            "translation": "Insieme andarono da Ben, che abitava all'ultimo piano."
+          },
+          {
+            "text": "Ben war Student und hatte viele Fotos auf dem Handy.",
+            "translation": "Ben era uno studente e aveva molte foto sul cellulare."
+          },
+          {
+            "text": "„Das ist Minka!“, sagte Frau Berger.",
+            "translation": "«Questa è Minka!» disse la signora Berger."
+          },
+          {
+            "text": "„Nein, das ist Bruno!“, sagte Herr Yilmaz.",
+            "translation": "«No, questo è Bruno!» disse il signor Yilmaz."
+          }
+        ],
+        [
+          {
+            "text": "Jetzt war alles klar.",
+            "translation": "Adesso era tutto chiaro."
+          },
+          {
+            "text": "Die Katze frühstückte bei Ben und aß am Mittag bei Familie Yilmaz.",
+            "translation": "La gatta faceva colazione da Ben e a mezzogiorno mangiava dalla famiglia Yilmaz."
+          },
+          {
+            "text": "Um sechs kam sie dann zu Frau Berger.",
+            "translation": "Alle sei poi andava dalla signora Berger."
+          },
+          {
+            "text": "„Wir haben gedacht, dass Bruno krank ist, weil er nie Hunger hat!“, sagte Frau Yilmaz.",
+            "translation": "«Pensavamo che Bruno fosse malato, perché non ha mai fame!» disse la signora Yilmaz."
+          },
+          {
+            "text": "Alle lachten, aber nicht lange.",
+            "translation": "Tutti risero, ma non a lungo."
+          },
+          {
+            "text": "Draußen lag Schnee, und die Katze war schon seit zwei Tagen weg.",
+            "translation": "Fuori c'era la neve, e la gatta era sparita già da due giorni."
+          },
+          {
+            "text": "„Wir suchen sie zusammen“, sagte Frau Berger. „Ziehen Sie Ihre Mäntel an!“",
+            "translation": "«La cerchiamo insieme» disse la signora Berger. «Mettetevi i cappotti!»"
+          }
+        ]
+      ],
+      "words": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zettel",
+          "term": "Zettel",
+          "meaning": "biglietto, foglietto",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Zettel",
+          "examples": [
+            {
+              "text": "Aber an der Wand hingen schon zwei Zettel.",
+              "translation": "Ma al muro c'erano già due biglietti."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Che cosa scopre la signora Berger leggendo i biglietti?",
+          "options": [
+            "Forse anche altri cercano la stessa gatta",
+            "Qualcuno ha trovato Minka",
+            "I vicini non vogliono gatti in casa"
+          ],
+          "answer": 0,
+          "explanation": "Tutti e tre cercano un gatto grigio: «Ich glaube, dass Ihr Bruno auch meine Minka ist»."
+        },
+        {
+          "prompt": "Perché la gatta mangiava così poco da ognuno?",
+          "options": [
+            "Era malata",
+            "Il cibo non era buono",
+            "Mangiava in tre case"
+          ],
+          "answer": 2,
+          "explanation": "Colazione da Ben, pranzo dagli Yilmaz, alle sei dalla signora Berger."
+        },
+        {
+          "prompt": "Perché smettono presto di ridere?",
+          "options": [
+            "Il signor Yilmaz è arrabbiato",
+            "Fuori c'è la neve e la gatta manca da due giorni",
+            "Ben vuole tenere la gatta"
+          ],
+          "answer": 1,
+          "explanation": "«Draußen lag Schnee, und die Katze war schon seit zwei Tagen weg.»"
+        }
+      ]
+    },
+    {
+      "id": "die-graue-katze-keller",
+      "title": "Im Keller",
+      "titleTranslation": "In cantina",
+      "paragraphs": [
+        [
+          {
+            "text": "Sie suchten im Hof, auf der Straße und im Park.",
+            "translation": "Cercarono in cortile, per strada e nel parco."
+          },
+          {
+            "text": "Elif, die kleine Tochter von Familie Yilmaz, rief laut alle drei Namen, aber keine Katze antwortete.",
+            "translation": "Elif, la figlia piccola della famiglia Yilmaz, chiamò ad alta voce tutti e tre i nomi, ma nessuna gatta rispose."
+          },
+          {
+            "text": "Nach einer Stunde hatten alle kalte Hände.",
+            "translation": "Dopo un'ora avevano tutti le mani fredde."
+          },
+          {
+            "text": "„Vielleicht ist sie im Keller“, sagte Elif. „Neben der Heizung ist es warm.“",
+            "translation": "«Forse è in cantina» disse Elif. «Vicino al riscaldamento fa caldo.»"
+          }
+        ],
+        [
+          {
+            "text": "Im Keller war es dunkel, aber sie hörten etwas.",
+            "translation": "In cantina era buio, ma sentirono qualcosa."
+          },
+          {
+            "text": "Es kam aus einem alten Karton, der hinter der Heizung stand.",
+            "translation": "Veniva da un vecchio scatolone che stava dietro il riscaldamento."
+          },
+          {
+            "text": "In dem Karton lag die Katze, und neben ihr lagen vier kleine Katzen.",
+            "translation": "Nello scatolone c'era la gatta, e accanto a lei c'erano quattro gattini."
+          },
+          {
+            "text": "„Bruno ist eine Mutter!“, sagte Elif.",
+            "translation": "«Bruno è una mamma!» disse Elif."
+          },
+          {
+            "text": "Ben lachte so laut, dass die Katze die Augen öffnete.",
+            "translation": "Ben rise così forte che la gatta aprì gli occhi."
+          },
+          {
+            "text": "Jetzt verstand Frau Berger, warum Minka immer dicker wurde.",
+            "translation": "Adesso la signora Berger capì perché Minka diventava sempre più grassa."
+          }
+        ],
+        [
+          {
+            "text": "Frau Berger kam mit dem Korb zurück und trug die ganze Familie in ihre warme Wohnung.",
+            "translation": "La signora Berger tornò con la cesta e portò tutta la famiglia nel suo appartamento caldo."
+          },
+          {
+            "text": "Dann saßen die Nachbarn bis elf Uhr an ihrem Tisch und tranken Tee.",
+            "translation": "Poi i vicini rimasero al suo tavolo fino alle undici a bere il tè."
+          },
+          {
+            "text": "„Eine Katze mit drei Wohnungen ist kein Problem“, sagte Ben. „Aber wie soll sie heißen?“",
+            "translation": "«Una gatta con tre case non è un problema» disse Ben. «Ma come si deve chiamare?»"
+          },
+          {
+            "text": "Sie diskutierten lange, denn alle fanden ihren Namen am besten.",
+            "translation": "Discussero a lungo, perché ognuno trovava più bello il proprio nome."
+          },
+          {
+            "text": "„Sie wohnt bei uns, bei Ben und bei Frau Berger“, sagte Elif. „Deshalb heißt sie jetzt Nachbarin.“",
+            "translation": "«Abita da noi, da Ben e dalla signora Berger» disse Elif. «Per questo adesso si chiama Vicina.»"
+          },
+          {
+            "text": "Das fanden alle gut.",
+            "translation": "A tutti sembrò una buona idea."
+          }
+        ],
+        [
+          {
+            "text": "Im Frühling fanden die kleinen Katzen im Haus neue Familien.",
+            "translation": "In primavera i gattini trovarono nuove famiglie nel palazzo."
+          },
+          {
+            "text": "Seit dem Winter grüßen sich die Leute am Lindenplatz nicht nur auf der Treppe.",
+            "translation": "Da quell'inverno la gente di Lindenplatz non si saluta soltanto sulle scale."
+          },
+          {
+            "text": "Jeden Sonntag trinken sie zusammen Kaffee.",
+            "translation": "Ogni domenica bevono il caffè insieme."
+          },
+          {
+            "text": "Einmal treffen sie sich bei Ben, einmal bei Familie Yilmaz und einmal bei Frau Berger.",
+            "translation": "Una volta si trovano da Ben, una volta dalla famiglia Yilmaz e una volta dalla signora Berger."
+          },
+          {
+            "text": "Und Frau Berger spricht jetzt jeden Tag mit ihren Nachbarn, nicht nur mit der Katze.",
+            "translation": "E la signora Berger adesso parla ogni giorno con i suoi vicini, non solo con la gatta."
+          }
+        ]
+      ],
+      "words": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "rufen",
+          "term": "rufen",
+          "meaning": "chiamare ad alta voce, gridare",
+          "level": "A2",
+          "separable": false,
+          "participle": "gerufen",
+          "preterite": "rief",
+          "auxiliary": "haben",
+          "examples": [
+            {
+              "text": "Elif, die kleine Tochter von Familie Yilmaz, rief laut alle drei Namen, aber keine Katze antwortete.",
+              "translation": "Elif, la figlia piccola della famiglia Yilmaz, chiamò ad alta voce tutti e tre i nomi, ma nessuna gatta rispose."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Dove trovano la gatta?",
+          "options": [
+            "Nel parco, sotto la neve",
+            "Nell'appartamento di Ben",
+            "In uno scatolone dietro il riscaldamento"
+          ],
+          "answer": 2,
+          "explanation": "«aus einem alten Karton, der hinter der Heizung stand»."
+        },
+        {
+          "prompt": "Perché Minka era diventata così grassa?",
+          "options": [
+            "Aspettava i gattini",
+            "Mangiava troppo formaggio",
+            "Dormiva tutto il giorno"
+          ],
+          "answer": 0,
+          "explanation": "«neben ihr lagen vier kleine Katzen»: ora la signora Berger capisce."
+        },
+        {
+          "prompt": "Perché la gatta alla fine si chiama «Nachbarin»?",
+          "options": [
+            "È il nome della nonna di Elif",
+            "Abita un po' da tutti",
+            "I gattini abitano dai vicini"
+          ],
+          "answer": 1,
+          "explanation": "«Sie wohnt bei uns, bei Ben und bei Frau Berger», dice Elif: è la vicina di tutti."
+        }
+      ]
+    }
+  ]
+}

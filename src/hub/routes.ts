@@ -109,12 +109,13 @@ async function readJson(req: IncomingMessage): Promise<unknown> {
   }
 }
 
-const CONTENT_HEADS: ReadonlySet<string> = new Set(['catalog', 'level', 'unit', 'idioms', 'placement', 'idmap', 'grammar'])
+const CONTENT_HEADS: ReadonlySet<string> = new Set(['catalog', 'level', 'unit', 'idioms', 'placement', 'idmap', 'grammar', 'stories', 'story'])
 const LEVEL_DIR = /^[a-c][12]$/
 
 /**
  * The built file a request names, or null: `catalog`, `level/<pair>/<level>` (the index),
- * `unit/<pair>/<level>/<unit>`, `idioms/<pair>/<level>`, `placement/<pair>`, `grammar/<pair>` (the grammar spine, when the pair has one) and `idmap/<pair>` (the map of old ids to new, when the pair has one). Every segment is an id, so
+ * `unit/<pair>/<level>/<unit>`, `idioms/<pair>/<level>`, `placement/<pair>`, `grammar/<pair>` (the grammar spine, when the pair has one) and `idmap/<pair>` (the map of old ids to new, when the pair has one),
+ * `stories/<pair>` (the list of the pair's stories) and `story/<pair>/<story>`. Every segment is an id, so
  * nothing can name a path outside the content folder.
  */
 function contentPath(segments: readonly string[]): string | null {
@@ -127,6 +128,10 @@ function contentPath(segments: readonly string[]): string | null {
       return pair !== undefined && level === undefined ? `${pair}/placement.json` : null
     case 'grammar':
       return pair !== undefined && level === undefined ? `${pair}/grammar.json` : null
+    case 'stories':
+      return pair !== undefined && level === undefined ? `${pair}/stories/index.json` : null
+    case 'story':
+      return pair !== undefined && level !== undefined && unit === undefined ? `${pair}/stories/${level}.json` : null
     case 'idmap':
       return pair !== undefined && level === undefined ? `${pair}/id-map.json` : null
     case 'level':
