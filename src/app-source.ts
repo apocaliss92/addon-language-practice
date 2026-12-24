@@ -26,6 +26,8 @@ export function buildApp(version: string | null): readonly AppDeclaration[] {
       },
       reach: { kind: 'hub' },
       adminOnly: false,
+      // What a notification may open here: `review:today` is the day's review (`src/rn-app/launch-target.ts`).
+      acceptsTargets: ['review'],
       nav: [],
       takesSharedSearch: false,
       settings: null,

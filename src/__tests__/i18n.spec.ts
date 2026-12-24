@@ -25,7 +25,7 @@ describe('catalogs', () => {
   it('the addon catalog has the same keys in English and Italian', () => {
     expect(keysOf('it.json')).toEqual(keysOf('en.json'))
     expect(keysOf('en.json')).toEqual(
-      expect.arrayContaining(['apps.languagePractice', 'events.reminder', 'manifest.language-practice.name']),
+      expect.arrayContaining(['apps.languagePractice', 'manifest.language-practice.name']),
     )
   })
 

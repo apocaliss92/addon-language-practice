@@ -5,20 +5,21 @@
  * - `ctx.dataPlane.serve` hosts the routes (`src/hub/routes.ts`): the content modules the app
  *   downloads, the per-user progress, and the optional AI extra lesson.
  * - Progress lives in this addon's own collection of the settings store (`src/hub/progress-store.ts`).
- * - A minute tick raises `language-practice/reminder` events for learners whose reminder is due; the
- *   notification center delivers them.
+ * - A minute tick raises a study reminder for each learner whose picked time has passed, to that person, through
+ *   the notification centre (`notification-send`); what the person answers in the notification comes back through
+ *   `notification-answers` (`src/hub/reminder-answers.ts`).
  */
-import { makeReminderSink } from './hub/reminder-text.js'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { BaseAddon, appSourceCapability, defineAddonEvents, emitAddonEvent, type ProviderRegistration } from '@dominevo/types/addon'
-import type { IAppSourceProvider } from '@dominevo/types'
-import { z } from 'zod'
+import { BaseAddon, appSourceCapability, type ProviderRegistration } from '@dominevo/types/addon'
+import { notificationAnswersCapability, type IAppSourceProvider, type INotificationAnswersProvider } from '@dominevo/types'
 import { buildApp } from './app-source.js'
 import { buildExtraLessonPrompt, extraLessonFailure, parseExtraLesson } from './hub/extra-lesson.js'
+import { courseReader } from './hub/course.js'
 import { ProgressStore, settingsStoreDoor } from './hub/progress-store.js'
-import { REMINDER_TICK_MS, runReminderTick } from './hub/reminders.js'
+import { callerOf, deliverAnswer } from './hub/reminder-answers.js'
+import { REMINDER_TICK_MS, runReminderTick, type ReminderTick } from './hub/reminders.js'
 import { loadHubIdMaps } from './hub/content-maps.js'
 import { falseFriendsOf } from './hub/dictionary/false-friends.js'
 import { createPackDownloads, type PackDownloads } from './hub/dictionary/download.js'
@@ -26,7 +27,7 @@ import { openInstalledPacks, type InstalledPacks } from './hub/dictionary/instal
 import { PACK_RELEASE_URL, PINNED_PACKS } from './hub/dictionary/pinned.js'
 import { createDictionary } from './hub/dictionary/service.js'
 import { languageRoutes, type ContentSource, type ExtraLessonResult } from './hub/routes.js'
-import { readPluginVersion } from './plugin-version.js'
+import { readPluginVersion, readRequiredServer } from './plugin-version.js'
 
 /** URL namespace of the routes: `/addon/language-practice/backend/*`. */
 export const BACKEND_PREFIX = 'backend'
@@ -46,24 +47,7 @@ export const DICTIONARY_DIR = 'dictionary'
 /** The built files the hub serves: the catalog, and per pair its placement, id map, grammar spine, each level's index, units and idioms, and the stories with their list. A file the build writes that is not here is a 404 on the phone. */
 export const CONTENT_PATH = /^(catalog|[a-z0-9-]+\/(placement|id-map|grammar)|[a-z0-9-]+\/([a-c][12]|stories)\/[a-z0-9-]+)\.json$/
 
-const ReminderPayload = z.object({ userId: z.string(), dueCount: z.number().int(), title: z.string(), body: z.string() })
-
-/** The event kinds the addon tells the hub about (`language-practice/reminder`), so a notification rule can be written on them. */
-export const LANGUAGE_PRACTICE_EVENTS = defineAddonEvents({
-  reminder: {
-    label: { key: 'language-practice:events.reminder', en: 'Practice reminder' },
-    description: {
-      key: 'language-practice:events.reminder.hint',
-      en: 'A learner picked a time to practise and has not practised today. Carries how many words are due for review.',
-    },
-    group: 'addons',
-    payload: ReminderPayload,
-    snoozeKey: 'userId',
-  },
-})
-
 export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
-  protected override readonly eventKinds = LANGUAGE_PRACTICE_EVENTS
   private timer: ReturnType<typeof setInterval> | null = null
   private packs: InstalledPacks | null = null
   private downloads: PackDownloads | null = null
@@ -118,19 +102,26 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
       }),
     })
 
+    const tick: ReminderTick = {
+      source: store,
+      raiser: { raise: (input) => ctx.api.notificationSend.raise.mutate(input) },
+      course: courseReader(contentSource, (message) => ctx.logger.warn(message)),
+      log: packLog,
+      state: { cleanedDay: null },
+      needs: readRequiredServer(PACKAGE_DIR) ?? undefined,
+    }
     this.timer = setInterval(() => {
-      void runReminderTick(
-        store,
-        {
-          remind: makeReminderSink((payload) => emitAddonEvent(ctx.eventBus, LANGUAGE_PRACTICE_EVENTS.reminder, payload)).remind,
-        },
-        new Date(),
-        (userId, error) => ctx.logger.warn('reminder not sent; will retry on the next tick', { meta: { userId, error: String(error) } }),
-      )
+      void runReminderTick(tick, new Date()).catch((error: unknown) => ctx.logger.warn('the reminder tick failed; the next one tries again', { meta: { error: String(error) } }))
     }, REMINDER_TICK_MS)
 
+    // What a person answers in a reminder: the notification centre hands it over, and only it may.
+    const answers: INotificationAnswersProvider = { deliver: (input) => deliverAnswer({ store, ledger: store.reminders }, input, callerOf(input)) }
+
     ctx.logger.info('Language Practice addon initialized')
-    return [{ capability: appSourceCapability, provider: apps }]
+    return [
+      { capability: appSourceCapability, provider: apps },
+      { capability: notificationAnswersCapability, provider: answers },
+    ]
   }
 
   protected override async onShutdown(): Promise<void> {

@@ -23,3 +23,20 @@ export function readPluginVersion(packageDir: string): string | null {
   const hash = createHash('sha256').update(readFileSync(native)).update(readFileSync(web)).digest('hex').slice(0, 12)
   return `${version}+${hash}`
 }
+
+/**
+ * The hub server this addon needs, as its manifest says it (`dominevo.requires.server` of `package.json`: the one
+ * place the number is written). Named when the hub cannot raise a reminder. `null` when the manifest has none.
+ */
+export function readRequiredServer(packageDir: string): string | null {
+  let pkg: unknown
+  try {
+    pkg = JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf8'))
+  } catch {
+    return null
+  }
+  const dominevo = typeof pkg === 'object' && pkg !== null && 'dominevo' in pkg ? pkg.dominevo : null
+  const requires = typeof dominevo === 'object' && dominevo !== null && 'requires' in dominevo ? dominevo.requires : null
+  const server = typeof requires === 'object' && requires !== null && 'server' in requires ? requires.server : null
+  return typeof server === 'string' ? server : null
+}

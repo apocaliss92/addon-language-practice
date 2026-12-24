@@ -1,16 +1,9 @@
 import type { NotificationContentDraft, NotificationRaiseChoice } from '@dominevo/types'
-import type { Progress } from '../shared/progress.js'
 import type { QuizStep, QuizStepKind } from './reminder-quiz.js'
-import type { ReminderSink } from './reminders.js'
 
 export interface ReminderMessage {
   readonly title: string
   readonly body: string
-}
-
-export interface ReminderPayload extends ReminderMessage {
-  readonly userId: string
-  readonly dueCount: number
 }
 
 /** The two ways a reminder can be sent again later: the ids of its buttons, and what an answer names. */
@@ -133,14 +126,5 @@ export function reminderNotice(locale: string | undefined, { dueCount, steps, le
       { id: POSTPONE_CHOICES.hour, label: texts.postpone.h1, icon: 'snooze' },
       { id: POSTPONE_CHOICES.morning, label: texts.postpone.tm, icon: 'snooze' },
     ],
-  }
-}
-
-/** The tick's sink: builds the event payload in the language the learner saved with the reminder, and hands it on. */
-export function makeReminderSink(emit: (payload: ReminderPayload) => void): ReminderSink {
-  return {
-    remind: (userId: string, dueCount: number, progress: Progress): void => {
-      emit({ userId, dueCount, ...reminderText(progress.reminder.locale, dueCount) })
-    },
   }
 }

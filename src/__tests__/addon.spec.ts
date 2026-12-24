@@ -8,8 +8,9 @@ import { z } from 'zod'
 import { APP_ID, buildApp, PLUGIN_HOST_API } from '../app-source.js'
 import { buildContent } from '../content-build/build.js'
 import { readTree } from '../content-build/read-tree.js'
-import { BACKEND_ACCESS, CONTENT_PATH, DICTIONARY_DIR, LANGUAGE_PRACTICE_EVENTS } from '../language-practice.addon.js'
-import { PLUGIN_NATIVE_ASSET, PLUGIN_WEB_ASSET, readPluginVersion } from '../plugin-version.js'
+import { BACKEND_ACCESS, CONTENT_PATH, DICTIONARY_DIR } from '../language-practice.addon.js'
+import { REMINDER_TARGET } from '../hub/reminders.js'
+import { PLUGIN_NATIVE_ASSET, PLUGIN_WEB_ASSET, readPluginVersion, readRequiredServer } from '../plugin-version.js'
 
 const ManifestShape = z.object({
   version: z.string(),
@@ -30,8 +31,8 @@ function packageDirWithBundles(built: boolean, native = 'native v1'): string {
 }
 
 describe('manifest', () => {
-  it('declares the one addon, its app-source capability, and the keyword discovery uses', () => {
-    expect(manifest.dominevo.addons.map((a) => [a.id, a.capabilities.map((c) => c.name)])).toEqual([[APP_ID, ['app-source']]])
+  it('declares the one addon, its capabilities, and the keyword discovery uses', () => {
+    expect(manifest.dominevo.addons.map((a) => [a.id, a.capabilities.map((c) => c.name)])).toEqual([[APP_ID, ['app-source', 'notification-answers']]])
     expect(manifest.keywords).toContain('dominevo-addon')
   })
 
@@ -86,9 +87,32 @@ describe('app declaration', () => {
   })
 })
 
-describe('events', () => {
-  it('declares the reminder under the addon id, so a notification rule can be written on it', () => {
-    expect(LANGUAGE_PRACTICE_EVENTS.reminder.declaration.label.key).toBe('language-practice:events.reminder')
+describe('the study reminder', () => {
+  const source = readFileSync(new URL('../language-practice.addon.ts', import.meta.url), 'utf8')
+
+  it('takes the answers of a notification: the capability is in the manifest and a provider is registered for it', () => {
+    expect(manifest.dominevo.addons[0]?.capabilities.map((c) => c.name)).toEqual(['app-source', 'notification-answers'])
+    expect(source).toContain('{ capability: notificationAnswersCapability, provider: answers }')
+  })
+
+  it('is raised to the person, not as an event a rule would have to pick up', () => {
+    expect(source).toContain('ctx.api.notificationSend.raise.mutate(input)')
+    expect(source).not.toMatch(/emitAddonEvent|defineAddonEvents|eventKinds/)
+  })
+
+  it('opens a target of a kind the app declares it accepts', () => {
+    const [app] = buildApp('1.2.3+abc')
+    expect(app?.acceptsTargets).toEqual([REMINDER_TARGET.split(':')[0]])
+  })
+
+  it('names the hub server it needs from the manifest, the one place the number is written', () => {
+    expect(readRequiredServer(fileURLToPath(new URL('../..', import.meta.url)))).toMatch(/^>=\d+\.\d+\.\d+$/)
+    const bare = packageDirWithBundles(false)
+    try {
+      expect(readRequiredServer(bare)).toBeNull()
+    } finally {
+      rmSync(bare, { recursive: true, force: true })
+    }
   })
 })
 
