@@ -4,13 +4,19 @@
   "level": "B1",
   "id": "politik-und-gesellschaft",
   "title": "Società e partecipazione",
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; participle, auxiliary, er-present, plural and gender of the verbs and nouns of the five lessons read again by the reader; «Gerechtigkeit» (nur im Singular in the sense taught; the plural is stored and no longer asked), «Bevölkerung», «Einwanderung» and «Politik» (meist im Singular), «Integration» (im Plural nur selten), «Armut» (nur im Singular), «Frieden» (plural «Frieden»; nur im Singular in the sense taught), «verhandeln über», «Farbe bekennen müssen» (umgangssprachlich), «jmdm. den Rücken stärken» (umgangssprachlich, under «Rücken»), «auf die Straße gehen» (übertragen, no other mark, under «Straße») and «sein Fähnchen nach dem Wind hängen» (abwertend) with the cached DWDS pages; «Farbe bekennen» with its image (umgangssprachlich), «jemandem den Rücken stärken/steifen» (no mark), «auf die Straße gehen» (umgangssprachlich), «das Zünglein an der Waage» with its image and «sein Fähnchen nach dem Wind drehen, hängen» (abwertend) with the cached Duden pages; «essere l'ago della bilancia», «voltare gabbana» and «gettare le basi di» with Treccani; «dettare la linea», the agreement of the verb after a fraction or a percentage, «circa», «rund», «zweimal so hoch», «aufgrund» and «trotz Regen» as accepted answers, the order of the parts in the reorders, the wrong options of the choices and the other usages judged by the reader; not checked by a native speaker",
+    "fixed": 35,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "ein-drittel-der-bevoelkerung",
       "title": "Un terzo della popolazione",
       "canDo": "So leggere una statistica: metà, un terzo, il venti per cento, in aumento di...",
       "topic": "public",
-      "grammar": "Le frazioni sono nomi, di norma neutri: al numero si aggiunge «-tel», «ein Drittel», «ein Viertel», «ein Fünftel», e da venti in poi «-stel». Al plurale non cambiano: «zwei Drittel». La metà è «die Hälfte»; «halb» è l'aggettivo: «ein halbes Jahr». La cosa di cui si parla segue al genitivo, oppure con «von»: «ein Drittel der Bevölkerung», «die Hälfte von ihnen». Dopo un numero «Prozent» resta com'è e non ha l'articolo: «zwanzig Prozent», «20 Prozent der Einwohner». Dove l'italiano mette la virgola la mette anche il tedesco: «3,5 Prozent» si legge «drei Komma fünf Prozent». Per dire quanto è una quantità si usa «betragen»: «Der Anteil beträgt 20 Prozent». Con «steigen» e «sinken» la preposizione cambia il senso: «um» dice di quanto, «auf» dice dove si arriva. «Die Zahl ist um fünf Prozent gestiegen»: è aumentata del cinque per cento. «Die Zahl ist auf fünf Prozent gestiegen»: è arrivata al cinque per cento. Il punto di partenza si dà con «von»: «von 10 auf 15 Prozent».",
+      "grammar": "Le frazioni sono nomi, di norma neutri: al numero si aggiunge «-tel», «ein Drittel», «ein Viertel», «ein Fünftel», e da venti in poi «-stel». Al plurale non cambiano, «zwei Drittel»; solo il dativo prende «-n»: «mit zwei Dritteln». La metà è «die Hälfte»; «halb» è l'aggettivo: «ein halbes Jahr». La cosa di cui si parla segue al genitivo, oppure con «von»: «ein Drittel der Bevölkerung», «die Hälfte von ihnen». Il verbo segue di solito la quantità: singolare con «ein Drittel» e «die Hälfte», plurale con «zwei Drittel» e «zwanzig Prozent». Dopo un numero «Prozent» resta com'è e di solito non ha l'articolo: «zwanzig Prozent», «20 Prozent der Einwohner». Dove l'italiano mette la virgola la mette anche il tedesco: «3,5 Prozent» si legge «drei Komma fünf Prozent». Per dire quanto è una quantità si usa «betragen»: «Der Anteil beträgt 20 Prozent». Con «steigen» e «sinken» la preposizione cambia il senso: «um» dice di quanto, «auf» dice dove si arriva. «Die Zahl ist um fünf Prozent gestiegen»: è aumentata del cinque per cento. «Der Anteil ist auf fünf Prozent gestiegen»: la quota è arrivata al cinque per cento. Il punto di partenza si dà con «von»: «von 10 auf 15 Prozent».",
       "grammarTag": "numbers-fractions-percent",
       "intro": {
         "text": "«ein Drittel», «die Hälfte» + genitivo: «ein Drittel der Bevölkerung». «20 Prozent», senza articolo e senza plurale. «um 5 Prozent steigen» = del 5; «auf 5 Prozent» = al 5.",
@@ -339,7 +345,7 @@
           "items": [
             "prozent"
           ],
-          "explanation": "Dopo un numero «Prozent» resta al singolare e non ha l'articolo. Gli abitanti seguono al genitivo: «der Einwohner».",
+          "explanation": "Dopo un numero «Prozent» resta al singolare, di solito senza articolo. Gli abitanti seguono al genitivo: «der Einwohner».",
           "prompt": "«Il venti per cento degli abitanti ha meno di sedici anni.» Quale frase è giusta?",
           "optionsIn": "learned",
           "options": [
@@ -446,7 +452,9 @@
           "prompt": "Qui l'affitto è alto il doppio che da noi.",
           "answers": [
             "Hier ist die Miete doppelt so hoch wie bei uns.",
-            "Die Miete ist hier doppelt so hoch wie bei uns."
+            "Die Miete ist hier doppelt so hoch wie bei uns.",
+            "Hier ist die Miete zweimal so hoch wie bei uns.",
+            "Die Miete ist hier zweimal so hoch wie bei uns."
           ],
           "full": "Hier ist die Miete doppelt so hoch wie bei uns.",
           "id": "ein-drittel-der-bevoelkerung-t-doppelt",
@@ -459,7 +467,7 @@
             "etwa",
             "ungefaehr"
           ],
-          "explanation": "«etwa» e «ungefähr» stanno davanti al numero. «vierzigtausend» si scrive in una parola sola.",
+          "explanation": "«etwa» e «ungefähr» stanno davanti al numero; si dice anche «circa» o «rund». «vierzigtausend» si scrive in una parola sola.",
           "prompt": "La città ha circa quarantamila abitanti.",
           "answers": [
             "Die Stadt hat etwa vierzigtausend Einwohner.",
@@ -469,7 +477,15 @@
             "Die Stadt hat ungefähr vierzigtausend Einwohner.",
             "Die Stadt hat ungefähr 40 000 Einwohner.",
             "Die Stadt hat ungefähr 40.000 Einwohner.",
-            "Die Stadt hat ungefähr 40000 Einwohner."
+            "Die Stadt hat ungefähr 40000 Einwohner.",
+            "Die Stadt hat circa vierzigtausend Einwohner.",
+            "Die Stadt hat circa 40 000 Einwohner.",
+            "Die Stadt hat circa 40.000 Einwohner.",
+            "Die Stadt hat circa 40000 Einwohner.",
+            "Die Stadt hat rund vierzigtausend Einwohner.",
+            "Die Stadt hat rund 40 000 Einwohner.",
+            "Die Stadt hat rund 40.000 Einwohner.",
+            "Die Stadt hat rund 40000 Einwohner."
           ],
           "full": "Die Stadt hat etwa vierzigtausend Einwohner.",
           "id": "ein-drittel-der-bevoelkerung-t-etwa",
@@ -503,6 +519,13 @@
               "Personen",
               "haben",
               "Insgesamt",
+              "geantwortet"
+            ],
+            [
+              "zweihundert",
+              "Personen",
+              "Insgesamt",
+              "haben",
               "geantwortet"
             ]
           ],
@@ -565,6 +588,30 @@
               "Viertel",
               "der",
               "Familien"
+            ],
+            [
+              "ein",
+              "Viertel",
+              "der",
+              "Familien",
+              "in",
+              "dieser",
+              "Stadt",
+              "lebt",
+              "In",
+              "Armut"
+            ],
+            [
+              "In",
+              "Armut",
+              "lebt",
+              "ein",
+              "Viertel",
+              "der",
+              "Familien",
+              "in",
+              "dieser",
+              "Stadt"
             ]
           ],
           "id": "ein-drittel-der-bevoelkerung-r-armut",
@@ -579,12 +626,12 @@
             "fluechtling",
             "statistik"
           ],
-          "explanation": "«ein Viertel von ihnen»: un quarto di loro. «dreißigtausend» è trentamila. «Flüchtlinge» ha l'accento sulla prima sillaba.",
+          "explanation": "«ein Viertel von ihnen»: un quarto di loro; il verbo è «sind» perché «Einwanderer» qui è plurale. «dreißigtausend» è trentamila. «Flüchtlinge» ha l'accento sulla prima sillaba.",
           "spoken": "Die Statistik zeigt: Unsere Stadt hat etwa dreißigtausend Einwohner. Ein Viertel von ihnen sind Einwanderer. Im letzten Jahr sind außerdem dreihundert Flüchtlinge in die Stadt gekommen. Über die Einwanderung wird hier viel gesprochen.",
           "options": [
-            "Metà degli abitanti è immigrata, e l'anno scorso sono arrivati anche trecento profughi.",
-            "Un quarto degli abitanti è immigrato, e l'anno scorso sono arrivati anche trecento profughi.",
-            "Un quarto degli abitanti è immigrato, e l'anno scorso trecento profughi sono ripartiti.",
+            "Metà degli abitanti sono immigrati, e l'anno scorso sono arrivati anche trecento profughi.",
+            "Un quarto degli abitanti sono immigrati, e l'anno scorso sono arrivati anche trecento profughi.",
+            "Un quarto degli abitanti sono immigrati, e l'anno scorso trecento profughi sono ripartiti.",
             "La città ha tremila abitanti, e un quarto di loro sono profughi."
           ],
           "answer": 1,
@@ -597,7 +644,7 @@
           "items": [
             "prozent"
           ],
-          "explanation": "«das Prozent», neutro. Con un numero però non ha né articolo né plurale: «fünf Prozent».",
+          "explanation": "«das Prozent», neutro. Dopo un numero però sta di solito senza articolo e non prende il plurale: «fünf Prozent».",
           "noun": "Prozent",
           "answer": "neuter",
           "id": "ein-drittel-der-bevoelkerung-g-prozent",
@@ -609,7 +656,7 @@
           "items": [
             "buerger"
           ],
-          "explanation": "In «Bürger» e «dürfen» c'è la «ü»: le labbra di una «u» e la lingua di una «i».",
+          "explanation": "In «Bürger» e «dürfen» c'è una «ü» breve: le labbra di una «u» e la lingua di una «i».",
           "spoken": "Alle Bürger dürfen ihre Meinung sagen.",
           "answers": [
             "Alle Bürger dürfen ihre Meinung sagen."
@@ -745,7 +792,7 @@
             },
             {
               "text": "Die Politikerin sprach länger, als wir erwartet hatten.",
-              "translation": "La politica parlò più a lungo di quanto ci aspettavamo."
+              "translation": "La donna politica parlò più a lungo di quanto ci aspettavamo."
             }
           ]
         },
@@ -905,7 +952,7 @@
             },
             {
               "text": "Der Bürgermeister hat weniger Macht, als viele glauben.",
-              "translation": "Il sindaco ha meno potere di quanto molti credono."
+              "translation": "Il sindaco ha meno potere di quanto molti credano."
             }
           ]
         },
@@ -1080,7 +1127,9 @@
             "Die Politik ist interessanter, als ich gedacht hatte.",
             "Die Politik ist interessanter, als ich glaubte.",
             "Die Politik ist interessanter, als ich geglaubt habe.",
-            "Die Politik ist interessanter, als ich geglaubt hatte."
+            "Die Politik ist interessanter, als ich geglaubt hatte.",
+            "Politik ist interessanter, als ich gedacht hätte.",
+            "Die Politik ist interessanter, als ich gedacht hätte."
           ],
           "full": "Politik ist interessanter, als ich dachte.",
           "id": "mehr-als-ich-dachte-t-politik",
@@ -1109,7 +1158,7 @@
           "items": [
             "regierung"
           ],
-          "explanation": "«weniger …, als sie versprochen hatte»: la promessa viene prima, per questo sta bene il piuccheperfetto.",
+          "explanation": "«ottenere» un risultato è «erreichen». «weniger …, als sie versprochen hatte»: la promessa viene prima, per questo sta bene il piuccheperfetto.",
           "prompt": "Il governo ha ottenuto meno di quanto aveva promesso.",
           "answers": [
             "Die Regierung hat weniger erreicht, als sie versprochen hatte.",
@@ -1117,7 +1166,9 @@
             "Die Regierung hat weniger erreicht, als sie versprach.",
             "Die Regierung erreichte weniger, als sie versprochen hatte.",
             "Die Regierung erreichte weniger, als sie versprochen hat.",
-            "Die Regierung erreichte weniger, als sie versprach."
+            "Die Regierung erreichte weniger, als sie versprach.",
+            "Die Regierung hat weniger erreicht als versprochen.",
+            "Die Regierung erreichte weniger als versprochen."
           ],
           "full": "Die Regierung hat weniger erreicht, als sie versprochen hatte.",
           "id": "mehr-als-ich-dachte-t-regierung",
@@ -1130,7 +1181,7 @@
             "staat"
           ],
           "explanation": "«weniger Geld, als viele glauben»: dopo «als» il verbo «glauben» va in fondo.",
-          "prompt": "Lo Stato ha meno soldi di quanto molti credono.",
+          "prompt": "Lo Stato ha meno soldi di quanto molti credano.",
           "words": [
             "als",
             "glauben",
@@ -1218,6 +1269,50 @@
               "heute",
               "unsere",
               "Stadt"
+            ],
+            [
+              "Der",
+              "Kanzler",
+              "und",
+              "zwei",
+              "Minister",
+              "besuchen",
+              "unsere",
+              "Stadt",
+              "heute"
+            ],
+            [
+              "zwei",
+              "Minister",
+              "und",
+              "Der",
+              "Kanzler",
+              "besuchen",
+              "unsere",
+              "Stadt",
+              "heute"
+            ],
+            [
+              "heute",
+              "besuchen",
+              "zwei",
+              "Minister",
+              "und",
+              "Der",
+              "Kanzler",
+              "unsere",
+              "Stadt"
+            ],
+            [
+              "unsere",
+              "Stadt",
+              "besuchen",
+              "heute",
+              "zwei",
+              "Minister",
+              "und",
+              "Der",
+              "Kanzler"
             ]
           ],
           "id": "mehr-als-ich-dachte-r-kanzler",
@@ -1299,7 +1394,7 @@
           "examples": [
             {
               "text": "Sie hat ein Ehrenamt bei der Feuerwehr.",
-              "translation": "Fa volontariato dai vigili del fuoco."
+              "translation": "Fa volontariato nei vigili del fuoco."
             },
             {
               "text": "Für sein Ehrenamt braucht er zwei Abende in der Woche.",
@@ -1342,8 +1437,8 @@
               "translation": "Il comitato raccoglie firme contro il rumore."
             },
             {
-              "text": "Die Idee kam von einer Initiative der Eltern.",
-              "translation": "L'idea è venuta da un'iniziativa dei genitori."
+              "text": "Die Initiative für das Fest kam von den Eltern.",
+              "translation": "L'iniziativa della festa è partita dai genitori."
             }
           ]
         },
@@ -1531,7 +1626,7 @@
               "translation": "Alla manifestazione hanno partecipato molte famiglie."
             },
             {
-              "text": "Möchtest du dich an dem Geschenk beteiligen?",
+              "text": "Möchtest du dich am Geschenk beteiligen?",
               "translation": "Vuoi partecipare al regalo?"
             }
           ]
@@ -1730,7 +1825,10 @@
           "prompt": "Molti soci lavorano come volontari.",
           "answers": [
             "Viele Mitglieder arbeiten ehrenamtlich.",
-            "Viele Mitglieder arbeiten freiwillig."
+            "Viele Mitglieder arbeiten freiwillig.",
+            "Viele Mitglieder arbeiten als Freiwillige.",
+            "Viele Mitglieder arbeiten als freiwillige Helfer.",
+            "Viele Mitglieder arbeiten als Ehrenamtliche."
           ],
           "full": "Viele Mitglieder arbeiten ehrenamtlich.",
           "id": "wer-gibt-wem-was-t-freiwillig",
@@ -1746,7 +1844,11 @@
           "prompt": "L'associazione organizza una festa ogni anno.",
           "answers": [
             "Der Verein organisiert jedes Jahr ein Fest.",
-            "Jedes Jahr organisiert der Verein ein Fest."
+            "Jedes Jahr organisiert der Verein ein Fest.",
+            "Der Verein organisiert jedes Jahr eine Party.",
+            "Jedes Jahr organisiert der Verein eine Party.",
+            "Der Verein organisiert jedes Jahr eine Feier.",
+            "Jedes Jahr organisiert der Verein eine Feier."
           ],
           "full": "Der Verein organisiert jedes Jahr ein Fest.",
           "id": "wer-gibt-wem-was-t-verein",
@@ -1759,7 +1861,7 @@
             "ueberreichen",
             "initiative"
           ],
-          "explanation": "La persona al dativo, «dem Bürgermeister», viene prima della cosa all'accusativo, «die Unterschriften». Il participio chiude la frase.",
+          "explanation": "La persona al dativo, «dem Bürgermeister», viene di solito prima della cosa all'accusativo, «die Unterschriften». Il participio chiude la frase.",
           "prompt": "Ieri il comitato ha consegnato le firme al sindaco.",
           "words": [
             "überreicht",
@@ -1838,6 +1940,39 @@
               "die",
               "Unterschriften",
               "überreicht"
+            ],
+            [
+              "Die",
+              "Initiative",
+              "hat",
+              "gestern",
+              "die",
+              "Unterschriften",
+              "dem",
+              "Bürgermeister",
+              "überreicht"
+            ],
+            [
+              "Die",
+              "Initiative",
+              "hat",
+              "die",
+              "Unterschriften",
+              "gestern",
+              "dem",
+              "Bürgermeister",
+              "überreicht"
+            ],
+            [
+              "gestern",
+              "hat",
+              "Die",
+              "Initiative",
+              "die",
+              "Unterschriften",
+              "dem",
+              "Bürgermeister",
+              "überreicht"
             ]
           ],
           "id": "wer-gibt-wem-was-r-unterschriften",
@@ -1901,6 +2036,26 @@
               "Jahr",
               "hundert",
               "Euro"
+            ],
+            [
+              "hundert",
+              "Euro",
+              "spenden",
+              "Wir",
+              "der",
+              "Organisation",
+              "jedes",
+              "Jahr"
+            ],
+            [
+              "hundert",
+              "Euro",
+              "spenden",
+              "Wir",
+              "jedes",
+              "Jahr",
+              "der",
+              "Organisation"
             ]
           ],
           "id": "wer-gibt-wem-was-r-spenden",
@@ -1912,8 +2067,8 @@
           "items": [
             "ehrenamtlich"
           ],
-          "explanation": "Quando, come, dove: «seit zwei Jahren», «ehrenamtlich», «bei der Feuerwehr».",
-          "prompt": "Da due anni lavora come volontario dai vigili del fuoco.",
+          "explanation": "L'ordine più comune è quando, come, dove: «seit zwei Jahren», «ehrenamtlich», «bei der Feuerwehr».",
+          "prompt": "Da due anni lavora come volontario nei vigili del fuoco.",
           "words": [
             "ehrenamtlich",
             "seit",
@@ -1969,6 +2124,39 @@
               "zwei",
               "Jahren",
               "ehrenamtlich"
+            ],
+            [
+              "Er",
+              "arbeitet",
+              "seit",
+              "zwei",
+              "Jahren",
+              "bei",
+              "der",
+              "Feuerwehr",
+              "ehrenamtlich"
+            ],
+            [
+              "Er",
+              "arbeitet",
+              "bei",
+              "der",
+              "Feuerwehr",
+              "seit",
+              "zwei",
+              "Jahren",
+              "ehrenamtlich"
+            ],
+            [
+              "seit",
+              "zwei",
+              "Jahren",
+              "arbeitet",
+              "Er",
+              "bei",
+              "der",
+              "Feuerwehr",
+              "ehrenamtlich"
             ]
           ],
           "id": "wer-gibt-wem-was-r-feuerwehr",
@@ -2017,7 +2205,7 @@
       "title": "Causa e contrasto, in tre modi",
       "canDo": "So esprimere la stessa causa o lo stesso contrasto con una frase, un avverbio o un nome.",
       "topic": "public",
-      "grammar": "La stessa causa si può dire in tre modi. Con una frase secondaria e «weil», che manda il verbo in fondo: «Weil es regnete, kamen wenige Leute». Con due frasi principali e l'avverbio «deshalb», che occupa il primo posto e vuole subito il verbo: «Es regnete, deshalb kamen wenige Leute». Con un nome e la preposizione «wegen», che vuole il genitivo: «Wegen des Regens kamen wenige Leute». Per il contrasto i tre modi sono «obwohl», «trotzdem» e «trotz»: «Obwohl es regnete, kamen viele Leute», «Es regnete, trotzdem kamen viele Leute», «Trotz des Regens kamen viele Leute». Attenzione a non scambiare le parole: «trotz» sta davanti a un nome, «trotzdem» apre una frase principale, «obwohl» una secondaria. Nella lingua parlata dopo «wegen» e «trotz» si sente anche il dativo, «wegen dem Regen»; nei testi scritti si usa il genitivo. Il modo con il nome è il più breve ed è frequente nei giornali; quello con «weil» e «obwohl» è il più comune quando si parla.",
+      "grammar": "La stessa causa si può dire in tre modi. Con una frase secondaria e «weil», che manda il verbo in fondo: «Weil es regnete, kamen wenige Leute». Con due frasi principali e l'avverbio «deshalb»: quando apre la frase, il verbo viene subito dopo: «Es regnete, deshalb kamen wenige Leute». Con un nome e la preposizione «wegen», che vuole il genitivo: «Wegen des Regens kamen wenige Leute». Per il contrasto i tre modi sono «obwohl», «trotzdem» e «trotz»: «Obwohl es regnete, kamen viele Leute», «Es regnete, trotzdem kamen viele Leute», «Trotz des Regens kamen viele Leute». Attenzione a non scambiare le parole: «trotz» sta davanti a un nome, «trotzdem» sta in una frase principale, «obwohl» apre una secondaria. Nella lingua parlata dopo «wegen» e «trotz» si sente anche il dativo, «wegen dem Regen»; nei testi scritti si usa il genitivo. Il modo con il nome è il più breve ed è frequente nei giornali; quello con «weil» e «obwohl» è il più comune quando si parla.",
       "grammarTag": "genitive-prepositions",
       "intro": {
         "text": "Causa: «weil» + verbo in fondo, «deshalb» + verbo, «wegen» + genitivo. Contrasto: «obwohl», «trotzdem», «trotz» + genitivo.",
@@ -2066,7 +2254,7 @@
           "pos": "noun",
           "id": "gerechtigkeit",
           "term": "Gerechtigkeit",
-          "meaning": "giustizia (il valore: ciò che è giusto)",
+          "meaning": "giustizia (il valore: ciò che è giusto; in questo senso al singolare)",
           "level": "B1",
           "gender": "feminine",
           "plural": "Gerechtigkeiten",
@@ -2093,7 +2281,7 @@
           "examples": [
             {
               "text": "Diskriminierung wegen der Herkunft ist verboten.",
-              "translation": "La discriminazione per l'origine è vietata."
+              "translation": "La discriminazione in base all'origine è vietata."
             },
             {
               "text": "Das Gesetz schützt alle Menschen vor Diskriminierung.",
@@ -2152,8 +2340,8 @@
           "plural": "Gewalten",
           "examples": [
             {
-              "text": "Der Protest blieb ohne Gewalt.",
-              "translation": "La protesta è rimasta senza violenza."
+              "text": "Bei der Demonstration gab es keine Gewalt.",
+              "translation": "Alla manifestazione non c'è stata violenza."
             },
             {
               "text": "Die Jugendlichen diskutieren über Gewalt in der Gesellschaft.",
@@ -2428,10 +2616,12 @@
           "items": [
             "diskriminieren"
           ],
-          "explanation": "«wegen» dà il motivo e vuole il genitivo: «wegen seiner Herkunft».",
+          "explanation": "«wegen» dà il motivo e vuole il genitivo: «wegen seiner Herkunft». Nei testi formali si trova anche «aufgrund», con lo stesso caso.",
           "prompt": "Niemand darf ___ seiner Herkunft diskriminiert werden. (a causa di)",
           "answers": [
-            "wegen"
+            "wegen",
+            "aufgrund",
+            "auf Grund"
           ],
           "full": "Niemand darf wegen seiner Herkunft diskriminiert werden.",
           "id": "wegen-trotz-weil-obwohl-f-wegen",
@@ -2485,7 +2675,11 @@
             "Die Demonstration blieb trotz des Regens friedlich.",
             "Die Demonstration blieb trotz dem Regen friedlich.",
             "Die Demonstration ist trotz des Regens friedlich geblieben.",
-            "Die Demonstration ist trotz dem Regen friedlich geblieben."
+            "Die Demonstration ist trotz dem Regen friedlich geblieben.",
+            "Trotz Regen blieb die Demonstration friedlich.",
+            "Trotz Regen ist die Demonstration friedlich geblieben.",
+            "Die Demonstration blieb trotz Regen friedlich.",
+            "Die Demonstration ist trotz Regen friedlich geblieben."
           ],
           "full": "Trotz des Regens blieb die Demonstration friedlich.",
           "id": "wegen-trotz-weil-obwohl-t-friedlich",
@@ -2546,6 +2740,28 @@
               "für",
               "die",
               "Integration",
+              "an"
+            ],
+            [
+              "Kurse",
+              "für",
+              "die",
+              "Integration",
+              "bietet",
+              "der",
+              "Verein",
+              "Deshalb",
+              "an"
+            ],
+            [
+              "Deshalb",
+              "bietet",
+              "der",
+              "Verein",
+              "für",
+              "die",
+              "Integration",
+              "Kurse",
               "an"
             ]
           ],
@@ -2686,7 +2902,7 @@
           "examples": [
             {
               "text": "Die Stadt plant Maßnahmen gegen den Lärm.",
-              "translation": "La città progetta misure contro il rumore."
+              "translation": "La città prevede misure contro il rumore."
             },
             {
               "text": "Diese Maßnahme kostet viel Geld.",
@@ -2945,7 +3161,7 @@
           "examples": [
             {
               "text": "Auf dem Platz gilt ein Verbot für Autos.",
-              "translation": "Nella piazza vale un divieto per le auto."
+              "translation": "Nella piazza vige un divieto per le auto."
             },
             {
               "text": "Trotz des Verbots parken dort viele.",
@@ -3097,7 +3313,13 @@
             "Es ist mit der Reform viel erreicht worden.",
             "Es ist durch die Reform viel erreicht worden.",
             "Es wurde mit der Reform viel erreicht.",
-            "Es wurde durch die Reform viel erreicht."
+            "Es wurde durch die Reform viel erreicht.",
+            "Viel ist mit der Reform erreicht worden.",
+            "Mit der Reform ist vieles erreicht worden.",
+            "Mit der Reform wurde vieles erreicht.",
+            "Durch die Reform ist vieles erreicht worden.",
+            "Durch die Reform wurde vieles erreicht.",
+            "Viel wurde mit der Reform erreicht."
           ],
           "full": "Mit der Reform ist viel erreicht worden.",
           "id": "es-ist-viel-erreicht-worden-t-reform",
@@ -3109,11 +3331,15 @@
           "items": [
             "vereinbaren"
           ],
-          "explanation": "«einen Termin vereinbaren»: fissare un appuntamento. I verbi con «ver-» non prendono «ge-»: «vereinbart».",
+          "explanation": "«einen Termin vereinbaren»: fissare un appuntamento, per esempio dal medico; tra amici si dice «sich verabreden». I verbi con «ver-» non prendono «ge-»: «vereinbart».",
           "prompt": "Abbiamo fissato un appuntamento.",
           "answers": [
             "Wir haben einen Termin vereinbart.",
-            "Wir vereinbarten einen Termin."
+            "Wir vereinbarten einen Termin.",
+            "Wir haben einen Termin ausgemacht.",
+            "Wir haben einen Termin abgemacht.",
+            "Wir haben einen Termin gemacht.",
+            "Wir haben uns verabredet."
           ],
           "full": "Wir haben einen Termin vereinbart.",
           "id": "es-ist-viel-erreicht-worden-t-vereinbart",
@@ -3281,7 +3507,7 @@
             "gemeinde",
             "genehmigen"
           ],
-          "explanation": "In «genehmigt» l'accento cade su «neh», con una «e» lunga. La «g» finale di «-ig-» davanti a «t» suona come «ch» in «ich».",
+          "explanation": "In «genehmigt» l'accento cade su «neh», con una «e» lunga. La «g» finale di «-ig-» davanti a «t» suona di norma come «ch» in «ich».",
           "spoken": "Die Gemeinde hat den Bau genehmigt.",
           "answers": [
             "Die Gemeinde hat den Bau genehmigt."
@@ -3299,10 +3525,10 @@
             "umsetzen"
           ],
           "explanation": "Nel testo trovi tre numeri, «zwei Drittel», «70 Prozent» e «die Hälfte»; due frasi con «mehr, als …»; «wegen» e «trotz» con il genitivo; e il passivo al perfetto: «ist beschlossen worden», «sind gebaut worden».",
-          "passage": "Ein Platz für alle. Der Marktplatz von Birkental war viele Jahre ein Parkplatz. Wegen des Verkehrs konnte man dort kaum sitzen oder spielen. Vor drei Jahren gründete eine Gruppe von Bürgern eine Initiative. Ihr Ziel war ein Platz ohne Autos. In wenigen Wochen sammelte sie 1200 Unterschriften. Das waren mehr, als sie erwartet hatte. Nicht alle fanden die Idee gut. Viele Händler hatten Angst, Kunden zu verlieren. Trotz der Proteste durften am Ende alle Bürger der Gemeinde abstimmen. Etwa zwei Drittel der Wähler stimmten für den Vorschlag. So ist ein Verbot für Autos beschlossen worden. Die Maßnahme wurde im Sommer danach umgesetzt. Die Gemeinde finanzierte Bäume, Blumen und einen Spielplatz. Für die Kunden sind neue Parkplätze in der Nähe gebaut worden. Heute sitzen auf dem Platz mehr Menschen, als man früher dort sah. Eine Umfrage zeigt: 70 Prozent der Einwohner sind mit dem Ergebnis zufrieden. Auch viele Händler haben ihre Meinung geändert. Die Hälfte von ihnen verkauft heute mehr als vorher. Einige wünschen sich aber immer noch die alten Parkplätze zurück. Die Initiative arbeitet weiter. Sie setzt sich jetzt für sichere Radwege ein.",
+          "passage": "Ein Platz für alle. Der Marktplatz von Birkental war viele Jahre ein Parkplatz. Wegen des Verkehrs konnte man dort kaum sitzen oder spielen. Vor drei Jahren gründete eine Gruppe von Bürgern eine Initiative. Ihr Ziel war ein Platz ohne Autos. In wenigen Wochen sammelte sie 1200 Unterschriften. Das waren mehr, als sie erwartet hatte. Nicht alle fanden die Idee gut. Viele Händler protestierten, denn sie hatten Angst, Kunden zu verlieren. Trotz dieser Proteste gab die Initiative nicht auf. Am Ende durften alle Bürger abstimmen. Etwa zwei Drittel der Wähler stimmten für den Vorschlag. So ist ein Verbot für Autos beschlossen worden. Die Maßnahme wurde im Sommer danach umgesetzt. Die Gemeinde finanzierte Bäume, Blumen und einen Spielplatz. Für die Kunden sind neue Parkplätze in der Nähe gebaut worden. Heute sitzen auf dem Platz mehr Menschen, als viele gedacht hatten. Eine Umfrage zeigt: 70 Prozent der Einwohner sind mit dem Ergebnis zufrieden. Auch viele Händler haben ihre Meinung geändert. Die Hälfte der Händler verkauft heute mehr als vorher. Einige wünschen sich aber immer noch die alten Parkplätze zurück. Die Initiative setzt sich jetzt für sichere Radwege ein.",
           "questions": [
             {
-              "prompt": "Perché è nata l'iniziativa?",
+              "prompt": "Perché è nato il comitato?",
               "options": [
                 "Perché i commercianti volevano più parcheggi.",
                 "Perché in piazza, con tutto quel traffico, non si poteva quasi stare.",
@@ -3333,7 +3559,7 @@
               "options": [
                 "Perché in piazza mancava il posto per il mercato.",
                 "Per venire incontro ai commercianti, che temevano di perdere clienti.",
-                "Perché l'iniziativa lo aveva chiesto con le sue firme."
+                "Perché il comitato lo aveva chiesto con le sue firme."
               ],
               "answer": 1
             }
