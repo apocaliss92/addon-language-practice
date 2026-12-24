@@ -8,7 +8,7 @@
 
 ### Changed
 
-- The study reminder is raised to the learner through the notification centre (`notification-send.raise`) and takes answers through `notification-answers`; the app declares the landing target kind `review`. Needs the hub server named in `dominevo.requires.server`; on an older hub no reminder is sent and the log says which server is needed (planning#1504).
+- The study reminder is raised to the learner through the notification centre (`notification-send.raise`) and takes answers through `notification-answers`; the app declares the landing target kind `review`. Needs hub server 0.1.208 or later (`dominevo.requires.server`), the first with the answers and the "later" buttons (planning#1504).
 
 ### Removed
 

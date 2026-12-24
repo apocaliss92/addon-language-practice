@@ -26,7 +26,7 @@ export function readPluginVersion(packageDir: string): string | null {
 
 /**
  * The hub server this addon needs, as its manifest says it (`dominevo.requires.server` of `package.json`: the one
- * place the number is written). Named when the hub cannot raise a reminder. `null` when the manifest has none.
+ * place the code takes the number from). Named when the hub cannot raise a reminder. `null` when the manifest has none.
  */
 export function readRequiredServer(packageDir: string): string | null {
   let pkg: unknown

@@ -105,7 +105,7 @@ Once a minute the hub looks at every learner with the reminder on (`src/hub/remi
 - **An answer** comes back through `notification-answers` (`src/hub/reminder-answers.ts`), accepted only from the notification centre and only for a reminder raised for that person. It does what the same answer does in the app: a word is reviewed right or wrong, a sentence is recorded with its day marker; both count as practice for the day. An answer delivered twice changes nothing the second time, and a word already reviewed in the app that day is left alone.
 - **Later.** A button stores when to send it again (`language-practice:reminder-postponed`); the tick sends it then, only if words are still due and the reminder is still on. The one of the morning (08:00, the learner's time) counts as that day's reminder.
 - **What the hub answers** decides whether the day is marked: sent or already held, yes; failed or held back, no, and the next tick tries again; nowhere to deliver, yes, with a line in the log.
-- **The hub it needs** is `dominevo.requires.server` in `package.json`, the one place that number is written. On an older hub the raise throws: the log says so once, with that number, and nothing is sent.
+- **The hub it needs.** The addon needs server 0.1.208 or later (`dominevo.requires.server` in `package.json`; a spec keeps this line equal to it): the first one that hands the answers over and takes the two "later" buttons. A hub without `notification-send` makes the raise throw: the log says so once, with that number, and nothing is sent.
 
 ## Known gaps (need work outside this repo)
 

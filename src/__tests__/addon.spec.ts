@@ -106,13 +106,22 @@ describe('the study reminder', () => {
   })
 
   it('names the hub server it needs from the manifest, the one place the number is written', () => {
-    expect(readRequiredServer(fileURLToPath(new URL('../..', import.meta.url)))).toMatch(/^>=\d+\.\d+\.\d+$/)
+    // 0.1.208 is the first server that hands answers over (`notification-answers`) and takes the "later" buttons (`choices`).
+    expect(readRequiredServer(fileURLToPath(new URL('../..', import.meta.url)))).toBe('>=0.1.208')
     const bare = packageDirWithBundles(false)
     try {
       expect(readRequiredServer(bare)).toBeNull()
     } finally {
       rmSync(bare, { recursive: true, force: true })
     }
+  })
+})
+
+describe('the README', () => {
+  it('names the same hub server as the manifest', () => {
+    const readme = readFileSync(new URL('../../README.md', import.meta.url), 'utf8')
+    const needed = readRequiredServer(fileURLToPath(new URL('../..', import.meta.url)))?.replace('>=', '')
+    expect(readme).toContain(`needs server ${needed} or later`)
   })
 })
 
