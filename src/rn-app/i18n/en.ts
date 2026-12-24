@@ -69,6 +69,7 @@ export const EN: AppCatalog = {
     'player.progress': '{{n}} of {{total}}',
     'player.kind.choice': 'Choose the answer',
     'player.kind.fill': 'Fill in the blank',
+    'player.kind.form': 'Write the right form',
     'player.kind.translate': 'Translate',
     'player.kind.reorder': 'Put the words in order',
     'player.kind.listening': 'Listening',

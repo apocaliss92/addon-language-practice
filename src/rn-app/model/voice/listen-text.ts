@@ -57,6 +57,7 @@ export function answerSpeechOf(exercise: Exercise, language: Language, itemOf: I
     case 'choice':
       return choiceSpeechOf(exercise, language, itemOf)
     case 'fill':
+      return exercise.speech ?? exercise.full
     case 'translate':
     case 'idiom-complete':
       return exercise.full

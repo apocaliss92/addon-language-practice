@@ -73,14 +73,14 @@ describe('sentences in free training and in the mistakes', () => {
     const own = metOnly(pool, met)
     expect(exerciseTurns('sentences', own, met, DAY, PAIR).map((t) => t.id)).toEqual([pool[0]?.exercise.id])
     expect(exerciseTurns('writing', own, met, DAY, PAIR)).toEqual([])
-    expect(modeStates(ready, 'it-de').map((m) => m.id)).toEqual(['cards', 'listening', 'writing', 'speaking', 'sentences'])
+    expect(modeStates(ready, 'it-de').map((m) => m.id)).toEqual(['cards', 'listening', 'writing', 'speaking', 'sentences', 'forms'])
     expect(modeStates(ready, 'en-it').map((m) => m.id)).not.toContain('sentences')
   })
 
   it('a wrong one is under its own topic, not under the grammar point of the lesson', () => {
     const id = pool[0]?.exercise.id ?? ''
     const wrong = recordAnswer(met, id, 'wrong', 'an', NOON, ZONE)
-    const names = { articles: 'a', meaning: 'm', spelling: 's', sentences: 'Verbi con la preposizione', other: 'o' }
+    const names = { articles: 'a', meaning: 'm', spelling: 's', sentences: 'Verbi con la preposizione', forms: 'f', other: 'o' }
     const rows = mistakesOf(wrong, metOnly(pool, wrong), DAY, ready, label).rows
     const topics = topicsOf(rows, { lessons: lessonFactsOf(modules), spine: new Map(), names })
     expect(topics.grammar.map((t) => [t.name, t.rows[0]?.line, t.rows[0]?.wrong, t.rule])).toEqual([['Verbi con la preposizione', 'Ich warte auf den Bus.', 'an', null]])

@@ -17,7 +17,7 @@ import { useReasonTexts } from '../voice-texts.js'
 import { ModeCard } from './ModeCard.js'
 import { useIdiomDecks } from './use-idiom-decks.js'
 
-const ICONS: Readonly<Record<TrainingMode, string>> = { cards: 'layers', listening: 'headphones', writing: 'pencil', speaking: 'mic', sentences: 'text-cursor-input' }
+const ICONS: Readonly<Record<TrainingMode, string>> = { cards: 'layers', listening: 'headphones', writing: 'pencil', speaking: 'mic', sentences: 'text-cursor-input', forms: 'shapes' }
 
 export interface ReviewHomeProps {
   readonly today: TodayData
@@ -38,10 +38,10 @@ export function ReviewHome({ today, onSession, onWords, onErrors, onIdioms }: Re
   const mine = modules.filter((m) => `${m.from}-${m.to}` === pair)
   const language: Language = mine[0]?.to ?? 'en'
   const counts = wordCounts(wordRows(wordCatalog(mine), today.progress))
-  const mistakes = mistakesOf(today.progress, today.pool, today.day, today.voice, (g) => t(`gender.${g}`)).rows.length
+  const mistakes = mistakesOf(today.progress, today.training, today.day, today.voice, (g) => t(`gender.${g}`)).rows.length
   const learning = decks.state === 'ready' || decks.state === 'partial' ? idiomRows(decks.idioms, progress ?? today.progress).filter((r) => r.status !== 'new').length : null
   const start = (): void => {
-    const turns = mode === 'cards' ? cardTurns(today.progress, new Set(today.cards.keys()), today.day, today.zone) : exerciseTurns(mode, today.pool, today.progress, today.day, today.pair)
+    const turns = mode === 'cards' ? cardTurns(today.progress, new Set(today.cards.keys()), today.day, today.zone) : exerciseTurns(mode, today.training, today.progress, today.day, today.pair)
     onSession(t(`activities.${mode}`), turns)
   }
   const wordsDesc = [plural(t, 'train.wordsValue', counts.all), ...(counts.unsure > 0 ? [plural(t, 'train.wordsUnsure', counts.unsure)] : [])].join(', ')

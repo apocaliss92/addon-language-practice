@@ -1,4 +1,5 @@
 import type { Example, Exercise, LevelContent } from '../../../shared/content-schema.js'
+import { formKindOf } from '../../../shared/forms/form-cards.js'
 import type { Progress } from '../../../shared/progress.js'
 import type { LanguageProfile } from '../../../shared/languages/profile.js'
 import type { VoiceStatus } from '../voice/status.js'
@@ -77,6 +78,8 @@ export interface TopicNames {
   readonly spelling: string
   /** The sentences to complete: a verb or an adjective and its preposition. */
   readonly sentences: string
+  /** The forms of a word: a person, the perfect, a plural. */
+  readonly forms: string
   /** A mistake with no topic at all. */
   readonly other: string
 }
@@ -124,6 +127,7 @@ interface Placed {
  * the lesson's own written point, and a mistake with none of them still has a place: the group with no topic.
  */
 function placeOf(row: MistakeRow, context: TopicContext): Placed {
+  if (formKindOf(row.id) !== null) return { key: 'forms', section: 'grammar', name: context.names.forms, tag: null }
   if (row.exercise.activity === 'sentences') return { key: 'sentences', section: 'grammar', name: context.names.sentences, tag: null }
   switch (row.exercise.type) {
     case 'gender':
@@ -144,7 +148,7 @@ function placeOf(row: MistakeRow, context: TopicContext): Placed {
 
 /** The lesson that teaches a point: the first one whose own point it is, else the lesson of the topic's first mistake. */
 function ruleOf(placed: Placed, rows: readonly MistakeRow[], context: TopicContext): Rule | null {
-  if (placed.section !== 'grammar' || placed.key === 'other' || placed.key === 'sentences') return null
+  if (placed.section !== 'grammar' || placed.key === 'other' || placed.key === 'sentences' || placed.key === 'forms') return null
   if (placed.tag !== null) {
     for (const facts of context.lessons.values()) if (facts.grammarTag === placed.tag) return facts.rule
   }

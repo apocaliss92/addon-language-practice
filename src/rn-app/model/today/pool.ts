@@ -7,7 +7,7 @@ export interface PoolExercise {
   readonly lessonId: string
   readonly level: Level
   /** Made by the app from words already met, not read from a lesson: it needs no first answer to be asked. */
-  readonly made?: 'sentence'
+  readonly made?: 'sentence' | 'form'
 }
 
 /** Every exercise of the levels of one language pair that are on the device. */

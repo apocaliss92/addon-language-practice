@@ -8,6 +8,7 @@
 - **Speaking on a phone that is not set up yet.** When the phone knows the language but cannot listen now (dictation off, or its speech files missing), a speaking exercise stays and says what to turn on, on an iPhone and on Android, with "Try again" and "Skip". It is not a mistake. Before, it disappeared without a word (planning#1532).
 - **Sentences to complete.** "Ich warte ___ den Bus": choose the preposition, then read why (the verb, its preposition, the case) and hear the whole sentence. Only for words you have already met, in the daily review and in Review as a mode of its own. It is on for everybody; turn it off under the review activities (planning#1515).
 - **Another way to remember a word.** When a word was missed four times, the back of its card offers two more sentences from the course and a place for a note of your own. The note is shown on that card from then on, on every phone you use (planning#1515).
+- **Train the forms.** A new way to train in Review: write the irregular persons of the present, the Perfekt with its auxiliary, the Präteritum, the plural and the comparative. Only for words you have met and for forms you were taught (planning#1515).
 
 ### Added
 
@@ -15,6 +16,7 @@
 - Speaking: the host's `not-ready` answer keeps speaking exercises in lessons, review and training with the steps to take, checked again when the app returns to the screen; a host that does not know the answer behaves as before. A try that gives no transcript is logged with its status and reason, never with what was said (planning#1532).
 - Sentence cards: a pure generator, `sentenceCards` in `src/shared/sentences`, makes gap sentences from the course's own examples and exercises, with 3 or 4 options short enough for the buttons of a notification. A wrong option is offered only when it was checked with that word or cannot stand before the case that follows; a sentence in doubt gives no card (82 cards from A1 to B1). A review activity added after the learner made a choice is on, without touching the rest of the choice, and an older app cannot turn it off (planning#1515).
 - Notes on review cards: up to 300, 200 characters each, kept with the learner's progress in a stored value of their own, checked on the hub and merged between phones with the hub's dates (planning#1515).
+- Form cards: a pure generator, `formCards` in `src/shared/forms`, makes a gap from a form the content stores and never from a rule (2043 from A1 to B1). A word with a second form as right as the stored one, or written like another word with other forms, is not asked. Free training only: the daily review does not ask them (planning#1515).
 
 ## [0.4.0] - 2026-12-24
 

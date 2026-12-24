@@ -9,6 +9,7 @@ import type { Language, Level, LevelContent } from '../content-schema.js'
 import { BLANK } from '../content/exercise.js'
 import type { Governs, LessonItem } from '../content/item.js'
 import { profileOf, shownTerm } from '../languages/index.js'
+import { meaningOf } from './meaning.js'
 import { saysItem, sentenceOf, type Sentence } from './course-sentences.js'
 import { impossibleBefore, phraseOf, WRONG_WITH } from './german.js'
 import { whyPreposition } from './texts.js'
@@ -89,15 +90,6 @@ function wrongOptions(source: Source, next: string, alsoRight: ReadonlySet<strin
   if (phrase === null || (phrase.case !== null && phrase.case !== source.governs.case)) return null
   const wrong = [...(WRONG_WITH[source.item.id] ?? []), ...impossibleBefore(phrase)]
   return [...new Set(wrong)].filter((option) => !alsoRight.has(option) && option.length <= MAX_SENTENCE_OPTION_LENGTH)
-}
-
-/**
- * The meaning alone. Some words of the course also write their use there (`sich beschäftigen (mit + dat.): occuparsi (di)`,
- * `geloso (eifersüchtig auf + acc.: di)`), which the explanation already says.
- */
-function meaningOf(item: LessonItem, lemma: string): string {
-  const own = item.meaning.startsWith(lemma) ? item.meaning.replace(/^[^:]*: /, '') : item.meaning
-  return own.replace(/ ?\([^)]*\+[^)]*\)/g, '').trim() || item.meaning
 }
 
 function cardOf(source: Source, sentence: Sentence, alsoRight: ReadonlySet<string>, known: Language, learned: Language, most: number): SentenceCard | null {

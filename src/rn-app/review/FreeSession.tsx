@@ -44,7 +44,7 @@ export function FreeSession({ today, title, turns, onExit }: FreeSessionProps): 
   const language: Language = modules.find((m) => `${m.from}-${m.to}` === pair)?.to ?? 'en'
   usePushedScreen(true, onExit)
 
-  const poolEntry = (turn: Turn): TodayData['pool'][number] | undefined => (turn.kind === 'exercise' ? today.pool.find((p) => p.exercise.id === turn.id) : undefined)
+  const poolEntry = (turn: Turn): TodayData['pool'][number] | undefined => (turn.kind === 'exercise' ? today.training.find((p) => p.exercise.id === turn.id) : undefined)
   const queue = useTurnQueue(turns, {
     who: 'free training',
     day,

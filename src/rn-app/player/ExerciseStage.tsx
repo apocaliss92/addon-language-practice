@@ -3,6 +3,7 @@ import { Text, View } from 'react-native'
 import { KitScreenScroll } from '@dominevo/viewer-kit'
 import { Button } from '../kit.js'
 import type { Exercise, Language } from '../../shared/content-schema.js'
+import { formKindOf } from '../../shared/forms/form-cards.js'
 import { letterTilesOf } from '../model/answer-letters.js'
 import { checkStep } from '../model/check-answer.js'
 import { choiceOrder, shuffledOrder } from '../model/choice-order.js'
@@ -21,6 +22,7 @@ import { useAppT } from '../use-t.js'
 import { ListenLine } from '../voice/ListenButton.js'
 import { useLearned } from '../voice/use-learned.js'
 import { FeedbackPanel } from './FeedbackPanel.js'
+import { PluralPrompt, pluralNounOf } from './FormPrompt.js'
 import { GenderBody } from './GenderBody.js'
 import { ListenBody } from './ListenBody.js'
 import { SpeakBody } from './SpeakBody.js'
@@ -76,6 +78,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
   // What may be heard now: the text on screen whose sound gives nothing away. The right form is heard only once the answer is checked.
   const heard = promptSpeechOf(exercise)
   const { itemOf } = useLearned()
+  const plural = pluralNounOf(exercise, itemOf)
 
   const checkAnswer = (given: Answer): void => {
     if (locked) return
@@ -106,8 +109,10 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
         {session.skipped.map((skipped) => (
           <Notice key={skipped} icon="mic-off" text={t(`player.skipped.${skipped}`)} testID={`skipped-${skipped}`} />
         ))}
-        <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>{t(`player.kind.${exercise.type}`)}</Text>
-        {exercise.type === 'match' ? null : heard === null ? (
+        <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg, fontWeight: typography.weight.medium }}>{t(formKindOf(exercise.id) === null ? `player.kind.${exercise.type}` : 'player.kind.form')}</Text>
+        {exercise.type === 'match' ? null : plural !== null ? (
+          <PluralPrompt prompt={promptOf(exercise, t)} noun={plural} language={language} />
+        ) : heard === null ? (
           <Text style={promptStyle}>{promptOf(exercise, t)}</Text>
         ) : (
           <ListenLine text={heard} place={`exercise.${exercise.type}`} top={exercise.type === 'reading'} testID="prompt-play">

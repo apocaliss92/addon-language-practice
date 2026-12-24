@@ -86,12 +86,12 @@ export function ErrorsScreen({ today, onBack, onTrain }: ErrorsScreenProps): Rea
   const { labels: spine, failed: spineFailed, retry: retrySpine } = useGrammarSpine()
   const [open, setOpen] = useState<string | null>(null)
   usePushedScreen(true, open === null ? onBack : () => setOpen(null))
-  const mistakes = useMemo(() => mistakesOf(today.progress, today.pool, today.day, today.voice, (g) => t(`gender.${g}`)), [today.progress, today.pool, today.day, today.voice, t])
+  const mistakes = useMemo(() => mistakesOf(today.progress, today.training, today.day, today.voice, (g) => t(`gender.${g}`)), [today.progress, today.training, today.day, today.voice, t])
   const context = useMemo<TopicContext>(
     () => ({
       lessons: lessonFactsOf(modules),
       spine,
-      names: { articles: t('errors.topic.articles', { articles: language === null ? '' : articleNamesOf(profileOf(language)) }), meaning: t('errors.topic.meaning'), spelling: t('errors.topic.spelling'), sentences: t('errors.topic.sentences'), other: t('errors.topic.other') },
+      names: { articles: t('errors.topic.articles', { articles: language === null ? '' : articleNamesOf(profileOf(language)) }), meaning: t('errors.topic.meaning'), spelling: t('errors.topic.spelling'), sentences: t('errors.topic.sentences'), forms: t('errors.topic.forms'), other: t('errors.topic.other') },
     }),
     [modules, spine, language, t],
   )

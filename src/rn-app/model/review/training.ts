@@ -1,5 +1,7 @@
 import { RATING, type Rating } from '../../../shared/fsrs.js'
 import type { ActivityId } from '../../../shared/content-schema.js'
+import { splitPair } from '../../../shared/content/common.js'
+import { makesForms } from '../../../shared/forms/form-cards.js'
 import { completeReview, isCardShown, reviewWord, type Progress } from '../../../shared/progress.js'
 import type { VoiceStatus } from '../voice/status.js'
 import { activitiesOf, activityOf, activityStates, type UnavailableReason } from '../today/activities.js'
@@ -51,14 +53,20 @@ export function cardTurns(progress: Progress, cardIds: ReadonlySet<string>, day:
 }
 
 /** The ways to train that exercises can be asked in. Cards is the other one. */
-export type ExerciseMode = 'listening' | 'writing' | 'speaking' | 'sentences'
+export type ExerciseMode = 'listening' | 'writing' | 'speaking' | 'sentences' | 'forms'
 export type TrainingMode = 'cards' | ExerciseMode
 
-const ACTIVITY_OF_MODE: Readonly<Record<ExerciseMode, ActivityId>> = { listening: 'listening', writing: 'writing', speaking: 'speaking', sentences: 'sentences' }
+const ACTIVITY_OF_MODE: Readonly<Record<Exclude<ExerciseMode, 'forms'>, ActivityId>> = { listening: 'listening', writing: 'writing', speaking: 'speaking', sentences: 'sentences' }
+
+/** The forms are a way to train of their own, whatever they are written with: Writing does not hold them, and the daily review has no such activity. */
+function isOfMode(mode: ExerciseMode, entry: PoolExercise): boolean {
+  const isForm = entry.made === 'form'
+  return mode === 'forms' ? isForm : !isForm && activityOf(entry.exercise) === ACTIVITY_OF_MODE[mode]
+}
 
 /** Exercises of one mode: only what the learner has met, the mistakes first, the rest in a day's order that does not change within the day. */
 export function exerciseTurns(mode: ExerciseMode, pool: readonly PoolExercise[], progress: Progress, day: string, pair: string): readonly Turn[] {
-  const mine = pool.filter((p) => activityOf(p.exercise) === ACTIVITY_OF_MODE[mode])
+  const mine = pool.filter((p) => isOfMode(mode, p))
   const standings = standingsOf(progress, mine, nextDay(day))
   const seen = mine.filter((p) => standings.get(p.exercise.id)?.seen === true)
   const seed = `${pair}|${day}|free`
@@ -83,5 +91,7 @@ export function modeStates(voice: VoiceStatus, pair: string): readonly ModeState
   const states = activityStates(voice)
   const reason = (id: ActivityId): UnavailableReason | null => states.find((s) => s.id === id)?.reason ?? null
   const modes: readonly ModeState[] = [{ id: 'cards', reason: null }, { id: 'listening', reason: reason('listening') }, { id: 'writing', reason: reason('writing') }, { id: 'speaking', reason: reason('speaking') }]
-  return activitiesOf(pair).includes('sentences') ? [...modes, { id: 'sentences', reason: null }] : modes
+  const sentences: readonly ModeState[] = activitiesOf(pair).includes('sentences') ? [{ id: 'sentences', reason: null }] : []
+  const forms: readonly ModeState[] = makesForms(splitPair(pair)?.to ?? null) ? [{ id: 'forms', reason: null }] : []
+  return [...modes, ...sentences, ...forms]
 }
