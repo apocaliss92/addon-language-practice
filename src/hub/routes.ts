@@ -9,7 +9,7 @@ import { CALLER_IS_ADMIN_HEADER, CALLER_USER_ID_HEADER, type DataPlaneHandler } 
 import { z } from 'zod'
 import { LanguageSchema, LevelSchema, TopicSchema } from '../shared/content-schema.js'
 import { PairSchema, type Progress } from '../shared/progress.js'
-import { OpBatchSchema, type Ack, type OpBatch } from '../shared/progress-ops.js'
+import { OP_KINDS, OpBatchSchema, type Ack, type OpBatch } from '../shared/progress-ops.js'
 import { NewerDocument, TooManyIds } from './progress-store.js'
 import type { ExtraLessonRequest } from './extra-lesson.js'
 import type { Exercise } from '../shared/content-schema.js'
@@ -217,8 +217,8 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
           const known = Number(url.searchParams.get('rev') ?? '0')
           const progress = await deps.store.get(userId, pair)
           // Revision 0 is "never synced": a migrated or fresh document is always sent whole.
-          if (progress !== null && Number.isInteger(known) && known > 0 && progress.rev === known) return sendJson(res, 200, { progress: null, notModified: true })
-          return sendJson(res, 200, { progress, notModified: false })
+          if (progress !== null && Number.isInteger(known) && known > 0 && progress.rev === known) return sendJson(res, 200, { progress: null, notModified: true, takes: OP_KINDS })
+          return sendJson(res, 200, { progress, notModified: false, takes: OP_KINDS })
         }
         if (head === 'progress' && req.method === 'POST') {
           const pair = url.searchParams.get('pair')

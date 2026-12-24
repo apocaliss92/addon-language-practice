@@ -243,6 +243,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   /** What the phone holds for the active pair, as far as it is known; null before the first read and after a failed move. */
   const syncing = useRef(false)
   const syncAgain = useRef(false)
+  const waitingLogged = useRef(0)
   /** Operations of changes made while a sync was in flight; the sync's result does not contain them. */
   const during = useRef<readonly ProgressOp[]>([])
   const deviceId = useRef(Math.random().toString(36).slice(2, 8))
@@ -315,6 +316,12 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
         setSyncPending(pending)
         if (result.error instanceof AppNeedsUpdate) setNeedsUpdate(true)
         if (result.rejected > 0) logger.warn('language-practice', 'the hub refused some changes for good; each was dropped alone, the rest landed', { rejected: String(result.rejected), reasons: result.refused.map((r) => `${r.op.op}: ${r.reason}`).join('; ') })
+        // Said when the number changes, not at every sync against a hub that still cannot take them.
+        if (result.error === null && result.waiting !== waitingLogged.current) {
+          waitingLogged.current = result.waiting
+          if (result.waiting > 0) logger.warn('language-practice', 'the hub does not take some kinds of change yet; they stay on this phone and are sent once it does', { waiting: String(result.waiting), kinds: [...new Set(result.state.outbox.map((op) => op.op))].join(', ') })
+          else logger.info('language-practice', 'the hub now takes the changes that were waiting on this phone', {})
+        }
         if (result.error !== null) logger.warn('language-practice', 'progress kept on the phone; the hub did not take it', { error: messageOf(result.error) })
       } while (syncAgain.current)
     } finally {

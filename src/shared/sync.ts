@@ -7,10 +7,10 @@
  * sends the queue in bounded batches.
  */
 import { applyIdMap, applyIdMapToOps, idMapOf } from './id-maps.js'
-import { activitiesFrom, emptyProgress, mergeLessonRecords, mergeProgress, type LessonRecord, type Progress, type StoredCard } from './progress.js'
+import { ACTIVITIES, activitiesFrom, emptyProgress, mergeLessonRecords, mergeProgress, type LessonRecord, type Progress, type StoredCard } from './progress.js'
 import { mergeMistake, type Mistake } from './mistakes.js'
 import { squeezedDatedOps, withHubDates, withKeptDatedOps } from './dated-ops.js'
-import { MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_MISTAKES_PER_OP, MAX_OPS_PER_BATCH, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
+import { FIRST_OP_KINDS, MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_MISTAKES_PER_OP, MAX_OPS_PER_BATCH, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
 
 export interface SyncState {
   readonly progress: Progress
@@ -31,6 +31,11 @@ export interface FetchedProgress {
   readonly progress: Progress | null
   /** The hub's revision still equals the one asked about: nothing to merge. */
   readonly notModified: boolean
+  /**
+   * The kinds of operation the hub said it takes. Absent from a hub that does not say: it is then sent only
+   * the kinds every hub has taken (`FIRST_OP_KINDS`).
+   */
+  readonly takes?: readonly string[]
 }
 
 export interface SyncPort {
@@ -55,6 +60,11 @@ export interface SyncResult {
   readonly rejected: number
   /** The refused operations and the hub's reason, for the log. */
   readonly refused: readonly RefusedOp[]
+  /**
+   * Operations of a kind this hub does not take yet, left in the queue unsent: they go the first time the hub
+   * says it takes them. Zero when the hub could not be asked.
+   */
+  readonly waiting: number
 }
 
 export interface RefusedOp {
@@ -148,6 +158,16 @@ function withHubSettings(progress: Progress, hub: Pick<Progress, 'level' | 'remi
 }
 
 /**
+ * The hub's document as this phone sees it. A document that does not say how many review activities it knew
+ * says nothing about the ones added since: for those the phone's own choice stands, so an answer that does
+ * not know a setting neither changes it nor looks like a difference to send back.
+ */
+function asSeenFrom(remote: Progress, local: Progress): Progress {
+  if (remote.activitiesKnown !== undefined) return remote
+  return { ...remote, activities: activitiesFrom(remote.activities, undefined, local.activities), activitiesKnown: ACTIVITIES.length }
+}
+
+/**
  * Merges the hub's document into the local one. Data is a union. The settings are the hub's unless a
  * settings change of this phone is still waiting to be sent: the hub counts those in arrival order, and a
  * phone clock is never consulted.
@@ -187,10 +207,14 @@ export async function runSync(initial: SyncState, port: SyncPort, newId: () => s
   const refused: RefusedOp[] = []
   const pair = progress.pair
   const wasDirty = state.dirty === true
+  /** Null until the hub answered: nothing is sent before. */
+  let takes: readonly string[] | null = null
+  const sendable = (): readonly ProgressOp[] => outbox.filter((op) => takes !== null && takes.includes(op.op))
   const result = (error: unknown): SyncResult => {
     // Only a clean, whole pass clears the flag. A refused operation is dropped for good, so after a clean pass nothing is left to retry.
     const dirty = error !== null && (wasDirty || refused.length > 0)
-    return { state: { progress, outbox, ...(dirty ? { dirty: true } : {}) }, error, rejected: refused.length, refused }
+    const waiting = takes === null ? 0 : outbox.length - sendable().length
+    return { state: { progress, outbox, ...(dirty ? { dirty: true } : {}) }, error, rejected: refused.length, refused, waiting }
   }
   const leave = (ops: readonly ProgressOp[]): void => {
     outbox = outbox.filter((op) => !ops.includes(op))
@@ -217,13 +241,15 @@ export async function runSync(initial: SyncState, port: SyncPort, newId: () => s
   try {
     // A queue that cannot be trusted asks for the hub's whole document, whatever revision the phone holds.
     const fetched = await port.fetch(pair, wasDirty ? 0 : progress.rev)
+    takes = fetched.takes ?? FIRST_OP_KINDS
     if (!fetched.notModified || wasDirty) {
       // A hub that has not read the map yet may still hold the old ids: they are moved before the two documents meet.
-      const remote = fetched.progress === null ? emptyProgress(pair, now) : applyIdMap(fetched.progress, idMapOf(pair))
+      const remote = fetched.progress === null ? emptyProgress(pair, now) : asSeenFrom(applyIdMap(fetched.progress, idMapOf(pair)), progress)
       progress = fetched.progress === null ? progress : adoptRemote(progress, remote, outbox)
       outbox = withKeptDatedOps(outbox, diffOps(remote, progress, newId), newId)
     }
-    while (outbox.length > 0) await sendBatch(takeBatch(outbox).batch)
+    // An operation of a kind this hub does not take is neither sent nor dropped: it waits for a hub that takes it.
+    while (sendable().length > 0) await sendBatch(takeBatch(sendable()).batch)
     return result(null)
   } catch (error) {
     return result(error)

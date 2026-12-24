@@ -71,6 +71,13 @@ export const ProgressOpSchema = z.discriminatedUnion('op', [
   }),
 ])
 export type ProgressOp = z.infer<typeof ProgressOpSchema>
+export type OpKind = ProgressOp['op']
+
+/** The kinds a hub took before it began to say which ones it takes: what a hub that says nothing is sent. */
+export const FIRST_OP_KINDS: readonly OpKind[] = ['lesson', 'cards', 'days', 'daily', 'mistakes', 'words', 'settings']
+
+/** The kinds this version takes, as a hub says with every answer about a pair's progress. */
+export const OP_KINDS: readonly OpKind[] = [...FIRST_OP_KINDS, 'notes']
 
 export const OpBatchSchema = z.object({ ops: z.array(ProgressOpSchema).max(MAX_OPS_PER_BATCH) })
 export type OpBatch = z.infer<typeof OpBatchSchema>

@@ -9,7 +9,7 @@ import type { SearchRequest } from './model/dictionary/search.js'
 import type { LevelFetchers } from './model/level-loader.js'
 import { loadIdMaps, pairsOfCatalog } from '../shared/id-maps.js'
 import { PairSchema } from '../shared/progress.js'
-import { readProgress } from '../shared/progress-read.js'
+import { fetchedFrom } from '../shared/hub-answer.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { AckSchema, type Ack, type ProgressOp } from '../shared/progress-ops.js'
 import { AppNeedsUpdate, OpsRejected, type FetchedProgress } from '../shared/sync.js'
@@ -26,7 +26,6 @@ export class ApiError extends Error {
 }
 
 // The document is read part by part: one part this build cannot read never hides the rest.
-const ProgressAnswerSchema = z.object({ progress: z.unknown(), notModified: z.boolean() })
 const ChoiceAnswerSchema = z.object({ pair: z.string().nullable() })
 const AckAnswerSchema = z.object({ ack: AckSchema })
 const ExtraAnswerSchema = z.union([
@@ -138,10 +137,7 @@ export function useLanguageApi(): LanguageApi {
       placement: async (pair) => contentOrThrow(readPlacement(json(await request(`/placement/${encodeURIComponent(pair)}`)))),
       grammar: async (pair) => contentOrThrow(readContent(GrammarSpineSchema, json(await request(`/grammar/${encodeURIComponent(pair)}`)))),
       progress: async (pair, knownRev) => {
-        const answer = ProgressAnswerSchema.parse(json(await requestProgress(`/progress?pair=${encodeURIComponent(pair)}&rev=${knownRev}`)))
-        if (answer.notModified) return { progress: null, notModified: true }
-        const read = answer.progress === null ? null : readProgress(answer.progress, pair, new Date(), deviceTimeZone())
-        return { progress: read === null ? null : read.progress, notModified: false }
+        return fetchedFrom(json(await requestProgress(`/progress?pair=${encodeURIComponent(pair)}&rev=${knownRev}`)), pair, new Date(), deviceTimeZone())
       },
       sendOps: async (pair, ops) => {
         try {
