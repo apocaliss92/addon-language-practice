@@ -7,6 +7,7 @@ import { CourseVoice } from './voice.js'
 import { DictionarySection } from './dictionary/DictionarySection.js'
 import { ReviewScreen } from './review/ReviewScreen.js'
 import { SettingsPanel } from './SettingsPanel.js'
+import { ReviewLanding } from './today/ReviewLanding.js'
 import { TodayScreen } from './today/TodayScreen.js'
 import { useAppT } from './use-t.js'
 
@@ -36,7 +37,7 @@ export function LanguageApp(): React.JSX.Element {
   return (
     <PracticeProvider>
       <CourseVoice>
-        <AppSections sections={sections} initial="lessons" stateKey="language-practice" settings={{ render: () => <SettingsPanel /> }} />
+        <AppSections sections={sections} initial="lessons" stateKey="language-practice" settings={{ render: () => <SettingsPanel /> }} persistent={<ReviewLanding />} />
       </CourseVoice>
     </PracticeProvider>
   )

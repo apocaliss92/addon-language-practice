@@ -8,6 +8,7 @@ import type { NotificationRaiseInput, NotificationRaiseOutput, NotificationRaise
 import { APP_ID } from '../app-source.js'
 import type { LevelContent } from '../shared/content/lesson.js'
 import { splitPair } from '../shared/content/common.js'
+import { REVIEW_TODAY_TARGET } from '../shared/landing.js'
 import { dayKey, dueCount, guessWordsOf, practisedOn, shouldRemind } from '../shared/progress.js'
 import type { ReminderCandidate } from './progress-store.js'
 import { HOUR_MS, postponementDue, RAISED_KEPT_DAYS, type Postponement, type RaisedRow, type RaisedStep } from './reminder-ledger.js'
@@ -17,8 +18,8 @@ import { reminderNotice } from './reminder-text.js'
 export const REMINDER_TICK_MS = 60_000
 /** After this long an unsent reminder is not sent any more: it would arrive when the evening is over. */
 export const REMINDER_KEEP_MS = 4 * HOUR_MS
-/** What a tap on the reminder opens in the app (`acceptsTargets` of the app declaration). */
-export const REMINDER_TARGET = 'review:today'
+/** What a tap on the reminder opens in the app. */
+export const REMINDER_TARGET = REVIEW_TODAY_TARGET
 const DAY_MS = 24 * HOUR_MS
 
 /** The part of the reminder ledger the tick uses. */

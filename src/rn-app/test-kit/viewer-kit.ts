@@ -48,9 +48,11 @@ export interface FakeHost {
   readonly confirms: unknown[]
   readonly notices: unknown[]
   readonly opened: string[]
+  /** What the app was opened with: a new object at every opening. */
+  launch: Readonly<Record<string, string>>
 }
 
-export const host: FakeHost = { language: 'it', network: { kind: 'online' }, storage: storage(), confirm: true, confirms: [], notices: [], opened: [] }
+export const host: FakeHost = { language: 'it', network: { kind: 'online' }, storage: storage(), confirm: true, confirms: [], notices: [], opened: [], launch: {} }
 
 export function resetHost(): void {
   host.language = 'it'
@@ -60,6 +62,7 @@ export function resetHost(): void {
   host.confirms.length = 0
   host.notices.length = 0
   host.opened.length = 0
+  host.launch = {}
 }
 
 export const logger = { debug: (): void => undefined, info: (): void => undefined, warn: (): void => undefined, error: (): void => undefined }
@@ -69,6 +72,7 @@ export const useKitLanguage = (): { readonly preference: string; readonly resolv
 export const useKitNetwork = (): FakeHost['network'] => host.network
 export const useKitStorage = (_namespace: string): FakeStorage => host.storage
 export const useKitFiles = (): null => null
+export const useKitLaunchParams = (): Readonly<Record<string, string>> => host.launch
 export const useConfirm = () => async (question: unknown): Promise<boolean> => {
   host.confirms.push(question)
   return host.confirm

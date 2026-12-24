@@ -17,6 +17,7 @@ import { voiceSummaryOf } from './model/voice/summary.js'
 import { VoiceScreen } from './voice/VoiceScreen.js'
 import { useVoice } from './voice.js'
 import { useLearnedLanguage, voiceWordsOf } from './voice-texts.js'
+import { GuessWordsRow } from './GuessWordsRow.js'
 import { useAppT } from './use-t.js'
 
 /** 0 = Sunday, as the hub reads `Reminder.days`; shown Monday first. */
@@ -64,7 +65,8 @@ export function SettingsPanel(): React.JSX.Element {
         )}
         <Section title={t('settings.reminderSection')}>
           <ToggleRow label={t('settings.reminder')} description={t('settings.reminderHint')} value={reminder.enabled} onValueChange={(enabled) => change({ enabled })} haptic="action" />
-          <SelectRow label={t('settings.time')} options={reminderTimes().map((time) => ({ value: time, label: time }))} value={reminder.time} onChange={(time) => change({ time })} last />
+          <SelectRow label={t('settings.time')} options={reminderTimes().map((time) => ({ value: time, label: time }))} value={reminder.time} onChange={(time) => change({ time })} />
+          <GuessWordsRow />
         </Section>
         <Section title={t('settings.daysSection')}>
           {WEEK.map((day, i) => (

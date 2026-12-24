@@ -3,6 +3,7 @@
  * `npm run build:app` writes to `dist/rn-app/`. The label is an i18n key with an English fallback.
  */
 import type { AppDeclaration } from '@dominevo/types'
+import { LANDING_KINDS } from './shared/landing.js'
 import { PLUGIN_NATIVE_ASSET, PLUGIN_WEB_ASSET } from './plugin-version.js'
 
 export const APP_ID = 'language-practice'
@@ -26,8 +27,8 @@ export function buildApp(version: string | null): readonly AppDeclaration[] {
       },
       reach: { kind: 'hub' },
       adminOnly: false,
-      // What a notification may open here: `review:today` is the day's review (`src/rn-app/launch-target.ts`).
-      acceptsTargets: ['review'],
+      // What a notification may open here (`src/rn-app/model/launch-target.ts` reads it).
+      acceptsTargets: LANDING_KINDS,
       nav: [],
       takesSharedSearch: false,
       settings: null,
