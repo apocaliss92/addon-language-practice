@@ -2,7 +2,7 @@ import { RATING, type Rating } from '../../../shared/fsrs.js'
 import type { ActivityId } from '../../../shared/content-schema.js'
 import { completeReview, isCardShown, reviewWord, type Progress } from '../../../shared/progress.js'
 import type { VoiceStatus } from '../voice/status.js'
-import { activityOf, activityStates, type UnavailableReason } from '../today/activities.js'
+import { activitiesOf, activityOf, activityStates, type UnavailableReason } from '../today/activities.js'
 import { isDueOn } from '../today/due.js'
 import { intervalOf, intervalsOf, type CardIntervals } from '../today/intervals.js'
 import { markerText } from '../today/markers.js'
@@ -51,10 +51,10 @@ export function cardTurns(progress: Progress, cardIds: ReadonlySet<string>, day:
 }
 
 /** The ways to train that exercises can be asked in. Cards is the other one. */
-export type ExerciseMode = 'listening' | 'writing' | 'speaking'
+export type ExerciseMode = 'listening' | 'writing' | 'speaking' | 'sentences'
 export type TrainingMode = 'cards' | ExerciseMode
 
-const ACTIVITY_OF_MODE: Readonly<Record<ExerciseMode, ActivityId>> = { listening: 'listening', writing: 'writing', speaking: 'speaking' }
+const ACTIVITY_OF_MODE: Readonly<Record<ExerciseMode, ActivityId>> = { listening: 'listening', writing: 'writing', speaking: 'speaking', sentences: 'sentences' }
 
 /** Exercises of one mode: only what the learner has met, the mistakes first, the rest in a day's order that does not change within the day. */
 export function exerciseTurns(mode: ExerciseMode, pool: readonly PoolExercise[], progress: Progress, day: string, pair: string): readonly Turn[] {
@@ -78,9 +78,10 @@ export interface ModeState {
   readonly reason: UnavailableReason | null
 }
 
-/** The four modes in the order the screen shows them, each with the true reason when this phone cannot run it. */
-export function modeStates(voice: VoiceStatus): readonly ModeState[] {
+/** The modes a pair has, in the order the screen shows them, each with the true reason when this phone cannot run it. */
+export function modeStates(voice: VoiceStatus, pair: string): readonly ModeState[] {
   const states = activityStates(voice)
   const reason = (id: ActivityId): UnavailableReason | null => states.find((s) => s.id === id)?.reason ?? null
-  return [{ id: 'cards', reason: null }, { id: 'listening', reason: reason('listening') }, { id: 'writing', reason: reason('writing') }, { id: 'speaking', reason: reason('speaking') }]
+  const modes: readonly ModeState[] = [{ id: 'cards', reason: null }, { id: 'listening', reason: reason('listening') }, { id: 'writing', reason: reason('writing') }, { id: 'speaking', reason: reason('speaking') }]
+  return activitiesOf(pair).includes('sentences') ? [...modes, { id: 'sentences', reason: null }] : modes
 }

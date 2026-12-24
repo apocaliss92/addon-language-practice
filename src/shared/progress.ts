@@ -43,6 +43,19 @@ export const ActivitiesSchema = z
   .transform((ids): readonly ActivityId[] => ACTIVITIES.filter((id) => ids.includes(id)))
   .refine((ids) => ids.length > 0, 'at least one activity must stay on')
 
+/** The number of activities there were when a choice did not say so yet. */
+const ACTIVITIES_BEFORE_COUNT = 6
+
+/**
+ * A choice of activities made when there were only `known` of them. It says nothing about the ones added since: those
+ * stay as they are in `current` (all on when nobody chose yet), so a new activity reaches who had already chosen, and an
+ * older app that saves its own list does not turn it off.
+ */
+export function activitiesFrom(chosen: readonly string[], known: number | undefined, current: readonly ActivityId[] = ACTIVITIES): readonly ActivityId[] {
+  const seen = known ?? ACTIVITIES_BEFORE_COUNT
+  return ACTIVITIES.filter((id, i) => (i < seen ? chosen : current).includes(id))
+}
+
 const validTime = (value: string): boolean => !Number.isNaN(Date.parse(value))
 
 const CardShapeSchema = z.object({
@@ -202,6 +215,8 @@ export const ProgressSchema = z.object({
   reviewMinutesToday: ReviewTodaySchema,
   /** The activities that go into the daily review. */
   activities: ActivitiesSchema,
+  /** How many activities there were when they were chosen (see `activitiesFrom`). Absent in documents an older app wrote. */
+  activitiesKnown: z.number().int().min(0).optional(),
   /** Counted by the hub each time it accepts a settings change; the higher one wins a merge. */
   settingsRev: z.number().int().min(0),
   /** Counted by the hub each time it accepts a batch of changes; a phone asks "anything newer than this?". */
@@ -230,6 +245,7 @@ export function emptyProgress(pair: string, now: Date): Progress {
     reviewMinutes: DEFAULT_REVIEW_MINUTES,
     reviewMinutesToday: null,
     activities: ACTIVITIES,
+    activitiesKnown: ACTIVITIES.length,
     settingsRev: 0,
     rev: 0,
     updatedAt: now.toISOString(),
@@ -705,6 +721,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     reviewMinutes: settings.reviewMinutes,
     reviewMinutesToday: mergeReviewToday(a.reviewMinutesToday, b.reviewMinutesToday),
     activities: settings.activities,
+    activitiesKnown: ACTIVITIES.length,
     settingsRev: Math.max(a.settingsRev, b.settingsRev),
     rev: Math.max(a.rev, b.rev),
     updatedAt: a.updatedAt >= b.updatedAt ? a.updatedAt : b.updatedAt,

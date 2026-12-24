@@ -6,11 +6,13 @@
 
 - **Go through a finished lesson again.** In a lesson done before, "Next" goes to the following exercise without answering, and "Back" returns to the one just passed over. Nothing is stored for an exercise passed over: no mistake, no change to the review, and the best result stays (planning#1515).
 - **Speaking on a phone that is not set up yet.** When the phone knows the language but cannot listen now (dictation off, or its speech files missing), a speaking exercise stays and says what to turn on, on an iPhone and on Android, with "Try again" and "Skip". It is not a mistake. Before, it disappeared without a word (planning#1532).
+- **Sentences to complete.** "Ich warte ___ den Bus": choose the preposition, then read why (the verb, its preposition, the case) and hear the whole sentence. Only for words you have already met, in the daily review and in Review as a mode of its own. It is on for everybody; turn it off under the review activities (planning#1515).
 
 ### Added
 
 - Lessons: an exercise of a lesson finished before can be passed over; a repeat that ends with exercises passed over opens from its start the next time (planning#1515).
 - Speaking: the host's `not-ready` answer keeps speaking exercises in lessons, review and training with the steps to take, checked again when the app returns to the screen; a host that does not know the answer behaves as before. A try that gives no transcript is logged with its status and reason, never with what was said (planning#1532).
+- Sentence cards: a pure generator, `sentenceCards` in `src/shared/sentences`, makes gap sentences from the course's own examples and exercises, with 3 or 4 options short enough for the buttons of a notification. A wrong option is offered only when it was checked with that word or cannot stand before the case that follows; a sentence in doubt gives no card (82 cards from A1 to B1). A review activity added after the learner made a choice is on, without touching the rest of the choice, and an older app cannot turn it off (planning#1515).
 
 ## [0.4.0] - 2026-12-24
 

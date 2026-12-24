@@ -12,6 +12,7 @@ import { isDictionaryId } from './dictionary/ids.js'
 import { capWords, StoredWordSchema } from './dictionary/review-words.js'
 import {
   ACTIVITIES,
+  activitiesFrom,
   DaySchema,
   DEFAULT_REMINDER,
   DEFAULT_REVIEW_MINUTES,
@@ -149,14 +150,16 @@ function readOr<S extends z.ZodType>(schema: S, value: unknown, fallback: z.infe
  * Ids this version does not know are ignored; a set with nothing left (an id that no longer exists, such as
  * a retired activity, was all that was stored) means "everything on", and is not damage.
  */
-function readActivities(value: unknown, dropped: DroppedPart[]): Progress['activities'] {
+function readActivities(value: unknown, known: unknown, dropped: DroppedPart[]): Progress['activities'] {
   if (value === undefined) return ACTIVITIES
   if (!Array.isArray(value) || value.some((id) => typeof id !== 'string')) {
     dropped.push({ part: 'activities', count: 1 })
     return ACTIVITIES
   }
-  const known = ACTIVITIES.filter((id) => value.includes(id))
-  return known.length === 0 ? ACTIVITIES : known
+  const chosen = value.filter((id): id is string => typeof id === 'string')
+  const on = activitiesFrom(chosen, typeof known === 'number' ? known : undefined)
+  // Nothing of what was chosen exists any more: the choice is gone, not "only the new ones".
+  return ACTIVITIES.some((id) => chosen.includes(id)) ? on : ACTIVITIES
 }
 
 const count = (value: unknown): number => (typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : 0)
@@ -200,7 +203,8 @@ export function readProgress(raw: unknown, fallbackPair: string | null, now: Dat
     reminder: readOr(ReminderSchema, source['reminder'], DEFAULT_REMINDER, 'reminder', dropped),
     reviewMinutes: readOr(ReviewMinutesSchema, source['reviewMinutes'], DEFAULT_REVIEW_MINUTES, 'reviewMinutes', dropped),
     reviewMinutesToday: readOr(ReviewTodaySchema, source['reviewMinutesToday'] ?? null, null, 'reviewMinutesToday', dropped),
-    activities: readActivities(source['activities'], dropped),
+    activities: readActivities(source['activities'], source['activitiesKnown'], dropped),
+    activitiesKnown: ACTIVITIES.length,
     settingsRev: count(source['settingsRev']),
     rev: count(source['rev']),
     updatedAt: typeof updatedAt === 'string' && updatedAt.length > 0 ? updatedAt : now.toISOString(),

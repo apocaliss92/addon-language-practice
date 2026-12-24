@@ -91,7 +91,7 @@ export function ErrorsScreen({ today, onBack, onTrain }: ErrorsScreenProps): Rea
     () => ({
       lessons: lessonFactsOf(modules),
       spine,
-      names: { articles: t('errors.topic.articles', { articles: language === null ? '' : articleNamesOf(profileOf(language)) }), meaning: t('errors.topic.meaning'), spelling: t('errors.topic.spelling'), other: t('errors.topic.other') },
+      names: { articles: t('errors.topic.articles', { articles: language === null ? '' : articleNamesOf(profileOf(language)) }), meaning: t('errors.topic.meaning'), spelling: t('errors.topic.spelling'), sentences: t('errors.topic.sentences'), other: t('errors.topic.other') },
     }),
     [modules, spine, language, t],
   )

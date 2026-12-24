@@ -75,6 +75,8 @@ export interface TopicNames {
   readonly articles: string
   readonly meaning: string
   readonly spelling: string
+  /** The sentences to complete: a verb or an adjective and its preposition. */
+  readonly sentences: string
   /** A mistake with no topic at all. */
   readonly other: string
 }
@@ -122,6 +124,7 @@ interface Placed {
  * the lesson's own written point, and a mistake with none of them still has a place: the group with no topic.
  */
 function placeOf(row: MistakeRow, context: TopicContext): Placed {
+  if (row.exercise.activity === 'sentences') return { key: 'sentences', section: 'grammar', name: context.names.sentences, tag: null }
   switch (row.exercise.type) {
     case 'gender':
       return { key: 'articles', section: 'words', name: context.names.articles, tag: null }
@@ -141,7 +144,7 @@ function placeOf(row: MistakeRow, context: TopicContext): Placed {
 
 /** The lesson that teaches a point: the first one whose own point it is, else the lesson of the topic's first mistake. */
 function ruleOf(placed: Placed, rows: readonly MistakeRow[], context: TopicContext): Rule | null {
-  if (placed.section !== 'grammar' || placed.key === 'other') return null
+  if (placed.section !== 'grammar' || placed.key === 'other' || placed.key === 'sentences') return null
   if (placed.tag !== null) {
     for (const facts of context.lessons.values()) if (facts.grammarTag === placed.tag) return facts.rule
   }

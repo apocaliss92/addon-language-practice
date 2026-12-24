@@ -114,6 +114,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
             <Text style={promptStyle}>{promptOf(exercise, t)}</Text>
           </ListenLine>
         )}
+        {exercise.gloss === undefined ? null : <Text testID="prompt-gloss" style={{ color: colors.foregroundMuted, fontSize: typography.size.xl }}>{exercise.gloss}</Text>}
 
         {options !== null && exercise.type !== 'reading' ? (
           <PickBody options={options} order={order} picked={draft.index} answer={checked === null ? null : rightIndexOf(exercise)} onPick={(index) => setDraft({ ...draft, index })} />

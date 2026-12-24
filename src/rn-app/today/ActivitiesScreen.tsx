@@ -12,7 +12,7 @@ import { useVoice } from '../voice.js'
 import { useReasonTexts } from '../voice-texts.js'
 import type { ReviewDraftState } from './use-review-draft.js'
 
-const ICONS = { cards: 'layers', listening: 'headphones', writing: 'pencil', speaking: 'mic', idioms: 'quote', reading: 'file-text' } as const
+const ICONS = { cards: 'layers', listening: 'headphones', writing: 'pencil', speaking: 'mic', idioms: 'quote', reading: 'file-text', sentences: 'text-cursor-input' } as const
 
 type IconProps = { readonly size?: number | string; readonly color?: string }
 
@@ -29,6 +29,7 @@ const ICON_COMPONENT: Readonly<Record<keyof typeof ICONS, ComponentType<IconProp
   speaking: iconComponent(ICONS.speaking),
   idioms: iconComponent(ICONS.idioms),
   reading: iconComponent(ICONS.reading),
+  sentences: iconComponent(ICONS.sentences),
 }
 
 /** The activities the review draws from: a toggle each, at least one on, and an unavailable one visible with the true reason. */
@@ -38,7 +39,7 @@ export function ActivityRows({ draft, title, onVoice }: { readonly draft: Review
   const [refused, setRefused] = useState(false)
   const voice = useVoice()
   const texts = useReasonTexts()
-  const states = activityStates(voice.status)
+  const states = activityStates(voice.status).filter((state) => draft.offered.includes(state.id))
   return (
     <View style={{ gap: spacing.lg }}>
       <Section {...(title === undefined ? {} : { title })}>

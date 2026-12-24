@@ -17,7 +17,7 @@ import { useReasonTexts } from '../voice-texts.js'
 import { ModeCard } from './ModeCard.js'
 import { useIdiomDecks } from './use-idiom-decks.js'
 
-const ICONS: Readonly<Record<TrainingMode, string>> = { cards: 'layers', listening: 'headphones', writing: 'pencil', speaking: 'mic' }
+const ICONS: Readonly<Record<TrainingMode, string>> = { cards: 'layers', listening: 'headphones', writing: 'pencil', speaking: 'mic', sentences: 'text-cursor-input' }
 
 export interface ReviewHomeProps {
   readonly today: TodayData
@@ -55,7 +55,7 @@ export function ReviewHome({ today, onSession, onWords, onErrors, onIdioms }: Re
         </View>
         <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md, paddingHorizontal: spacing.md }}>{t('train.modeTitle')}</Text>
         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg }}>
-          {modeStates(today.voice).map((state) => (
+          {modeStates(today.voice, today.pair).map((state) => (
             <ModeCard key={state.id} icon={ICONS[state.id]} title={t(`activities.${state.id}`)} hint={t(`train.mode.${state.id}Hint`, { language: t(`lang.${language}`) })} selected={mode === state.id} unavailable={state.reason === null ? null : texts.reason(state.reason)} onPress={() => setMode(state.id)} testID={`mode-${state.id}`} />
           ))}
         </View>

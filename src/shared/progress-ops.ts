@@ -13,7 +13,9 @@ import { isDictionaryId } from './dictionary/ids.js'
 import { boundWords, mergeWord, StoredWordSchema, type StoredWord } from './dictionary/review-words.js'
 import { dayKey } from './time-zone.js'
 import {
+  ACTIVITIES,
   ActivitiesSchema,
+  activitiesFrom,
   DaySchema,
   IdSchema,
   laterCard,
@@ -60,6 +62,8 @@ export const ProgressOpSchema = z.discriminatedUnion('op', [
     reminder: ReminderSchema.optional(),
     reviewMinutes: ReviewMinutesSchema.optional(),
     activities: ActivitiesSchema.optional(),
+    /** How many activities the author knew; an older app does not say, and its list leaves the newer ones as they are. */
+    activitiesKnown: z.number().int().min(0).optional(),
   }),
 ])
 export type ProgressOp = z.infer<typeof ProgressOpSchema>
@@ -78,6 +82,8 @@ export const AckSchema = z.object({
     reminder: ReminderSchema,
     reviewMinutes: ReviewMinutesSchema,
     activities: ActivitiesSchema,
+    /** How many activities the hub knows (absent from an older hub). */
+    activitiesKnown: z.number().int().min(0).optional(),
   }),
   /**
    * The words of the batch as the hub holds them now, with the hub's dates. The phone takes them in place
@@ -107,6 +113,7 @@ export function ackOf(progress: Progress, applied: number, ops: readonly Progres
       reminder: progress.reminder,
       reviewMinutes: progress.reviewMinutes,
       activities: progress.activities,
+      activitiesKnown: ACTIVITIES.length,
     },
   }
 }
@@ -153,7 +160,7 @@ function applyOne(progress: Progress, op: ProgressOp): Progress {
         level: op.level === undefined ? progress.level : op.level,
         reminder: op.reminder ?? progress.reminder,
         reviewMinutes: op.reviewMinutes ?? progress.reviewMinutes,
-        activities: op.activities ?? progress.activities,
+        activities: op.activities === undefined ? progress.activities : activitiesFrom(op.activities, op.activitiesKnown, progress.activities),
         settingsRev: progress.settingsRev + 1,
       }
   }
@@ -287,7 +294,7 @@ export function diffOps(before: Progress, after: Progress, newId: () => string):
       ...(level ? { level: after.level } : {}),
       ...(reminder ? { reminder: after.reminder } : {}),
       ...(reviewMinutes ? { reviewMinutes: after.reviewMinutes } : {}),
-      ...(activities ? { activities: after.activities } : {}),
+      ...(activities ? { activities: after.activities, activitiesKnown: ACTIVITIES.length } : {}),
     })
   }
   return ops

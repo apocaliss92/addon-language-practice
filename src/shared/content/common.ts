@@ -22,8 +22,12 @@ export const TOPICS = ['personal', 'public', 'work', 'education'] as const
 export const TopicSchema = z.enum(TOPICS)
 export type Topic = z.infer<typeof TopicSchema>
 
-/** What the learner can put into the daily mix. One lesson exercise belongs to exactly one. */
-export const ACTIVITIES = ['cards', 'listening', 'writing', 'speaking', 'idioms', 'reading'] as const
+/**
+ * What the learner can put into the daily mix. One lesson exercise belongs to exactly one; `sentences` are made by the
+ * app (`shared/sentences`) and no lesson holds them. A new activity goes LAST: a stored choice says how many existed
+ * when it was made (`activitiesFrom` in `progress.ts`), and is on for who chose before it.
+ */
+export const ACTIVITIES = ['cards', 'listening', 'writing', 'speaking', 'idioms', 'reading', 'sentences'] as const
 export const ActivitySchema = z.enum(ACTIVITIES)
 export type ActivityId = z.infer<typeof ActivitySchema>
 

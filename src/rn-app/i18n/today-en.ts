@@ -68,6 +68,8 @@ export const TODAY_EN: Readonly<Record<string, string>> = {
   'activities.idiomsHint': 'a new one and the ones you have seen',
   'activities.reading': 'Reading',
   'activities.readingHint': 'a short text, from A2',
+  'activities.sentences': 'Sentences to complete',
+  'activities.sentencesHint': 'the right preposition with the verb',
   'activities.unavailable': 'Not available',
   'activities.lastOne': 'At least one must stay on.',
   'activities.save': 'Applies from the next review. Lessons do not change.',

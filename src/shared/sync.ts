@@ -7,7 +7,7 @@
  * sends the queue in bounded batches.
  */
 import { applyIdMap, applyIdMapToOps, idMapOf } from './id-maps.js'
-import { emptyProgress, mergeLessonRecords, mergeProgress, type LessonRecord, type Progress, type StoredCard } from './progress.js'
+import { activitiesFrom, emptyProgress, mergeLessonRecords, mergeProgress, type LessonRecord, type Progress, type StoredCard } from './progress.js'
 import { mergeMistake, type Mistake } from './mistakes.js'
 import { mergeWord, type StoredWord } from './dictionary/review-words.js'
 import { MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_MISTAKES_PER_OP, MAX_OPS_PER_BATCH, MAX_WORDS_PER_OP, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
@@ -171,13 +171,13 @@ function takeBatch(outbox: readonly ProgressOp[]): { readonly batch: readonly Pr
   return { batch: outbox.slice(0, count), rest: outbox.slice(count) }
 }
 
-function withHubSettings(progress: Progress, hub: Pick<Progress, 'level' | 'reminder' | 'reviewMinutes' | 'activities' | 'settingsRev'>): Progress {
+function withHubSettings(progress: Progress, hub: Pick<Progress, 'level' | 'reminder' | 'reviewMinutes' | 'activities' | 'activitiesKnown' | 'settingsRev'>): Progress {
   return {
     ...progress,
     level: hub.level,
     reminder: hub.reminder,
     reviewMinutes: hub.reviewMinutes,
-    activities: hub.activities,
+    activities: activitiesFrom(hub.activities, hub.activitiesKnown, progress.activities),
     settingsRev: hub.settingsRev,
   }
 }

@@ -1,9 +1,12 @@
 import type { ActivityId, Exercise } from '../../../shared/content-schema.js'
 import { ACTIVITIES } from '../../../shared/content-schema.js'
+import { splitPair } from '../../../shared/content/common.js'
+import { makesSentences } from '../../../shared/sentences/sentence-cards.js'
 import type { VoiceStatus } from '../voice/status.js'
 
 /** The activity an exercise belongs to in the daily review. Cards are not exercises: they are the cards activity. */
 export function activityOf(exercise: Exercise): ActivityId {
+  if (exercise.activity === 'sentences') return 'sentences'
   switch (exercise.type) {
     case 'listening':
     case 'dictation':
@@ -66,14 +69,20 @@ export function activityStates(status: VoiceStatus): readonly ActivityState[] {
   return ACTIVITIES.map((id) => ({ id, reason: id === 'listening' ? listeningReason(status) : id === 'speaking' ? speakingReason(status) : null }))
 }
 
+/** The activities a pair has: sentences to complete are made only for some learned languages, and elsewhere they are not shown at all. */
+export function activitiesOf(pair: string | null): readonly ActivityId[] {
+  const learned = pair === null ? null : (splitPair(pair)?.to ?? null)
+  return ACTIVITIES.filter((id) => id !== 'sentences' || makesSentences(learned))
+}
+
 /** The activities that are on AND can run here: what the plan of the day is built from. */
 export function usableActivities(on: readonly ActivityId[], status: VoiceStatus): readonly ActivityId[] {
   const blocked = new Set(activityStates(status).filter((s) => s.reason !== null).map((s) => s.id))
   return on.filter((id) => !blocked.has(id))
 }
 
-/** Turning one activity on or off: refuses (null) the change that would leave none on. */
-export function toggled(on: readonly ActivityId[], id: ActivityId): readonly ActivityId[] | null {
+/** Turning one activity on or off: refuses (null) the change that would leave none of the `offered` ones on. */
+export function toggled(on: readonly ActivityId[], id: ActivityId, offered: readonly ActivityId[] = ACTIVITIES): readonly ActivityId[] | null {
   const next = on.includes(id) ? on.filter((x) => x !== id) : ACTIVITIES.filter((x) => x === id || on.includes(x))
-  return next.length === 0 ? null : next
+  return next.some((x) => offered.includes(x)) ? next : null
 }

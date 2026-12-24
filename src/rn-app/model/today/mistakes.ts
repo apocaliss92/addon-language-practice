@@ -5,6 +5,7 @@ import { lastAnswer, type PoolExercise } from './pool.js'
 
 /** What the learner knows of one exercise: it was answered at some point, whether it is a mistake, and the wrong answer that was shown. */
 export interface Standing {
+  /** True from the start for an exercise the app makes: its pool holds only words already met. */
   readonly seen: boolean
   readonly mistake: boolean
   /** The last wrong answer as the learner gave it; '' when none is stored. */
@@ -33,11 +34,11 @@ export function standingsOf(progress: Progress, pool: readonly PoolExercise[], t
   const legacy = legacyMistakes(progress, today)
   const met = reviewed(progress, today)
   const standings = new Map<string, Standing>()
-  for (const { exercise, lessonId } of pool) {
+  for (const { exercise, lessonId, made } of pool) {
     const entry: Mistake | null = progress.mistakes[exercise.id] ?? legacy.get(exercise.id) ?? null
     const lesson = lastAnswer(progress.completed[lessonId], exercise.id)
     const lessonSeen = lesson !== null && lesson.outcome !== 'skipped'
-    standings.set(exercise.id, { seen: lessonSeen || met.has(exercise.id) || progress.mistakes[exercise.id] !== undefined, mistake: entry !== null && effectiveStanding(entry, today), wrong: entry?.wrong ?? '', at: entry?.at ?? '' })
+    standings.set(exercise.id, { seen: made !== undefined || lessonSeen || met.has(exercise.id) || progress.mistakes[exercise.id] !== undefined, mistake: entry !== null && effectiveStanding(entry, today), wrong: entry?.wrong ?? '', at: entry?.at ?? '' })
   }
   return standings
 }
