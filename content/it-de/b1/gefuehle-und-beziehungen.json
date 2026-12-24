@@ -1,0 +1,3375 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B1",
+  "id": "gefuehle-und-beziehungen",
+  "title": "Sentimenti e relazioni",
+  "lessons": [
+    {
+      "id": "das-ist-mir-gelungen",
+      "title": "Ci sono riuscito",
+      "canDo": "So dire che cosa mi riesce, che cosa mi viene in mente e a chi do ragione, con il dativo.",
+      "topic": "personal",
+      "grammar": "Alcuni verbi tedeschi vogliono la persona al dativo, anche dove l'italiano ha un complemento diretto: «Ich höre dir zu» (ti ascolto), «Ich danke Ihnen» (La ringrazio), «Sie widerspricht dem Chef» (contraddice il capo), «Ich stimme dir zu» (ti do ragione), «Er ähnelt seinem Vater» (somiglia a suo padre). Con un secondo gruppo la frase si gira, come con «gefallen»: la cosa è il soggetto e la persona sta al dativo. «Der Kuchen ist mir gelungen» (la torta mi è riuscita), «Sein Name fällt mir nicht ein» (non mi viene in mente il suo nome), «Das fällt mir schwer» (mi riesce difficile), «Das kommt mir teuer vor» (mi sembra caro). Per questo non si dice «Ich bin gelungen»: si dice «Es ist mir gelungen, …» con «zu» e l'infinito. «gelingen», «einfallen», «schwerfallen» e «vorkommen» fanno il perfetto con «sein». «leidtun» ha due usi: «Es tut mir leid» (mi dispiace) e «Du tust mir leid» (mi fai pena).",
+      "grammarTag": "verbs-dative-more",
+      "intro": {
+        "text": "La persona sta al dativo: «Ich höre dir zu», «Ich danke Ihnen», «Es ist mir gelungen», «Das fällt mir nicht ein».",
+        "examples": [
+          {
+            "text": "Es ist mir gelungen, ihm zu helfen.",
+            "translation": "Sono riuscito ad aiutarlo."
+          },
+          {
+            "text": "Hör mir zu: Du fehlst mir!",
+            "translation": "Ascoltami: mi manchi!"
+          },
+          {
+            "text": "Sein Name fällt mir nicht ein.",
+            "translation": "Non mi viene in mente il suo nome."
+          },
+          {
+            "text": "Ich danke Ihnen, Herr Weber.",
+            "translation": "La ringrazio, signor Weber."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gelingen",
+          "term": "gelingen",
+          "meaning": "riuscire (es gelingt mir: ci riesco, mi riesce)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gelungen",
+          "preterite": "gelang",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Der Kuchen ist dir wirklich gelungen!",
+              "translation": "La torta ti è riuscita davvero!"
+            },
+            {
+              "text": "Es gelingt mir nie, pünktlich zu sein.",
+              "translation": "Non riesco mai a essere puntuale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "leidtun",
+          "term": "leidtun",
+          "meaning": "dispiacere; fare pena (es tut mir leid: mi dispiace)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "leidgetan",
+          "preterite": "tat leid",
+          "present": {
+            "du": "tust leid",
+            "er": "tut leid"
+          },
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Es tut mir leid, dass ich zu spät komme.",
+              "translation": "Mi dispiace di essere in ritardo."
+            },
+            {
+              "text": "Der kranke Hund tut den Kindern leid.",
+              "translation": "Il cane malato fa pena ai bambini."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zuhoeren",
+          "term": "zuhören",
+          "meaning": "ascoltare, stare a sentire (+ dat.)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "zugehört",
+          "preterite": "hörte zu",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Hör mir bitte zu, es ist wichtig!",
+              "translation": "Ascoltami, per favore, è importante!"
+            },
+            {
+              "text": "Die Kinder haben der Lehrerin gut zugehört.",
+              "translation": "I bambini hanno ascoltato bene la maestra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "widersprechen",
+          "term": "widersprechen",
+          "meaning": "contraddire (+ dat.)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "widersprochen",
+          "preterite": "widersprach",
+          "present": {
+            "du": "widersprichst",
+            "er": "widerspricht"
+          },
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Warum widersprichst du mir immer?",
+              "translation": "Perché mi contraddici sempre?"
+            },
+            {
+              "text": "Niemand hat dem Chef widersprochen.",
+              "translation": "Nessuno ha contraddetto il capo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zustimmen",
+          "term": "zustimmen",
+          "meaning": "essere d'accordo con, dare ragione a (+ dat.)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "zugestimmt",
+          "preterite": "stimmte zu",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Da stimme ich dir zu.",
+              "translation": "Su questo ti do ragione."
+            },
+            {
+              "text": "Alle Kollegen haben dem Vorschlag zugestimmt.",
+              "translation": "Tutti i colleghi hanno approvato la proposta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "danken",
+          "term": "danken",
+          "meaning": "ringraziare (+ dat.; für + acc.: per)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gedankt",
+          "preterite": "dankte",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Ich danke Ihnen für Ihre Hilfe.",
+              "translation": "La ringrazio per il Suo aiuto."
+            },
+            {
+              "text": "Wir haben den Nachbarn für die Blumen gedankt.",
+              "translation": "Abbiamo ringraziato i vicini per i fiori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "nuetzen",
+          "term": "nützen",
+          "meaning": "servire, giovare, essere utile (+ dat.)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "genützt",
+          "preterite": "nützte",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Das Wörterbuch nützt mir bei der Arbeit viel.",
+              "translation": "Il dizionario mi serve molto nel lavoro."
+            },
+            {
+              "text": "Weinen nützt jetzt nichts, wir brauchen eine Lösung.",
+              "translation": "Piangere adesso non serve a niente, ci serve una soluzione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schaden-harm",
+          "term": "schaden",
+          "meaning": "nuocere, fare male (+ dat.)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschadet",
+          "preterite": "schadete",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Rauchen schadet der Gesundheit.",
+              "translation": "Fumare nuoce alla salute."
+            },
+            {
+              "text": "Eine Pause schadet dir bestimmt nicht.",
+              "translation": "Una pausa non ti fa certo male."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aehneln",
+          "term": "ähneln",
+          "meaning": "somigliare (+ dat.)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geähnelt",
+          "preterite": "ähnelte",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Du ähnelst deiner Mutter sehr.",
+              "translation": "Somigli molto a tua madre."
+            },
+            {
+              "text": "Die zwei Brüder ähneln sich wie Zwillinge.",
+              "translation": "I due fratelli si somigliano come gemelli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einfallen",
+          "term": "einfallen",
+          "meaning": "venire in mente (+ dat.)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "eingefallen",
+          "preterite": "fiel ein",
+          "present": {
+            "du": "fällst ein",
+            "er": "fällt ein"
+          },
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Ist dir schon ein Geschenk für Oma eingefallen?",
+              "translation": "Ti è già venuto in mente un regalo per la nonna?"
+            },
+            {
+              "text": "Mir fällt kein Tag ein, der allen passt.",
+              "translation": "Non mi viene in mente un giorno che vada bene a tutti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "genuegen",
+          "term": "genügen",
+          "meaning": "bastare (+ dat.)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "genügt",
+          "preterite": "genügte",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Mir genügt ein kleines Zimmer.",
+              "translation": "A me basta una camera piccola."
+            },
+            {
+              "text": "Zwei Stunden genügen für diese Arbeit nicht.",
+              "translation": "Due ore non bastano per questo lavoro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schwerfallen",
+          "term": "schwerfallen",
+          "meaning": "riuscire difficile, costare fatica (+ dat.)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "schwergefallen",
+          "preterite": "fiel schwer",
+          "present": {
+            "du": "fällst schwer",
+            "er": "fällt schwer"
+          },
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Die Prüfung ist mir sehr schwergefallen.",
+              "translation": "L'esame mi è riuscito molto difficile."
+            },
+            {
+              "text": "Es fällt ihr schwer, Hilfe anzunehmen.",
+              "translation": "Le costa fatica accettare aiuto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vorkommen",
+          "term": "vorkommen",
+          "meaning": "sembrare (+ dat.); capitare, succedere",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "vorgekommen",
+          "preterite": "kam vor",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Der Preis kommt mir sehr hoch vor.",
+              "translation": "Il prezzo mi sembra molto alto."
+            },
+            {
+              "text": "So ein Fehler kommt leider manchmal vor.",
+              "translation": "Un errore così purtroppo ogni tanto capita."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "widerspruch",
+          "term": "Widerspruch",
+          "meaning": "contraddizione; obiezione",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Widersprüche",
+          "examples": [
+            {
+              "text": "Der Chef will keinen Widerspruch hören.",
+              "translation": "Il capo non vuole sentire obiezioni."
+            },
+            {
+              "text": "Widerspruch gehört zu einem guten Gespräch.",
+              "translation": "Anche le obiezioni fanno parte di una buona conversazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mitleid",
+          "term": "Mitleid",
+          "meaning": "compassione, pietà (Mitleid mit + dat.)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe Mitleid mit dem armen Tier.",
+              "translation": "Ho compassione di quel povero animale."
+            },
+            {
+              "text": "Ihm tut der Rücken weh, aber er will kein Mitleid.",
+              "translation": "Gli fa male la schiena, ma non vuole compassione."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "widersprechen"
+          ],
+          "explanation": "«widersprechen» vuole il dativo: «ihrem Chef». La vocale cambia: «du widersprichst, er widerspricht».",
+          "prompt": "«Contraddice spesso il suo capo.» Come si dice?",
+          "optionsIn": "learned",
+          "options": [
+            "Sie widerspricht ihren Chef oft.",
+            "Sie widersprecht ihrem Chef oft.",
+            "Sie widerspricht ihrem Chef oft.",
+            "Sie widerspricht ihr Chef oft."
+          ],
+          "answer": 2,
+          "id": "das-ist-mir-gelungen-c-widersprechen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "leidtun"
+          ],
+          "explanation": "Con una persona come soggetto «leidtun» vuol dire «fare pena». «Mi fa male» si dice «Sie tut mir weh».",
+          "prompt": "«Die alte Frau tut mir leid.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Quella donna anziana mi fa pena.",
+            "Quella donna anziana mi chiede scusa.",
+            "Quella donna anziana mi fa male.",
+            "Quella donna anziana è dispiaciuta per me."
+          ],
+          "answer": 0,
+          "id": "das-ist-mir-gelungen-c-leidtun-sinn",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "schaden-harm",
+            "nuetzen"
+          ],
+          "explanation": "«schaden» (nuocere) e «nützen» (giovare) vogliono il dativo: «Ihnen». Al perfetto prendono «haben».",
+          "prompt": "Il medico Le dice che fumare Le fa male e che lo sport Le fa bene. Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Rauchen schadet Sie, Sport nützt Sie.",
+            "Rauchen nützt Ihnen, Sport schadet Ihnen.",
+            "Rauchen ist Ihnen geschadet, Sport ist Ihnen genützt.",
+            "Rauchen schadet Ihnen, Sport nützt Ihnen."
+          ],
+          "answer": 3,
+          "id": "das-ist-mir-gelungen-c-schaden",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zuhoeren"
+          ],
+          "explanation": "L'italiano dice «ascoltami» con un complemento diretto, il tedesco vuole il dativo: «Hör mir zu!».",
+          "prompt": "Hör ___ bitte zu, ich erkläre es nur einmal! (a me)",
+          "answers": [
+            "mir"
+          ],
+          "full": "Hör mir bitte zu, ich erkläre es nur einmal!",
+          "id": "das-ist-mir-gelungen-f-zuhoeren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "mich"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "aehneln"
+          ],
+          "explanation": "«ähneln» vuole il dativo: «ihrem Vater». Con l'accusativo «ihren Vater» la frase è sbagliata.",
+          "prompt": "Die Zwillinge ähneln ___ Vater sehr. (al loro)",
+          "answers": [
+            "ihrem"
+          ],
+          "full": "Die Zwillinge ähneln ihrem Vater sehr.",
+          "id": "das-ist-mir-gelungen-f-aehneln",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ihren",
+            "ihr"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "danken"
+          ],
+          "explanation": "«danken» vuole il dativo, e «Herr» prende la «-n» in tutti i casi tranne il nominativo: «Herrn Weber».",
+          "prompt": "Wir danken ___ Weber für das Gespräch. (al signor)",
+          "answers": [
+            "Herrn"
+          ],
+          "full": "Wir danken Herrn Weber für das Gespräch.",
+          "id": "das-ist-mir-gelungen-f-danken",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Herr",
+            "Herren"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "einfallen"
+          ],
+          "explanation": "«einfallen» fa il perfetto con «sein»: «Mir ist eine Idee eingefallen». Il soggetto è «eine gute Idee».",
+          "prompt": "Gestern ___ mir eine gute Idee eingefallen. (ausiliare del perfetto)",
+          "answers": [
+            "ist"
+          ],
+          "full": "Gestern ist mir eine gute Idee eingefallen.",
+          "id": "das-ist-mir-gelungen-f-einfallen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hat"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gelingen"
+          ],
+          "explanation": "Con «gelingen» la persona sta al dativo e il verbo prende «sein»: «Es ist uns gelungen, … zu finden».",
+          "prompt": "Siamo riusciti a trovare una soluzione.",
+          "answers": [
+            "Es ist uns gelungen, eine Lösung zu finden.",
+            "Uns ist es gelungen, eine Lösung zu finden.",
+            "Uns ist gelungen, eine Lösung zu finden.",
+            "Wir haben es geschafft, eine Lösung zu finden.",
+            "Wir konnten eine Lösung finden."
+          ],
+          "full": "Es ist uns gelungen, eine Lösung zu finden.",
+          "id": "das-ist-mir-gelungen-t-gelingen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "schwerfallen"
+          ],
+          "explanation": "«schwerfallen» si divide: «Es fällt ihm schwer». Quello che riesce difficile segue con «zu» e l'infinito.",
+          "prompt": "Gli riesce difficile dire di no.",
+          "answers": [
+            "Es fällt ihm schwer, Nein zu sagen.",
+            "Ihm fällt es schwer, Nein zu sagen.",
+            "Nein zu sagen fällt ihm schwer.",
+            "Es ist schwer für ihn, Nein zu sagen.",
+            "Es ist schwierig für ihn, Nein zu sagen.",
+            "Es ist für ihn schwer, Nein zu sagen.",
+            "Es ist für ihn schwierig, Nein zu sagen."
+          ],
+          "full": "Es fällt ihm schwer, Nein zu sagen.",
+          "id": "das-ist-mir-gelungen-t-schwerfallen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "genuegen"
+          ],
+          "explanation": "«genügen» vuole il dativo: «mir». Con lo stesso senso si dice anche «Mir reicht ein Kaffee».",
+          "prompt": "Mi basta un caffè.",
+          "answers": [
+            "Mir genügt ein Kaffee.",
+            "Mir reicht ein Kaffee.",
+            "Ein Kaffee genügt mir.",
+            "Ein Kaffee reicht mir.",
+            "Ein Kaffee ist genug für mich.",
+            "Ein Kaffee ist mir genug."
+          ],
+          "full": "Mir genügt ein Kaffee.",
+          "id": "das-ist-mir-gelungen-t-genuegen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "zustimmen"
+          ],
+          "explanation": "«zustimmen» è separabile e vuole il dativo: «In diesem Fall stimme ich meiner Kollegin zu».",
+          "prompt": "In questo caso do ragione alla mia collega.",
+          "words": [
+            "Fall",
+            "diesem",
+            "meiner",
+            "zu",
+            "ich",
+            "Kollegin",
+            "stimme",
+            "In"
+          ],
+          "answer": [
+            "In",
+            "diesem",
+            "Fall",
+            "stimme",
+            "ich",
+            "meiner",
+            "Kollegin",
+            "zu"
+          ],
+          "orders": [
+            [
+              "ich",
+              "stimme",
+              "meiner",
+              "Kollegin",
+              "In",
+              "diesem",
+              "Fall",
+              "zu"
+            ],
+            [
+              "ich",
+              "stimme",
+              "In",
+              "diesem",
+              "Fall",
+              "meiner",
+              "Kollegin",
+              "zu"
+            ],
+            [
+              "meiner",
+              "Kollegin",
+              "stimme",
+              "ich",
+              "In",
+              "diesem",
+              "Fall",
+              "zu"
+            ]
+          ],
+          "id": "das-ist-mir-gelungen-r-zustimmen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "vorkommen",
+            "widerspruch"
+          ],
+          "explanation": "«Das kommt mir wie ein Widerspruch vor» = mi sembra una contraddizione. «vorkommen» qui vuol dire «sembrare».",
+          "spoken": "Du sagst, die Wohnung gefällt dir, aber du willst sie nicht nehmen. Das kommt mir wie ein Widerspruch vor.",
+          "options": [
+            "Chi parla trova tutto chiaro: all'altro la casa non piace, e quindi non la prende.",
+            "Chi parla ci vede una contraddizione: all'altro la casa piace, ma non la vuole prendere.",
+            "Chi parla contraddice l'altro: la casa secondo lui è troppo cara.",
+            "Chi parla dà ragione all'altro: la casa piace a tutti e due."
+          ],
+          "answer": 1,
+          "id": "das-ist-mir-gelungen-h-widerspruch",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "mitleid",
+            "zuhoeren"
+          ],
+          "explanation": "«Mitleid» è neutro e non ha plurale. In «zuhören» senti una «ö» lunga; «zu» va in fondo alla frase.",
+          "spoken": "Ich will kein Mitleid, hör mir einfach zu!",
+          "answers": [
+            "Ich will kein Mitleid, hör mir einfach zu!"
+          ],
+          "id": "das-ist-mir-gelungen-d-mitleid",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "wir-kennen-uns-seit-jahren",
+      "title": "Ci conosciamo da anni",
+      "canDo": "So parlare di ciò che due persone fanno l'una con l'altra.",
+      "topic": "personal",
+      "grammar": "Quando due persone fanno la stessa cosa l'una all'altra, il tedesco usa il pronome riflessivo al plurale: «Wir kennen uns» (ci conosciamo), «Sie lieben sich» (si amano), «Wo trefft ihr euch?» (dove vi incontrate?). Al posto del riflessivo si può usare «einander» (l'un l'altro), un po' più scelto: «Wir helfen einander». Mai tutti e due insieme: «Wir helfen uns einander» è sbagliato. Dopo una preposizione il riflessivo non va bene: la preposizione si attacca a «einander» e forma una parola sola. «Wir reden miteinander» (parliamo tra noi), «Wir lernen viel voneinander» (impariamo molto l'uno dall'altro), «Sie sind füreinander da» (ci sono l'uno per l'altro). Attenzione a «vertragen»: «Ich vertrage keinen Kaffee» vuol dire che il caffè mi fa male, «Wir vertragen uns gut» che andiamo d'accordo. «sich verlieben» vuole «in» con l'accusativo, «sich verloben» vuole «mit» con il dativo.",
+      "grammarTag": "reciprocal-einander",
+      "intro": {
+        "text": "L'un l'altro: «Wir kennen uns» o «Wir kennen einander». Con una preposizione: «miteinander, voneinander, füreinander».",
+        "examples": [
+          {
+            "text": "Wir kennen uns seit zehn Jahren.",
+            "translation": "Ci conosciamo da dieci anni."
+          },
+          {
+            "text": "Meine Eltern haben sich im Urlaub kennengelernt.",
+            "translation": "I miei genitori si sono conosciuti in vacanza."
+          },
+          {
+            "text": "Wir treffen uns oft und reden viel miteinander.",
+            "translation": "Ci vediamo spesso e parliamo molto tra noi."
+          },
+          {
+            "text": "Die Nachbarn grüßen einander immer freundlich.",
+            "translation": "I vicini si salutano sempre con gentilezza."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "einander",
+          "term": "einander",
+          "meaning": "l'un l'altro, a vicenda",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Die Nachbarn helfen einander im Garten.",
+              "translation": "I vicini si aiutano a vicenda in giardino."
+            },
+            {
+              "text": "Wir sehen einander nur einmal im Jahr.",
+              "translation": "Ci vediamo solo una volta all'anno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "miteinander",
+          "term": "miteinander",
+          "meaning": "l'uno con l'altro, tra loro, insieme",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Wir müssen miteinander reden.",
+              "translation": "Dobbiamo parlarci."
+            },
+            {
+              "text": "Die Kinder spielen gern miteinander.",
+              "translation": "I bambini giocano volentieri insieme."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "voneinander",
+          "term": "voneinander",
+          "meaning": "l'uno dall'altro, l'uno dell'altro",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Die Geschwister lernen viel voneinander.",
+              "translation": "I fratelli imparano molto l'uno dall'altro."
+            },
+            {
+              "text": "Wir wohnen weit voneinander entfernt.",
+              "translation": "Abitiamo lontani l'uno dall'altro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "fuereinander",
+          "term": "füreinander",
+          "meaning": "l'uno per l'altro",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Gute Freunde sind immer füreinander da.",
+              "translation": "I buoni amici ci sono sempre l'uno per l'altro."
+            },
+            {
+              "text": "Seit dem Umzug haben wir wenig Zeit füreinander.",
+              "translation": "Dal trasloco abbiamo poco tempo l'uno per l'altro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verlieben",
+          "term": "verlieben",
+          "meaning": "sich verlieben (in + acc.): innamorarsi (di)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verliebt",
+          "preterite": "verliebte",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "in"
+          },
+          "examples": [
+            {
+              "text": "Er hat sich in seine Nachbarin verliebt.",
+              "translation": "Si è innamorato della sua vicina."
+            },
+            {
+              "text": "Mit sechzehn verliebt man sich schnell.",
+              "translation": "A sedici anni ci si innamora in fretta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verloben",
+          "term": "verloben",
+          "meaning": "sich verloben (mit + dat.): fidanzarsi ufficialmente (con)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verlobt",
+          "preterite": "verlobte",
+          "reflexive": true,
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          },
+          "examples": [
+            {
+              "text": "Meine Schwester hat sich mit ihrem Freund verlobt.",
+              "translation": "Mia sorella si è fidanzata con il suo ragazzo."
+            },
+            {
+              "text": "Sie verloben sich im Mai und heiraten im Herbst.",
+              "translation": "Si fidanzano a maggio e si sposano in autunno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "kuessen",
+          "term": "küssen",
+          "meaning": "baciare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geküsst",
+          "preterite": "küsste",
+          "examples": [
+            {
+              "text": "Die Mutter küsst das Baby auf die Nase.",
+              "translation": "La mamma bacia il bambino sul naso."
+            },
+            {
+              "text": "Im Film küssen sie sich am Ende.",
+              "translation": "Nel film alla fine si baciano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "umarmen",
+          "term": "umarmen",
+          "meaning": "abbracciare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "umarmt",
+          "preterite": "umarmte",
+          "examples": [
+            {
+              "text": "Am Bahnhof haben wir uns lange umarmt.",
+              "translation": "Alla stazione ci siamo abbracciati a lungo."
+            },
+            {
+              "text": "Komm, ich möchte dich umarmen!",
+              "translation": "Vieni, voglio abbracciarti!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vertragen",
+          "term": "vertragen",
+          "meaning": "reggere, sopportare (cibi, caldo); sich vertragen: andare d'accordo",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vertragen",
+          "preterite": "vertrug",
+          "present": {
+            "du": "verträgst",
+            "er": "verträgt"
+          },
+          "examples": [
+            {
+              "text": "Ich vertrage keine Milch.",
+              "translation": "Non reggo il latte."
+            },
+            {
+              "text": "Mein Partner und ich vertragen uns gut.",
+              "translation": "Io e il mio compagno andiamo d'accordo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "flirten",
+          "term": "flirten",
+          "meaning": "flirtare (mit + dat.: con)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geflirtet",
+          "preterite": "flirtete",
+          "examples": [
+            {
+              "text": "Er flirtet mit jeder Frau im Büro.",
+              "translation": "Flirta con ogni donna dell'ufficio."
+            },
+            {
+              "text": "Auf der Party haben sie den ganzen Abend geflirtet.",
+              "translation": "Alla festa hanno flirtato tutta la sera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kuss",
+          "term": "Kuss",
+          "meaning": "bacio",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Küsse",
+          "examples": [
+            {
+              "text": "Gib mir einen Kuss!",
+              "translation": "Dammi un bacio!"
+            },
+            {
+              "text": "Sie gibt den Kindern einen Kuss und geht.",
+              "translation": "Dà un bacio ai bambini e va."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umarmung",
+          "term": "Umarmung",
+          "meaning": "abbraccio",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Umarmungen",
+          "examples": [
+            {
+              "text": "Manchmal hilft eine Umarmung mehr als jedes Wort.",
+              "translation": "A volte un abbraccio aiuta più di ogni parola."
+            },
+            {
+              "text": "Die Oma begrüßt uns mit einer langen Umarmung.",
+              "translation": "La nonna ci accoglie con un lungo abbraccio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "reden",
+          "term": "reden",
+          "meaning": "parlare (über + acc.: di; mit + dat.: con)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geredet",
+          "preterite": "redete",
+          "examples": [
+            {
+              "text": "Wir haben den ganzen Abend über Musik geredet.",
+              "translation": "Abbiamo parlato di musica tutta la sera."
+            },
+            {
+              "text": "Mit meinem Bruder kann ich über alles reden.",
+              "translation": "Con mio fratello posso parlare di tutto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "treu",
+          "term": "treu",
+          "meaning": "fedele",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Hund ist ein treuer Freund.",
+              "translation": "Il cane è un amico fedele."
+            },
+            {
+              "text": "Das Paar ist sich seit dreißig Jahren treu.",
+              "translation": "I due si sono fedeli da trent'anni."
+            }
+          ],
+          "comparative": "treuer",
+          "superlative": "am treuesten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "liebeskummer",
+          "term": "Liebeskummer",
+          "meaning": "pene d'amore, mal d'amore",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die erste Liebe endet oft mit Liebeskummer.",
+              "translation": "Il primo amore finisce spesso con le pene d'amore."
+            },
+            {
+              "text": "Meine Tochter hat Liebeskummer und will niemanden sehen.",
+              "translation": "Mia figlia soffre per amore e non vuole vedere nessuno."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "einander"
+          ],
+          "explanation": "Si dice «Wir helfen einander» oppure «Wir helfen uns», mai con tutti e due. «sich» vale solo per «sie».",
+          "prompt": "«Ci aiutiamo a vicenda.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Wir helfen uns einander.",
+            "Wir helfen einander.",
+            "Wir helfen sich.",
+            "Wir helfen einander uns."
+          ],
+          "answer": 1,
+          "id": "wir-kennen-uns-seit-jahren-c-einander",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "miteinander",
+            "reden"
+          ],
+          "explanation": "Preposizione e «einander» formano una parola sola: «miteinander». «mit uns» vorrebbe dire che parliamo con noi stessi.",
+          "prompt": "«Parliamo tra noi ogni giorno.» Come si scrive?",
+          "optionsIn": "learned",
+          "options": [
+            "Wir reden jeden Tag mit einander.",
+            "Wir reden jeden Tag mit uns.",
+            "Wir reden uns jeden Tag miteinander.",
+            "Wir reden jeden Tag miteinander."
+          ],
+          "answer": 3,
+          "id": "wir-kennen-uns-seit-jahren-c-miteinander",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "vertragen"
+          ],
+          "explanation": "«sich vertragen» = andare d'accordo. Senza «sich» è «reggere»: «Die Katze verträgt keine Milch».",
+          "prompt": "«Unsere zwei Katzen vertragen sich gut.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "I nostri due gatti vanno d'accordo.",
+            "I nostri due gatti si sopportano a fatica.",
+            "I nostri due gatti digeriscono tutto.",
+            "I nostri due gatti si somigliano molto."
+          ],
+          "answer": 0,
+          "id": "wir-kennen-uns-seit-jahren-c-vertragen-sinn",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verlieben"
+          ],
+          "explanation": "«sich verlieben in» con l'accusativo: «in eine Kollegin». L'italiano «di» qui non si traduce con «von».",
+          "prompt": "Er hat sich ___ eine Kollegin verliebt. (di)",
+          "answers": [
+            "in"
+          ],
+          "full": "Er hat sich in eine Kollegin verliebt.",
+          "id": "wir-kennen-uns-seit-jahren-f-verlieben",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "von",
+            "mit",
+            "an"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verloben"
+          ],
+          "explanation": "«sich verloben» è riflessivo: «wir haben uns verlobt». Con chi? «mit» e il dativo: «mit meinem Freund».",
+          "prompt": "Wir haben ___ letzte Woche verlobt. (pronome riflessivo)",
+          "answers": [
+            "uns"
+          ],
+          "full": "Wir haben uns letzte Woche verlobt.",
+          "id": "wir-kennen-uns-seit-jahren-f-verloben",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "sich",
+            "einander"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "voneinander"
+          ],
+          "explanation": "«von» si attacca a «einander»: «voneinander». «weit voneinander entfernt» = lontane l'una dall'altra.",
+          "prompt": "Die Schwestern wohnen weit ___ entfernt. (l'una dall'altra, una parola sola)",
+          "answers": [
+            "voneinander"
+          ],
+          "full": "Die Schwestern wohnen weit voneinander entfernt.",
+          "id": "wir-kennen-uns-seit-jahren-f-voneinander",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "von einander",
+            "miteinander"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "einander"
+          ],
+          "explanation": "Il presente con «seit», e «uns» o «einander» per «l'un l'altro». «Jahren» ha la «-n» del dativo plurale.",
+          "prompt": "Ci conosciamo da dieci anni.",
+          "answers": [
+            "Wir kennen uns seit zehn Jahren.",
+            "Wir kennen uns schon seit zehn Jahren.",
+            "Wir kennen einander seit zehn Jahren.",
+            "Wir kennen einander schon seit zehn Jahren.",
+            "Seit zehn Jahren kennen wir uns.",
+            "Seit zehn Jahren kennen wir einander."
+          ],
+          "full": "Wir kennen uns seit zehn Jahren.",
+          "id": "wir-kennen-uns-seit-jahren-t-kennen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "umarmen",
+            "kuessen"
+          ],
+          "explanation": "«umarmen» non è separabile: «umarmt», senza «ge-». «küssen» è regolare: «geküsst».",
+          "prompt": "Si sono abbracciati e baciati.",
+          "answers": [
+            "Sie haben sich umarmt und geküsst.",
+            "Sie haben einander umarmt und geküsst.",
+            "Sie haben sich umarmt und sich geküsst.",
+            "Sie umarmten und küssten sich.",
+            "Sie umarmten und küssten einander.",
+            "Sie umarmten sich und küssten sich."
+          ],
+          "full": "Sie haben sich umarmt und geküsst.",
+          "id": "wir-kennen-uns-seit-jahren-t-umarmen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "fuereinander"
+          ],
+          "explanation": "«für» si attacca a «einander»: «Wir haben immer Zeit füreinander».",
+          "prompt": "Abbiamo sempre tempo l'uno per l'altro.",
+          "words": [
+            "haben",
+            "Wir",
+            "Zeit",
+            "füreinander",
+            "immer"
+          ],
+          "answer": [
+            "Wir",
+            "haben",
+            "immer",
+            "Zeit",
+            "füreinander"
+          ],
+          "orders": [
+            [
+              "füreinander",
+              "haben",
+              "Wir",
+              "immer",
+              "Zeit"
+            ],
+            [
+              "immer",
+              "haben",
+              "Wir",
+              "Zeit",
+              "füreinander"
+            ]
+          ],
+          "id": "wir-kennen-uns-seit-jahren-r-fuereinander",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "treu"
+          ],
+          "explanation": "«treu» vuole il dativo, qui «uns»: «Wir sind uns immer treu geblieben». «bleiben» prende «sein».",
+          "prompt": "Siamo sempre rimasti fedeli l'uno all'altra.",
+          "words": [
+            "sind",
+            "Wir",
+            "immer",
+            "geblieben",
+            "uns",
+            "treu"
+          ],
+          "answer": [
+            "Wir",
+            "sind",
+            "uns",
+            "immer",
+            "treu",
+            "geblieben"
+          ],
+          "orders": [
+            [
+              "immer",
+              "sind",
+              "Wir",
+              "uns",
+              "treu",
+              "geblieben"
+            ]
+          ],
+          "id": "wir-kennen-uns-seit-jahren-r-treu",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "liebeskummer",
+            "flirten",
+            "reden"
+          ],
+          "explanation": "«Liebeskummer haben» = soffrire per amore. «mit einem anderen flirten»: chi flirta è la ragazza.",
+          "spoken": "Mein Bruder hat Liebeskummer. Seine Freundin hat auf einer Party mit einem anderen geflirtet. Jetzt will er nicht mit ihr reden.",
+          "options": [
+            "Il fratello ha flirtato con un'altra a una festa, e ora la sua ragazza non vuole parlargli.",
+            "Il fratello si è innamorato a una festa, ma non riesce a parlare con la ragazza.",
+            "Il fratello soffre per amore: la sua ragazza ha flirtato con un altro, e ora lui non vuole parlarle.",
+            "Il fratello e la sua ragazza si sono fidanzati a una festa e ne parlano con tutti."
+          ],
+          "answer": 2,
+          "id": "wir-kennen-uns-seit-jahren-h-liebeskummer",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "kuss"
+          ],
+          "explanation": "«der Kuss», plurale «die Küsse». Dopo la vocale breve si scrive «ss».",
+          "noun": "Kuss",
+          "answer": "masculine",
+          "id": "wir-kennen-uns-seit-jahren-g-kuss",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "umarmung",
+            "kuss"
+          ],
+          "explanation": "In «Umarmung» l'accento cade su «-ar-», non su «um-». La «u» di «Kuss» è breve.",
+          "phrase": "Eine Umarmung und ein Kuss zum Geburtstag!",
+          "meaning": "Un abbraccio e un bacio per il compleanno!",
+          "id": "wir-kennen-uns-seit-jahren-p-umarmung",
+          "skill": "speaking",
+          "activity": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "stolz-auf-dich",
+      "title": "Fiero di te",
+      "canDo": "So dire di che cosa sono contento, fiero, sorpreso o preoccupato.",
+      "topic": "personal",
+      "grammar": "Come i verbi, anche molti aggettivi vogliono una preposizione fissa, e spesso non è quella dell'italiano. Con l'accusativo: «stolz auf» (fiero di), «wütend auf» (arrabbiato con), «gespannt auf» (curioso di), «froh über» (contento di), «besorgt um» (preoccupato per), «bekannt für» (famoso per). Con il dativo: «begeistert von» (entusiasta di), «überrascht von» (sorpreso da), «überzeugt von» (convinto di), «interessiert an» (interessato a), «einverstanden mit» (d'accordo con), «zufrieden mit» (soddisfatto di), «beliebt bei» (amato da), «verrückt nach» (pazzo di). L'italiano «di» non è quasi mai «von»: «Ich bin stolz auf dich», non «von dir». Per una cosa già nominata si usa «da-»: «Ich bin damit einverstanden». Davanti a una frase: «Ich bin froh darüber, dass du da bist»; con «froh» il «darüber» si lascia spesso via. La domanda si fa con «wo-» per le cose, «Worauf bist du stolz?», e con la preposizione per le persone: «Auf wen bist du wütend?».",
+      "grammarTag": "adjective-preposition",
+      "intro": {
+        "text": "Ogni aggettivo ha la sua preposizione: «stolz auf, froh über, besorgt um» con l'accusativo, «begeistert von, zufrieden mit, interessiert an» con il dativo.",
+        "examples": [
+          {
+            "text": "Ich bin stolz auf dich.",
+            "translation": "Sono fiero di te."
+          },
+          {
+            "text": "Bist du mit deiner Arbeit zufrieden?",
+            "translation": "Sei soddisfatto del tuo lavoro?"
+          },
+          {
+            "text": "Sie ist in einen Kollegen verliebt.",
+            "translation": "È innamorata di un collega."
+          },
+          {
+            "text": "Worauf bist du so gespannt?",
+            "translation": "Che cosa aspetti con tanta curiosità?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "begeistert",
+          "term": "begeistert",
+          "meaning": "entusiasta (von + dat.: di)",
+          "level": "B1",
+          "governs": {
+            "case": "dative",
+            "preposition": "von"
+          },
+          "examples": [
+            {
+              "text": "Die Kinder sind von dem neuen Lehrer begeistert.",
+              "translation": "I bambini sono entusiasti del nuovo insegnante."
+            },
+            {
+              "text": "Ich bin begeistert: Das Konzert war wirklich schön!",
+              "translation": "Sono entusiasta: il concerto è stato davvero bello!"
+            }
+          ],
+          "comparative": "begeisterter",
+          "superlative": "am begeistertsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "wuetend",
+          "term": "wütend",
+          "meaning": "furioso, arrabbiato (auf + acc.: con)",
+          "level": "B1",
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Bist du immer noch wütend auf mich?",
+              "translation": "Sei ancora arrabbiato con me?"
+            },
+            {
+              "text": "Der wütende Kunde will sofort den Chef sprechen.",
+              "translation": "Il cliente furioso vuole parlare subito con il capo."
+            }
+          ],
+          "comparative": "wütender",
+          "superlative": "am wütendsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "froh",
+          "term": "froh",
+          "meaning": "contento, lieto (über + acc.: di)",
+          "level": "B1",
+          "governs": {
+            "case": "accusative",
+            "preposition": "über"
+          },
+          "examples": [
+            {
+              "text": "Ich bin froh und glücklich über deine Nachricht.",
+              "translation": "Sono contento e felice del tuo messaggio."
+            },
+            {
+              "text": "Wir sind froh, dass dir nichts passiert ist.",
+              "translation": "Siamo contenti che non ti sia successo niente."
+            }
+          ],
+          "comparative": "froher",
+          "superlative": "am frohesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "besorgt",
+          "term": "besorgt",
+          "meaning": "preoccupato (um + acc.: per)",
+          "level": "B1",
+          "governs": {
+            "case": "accusative",
+            "preposition": "um"
+          },
+          "examples": [
+            {
+              "text": "Die Eltern sind besorgt um ihren Sohn.",
+              "translation": "I genitori sono preoccupati per il figlio."
+            },
+            {
+              "text": "Du siehst besorgt aus, was ist los?",
+              "translation": "Hai l'aria preoccupata, che succede?"
+            }
+          ],
+          "comparative": "besorgter",
+          "superlative": "am besorgtesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gespannt",
+          "term": "gespannt",
+          "meaning": "curioso, in attesa (auf + acc.: di)",
+          "level": "B1",
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Ich bin gespannt auf deinen neuen Freund.",
+              "translation": "Sono curioso di conoscere il tuo nuovo ragazzo."
+            },
+            {
+              "text": "Wir sind gespannt, wie der Film endet.",
+              "translation": "Siamo curiosi di vedere come finisce il film."
+            }
+          ],
+          "comparative": "gespannter",
+          "superlative": "am gespanntesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ueberrascht",
+          "term": "überrascht",
+          "meaning": "sorpreso (von + dat.: da)",
+          "level": "B1",
+          "governs": {
+            "case": "dative",
+            "preposition": "von"
+          },
+          "examples": [
+            {
+              "text": "Ich war von seiner Antwort überrascht.",
+              "translation": "Sono rimasto sorpreso dalla sua risposta."
+            },
+            {
+              "text": "Alle waren überrascht, dass er so gut kocht.",
+              "translation": "Tutti erano sorpresi che cucinasse così bene."
+            }
+          ],
+          "comparative": "überraschter",
+          "superlative": "am überraschtesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "interessiert",
+          "term": "interessiert",
+          "meaning": "interessato (an + dat.: a)",
+          "level": "B1",
+          "governs": {
+            "case": "dative",
+            "preposition": "an"
+          },
+          "examples": [
+            {
+              "text": "Sind Sie an der Wohnung interessiert?",
+              "translation": "È interessato all'appartamento?"
+            },
+            {
+              "text": "Meine Tochter ist an Musik sehr interessiert.",
+              "translation": "Mia figlia è molto interessata alla musica."
+            }
+          ],
+          "comparative": "interessierter",
+          "superlative": "am interessiertesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "beliebt",
+          "term": "beliebt",
+          "meaning": "amato, popolare (bei + dat.: tra, da)",
+          "level": "B1",
+          "governs": {
+            "case": "dative",
+            "preposition": "bei"
+          },
+          "examples": [
+            {
+              "text": "Die Lehrerin ist bei den Kindern sehr beliebt.",
+              "translation": "L'insegnante è molto amata dai bambini."
+            },
+            {
+              "text": "Das ist ein beliebtes Restaurant in unserem Viertel.",
+              "translation": "È un ristorante molto frequentato del nostro quartiere."
+            }
+          ],
+          "comparative": "beliebter",
+          "superlative": "am beliebtesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "bekannt",
+          "term": "bekannt",
+          "meaning": "conosciuto, noto, famoso (für + acc.: per)",
+          "level": "B1",
+          "governs": {
+            "case": "accusative",
+            "preposition": "für"
+          },
+          "examples": [
+            {
+              "text": "Die Stadt ist für ihren Dom bekannt.",
+              "translation": "La città è famosa per il suo duomo."
+            },
+            {
+              "text": "Das Gesicht kommt mir bekannt vor.",
+              "translation": "Quel viso non mi è nuovo."
+            }
+          ],
+          "comparative": "bekannter",
+          "superlative": "am bekanntesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ueberzeugt",
+          "term": "überzeugt",
+          "meaning": "convinto (von + dat.: di)",
+          "level": "B1",
+          "governs": {
+            "case": "dative",
+            "preposition": "von"
+          },
+          "examples": [
+            {
+              "text": "Ich bin von deinem Plan überzeugt.",
+              "translation": "Sono convinto del tuo piano."
+            },
+            {
+              "text": "Er ist davon überzeugt, dass der Plan gut ist.",
+              "translation": "È convinto che il piano sia buono."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "einverstanden",
+          "term": "einverstanden",
+          "meaning": "d'accordo (mit + dat.: con, su)",
+          "level": "B1",
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          },
+          "examples": [
+            {
+              "text": "Bist du mit dem Preis einverstanden?",
+              "translation": "Sei d'accordo sul prezzo?"
+            },
+            {
+              "text": "Gut, einverstanden: Wir treffen uns um acht.",
+              "translation": "Va bene, d'accordo: ci vediamo alle otto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "verrueckt",
+          "term": "verrückt",
+          "meaning": "pazzo, matto (nach + dat.: di, per)",
+          "level": "B1",
+          "governs": {
+            "case": "dative",
+            "preposition": "nach"
+          },
+          "examples": [
+            {
+              "text": "Mein Sohn ist verrückt nach Fußball.",
+              "translation": "Mio figlio va matto per il calcio."
+            },
+            {
+              "text": "Bei diesem Regen schwimmen? Du bist verrückt!",
+              "translation": "Nuotare con questa pioggia? Sei matto!"
+            }
+          ],
+          "comparative": "verrückter",
+          "superlative": "am verrücktesten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wut",
+          "term": "Wut",
+          "meaning": "rabbia, collera",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Vor Wut konnte sie nichts sagen.",
+              "translation": "Dalla rabbia non riusciva a dire niente."
+            },
+            {
+              "text": "Seine Wut auf den Chef ist groß.",
+              "translation": "La sua rabbia verso il capo è grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "freude",
+          "term": "Freude",
+          "meaning": "gioia; piacere",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Freuden",
+          "examples": [
+            {
+              "text": "Zuerst war sie traurig, jetzt weint sie vor Freude.",
+              "translation": "Prima era triste, adesso piange di gioia."
+            },
+            {
+              "text": "Deine Karte hat mir eine große Freude gemacht.",
+              "translation": "La tua cartolina mi ha fatto molto piacere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "aerger",
+          "term": "Ärger",
+          "meaning": "rabbia, irritazione; guai, grane",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich hatte heute viel Ärger im Büro.",
+              "translation": "Oggi ho avuto molte grane in ufficio."
+            },
+            {
+              "text": "Bist du böse auf mich? Ich wollte keinen Ärger.",
+              "translation": "Sei arrabbiato con me? Non volevo creare problemi."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "interessiert"
+          ],
+          "explanation": "«interessiert an» con il dativo: «an diesem Kurs». «a» qui non è né «zu» né «in».",
+          "prompt": "«Sono interessato a questo corso.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Ich bin zu diesem Kurs interessiert.",
+            "Ich bin in diesem Kurs interessiert.",
+            "Ich bin an diesen Kurs interessiert.",
+            "Ich bin an diesem Kurs interessiert."
+          ],
+          "answer": 3,
+          "id": "stolz-auf-dich-c-interessiert",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "bekannt"
+          ],
+          "explanation": "«bekannt für» con l'accusativo: «für seinen Wein». La preposizione e il nome possono stare prima o dopo «bekannt».",
+          "prompt": "«Il paese è famoso per il suo vino.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Das Dorf ist von seinem Wein bekannt.",
+            "Das Dorf ist für seinen Wein bekannt.",
+            "Das Dorf ist für seinem Wein bekannt.",
+            "Das Dorf ist bekannt über seinen Wein."
+          ],
+          "answer": 1,
+          "id": "stolz-auf-dich-c-bekannt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verrueckt"
+          ],
+          "explanation": "«verrückt nach» con il dativo: andare matti per qualcosa o per qualcuno. Nel parlato si sente anche «auf».",
+          "prompt": "Meine Schwester ist verrückt ___ Schokolade. (per)",
+          "answers": [
+            "nach",
+            "auf"
+          ],
+          "full": "Meine Schwester ist verrückt nach Schokolade.",
+          "id": "stolz-auf-dich-f-verrueckt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "für",
+            "von"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "beliebt"
+          ],
+          "explanation": "«beliebt bei» con il dativo: «bei den Kindern». L'italiano dice «amato da», ma «von» qui non va.",
+          "prompt": "Der neue Lehrer ist ___ den Kindern sehr beliebt. (tra)",
+          "answers": [
+            "bei"
+          ],
+          "full": "Der neue Lehrer ist bei den Kindern sehr beliebt.",
+          "id": "stolz-auf-dich-f-beliebt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "von",
+            "mit"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "besorgt"
+          ],
+          "explanation": "«besorgt um» con l'accusativo: «um meinen Vater». «per» qui non è «für».",
+          "prompt": "Ich bin besorgt ___ meinen Vater, er ist krank. (per)",
+          "answers": [
+            "um"
+          ],
+          "full": "Ich bin besorgt um meinen Vater, er ist krank.",
+          "id": "stolz-auf-dich-f-besorgt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "für",
+            "von"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "einverstanden"
+          ],
+          "explanation": "«einverstanden mit»: per una cosa già detta «mit» diventa «damit». «Bist du damit einverstanden?»",
+          "prompt": "Wir fahren morgen um sechs. Bist du ___ einverstanden? (con questo: una parola con «da-»)",
+          "answers": [
+            "damit"
+          ],
+          "full": "Wir fahren morgen um sechs. Bist du damit einverstanden?",
+          "id": "stolz-auf-dich-f-einverstanden",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "dabei",
+            "davon"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gespannt"
+          ],
+          "explanation": "«gespannt auf» con l'accusativo. Il tedesco non ha bisogno del verbo «vedere»: basta «auf» e la cosa.",
+          "prompt": "Siamo curiosi di vedere la tua nuova casa.",
+          "answers": [
+            "Wir sind gespannt auf deine neue Wohnung.",
+            "Wir sind gespannt auf dein neues Haus.",
+            "Wir sind neugierig auf deine neue Wohnung.",
+            "Wir sind neugierig auf dein neues Haus.",
+            "Auf deine neue Wohnung sind wir gespannt.",
+            "Auf deine neue Wohnung sind wir neugierig.",
+            "Auf dein neues Haus sind wir gespannt.",
+            "Auf dein neues Haus sind wir neugierig."
+          ],
+          "full": "Wir sind gespannt auf deine neue Wohnung.",
+          "id": "stolz-auf-dich-t-gespannt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "froh"
+          ],
+          "explanation": "«froh, dass …»: il verbo va in fondo e non c'è il congiuntivo. Si può dire anche «froh darüber, dass».",
+          "prompt": "Sono contento che tu sia qui.",
+          "answers": [
+            "Ich bin froh, dass du hier bist.",
+            "Ich bin froh, dass du da bist.",
+            "Ich bin froh darüber, dass du hier bist.",
+            "Ich bin froh darüber, dass du da bist.",
+            "Ich freue mich, dass du hier bist.",
+            "Ich freue mich, dass du da bist.",
+            "Ich freue mich darüber, dass du hier bist.",
+            "Ich freue mich darüber, dass du da bist.",
+            "Ich bin glücklich, dass du hier bist.",
+            "Ich bin glücklich, dass du da bist.",
+            "Ich bin glücklich darüber, dass du hier bist.",
+            "Ich bin glücklich darüber, dass du da bist."
+          ],
+          "full": "Ich bin froh, dass du hier bist.",
+          "id": "stolz-auf-dich-t-froh",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ueberzeugt"
+          ],
+          "explanation": "«überzeugt von» davanti a una frase diventa «davon»: «Sie ist davon überzeugt, dass sie recht hat».",
+          "prompt": "È convinta di avere ragione.",
+          "words": [
+            "ist",
+            "Sie",
+            "davon",
+            "sie",
+            "überzeugt",
+            "dass",
+            "recht",
+            "hat"
+          ],
+          "answer": [
+            "Sie",
+            "ist",
+            "davon",
+            "überzeugt",
+            "dass",
+            "sie",
+            "recht",
+            "hat"
+          ],
+          "orders": [
+            [
+              "Sie",
+              "ist",
+              "überzeugt",
+              "davon",
+              "dass",
+              "sie",
+              "recht",
+              "hat"
+            ]
+          ],
+          "id": "stolz-auf-dich-r-ueberzeugt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "begeistert"
+          ],
+          "explanation": "«begeistert von» con il dativo: «Alle sind von ihrer Idee begeistert».",
+          "prompt": "Tutti sono entusiasti della sua idea.",
+          "words": [
+            "von",
+            "Alle",
+            "sind",
+            "begeistert",
+            "Idee",
+            "ihrer"
+          ],
+          "answer": [
+            "Alle",
+            "sind",
+            "von",
+            "ihrer",
+            "Idee",
+            "begeistert"
+          ],
+          "orders": [
+            [
+              "Alle",
+              "sind",
+              "begeistert",
+              "von",
+              "ihrer",
+              "Idee"
+            ],
+            [
+              "von",
+              "ihrer",
+              "Idee",
+              "sind",
+              "Alle",
+              "begeistert"
+            ]
+          ],
+          "id": "stolz-auf-dich-r-begeistert",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "ueberrascht",
+            "freude",
+            "aerger"
+          ],
+          "explanation": "«Ärger mit jemandem haben» = avere problemi con qualcuno. «Das macht mir Freude» = mi dà gioia.",
+          "spoken": "Zuerst hatte ich viel Ärger mit dem neuen Chef. Jetzt bin ich überrascht: Er ist nett, und die Arbeit macht mir wieder Freude.",
+          "options": [
+            "All'inizio il nuovo capo era gentile; ora ci sono molti problemi e il lavoro non dà gioia.",
+            "È sorpreso perché il nuovo capo è arrabbiato con lui e gli toglie il lavoro.",
+            "All'inizio aveva dei problemi con il nuovo capo; ora è sorpreso, perché è gentile e il lavoro gli dà di nuovo gioia.",
+            "Con il nuovo capo va tutto bene fin dall'inizio: nessun problema e molta gioia."
+          ],
+          "answer": 2,
+          "id": "stolz-auf-dich-h-aerger",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "wuetend",
+            "wut"
+          ],
+          "explanation": "«wütend auf» + «einander» = «aufeinander», in una parola. In «wütend» e «Wut» la vocale è lunga.",
+          "spoken": "Sie sind oft wütend aufeinander, aber ihre Wut dauert nie lange.",
+          "answers": [
+            "Sie sind oft wütend aufeinander, aber ihre Wut dauert nie lange."
+          ],
+          "id": "stolz-auf-dich-d-wut",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "match",
+          "items": [
+            "begeistert",
+            "froh",
+            "gespannt",
+            "ueberrascht",
+            "besorgt",
+            "verrueckt"
+          ],
+          "explanation": "Sei aggettivi con la loro preposizione. Solo «überrascht von» somiglia all'italiano.",
+          "pairs": [
+            {
+              "left": "begeistert von",
+              "right": "entusiasta di"
+            },
+            {
+              "left": "froh über",
+              "right": "contento di"
+            },
+            {
+              "left": "gespannt auf",
+              "right": "curioso di"
+            },
+            {
+              "left": "überrascht von",
+              "right": "sorpreso da"
+            },
+            {
+              "left": "besorgt um",
+              "right": "preoccupato per"
+            },
+            {
+              "left": "verrückt nach",
+              "right": "pazzo di"
+            }
+          ],
+          "id": "stolz-auf-dich-m-paare",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "komm-doch-mal-vorbei",
+      "title": "Dai, passa a trovarci",
+      "canDo": "So capire e usare doch, mal, ja, eben e denn per dare il tono giusto a una frase.",
+      "topic": "personal",
+      "grammar": "Nel parlato i tedeschi mettono nella frase delle piccole parole che non cambiano il fatto, ma il tono. Non si traducono parola per parola e non portano mai l'accento. «doch» in un invito lo rende caldo: «Komm doch herein!» (dai, entra!). «mal» rende leggera una richiesta: «Hör mal!» (senti un po'), «Kannst du mal kommen?». Insieme: «Komm doch mal vorbei!» (dai, passa a trovarci!). «ja» dice che la cosa è nota a tutti e due: «Du kennst ihn ja» (tanto lo conosci). «denn» rende una domanda più interessata e meno secca: «Wie heißt du denn?» (ma come ti chiami?). «eben» e «halt» dicono che una cosa è così e non si può cambiare: «Das ist eben so», «Dann nehmen wir halt den Bus» (e allora prendiamo l'autobus, pazienza). «halt» viene dal sud, ma si sente sempre di più anche al nord. Queste parole stanno dopo il verbo e dopo i pronomi; «doch» e «ja» vengono prima di «mal». Senza di loro la frase resta giusta, ma suona più dura.",
+      "grammarTag": "modal-particles",
+      "intro": {
+        "text": "Piccole parole senza accento che danno il tono: «Komm doch mal vorbei!», «Was machst du denn hier?», «Das ist eben so».",
+        "examples": [
+          {
+            "text": "Komm doch mal vorbei!",
+            "translation": "Dai, passa a trovarci!"
+          },
+          {
+            "text": "Was machst du denn hier?",
+            "translation": "Ma che ci fai qui?"
+          },
+          {
+            "text": "Du kennst ihn ja, er kommt immer zu spät.",
+            "translation": "Tanto lo conosci, arriva sempre in ritardo."
+          },
+          {
+            "text": "Das ist eben so.",
+            "translation": "È così, che ci vuoi fare."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "mal",
+          "term": "mal",
+          "meaning": "un po', un attimo (rende leggera una richiesta)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Schau mal, es schneit!",
+              "translation": "Guarda un po', nevica!"
+            },
+            {
+              "text": "Kannst du mir vielleicht mal helfen?",
+              "translation": "Mi puoi magari aiutare un attimo?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "eben",
+          "term": "eben",
+          "meaning": "appunto, proprio; è così (non si può cambiare); anche: poco fa",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Das ist eben so, da kann man nichts machen.",
+              "translation": "È così, non ci si può fare niente."
+            },
+            {
+              "text": "Er war eben noch hier.",
+              "translation": "Era qui un attimo fa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "other",
+          "id": "halt",
+          "term": "halt",
+          "meaning": "è così, pazienza (come «eben»; soprattutto al sud)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Bus ist weg, dann laufen wir halt.",
+              "translation": "L'autobus è partito, e allora andiamo a piedi."
+            },
+            {
+              "text": "So ist das halt im Leben.",
+              "translation": "Così è la vita, che ci vuoi fare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "uebrigens",
+          "term": "übrigens",
+          "meaning": "a proposito, tra l'altro",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Übrigens, deine Mutter hat angerufen.",
+              "translation": "A proposito, ha chiamato tua madre."
+            },
+            {
+              "text": "Das Restaurant ist übrigens sehr günstig.",
+              "translation": "Il ristorante tra l'altro costa poco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "ueberhaupt",
+          "term": "überhaupt",
+          "meaning": "in generale; (nelle domande) ma … poi; überhaupt nicht: per niente",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Hast du überhaupt Hunger?",
+              "translation": "Ma poi hai fame?"
+            },
+            {
+              "text": "Das interessiert mich überhaupt nicht.",
+              "translation": "Non mi interessa per niente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "naemlich",
+          "term": "nämlich",
+          "meaning": "infatti, cioè (spiega il motivo)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich gehe ins Bett, ich bin nämlich sehr müde.",
+              "translation": "Vado a letto, infatti sono molto stanco."
+            },
+            {
+              "text": "Wir kommen später, wir haben nämlich noch Besuch.",
+              "translation": "Arriviamo più tardi, abbiamo infatti ancora ospiti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "jedenfalls",
+          "term": "jedenfalls",
+          "meaning": "in ogni caso, comunque; almeno",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich komme jedenfalls, auch wenn es regnet.",
+              "translation": "Io vengo in ogni caso, anche se piove."
+            },
+            {
+              "text": "Er hat nicht angerufen, jedenfalls nicht bei mir.",
+              "translation": "Non ha chiamato, almeno non me."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "sowieso",
+          "term": "sowieso",
+          "meaning": "comunque, tanto, in ogni modo",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich bringe dich nach Hause, ich fahre sowieso in die Stadt.",
+              "translation": "Ti porto a casa, tanto vado in città."
+            },
+            {
+              "text": "Bleib ruhig sitzen, ich muss sowieso aufstehen.",
+              "translation": "Resta pure seduto, tanto mi devo alzare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "ziemlich",
+          "term": "ziemlich",
+          "meaning": "abbastanza, piuttosto",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Film war ziemlich lang.",
+              "translation": "Il film era piuttosto lungo."
+            },
+            {
+              "text": "Ich bin ziemlich sicher, dass er kommt.",
+              "translation": "Sono abbastanza sicuro che viene."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stimmung",
+          "term": "Stimmung",
+          "meaning": "atmosfera; umore",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Stimmungen",
+          "examples": [
+            {
+              "text": "Er ist heute in schlechter Stimmung.",
+              "translation": "Oggi è di cattivo umore."
+            },
+            {
+              "text": "Eigentlich war die Stimmung gut, aber dann kam der Chef.",
+              "translation": "Veramente l'atmosfera era buona, ma poi è arrivato il capo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ton",
+          "term": "Ton",
+          "meaning": "tono; suono",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Töne",
+          "examples": [
+            {
+              "text": "In diesem Ton redest du nicht mit mir!",
+              "translation": "Con questo tono con me non parli!"
+            },
+            {
+              "text": "Das Lied beginnt mit einem hohen Ton.",
+              "translation": "La canzone comincia con un suono acuto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "betonen",
+          "term": "betonen",
+          "meaning": "accentare; sottolineare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "betont",
+          "preterite": "betonte",
+          "examples": [
+            {
+              "text": "Du musst das erste Wort betonen.",
+              "translation": "Devi accentare la prima parola."
+            },
+            {
+              "text": "Der Chef betont immer, wie wichtig die Kunden sind.",
+              "translation": "Il capo sottolinea sempre quanto sono importanti i clienti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "uebertreiben",
+          "term": "übertreiben",
+          "meaning": "esagerare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "übertrieben",
+          "preterite": "übertrieb",
+          "examples": [
+            {
+              "text": "Du übertreibst, so schlimm ist es nicht!",
+              "translation": "Esageri, non è così grave!"
+            },
+            {
+              "text": "Übertreib es nicht mit dem Sport!",
+              "translation": "Non esagerare con lo sport!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ernst",
+          "term": "ernst",
+          "meaning": "serio",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Warum machst du so ein ernstes Gesicht?",
+              "translation": "Perché fai una faccia così seria?"
+            },
+            {
+              "text": "Das ist kein Spaß, ich meine es ernst.",
+              "translation": "Non è uno scherzo, dico sul serio."
+            }
+          ],
+          "comparative": "ernster",
+          "superlative": "am ernstesten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "witz",
+          "term": "Witz",
+          "meaning": "barzelletta, battuta",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Witze",
+          "examples": [
+            {
+              "text": "Opa erzählt gern Witze.",
+              "translation": "Al nonno piace raccontare barzellette."
+            },
+            {
+              "text": "Das war nur ein Witz, sei nicht böse!",
+              "translation": "Era solo una battuta, non te la prendere!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "mal",
+            "doch"
+          ],
+          "explanation": "«doch» scalda l'invito, «mal» lo rende leggero, e «doch» viene prima di «mal». «Komm sofort vorbei!» è un ordine.",
+          "prompt": "Vuoi invitare un'amica in modo caldo e leggero. Quale frase scegli?",
+          "optionsIn": "learned",
+          "options": [
+            "Komm doch mal vorbei!",
+            "Komm mal doch vorbei!",
+            "Komm vorbei doch mal!",
+            "Komm sofort vorbei!"
+          ],
+          "answer": 0,
+          "id": "komm-doch-mal-vorbei-c-doch-mal",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "halt"
+          ],
+          "explanation": "«halt» dice che la cosa non si può cambiare e che la si accetta. Lo stesso senso ha «eben».",
+          "prompt": "«Der Zug ist weg. Dann fahren wir halt morgen.» Che tono ha la seconda frase?",
+          "optionsIn": "known",
+          "options": [
+            "Arrabbiato: qualcuno ha la colpa.",
+            "Sorpreso: chi parla non se lo aspettava.",
+            "Rassegnato: è andata così, pazienza.",
+            "Entusiasta: partire domani gli piace di più."
+          ],
+          "answer": 2,
+          "id": "komm-doch-mal-vorbei-c-halt-sinn",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "eben"
+          ],
+          "explanation": "Con un fatto appena successo «eben» vuol dire «poco fa». Nelle altre frasi dà il tono: è così, non si cambia.",
+          "prompt": "In quale frase «eben» vuol dire «poco fa»?",
+          "optionsIn": "learned",
+          "options": [
+            "Ich habe eben mit ihr telefoniert.",
+            "Das ist eben so.",
+            "Dann musst du eben warten.",
+            "So sind Kinder eben."
+          ],
+          "answer": 0,
+          "id": "komm-doch-mal-vorbei-c-eben-zeit",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "uebertreiben"
+          ],
+          "explanation": "«übertreiben» non è separabile: «du übertreibst». Al perfetto: «du hast übertrieben».",
+          "prompt": "Zehn Stunden Arbeit am Tag? Du ___ wirklich! (esagerare)",
+          "answers": [
+            "übertreibst"
+          ],
+          "full": "Zehn Stunden Arbeit am Tag? Du übertreibst wirklich!",
+          "id": "komm-doch-mal-vorbei-f-uebertreiben",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "betonen"
+          ],
+          "explanation": "«betonen» = accentare, far sentire bene. Non è separabile: «sie betont», al perfetto «sie hat betont».",
+          "prompt": "Sie ___ jedes Wort, damit die Kinder alles verstehen. (accentare)",
+          "answers": [
+            "betont"
+          ],
+          "full": "Sie betont jedes Wort, damit die Kinder alles verstehen.",
+          "id": "komm-doch-mal-vorbei-f-betonen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ziemlich"
+          ],
+          "explanation": "«ziemlich» rafforza un aggettivo, ma meno di «sehr»: «ziemlich spät» = piuttosto tardi. Va bene anche «recht spät».",
+          "prompt": "Es ist schon ___ spät, wir sollten gehen. (piuttosto)",
+          "answers": [
+            "ziemlich",
+            "recht"
+          ],
+          "full": "Es ist schon ziemlich spät, wir sollten gehen.",
+          "id": "komm-doch-mal-vorbei-f-ziemlich",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ton"
+          ],
+          "explanation": "«der Ton» è anche il modo in cui si dice una cosa. Con «gefallen» la persona sta al dativo: «mir».",
+          "prompt": "Il tuo tono non mi piace.",
+          "answers": [
+            "Dein Ton gefällt mir nicht.",
+            "Mir gefällt dein Ton nicht."
+          ],
+          "full": "Dein Ton gefällt mir nicht.",
+          "id": "komm-doch-mal-vorbei-t-ton",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "stimmung"
+          ],
+          "explanation": "«die Stimmung» è l'atmosfera tra le persone. Il tedesco dice «die Stimmung war gut», senza «c'era».",
+          "prompt": "Alla festa c'era un'atmosfera molto bella.",
+          "answers": [
+            "Auf dem Fest war die Stimmung sehr schön.",
+            "Auf dem Fest war die Stimmung sehr gut.",
+            "Auf der Party war die Stimmung sehr schön.",
+            "Auf der Party war die Stimmung sehr gut.",
+            "Auf der Feier war die Stimmung sehr schön.",
+            "Auf der Feier war die Stimmung sehr gut.",
+            "Bei dem Fest war die Stimmung sehr schön.",
+            "Bei dem Fest war die Stimmung sehr gut.",
+            "Bei der Party war die Stimmung sehr schön.",
+            "Bei der Party war die Stimmung sehr gut.",
+            "Bei der Feier war die Stimmung sehr schön.",
+            "Bei der Feier war die Stimmung sehr gut.",
+            "Die Stimmung auf dem Fest war sehr schön.",
+            "Die Stimmung auf dem Fest war sehr gut.",
+            "Die Stimmung auf der Party war sehr schön.",
+            "Die Stimmung auf der Party war sehr gut.",
+            "Die Stimmung auf der Feier war sehr schön.",
+            "Die Stimmung auf der Feier war sehr gut.",
+            "Die Stimmung bei dem Fest war sehr schön.",
+            "Die Stimmung bei dem Fest war sehr gut.",
+            "Die Stimmung bei der Party war sehr schön.",
+            "Die Stimmung bei der Party war sehr gut.",
+            "Die Stimmung bei der Feier war sehr schön.",
+            "Die Stimmung bei der Feier war sehr gut.",
+            "Die Stimmung war auf dem Fest sehr schön.",
+            "Die Stimmung war auf dem Fest sehr gut.",
+            "Die Stimmung war auf der Party sehr schön.",
+            "Die Stimmung war auf der Party sehr gut.",
+            "Die Stimmung war auf der Feier sehr schön.",
+            "Die Stimmung war auf der Feier sehr gut.",
+            "Die Stimmung war bei dem Fest sehr schön.",
+            "Die Stimmung war bei dem Fest sehr gut.",
+            "Die Stimmung war bei der Party sehr schön.",
+            "Die Stimmung war bei der Party sehr gut.",
+            "Die Stimmung war bei der Feier sehr schön.",
+            "Die Stimmung war bei der Feier sehr gut.",
+            "Auf dem Fest gab es eine sehr schöne Stimmung.",
+            "Auf dem Fest gab es eine sehr gute Stimmung.",
+            "Auf der Party gab es eine sehr schöne Stimmung.",
+            "Auf der Party gab es eine sehr gute Stimmung.",
+            "Auf der Feier gab es eine sehr schöne Stimmung.",
+            "Auf der Feier gab es eine sehr gute Stimmung.",
+            "Bei dem Fest gab es eine sehr schöne Stimmung.",
+            "Bei dem Fest gab es eine sehr gute Stimmung.",
+            "Bei der Party gab es eine sehr schöne Stimmung.",
+            "Bei der Party gab es eine sehr gute Stimmung.",
+            "Bei der Feier gab es eine sehr schöne Stimmung.",
+            "Bei der Feier gab es eine sehr gute Stimmung."
+          ],
+          "full": "Auf dem Fest war die Stimmung sehr schön.",
+          "id": "komm-doch-mal-vorbei-t-stimmung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ueberhaupt"
+          ],
+          "explanation": "In una domanda «überhaupt» chiede se la cosa è vera in generale: «Hast du heute überhaupt Zeit?»",
+          "prompt": "Prima di proporre qualcosa chiedi: «Ma oggi hai tempo?»",
+          "words": [
+            "heute",
+            "Hast",
+            "du",
+            "Zeit",
+            "überhaupt"
+          ],
+          "answer": [
+            "Hast",
+            "du",
+            "heute",
+            "überhaupt",
+            "Zeit"
+          ],
+          "orders": [
+            [
+              "Hast",
+              "du",
+              "überhaupt",
+              "heute",
+              "Zeit"
+            ]
+          ],
+          "id": "komm-doch-mal-vorbei-r-ueberhaupt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "sowieso"
+          ],
+          "explanation": "«sowieso» dice che la cosa succede comunque: «Ich fahre sowieso in die Stadt».",
+          "prompt": "Offri un passaggio senza farlo pesare: «Tanto vado in città.»",
+          "words": [
+            "Stadt",
+            "die",
+            "Ich",
+            "in",
+            "sowieso",
+            "fahre"
+          ],
+          "answer": [
+            "Ich",
+            "fahre",
+            "sowieso",
+            "in",
+            "die",
+            "Stadt"
+          ],
+          "orders": [
+            [
+              "in",
+              "die",
+              "Stadt",
+              "fahre",
+              "Ich",
+              "sowieso"
+            ]
+          ],
+          "id": "komm-doch-mal-vorbei-r-sowieso",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "naemlich",
+            "uebrigens",
+            "jedenfalls"
+          ],
+          "explanation": "«Doch» risponde di sì a una domanda negativa. «nämlich» dà il motivo, «übrigens» aggiunge una notizia.",
+          "spoken": "Kommst du heute nicht mit? – Doch, ich komme jedenfalls. Ich habe nämlich frei. Übrigens, Jana kommt auch.",
+          "options": [
+            "Non viene, perché deve lavorare; viene solo Jana.",
+            "Forse viene, se Jana gli dà un passaggio.",
+            "Viene, ma solo perché viene anche Jana.",
+            "Viene di sicuro, perché è libero; e tra l'altro viene anche Jana."
+          ],
+          "answer": 3,
+          "id": "komm-doch-mal-vorbei-h-jedenfalls",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "ernst",
+            "witz"
+          ],
+          "explanation": "«doch» addolcisce il rimprovero, «ja» ricorda una cosa che l'altro sa. Nessuna delle due porta l'accento.",
+          "spoken": "Sei doch nicht so ernst, das war ja nur ein Witz!",
+          "answers": [
+            "Sei doch nicht so ernst, das war ja nur ein Witz!"
+          ],
+          "id": "komm-doch-mal-vorbei-d-witz",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "mal",
+            "doch"
+          ],
+          "explanation": "L'accento cade su «rein». «doch» e «mal» si dicono in fretta e senza accento: sono loro a rendere caldo l'invito.",
+          "phrase": "Kommt doch einfach mal rein!",
+          "meaning": "Dai, entrate pure!",
+          "id": "komm-doch-mal-vorbei-p-rein",
+          "skill": "speaking",
+          "activity": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "nicht-mehr-und-nie-wieder",
+      "title": "Non più, mai più, per niente",
+      "canDo": "So parlare di un momento difficile con non più, non ancora, per niente e da nessuna parte.",
+      "topic": "personal",
+      "grammar": "«nicht mehr» dice che una cosa è finita: «Er wohnt nicht mehr hier» (non abita più qui). Con un nome senza articolo determinato si usa «kein … mehr», con il nome in mezzo: «Ich habe kein Geld mehr» (non ho più soldi), mai «mehr kein Geld». Il contrario di «schon» è «noch nicht» o «noch kein», in quest'ordine: «Er ist noch nicht da». «gar» e «überhaupt» rafforzano la negazione: «gar nicht» (per niente), «gar kein» (proprio nessuno), «gar nichts» (proprio niente). «nie» e «niemals» vogliono dire «mai»; «niemals» è più forte, e «nie wieder» è «mai più». «kaum» vuol dire «quasi non»: «Ich habe kaum geschlafen» (non ho quasi dormito). È già una negazione, quindi non prende «nicht». Come sempre, in tedesco basta una negazione sola: «Ich habe niemanden gesehen», «Das hat mir nie jemand gesagt». «längst» vuol dire «da tempo»: «Das weiß ich längst».",
+      "grammarTag": "negation-extended",
+      "intro": {
+        "text": "«nicht mehr» e «kein … mehr» (non più), «noch nicht» (non ancora), «gar nicht» (per niente), «kaum» (quasi non).",
+        "examples": [
+          {
+            "text": "Ich habe kein Geld mehr.",
+            "translation": "Non ho più soldi."
+          },
+          {
+            "text": "Sie ruft mich nicht mehr an.",
+            "translation": "Non mi chiama più."
+          },
+          {
+            "text": "Das stimmt gar nicht!",
+            "translation": "Non è affatto vero!"
+          },
+          {
+            "text": "Er hat noch nicht geantwortet.",
+            "translation": "Non ha ancora risposto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "nicht-mehr",
+          "term": "nicht mehr",
+          "meaning": "non … più",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Er wohnt nicht mehr hier.",
+              "translation": "Non abita più qui."
+            },
+            {
+              "text": "Seit dem Streit reden sie nicht mehr miteinander.",
+              "translation": "Dalla lite non si parlano più."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "gar-nicht",
+          "term": "gar nicht",
+          "meaning": "per niente, affatto",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Das gefällt mir gar nicht.",
+              "translation": "Non mi piace per niente."
+            },
+            {
+              "text": "Du hörst mir ja gar nicht zu!",
+              "translation": "Ma non mi ascolti per niente!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "niemals",
+          "term": "niemals",
+          "meaning": "mai (più forte di «nie»)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich habe ihn niemals weinen sehen.",
+              "translation": "Non l'ho mai visto piangere."
+            },
+            {
+              "text": "So etwas würde ich niemals sagen.",
+              "translation": "Una cosa così non la direi mai."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "laengst",
+          "term": "längst",
+          "meaning": "da tempo, da un pezzo",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Das weiß ich längst.",
+              "translation": "Lo so da un pezzo."
+            },
+            {
+              "text": "Die Kinder schlafen längst.",
+              "translation": "I bambini dormono da un pezzo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "kaum",
+          "term": "kaum",
+          "meaning": "quasi non, a malapena",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich habe heute Nacht kaum geschlafen.",
+              "translation": "Stanotte non ho quasi dormito."
+            },
+            {
+              "text": "Er spricht so leise, dass man ihn kaum versteht.",
+              "translation": "Parla così piano che lo si capisce a malapena."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kummer",
+          "term": "Kummer",
+          "meaning": "dispiacere, pena",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Sie hat großen Kummer, weil ihr Hund krank ist.",
+              "translation": "Ha un grande dispiacere, perché il suo cane è malato."
+            },
+            {
+              "text": "Mit ihrem Kummer geht sie immer zu ihrer Oma.",
+              "translation": "Con i suoi dispiaceri va sempre dalla nonna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einsamkeit",
+          "term": "Einsamkeit",
+          "meaning": "solitudine (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Einsamkeiten",
+          "examples": [
+            {
+              "text": "Einsamkeit ist ein schweres Gefühl.",
+              "translation": "La solitudine è un sentimento pesante."
+            },
+            {
+              "text": "In der Einsamkeit der Berge findet er Ruhe.",
+              "translation": "Nella solitudine delle montagne trova pace."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verzweiflung",
+          "term": "Verzweiflung",
+          "meaning": "disperazione (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Verzweiflungen",
+          "examples": [
+            {
+              "text": "Aus Verzweiflung hat er alles verkauft.",
+              "translation": "Per disperazione ha venduto tutto."
+            },
+            {
+              "text": "In ihrer Verzweiflung rief sie die Polizei an.",
+              "translation": "Nella disperazione chiamò la polizia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "trauer",
+          "term": "Trauer",
+          "meaning": "lutto, dolore per una perdita",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Trauer um ihren Mann war groß.",
+              "translation": "Il dolore per la morte del marito era grande."
+            },
+            {
+              "text": "Die ganze Familie ist in Trauer.",
+              "translation": "Tutta la famiglia è in lutto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "trauern",
+          "term": "trauern",
+          "meaning": "essere in lutto, piangere (um + acc.: qualcuno)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "getrauert",
+          "preterite": "trauerte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "um"
+          },
+          "examples": [
+            {
+              "text": "Sie trauert um ihren Vater.",
+              "translation": "Piange la morte di suo padre."
+            },
+            {
+              "text": "Jeder Mensch trauert anders.",
+              "translation": "Ognuno vive il lutto a modo suo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "troesten",
+          "term": "trösten",
+          "meaning": "consolare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "getröstet",
+          "preterite": "tröstete",
+          "examples": [
+            {
+              "text": "Das Kind weint, und die Mutter tröstet es.",
+              "translation": "Il bambino piange e la mamma lo consola."
+            },
+            {
+              "text": "Dein Brief hat mich sehr getröstet.",
+              "translation": "La tua lettera mi ha consolato molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "trost",
+          "term": "Trost",
+          "meaning": "conforto, consolazione",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Musik ist für ihn ein großer Trost.",
+              "translation": "La musica per lui è un grande conforto."
+            },
+            {
+              "text": "Sie sucht Trost bei ihren Freunden.",
+              "translation": "Cerca conforto dagli amici."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "leiden",
+          "term": "leiden",
+          "meaning": "soffrire (unter + dat.: per, di; an + dat.: di una malattia)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gelitten",
+          "preterite": "litt",
+          "governs": {
+            "case": "dative",
+            "preposition": "unter"
+          },
+          "examples": [
+            {
+              "text": "Die Kinder leiden unter dem Streit der Eltern.",
+              "translation": "I bambini soffrono per la lite dei genitori."
+            },
+            {
+              "text": "Er hat nach der Trennung sehr gelitten.",
+              "translation": "Dopo la separazione ha sofferto molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "loslassen",
+          "term": "loslassen",
+          "meaning": "lasciare andare, mollare",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "losgelassen",
+          "preterite": "ließ los",
+          "present": {
+            "du": "lässt los",
+            "er": "lässt los"
+          },
+          "examples": [
+            {
+              "text": "Lass meine Hand nicht los!",
+              "translation": "Non lasciarmi la mano!"
+            },
+            {
+              "text": "Die Kinder sind groß, jetzt muss sie loslassen.",
+              "translation": "I figli sono grandi, adesso deve lasciarli andare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ueberwinden",
+          "term": "überwinden",
+          "meaning": "superare, vincere (una paura, una crisi)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "überwunden",
+          "preterite": "überwand",
+          "examples": [
+            {
+              "text": "Er hat seine Angst vor dem Fliegen überwunden.",
+              "translation": "Ha vinto la paura di volare."
+            },
+            {
+              "text": "Gemeinsam können wir jede Krise überwinden.",
+              "translation": "Insieme possiamo superare ogni crisi."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "nicht-mehr"
+          ],
+          "explanation": "Con un verbo si dice «nicht mehr», in quest'ordine. Con un nome senza articolo diventa «kein … mehr», e il nome sta in mezzo: «keine Zeit mehr».",
+          "prompt": "«Non ho più tempo, non posso più aspettare.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Ich habe mehr keine Zeit, ich kann nicht mehr warten.",
+            "Ich habe keine Zeit mehr, ich kann nicht mehr warten.",
+            "Ich habe keine mehr Zeit, ich kann nicht mehr warten.",
+            "Ich habe keine Zeit mehr, ich kann mehr nicht warten."
+          ],
+          "answer": 1,
+          "id": "nicht-mehr-und-nie-wieder-c-kein-mehr",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "nie"
+          ],
+          "explanation": "In tedesco basta una negazione sola: dopo «nie» si dice «jemand», non «niemand».",
+          "prompt": "«Qui non mi capisce mai nessuno.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Hier versteht mich nie niemand.",
+            "Hier versteht mich nie jemand.",
+            "Hier versteht mich nicht nie jemand.",
+            "Hier versteht mich niemand nie."
+          ],
+          "answer": 1,
+          "id": "nicht-mehr-und-nie-wieder-c-nie-jemand",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "noch-nicht"
+          ],
+          "explanation": "«non ancora» è «noch nicht», in quest'ordine. «nicht mehr» vuol dire un'altra cosa: «non più».",
+          "prompt": "«Il pacco non è ancora arrivato.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Das Paket ist nicht noch angekommen.",
+            "Das Paket ist nicht schon angekommen.",
+            "Das Paket ist noch nicht mehr angekommen.",
+            "Das Paket ist noch nicht angekommen."
+          ],
+          "answer": 3,
+          "id": "nicht-mehr-und-nie-wieder-c-noch-nicht",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "niemals",
+            "nie"
+          ],
+          "explanation": "«nie» e «niemals» vogliono dire «mai»; «niemals» è più forte. «noch nie» = mai prima d'ora.",
+          "prompt": "So etwas Schönes habe ich noch ___ gesehen. (mai)",
+          "answers": [
+            "nie",
+            "niemals"
+          ],
+          "full": "So etwas Schönes habe ich noch nie gesehen.",
+          "id": "nicht-mehr-und-nie-wieder-f-niemals",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "leiden",
+            "einsamkeit"
+          ],
+          "explanation": "«leiden unter» per quello che fa soffrire. «leiden an» si usa soprattutto per le malattie, ma va bene anche qui.",
+          "prompt": "Viele alte Menschen leiden ___ Einsamkeit. (di)",
+          "answers": [
+            "unter",
+            "an"
+          ],
+          "full": "Viele alte Menschen leiden unter Einsamkeit.",
+          "id": "nicht-mehr-und-nie-wieder-f-leiden",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "von",
+            "für"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "trauern"
+          ],
+          "explanation": "«trauern um» con l'accusativo: essere in lutto per una persona. «für» e «auf» qui non vanno.",
+          "prompt": "Die Familie trauert ___ den Großvater. (per)",
+          "answers": [
+            "um"
+          ],
+          "full": "Die Familie trauert um den Großvater.",
+          "id": "nicht-mehr-und-nie-wieder-f-trauern",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "für",
+            "auf"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gar-nicht"
+          ],
+          "explanation": "«gar nicht» o «überhaupt nicht» = per niente. «gar» sta sempre davanti alla negazione.",
+          "prompt": "Non sono per niente stanco.",
+          "answers": [
+            "Ich bin gar nicht müde.",
+            "Ich bin überhaupt nicht müde."
+          ],
+          "full": "Ich bin gar nicht müde.",
+          "id": "nicht-mehr-und-nie-wieder-t-gar-nicht",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "troesten",
+            "niemand"
+          ],
+          "explanation": "«Niemand» è già una negazione: niente «nicht». Con «gelingen» ci vuole il dativo: «niemandem».",
+          "prompt": "Nessuno riesce a consolarla.",
+          "answers": [
+            "Niemand kann sie trösten.",
+            "Keiner kann sie trösten.",
+            "Es gelingt niemandem, sie zu trösten.",
+            "Es gelingt keinem, sie zu trösten.",
+            "Niemandem gelingt es, sie zu trösten.",
+            "Keinem gelingt es, sie zu trösten.",
+            "Niemand schafft es, sie zu trösten.",
+            "Keiner schafft es, sie zu trösten."
+          ],
+          "full": "Niemand kann sie trösten.",
+          "id": "nicht-mehr-und-nie-wieder-t-troesten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ueberwinden"
+          ],
+          "explanation": "«überwinden» non è separabile: «überwunden», senza «ge-». Per un esame si dice invece «bestehen».",
+          "prompt": "Ha superato la sua paura.",
+          "answers": [
+            "Er hat seine Angst überwunden.",
+            "Er hat ihre Angst überwunden.",
+            "Sie hat seine Angst überwunden.",
+            "Sie hat ihre Angst überwunden.",
+            "Er überwand seine Angst.",
+            "Er überwand ihre Angst.",
+            "Sie überwand seine Angst.",
+            "Sie überwand ihre Angst."
+          ],
+          "full": "Er hat seine Angst überwunden.",
+          "id": "nicht-mehr-und-nie-wieder-t-ueberwinden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "kaum"
+          ],
+          "explanation": "«kaum» è già una negazione, senza «nicht»: «Ich schlafe seit Tagen kaum».",
+          "prompt": "Da giorni non dormo quasi.",
+          "words": [
+            "Ich",
+            "schlafe",
+            "Tagen",
+            "seit",
+            "kaum"
+          ],
+          "answer": [
+            "Ich",
+            "schlafe",
+            "seit",
+            "Tagen",
+            "kaum"
+          ],
+          "orders": [
+            [
+              "seit",
+              "Tagen",
+              "schlafe",
+              "Ich",
+              "kaum"
+            ]
+          ],
+          "id": "nicht-mehr-und-nie-wieder-r-kaum",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "trost"
+          ],
+          "explanation": "«weder … noch» nega due cose insieme: «Er findet weder bei Freunden noch in der Arbeit Trost».",
+          "prompt": "Non trova conforto né dagli amici né nel lavoro.",
+          "words": [
+            "noch",
+            "Arbeit",
+            "bei",
+            "Freunden",
+            "Er",
+            "weder",
+            "in",
+            "der",
+            "findet",
+            "Trost"
+          ],
+          "answer": [
+            "Er",
+            "findet",
+            "weder",
+            "bei",
+            "Freunden",
+            "noch",
+            "in",
+            "der",
+            "Arbeit",
+            "Trost"
+          ],
+          "orders": [
+            [
+              "Er",
+              "findet",
+              "Trost",
+              "weder",
+              "bei",
+              "Freunden",
+              "noch",
+              "in",
+              "der",
+              "Arbeit"
+            ],
+            [
+              "weder",
+              "bei",
+              "Freunden",
+              "noch",
+              "in",
+              "der",
+              "Arbeit",
+              "findet",
+              "Er",
+              "Trost"
+            ]
+          ],
+          "id": "nicht-mehr-und-nie-wieder-r-trost",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "trauer",
+            "verzweiflung",
+            "kummer",
+            "laengst",
+            "loslassen"
+          ],
+          "explanation": "«wollte … verkaufen»: voleva, ma non l'ha fatto. «längst überwunden» = superato da tempo.",
+          "spoken": "Nach dem Tod ihres Mannes war ihre Trauer groß. Aus Verzweiflung wollte sie das Haus verkaufen. Heute hat sie den Kummer längst überwunden und kann loslassen.",
+          "options": [
+            "Dopo la morte del marito era disperata e voleva vendere la casa; oggi ha superato da tempo il dolore.",
+            "Dopo la morte del marito ha venduto la casa, e ancora oggi non riesce a superare il dolore.",
+            "Il marito l'ha lasciata e ha venduto la casa; lei è in lutto da poco tempo.",
+            "Dopo la morte del marito non ha provato dolore e ha tenuto la casa per i figli."
+          ],
+          "answer": 0,
+          "id": "nicht-mehr-und-nie-wieder-h-trauer",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "einsamkeit"
+          ],
+          "explanation": "«die Einsamkeit»: i nomi in «-keit» sono sempre femminili. Viene dall'aggettivo «einsam» (solo).",
+          "noun": "Einsamkeit",
+          "answer": "feminine",
+          "id": "nicht-mehr-und-nie-wieder-g-einsamkeit",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "wuetend",
+            "nicht-mehr",
+            "leidtun",
+            "zuhoeren",
+            "besorgt",
+            "einfallen",
+            "gar-nicht",
+            "miteinander",
+            "einander",
+            "froh",
+            "mal"
+          ],
+          "explanation": "Nel testo trovi le parole dell'unità: «wütend auf», «es tut mir leid», «hör mir zu», «besorgt um», «nicht mehr», «gar nicht», «miteinander», e le particelle «doch», «mal», «ja».",
+          "passage": "Lena schrieb ihrer Freundin: „Liebe Marta, ich bin wütend auf dich. Gestern habe ich eine Stunde vor dem Kino auf dich gewartet. Du hast nicht angerufen und mir auch nicht geschrieben. Wir kennen uns doch seit zwanzig Jahren! Früher konnten wir uns aufeinander verlassen. Jetzt bin ich enttäuscht von dir und möchte dich nicht mehr sehen. Deine Lena“ Marta antwortete: „Liebe Lena, es tut mir so leid! Hör mir bitte mal zu! Meine Mutter ist gestern gestürzt, und ich bin mit ihr ins Krankenhaus gefahren. Ich war sehr besorgt um sie und habe an nichts anderes gedacht. Du kennst mich ja: Mein Handy war zu Hause, und deine Nummer ist mir nicht eingefallen. Ich wollte dir gar nicht wehtun. Du fehlst mir. Komm doch morgen vorbei, dann reden wir miteinander! Deine Marta“ Am nächsten Tag stand Lena mit Blumen vor Martas Tür. Die Freundinnen umarmten einander lange. Lena war nicht mehr wütend, sie war nur noch froh.",
+          "questions": [
+            {
+              "prompt": "Perché Lena è arrabbiata con Marta?",
+              "options": [
+                "Perché Marta è andata al cinema con un'altra amica.",
+                "Perché l'ha aspettata un'ora davanti al cinema senza avere notizie.",
+                "Perché Marta ha dimenticato il suo compleanno."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Dov'era Marta mentre Lena aspettava?",
+              "options": [
+                "In ospedale con sua madre, che era caduta.",
+                "A casa, perché si era dimenticata dell'appuntamento.",
+                "In ospedale, perché era caduta lei."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Perché Marta non ha telefonato a Lena?",
+              "options": [
+                "Perché era arrabbiata con lei da tempo.",
+                "Perché il suo telefono era rotto.",
+                "Perché non aveva il telefono con sé e non ricordava il numero."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa si capisce dalla fine del testo?",
+              "options": [
+                "Che Lena ha perdonato Marta.",
+                "Che Lena e Marta non si parlano più.",
+                "Che Lena è andata in ospedale dalla madre di Marta."
+              ],
+              "answer": 0
+            }
+          ],
+          "id": "nicht-mehr-und-nie-wieder-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
