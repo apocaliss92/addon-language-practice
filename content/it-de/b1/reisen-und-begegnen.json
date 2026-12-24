@@ -4,6 +4,12 @@
   "level": "B1",
   "id": "reisen-und-begegnen",
   "title": "Viaggi e incontri",
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; the plurals Mitten, Gastfreundschaften and Herkünfte, the use of «Waggon» (Duden: besonders Güterwagen), the auxiliaries of «aufbrechen» and «starten» in the senses taught and the dative after «entlang» compared by the reader with the cached Duden and DWDS pages; the wording and register of the nine idioms compared with the cached Duden and DWDS entries (the Duden gives «wenn einer eine Reise tut ...» as «nach M. Claudius»), «quanto è piccolo il mondo!», «tutto il mondo è paese», «non vedere più in là del proprio naso» and «a braccia aperte» with Treccani; the positive form «guardare più in là del proprio naso», the glosses «conta il viaggio, non la meta» and «chi vuole andare, vada», the wrong option «Komm hinein!» said from inside and other usages judged by the reader; not checked by a native speaker",
+    "fixed": 10,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "komm-herein",
@@ -337,12 +343,12 @@
             "hinunter",
             "treppe"
           ],
-          "explanation": "Lui si allontana da te e scende: «hin» + «unter». «herunter» lo dice chi aspetta di sotto.",
+          "explanation": "Lui si allontana da te e scende: «hin» + «unter». «Komm herunter!» lo dice chi aspetta di sotto.",
           "prompt": "Sei in cima alla scala e mandi tuo fratello di sotto: che cosa gli dici?",
           "optionsIn": "learned",
           "options": [
             "Geh bitte die Treppe hinunter!",
-            "Geh bitte die Treppe herunter!",
+            "Komm bitte die Treppe herunter!",
             "Geh bitte die Treppe hinauf!",
             "Komm bitte die Treppe herauf!"
           ],
@@ -517,6 +523,14 @@
               "Sie",
               "gerade",
               "hinaufgegangen"
+            ],
+            [
+              "Sie",
+              "ist",
+              "die",
+              "Treppe",
+              "gerade",
+              "hinaufgegangen"
             ]
           ],
           "id": "komm-herein-r-hinauf",
@@ -565,6 +579,15 @@
               "Stufen",
               "musst",
               "du",
+              "Zum",
+              "Ausgang",
+              "hinuntergehen"
+            ],
+            [
+              "du",
+              "musst",
+              "drei",
+              "Stufen",
               "Zum",
               "Ausgang",
               "hinuntergehen"
@@ -628,7 +651,7 @@
       "title": "Lungo il fiume",
       "canDo": "So descrivere un percorso: lungo, intorno a, davanti a, fino a.",
       "topic": "public",
-      "grammar": "Per descrivere un percorso servono tre costruzioni. «entlang» (lungo) sta di solito dopo il nome, che è all'accusativo: «den Fluss entlang», «die Straße entlang». Si dice anche «am Fluss entlang», con «an» + dativo. Non mettere «entlang» davanti a un accusativo: «entlang den Fluss» è sbagliato. «um ... herum» (intorno a) abbraccia il nome, all'accusativo: «um den See herum». «herum» si può anche lasciare via: «um den See». «an ... vorbei» (davanti a, oltre, senza fermarsi) vuole il dativo: «an der Kirche vorbei», «am Dom vorbei». Con i verbi di movimento «entlang», «herum» e «vorbei» vanno in fondo, come un prefisso: «Wir gehen am Dom vorbei», «Wir sind am Dom vorbeigegangen». «mitten» (nel bel mezzo) sta davanti a una preposizione: «mitten in der Stadt», «mitten auf dem Platz».",
+      "grammar": "Per descrivere un percorso servono tre costruzioni. «entlang» (lungo) sta di solito dopo il nome, che è all'accusativo: «den Fluss entlang», «die Straße entlang». Si dice anche «am Fluss entlang», con «an» + dativo. Davanti al nome «entlang» non regge l'accusativo: «entlang den Fluss» è sbagliato (esiste «entlang dem Fluss», meno usato). «um ... herum» (intorno a) abbraccia il nome, all'accusativo: «um den See herum». «herum» si può anche lasciare via: «um den See». «an ... vorbei» (davanti a, oltre, senza fermarsi) vuole il dativo: «an der Kirche vorbei», «am Dom vorbei». Con i verbi di movimento «entlang», «herum» e «vorbei» vanno in fondo, come un prefisso: «Wir gehen am Dom vorbei», «Wir sind am Dom vorbeigegangen». «mitten» (nel bel mezzo) sta davanti a una preposizione: «mitten in der Stadt», «mitten auf dem Platz».",
       "grammarTag": "prepositions-route",
       "intro": {
         "text": "«den Fluss entlang» (accusativo, dopo il nome), «um den See herum» (accusativo), «an der Kirche vorbei» (dativo), «mitten in der Stadt».",
@@ -1088,7 +1111,11 @@
             "Fahren Sie über die Brücke und fahren Sie in Richtung Dom!",
             "Fahren Sie über die Brücke und fahren Sie Richtung Dom!",
             "Fahren Sie über die Brücke und fahren Sie in Richtung des Doms!",
-            "Fahren Sie über die Brücke und fahren Sie in die Richtung des Doms!"
+            "Fahren Sie über die Brücke und fahren Sie in die Richtung des Doms!",
+            "Gehen Sie über die Brücke und in Richtung Dom!",
+            "Gehen Sie über die Brücke und Richtung Dom!",
+            "Fahren Sie über die Brücke und in Richtung Dom!",
+            "Fahren Sie über die Brücke und Richtung Dom!"
           ],
           "full": "Überqueren Sie die Brücke und gehen Sie in Richtung Dom!",
           "id": "am-fluss-entlang-t-richtung",
@@ -1101,7 +1128,7 @@
             "besichtigen",
             "altstadt"
           ],
-          "explanation": "Per un luogo o un monumento si dice «besichtigen»; «besuchen» si usa soprattutto per le persone, ma va bene anche qui.",
+          "explanation": "«besichtigen» = visitare un luogo o un monumento da turista, guardandolo con attenzione. «besuchen» (una persona, ma anche una città o un museo) va bene anche qui.",
           "prompt": "Domani visitiamo il centro storico.",
           "answers": [
             "Morgen besichtigen wir die Altstadt.",
@@ -1288,7 +1315,7 @@
       "title": "Pioverà, probabilmente",
       "canDo": "So fare una previsione, una promessa o una supposizione con werden.",
       "topic": "personal",
-      "grammar": "Conosci già il futuro con «werden» + infinito in fondo. In tedesco però, per un fatto futuro sicuro, basta il presente: «Morgen fahre ich nach Hause.» «werden» serve soprattutto per tre cose. Una previsione: «Morgen wird es regnen.» Una promessa o un proposito: «Ich werde dir helfen.» Una supposizione sul presente, con «wohl»: «Er wird wohl zu Hause sein» vuol dire «Sarà a casa», come il futuro italiano di «Che ore saranno?». Senza «wohl» la stessa frase suona come un programma. Quanto sei sicuro lo dici con un avverbio: «bestimmt» (di sicuro), «wahrscheinlich» e «vermutlich» (probabilmente), «wohl» (immagino), «voraussichtlich» (secondo le previsioni: è la lingua degli annunci). L'infinito resta sempre in fondo: «Ich werde morgen gehen», non «Ich werde gehen morgen».",
+      "grammar": "Conosci già il futuro con «werden» + infinito in fondo. In tedesco però, per un fatto futuro sicuro, basta il presente: «Morgen fahre ich nach Hause.» «werden» serve soprattutto per tre cose. Una previsione: «Morgen wird es regnen.» Una promessa o un proposito: «Ich werde dir helfen.» Una supposizione sul presente, con «wohl»: «Er wird wohl zu Hause sein» vuol dire «Sarà a casa», come il futuro italiano di «Che ore saranno?». Senza «wohl» la stessa frase si può capire anche come un futuro: «wohl» toglie il dubbio. Quanto sei sicuro lo dici con un avverbio: «bestimmt» (di sicuro), «wahrscheinlich» e «vermutlich» (probabilmente), «wohl» (immagino), «voraussichtlich» (secondo le previsioni: è la lingua degli annunci). L'infinito resta sempre in fondo: «Ich werde morgen gehen», non «Ich werde gehen morgen».",
       "grammarTag": "future-prediction",
       "intro": {
         "text": "«werden» + infinito in fondo per una previsione, una promessa o una supposizione: «Es wird wohl regnen», «Sie wird wohl im Büro sein» (sarà in ufficio).",
@@ -1764,7 +1791,7 @@
           "items": [
             "bestimmt"
           ],
-          "explanation": "«bestimmt» sta dopo il verbo coniugato; l'infinito va in fondo. Anche il presente va bene: «Er kommt bestimmt.»",
+          "explanation": "«bestimmt» sta dopo il verbo coniugato, o al primo posto («Bestimmt kommt er»); l'infinito va in fondo. Anche il presente va bene: «Er kommt bestimmt.»",
           "prompt": "Verrà di sicuro.",
           "answers": [
             "Er wird bestimmt kommen.",
@@ -1774,7 +1801,15 @@
             "Sie wird bestimmt kommen.",
             "Sie kommt bestimmt.",
             "Sie wird sicher kommen.",
-            "Sie kommt sicher."
+            "Sie kommt sicher.",
+            "Bestimmt kommt er.",
+            "Bestimmt wird er kommen.",
+            "Sicher kommt er.",
+            "Sicher wird er kommen.",
+            "Bestimmt kommt sie.",
+            "Bestimmt wird sie kommen.",
+            "Sicher kommt sie.",
+            "Sicher wird sie kommen."
           ],
           "full": "Er wird bestimmt kommen.",
           "id": "es-wird-wohl-regnen-t-bestimmt",
@@ -2126,7 +2161,7 @@
           "pos": "noun",
           "id": "waggon",
           "term": "Waggon",
-          "meaning": "vagone, carrozza (per i passeggeri si dice anche «der Wagen»)",
+          "meaning": "vagone, carrozza (negli annunci la carrozza dei passeggeri è «der Wagen»; «Waggon» si dice soprattutto dei vagoni merci)",
           "level": "B1",
           "gender": "masculine",
           "plural": "Waggons",
@@ -2439,7 +2474,10 @@
             "In diesem Abteil gibt es keinen Sitzplatz mehr.",
             "Es gibt in diesem Abteil keinen Sitzplatz mehr.",
             "Es gibt keinen Sitzplatz mehr in diesem Abteil.",
-            "In diesem Abteil ist kein Sitzplatz mehr frei."
+            "In diesem Abteil ist kein Sitzplatz mehr frei.",
+            "In diesem Abteil gibt es keine Sitzplätze mehr.",
+            "Es gibt in diesem Abteil keine Sitzplätze mehr.",
+            "In diesem Abteil gibt es keinen freien Sitzplatz mehr."
           ],
           "full": "In diesem Abteil gibt es keinen Sitzplatz mehr.",
           "id": "falls-der-zug-ausfaellt-t-sitzplatz",
@@ -2507,6 +2545,19 @@
               "du",
               "Hilfe",
               "brauchst"
+            ],
+            [
+              "im",
+              "ersten",
+              "Waggon",
+              "findest",
+              "du",
+              "den",
+              "Schaffner",
+              "Falls",
+              "du",
+              "Hilfe",
+              "brauchst"
             ]
           ],
           "id": "falls-der-zug-ausfaellt-r-waggon",
@@ -2556,6 +2607,16 @@
               "Anschluss",
               "dürfen",
               "Wir",
+              "auf",
+              "keinen",
+              "Fall",
+              "verpassen"
+            ],
+            [
+              "Wir",
+              "dürfen",
+              "den",
+              "Anschluss",
               "auf",
               "keinen",
               "Fall",
@@ -3074,7 +3135,11 @@
             "Danke schön für eure Gastfreundschaft!",
             "Danke schön für Ihre Gastfreundschaft!",
             "Herzlichen Dank für eure Gastfreundschaft!",
-            "Herzlichen Dank für Ihre Gastfreundschaft!"
+            "Herzlichen Dank für Ihre Gastfreundschaft!",
+            "Danke sehr für eure Gastfreundschaft!",
+            "Danke sehr für Ihre Gastfreundschaft!",
+            "Tausend Dank für eure Gastfreundschaft!",
+            "Tausend Dank für Ihre Gastfreundschaft!"
           ],
           "full": "Vielen Dank für eure Gastfreundschaft!",
           "id": "sobald-wir-ankommen-t-gastfreundschaft",
@@ -3087,7 +3152,7 @@
             "anpassen",
             "brauch"
           ],
-          "explanation": "«sich anpassen an» + accusativo: «an die Bräuche». Alla fine torna il prefisso «an»: sono due «an» diversi.",
+          "explanation": "«sich anpassen an» + accusativo: «an die Bräuche». Alla fine torna il prefisso «an»: sono due «an» diversi. Si dice anche con il solo dativo: «den Bräuchen».",
           "prompt": "Ci adattiamo alle usanze del paese.",
           "answers": [
             "Wir passen uns an die Bräuche des Landes an.",
@@ -3103,13 +3168,15 @@
           "items": [
             "begegnung"
           ],
-          "explanation": "«die Begegnung» viene da «begegnen»: è l'incontro che capita, non l'appuntamento («der Termin», «das Treffen»).",
+          "explanation": "«die Begegnung» viene da «begegnen»: è l'incontro che capita. L'incontro fissato è «das Treffen» (qui è accettato), l'appuntamento «der Termin».",
           "prompt": "È stato un bell'incontro.",
           "answers": [
             "Das war eine schöne Begegnung.",
             "Es war eine schöne Begegnung.",
             "Das ist eine schöne Begegnung gewesen.",
-            "Es ist eine schöne Begegnung gewesen."
+            "Es ist eine schöne Begegnung gewesen.",
+            "Das war ein schönes Treffen.",
+            "Es war ein schönes Treffen."
           ],
           "full": "Das war eine schöne Begegnung.",
           "id": "sobald-wir-ankommen-t-begegnung",
@@ -3211,6 +3278,28 @@
               "Herkunft",
               "jedes",
               "Gastes"
+            ],
+            [
+              "die",
+              "Herkunft",
+              "und",
+              "die",
+              "Kultur",
+              "jedes",
+              "Gastes",
+              "respektieren",
+              "Wir"
+            ],
+            [
+              "die",
+              "Kultur",
+              "und",
+              "die",
+              "Herkunft",
+              "jedes",
+              "Gastes",
+              "respektieren",
+              "Wir"
             ]
           ],
           "id": "sobald-wir-ankommen-r-herkunft",
@@ -3266,7 +3355,7 @@
             "kennenlernen"
           ],
           "explanation": "Nel testo trovi le parole dell'unità: «fiel ... aus», «wird wohl», «die Straße entlang», «herein», «solange», «hinaus», «falls», «sobald».",
-          "passage": "An einem Abend im November fiel mein letzter Zug aus. Ich stand allein auf dem Bahnsteig eines kleinen Dorfes, und es regnete. Der nächste Zug wird wohl morgen früh kommen, dachte ich. Ich ging die Straße entlang bis zum ersten Haus und klingelte. Eine alte Frau machte die Tür auf. „Kommen Sie herein!“, sagte sie. „Solange es so regnet, gehen Sie nicht wieder hinaus.“ Sie hieß Hilde und kochte eine Suppe für uns beide. Ich erzählte von meiner Reise, sie erzählte von ihrem Dorf. „Falls Sie müde sind: Das Zimmer meines Sohnes ist frei“, sagte sie. Am nächsten Morgen brachte sie mich zum Bahnhof. „Schreiben Sie mir, sobald Sie zu Hause sind!“ Das habe ich gemacht. Seitdem schreiben wir uns jeden Monat, und im Sommer besuche ich sie in ihrem Dorf. Ohne den Ausfall hätte ich Hilde nie kennengelernt. Heute denke ich: Der Zug war weg, aber ich habe eine Freundin gefunden.",
+          "passage": "An einem Abend im November fiel mein letzter Zug aus. Ich stand allein auf dem Bahnsteig eines kleinen Dorfes, und es regnete. Der nächste Zug wird wohl morgen früh kommen, dachte ich. Ich ging die Straße entlang bis zum ersten Haus und klingelte. Eine alte Frau machte die Tür auf. „Kommen Sie herein!“, sagte sie. „Solange es so regnet, gehen Sie nicht wieder hinaus.“ Sie hieß Hilde und kochte eine Suppe für uns beide. Ich erzählte von meiner Reise, sie erzählte von ihrem Dorf. „Falls Sie müde sind: Das Zimmer meines Sohnes ist frei“, sagte sie. Am nächsten Morgen brachte sie mich zum Bahnhof. „Schreiben Sie mir, sobald Sie zu Hause sind!“ Das habe ich gemacht. Seitdem schreiben wir uns jeden Monat, und im Sommer besuche ich sie in ihrem Dorf. Ohne den Ausfall hätte ich Hilde nie kennengelernt. Heute denke ich: Der Zug ist ausgefallen, aber ich habe eine Freundin gefunden.",
           "questions": [
             {
               "prompt": "Perché chi racconta ha suonato a una casa del paese?",
