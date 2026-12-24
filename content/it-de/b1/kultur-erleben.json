@@ -1,0 +1,3662 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B1",
+  "id": "kultur-erleben",
+  "title": "Vivere la cultura",
+  "lessons": [
+    {
+      "id": "das-leben-einer-kuenstlerin",
+      "title": "La vita di un'artista",
+      "canDo": "So raccontare la vita di un artista in un breve testo al passato.",
+      "topic": "personal",
+      "grammar": "La vita di una persona, quando si scrive, si racconta al preterito: «Sie wuchs in einem Dorf auf, zog in die Stadt und malte». Il perfetto è il tempo di chi parla; in una biografia scritta una serie di «hat … gemalt», «hat … gewohnt» suona come una chiacchierata. Ritrovi qui i preteriti forti, da imparare uno per uno: «wuchs», «zog», «begann», «starb», «erhielt». Quello che era già successo prima va al piuccheperfetto, spesso con «nachdem»: «Nachdem sie die Schule beendet hatte, zog sie in die Stadt». Con molti verbi di movimento l'ausiliare è «war»: «Nachdem sie umgezogen war». Se conta l'opera e non chi agisce, si usa il passivo al preterito, «wurde» + participio: «Ihre Bilder wurden in vielen Städten gezeigt». Con il genitivo dici di chi è una cosa: «das Atelier der Künstlerin», «die Werke des Künstlers». Un breve testo sta in piedi con poche tappe: l'infanzia, gli studi, il primo successo, gli ultimi anni.",
+      "grammarTag": "preterite-narration",
+      "intro": {
+        "text": "In una biografia scritta: preterito per i fatti, piuccheperfetto per ciò che era successo prima, «wurde» + participio per il passivo.",
+        "examples": [
+          {
+            "text": "Ida Brennholt wuchs in einem Dorf auf und zeichnete schon als Kind.",
+            "translation": "Ida Brennholt crebbe in un paese e disegnava già da bambina."
+          },
+          {
+            "text": "Nachdem sie die Schule beendet hatte, zog sie in die Stadt.",
+            "translation": "Dopo aver finito la scuola si trasferì in città."
+          },
+          {
+            "text": "Ihre Bilder wurden in vielen Museen gezeigt.",
+            "translation": "I suoi quadri furono esposti in molti musei."
+          },
+          {
+            "text": "Das Atelier der Künstlerin ist heute ein Museum.",
+            "translation": "Lo studio dell'artista oggi è un museo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kuenstler",
+          "term": "Künstler",
+          "meaning": "artista (una donna: «die Künstlerin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Künstler",
+          "examples": [
+            {
+              "text": "Der Künstler arbeitete oft bis spät in die Nacht.",
+              "translation": "L'artista lavorava spesso fino a tarda notte."
+            },
+            {
+              "text": "Die Künstlerin lebte viele Jahre auf dem Land.",
+              "translation": "L'artista visse per molti anni in campagna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kunst",
+          "term": "Kunst",
+          "meaning": "arte (in questo senso quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Künste",
+          "examples": [
+            {
+              "text": "Sie interessiert sich für Kunst und Geschichte.",
+              "translation": "Si interessa di arte e di storia."
+            },
+            {
+              "text": "Ohne Kunst wäre das Leben langweilig.",
+              "translation": "Senza l'arte la vita sarebbe noiosa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kunstwerk",
+          "term": "Kunstwerk",
+          "meaning": "opera d'arte",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Kunstwerke",
+          "examples": [
+            {
+              "text": "Im Park stehen mehrere Kunstwerke aus Glas.",
+              "translation": "Nel parco ci sono diverse opere d'arte in vetro."
+            },
+            {
+              "text": "Dieses Kunstwerk ist zweihundert Jahre alt.",
+              "translation": "Quest'opera d'arte ha duecento anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gemaelde",
+          "term": "Gemälde",
+          "meaning": "quadro, dipinto",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Gemälde",
+          "examples": [
+            {
+              "text": "Das Gemälde zeigt einen Hafen im Winter.",
+              "translation": "Il dipinto mostra un porto d'inverno."
+            },
+            {
+              "text": "Zwei Gemälde wurden nach dem Krieg verkauft.",
+              "translation": "Due dipinti furono venduti dopo la guerra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "skulptur",
+          "term": "Skulptur",
+          "meaning": "scultura",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Skulpturen",
+          "examples": [
+            {
+              "text": "Die Skulptur ist drei Meter hoch.",
+              "translation": "La scultura è alta tre metri."
+            },
+            {
+              "text": "Seine Skulpturen stehen in vielen Städten.",
+              "translation": "Le sue sculture si trovano in molte città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "galerie",
+          "term": "Galerie",
+          "meaning": "galleria (d'arte)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Galerien",
+          "examples": [
+            {
+              "text": "In dieser Galerie hängen nur moderne Bilder.",
+              "translation": "In questa galleria sono appesi solo quadri moderni."
+            },
+            {
+              "text": "Eine kleine Galerie zeigte ihre ersten Bilder.",
+              "translation": "Una piccola galleria espose i suoi primi quadri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "atelier",
+          "term": "Atelier",
+          "meaning": "studio, atelier (di un artista)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Ateliers",
+          "examples": [
+            {
+              "text": "Ihr Atelier lag direkt am Fluss.",
+              "translation": "Il suo studio si trovava proprio sul fiume."
+            },
+            {
+              "text": "Er malte nachts in seinem Atelier.",
+              "translation": "Dipingeva di notte nel suo studio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "werk",
+          "term": "Werk",
+          "meaning": "opera (di un artista, di uno scrittore)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Werke",
+          "examples": [
+            {
+              "text": "Das Museum besitzt drei Werke von ihr.",
+              "translation": "Il museo possiede tre sue opere."
+            },
+            {
+              "text": "Dieses Werk entstand in ihren letzten Jahren.",
+              "translation": "Quest'opera nacque nei suoi ultimi anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "epoche",
+          "term": "Epoche",
+          "meaning": "epoca",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Epochen",
+          "examples": [
+            {
+              "text": "Jede Epoche hat ihren eigenen Stil.",
+              "translation": "Ogni epoca ha il suo stile."
+            },
+            {
+              "text": "Das Museum zeigt Bilder aus verschiedenen Epochen.",
+              "translation": "Il museo espone quadri di epoche diverse."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "talent",
+          "term": "Talent",
+          "meaning": "talento",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Talente",
+          "examples": [
+            {
+              "text": "Ihre Lehrerin erkannte früh ihr Talent.",
+              "translation": "La sua insegnante riconobbe presto il suo talento."
+            },
+            {
+              "text": "Er hat Talent, aber wenig Geduld.",
+              "translation": "Ha talento, ma poca pazienza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ruhm",
+          "term": "Ruhm",
+          "meaning": "fama, gloria (senza plurale)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Ruhm kam erst nach seinem Tod.",
+              "translation": "La fama arrivò solo dopo la sua morte."
+            },
+            {
+              "text": "Sie malte nicht für den Ruhm.",
+              "translation": "Non dipingeva per la gloria."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "auszeichnung",
+          "term": "Auszeichnung",
+          "meaning": "premio, riconoscimento",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Auszeichnungen",
+          "examples": [
+            {
+              "text": "Nach der Ausstellung erhielt sie eine Auszeichnung.",
+              "translation": "Dopo la mostra ricevette un riconoscimento."
+            },
+            {
+              "text": "Diese Auszeichnung bekommen nur wenige.",
+              "translation": "Questo premio lo ricevono in pochi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ausstellen",
+          "term": "ausstellen",
+          "meaning": "esporre (in una mostra, in un museo)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgestellt",
+          "preterite": "stellte aus",
+          "examples": [
+            {
+              "text": "Sie stellt ihre Bilder in einem Café aus.",
+              "translation": "Espone i suoi quadri in un caffè."
+            },
+            {
+              "text": "Im Museum werden auch Skulpturen ausgestellt.",
+              "translation": "Nel museo vengono esposte anche sculture."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gestalten",
+          "term": "gestalten",
+          "meaning": "creare, dare forma a; progettare (uno spazio, una pagina)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gestaltet",
+          "preterite": "gestaltete",
+          "examples": [
+            {
+              "text": "Eine junge Künstlerin hat den Garten gestaltet.",
+              "translation": "Una giovane artista ha progettato il giardino."
+            },
+            {
+              "text": "Die Kinder gestalten die Wände ihrer Schule.",
+              "translation": "I bambini decorano le pareti della loro scuola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "begabt",
+          "term": "begabt",
+          "meaning": "dotato, di talento",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Seine Tochter ist sehr begabt.",
+              "translation": "Sua figlia è molto dotata."
+            },
+            {
+              "text": "Der begabte Junge zeichnete den ganzen Tag.",
+              "translation": "Il ragazzo di talento disegnava tutto il giorno."
+            }
+          ],
+          "comparative": "begabter",
+          "superlative": "am begabtesten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "gemaelde"
+          ],
+          "explanation": "«ziehen» è forte: «zog». Dopo «Nach der Schule» viene subito il verbo. In un racconto scritto i fatti stanno tutti al preterito: «zog … und malte».",
+          "prompt": "«Dopo la scuola si trasferì in città e dipinse i suoi primi quadri.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Nach der Schule ziehte sie in die Stadt und malte ihre ersten Gemälde.",
+            "Nach der Schule sie zog in die Stadt und malte ihre ersten Gemälde.",
+            "Nach der Schule zog sie in die Stadt und malte ihre ersten Gemälde.",
+            "Nach der Schule zog sie in die Stadt und malt ihre ersten Gemälde."
+          ],
+          "answer": 2,
+          "id": "das-leben-einer-kuenstlerin-c-gemaelde",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ausstellen"
+          ],
+          "explanation": "Prima la mostra, poi la fama: dopo «nachdem» il piuccheperfetto. «ausstellen» ha l'ausiliare «haben»: «ausgestellt hatte».",
+          "prompt": "Quale parola manca? «Nachdem sie ihre Bilder ausgestellt ___, wurde sie berühmt.»",
+          "optionsIn": "learned",
+          "options": [
+            "hatte",
+            "war",
+            "hätte",
+            "wurde"
+          ],
+          "answer": 0,
+          "id": "das-leben-einer-kuenstlerin-c-nachdem",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ruhm"
+          ],
+          "explanation": "«der Ruhm» è la fama; «erst» vuol dire «solo, non prima».",
+          "prompt": "«Der Ruhm kam erst nach seinem Tod.» Che cosa dice la frase?",
+          "optionsIn": "known",
+          "options": [
+            "Da giovane era famoso, poi fu dimenticato.",
+            "Smise di lavorare dopo la morte di un amico.",
+            "Poco prima di morire perse tutto.",
+            "Diventò famoso solo dopo la morte."
+          ],
+          "answer": 3,
+          "id": "das-leben-einer-kuenstlerin-c-ruhm",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "talent"
+          ],
+          "explanation": "Passivo al preterito: «wurde» + participio. Chi l'ha riconosciuto non si dice.",
+          "prompt": "Ihr Talent ___ schon in der Schule erkannt. (passivo, preterito)",
+          "answers": [
+            "wurde"
+          ],
+          "full": "Ihr Talent wurde schon in der Schule erkannt.",
+          "id": "das-leben-einer-kuenstlerin-f-talent",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ausstellen"
+          ],
+          "explanation": "«ausstellen» è separabile: «stellte … aus». Il prefisso va in fondo.",
+          "prompt": "Mit zwanzig Jahren ___ sie ihre Bilder zum ersten Mal aus. (ausstellen, preterito)",
+          "answers": [
+            "stellte"
+          ],
+          "full": "Mit zwanzig Jahren stellte sie ihre Bilder zum ersten Mal aus.",
+          "id": "das-leben-einer-kuenstlerin-f-stellte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kuenstler",
+            "werk"
+          ],
+          "explanation": "Di chi sono le opere? Genitivo maschile: «des Künstlers». Per una donna: «die Werke der Künstlerin».",
+          "prompt": "Die Werke ___ Künstlers hängen heute in vielen Museen. (articolo determinativo)",
+          "answers": [
+            "des"
+          ],
+          "full": "Die Werke des Künstlers hängen heute in vielen Museen.",
+          "id": "das-leben-einer-kuenstlerin-f-des",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "auszeichnung",
+            "skulptur"
+          ],
+          "explanation": "«erhalten» fa «erhielt», «bekommen» fa «bekam». «für» vuole l'accusativo: «für die Skulptur».",
+          "prompt": "L'artista ricevette un premio per la scultura. (una donna)",
+          "answers": [
+            "Die Künstlerin erhielt eine Auszeichnung für die Skulptur.",
+            "Die Künstlerin erhielt einen Preis für die Skulptur.",
+            "Die Künstlerin bekam eine Auszeichnung für die Skulptur.",
+            "Die Künstlerin bekam einen Preis für die Skulptur.",
+            "Die Künstlerin erhielt für die Skulptur eine Auszeichnung.",
+            "Die Künstlerin erhielt für die Skulptur einen Preis.",
+            "Die Künstlerin bekam für die Skulptur eine Auszeichnung.",
+            "Die Künstlerin bekam für die Skulptur einen Preis.",
+            "Für die Skulptur erhielt die Künstlerin eine Auszeichnung.",
+            "Für die Skulptur erhielt die Künstlerin einen Preis.",
+            "Für die Skulptur bekam die Künstlerin eine Auszeichnung.",
+            "Für die Skulptur bekam die Künstlerin einen Preis.",
+            "Die Künstlerin hat eine Auszeichnung für die Skulptur erhalten.",
+            "Die Künstlerin hat eine Auszeichnung für die Skulptur bekommen.",
+            "Die Künstlerin hat einen Preis für die Skulptur erhalten.",
+            "Die Künstlerin hat einen Preis für die Skulptur bekommen.",
+            "Die Künstlerin hat für die Skulptur eine Auszeichnung erhalten.",
+            "Die Künstlerin hat für die Skulptur eine Auszeichnung bekommen.",
+            "Die Künstlerin hat für die Skulptur einen Preis erhalten.",
+            "Die Künstlerin hat für die Skulptur einen Preis bekommen.",
+            "Für die Skulptur hat die Künstlerin eine Auszeichnung erhalten.",
+            "Für die Skulptur hat die Künstlerin eine Auszeichnung bekommen.",
+            "Für die Skulptur hat die Künstlerin einen Preis erhalten.",
+            "Für die Skulptur hat die Künstlerin einen Preis bekommen."
+          ],
+          "full": "Die Künstlerin erhielt eine Auszeichnung für die Skulptur.",
+          "id": "das-leben-einer-kuenstlerin-t-auszeichnung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "begabt"
+          ],
+          "explanation": "«als Kind»: da bambino, da bambina. Con «sein» si usa «war» anche quando si parla.",
+          "prompt": "Da bambina era già molto dotata.",
+          "answers": [
+            "Schon als Kind war sie sehr begabt.",
+            "Schon als Kind war sie sehr talentiert.",
+            "Schon als Mädchen war sie sehr begabt.",
+            "Schon als Mädchen war sie sehr talentiert.",
+            "Bereits als Kind war sie sehr begabt.",
+            "Bereits als Kind war sie sehr talentiert.",
+            "Bereits als Mädchen war sie sehr begabt.",
+            "Bereits als Mädchen war sie sehr talentiert.",
+            "Sie war schon als Kind sehr begabt.",
+            "Sie war schon als Kind sehr talentiert.",
+            "Sie war schon als Mädchen sehr begabt.",
+            "Sie war schon als Mädchen sehr talentiert.",
+            "Sie war bereits als Kind sehr begabt.",
+            "Sie war bereits als Kind sehr talentiert.",
+            "Sie war bereits als Mädchen sehr begabt.",
+            "Sie war bereits als Mädchen sehr talentiert.",
+            "Als Kind war sie schon sehr begabt.",
+            "Als Kind war sie schon sehr talentiert.",
+            "Als Kind war sie bereits sehr begabt.",
+            "Als Kind war sie bereits sehr talentiert.",
+            "Als Mädchen war sie schon sehr begabt.",
+            "Als Mädchen war sie schon sehr talentiert.",
+            "Als Mädchen war sie bereits sehr begabt.",
+            "Als Mädchen war sie bereits sehr talentiert.",
+            "Sie war als Kind schon sehr begabt.",
+            "Sie war als Kind schon sehr talentiert.",
+            "Sie war als Kind bereits sehr begabt.",
+            "Sie war als Kind bereits sehr talentiert.",
+            "Sie war als Mädchen schon sehr begabt.",
+            "Sie war als Mädchen schon sehr talentiert.",
+            "Sie war als Mädchen bereits sehr begabt.",
+            "Sie war als Mädchen bereits sehr talentiert."
+          ],
+          "full": "Schon als Kind war sie sehr begabt.",
+          "id": "das-leben-einer-kuenstlerin-t-begabt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "atelier"
+          ],
+          "explanation": "Prima si trasferì, poi aprì: «nachdem» + piuccheperfetto. «ziehen», trasferirsi, ha l'ausiliare «sein»: «gezogen war».",
+          "prompt": "Dopo che si fu trasferita nella capitale, aprì uno studio. (uno studio d'artista)",
+          "answers": [
+            "Nachdem sie in die Hauptstadt gezogen war, eröffnete sie ein Atelier.",
+            "Nachdem sie in die Hauptstadt gezogen war, machte sie ein Atelier auf.",
+            "Nachdem sie in die Hauptstadt gezogen war, hat sie ein Atelier eröffnet.",
+            "Nachdem sie in die Hauptstadt umgezogen war, eröffnete sie ein Atelier.",
+            "Nachdem sie in die Hauptstadt umgezogen war, machte sie ein Atelier auf.",
+            "Nachdem sie in die Hauptstadt umgezogen war, hat sie ein Atelier eröffnet.",
+            "Sie eröffnete ein Atelier, nachdem sie in die Hauptstadt gezogen war.",
+            "Sie eröffnete ein Atelier, nachdem sie in die Hauptstadt umgezogen war.",
+            "Sie hat ein Atelier eröffnet, nachdem sie in die Hauptstadt gezogen war.",
+            "Sie hat ein Atelier eröffnet, nachdem sie in die Hauptstadt umgezogen war.",
+            "Nach dem Umzug in die Hauptstadt eröffnete sie ein Atelier.",
+            "Nach dem Umzug in die Hauptstadt hat sie ein Atelier eröffnet.",
+            "Nach ihrem Umzug in die Hauptstadt eröffnete sie ein Atelier.",
+            "Nach ihrem Umzug in die Hauptstadt hat sie ein Atelier eröffnet."
+          ],
+          "full": "Nachdem sie in die Hauptstadt gezogen war, eröffnete sie ein Atelier.",
+          "id": "das-leben-einer-kuenstlerin-t-atelier",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "werk",
+            "galerie"
+          ],
+          "explanation": "Passivo al preterito: «wurden … verkauft». Chi vende segue con «von» + dativo.",
+          "prompt": "Dopo la guerra le sue opere furono vendute da una galleria.",
+          "words": [
+            "Krieg",
+            "wurden",
+            "dem",
+            "Nach",
+            "Galerie",
+            "einer",
+            "von",
+            "Werke",
+            "ihre",
+            "verkauft"
+          ],
+          "answer": [
+            "Nach",
+            "dem",
+            "Krieg",
+            "wurden",
+            "ihre",
+            "Werke",
+            "von",
+            "einer",
+            "Galerie",
+            "verkauft"
+          ],
+          "orders": [
+            [
+              "ihre",
+              "Werke",
+              "wurden",
+              "Nach",
+              "dem",
+              "Krieg",
+              "von",
+              "einer",
+              "Galerie",
+              "verkauft"
+            ],
+            [
+              "ihre",
+              "Werke",
+              "wurden",
+              "von",
+              "einer",
+              "Galerie",
+              "Nach",
+              "dem",
+              "Krieg",
+              "verkauft"
+            ],
+            [
+              "von",
+              "einer",
+              "Galerie",
+              "wurden",
+              "Nach",
+              "dem",
+              "Krieg",
+              "ihre",
+              "Werke",
+              "verkauft"
+            ],
+            [
+              "von",
+              "einer",
+              "Galerie",
+              "wurden",
+              "ihre",
+              "Werke",
+              "Nach",
+              "dem",
+              "Krieg",
+              "verkauft"
+            ],
+            [
+              "Nach",
+              "dem",
+              "Krieg",
+              "wurden",
+              "von",
+              "einer",
+              "Galerie",
+              "ihre",
+              "Werke",
+              "verkauft"
+            ]
+          ],
+          "id": "das-leben-einer-kuenstlerin-r-werk",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "skulptur",
+            "gestalten"
+          ],
+          "explanation": "Con la virgola: «Nachdem er die Skulptur gestaltet hatte, schenkte er sie der Stadt.» Il pronome «sie» sta prima del nome «der Stadt».",
+          "prompt": "Dopo aver creato la scultura, la regalò alla città. (lui)",
+          "words": [
+            "Stadt",
+            "sie",
+            "Skulptur",
+            "die",
+            "Nachdem",
+            "schenkte",
+            "er",
+            "gestaltet",
+            "hatte",
+            "der",
+            "er"
+          ],
+          "answer": [
+            "Nachdem",
+            "er",
+            "die",
+            "Skulptur",
+            "gestaltet",
+            "hatte",
+            "schenkte",
+            "er",
+            "sie",
+            "der",
+            "Stadt"
+          ],
+          "orders": [
+            [
+              "er",
+              "schenkte",
+              "sie",
+              "der",
+              "Stadt",
+              "Nachdem",
+              "er",
+              "die",
+              "Skulptur",
+              "gestaltet",
+              "hatte"
+            ],
+            [
+              "er",
+              "schenkte",
+              "die",
+              "Skulptur",
+              "der",
+              "Stadt",
+              "Nachdem",
+              "er",
+              "sie",
+              "gestaltet",
+              "hatte"
+            ],
+            [
+              "er",
+              "schenkte",
+              "der",
+              "Stadt",
+              "die",
+              "Skulptur",
+              "Nachdem",
+              "er",
+              "sie",
+              "gestaltet",
+              "hatte"
+            ],
+            [
+              "Nachdem",
+              "er",
+              "sie",
+              "gestaltet",
+              "hatte",
+              "schenkte",
+              "er",
+              "die",
+              "Skulptur",
+              "der",
+              "Stadt"
+            ],
+            [
+              "Nachdem",
+              "er",
+              "sie",
+              "gestaltet",
+              "hatte",
+              "schenkte",
+              "er",
+              "der",
+              "Stadt",
+              "die",
+              "Skulptur"
+            ]
+          ],
+          "id": "das-leben-einer-kuenstlerin-r-skulptur",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "epoche",
+            "kunstwerk"
+          ],
+          "explanation": "«wurden … versteckt und … gefunden»: passivo al preterito. «versteckt» viene da «verstecken», nascondere.",
+          "spoken": "Das neue Museum zeigt Kunstwerke aus drei Epochen. Viele wurden im Krieg versteckt und erst Jahre später wieder gefunden.",
+          "options": [
+            "Molte opere del museo furono distrutte durante la guerra.",
+            "Molte opere del museo furono nascoste in guerra e ritrovate anni dopo.",
+            "Il museo fu costruito durante la guerra e aperto anni dopo.",
+            "Il museo espone solo opere nate dopo la guerra."
+          ],
+          "answer": 1,
+          "id": "das-leben-einer-kuenstlerin-h-epoche",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "kunst"
+          ],
+          "explanation": "In «Kunst» la «u» è breve. «ganzes» prende «-es»: «das Leben» è neutro e «ihr» non ha desinenza.",
+          "spoken": "Die Kunst war ihr ganzes Leben.",
+          "answers": [
+            "Die Kunst war ihr ganzes Leben."
+          ],
+          "id": "das-leben-einer-kuenstlerin-d-kunst",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "ein-buch-von-dem-alle-sprechen",
+      "title": "Un libro di cui parlano tutti",
+      "canDo": "So presentare un libro che mi è piaciuto e dire di che cosa parla.",
+      "topic": "personal",
+      "grammar": "Per presentare un libro servono le frasi relative. Se il verbo vuole una preposizione, questa sta davanti al relativo e il verbo va in fondo: «ein Buch, von dem alle sprechen», «die Figur, über die ich gelacht habe». Il caso lo decide la preposizione, il genere lo decide il nome. Non «von was»: per una cosa nominata si dice «von dem» o «von der». «was» torna dopo «alles», «etwas» e «nichts»: «Alles, was sie schreibt, ist spannend». Al posto di «di cui», «il cui», «la cui» c'è «dessen» per un nome maschile o neutro e «deren» per un nome femminile o plurale; il nome che segue non ha l'articolo: «eine Frau, deren Bruder verschwunden ist». Per dire di che cosa parla un libro si usa «handeln von» + dativo: «Der Roman handelt von einer Reise». Se un autore torna, ecco «derselbe»: «Der Roman ist von demselben Autor», anche in una frase breve.",
+      "grammarTag": "relative-preposition",
+      "intro": {
+        "text": "Preposizione + relativo, verbo in fondo: «ein Buch, von dem alle sprechen». Dopo «alles»: «was». Possesso: «dessen», «deren».",
+        "examples": [
+          {
+            "text": "Das ist ein Buch, von dem alle sprechen.",
+            "translation": "È un libro di cui parlano tutti."
+          },
+          {
+            "text": "Der Roman handelt von einer Frau, deren Bruder verschwunden ist.",
+            "translation": "Il romanzo parla di una donna il cui fratello è scomparso."
+          },
+          {
+            "text": "Alles, was sie schreibt, ist spannend.",
+            "translation": "Tutto quello che scrive è avvincente."
+          },
+          {
+            "text": "Beide Bücher sind von derselben Autorin.",
+            "translation": "Tutti e due i libri sono della stessa autrice."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "autor",
+          "term": "Autor",
+          "meaning": "autore (una donna: «die Autorin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Autoren",
+          "examples": [
+            {
+              "text": "Der Autor, mit dem ich gesprochen habe, war sehr nett.",
+              "translation": "L'autore con cui ho parlato era molto gentile."
+            },
+            {
+              "text": "Kennst du die Autorin dieses Buches?",
+              "translation": "Conosci l'autrice di questo libro?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schriftsteller",
+          "term": "Schriftsteller",
+          "meaning": "scrittore (una donna: «die Schriftstellerin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Schriftsteller",
+          "examples": [
+            {
+              "text": "Der Schriftsteller lebt seit Jahren auf einer Insel.",
+              "translation": "Lo scrittore vive da anni su un'isola."
+            },
+            {
+              "text": "Meine Tante wollte Schriftstellerin werden.",
+              "translation": "Mia zia voleva diventare scrittrice."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "literatur",
+          "term": "Literatur",
+          "meaning": "letteratura (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Literaturen",
+          "examples": [
+            {
+              "text": "Er studiert Sprachen und Literatur.",
+              "translation": "Studia lingue e letteratura."
+            },
+            {
+              "text": "Sie liest gern moderne Literatur.",
+              "translation": "Legge volentieri letteratura moderna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gedicht",
+          "term": "Gedicht",
+          "meaning": "poesia (un singolo testo)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Gedichte",
+          "examples": [
+            {
+              "text": "Zum Geburtstag hat er ihr ein Gedicht geschrieben.",
+              "translation": "Per il compleanno le ha scritto una poesia."
+            },
+            {
+              "text": "Dieses Gedicht kann ich auswendig.",
+              "translation": "Questa poesia la so a memoria."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erzaehlung",
+          "term": "Erzählung",
+          "meaning": "racconto",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Erzählungen",
+          "examples": [
+            {
+              "text": "Die Erzählung ist nur zehn Seiten lang.",
+              "translation": "Il racconto è lungo solo dieci pagine."
+            },
+            {
+              "text": "In dieser Erzählung geht es um zwei Brüder.",
+              "translation": "In questo racconto si tratta di due fratelli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "krimi",
+          "term": "Krimi",
+          "meaning": "giallo, poliziesco (un libro o un film)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Krimis",
+          "examples": [
+            {
+              "text": "Abends lese ich am liebsten einen Krimi.",
+              "translation": "La sera leggo più volentieri un giallo."
+            },
+            {
+              "text": "Der Krimi war so spannend, dass ich nicht schlafen konnte.",
+              "translation": "Il giallo era così avvincente che non riuscivo a dormire."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kapitel",
+          "term": "Kapitel",
+          "meaning": "capitolo",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Kapitel",
+          "examples": [
+            {
+              "text": "Das erste Kapitel ist etwas langweilig.",
+              "translation": "Il primo capitolo è un po' noioso."
+            },
+            {
+              "text": "Gestern habe ich drei Kapitel gelesen.",
+              "translation": "Ieri ho letto tre capitoli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "figur",
+          "term": "Figur",
+          "meaning": "personaggio (di un libro, di un film); anche: corporatura, linea",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Figuren",
+          "examples": [
+            {
+              "text": "Die Figur, die mir am besten gefällt, ist die Großmutter.",
+              "translation": "Il personaggio che mi piace di più è la nonna."
+            },
+            {
+              "text": "Fast alle Figuren in dem Roman sind Kinder.",
+              "translation": "Quasi tutti i personaggi del romanzo sono bambini."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "inhalt",
+          "term": "Inhalt",
+          "meaning": "contenuto",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Inhalte",
+          "examples": [
+            {
+              "text": "Kannst du kurz den Inhalt erzählen?",
+              "translation": "Puoi raccontare in breve il contenuto?"
+            },
+            {
+              "text": "Der Inhalt des Pakets war kaputt.",
+              "translation": "Il contenuto del pacco era rotto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "titel",
+          "term": "Titel",
+          "meaning": "titolo",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Titel",
+          "examples": [
+            {
+              "text": "Der Titel ist kurz und klar.",
+              "translation": "Il titolo è breve e chiaro."
+            },
+            {
+              "text": "Ich habe den Titel des Films vergessen.",
+              "translation": "Ho dimenticato il titolo del film."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verlag",
+          "term": "Verlag",
+          "meaning": "casa editrice",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Verlage",
+          "examples": [
+            {
+              "text": "Der Verlag, bei dem sie arbeitet, ist sehr klein.",
+              "translation": "La casa editrice in cui lavora è molto piccola."
+            },
+            {
+              "text": "Drei Verlage haben den Roman abgelehnt.",
+              "translation": "Tre case editrici hanno rifiutato il romanzo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tagebuch",
+          "term": "Tagebuch",
+          "meaning": "diario",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Tagebücher",
+          "examples": [
+            {
+              "text": "Sie schreibt jeden Abend in ihr Tagebuch.",
+              "translation": "Ogni sera scrive nel suo diario."
+            },
+            {
+              "text": "Im Regal lagen die Tagebücher meines Großvaters.",
+              "translation": "Sullo scaffale c'erano i diari di mio nonno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "handeln-about",
+          "term": "handeln",
+          "meaning": "trattare di, parlare di (un libro, un film: von + dativo)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gehandelt",
+          "preterite": "handelte",
+          "governs": {
+            "case": "dative",
+            "preposition": "von"
+          },
+          "examples": [
+            {
+              "text": "Die Geschichte handelt von einer langen Reise.",
+              "translation": "La storia parla di un lungo viaggio."
+            },
+            {
+              "text": "Von wem handelt der Film?",
+              "translation": "Di chi parla il film?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "leser",
+          "term": "Leser",
+          "meaning": "lettore (una donna: «die Leserin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Leser",
+          "examples": [
+            {
+              "text": "Viele Leser haben dem Autor geschrieben.",
+              "translation": "Molti lettori hanno scritto all'autore."
+            },
+            {
+              "text": "Die Leser warten schon auf den nächsten Teil.",
+              "translation": "I lettori aspettano già la prossima parte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vorlesen",
+          "term": "vorlesen",
+          "meaning": "leggere ad alta voce (a qualcuno: dativo)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "vorgelesen",
+          "preterite": "las vor",
+          "present": {
+            "er": "liest vor"
+          },
+          "examples": [
+            {
+              "text": "Der Vater liest den Kindern jeden Abend etwas vor.",
+              "translation": "Il padre legge ogni sera qualcosa ai bambini."
+            },
+            {
+              "text": "Die Autorin hat ein Kapitel vorgelesen.",
+              "translation": "L'autrice ha letto un capitolo ad alta voce."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "krimi"
+          ],
+          "explanation": "«sprechen von» + dativo: «von dem», perché «der Krimi» è maschile. Il verbo va in fondo; «von was» qui non va.",
+          "prompt": "«È un giallo di cui parlano tutti.» Come continua? «Das ist ein Krimi, …»",
+          "optionsIn": "learned",
+          "options": [
+            "von dem sprechen alle",
+            "von dem alle sprechen",
+            "von was alle sprechen",
+            "von den alle sprechen"
+          ],
+          "answer": 1,
+          "id": "ein-buch-von-dem-alle-sprechen-c-krimi",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "schriftsteller",
+            "tagebuch"
+          ],
+          "explanation": "Il diario di chi? Dello scrittore, maschile: «dessen Tagebuch», senza articolo. Per una scrittrice: «deren Tagebuch».",
+          "prompt": "Quale parola manca? «Der Schriftsteller, ___ Tagebuch ich gerade lese, lebte auf einer Insel.»",
+          "optionsIn": "learned",
+          "options": [
+            "deren",
+            "der",
+            "dem",
+            "dessen"
+          ],
+          "answer": 3,
+          "id": "ein-buch-von-dem-alle-sprechen-c-dessen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "handeln-about",
+            "erzaehlung"
+          ],
+          "explanation": "«handeln von» + dativo dice di chi o di che cosa parla un testo. Per chiedere il tema si dice anche «Worum geht es?».",
+          "prompt": "«Von wem handelt die Erzählung?» Che cosa vuole sapere chi parla?",
+          "optionsIn": "known",
+          "options": [
+            "Di chi parla il racconto.",
+            "Chi ha scritto il racconto.",
+            "A chi è piaciuto il racconto.",
+            "Da chi ha avuto il racconto."
+          ],
+          "answer": 0,
+          "id": "ein-buch-von-dem-alle-sprechen-c-handeln",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "figur"
+          ],
+          "explanation": "«lachen über» + accusativo: la preposizione va davanti al relativo, «über die». «die» si accorda con «die Figur».",
+          "prompt": "Die Figur, ___ die ich am meisten gelacht habe, ist der Großvater. (la preposizione di «lachen»)",
+          "answers": [
+            "über"
+          ],
+          "full": "Die Figur, über die ich am meisten gelacht habe, ist der Großvater.",
+          "id": "ein-buch-von-dem-alle-sprechen-f-ueber",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "autor"
+          ],
+          "explanation": "Dopo «alles», «etwas» e «nichts» il relativo è «was».",
+          "prompt": "Alles, ___ dieser Autor schreibt, ist spannend. (quello che)",
+          "answers": [
+            "was"
+          ],
+          "full": "Alles, was dieser Autor schreibt, ist spannend.",
+          "id": "ein-buch-von-dem-alle-sprechen-f-was",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "krimi",
+            "autor"
+          ],
+          "explanation": "«von» + dativo: «demselben». Si declinano tutte e due le parti: «derselbe», «denselben», «demselben». Per una donna: «von derselben Autorin».",
+          "prompt": "Die beiden Krimis sind von ___ Autor. (lo stesso, una sola parola)",
+          "answers": [
+            "demselben"
+          ],
+          "full": "Die beiden Krimis sind von demselben Autor.",
+          "id": "ein-buch-von-dem-alle-sprechen-f-demselben",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "vorlesen",
+            "gedicht"
+          ],
+          "explanation": "Leggere a qualcuno è «vorlesen»: la persona al dativo, la cosa all'accusativo, «vor» in fondo.",
+          "prompt": "Ogni sera leggo una poesia ai bambini.",
+          "answers": [
+            "Ich lese den Kindern jeden Abend ein Gedicht vor.",
+            "Jeden Abend lese ich den Kindern ein Gedicht vor.",
+            "Ich lese jeden Abend den Kindern ein Gedicht vor.",
+            "Ich lese den Kindern abends ein Gedicht vor.",
+            "Abends lese ich den Kindern ein Gedicht vor.",
+            "Den Kindern lese ich jeden Abend ein Gedicht vor."
+          ],
+          "full": "Ich lese den Kindern jeden Abend ein Gedicht vor.",
+          "id": "ein-buch-von-dem-alle-sprechen-t-vorlesen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "titel"
+          ],
+          "explanation": "«sprechen von» + dativo: «von dem». Va bene anche «über das», con l'accusativo. In fondo sta «hast»: «gesprochen hast».",
+          "prompt": "Qual è il titolo del libro di cui hai parlato?",
+          "answers": [
+            "Wie ist der Titel des Buches, von dem du gesprochen hast?",
+            "Wie ist der Titel des Buches, von dem du geredet hast?",
+            "Wie ist der Titel des Buches, über das du gesprochen hast?",
+            "Wie ist der Titel des Buches, über das du geredet hast?",
+            "Wie ist der Titel des Buchs, von dem du gesprochen hast?",
+            "Wie ist der Titel des Buchs, von dem du geredet hast?",
+            "Wie ist der Titel des Buchs, über das du gesprochen hast?",
+            "Wie ist der Titel des Buchs, über das du geredet hast?",
+            "Wie ist der Titel von dem Buch, von dem du gesprochen hast?",
+            "Wie ist der Titel von dem Buch, von dem du geredet hast?",
+            "Wie ist der Titel von dem Buch, über das du gesprochen hast?",
+            "Wie ist der Titel von dem Buch, über das du geredet hast?",
+            "Wie ist der Titel vom Buch, von dem du gesprochen hast?",
+            "Wie ist der Titel vom Buch, von dem du geredet hast?",
+            "Wie ist der Titel vom Buch, über das du gesprochen hast?",
+            "Wie ist der Titel vom Buch, über das du geredet hast?",
+            "Was ist der Titel des Buches, von dem du gesprochen hast?",
+            "Was ist der Titel des Buches, von dem du geredet hast?",
+            "Was ist der Titel des Buches, über das du gesprochen hast?",
+            "Was ist der Titel des Buches, über das du geredet hast?",
+            "Was ist der Titel des Buchs, von dem du gesprochen hast?",
+            "Was ist der Titel des Buchs, von dem du geredet hast?",
+            "Was ist der Titel des Buchs, über das du gesprochen hast?",
+            "Was ist der Titel des Buchs, über das du geredet hast?",
+            "Was ist der Titel von dem Buch, von dem du gesprochen hast?",
+            "Was ist der Titel von dem Buch, von dem du geredet hast?",
+            "Was ist der Titel von dem Buch, über das du gesprochen hast?",
+            "Was ist der Titel von dem Buch, über das du geredet hast?",
+            "Was ist der Titel vom Buch, von dem du gesprochen hast?",
+            "Was ist der Titel vom Buch, von dem du geredet hast?",
+            "Was ist der Titel vom Buch, über das du gesprochen hast?",
+            "Was ist der Titel vom Buch, über das du geredet hast?",
+            "Wie ist der Titel des Buches, von dem du erzählt hast?",
+            "Wie ist der Titel des Buchs, von dem du erzählt hast?",
+            "Wie ist der Titel von dem Buch, von dem du erzählt hast?",
+            "Wie ist der Titel vom Buch, von dem du erzählt hast?",
+            "Was ist der Titel des Buches, von dem du erzählt hast?",
+            "Was ist der Titel des Buchs, von dem du erzählt hast?",
+            "Was ist der Titel von dem Buch, von dem du erzählt hast?",
+            "Was ist der Titel vom Buch, von dem du erzählt hast?",
+            "Wie heißt der Titel des Buches, von dem du gesprochen hast?",
+            "Wie heißt der Titel des Buches, über das du gesprochen hast?",
+            "Wie heißt der Titel des Buchs, von dem du gesprochen hast?",
+            "Wie heißt der Titel des Buchs, über das du gesprochen hast?",
+            "Wie heißt das Buch, von dem du gesprochen hast?",
+            "Wie heißt das Buch, über das du gesprochen hast?"
+          ],
+          "full": "Wie ist der Titel des Buches, von dem du gesprochen hast?",
+          "id": "ein-buch-von-dem-alle-sprechen-t-titel",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verlag"
+          ],
+          "explanation": "«für» vuole l'accusativo, «für den»; «bei» il dativo, «bei dem». Tra il nome e il relativo c'è la virgola.",
+          "prompt": "La casa editrice per cui lavoro è piccola.",
+          "answers": [
+            "Der Verlag, für den ich arbeite, ist klein.",
+            "Der Verlag, bei dem ich arbeite, ist klein.",
+            "Der Verlag, in dem ich arbeite, ist klein."
+          ],
+          "full": "Der Verlag, für den ich arbeite, ist klein.",
+          "id": "ein-buch-von-dem-alle-sprechen-t-verlag",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "kapitel"
+          ],
+          "explanation": "Con le virgole: «Das Kapitel, in dem die Kinder verschwinden, ist besonders spannend.» La relativa sta subito dopo il nome.",
+          "prompt": "Il capitolo in cui i bambini spariscono è particolarmente avvincente.",
+          "words": [
+            "besonders",
+            "in",
+            "spannend",
+            "die",
+            "Das",
+            "ist",
+            "Kapitel",
+            "verschwinden",
+            "Kinder",
+            "dem"
+          ],
+          "answer": [
+            "Das",
+            "Kapitel",
+            "in",
+            "dem",
+            "die",
+            "Kinder",
+            "verschwinden",
+            "ist",
+            "besonders",
+            "spannend"
+          ],
+          "orders": [
+            [
+              "besonders",
+              "spannend",
+              "ist",
+              "Das",
+              "Kapitel",
+              "in",
+              "dem",
+              "die",
+              "Kinder",
+              "verschwinden"
+            ]
+          ],
+          "id": "ein-buch-von-dem-alle-sprechen-r-kapitel",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "inhalt",
+            "leser"
+          ],
+          "explanation": "«einen Brief, von dem niemand etwas wusste»: una lettera di cui nessuno sapeva nulla.",
+          "spoken": "Viele Leser haben auf diesen Roman gewartet. Der Inhalt ist schnell erzählt: Zwei Schwestern finden einen Brief, von dem niemand etwas wusste.",
+          "options": [
+            "Il romanzo era molto atteso, ma nessuno ha capito di che cosa parla.",
+            "Il romanzo parla di due sorelle che si scrivono delle lettere.",
+            "Il romanzo era molto atteso e parla di una lettera di cui nessuno sapeva nulla.",
+            "Il romanzo parla di una lettera che due sorelle hanno perso."
+          ],
+          "answer": 2,
+          "id": "ein-buch-von-dem-alle-sprechen-h-inhalt",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "literatur"
+          ],
+          "explanation": "I nomi in «-ur» come «Literatur», «Kultur», «Natur» e «Figur» sono spesso femminili. «das Abitur» invece è neutro.",
+          "noun": "Literatur",
+          "answer": "feminine",
+          "id": "ein-buch-von-dem-alle-sprechen-g-literatur",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "match",
+          "items": [
+            "erzaehlung",
+            "leser",
+            "inhalt",
+            "gedicht",
+            "verlag",
+            "literatur"
+          ],
+          "explanation": "«die Erzählung» è un racconto, «der Roman» un romanzo. «das Gedicht» è una singola poesia.",
+          "pairs": [
+            {
+              "left": "die Erzählung",
+              "right": "il racconto"
+            },
+            {
+              "left": "der Leser",
+              "right": "il lettore"
+            },
+            {
+              "left": "der Inhalt",
+              "right": "il contenuto"
+            },
+            {
+              "left": "das Gedicht",
+              "right": "la poesia"
+            },
+            {
+              "left": "der Verlag",
+              "right": "la casa editrice"
+            },
+            {
+              "left": "die Literatur",
+              "right": "la letteratura"
+            }
+          ],
+          "id": "ein-buch-von-dem-alle-sprechen-m-buch",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "wenn-ich-regisseur-waere",
+      "title": "Se fossi regista",
+      "canDo": "So dire come cambierei un film o uno spettacolo e che cosa avrei fatto io.",
+      "topic": "personal",
+      "grammar": "Per dire come cambieresti un film ti serve il Konjunktiv II in tutte e due le metà: «Wenn ich Regisseur wäre, würde ich das Ende ändern». Dopo «wenn» il verbo va in fondo e la principale comincia con il verbo. Con un mestiere l'articolo di solito non si mette: «Wenn ich Regisseur wäre». Alcuni verbi hanno una forma breve molto usata: «wäre», «hätte», «käme», «ginge», «gäbe», «wüsste». Se il film è già girato, si parla del passato: «hätte» o «wäre» + participio, «Ich hätte die Szene nachts gedreht», «Ich wäre nie aufgetreten». Un desiderio resta senza la seconda metà: «Wenn das Drehbuch nur besser wäre!». Con «lassen» un regista fa fare le cose agli altri, e l'infinito resta senza «zu»: «Ich würde die Schauspieler mehr sprechen lassen». E quando vuoi dire se lo spettacolo era come te lo aspettavi, torna il paragone con una frase: «Die Komödie war lustiger, als ich gedacht hatte».",
+      "grammarTag": "conditional-unreal",
+      "intro": {
+        "text": "Oggi: «Wenn ich Regisseur wäre, würde ich …». Ieri: «Ich hätte … gedreht», «Ich wäre … aufgetreten». Con «lassen» niente «zu».",
+        "examples": [
+          {
+            "text": "Wenn ich Regisseur wäre, würde ich das Ende ändern.",
+            "translation": "Se fossi regista, cambierei il finale."
+          },
+          {
+            "text": "Ich hätte diese Szene nachts gedreht.",
+            "translation": "Io avrei girato questa scena di notte."
+          },
+          {
+            "text": "Wenn das Drehbuch nur besser wäre!",
+            "translation": "Se solo la sceneggiatura fosse migliore!"
+          },
+          {
+            "text": "Die Komödie war lustiger, als ich gedacht hatte.",
+            "translation": "La commedia era più divertente di quanto pensassi."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "regisseur",
+          "term": "Regisseur",
+          "meaning": "regista (una donna: «die Regisseurin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Regisseure",
+          "examples": [
+            {
+              "text": "Der Regisseur hat das Ende noch einmal geändert.",
+              "translation": "Il regista ha cambiato ancora una volta il finale."
+            },
+            {
+              "text": "Die Regisseurin arbeitet gern mit jungen Schauspielern.",
+              "translation": "La regista lavora volentieri con attori giovani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "drehbuch",
+          "term": "Drehbuch",
+          "meaning": "sceneggiatura",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Drehbücher",
+          "examples": [
+            {
+              "text": "Das Drehbuch hat eine junge Autorin geschrieben.",
+              "translation": "La sceneggiatura l'ha scritta una giovane autrice."
+            },
+            {
+              "text": "Sie schreibt Drehbücher für das Fernsehen.",
+              "translation": "Scrive sceneggiature per la televisione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rolle",
+          "term": "Rolle",
+          "meaning": "ruolo, parte (di un attore)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Rollen",
+          "examples": [
+            {
+              "text": "Er spielt die Rolle des Vaters.",
+              "translation": "Recita la parte del padre."
+            },
+            {
+              "text": "Diese Rolle ist sehr schwer.",
+              "translation": "Questa parte è molto difficile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hauptrolle",
+          "term": "Hauptrolle",
+          "meaning": "ruolo principale, parte da protagonista",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Hauptrollen",
+          "examples": [
+            {
+              "text": "Wer spielt die Hauptrolle?",
+              "translation": "Chi fa la parte principale?"
+            },
+            {
+              "text": "In ihrem ersten Film bekam sie gleich die Hauptrolle.",
+              "translation": "Nel suo primo film ebbe subito il ruolo principale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "buehne",
+          "term": "Bühne",
+          "meaning": "palcoscenico, palco",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Bühnen",
+          "examples": [
+            {
+              "text": "Auf der Bühne standen nur zwei Stühle.",
+              "translation": "Sul palco c'erano solo due sedie."
+            },
+            {
+              "text": "Der Sänger kam auf die Bühne und lachte.",
+              "translation": "Il cantante salì sul palco e rise."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "auffuehrung",
+          "term": "Aufführung",
+          "meaning": "rappresentazione, spettacolo",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Aufführungen",
+          "examples": [
+            {
+              "text": "Die Aufführung dauerte fast drei Stunden.",
+              "translation": "La rappresentazione durò quasi tre ore."
+            },
+            {
+              "text": "Nach der Aufführung sprachen wir mit den Schauspielern.",
+              "translation": "Dopo lo spettacolo parlammo con gli attori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "theaterstueck",
+          "term": "Theaterstück",
+          "meaning": "opera teatrale, pièce (un testo per il teatro)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Theaterstücke",
+          "examples": [
+            {
+              "text": "Das Theaterstück handelt von zwei Schwestern.",
+              "translation": "La pièce parla di due sorelle."
+            },
+            {
+              "text": "Die Kinder haben selbst ein Theaterstück geschrieben.",
+              "translation": "I bambini hanno scritto da soli un'opera teatrale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "oper",
+          "term": "Oper",
+          "meaning": "opera (lirica); anche: teatro dell'opera",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Opern",
+          "examples": [
+            {
+              "text": "Die Oper wird auf Italienisch gesungen.",
+              "translation": "L'opera viene cantata in italiano."
+            },
+            {
+              "text": "Gestern waren wir in der Oper.",
+              "translation": "Ieri siamo stati all'opera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "komoedie",
+          "term": "Komödie",
+          "meaning": "commedia",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Komödien",
+          "examples": [
+            {
+              "text": "Bei dieser Komödie lacht das ganze Publikum.",
+              "translation": "Con questa commedia ride tutto il pubblico."
+            },
+            {
+              "text": "Ich sehe lieber Komödien als traurige Filme.",
+              "translation": "Guardo più volentieri le commedie che i film tristi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "drama",
+          "term": "Drama",
+          "meaning": "dramma",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Dramen",
+          "examples": [
+            {
+              "text": "Das Drama endet mit dem Tod des Königs.",
+              "translation": "Il dramma finisce con la morte del re."
+            },
+            {
+              "text": "Er schrieb zwei Dramen und viele Gedichte.",
+              "translation": "Scrisse due drammi e molte poesie."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "premiere",
+          "term": "Premiere",
+          "meaning": "prima (di uno spettacolo, di un film)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Premieren",
+          "examples": [
+            {
+              "text": "Zur Premiere kam auch die Autorin.",
+              "translation": "Alla prima venne anche l'autrice."
+            },
+            {
+              "text": "Vor der Premiere waren alle nervös.",
+              "translation": "Prima della prima erano tutti nervosi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "applaus",
+          "term": "Applaus",
+          "meaning": "applauso, applausi (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Applause",
+          "examples": [
+            {
+              "text": "Am Ende gab es langen Applaus.",
+              "translation": "Alla fine ci furono lunghi applausi."
+            },
+            {
+              "text": "Der Applaus der Zuschauer dauerte fünf Minuten.",
+              "translation": "L'applauso degli spettatori durò cinque minuti."
+            }
+          ],
+          "genitive": "Applauses"
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "auffuehren",
+          "term": "aufführen",
+          "meaning": "rappresentare, mettere in scena",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "aufgeführt",
+          "preterite": "führte auf",
+          "examples": [
+            {
+              "text": "Die Jugendlichen führen eine Komödie auf.",
+              "translation": "I ragazzi mettono in scena una commedia."
+            },
+            {
+              "text": "Das Theaterstück wurde nur einmal aufgeführt.",
+              "translation": "La pièce fu rappresentata una volta sola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "auftreten",
+          "term": "auftreten",
+          "meaning": "esibirsi, salire sul palco",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "aufgetreten",
+          "preterite": "trat auf",
+          "present": {
+            "er": "tritt auf"
+          },
+          "examples": [
+            {
+              "text": "Die Sängerin tritt heute Abend in der Oper auf.",
+              "translation": "La cantante stasera si esibisce all'opera."
+            },
+            {
+              "text": "Er ist schon in vielen Theatern aufgetreten.",
+              "translation": "Si è già esibito in molti teatri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "drehen",
+          "term": "drehen",
+          "meaning": "girare (un film, una scena)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gedreht",
+          "preterite": "drehte",
+          "examples": [
+            {
+              "text": "Der Film wurde auf einer Insel gedreht.",
+              "translation": "Il film è stato girato su un'isola."
+            },
+            {
+              "text": "Sie dreht gerade ihren ersten Film.",
+              "translation": "Sta girando il suo primo film."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "regisseur"
+          ],
+          "explanation": "Dopo «wenn» il verbo va in fondo: «Regisseur wäre». La principale comincia con «würde». Dopo «würde», e con «lassen», niente «zu».",
+          "prompt": "«Se fossi regista, farei cominciare il film in un altro modo.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Wenn ich wäre Regisseur, würde ich den Film anders beginnen lassen.",
+            "Wenn ich Regisseur wäre, würde ich den Film anders beginnen zu lassen.",
+            "Wenn ich Regisseur wäre, ich würde den Film anders beginnen lassen.",
+            "Wenn ich Regisseur wäre, würde ich den Film anders beginnen lassen."
+          ],
+          "answer": 3,
+          "id": "wenn-ich-regisseur-waere-c-regisseur",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "drehen"
+          ],
+          "explanation": "Al passato: «hätte» + participio. L'ausiliare è quello del perfetto: «ich habe gedreht», quindi «ich hätte gedreht».",
+          "prompt": "«Io avrei girato la scena di notte.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Ich würde die Szene nachts gedreht.",
+            "Ich hätte die Szene nachts gedreht.",
+            "Ich hätte die Szene nachts drehen.",
+            "Ich wäre die Szene nachts gedreht."
+          ],
+          "answer": 1,
+          "id": "wenn-ich-regisseur-waere-c-drehen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "applaus"
+          ],
+          "explanation": "«länger, als wir gedacht hatten»: più a lungo di quanto pensassimo. In tedesco il «non» di «di quanto non pensassimo» non c'è.",
+          "prompt": "«Der Applaus dauerte länger, als wir gedacht hatten.» Com'è andato lo spettacolo?",
+          "optionsIn": "known",
+          "options": [
+            "Lo spettacolo è finito prima del previsto.",
+            "Lo spettacolo è cominciato in ritardo.",
+            "Il pubblico ha applaudito più del previsto.",
+            "Il pubblico ha aspettato più del previsto."
+          ],
+          "answer": 2,
+          "id": "wenn-ich-regisseur-waere-c-applaus",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "hauptrolle"
+          ],
+          "explanation": "Dal preterito «gab» viene «gäbe». Al posto di «gäbe» si può dire «geben würde», che però è fatto di due parole.",
+          "prompt": "Wenn es keine Hauptrolle ___, würden alle gleich viel spielen. (geben, Konjunktiv II, una sola parola)",
+          "answers": [
+            "gäbe"
+          ],
+          "full": "Wenn es keine Hauptrolle gäbe, würden alle gleich viel spielen.",
+          "id": "wenn-ich-regisseur-waere-f-gaebe",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "auftreten"
+          ],
+          "explanation": "«auftreten», esibirsi, fa il perfetto con «sein»: «ich bin aufgetreten», quindi «ich wäre aufgetreten». La condizione sta in «ohne Kostüm».",
+          "prompt": "Ohne Kostüm ___ ich nie aufgetreten. (Konjunktiv II)",
+          "answers": [
+            "wäre"
+          ],
+          "full": "Ohne Kostüm wäre ich nie aufgetreten.",
+          "id": "wenn-ich-regisseur-waere-f-waere",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "drama"
+          ],
+          "explanation": "«gefallen» ha l'ausiliare «haben»: «hätte … gefallen». La condizione sta in «Mit einem anderen Ende».",
+          "prompt": "Mit einem anderen Ende ___ mir das Drama besser gefallen. (Konjunktiv II)",
+          "answers": [
+            "hätte"
+          ],
+          "full": "Mit einem anderen Ende hätte mir das Drama besser gefallen.",
+          "id": "wenn-ich-regisseur-waere-f-haette",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "drehbuch"
+          ],
+          "explanation": "Un desiderio: «wenn», «nur» o «doch» e il Konjunktiv II in fondo. La seconda metà della frase non serve.",
+          "prompt": "Se solo la sceneggiatura fosse migliore!",
+          "answers": [
+            "Wenn das Drehbuch nur besser wäre!",
+            "Wenn nur das Drehbuch besser wäre!",
+            "Wenn das Drehbuch doch besser wäre!",
+            "Wenn doch das Drehbuch besser wäre!",
+            "Wenn das Drehbuch doch nur besser wäre!",
+            "Wenn doch nur das Drehbuch besser wäre!",
+            "Wäre das Drehbuch nur besser!",
+            "Wäre das Drehbuch doch besser!",
+            "Wäre das Drehbuch doch nur besser!",
+            "Ich wünschte, das Drehbuch wäre besser."
+          ],
+          "full": "Wenn das Drehbuch nur besser wäre!",
+          "id": "wenn-ich-regisseur-waere-t-drehbuch",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "komoedie",
+            "auffuehren"
+          ],
+          "explanation": "«An deiner Stelle» o «Wenn ich du wäre»: poi «würde» + infinito. Al passato: «hätte ich eine Komödie aufgeführt».",
+          "prompt": "Al posto tuo metterei in scena una commedia.",
+          "answers": [
+            "An deiner Stelle würde ich eine Komödie aufführen.",
+            "An deiner Stelle würde ich eine Komödie auf die Bühne bringen.",
+            "Ich würde an deiner Stelle eine Komödie aufführen.",
+            "Wenn ich du wäre, würde ich eine Komödie aufführen.",
+            "Wenn ich an deiner Stelle wäre, würde ich eine Komödie aufführen.",
+            "Ich würde eine Komödie aufführen, wenn ich du wäre."
+          ],
+          "full": "An deiner Stelle würde ich eine Komödie aufführen.",
+          "id": "wenn-ich-regisseur-waere-t-komoedie",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "oper"
+          ],
+          "explanation": "Far fare qualcosa: infinito + «lassen», senza «zu». Con «würde» i due infiniti stanno in fondo: «singen lassen».",
+          "prompt": "Farei cantare l'opera in italiano.",
+          "answers": [
+            "Ich würde die Oper auf Italienisch singen lassen.",
+            "Ich ließe die Oper auf Italienisch singen.",
+            "Die Oper würde ich auf Italienisch singen lassen."
+          ],
+          "full": "Ich würde die Oper auf Italienisch singen lassen.",
+          "id": "wenn-ich-regisseur-waere-t-oper",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "premiere"
+          ],
+          "explanation": "Con la virgola: «Wenn die Premiere schon morgen wäre, hätte ich große Angst.» I due verbi si incontrano a metà della frase.",
+          "prompt": "Se la prima fosse già domani, avrei molta paura.",
+          "words": [
+            "Angst",
+            "große",
+            "schon",
+            "Premiere",
+            "Wenn",
+            "hätte",
+            "die",
+            "morgen",
+            "wäre",
+            "ich"
+          ],
+          "answer": [
+            "Wenn",
+            "die",
+            "Premiere",
+            "schon",
+            "morgen",
+            "wäre",
+            "hätte",
+            "ich",
+            "große",
+            "Angst"
+          ],
+          "orders": [
+            [
+              "ich",
+              "hätte",
+              "große",
+              "Angst",
+              "Wenn",
+              "die",
+              "Premiere",
+              "schon",
+              "morgen",
+              "wäre"
+            ],
+            [
+              "Wenn",
+              "schon",
+              "morgen",
+              "die",
+              "Premiere",
+              "wäre",
+              "hätte",
+              "ich",
+              "große",
+              "Angst"
+            ],
+            [
+              "ich",
+              "hätte",
+              "große",
+              "Angst",
+              "Wenn",
+              "schon",
+              "morgen",
+              "die",
+              "Premiere",
+              "wäre"
+            ],
+            [
+              "Wenn",
+              "morgen",
+              "schon",
+              "die",
+              "Premiere",
+              "wäre",
+              "hätte",
+              "ich",
+              "große",
+              "Angst"
+            ],
+            [
+              "ich",
+              "hätte",
+              "große",
+              "Angst",
+              "Wenn",
+              "morgen",
+              "schon",
+              "die",
+              "Premiere",
+              "wäre"
+            ],
+            [
+              "Wenn",
+              "die",
+              "Premiere",
+              "morgen",
+              "schon",
+              "wäre",
+              "hätte",
+              "ich",
+              "große",
+              "Angst"
+            ],
+            [
+              "ich",
+              "hätte",
+              "große",
+              "Angst",
+              "Wenn",
+              "die",
+              "Premiere",
+              "morgen",
+              "schon",
+              "wäre"
+            ]
+          ],
+          "id": "wenn-ich-regisseur-waere-r-premiere",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "rolle"
+          ],
+          "explanation": "«hätte» + participio: «hätte … angenommen». «nicht» sta dopo l'oggetto e prima del participio.",
+          "prompt": "Al posto suo non avrei accettato la parte. (di lui)",
+          "words": [
+            "die",
+            "angenommen",
+            "hätte",
+            "ich",
+            "An",
+            "Stelle",
+            "Rolle",
+            "nicht",
+            "seiner"
+          ],
+          "answer": [
+            "An",
+            "seiner",
+            "Stelle",
+            "hätte",
+            "ich",
+            "die",
+            "Rolle",
+            "nicht",
+            "angenommen"
+          ],
+          "orders": [
+            [
+              "ich",
+              "hätte",
+              "An",
+              "seiner",
+              "Stelle",
+              "die",
+              "Rolle",
+              "nicht",
+              "angenommen"
+            ],
+            [
+              "ich",
+              "hätte",
+              "die",
+              "Rolle",
+              "An",
+              "seiner",
+              "Stelle",
+              "nicht",
+              "angenommen"
+            ],
+            [
+              "die",
+              "Rolle",
+              "hätte",
+              "ich",
+              "An",
+              "seiner",
+              "Stelle",
+              "nicht",
+              "angenommen"
+            ]
+          ],
+          "id": "wenn-ich-regisseur-waere-r-rolle",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "auffuehrung",
+            "theaterstueck"
+          ],
+          "explanation": "«das Theaterstück» è il testo, «die Aufführung» la serata a teatro. «Ich hätte … kürzer gemacht»: io l'avrei accorciata.",
+          "spoken": "Das Theaterstück war gut, aber die Aufführung dauerte zu lange. Ich hätte das Ende viel kürzer gemacht.",
+          "options": [
+            "Il testo era buono, ma lo spettacolo era troppo lungo.",
+            "Lo spettacolo era bello e troppo breve.",
+            "Il finale era la parte migliore dello spettacolo.",
+            "Il testo non era buono, ma gli attori sono piaciuti."
+          ],
+          "answer": 0,
+          "id": "wenn-ich-regisseur-waere-h-auffuehrung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "buehne",
+            "regisseur"
+          ],
+          "explanation": "In «Regisseurin» la «g» suona come la seconda «g» di «garage» e «eu» come «ö». In «Bühne» la «ü» è lunga: lo mostra la «h».",
+          "spoken": "Die Regisseurin steht allein auf der Bühne.",
+          "answers": [
+            "Die Regisseurin steht allein auf der Bühne.",
+            "Die Regisseurin steht alleine auf der Bühne."
+          ],
+          "id": "wenn-ich-regisseur-waere-d-buehne",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "ein-beruehrendes-konzert",
+      "title": "Un concerto commovente",
+      "canDo": "So descrivere un concerto o un festival con aggettivi vivi e precisi.",
+      "topic": "personal",
+      "grammar": "Un verbo può diventare un aggettivo vivo. Con l'infinito + «-d» + desinenza la cosa agisce: «ein berührendes Konzert», un concerto che commuove; «tanzende Kinder», bambini che ballano. Con il participio passato la cosa ha ricevuto l'effetto: «begeisterte Zuschauer», spettatori entusiasti. La desinenza è quella di ogni aggettivo e non si può lasciare via: «ein berührendes Konzert», «mit wachsendem Interesse». Senza articolo il dativo prende «-em», «-er» e al plurale «-en»: «vor begeisterten Zuschauern». Altri aggettivi nascono con un suffisso: «-los» è senza, «erfolglos»; «-voll» è pieno di, «sinnvoll»; «-lich» e «-ig» danno una qualità. Un aggettivo può anche fare da nome, con la maiuscola: «Das Schönste war die Zugabe». E per dire l'effetto: «Die Band war sehr laut, sodass man nichts verstand». Attenzione ai nomi di persona in «-ent» e «-ist»: «den Dirigenten», «des Komponisten».",
+      "grammarTag": "participle-present-adjective",
+      "intro": {
+        "text": "Infinito + «-d» + desinenza: «ein berührendes Konzert», «mit wachsendem Interesse». Chi ha ricevuto l'effetto: «begeisterte Zuschauer».",
+        "examples": [
+          {
+            "text": "Es war ein berührendes Konzert.",
+            "translation": "È stato un concerto commovente."
+          },
+          {
+            "text": "Das Orchester spielte vor begeisterten Zuschauern.",
+            "translation": "L'orchestra suonò davanti a spettatori entusiasti."
+          },
+          {
+            "text": "Das Schönste war die Zugabe.",
+            "translation": "La cosa più bella è stata il bis."
+          },
+          {
+            "text": "Die Musik war sehr laut, sodass man nichts verstand.",
+            "translation": "La musica era molto alta, tanto che non si capiva niente."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "festival",
+          "term": "Festival",
+          "meaning": "festival",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Festivals",
+          "examples": [
+            {
+              "text": "Das Festival dauert drei Tage.",
+              "translation": "Il festival dura tre giorni."
+            },
+            {
+              "text": "Im Sommer gibt es hier viele Festivals.",
+              "translation": "D'estate qui ci sono molti festival."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "band",
+          "term": "Band",
+          "meaning": "band, gruppo musicale (si dice all'inglese; «das Band» è il nastro)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Bands",
+          "examples": [
+            {
+              "text": "Die Band spielt seit zehn Jahren zusammen.",
+              "translation": "La band suona insieme da dieci anni."
+            },
+            {
+              "text": "Auf dem Festival spielten zwölf Bands.",
+              "translation": "Al festival suonarono dodici band."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "orchester",
+          "term": "Orchester",
+          "meaning": "orchestra",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Orchester",
+          "examples": [
+            {
+              "text": "Meine Schwester spielt in einem Orchester.",
+              "translation": "Mia sorella suona in un'orchestra."
+            },
+            {
+              "text": "Das Orchester besteht aus dreißig Musikern.",
+              "translation": "L'orchestra è composta da trenta musicisti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "dirigent",
+          "term": "Dirigent",
+          "meaning": "direttore d'orchestra (una donna: «die Dirigentin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Dirigenten",
+          "examples": [
+            {
+              "text": "Der Dirigent begrüßte das Publikum.",
+              "translation": "Il direttore d'orchestra salutò il pubblico."
+            },
+            {
+              "text": "Alle Musiker schauten auf den Dirigenten.",
+              "translation": "Tutti i musicisti guardavano il direttore d'orchestra."
+            }
+          ],
+          "genitive": "Dirigenten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "musiker",
+          "term": "Musiker",
+          "meaning": "musicista (una donna: «die Musikerin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Musiker",
+          "examples": [
+            {
+              "text": "Ihr Vater war Musiker.",
+              "translation": "Suo padre era musicista."
+            },
+            {
+              "text": "Nach dem Konzert waren die Musiker müde, aber glücklich.",
+              "translation": "Dopo il concerto i musicisti erano stanchi ma felici."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "komponist",
+          "term": "Komponist",
+          "meaning": "compositore (una donna: «die Komponistin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Komponisten",
+          "examples": [
+            {
+              "text": "Der Komponist starb sehr jung.",
+              "translation": "Il compositore morì molto giovane."
+            },
+            {
+              "text": "Das war das letzte Werk des Komponisten.",
+              "translation": "Quella fu l'ultima opera del compositore."
+            }
+          ],
+          "genitive": "Komponisten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "melodie",
+          "term": "Melodie",
+          "meaning": "melodia",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Melodien",
+          "examples": [
+            {
+              "text": "Die Melodie ist einfach und schön.",
+              "translation": "La melodia è semplice e bella."
+            },
+            {
+              "text": "Kennst du diese alte Melodie?",
+              "translation": "Conosci questa vecchia melodia?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rhythmus",
+          "term": "Rhythmus",
+          "meaning": "ritmo",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Rhythmen",
+          "examples": [
+            {
+              "text": "Der Rhythmus wird immer schneller.",
+              "translation": "Il ritmo diventa sempre più veloce."
+            },
+            {
+              "text": "Zu diesen Rhythmen muss man einfach tanzen.",
+              "translation": "Con questi ritmi bisogna ballare per forza."
+            }
+          ],
+          "genitive": "Rhythmus"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "klang",
+          "term": "Klang",
+          "meaning": "suono (di uno strumento, di una voce)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Klänge",
+          "examples": [
+            {
+              "text": "Das Instrument hat einen warmen Klang.",
+              "translation": "Lo strumento ha un suono caldo."
+            },
+            {
+              "text": "Ich liebe den Klang ihrer Stimme.",
+              "translation": "Amo il suono della sua voce."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "auftritt",
+          "term": "Auftritt",
+          "meaning": "esibizione, entrata in scena",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Auftritte",
+          "examples": [
+            {
+              "text": "Der Auftritt des Chors begann um neun.",
+              "translation": "L'esibizione del coro cominciò alle nove."
+            },
+            {
+              "text": "Vor ihrem ersten Auftritt konnte sie nichts essen.",
+              "translation": "Prima della sua prima esibizione non riusciva a mangiare niente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "eintrittskarte",
+          "term": "Eintrittskarte",
+          "meaning": "biglietto d'ingresso",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Eintrittskarten",
+          "examples": [
+            {
+              "text": "Die Eintrittskarte kostet dreißig Euro.",
+              "translation": "Il biglietto d'ingresso costa trenta euro."
+            },
+            {
+              "text": "Ich habe zwei Eintrittskarten für Samstag.",
+              "translation": "Ho due biglietti per sabato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zugabe",
+          "term": "Zugabe",
+          "meaning": "bis (un pezzo in più alla fine di un concerto)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Zugaben",
+          "examples": [
+            {
+              "text": "Das Publikum wollte unbedingt eine Zugabe.",
+              "translation": "Il pubblico voleva assolutamente un bis."
+            },
+            {
+              "text": "Als Zugabe spielte die Band ein altes Lied.",
+              "translation": "Come bis la band suonò una vecchia canzone."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beruehren",
+          "term": "berühren",
+          "meaning": "commuovere, toccare (qualcuno); toccare (una cosa)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "berührt",
+          "preterite": "berührte",
+          "examples": [
+            {
+              "text": "Dieses Lied hat mich sehr berührt.",
+              "translation": "Questa canzone mi ha commosso molto."
+            },
+            {
+              "text": "Bitte berühren Sie die Bilder nicht!",
+              "translation": "Per favore, non tocchi i quadri!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beeindrucken",
+          "term": "beeindrucken",
+          "meaning": "impressionare, colpire",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beeindruckt",
+          "preterite": "beeindruckte",
+          "examples": [
+            {
+              "text": "Der Sänger hat alle beeindruckt.",
+              "translation": "Il cantante ha colpito tutti."
+            },
+            {
+              "text": "Das Orchester beeindruckte das Publikum.",
+              "translation": "L'orchestra colpì il pubblico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "klingen",
+          "term": "klingen",
+          "meaning": "suonare, avere un suono; sembrare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geklungen",
+          "preterite": "klang",
+          "examples": [
+            {
+              "text": "Das alte Klavier klingt noch gut.",
+              "translation": "Il vecchio pianoforte suona ancora bene."
+            },
+            {
+              "text": "Deine Idee klingt interessant.",
+              "translation": "La tua idea sembra interessante."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "melodie"
+          ],
+          "explanation": "La melodia commuove, quindi il participio presente: «berührend», più la desinenza del femminile, «-e». «berührt» è chi è commosso.",
+          "prompt": "«Era una melodia commovente.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Es war eine berührend Melodie.",
+            "Es war eine berührte Melodie.",
+            "Es war eine berührende Melodie.",
+            "Es war eine berührendes Melodie."
+          ],
+          "answer": 2,
+          "id": "ein-beruehrendes-konzert-c-melodie",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "dirigent"
+          ],
+          "explanation": "«der Dirigent» prende «-en» in tutti i casi tranne il nominativo singolare. Il direttore di un ufficio o di una scuola è invece «der Leiter».",
+          "prompt": "«Abbiamo salutato il direttore dell'orchestra.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Wir haben den Dirigenten begrüßt.",
+            "Wir haben den Dirigent begrüßt.",
+            "Wir haben dem Dirigenten begrüßt.",
+            "Wir haben den Dirigents begrüßt."
+          ],
+          "answer": 0,
+          "id": "ein-beruehrendes-konzert-c-dirigent",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "band",
+            "zugabe"
+          ],
+          "explanation": "«die Zugabe» è il bis. «so gut, dass …»: così bravi che. Con «sodass», in una parola, la seconda frase dà l'effetto di tutta la prima.",
+          "prompt": "«Die Band war so gut, dass das Publikum zwei Zugaben wollte.» Che cosa voleva il pubblico?",
+          "optionsIn": "known",
+          "options": [
+            "Altri due biglietti per il concerto.",
+            "Due pause durante il concerto.",
+            "Altri due musicisti nella band.",
+            "Altri due pezzi alla fine del concerto."
+          ],
+          "answer": 3,
+          "id": "ein-beruehrendes-konzert-c-zugabe",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "komponist"
+          ],
+          "explanation": "«wachsend» + la desinenza. «das Interesse» è neutro, e dopo «mit» senza articolo il dativo prende «-em»: «mit wachsendem Interesse».",
+          "prompt": "Das Publikum hörte dem Komponisten mit ___ Interesse zu. (wachsen)",
+          "answers": [
+            "wachsendem"
+          ],
+          "full": "Das Publikum hörte dem Komponisten mit wachsendem Interesse zu.",
+          "id": "ein-beruehrendes-konzert-f-wachsendem",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "orchester"
+          ],
+          "explanation": "Dativo plurale senza articolo: «-en». «begeistert» è un participio passato: gli spettatori hanno ricevuto l'entusiasmo.",
+          "prompt": "Das Orchester spielte vor ___ Zuschauern. (begeistert)",
+          "answers": [
+            "begeisterten"
+          ],
+          "full": "Das Orchester spielte vor begeisterten Zuschauern.",
+          "id": "ein-beruehrendes-konzert-f-begeisterten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "auftritt"
+          ],
+          "explanation": "Il suffisso «-los» vuol dire «senza»: «erfolglos», senza successo. Dopo «bleiben» l'aggettivo non ha desinenza.",
+          "prompt": "Nach dem ersten Auftritt blieb die Band lange ___. (Erfolg + il suffisso per «senza»)",
+          "answers": [
+            "erfolglos"
+          ],
+          "full": "Nach dem ersten Auftritt blieb die Band lange erfolglos.",
+          "id": "ein-beruehrendes-konzert-f-erfolglos",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "klang",
+            "beeindrucken"
+          ],
+          "explanation": "«beeindrucken» vuole l'accusativo. I verbi con «be-» non prendono «ge-»: «hat beeindruckt».",
+          "prompt": "Il suono del pianoforte ha colpito tutti.",
+          "answers": [
+            "Der Klang des Klaviers hat alle beeindruckt.",
+            "Der Klang des Klaviers beeindruckte alle.",
+            "Der Klang von dem Klavier hat alle beeindruckt.",
+            "Der Klang von dem Klavier beeindruckte alle.",
+            "Der Klang vom Klavier hat alle beeindruckt.",
+            "Der Klang vom Klavier beeindruckte alle.",
+            "Alle hat der Klang des Klaviers beeindruckt."
+          ],
+          "full": "Der Klang des Klaviers hat alle beeindruckt.",
+          "id": "ein-beruehrendes-konzert-t-klang",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "eintrittskarte",
+            "festival"
+          ],
+          "explanation": "«keine … mehr»: non più. «die Karte» basta, se si capisce che si tratta dell'ingresso.",
+          "prompt": "Non ci sono più biglietti per il festival.",
+          "answers": [
+            "Es gibt keine Eintrittskarten mehr für das Festival.",
+            "Es gibt keine Eintrittskarten mehr fürs Festival.",
+            "Es gibt keine Karten mehr für das Festival.",
+            "Es gibt keine Karten mehr fürs Festival.",
+            "Es gibt keine Tickets mehr für das Festival.",
+            "Es gibt keine Tickets mehr fürs Festival.",
+            "Für das Festival gibt es keine Eintrittskarten mehr.",
+            "Für das Festival gibt es keine Karten mehr.",
+            "Für das Festival gibt es keine Tickets mehr.",
+            "Fürs Festival gibt es keine Eintrittskarten mehr.",
+            "Fürs Festival gibt es keine Karten mehr.",
+            "Fürs Festival gibt es keine Tickets mehr.",
+            "Es gibt für das Festival keine Eintrittskarten mehr.",
+            "Es gibt für das Festival keine Karten mehr.",
+            "Es gibt für das Festival keine Tickets mehr.",
+            "Es gibt fürs Festival keine Eintrittskarten mehr.",
+            "Es gibt fürs Festival keine Karten mehr.",
+            "Es gibt fürs Festival keine Tickets mehr.",
+            "Es gibt keine Eintrittskarten für das Festival mehr.",
+            "Es gibt keine Eintrittskarten fürs Festival mehr.",
+            "Es gibt keine Karten für das Festival mehr.",
+            "Es gibt keine Karten fürs Festival mehr.",
+            "Es gibt keine Tickets für das Festival mehr.",
+            "Es gibt keine Tickets fürs Festival mehr."
+          ],
+          "full": "Es gibt keine Eintrittskarten mehr für das Festival.",
+          "id": "ein-beruehrendes-konzert-t-eintrittskarte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "klingen",
+            "rhythmus"
+          ],
+          "explanation": "«klingen» + aggettivo senza desinenza: «klingt traurig». «der Rhythmus» si scrive con due «h» e una «y».",
+          "prompt": "La canzone suona triste, ma il ritmo è veloce.",
+          "answers": [
+            "Das Lied klingt traurig, aber der Rhythmus ist schnell.",
+            "Das Lied klingt traurig, doch der Rhythmus ist schnell.",
+            "Das Lied klingt traurig, der Rhythmus ist aber schnell.",
+            "Das Lied klingt traurig, der Rhythmus aber ist schnell.",
+            "Das Lied klingt traurig, der Rhythmus ist jedoch schnell.",
+            "Das Lied klingt traurig, der Rhythmus ist allerdings schnell."
+          ],
+          "full": "Das Lied klingt traurig, aber der Rhythmus ist schnell.",
+          "id": "ein-beruehrendes-konzert-t-klingen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "musiker",
+            "auftritt"
+          ],
+          "explanation": "«Das Schönste»: l'aggettivo fa da nome e prende la maiuscola. «der jungen Musiker» è un genitivo plurale.",
+          "prompt": "La cosa più bella è stata l'esibizione dei giovani musicisti.",
+          "words": [
+            "der",
+            "Das",
+            "jungen",
+            "Auftritt",
+            "Schönste",
+            "Musiker",
+            "war",
+            "der"
+          ],
+          "answer": [
+            "Das",
+            "Schönste",
+            "war",
+            "der",
+            "Auftritt",
+            "der",
+            "jungen",
+            "Musiker"
+          ],
+          "orders": [
+            [
+              "der",
+              "Auftritt",
+              "der",
+              "jungen",
+              "Musiker",
+              "war",
+              "Das",
+              "Schönste"
+            ]
+          ],
+          "id": "ein-beruehrendes-konzert-r-musiker",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "band",
+            "beruehren"
+          ],
+          "explanation": "«sodass» introduce l'effetto: la band arrivò tardi, e per questo si cominciò alle dieci. «uns berührt»: ci ha commosso.",
+          "spoken": "Die Band kam zu spät, sodass das Konzert erst um zehn begann. Aber dann hat uns schon das erste Lied sehr berührt.",
+          "options": [
+            "Il concerto è cominciato in orario, ma la prima canzone non è piaciuta.",
+            "Il concerto è cominciato tardi, ma la prima canzone li ha subito commossi.",
+            "La band non è venuta, così il concerto è stato annullato.",
+            "Il concerto è finito alle dieci, dopo una canzone molto triste."
+          ],
+          "answer": 1,
+          "id": "ein-beruehrendes-konzert-h-band",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "festival"
+          ],
+          "explanation": "«das Festival», neutro, plurale «die Festivals». In italiano è maschile; anche «das Konzert» e «das Orchester» sono neutri.",
+          "noun": "Festival",
+          "answer": "neuter",
+          "id": "ein-beruehrendes-konzert-g-festival",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "orchester",
+            "melodie"
+          ],
+          "explanation": "In «Orchester» il «ch» di solito si dice «k», e l'accento cade su «-ches-». In «Melodie» l'accento cade sulla fine, con una «i» lunga.",
+          "phrase": "Das Orchester spielt eine berührende Melodie.",
+          "meaning": "L'orchestra suona una melodia commovente.",
+          "id": "ein-beruehrendes-konzert-p-orchester",
+          "skill": "speaking",
+          "activity": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "rueckblick-und-ausblick",
+      "title": "Uno sguardo indietro e uno avanti",
+      "canDo": "So scrivere un testo personale di più paragrafi su ciò che ho imparato e sui miei progetti.",
+      "topic": "education",
+      "grammar": "Questa è l'ultima lezione del livello B1. Adesso sai raccontare una storia al preterito, presentare un libro con le frasi relative, dire che cosa faresti e che cosa avresti fatto, descrivere le cose con precisione, dare le ragioni di un'opinione. Per farne un testo di più paragrafi servono le parole che collegano. Quando aprono la frase, «trotzdem», «deshalb», «außerdem», «allerdings», «also» e «sonst» vogliono subito il verbo: «Das erste Jahr war schwer. Trotzdem habe ich weitergemacht». «da» dà una ragione, spesso all'inizio, e manda il verbo in fondo: «Da ich jeden Tag lese, verstehe ich mehr». «sobald» è appena, «solange» è finché. In mezzo alla frase il tempo sta di solito prima del luogo: «Ich lerne abends zu Hause». Per i progetti: «Ich habe vor, … zu …», «Ich nehme mir vor, … zu …» e il futuro con «werden». Un paragrafo per il passato, uno per ciò che hai capito, uno per i progetti: il testo c'è già.",
+      "grammarTag": "connector-adverbs",
+      "intro": {
+        "text": "In apertura: «Trotzdem», «Deshalb», «Außerdem», «Allerdings» + verbo. «Da», «Sobald», «Solange»: verbo in fondo. Progetti: «… zu» + infinito, «werden».",
+        "examples": [
+          {
+            "text": "Das erste Jahr war schwer. Trotzdem habe ich weitergemacht.",
+            "translation": "Il primo anno è stato duro. Eppure sono andato avanti."
+          },
+          {
+            "text": "Da ich jeden Tag etwas lese, verstehe ich immer mehr.",
+            "translation": "Siccome ogni giorno leggo qualcosa, capisco sempre di più."
+          },
+          {
+            "text": "Ich nehme mir vor, jede Woche einen Text zu schreiben.",
+            "translation": "Mi propongo di scrivere un testo ogni settimana."
+          },
+          {
+            "text": "Sobald ich Zeit habe, werde ich einen Roman auf Deutsch lesen.",
+            "translation": "Appena avrò tempo leggerò un romanzo in tedesco."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rueckblick",
+          "term": "Rückblick",
+          "meaning": "sguardo indietro, retrospettiva",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Rückblicke",
+          "examples": [
+            {
+              "text": "Im Rückblick war das erste Jahr das schwerste.",
+              "translation": "A guardare indietro, il primo anno è stato il più duro."
+            },
+            {
+              "text": "Die Zeitung bringt im Dezember einen Rückblick auf das Jahr.",
+              "translation": "A dicembre il giornale pubblica una retrospettiva dell'anno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausblick",
+          "term": "Ausblick",
+          "meaning": "sguardo al futuro, prospettiva; anche: vista, panorama",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Ausblicke",
+          "examples": [
+            {
+              "text": "Am Ende gab sie einen Ausblick auf die Zukunft.",
+              "translation": "Alla fine diede uno sguardo al futuro."
+            },
+            {
+              "text": "Vom Balkon hat man einen schönen Ausblick auf den See.",
+              "translation": "Dal balcone si ha una bella vista sul lago."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hoehepunkt",
+          "term": "Höhepunkt",
+          "meaning": "momento culminante, momento più bello",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Höhepunkte",
+          "examples": [
+            {
+              "text": "Der Höhepunkt des Abends war das Konzert.",
+              "translation": "Il momento più bello della serata è stato il concerto."
+            },
+            {
+              "text": "Unsere Reise hatte viele Höhepunkte.",
+              "translation": "Il nostro viaggio ha avuto molti momenti speciali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erkenntnis",
+          "term": "Erkenntnis",
+          "meaning": "ciò che si è capito, conoscenza acquisita",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Erkenntnisse",
+          "examples": [
+            {
+              "text": "Meine wichtigste Erkenntnis: Aus Fehlern lernt man.",
+              "translation": "La cosa più importante che ho capito: dagli errori si impara."
+            },
+            {
+              "text": "Die Wissenschaftler haben neue Erkenntnisse gewonnen.",
+              "translation": "I ricercatori sono arrivati a nuove conoscenze."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bilanz",
+          "term": "Bilanz",
+          "meaning": "bilancio (dei conti o di un periodo)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Bilanzen",
+          "examples": [
+            {
+              "text": "Nach einem Jahr ziehe ich eine gute Bilanz.",
+              "translation": "Dopo un anno faccio un bilancio positivo."
+            },
+            {
+              "text": "Die Bilanz der Firma ist besser als im letzten Jahr.",
+              "translation": "Il bilancio dell'azienda è migliore dell'anno scorso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "motivation",
+          "term": "Motivation",
+          "meaning": "motivazione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Motivationen",
+          "examples": [
+            {
+              "text": "Am Anfang war meine Motivation sehr groß.",
+              "translation": "All'inizio la mia motivazione era molto grande."
+            },
+            {
+              "text": "Ohne Ziel fehlt mir die Motivation.",
+              "translation": "Senza un obiettivo mi manca la motivazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ehrgeiz",
+          "term": "Ehrgeiz",
+          "meaning": "ambizione (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Ehrgeize",
+          "examples": [
+            {
+              "text": "Sie hat Talent und viel Ehrgeiz.",
+              "translation": "Ha talento e molta ambizione."
+            },
+            {
+              "text": "Ihm fehlt der Ehrgeiz.",
+              "translation": "Gli manca l'ambizione."
+            }
+          ],
+          "genitive": "Ehrgeizes"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausdauer",
+          "term": "Ausdauer",
+          "meaning": "costanza, resistenza (senza plurale)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Für eine neue Sprache braucht man Ausdauer.",
+              "translation": "Per una lingua nuova ci vuole costanza."
+            },
+            {
+              "text": "Beim Wandern zeigt mein Vater viel Ausdauer.",
+              "translation": "Nelle escursioni mio padre mostra molta resistenza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vorhaben-plan",
+          "term": "Vorhaben",
+          "meaning": "progetto, proposito",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Vorhaben",
+          "examples": [
+            {
+              "text": "Das ist ein schwieriges Vorhaben.",
+              "translation": "È un progetto difficile."
+            },
+            {
+              "text": "Sie erzählte von ihren Vorhaben für das nächste Jahr.",
+              "translation": "Raccontò dei suoi progetti per l'anno successivo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vorsatz",
+          "term": "Vorsatz",
+          "meaning": "(buon) proposito",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Vorsätze",
+          "examples": [
+            {
+              "text": "Im Januar haben viele Leute gute Vorsätze.",
+              "translation": "A gennaio molta gente ha buoni propositi."
+            },
+            {
+              "text": "Mein Vorsatz ist einfach: jeden Tag eine Seite lesen.",
+              "translation": "Il mio proposito è semplice: leggere una pagina al giorno."
+            }
+          ],
+          "genitive": "Vorsatzes"
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vornehmen",
+          "term": "vornehmen",
+          "meaning": "sich etwas vornehmen: proporsi qualcosa",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "vorgenommen",
+          "preterite": "nahm vor",
+          "present": {
+            "er": "nimmt vor"
+          },
+          "reflexive": true,
+          "contrast": [
+            "reflexive-dative"
+          ],
+          "examples": [
+            {
+              "text": "Ich habe mir viel vorgenommen.",
+              "translation": "Mi sono proposto molte cose."
+            },
+            {
+              "text": "Nimm dir nicht zu viel vor!",
+              "translation": "Non proporti troppe cose!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "fortsetzen",
+          "term": "fortsetzen",
+          "meaning": "continuare, proseguire (una cosa cominciata)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "fortgesetzt",
+          "preterite": "setzte fort",
+          "examples": [
+            {
+              "text": "Nach der Pause setzen wir die Diskussion fort.",
+              "translation": "Dopo la pausa continuiamo la discussione."
+            },
+            {
+              "text": "Sie hat ihr Studium in einer anderen Stadt fortgesetzt.",
+              "translation": "Ha proseguito gli studi in un'altra città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vertiefen",
+          "term": "vertiefen",
+          "meaning": "approfondire",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vertieft",
+          "preterite": "vertiefte",
+          "examples": [
+            {
+              "text": "Im nächsten Kurs vertiefen wir das Thema.",
+              "translation": "Nel prossimo corso approfondiamo l'argomento."
+            },
+            {
+              "text": "Sie möchte ihre Kenntnisse vertiefen.",
+              "translation": "Vorrebbe approfondire le sue conoscenze."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "anwenden",
+          "term": "anwenden",
+          "meaning": "applicare, usare (una regola, un metodo); esistono anche «wandte an» e «angewandt»",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angewendet",
+          "preterite": "wendete an",
+          "examples": [
+            {
+              "text": "Diese Regel wendet man oft an.",
+              "translation": "Questa regola si applica spesso."
+            },
+            {
+              "text": "Ich habe das neue Wort sofort angewendet.",
+              "translation": "Ho usato subito la parola nuova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beherrschen",
+          "term": "beherrschen",
+          "meaning": "padroneggiare, conoscere a fondo (una lingua, un mestiere)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beherrscht",
+          "preterite": "beherrschte",
+          "examples": [
+            {
+              "text": "Er beherrscht drei Sprachen.",
+              "translation": "Padroneggia tre lingue."
+            },
+            {
+              "text": "Dieses Instrument beherrschen nur wenige.",
+              "translation": "Questo strumento lo padroneggiano in pochi."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "motivation"
+          ],
+          "explanation": "«Trotzdem» apre la frase e vuole subito il verbo. «obwohl» apre una frase secondaria, «trotz» sta davanti a un nome.",
+          "prompt": "«Il corso è difficile. Eppure la mia motivazione resta grande.» Quale versione è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Der Kurs ist schwer. Trotzdem meine Motivation bleibt groß.",
+            "Der Kurs ist schwer. Trotzdem bleibt meine Motivation groß.",
+            "Der Kurs ist schwer. Obwohl bleibt meine Motivation groß.",
+            "Der Kurs ist schwer. Trotz bleibt meine Motivation groß."
+          ],
+          "answer": 1,
+          "id": "rueckblick-und-ausblick-c-motivation",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "rueckblick",
+            "ausblick"
+          ],
+          "explanation": "«zurück» e «Blick»: «der Rückblick» guarda il passato. «der Ausblick» in un testo guarda al futuro; di una casa è la vista.",
+          "prompt": "«Nach dem Rückblick folgt ein kurzer Ausblick.» Di che cosa parla l'ultima parte del testo?",
+          "optionsIn": "known",
+          "options": [
+            "Di quello che è già successo.",
+            "Di quello che si vede dalla finestra.",
+            "Di quello che non è riuscito.",
+            "Di quello che verrà."
+          ],
+          "answer": 3,
+          "id": "rueckblick-und-ausblick-c-ausblick",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "vornehmen"
+          ],
+          "explanation": "«nehmen» è forte: «genommen», quindi «vorgenommen». La persona sta al dativo: «ich habe mir vorgenommen».",
+          "prompt": "Quale parola manca? «Sie hat sich ___, jeden Tag zwei Seiten zu lesen.»",
+          "optionsIn": "learned",
+          "options": [
+            "vorgenommen",
+            "vorgenommt",
+            "vornehmen",
+            "vorzunehmen"
+          ],
+          "answer": 0,
+          "id": "rueckblick-und-ausblick-c-vornehmen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "anwenden"
+          ],
+          "explanation": "All'inizio della frase «da» è molto comune; anche «weil» è giusto. Il verbo va in fondo, poi la principale comincia con «konnte».",
+          "prompt": "___ sie die Regel schon kannte, konnte sie sie sofort anwenden. (poiché)",
+          "answers": [
+            "Da",
+            "Weil"
+          ],
+          "full": "Da sie die Regel schon kannte, konnte sie sie sofort anwenden.",
+          "id": "rueckblick-und-ausblick-f-da",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ausdauer"
+          ],
+          "explanation": "«solange» vuol dire «per tutto il tempo in cui»; «sobald» sarebbe «appena». Si scrive in una parola.",
+          "prompt": "___ du Ausdauer hast, machst du Fortschritte. (finché)",
+          "answers": [
+            "Solange"
+          ],
+          "full": "Solange du Ausdauer hast, machst du Fortschritte.",
+          "id": "rueckblick-und-ausblick-f-solange",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "vertiefen"
+          ],
+          "explanation": "«Ich habe vor» + «zu» + infinito. «vertiefen» non è separabile: «zu» resta staccato, davanti al verbo.",
+          "prompt": "Ich habe vor, meine Kenntnisse ___. (vertiefen)",
+          "answers": [
+            "zu vertiefen"
+          ],
+          "full": "Ich habe vor, meine Kenntnisse zu vertiefen.",
+          "id": "rueckblick-und-ausblick-f-vertiefen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "fortsetzen"
+          ],
+          "explanation": "Dopo «Trotzdem» viene il verbo: «Trotzdem setze ich den Kurs fort». Per un progetto deciso basta il presente; va bene anche «werde ich … fortsetzen».",
+          "prompt": "Ho poco tempo. Nonostante questo continuerò il corso. (una sola parola per «nonostante questo»)",
+          "answers": [
+            "Ich habe wenig Zeit. Trotzdem setze ich den Kurs fort.",
+            "Ich habe wenig Zeit. Trotzdem mache ich den Kurs weiter.",
+            "Ich habe wenig Zeit. Trotzdem werde ich den Kurs fortsetzen.",
+            "Ich habe wenig Zeit. Trotzdem werde ich den Kurs weitermachen.",
+            "Ich habe wenig Zeit. Dennoch setze ich den Kurs fort.",
+            "Ich habe wenig Zeit. Dennoch mache ich den Kurs weiter.",
+            "Ich habe wenig Zeit. Dennoch werde ich den Kurs fortsetzen.",
+            "Ich habe wenig Zeit. Dennoch werde ich den Kurs weitermachen.",
+            "Ich habe nicht viel Zeit. Trotzdem setze ich den Kurs fort.",
+            "Ich habe nicht viel Zeit. Trotzdem mache ich den Kurs weiter.",
+            "Ich habe nicht viel Zeit. Trotzdem werde ich den Kurs fortsetzen.",
+            "Ich habe nicht viel Zeit. Trotzdem werde ich den Kurs weitermachen.",
+            "Ich habe nicht viel Zeit. Dennoch setze ich den Kurs fort.",
+            "Ich habe nicht viel Zeit. Dennoch mache ich den Kurs weiter.",
+            "Ich habe nicht viel Zeit. Dennoch werde ich den Kurs fortsetzen.",
+            "Ich habe nicht viel Zeit. Dennoch werde ich den Kurs weitermachen.",
+            "Ich habe wenig Zeit. Ich setze den Kurs trotzdem fort.",
+            "Ich habe wenig Zeit. Ich mache den Kurs trotzdem weiter.",
+            "Ich habe wenig Zeit. Ich werde den Kurs trotzdem fortsetzen.",
+            "Ich habe wenig Zeit. Ich werde den Kurs trotzdem weitermachen.",
+            "Ich habe nicht viel Zeit. Ich setze den Kurs trotzdem fort.",
+            "Ich habe nicht viel Zeit. Ich mache den Kurs trotzdem weiter.",
+            "Ich habe nicht viel Zeit. Ich werde den Kurs trotzdem fortsetzen.",
+            "Ich habe nicht viel Zeit. Ich werde den Kurs trotzdem weitermachen.",
+            "Ich habe wenig Zeit. Ich setze trotzdem den Kurs fort.",
+            "Ich habe wenig Zeit. Ich werde trotzdem den Kurs fortsetzen.",
+            "Ich habe nicht viel Zeit. Ich setze trotzdem den Kurs fort.",
+            "Ich habe nicht viel Zeit. Ich werde trotzdem den Kurs fortsetzen."
+          ],
+          "full": "Ich habe wenig Zeit. Trotzdem setze ich den Kurs fort.",
+          "id": "rueckblick-und-ausblick-t-fortsetzen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "beherrschen",
+            "ausdauer"
+          ],
+          "explanation": "«um … zu» + infinito per lo scopo. «ci vuole» si rende con «man braucht» + accusativo.",
+          "prompt": "Per padroneggiare una lingua ci vuole costanza.",
+          "answers": [
+            "Um eine Sprache zu beherrschen, braucht man Ausdauer.",
+            "Man braucht Ausdauer, um eine Sprache zu beherrschen.",
+            "Wenn man eine Sprache beherrschen will, braucht man Ausdauer.",
+            "Wenn man eine Sprache beherrschen möchte, braucht man Ausdauer.",
+            "Man braucht Ausdauer, wenn man eine Sprache beherrschen will.",
+            "Man braucht Ausdauer, wenn man eine Sprache beherrschen möchte.",
+            "Wer eine Sprache beherrschen will, braucht Ausdauer.",
+            "Wer eine Sprache beherrschen möchte, braucht Ausdauer."
+          ],
+          "full": "Um eine Sprache zu beherrschen, braucht man Ausdauer.",
+          "id": "rueckblick-und-ausblick-t-beherrschen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "vorsatz"
+          ],
+          "explanation": "«der Vorsatz» è il buon proposito, «das Vorhaben» più in generale un progetto. L'infinito vuole «zu»: «mehr zu lesen».",
+          "prompt": "Il mio proposito è leggere di più.",
+          "answers": [
+            "Mein Vorsatz ist, mehr zu lesen.",
+            "Mein Vorsatz ist es, mehr zu lesen.",
+            "Mein Vorhaben ist, mehr zu lesen.",
+            "Mein Vorhaben ist es, mehr zu lesen.",
+            "Mein Vorsatz ist: mehr lesen.",
+            "Mein Vorhaben ist: mehr lesen.",
+            "Ich habe mir vorgenommen, mehr zu lesen.",
+            "Ich nehme mir vor, mehr zu lesen."
+          ],
+          "full": "Mein Vorsatz ist, mehr zu lesen.",
+          "id": "rueckblick-und-ausblick-t-vorsatz",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "hoehepunkt"
+          ],
+          "explanation": "«der Höhepunkt des Jahres»: genitivo. «für mich» può aprire la frase o stare dopo il verbo.",
+          "prompt": "Per me il momento più bello dell'anno è stato il viaggio al mare.",
+          "words": [
+            "Der",
+            "Jahres",
+            "des",
+            "für",
+            "Höhepunkt",
+            "mich",
+            "war",
+            "ans",
+            "Meer",
+            "Reise",
+            "die"
+          ],
+          "answer": [
+            "Der",
+            "Höhepunkt",
+            "des",
+            "Jahres",
+            "war",
+            "für",
+            "mich",
+            "die",
+            "Reise",
+            "ans",
+            "Meer"
+          ],
+          "orders": [
+            [
+              "für",
+              "mich",
+              "war",
+              "Der",
+              "Höhepunkt",
+              "des",
+              "Jahres",
+              "die",
+              "Reise",
+              "ans",
+              "Meer"
+            ],
+            [
+              "für",
+              "mich",
+              "war",
+              "die",
+              "Reise",
+              "ans",
+              "Meer",
+              "Der",
+              "Höhepunkt",
+              "des",
+              "Jahres"
+            ],
+            [
+              "die",
+              "Reise",
+              "ans",
+              "Meer",
+              "war",
+              "für",
+              "mich",
+              "Der",
+              "Höhepunkt",
+              "des",
+              "Jahres"
+            ],
+            [
+              "Der",
+              "Höhepunkt",
+              "des",
+              "Jahres",
+              "war",
+              "die",
+              "Reise",
+              "ans",
+              "Meer",
+              "für",
+              "mich"
+            ]
+          ],
+          "id": "rueckblick-und-ausblick-r-hoehepunkt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "vorhaben-plan"
+          ],
+          "explanation": "Nel mezzo della frase di solito prima il tempo, poi il modo e il luogo. «über unsere Vorhaben» sta vicino al verbo a cui appartiene.",
+          "prompt": "Ieri nel corso abbiamo parlato a lungo dei nostri progetti.",
+          "words": [
+            "gesprochen",
+            "Vorhaben",
+            "im",
+            "wir",
+            "Gestern",
+            "über",
+            "haben",
+            "Kurs",
+            "lange",
+            "unsere"
+          ],
+          "answer": [
+            "Gestern",
+            "haben",
+            "wir",
+            "im",
+            "Kurs",
+            "lange",
+            "über",
+            "unsere",
+            "Vorhaben",
+            "gesprochen"
+          ],
+          "orders": [
+            [
+              "wir",
+              "haben",
+              "Gestern",
+              "im",
+              "Kurs",
+              "lange",
+              "über",
+              "unsere",
+              "Vorhaben",
+              "gesprochen"
+            ],
+            [
+              "im",
+              "Kurs",
+              "haben",
+              "wir",
+              "Gestern",
+              "lange",
+              "über",
+              "unsere",
+              "Vorhaben",
+              "gesprochen"
+            ],
+            [
+              "Gestern",
+              "haben",
+              "wir",
+              "lange",
+              "im",
+              "Kurs",
+              "über",
+              "unsere",
+              "Vorhaben",
+              "gesprochen"
+            ],
+            [
+              "wir",
+              "haben",
+              "Gestern",
+              "lange",
+              "im",
+              "Kurs",
+              "über",
+              "unsere",
+              "Vorhaben",
+              "gesprochen"
+            ],
+            [
+              "wir",
+              "haben",
+              "im",
+              "Kurs",
+              "Gestern",
+              "lange",
+              "über",
+              "unsere",
+              "Vorhaben",
+              "gesprochen"
+            ],
+            [
+              "über",
+              "unsere",
+              "Vorhaben",
+              "haben",
+              "wir",
+              "Gestern",
+              "im",
+              "Kurs",
+              "lange",
+              "gesprochen"
+            ],
+            [
+              "über",
+              "unsere",
+              "Vorhaben",
+              "haben",
+              "wir",
+              "Gestern",
+              "lange",
+              "im",
+              "Kurs",
+              "gesprochen"
+            ],
+            [
+              "Gestern",
+              "haben",
+              "wir",
+              "im",
+              "Kurs",
+              "über",
+              "unsere",
+              "Vorhaben",
+              "lange",
+              "gesprochen"
+            ]
+          ],
+          "id": "rueckblick-und-ausblick-r-vorhaben",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "bilanz",
+            "ehrgeiz"
+          ],
+          "explanation": "«allerdings» toglie qualcosa a ciò che è stato appena detto; «also» dà la conseguenza: quindi.",
+          "spoken": "Meine Bilanz ist gut: Ich verstehe viel mehr als vor einem Jahr. Allerdings mache ich beim Schreiben noch Fehler. Aber ich habe Ehrgeiz, also lerne ich weiter.",
+          "options": [
+            "Non è soddisfatta e per questo vuole smettere.",
+            "Scrive senza errori, ma capisce ancora poco.",
+            "È soddisfatta dei progressi e vuole continuare, anche se scrivendo sbaglia ancora.",
+            "È soddisfatta, e adesso vuole fare una pausa."
+          ],
+          "answer": 2,
+          "id": "rueckblick-und-ausblick-h-bilanz",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "erkenntnis"
+          ],
+          "explanation": "«Erkenntnis» viene da «erkennen» e finisce con una «s» sola; il plurale ne ha due: «Erkenntnisse». «helfen» vuole il dativo: «mir».",
+          "spoken": "Diese Erkenntnis hat mir sehr geholfen.",
+          "answers": [
+            "Diese Erkenntnis hat mir sehr geholfen."
+          ],
+          "id": "rueckblick-und-ausblick-d-erkenntnis",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "ausdauer",
+            "vornehmen"
+          ],
+          "explanation": "La vita della regista è al preterito, con «nachdem» e il piuccheperfetto. Trovi relative di ogni tipo («von dem», «deren», «in dem», «alles, was»), un'ipotesi irreale («Wenn sie … aufgehört hätte, gäbe es …») e le parole che collegano: «Da», «Trotzdem», «Dann», «Deshalb», «allerdings».",
+          "passage": "Samstag, spät am Abend. Heute war ich in dem kleinen Theater, von dem meine Kollegin immer erzählt. Gespielt wurde eine Komödie, deren Autorin in unserer Stadt lebt. Da ich zu früh da war, las ich im Programm das Leben der Regisseurin. Nora Valtin wuchs in einem Dorf auf, in dem es kein Theater gab. Nachdem sie die Schule beendet hatte, arbeitete sie in einer Bäckerei und schrieb nachts Gedichte. Mit dreißig zog sie in die Stadt und gründete ein Theater. Das erste Stück wurde in einem alten Laden aufgeführt, und nur neun Zuschauer kamen. Trotzdem machte sie weiter. Zehn Jahre später bekam sie eine Auszeichnung für ihr Werk. Dann ging das Licht aus. Alles, was ich auf der Bühne sah, hat mich berührt. Am besten gefiel mir der Großvater, der seinen Enkeln aus einem Tagebuch vorliest. Der Applaus war lang. Auf dem Weg nach Hause dachte ich noch an Nora Valtin. Wenn sie nach dem ersten Abend aufgehört hätte, gäbe es dieses Theater heute nicht. Deshalb habe ich mir etwas vorgenommen: Ab Montag schreibe ich jeden Tag eine Seite. Vielleicht habe ich wenig Talent. Ausdauer kann man allerdings lernen.",
+          "questions": [
+            {
+              "prompt": "Dove ha letto la storia della regista chi scrive il diario?",
+              "options": [
+                "In un libro che gli ha dato una collega.",
+                "Nel programma, prima dello spettacolo.",
+                "Sul giornale, dopo lo spettacolo."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Che cosa si racconta della prima rappresentazione?",
+              "options": [
+                "C'erano solo nove spettatori, in un vecchio negozio.",
+                "Il teatro era pieno e l'applauso fu lungo.",
+                "La regista ricevette subito un premio."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Quale personaggio è piaciuto di più?",
+              "options": [
+                "Una donna che lavora in una panetteria.",
+                "Un ragazzo che scrive poesie di notte.",
+                "Un nonno che legge un diario ai nipoti."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa ha imparato chi scrive dalla storia della regista?",
+              "options": [
+                "Che senza talento è meglio smettere.",
+                "Che bisogna trasferirsi in città da giovani.",
+                "Che andare avanti può contare più del talento."
+              ],
+              "answer": 2
+            }
+          ],
+          "id": "rueckblick-und-ausblick-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

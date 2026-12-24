@@ -8,10 +8,10 @@ import type { FormKind } from './form-cards.js'
 export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = {
   // backst / bäckst; ich handle / handele, and the like.
   present: new Set(['backen', 'handeln', 'zweifeln', 'lagern', 'erweitern']),
-  // The perfect of a modal verb is normally made with its infinitive (hat kommen können), not with the stored participle; gesendet / gesandt.
-  perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen', 'senden', 'wenden']),
+  // The perfect of a modal verb is normally made with its infinitive (hat kommen können), not with the stored participle; gesendet / gesandt, angewendet / angewandt.
+  perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen', 'senden', 'wenden', 'anwenden']),
   // backte / buk, sendete / sandte.
-  preterite: new Set(['backen', 'senden', 'wenden']),
+  preterite: new Set(['backen', 'senden', 'wenden', 'anwenden']),
   plural: new Set([
     // Pizzas / Pizzen, Konten / Kontos, Balkone / Balkons.
     ...['Pizza', 'Konto', 'Balkon', 'Karton', 'Parfüm', 'Zahnpasta', 'Denkmal', 'Geschmack', 'Park', 'Schal', 'Stau', 'Thema', 'Risiko', 'Visum', 'Wort', 'Taxi', 'Onkel'],
@@ -57,6 +57,7 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Einsamkeit', 'Verzweiflung'],
   ...['Verdacht', 'Flucht', 'Inflation', 'Nachfrage', 'Gedächtnis', 'Abitur'],
   ...['Teilnahme', 'Suche', 'Dauer', 'Service', 'Verständnis', 'Einigung'],
+  ...['Kunst', 'Literatur', 'Applaus', 'Ehrgeiz'],
   ...['Bevölkerung', 'Einwanderung', 'Politik', 'Integration', 'Gleichberechtigung', 'Gerechtigkeit', 'Toleranz', 'Gewalt', 'Würde', 'Frieden'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
