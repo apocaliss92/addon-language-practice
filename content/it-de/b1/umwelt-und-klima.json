@@ -4,13 +4,19 @@
   "level": "B1",
   "id": "umwelt-und-klima",
   "title": "Ambiente e clima",
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; plurals, the comparative of «öffentlich» and the auxiliaries of «pendeln», «schmelzen» and «verbrennen» compared by the reader with the cached German Wiktionary and DWDS pages (DWDS gives «hat / ist gependelt» and a rare plural for Sonnenenergie, Windkraft, Atomkraft, Anzahl); the register and wording of the nine idioms compared with the cached DWDS entries, «la goccia scava la pietra», «darsi la zappa sui piedi», «dare il buon esempio» and «la punta dell'iceberg» with Treccani; genders and other forms judged by the reader; not checked by a native speaker",
+    "fixed": 15,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "eine-bessere-loesung",
       "title": "Una soluzione migliore",
       "canDo": "So confrontare prodotti e abitudini con un comparativo davanti al nome.",
       "topic": "public",
-      "grammar": "In italiano il comparativo si fa con «più»: «una città più pulita». In tedesco il comparativo finisce sempre in «-er», e non si usa mai «mehr» + aggettivo: «sauber» → «sauberer», «sparsam» → «sparsamer». Davanti a un nome il comparativo prende, dopo «-er», la stessa desinenza di un aggettivo qualsiasi: «ein gutes Auto» → «ein besseres Auto»; «eine saubere Stadt» → «eine sauberere Stadt»; «mit einem sparsamen Gerät» → «mit einem sparsameren Gerät». Senza desinenza è sbagliato: non «ein besser Auto». Valgono le forme che conosci già: «gut» → «besser», «hoch» → «höher», «groß» → «größer», «teuer» → «teurer» (ein teureres Auto). «mehr» e «weniger» davanti a un nome restano invece come sono, senza desinenza: «mehr Energie», «weniger Abgase». Il secondo termine si introduce con «als», non con «wie»: «Der Zug ist umweltfreundlicher als das Auto.»",
+      "grammar": "In italiano il comparativo si fa con «più»: «una città più pulita». In tedesco il comparativo si forma con «-er», e non con «mehr» + aggettivo: «sauber» → «sauberer», «sparsam» → «sparsamer». Davanti a un nome il comparativo prende, dopo «-er», la stessa desinenza di un aggettivo qualsiasi: «ein gutes Auto» → «ein besseres Auto»; «eine saubere Stadt» → «eine sauberere Stadt»; «mit einem sparsamen Gerät» → «mit einem sparsameren Gerät». Senza desinenza è sbagliato: non «ein besser Auto». Valgono le forme che conosci già: «gut» → «besser», «hoch» → «höher», «groß» → «größer», «teuer» → «teurer» (ein teureres Auto). «mehr» e «weniger» davanti a un nome restano invece come sono, senza desinenza: «mehr Energie», «weniger Abgase». Il secondo termine si introduce con «als», non con «wie»: «Der Zug ist umweltfreundlicher als das Auto.»",
       "grammarTag": "comparative-attributive",
       "intro": {
         "text": "Davanti a un nome il comparativo è «-er» + la desinenza normale dell'aggettivo: «ein besseres Auto», «eine sauberere Stadt». Mai «mehr» + aggettivo.",
@@ -489,7 +495,10 @@
           "answers": [
             "Die Erwärmung der Erde ist eine Gefahr für alle.",
             "Für alle ist die Erwärmung der Erde eine Gefahr.",
-            "Die Erderwärmung ist eine Gefahr für alle."
+            "Die Erderwärmung ist eine Gefahr für alle.",
+            "Die Erwärmung der Erde ist für alle eine Gefahr.",
+            "Die Erderwärmung ist für alle eine Gefahr.",
+            "Für alle ist die Erderwärmung eine Gefahr."
           ],
           "full": "Die Erwärmung der Erde ist eine Gefahr für alle.",
           "id": "eine-bessere-loesung-t-erwaermung",
@@ -545,6 +554,16 @@
               "einer",
               "sparsameren",
               "Heizung"
+            ],
+            [
+              "Wir",
+              "senken",
+              "mit",
+              "einer",
+              "sparsameren",
+              "Heizung",
+              "den",
+              "Verbrauch"
             ]
           ],
           "id": "eine-bessere-loesung-r-verbrauch",
@@ -811,8 +830,8 @@
               "translation": "L'aumento del traffico è un problema per la città."
             },
             {
-              "text": "Die Experten erwarten eine Zunahme der Temperaturen.",
-              "translation": "Gli esperti si aspettano un aumento delle temperature."
+              "text": "Die Experten erwarten eine Zunahme der Stürme.",
+              "translation": "Gli esperti si aspettano un aumento delle tempeste."
             }
           ]
         },
@@ -1066,7 +1085,7 @@
             "hoch",
             "je"
           ],
-          "explanation": "Dopo «je» ci vuole il comparativo: «hoch» → «höher», senza la «c». Qui non c'è un nome subito dopo, quindi niente desinenza.",
+          "explanation": "Dopo «je» ci vuole il comparativo: «hoch» → «höher», senza la «c». Qui «höher» sta con «sind», non accompagna un nome: quindi niente desinenza.",
           "prompt": "Je ___ die Preise sind, desto weniger kaufen die Leute. (hoch: più ...)",
           "answers": [
             "höher"
@@ -1174,7 +1193,7 @@
             "je",
             "desto"
           ],
-          "explanation": "«ist» chiude la metà con «je». Dopo «desto» viene «weniger Autos», tutto insieme, e subito il verbo «fahren».",
+          "explanation": "«Je höher die Anzahl der Busse ist, desto weniger Autos fahren.» «ist» chiude la metà con «je». Dopo «desto» viene «weniger Autos», tutto insieme, e subito il verbo «fahren».",
           "prompt": "Più alto è il numero degli autobus, meno macchine circolano.",
           "words": [
             "höher",
@@ -1260,7 +1279,7 @@
           },
           {
             "text": "Die neue Heizung ist sowohl sparsam als auch leise.",
-            "translation": "Il riscaldamento nuovo è sia parsimonioso sia silenzioso."
+            "translation": "Il riscaldamento nuovo è sia a basso consumo sia silenzioso."
           },
           {
             "text": "Weder die Kohle noch das Erdöl ist sauber.",
@@ -1395,7 +1414,7 @@
           "examples": [
             {
               "text": "Früher heizten viele Leute mit Kohle.",
-              "translation": "Una volta molta gente riscaldava a carbone."
+              "translation": "Una volta molta gente riscaldava la casa a carbone."
             },
             {
               "text": "Wer Kohle verbrennt, verschmutzt die Luft.",
@@ -1539,11 +1558,11 @@
           "examples": [
             {
               "text": "Im Winter heizen wir nur abends.",
-              "translation": "D'inverno riscaldiamo solo la sera."
+              "translation": "D'inverno accendiamo il riscaldamento solo la sera."
             },
             {
               "text": "Die Nachbarn heizen noch mit Öl.",
-              "translation": "I vicini riscaldano ancora a gasolio."
+              "translation": "I vicini riscaldano ancora la casa a gasolio."
             }
           ]
         },
@@ -1729,7 +1748,9 @@
           "prompt": "Il sole è una fonte di energia pulita.",
           "answers": [
             "Die Sonne ist eine saubere Quelle für Energie.",
-            "Die Sonne ist eine saubere Energiequelle."
+            "Die Sonne ist eine saubere Energiequelle.",
+            "Die Sonne ist eine Quelle für saubere Energie.",
+            "Die Sonne ist eine Quelle sauberer Energie."
           ],
           "full": "Die Sonne ist eine saubere Quelle für Energie.",
           "id": "sowohl-sonne-als-auch-wind-t-quelle",
@@ -1777,6 +1798,14 @@
               "Windräder",
               "ohne",
               "Abgase"
+            ],
+            [
+              "Die",
+              "Windräder",
+              "erzeugen",
+              "ohne",
+              "Abgase",
+              "Strom"
             ]
           ],
           "id": "sowohl-sonne-als-auch-wind-r-windrad",
@@ -1815,7 +1844,19 @@
           ],
           "id": "sowohl-sonne-als-auch-wind-r-heizung",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Weder",
+              "Öl",
+              "noch",
+              "Gas",
+              "verbraucht",
+              "die",
+              "neue",
+              "Heizung"
+            ]
+          ]
         },
         {
           "type": "listening",
@@ -1897,7 +1938,7 @@
       "title": "O l'autobus o la bici",
       "canDo": "So presentare due alternative e ammettere un limite: è vero che..., ma...",
       "topic": "public",
-      "grammar": "Per presentare due alternative, «o ... o», il tedesco usa «entweder ... oder»: «Ich fahre entweder mit dem Bus oder mit dem Rad.» Il primo «o» è «entweder»: non si dice «oder ... oder». Se «entweder» apre la frase, di solito il verbo viene subito dopo: «Entweder nehmen wir den Zug, oder wir bleiben zu Hause.» È corretto anche «Entweder wir nehmen den Zug, oder ...». Dopo «oder» l'ordine è quello normale: prima il soggetto, poi il verbo. Per ammettere una cosa e subito limitarla, «è vero che ..., ma ...», si usa «zwar ..., aber»: «Der Bus ist zwar langsam, aber er ist billig.» «zwar» sta dopo il verbo; può anche aprire la frase, e allora il verbo lo segue: «Zwar ist der Bus langsam, aber ...». Dopo «aber» l'ordine non cambia: «aber er ist billig». Al posto di «aber» trovi anche «doch». «zwar» da solo, senza la seconda metà, lascia la frase in sospeso.",
+      "grammar": "Per presentare due alternative, «o ... o», il tedesco usa «entweder ... oder»: «Ich fahre entweder mit dem Bus oder mit dem Rad.» Il primo «o» è «entweder»: non si dice «oder ... oder». Se «entweder» apre la frase, di solito il verbo viene subito dopo: «Entweder nehmen wir den Zug, oder wir bleiben zu Hause.» È corretto anche «Entweder wir nehmen den Zug, oder ...». Dopo «oder» l'ordine è quello normale: prima il soggetto, poi il verbo. Per ammettere una cosa e subito limitarla, «è vero che ..., ma ...», si usa «zwar ..., aber»: «Der Bus ist zwar langsam, aber er ist billig.» «zwar» sta di solito dopo il verbo; può anche aprire la frase, e allora il verbo lo segue: «Zwar ist der Bus langsam, aber ...». Dopo «aber» l'ordine non cambia: «aber er ist billig». Al posto di «aber» trovi anche «doch». «zwar» da solo, senza la seconda metà, lascia la frase in sospeso.",
       "grammarTag": "connector-entweder-zwar",
       "intro": {
         "text": "«entweder ... oder» = o ... o (mai «oder ... oder»). «zwar ..., aber» = è vero che ..., ma: dopo «aber» l'ordine resta normale.",
@@ -2195,7 +2236,7 @@
             },
             {
               "text": "Das Land hat neue Radwege gefördert.",
-              "translation": "La regione ha finanziato nuove piste ciclabili."
+              "translation": "La regione (il Land) ha finanziato nuove piste ciclabili."
             }
           ]
         },
@@ -2215,7 +2256,9 @@
               "text": "Ich fahre gern mit öffentlichen Verkehrsmitteln.",
               "translation": "Viaggio volentieri con i mezzi pubblici."
             }
-          ]
+          ],
+          "comparative": "öffentlicher",
+          "superlative": "am öffentlichsten"
         }
       ],
       "exercises": [
@@ -2344,7 +2387,15 @@
             "Entweder nehmen wir den Zug, oder wir bleiben zu Hause.",
             "Entweder nehmen wir den Zug, oder wir bleiben zuhause.",
             "Entweder wir nehmen den Zug, oder wir bleiben zu Hause.",
-            "Entweder wir nehmen den Zug, oder wir bleiben zuhause."
+            "Entweder wir nehmen den Zug, oder wir bleiben zuhause.",
+            "Wir nehmen entweder den Zug, oder wir bleiben zu Hause.",
+            "Wir nehmen entweder den Zug oder bleiben zu Hause.",
+            "Entweder nehmen wir den Zug oder bleiben zu Hause.",
+            "Entweder wir nehmen den Zug oder bleiben zu Hause.",
+            "Wir nehmen entweder den Zug, oder wir bleiben zuhause.",
+            "Wir nehmen entweder den Zug oder bleiben zuhause.",
+            "Entweder nehmen wir den Zug oder bleiben zuhause.",
+            "Entweder wir nehmen den Zug oder bleiben zuhause."
           ],
           "full": "Entweder nehmen wir den Zug, oder wir bleiben zu Hause.",
           "id": "entweder-bus-oder-rad-t-zug",
@@ -2362,7 +2413,9 @@
           "prompt": "La città sostiene il trasporto pubblico locale.",
           "answers": [
             "Die Stadt fördert den öffentlichen Nahverkehr.",
-            "Den öffentlichen Nahverkehr fördert die Stadt."
+            "Den öffentlichen Nahverkehr fördert die Stadt.",
+            "Die Stadt unterstützt den öffentlichen Nahverkehr.",
+            "Den öffentlichen Nahverkehr unterstützt die Stadt."
           ],
           "full": "Die Stadt fördert den öffentlichen Nahverkehr.",
           "id": "entweder-bus-oder-rad-t-nahverkehr",
@@ -2385,7 +2438,11 @@
             "Zwar sind die Lastwagen laut, aber wir brauchen sie.",
             "Zwar sind die Lastwagen laut, doch wir brauchen sie.",
             "Zwar sind Lastwagen laut, aber wir brauchen sie.",
-            "Zwar sind Lastwagen laut, doch wir brauchen sie."
+            "Zwar sind Lastwagen laut, doch wir brauchen sie.",
+            "Es stimmt, dass die Lastwagen laut sind, aber wir brauchen sie.",
+            "Es stimmt, dass Lastwagen laut sind, aber wir brauchen sie.",
+            "Es ist wahr, dass die Lastwagen laut sind, aber wir brauchen sie.",
+            "Es ist wahr, dass Lastwagen laut sind, aber wir brauchen sie."
           ],
           "full": "Die Lastwagen sind zwar laut, aber wir brauchen sie.",
           "id": "entweder-bus-oder-rad-t-lastwagen",
@@ -2451,7 +2508,7 @@
             "fussgaengerzone",
             "zwar-aber"
           ],
-          "explanation": "«zwar» viene dopo il verbo «ist»; «aber» apre la seconda parte. Qui «aber» unisce solo due aggettivi.",
+          "explanation": "«Die Fußgängerzone ist zwar klein, aber sehr schön.» «zwar» viene dopo il verbo «ist»; «aber» apre la seconda parte. Qui «aber» unisce solo due aggettivi.",
           "prompt": "La zona pedonale è sì piccola, però molto bella.",
           "words": [
             "klein",
@@ -2942,11 +2999,11 @@
             "erdbeben"
           ],
           "explanation": "C'è già «so» davanti a «stark»: dopo la virgola basta «dass». «so stark, sodass» sarebbe un doppione.",
-          "prompt": "Das Erdbeben war so stark, ___ viele Häuser zerstört sind. (così ... che)",
+          "prompt": "Das Erdbeben war so stark, ___ viele Häuser zerstört wurden. (così ... che)",
           "answers": [
             "dass"
           ],
-          "full": "Das Erdbeben war so stark, dass viele Häuser zerstört sind.",
+          "full": "Das Erdbeben war so stark, dass viele Häuser zerstört wurden.",
           "id": "so-warm-dass-nichts-waechst-f-dass",
           "skill": "writing",
           "activity": "writing"
@@ -2977,7 +3034,8 @@
           "explanation": "«aussterben» è separabile: «sie sterben aus». Al passato vuole «sein»: «sie sind ausgestorben».",
           "prompt": "Molte specie animali sono minacciate e si estinguono.",
           "answers": [
-            "Viele Tierarten sind bedroht und sterben aus."
+            "Viele Tierarten sind bedroht und sterben aus.",
+            "Viele Tierarten werden bedroht und sterben aus."
           ],
           "full": "Viele Tierarten sind bedroht und sterben aus.",
           "id": "so-warm-dass-nichts-waechst-t-tierart",
@@ -3056,7 +3114,20 @@
           ],
           "id": "so-warm-dass-nichts-waechst-r-wirkung",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Auf",
+              "die",
+              "Ernte",
+              "hat",
+              "die",
+              "Trockenheit",
+              "eine",
+              "starke",
+              "Wirkung"
+            ]
+          ]
         },
         {
           "type": "reorder",
@@ -3064,7 +3135,7 @@
             "bedrohen",
             "deshalb"
           ],
-          "explanation": "Dopo «deshalb» viene subito il verbo: «deshalb müssen alle». Con «sodass» il verbo andrebbe in fondo: «sodass alle weggehen müssen».",
+          "explanation": "«Das Feuer bedroht das Dorf, deshalb müssen alle weggehen.» Dopo «deshalb» viene subito il verbo. Con «sodass» il verbo andrebbe in fondo: «sodass alle weggehen müssen».",
           "prompt": "Il fuoco minaccia il paese, perciò tutti devono andare via.",
           "words": [
             "Dorf",
@@ -3140,7 +3211,7 @@
             "klima"
           ],
           "explanation": "Nel testo trovi «je weniger ..., desto weniger ...», «sowohl ... als auch», «zwar ..., aber», due volte «sodass» con il verbo in fondo e un comparativo davanti a un nome: «eine bessere Zukunft».",
-          "passage": "Das Dorf Hochtal liegt hoch in den Bergen. Früher gab es hier von November bis April Schnee. Heute sind die Winter kürzer und wärmer. Der Gletscher über dem Dorf schmilzt, und im Sommer fehlt oft das Wasser. Je weniger Schnee fällt, desto weniger Touristen kommen. Die Bewohner haben lange diskutiert. Eine einfache Lösung gab es nicht, sodass sie einen neuen Plan brauchten. Jetzt hat das Dorf sowohl eine Solaranlage als auch zwei Windräder. Sie erzeugen sauberen Strom für alle Häuser. Ein kleiner Bus fährt jede Stunde ins Tal, sodass weniger Autos fahren. Im Sommer kommen jetzt mehr Gäste zum Wandern. Der Winter ist zwar nicht mehr wie früher, aber das Dorf lebt. Die Bewohner hoffen auf eine bessere Zukunft für ihre Kinder. Sie wissen: Ein Dorf allein kann das Klima nicht retten. Aber jeder Schritt zählt.",
+          "passage": "Das Dorf Hochtal liegt hoch in den Bergen. Früher gab es hier von November bis April Schnee. Heute sind die Winter kürzer und wärmer. Der Gletscher über dem Dorf schmilzt, und im Sommer fehlt oft das Wasser. Je weniger Schnee fällt, desto weniger Touristen kommen. Vom Schnee allein konnte das Dorf nicht mehr leben, sodass es einen neuen Plan brauchte. Die Bewohner haben lange diskutiert. Jetzt hat das Dorf sowohl eine Solaranlage als auch zwei Windräder. Sie erzeugen sauberen Strom für alle Häuser. Ein kleiner Bus fährt jede Stunde ins Tal, sodass weniger Autos fahren. Im Sommer kommen jetzt mehr Gäste zum Wandern. Der Winter ist zwar nicht mehr wie früher, aber das Dorf lebt. Die Bewohner hoffen auf eine bessere Zukunft für ihre Kinder. Sie wissen: Ein Dorf allein kann das Klima nicht retten. Aber jeder Schritt zählt.",
           "questions": [
             {
               "prompt": "Che cosa è cambiato a Hochtal?",
