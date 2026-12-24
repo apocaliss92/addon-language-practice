@@ -43,11 +43,26 @@ describe('the list of the stories', () => {
     expect(screen.find('stories-A1')).not.toBeNull()
     expect(screen.find('stories-A2')).not.toBeNull()
     const row = screen.get('story-die-reise')
-    expect(row.props['description']).toMatch(/^\d+ min · Conosci il \d+% delle parole$/)
+    expect(row.props['description']).toMatch(/^\d+ min · Conosci (il |lo |l')\d+% delle parole$/)
     expect(row.props['onPress']).toBeTypeOf('function')
     fire(screen.get('story-der-hund'), 'onPress')
     await screen.settle()
     expect(screen.text()).toContain('Der Hund schläft.')
+  })
+
+  it('says what the stories are without a number of chapters the content does not promise', async () => {
+    expect((await open()).text()).not.toMatch(/tre capitoli|three chapters/)
+  })
+
+  it('writes «lo 0%» and «l\'1%»', async () => {
+    const known = async (n: number): Promise<unknown> => {
+      world.stories = shelfOf(index([header('der-hund', { words: 100, vocabulary: n === 0 ? [] : [{ level: 'A1', lessons: { 'tiere-1': [n, {}] } }] })]))
+      world.progress = { ...world.progress, level: 'A2' }
+      return (await open()).get('story-der-hund').props['description']
+    }
+    expect(await known(0)).toContain('Conosci lo 0% delle parole')
+    expect(await known(1)).toContain("Conosci l'1% delle parole")
+    expect(await known(50)).toContain('Conosci il 50% delle parole')
   })
 
   it('writes the Italian article the number asks for', async () => {

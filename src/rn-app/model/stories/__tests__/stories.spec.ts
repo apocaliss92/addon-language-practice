@@ -8,6 +8,9 @@ import { placeInStory, readStoryChapter } from '../../../../shared/story-progres
 import { ContentCache } from '../../content-cache.js'
 import type { FileStore } from '../../file-store.js'
 import { knownShare, minutesOf, percentOf, storyGroups } from '../coverage.js'
+import { knownKeyOf, percentArticle } from '../percent-article.js'
+import { STORIES_EN } from '../../../i18n/stories-en.js'
+import { STORIES_IT } from '../../../i18n/stories-it.js'
 import { StoryShelf } from '../fetch.js'
 import { firstOf, openingOf, paragraphAt, topsOf, sentencesOf } from '../reader.js'
 
@@ -35,6 +38,25 @@ describe('how much of a story the learner knows', () => {
   it('gives a level its pace', () => {
     expect(minutesOf(header())).toBe(2)
     expect(minutesOf(header({ words: 5 }))).toBe(1)
+  })
+})
+
+describe('the Italian article before a percentage', () => {
+  it('is «lo» before zero, «l\'» before a number said with a vowel, «il» before the others', () => {
+    const all = Array.from({ length: 101 }, (_, n) => n)
+    expect(all.filter((n) => percentArticle(n) === 'lo')).toEqual([0])
+    // uno, otto, undici, ottanta to ottantanove
+    expect(all.filter((n) => percentArticle(n) === 'l')).toEqual([1, 8, 11, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89])
+    expect(all.filter((n) => percentArticle(n) === 'il')).toHaveLength(101 - 14)
+    expect([2, 7, 9, 10, 12, 18, 79, 90, 100].map(percentArticle)).toEqual(Array.from({ length: 9 }, () => 'il'))
+  })
+
+  it('has a sentence for each article in every language of the app', () => {
+    for (const article of ['il', 'l', 'lo'] as const) {
+      expect(STORIES_IT[knownKeyOf(article)]).toContain('{{n}}%')
+      expect(STORIES_EN[knownKeyOf(article)]).toBe('You know {{n}}% of the words')
+    }
+    expect([STORIES_IT[knownKeyOf('il')], STORIES_IT[knownKeyOf('l')], STORIES_IT[knownKeyOf('lo')]]).toEqual(['Conosci il {{n}}% delle parole', "Conosci l'{{n}}% delle parole", 'Conosci lo {{n}}% delle parole'])
   })
 })
 

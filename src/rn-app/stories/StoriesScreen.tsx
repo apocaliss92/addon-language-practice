@@ -4,6 +4,7 @@ import { EmptyState, Icon, KitScreenScroll, ScreenToolbar } from '@dominevo/view
 import { Row } from '../kit.js'
 import type { StoryHeader } from '../../shared/content-schema.js'
 import { percentOf, storyGroups, type StoryEntry } from '../model/stories/coverage.js'
+import { knownKeyOf, percentArticle } from '../model/stories/percent-article.js'
 import { usePractice } from '../practice.js'
 import { usePushedScreen } from '../pushed-screen.js'
 import { ListGroup } from '../review/ListGroup.js'
@@ -11,9 +12,6 @@ import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
 import { StoryReader } from './StoryReader.js'
 import { useLoaded } from './use-loaded.js'
-
-/** The numbers that begin with a vowel in Italian (otto, undici, ottanta to ottantanove) take another article. */
-const knownKey = (n: number): string => (n === 8 || n === 11 || (n >= 80 && n < 90) ? 'stories.knownVowel' : 'stories.known')
 
 /** Read or begun, said with a word and an icon; nothing on a new story. */
 function StateMark({ state }: { readonly state: StoryEntry['state'] }): React.JSX.Element | null {
@@ -61,7 +59,7 @@ export function StoriesScreen({ onBack }: StoriesScreenProps): React.JSX.Element
                   key={story.id}
                   icon="book-open"
                   label={story.title}
-                  description={`${t('stories.minutes', { n: minutes })} · ${t(knownKey(percentOf(known)), { n: percentOf(known) })}`}
+                  description={`${t('stories.minutes', { n: minutes })} · ${t(knownKeyOf(percentArticle(percentOf(known))), { n: percentOf(known) })}`}
                   right={<StateMark state={state} />}
                   last={i === entries.length - 1}
                   onPress={() => setOpen(story)}

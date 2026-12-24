@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
+import { AppState } from 'react-native'
 import { placeInStory } from '../../shared/story-progress.js'
 import { usePractice } from '../practice.js'
 
@@ -7,11 +8,11 @@ const SETTLE_MS = 1500
 
 export interface StoryPlaceKeeper {
   readonly reached: (paragraph: number) => void
-  /** Forgets what waits to be saved: the chapter was finished, and its own save says where to go on. */
+  /** Forgets what waits to be saved: the learner left the chapter by a button, and that button's own save says where to go on. */
   readonly drop: () => void
 }
 
-/** Saves the paragraph reached in a chapter with the learner's progress, a moment after it settles and when the reader closes. */
+/** Saves the paragraph reached in a chapter with the learner's progress: a moment after it settles, when the app goes to the background and when the reader closes. */
 export function useStoryPlace(storyId: string, chapter: string): StoryPlaceKeeper {
   const { update } = usePractice()
   const write = useRef(update)
@@ -41,5 +42,12 @@ export function useStoryPlace(storyId: string, chapter: string): StoryPlaceKeepe
   }, [])
 
   useEffect(() => save, [save])
+  // In the background the timer may never fire, and the app may not come back.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') save()
+    })
+    return () => sub.remove()
+  }, [save])
   return { reached, drop }
 }

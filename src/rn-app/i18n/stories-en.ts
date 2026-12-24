@@ -2,11 +2,12 @@
 export const STORIES_EN: Readonly<Record<string, string>> = {
   'stories.title': 'Stories',
   'stories.rowHint': 'To read and listen to, matched to your words',
-  'stories.intro': 'Short stories in three chapters. The ones you read best with the words you already know come first.',
+  'stories.intro': 'Short stories, in chapters. The ones you read best with the words you already know come first.',
   'stories.minutes': '{{n}} min',
   'stories.known': 'You know {{n}}% of the words',
   /** The Italian article changes before 8, 11 and 80 to 89; English says the same. */
   'stories.knownVowel': 'You know {{n}}% of the words',
+  'stories.knownZero': 'You know {{n}}% of the words',
   'stories.read': 'Read',
   'stories.started': 'Started',
   'stories.none': 'No stories for this course',

@@ -25,6 +25,7 @@ export interface StoryChapterViewProps {
   /** The paragraph the learner had reached. */
   readonly from: number
   readonly onFinish: () => void
+  /** Opens the chapter before this one, and saves it as the place. */
   readonly onPrevious: (() => void) | null
   readonly onBack: () => void
 }
@@ -88,10 +89,11 @@ export function StoryChapterView({ story, index, chapter, from, onFinish, onPrev
     setStopped(null)
     start(reading?.at ?? resume, slow)
   }
-  const finish = (): void => {
+  // Leaving by a button: the voice stops, and the place is the one the button saves, not the paragraph left behind.
+  const leave = (then: () => void): void => {
     stop()
     drop()
-    onFinish()
+    then()
   }
 
   const last = index === story.chapters.length - 1
@@ -130,8 +132,8 @@ export function StoryChapterView({ story, index, chapter, from, onFinish, onPrev
           <StoryWords pair={story.pair} words={chapter.words} />
           <StoryQuestions questions={chapter.questions} />
           <View style={{ gap: spacing.lg }}>
-            <Button label={last ? t('stories.finish') : t('stories.next', { n: index + 2 })} size="lg" onPress={finish} testID="story-next" />
-            {onPrevious === null ? null : <Button label={t('stories.previous', { n: index })} kind="secondary" size="lg" onPress={onPrevious} testID="story-previous" />}
+            <Button label={last ? t('stories.finish') : t('stories.next', { n: index + 2 })} size="lg" onPress={() => leave(onFinish)} testID="story-next" />
+            {onPrevious === null ? null : <Button label={t('stories.previous', { n: index })} kind="secondary" size="lg" onPress={() => leave(onPrevious)} testID="story-previous" />}
           </View>
         </View>
       </ScrollView>

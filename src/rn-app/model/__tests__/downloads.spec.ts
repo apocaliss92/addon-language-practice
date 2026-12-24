@@ -61,4 +61,18 @@ describe('the units of a pair', () => {
     expect(unitRefsOf(catalog, 'en-it', [], {}).map((r) => r.title)).toEqual(['A1-one', 'A2-one'])
     expect(unitRefsOf(null, 'en-it', [], {})).toEqual([])
   })
+
+  it('weighs a unit with the stories placed after it, of its own pair only', () => {
+    const story = (id: string, after: string, bytes: number): Catalog['stories'][number]['files'][number] => ({ id, after, level: 'A1', bytes, hash: `${id}aaaaaaaaaaaaaaaa`.slice(0, 16) })
+    const index = { bytes: 9_000, hash: '0000000000000002' }
+    const withStories: Catalog = {
+      ...catalog,
+      stories: [
+        { pair: 'en-it', index, files: [story('one', 'A1-one', 20_000), story('two', 'A1-one', 5_000), story('three', 'elsewhere', 70_000)] },
+        { pair: 'de-it', index, files: [story('four', 'A1-one', 300_000)] },
+      ],
+    }
+    expect(unitRefsOf(withStories, 'en-it', [], {}).map((r) => [r.id, r.bytes])).toEqual([['A1-one', 625_000], ['A2-one', 600_000]])
+    expect(unitRefsOf(withStories, 'de-it', [], {}).map((r) => [r.id, r.bytes])).toEqual([['A1-one', 900_000]])
+  })
 })

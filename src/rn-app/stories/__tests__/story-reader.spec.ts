@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SpeechEnd } from './voice-double.js'
 import { fire, fireAction, render, type HostNode, type Screen } from '../../test-kit/render.js'
 import { resetWorld, world } from '../../test-kit/world.js'
-import { placeInStory } from '../../../shared/story-progress.js'
+import { placeInStory, readStoryChapter } from '../../../shared/story-progress.js'
+import { emitAppState } from '../../test-kit/react-native.js'
 import { StoryReader } from '../StoryReader.js'
 import { shelfOf, STORY } from './two-chapters.js'
 import { resetVoice, voice } from './voice-double.js'
@@ -186,6 +187,79 @@ describe('the story reader', () => {
     fire(screen.get('story-previous'), 'onPress')
     await screen.settle()
     expect(screen.text()).toContain('Capitolo 1 di 2')
+  })
+
+  it('going back a chapter keeps that chapter as the place, at once, and what waited for the chapter left is forgotten', async () => {
+    world.progress = readStoryChapter(world.progress, 'der-hund', 'der-hund-eins', 'der-hund-zwei', new Date('2030-03-10T10:00:00Z'))
+    const screen = await open()
+    lay(screen)
+    fire(screen.get('story-text'), 'onLayout', { nativeEvent: { layout: { y: 100 } } })
+    scrollTo(screen, 600)
+    fire(screen.get('story-previous'), 'onPress')
+    await screen.settle()
+    expect(world.progress.stories['der-hund']).toMatchObject({ read: ['der-hund-eins'], chapter: 'der-hund-eins', paragraph: 0 })
+    vi.advanceTimersByTime(5000)
+    expect(world.progress.stories['der-hund']).toMatchObject({ chapter: 'der-hund-eins', paragraph: 0 })
+    screen.unmount()
+    expect(world.progress.stories['der-hund']).toMatchObject({ chapter: 'der-hund-eins', paragraph: 0 })
+  })
+
+  it('saves the paragraph reached at once when the app goes to the background', async () => {
+    const screen = await open()
+    lay(screen)
+    fire(screen.get('story-text'), 'onLayout', { nativeEvent: { layout: { y: 100 } } })
+    scrollTo(screen, 600)
+    emitAppState('active')
+    expect(world.progress.stories).toEqual({})
+    emitAppState('background')
+    expect(world.progress.stories['der-hund']).toMatchObject({ chapter: 'der-hund-eins', paragraph: 1 })
+    screen.unmount()
+    const before = world.progress
+    emitAppState('background')
+    expect(world.progress).toBe(before)
+  })
+
+  it('opened at a kept paragraph, a scroll event before the page moved there does not put the place back to the top', async () => {
+    world.progress = placeInStory(world.progress, 'der-hund', { chapter: 'der-hund-eins', paragraph: 1 }, new Date('2030-03-10T10:00:00Z'))
+    const screen = await open()
+    // the list tells where it is before the paragraphs were measured: it is still at the top
+    scrollTo(screen, 0)
+    vi.advanceTimersByTime(5000)
+    expect(world.progress.stories['der-hund']).toMatchObject({ chapter: 'der-hund-eins', paragraph: 1 })
+    // measured, the page is at the kept paragraph; from now on a scroll is the learner's
+    lay(screen)
+    fire(screen.get('story-text'), 'onLayout', { nativeEvent: { layout: { y: 100 } } })
+    scrollTo(screen, 0)
+    vi.advanceTimersByTime(5000)
+    expect(world.progress.stories['der-hund']).toMatchObject({ chapter: 'der-hund-eins', paragraph: 0 })
+  })
+
+  it('the scroll a reading aloud makes is not the learner reaching a paragraph', async () => {
+    const screen = await open()
+    lay(screen)
+    fire(screen.get('story-text'), 'onLayout', { nativeEvent: { layout: { y: 100 } } })
+    fire(screen.get('story-play'), 'onPress')
+    await screen.settle()
+    scrollTo(screen, 600)
+    vi.advanceTimersByTime(5000)
+    expect(world.progress.stories).toEqual({})
+    // stopped, the same scroll is the learner's
+    fire(screen.get('story-play'), 'onPress')
+    await screen.settle()
+    scrollTo(screen, 600)
+    vi.advanceTimersByTime(5000)
+    expect(world.progress.stories['der-hund']).toMatchObject({ chapter: 'der-hund-eins', paragraph: 1 })
+  })
+
+  it('names what the last button does, and writes the heading of the new words like the other headings', async () => {
+    const screen = await open()
+    expect(screen.get('story-next').props['label']).toBe('Vai al capitolo 2')
+    const headings = screen.nodes().filter((n) => n.type === 'Text' && n.props['accessibilityRole'] === 'header')
+    expect(headings.map(textOf)).toEqual(['Morgen', 'Parole nuove', 'Qualche domanda, se ti va'])
+    expect(headings[1]?.props['style']).toEqual(headings[2]?.props['style'])
+    fire(screen.get('story-next'), 'onPress')
+    await screen.settle()
+    expect(screen.get('story-next').props['label']).toBe('Concludi la storia')
   })
 
   it('stops the voice when it closes', async () => {

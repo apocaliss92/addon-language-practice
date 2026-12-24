@@ -2,11 +2,12 @@
 export const STORIES_IT: Readonly<Record<string, string>> = {
   'stories.title': 'Storie',
   'stories.rowHint': 'Da leggere e ascoltare, scelte sulle tue parole',
-  'stories.intro': 'Storie brevi in tre capitoli. Per prime trovi quelle che leggi meglio con le parole che conosci già.',
+  'stories.intro': 'Storie brevi, a capitoli. Per prime trovi quelle che leggi meglio con le parole che conosci già.',
   'stories.minutes': '{{n}} min',
   'stories.known': 'Conosci il {{n}}% delle parole',
-  /** Con l'apostrofo: 8, 11 e da 80 a 89. */
+  /** Con l'apostrofo: 1, 8, 11 e da 80 a 89. Quale articolo: `percentArticle`. */
   'stories.knownVowel': 'Conosci l\'{{n}}% delle parole',
+  'stories.knownZero': 'Conosci lo {{n}}% delle parole',
   'stories.read': 'Letta',
   'stories.started': 'Iniziata',
   'stories.none': 'Nessuna storia per questo corso',
@@ -27,5 +28,5 @@ export const STORIES_IT: Readonly<Record<string, string>> = {
   'stories.wrong': 'La risposta giusta è: {{answer}}',
   'stories.next': 'Vai al capitolo {{n}}',
   'stories.previous': 'Torna al capitolo {{n}}',
-  'stories.finish': 'Fine della storia',
+  'stories.finish': 'Concludi la storia',
 }

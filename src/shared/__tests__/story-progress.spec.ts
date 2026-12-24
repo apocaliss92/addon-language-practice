@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { assemble, keysOf, layoutOf, valuesToWrite } from '../layout.js'
-import { ProgressOpSchema, applyOps, diffOps } from '../progress-ops.js'
+import { MAX_STORIES_PER_OP, ProgressOpSchema, applyOps, diffOps, type ProgressOp } from '../progress-ops.js'
 import { readProgress } from '../progress-read.js'
 import { emptyProgress, mergeProgress, type Progress } from '../progress.js'
 import { coalesceOutbox } from '../sync.js'
@@ -120,5 +120,18 @@ describe('the stories where they are kept', () => {
     const read = readProgress({ ...after, stories: { ...after.stories, bad: { chapter: 7 } } }, 'it-de', NOW)
     expect(Object.keys(read?.progress.stories ?? {})).toEqual(['der-brief'])
     expect(read?.dropped).toEqual([{ part: 'stories', count: 1 }])
+  })
+
+  it('more stories than one operation carries go in several, here and when the queue is squeezed, and the hub refuses one that carries more', () => {
+    const many = Array.from({ length: MAX_STORIES_PER_OP + 1 }, (_, i) => `story-${String(i).padStart(3, '0')}`)
+    const after = many.reduce((progress, id) => placeInStory(progress, id, { chapter: 'one', paragraph: 1 }, NOW), base)
+    const sizes = (ops: readonly ProgressOp[]): number[] => ops.flatMap((op) => (op.op === 'stories' ? [Object.keys(op.stories).length] : []))
+    const ops = diffOps(base, after, ids())
+    expect(sizes(ops)).toEqual([MAX_STORIES_PER_OP, 1])
+    expect(ops.every((op) => ProgressOpSchema.safeParse(op).success)).toBe(true)
+    const one = diffOps(base, placeInStory(base, 'story-zzz', { chapter: 'one', paragraph: 1 }, NOW), ids())
+    expect(sizes(coalesceOutbox([...ops, ...one], ids()))).toEqual([MAX_STORIES_PER_OP, 2])
+    expect(applyOps(base, ops, [], NOW).progress.stories).toEqual(after.stories)
+    expect(ProgressOpSchema.safeParse({ op: 'stories', id: 'x', stories: after.stories }).success).toBe(false)
   })
 })

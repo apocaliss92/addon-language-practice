@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { View } from 'react-native'
 import { EmptyState, ScreenToolbar } from '@dominevo/viewer-kit'
-import type { Story, StoryHeader } from '../../shared/content-schema.js'
+import type { Story, StoryChapter, StoryHeader } from '../../shared/content-schema.js'
 import { practised } from '../../shared/progress.js'
-import { readStoryChapter } from '../../shared/story-progress.js'
+import { placeInStory, readStoryChapter } from '../../shared/story-progress.js'
 import { openingOf } from '../model/stories/reader.js'
 import { usePractice } from '../practice.js'
 import { usePushedScreen } from '../pushed-screen.js'
@@ -25,6 +25,11 @@ function OpenStory({ story, onBack }: { readonly story: Story; readonly onBack: 
     if (next === undefined) onBack()
     else setPlace({ chapter: place.chapter + 1, paragraph: 0 })
   }
+  const before = story.chapters[place.chapter - 1]
+  const previous = (earlier: StoryChapter): void => {
+    update((current, now) => placeInStory(current, story.id, { chapter: earlier.id, paragraph: 0 }, now))
+    setPlace({ chapter: place.chapter - 1, paragraph: 0 })
+  }
   return (
     <StoryChapterView
       key={chapter.id}
@@ -33,7 +38,7 @@ function OpenStory({ story, onBack }: { readonly story: Story; readonly onBack: 
       chapter={chapter}
       from={place.paragraph}
       onFinish={finish}
-      onPrevious={place.chapter === 0 ? null : () => setPlace({ chapter: place.chapter - 1, paragraph: 0 })}
+      onPrevious={before === undefined ? null : () => previous(before)}
       onBack={onBack}
     />
   )
