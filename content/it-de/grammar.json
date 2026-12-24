@@ -1430,6 +1430,48 @@
         "future-prediction",
         "werden-present"
       ]
+    },
+    {
+      "tag": "word-formation-nouns",
+      "label": "-heit, -keit, -schaft, -ung, -chen",
+      "dependsOn": [
+        "nouns-from-verbs",
+        "compound-nouns"
+      ]
+    },
+    {
+      "tag": "word-formation-adjectives",
+      "label": "un-, -los, -bar, -ig, -lich",
+      "dependsOn": [
+        "word-formation-nouns",
+        "adjective-after-sein"
+      ]
+    },
+    {
+      "tag": "conjunction-da",
+      "label": "da: poiché, siccome",
+      "dependsOn": [
+        "subordinate-weil",
+        "subordinate-first"
+      ]
+    },
+    {
+      "tag": "connector-adverbs",
+      "label": "außerdem, sonst, also, allerdings",
+      "dependsOn": [
+        "connector-deshalb",
+        "connector-trotzdem",
+        "inversion-after-time"
+      ]
+    },
+    {
+      "tag": "demonstrative-derselbe",
+      "label": "derselbe, der gleiche",
+      "dependsOn": [
+        "demonstrative-dieser",
+        "adjective-endings-definite",
+        "adjective-endings-dative"
+      ]
     }
   ]
 }
