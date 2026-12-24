@@ -4,6 +4,12 @@
   "level": "B1",
   "id": "leben-im-netz",
   "title": "La vita digitale",
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; the two genders of Laptop, Tablet, Spam and Virus and the plurals Kundendienste, Betrüge, Spams and Süchte compared by the reader with the cached Duden and DWDS pages (Duden gives «meist der» for the computer virus; DWDS calls the plural Betrüge rare); the register, wording and origin notes of the nine idioms compared with the cached Duden and DWDS entries (the DWDS entry of «in aller Munde» has no mark, its older entry under «Mund» says gehoben), «cadere nella rete», «essere sulla bocca di tutti», «per me è arabo», «essere in gamba», «abboccare a un tranello», «essere al corrente» and «gridare ai quattro venti» with Treccani; the plural Privatsphären, the auxiliary of «folgen» for following a profile and other forms judged by the reader; not checked by a native speaker",
+    "fixed": 5,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "ich-lasse-es-reparieren",
@@ -1881,7 +1887,7 @@
             "brauchen",
             "kurs"
           ],
-          "explanation": "«sich» sta subito dopo «Sie»; «nicht» viene prima di «zu registrieren».",
+          "explanation": "«Für diesen Kurs brauchen Sie sich nicht zu registrieren.» «sich» sta subito dopo «brauchen Sie» (o, se cominci con «Sie», subito dopo «brauchen»); «nicht» viene prima di «zu registrieren».",
           "prompt": "Per questo corso non occorre che Lei si registri.",
           "words": [
             "brauchen",
@@ -2213,7 +2219,7 @@
           "pos": "noun",
           "id": "virus",
           "term": "Virus",
-          "meaning": "virus (anche «der Virus»)",
+          "meaning": "virus (anche «der Virus»: per il virus del computer il Duden dà «meist der»)",
           "level": "B1",
           "gender": "neuter",
           "plural": "Viren",
@@ -2322,7 +2328,7 @@
           "pos": "verb",
           "id": "hereinfallen",
           "term": "hereinfallen",
-          "meaning": "cascarci, farsi imbrogliare (auf + acc.: da)",
+          "meaning": "cascarci, farsi imbrogliare (auf + acc.: da); colloquiale",
           "level": "B1",
           "separable": true,
           "auxiliary": "ist",
@@ -2665,7 +2671,7 @@
             "ueberpruefen",
             "glauben"
           ],
-          "explanation": "La frase intera è: «Viele glauben eine Falschmeldung, ohne sie zu überprüfen.» «überprüfen» non è separabile: «zu» resta davanti.",
+          "explanation": "La frase intera è: «Viele glauben eine Falschmeldung, ohne sie zu überprüfen.» «überprüfen» non è separabile: «zu» resta davanti. «etwas glauben» (accusativo) = ritenere vera una cosa; «jemandem» o «einer Warnung glauben» (dativo) = fidarsi di chi parla o avverte.",
           "prompt": "Molti credono a una notizia falsa senza verificarla.",
           "words": [
             "Viele",
@@ -3550,7 +3556,7 @@
             "brauchen"
           ],
           "explanation": "Nel testo trovi le costruzioni dell'unità: «lasse ... liegen», «sehe ... tippen», «Statt ... zu suchen», «brauche kein Foto zu posten», «ohne ... zu lesen», «freue mich darauf, dass».",
-          "passage": "Montag: Ich lasse mein Handy eine Woche im Schrank liegen. Dienstag: Am Morgen klingelt nichts. Ich schlafe bis neun und komme zu spät ins Büro. Mittwoch: Im Bus sehe ich alle Leute tippen. Niemand spricht. Früher war ich auch so. Donnerstag: Ich ärgere mich darüber, dass ich Evas Geburtstag vergessen habe. Früher hat mich die App daran erinnert. Freitag: Ich suche ein neues Café. Statt im Internet zu suchen, frage ich eine alte Frau nach dem Weg. Sie kommt mit, und wir trinken zusammen Tee. Samstag: Ich höre eine Freundin singen. Der Abend ist schön, und ich brauche kein Foto zu posten. Sonntag: Endlich kann ich einschlafen, ohne vorher Nachrichten zu lesen. Sie haben mir nicht gefehlt, aber die Musik im Bus schon. Morgen mache ich das Handy wieder an. Ich freue mich darauf, dass Eva mich anruft. Aber ich brauche nicht sofort zu antworten.",
+          "passage": "Montag: Ich lasse mein Handy eine Woche im Schrank liegen. Dienstag: Am Morgen klingelt nichts. Ich schlafe bis neun und komme zu spät ins Büro. Mittwoch: Im Bus sehe ich alle Leute tippen. Niemand spricht. Früher war ich auch so. Donnerstag: Ich ärgere mich darüber, dass ich Evas Geburtstag vergessen habe. Früher hat mich die App daran erinnert. Freitag: Ich suche ein neues Café. Statt im Internet zu suchen, frage ich eine alte Frau nach dem Weg. Sie kommt mit, und wir trinken zusammen Tee. Samstag: Ich höre eine Freundin singen. Der Abend ist schön, und ich brauche kein Foto zu posten. Sonntag: Endlich kann ich einschlafen, ohne vorher Nachrichten zu lesen. Die Nachrichten haben mir nicht gefehlt, aber die Musik im Bus schon. Morgen mache ich das Handy wieder an. Ich freue mich darauf, dass Eva mich anruft. Aber ich brauche nicht sofort zu antworten.",
           "questions": [
             {
               "prompt": "Che cosa si capisce di martedì?",
