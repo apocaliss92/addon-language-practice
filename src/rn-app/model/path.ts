@@ -118,6 +118,12 @@ export function continueTarget(rows: readonly UnitRow[]): ContinueTarget | null 
   return null
 }
 
+/** Whether every unit of the level is on this device: none left out of the load, none the hub lists and was not read. */
+export function levelHere(rows: readonly UnitRow[], listed: readonly { readonly id: string }[]): boolean {
+  const here = new Set(rows.flatMap((r) => (r.kind === 'ready' ? [r.unit.id] : [])))
+  return rows.length > 0 && rows.every((r) => r.kind === 'ready') && listed.every((unit) => here.has(unit.id))
+}
+
 /** A unit the hub lists for a level, with how many exercises it holds. */
 export interface ListedUnit {
   readonly id: string

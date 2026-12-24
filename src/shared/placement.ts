@@ -24,3 +24,15 @@ export function placeLevel(answers: readonly PlacementAnswer[], available: reado
   }
   return top
 }
+
+/**
+ * The level to ask next, or null when the test is over. It goes up from the lowest level and stops after the first
+ * one not passed. The last available level is never asked: passed or not, the learner starts there, so its answers
+ * would change nothing. Its questions are asked once a level follows it. `asked` is the levels already asked: one
+ * with nothing graded is not passed, and must not come back.
+ */
+export function nextPlacementLevel(asked: readonly Level[], answers: readonly PlacementAnswer[], available: readonly Level[]): Level | null {
+  const reached = placeLevel(answers, available)
+  const last = LEVELS.filter((level) => available.includes(level)).at(-1)
+  return last === undefined || reached === last || asked.includes(reached) ? null : reached
+}

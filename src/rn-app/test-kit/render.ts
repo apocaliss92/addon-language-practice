@@ -57,7 +57,8 @@ export function render(element: ReactElement): Screen {
     }
     if (isRecord(type) && type['$$typeof'] === CONTEXT) return renderState.provide(type, props['value'], () => draw(children, `${path}/c`))
     if (!isComponent(type)) throw new Error('the spec renderer draws functions, hosts, fragments and context providers only')
-    const key = `${path}/${type.name}`
+    // As in React, another key is another component: its state starts again.
+    const key = `${path}/${type.name}${node.key === null ? '' : `#${node.key}`}`
     let fiber = fibers.get(key)
     if (fiber !== undefined && fiber.type !== type) {
       unmount(fiber)

@@ -3,7 +3,7 @@ import { EmptyState, useHostBack } from '@dominevo/viewer-kit'
 import { useKitNetwork } from './kit.js'
 import { LEVELS, type Language, type Lesson, type Level, type LevelContent, type PlacementTest } from '../shared/content-schema.js'
 import { closePassedRun, lessonFinished, lessonScoreOf, setLevel, startRepeat, type LessonRecord, type Progress } from '../shared/progress.js'
-import { placeLevel } from '../shared/placement.js'
+import { nextPlacementLevel, placeLevel, type PlacementAnswer } from '../shared/placement.js'
 import { ContentNotice } from './ContentNotice.js'
 import { ExercisePlayer } from './player/ExercisePlayer.js'
 import { saveNotice } from './model/save-notice.js'
@@ -15,7 +15,7 @@ import { settleInLesson } from './model/lesson-settle.js'
 import { LessonResult } from './player/LessonResult.js'
 import { lessonStart } from './model/lesson-start.js'
 import { recogniseCard } from '../shared/id-maps.js'
-import { continueTarget, levelPercent, unitRows, type ReadyUnitRow, type UnitRow } from './model/path.js'
+import { continueTarget, levelHere, levelPercent, unitRows, type ReadyUnitRow, type UnitRow } from './model/path.js'
 import { deviceTimeZone } from '../shared/time-zone.js'
 import { usePractice } from './practice.js'
 import { usePushedScreen } from './pushed-screen.js'
@@ -27,13 +27,21 @@ import { UnitScreen } from './path/UnitScreen.js'
 import { plural } from './plural.js'
 import { useAppT } from './use-t.js'
 
+/** A placement test under way: the levels asked so far and what was answered. Kept on screen only. */
+interface PlacementRun {
+  readonly test: PlacementTest
+  readonly caps: DeviceCapabilities
+  readonly asked: readonly Level[]
+  readonly answers: readonly PlacementAnswer[]
+}
+
 type View_ =
   | { readonly kind: 'list' }
   | { readonly kind: 'unit'; readonly level: Level; readonly unitId: string }
   | { readonly kind: 'intro'; readonly lesson: Lesson; /** Finished before: its exercises can be passed over. */ readonly passable: boolean; readonly record: LessonRecord | undefined; readonly doneIds: readonly string[]; readonly caps: DeviceCapabilities; readonly from: View_ }
   | { readonly kind: 'lesson'; readonly lesson: Lesson; readonly passable: boolean; readonly record: LessonRecord | undefined; readonly doneIds: readonly string[]; readonly caps: DeviceCapabilities; readonly from: View_ }
   | { readonly kind: 'lesson-done'; readonly lesson: Lesson; readonly caps: DeviceCapabilities; /** Mistakes of this sitting answered right on a later ask. */ readonly recovered: number; /** Exercises passed over in this sitting. */ readonly passed: number; readonly from: View_ }
-  | { readonly kind: 'placement'; readonly test: PlacementTest; readonly caps: DeviceCapabilities }
+  | { readonly kind: 'placement'; readonly run: PlacementRun; /** The level whose questions are on screen. */ readonly asking: Level }
   | { readonly kind: 'placement-done'; readonly level: Level }
 
 const LIST: View_ = { kind: 'list' }
@@ -116,35 +124,47 @@ function LearnLoaded({ open }: LearnSectionProps): React.JSX.Element {
     setView({ kind: start.intro ? 'intro' : 'lesson', lesson, passable: lessonFinished(progress, lesson.id, ids), record: start.kind === 'repeat' ? undefined : record, doneIds: start.doneIds, caps, from })
   }
 
+  /** The next level of the test, or its end: the level is stored only here, so a test left half-way changes nothing. */
+  const continuePlacement = (run: PlacementRun): void => {
+    const next = nextPlacementLevel(run.asked, run.answers, available)
+    if (next !== null) {
+      setView({ kind: 'placement', run, asking: next })
+      return
+    }
+    const placed = placeLevel(run.answers, available)
+    update((p, now) => setLevel(p, placed, now))
+    setChosen(placed)
+    setView({ kind: 'placement-done', level: placed })
+  }
+
   const startPlacement = (): void => {
     setPlacementError(null)
     practice.loadPlacement().then(
-      (test) => (test === null ? setPlacementError(t('learn.placementMissing')) : setView({ kind: 'placement', test, caps })),
+      (test) => (test === null ? setPlacementError(t('learn.placementMissing')) : continuePlacement({ test, caps, asked: [], answers: [] })),
       () => setPlacementError(t('learn.placementOffline')),
     )
   }
 
   if (view.kind === 'placement') {
+    const { run, asking } = view
+    // One sitting a level: the count on screen is of questions that are all asked, whatever comes after.
+    const exercises = run.test.items.filter((item) => item.level === asking).map((item) => item.exercise)
     return (
       <ExercisePlayer
-        title={t('learn.placementTitle')}
-        exercises={view.test.items.map((item) => item.exercise)}
+        key={asking}
+        title={`${t('learn.placementTitle')} · ${asking}`}
+        exercises={exercises}
         silent
         language={language}
-        caps={view.caps}
+        caps={run.caps}
         onExit={() => setView(LIST)}
         onFinish={(summary) => {
           // A skipped or ungraded exercise says nothing about the level: only right and wrong are placed on.
-          const placed = placeLevel(
-            view.test.items.flatMap((item) => {
-              const outcome = summary.first[item.exercise.id]
-              return outcome === 'right' || outcome === 'wrong' ? [{ level: item.level, correct: outcome === 'right' }] : []
-            }),
-            available,
-          )
-          update((p, now) => setLevel(p, placed, now))
-          setChosen(placed)
-          setView({ kind: 'placement-done', level: placed })
+          const graded = exercises.flatMap((exercise) => {
+            const outcome = summary.first[exercise.id]
+            return outcome === 'right' || outcome === 'wrong' ? [{ level: asking, correct: outcome === 'right' }] : []
+          })
+          continuePlacement({ ...run, asked: [...run.asked, asking], answers: [...run.answers, ...graded] })
         }}
       />
     )
@@ -251,7 +271,7 @@ function LearnLoaded({ open }: LearnSectionProps): React.JSX.Element {
   const rows = rowsOf(selected)
   const body: PathBody =
     rows !== null && selectedModule !== undefined
-      ? { kind: 'units', rows, target: continueTarget(rows), lessonTotal: listedLessons(selectedModule.units.reduce((sum, u) => sum + u.lessons.length, 0), listed.find((l) => l.level === selected)?.units.reduce((sum, u) => sum + u.lessons, 0)) }
+      ? { kind: 'units', rows, target: continueTarget(rows), complete: levelHere(rows, listed.find((l) => l.level === selected)?.units ?? []), lessonTotal: listedLessons(selectedModule.units.reduce((sum, u) => sum + u.lessons.length, 0), listed.find((l) => l.level === selected)?.units.reduce((sum, u) => sum + u.lessons, 0)) }
       : unreadable !== undefined
         ? { kind: 'message', title: t(unreadable.reason === 'needs-newer-app' ? 'content.newerTitle' : 'content.unreadableTitle'), body: t(unreadable.reason === 'needs-newer-app' ? 'path.levelNewerBody' : 'path.levelBrokenBody', { level: selected }) }
         : { kind: 'message', title: t('content.loadingTitle'), body: t('path.levelNotLoaded', { level: selected }) }

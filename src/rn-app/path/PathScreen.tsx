@@ -19,7 +19,7 @@ export type PathFilter = 'all' | 'phone'
 
 /** What the chosen level shows: its units, or one line saying why it has none to show. */
 export type PathBody =
-  | { readonly kind: 'units'; readonly rows: readonly UnitRow[]; readonly target: ContinueTarget | null; readonly lessonTotal: number }
+  | { readonly kind: 'units'; readonly rows: readonly UnitRow[]; readonly target: ContinueTarget | null; /** Every unit of the level is here: only then can the level be said to be finished. */ readonly complete: boolean; readonly lessonTotal: number }
   | { readonly kind: 'message'; readonly title: string; readonly body: string }
 
 export interface PathScreenProps {
@@ -79,7 +79,7 @@ export function PathScreen(props: PathScreenProps): React.JSX.Element {
         ) : (
           <>
             {target === null ? (
-              <Notice icon="check" text={t('path.levelDone', { level: props.selected })} />
+              <Notice icon={body.complete ? 'check' : 'cloud-off'} text={t(body.complete ? 'path.levelDone' : phoneCount === 0 ? 'path.levelNotLoaded' : 'path.levelMissing', { level: props.selected })} />
             ) : (
               <ContinueCard
                 kicker={t('path.kicker', { n: target.unit.number, title: target.unit.unit.title })}

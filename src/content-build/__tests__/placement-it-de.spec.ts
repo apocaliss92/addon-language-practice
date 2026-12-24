@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PlacementTestSchema, type Level } from '../../shared/content-schema.js'
 import { courseLevel, wholeCourse } from '../../shared/sentences/__tests__/course.js'
-import { placeLevel } from '../../shared/placement.js'
+import { nextPlacementLevel, placeLevel } from '../../shared/placement.js'
 
 const test = PlacementTestSchema.parse(JSON.parse(readFileSync(new URL('../../../content/it-de/placement.json', import.meta.url), 'utf8')))
 const LEVELS_READ = wholeCourse().map((level) => level.level)
@@ -38,8 +38,9 @@ describe('the Italian to German placement test', () => {
     expect(placed({ A1: 8, A2: 6 })).toBe('B1')
   })
 
-  it('who passes B1 too starts at B1, the last level there is', () => {
-    expect(placed({ A1: 8, A2: 8, B1: 5 })).toBe('B1')
-    expect(placed({ A1: 8, A2: 8, B1: 8 })).toBe('B1')
+  it('keeps the B1 questions for the day a level follows B1: not asked now, asked then', () => {
+    const passed = (['A1', 'A2'] as const).flatMap((level) => of(level).map(() => ({ level, correct: true })))
+    expect(nextPlacementLevel(['A1', 'A2'], passed, LEVELS_READ)).toBeNull()
+    expect(nextPlacementLevel(['A1', 'A2'], passed, [...LEVELS_READ, 'B2'])).toBe('B1')
   })
 })
