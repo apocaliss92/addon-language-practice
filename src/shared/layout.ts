@@ -118,10 +118,28 @@ export function layoutOf(progress: Progress): Layout {
 }
 
 /**
+ * The stored texts of one pair, each under its own name. Every part is named at every call: two texts of the
+ * same type can then never change places, and a part added later is asked of every caller by the compiler.
+ */
+export interface StoredTexts {
+  readonly head: string
+  readonly cards: readonly string[]
+  readonly lessons: readonly string[]
+  /** Null while there is none; so are the two below. */
+  readonly mistakes: string | null
+  readonly words: string | null
+  readonly stories: string | null
+}
+
+/** A layout as the texts `assemble` reads. */
+export const textsOf = (layout: Layout): StoredTexts => ({ head: layout.head, cards: [...layout.cards.values()], lessons: [...layout.lessons.values()], mistakes: layout.mistakes, words: layout.words, stories: layout.stories })
+
+/**
  * What a stored pair reads as: the head, then every card and lesson shard found. A part that cannot be
  * read is left out and named in `dropped`; `null` only when the head itself is unreadable.
  */
-export function assemble(pair: string, head: string, cardTexts: readonly string[], lessonTexts: readonly string[], now: Date, deviceZone: string = FALLBACK_ZONE, mistakesText: string | null = null, wordsText: string | null = null, storiesText: string | null = null): ReadProgress | null {
+export function assemble(pair: string, texts: StoredTexts, now: Date, deviceZone: string = FALLBACK_ZONE): ReadProgress | null {
+  const { head, cards: cardTexts, lessons: lessonTexts, mistakes: mistakesText, words: wordsText, stories: storiesText } = texts
   let headValue: unknown
   try {
     headValue = JSON.parse(head)

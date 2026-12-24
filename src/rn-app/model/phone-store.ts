@@ -77,7 +77,7 @@ export async function loadPair(store: KeyValues, pair: string, now: Date, zone: 
   const storiesText = await store.getItem(keys.stories)
   const outboxText = await store.getItem(keys.outbox)
   const dirty = (await store.getItem(keys.dirty)) !== null
-  const read = assemble(pair, head, [...cards.values()], [...lessons.values()], now, zone, mistakesText, wordsText, storiesText)
+  const read = assemble(pair, { head, cards: [...cards.values()], lessons: [...lessons.values()], mistakes: mistakesText, words: wordsText, stories: storiesText }, now, zone)
   if (read === null) {
     // A head that cannot be read is not a commit marker: when the earlier layout's keys are still there they are the copy to move.
     const legacy = await fromLegacy()

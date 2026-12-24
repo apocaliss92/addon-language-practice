@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assemble, headOf, keysOf, layoutOf, valuesToWrite } from '../layout.js'
+import { assemble, headOf, keysOf, layoutOf, textsOf, valuesToWrite } from '../layout.js'
 import { SHARD_COUNT, shardOf } from '../shard.js'
 import { addWords, emptyProgress, markExercise, reviewWord, type Progress } from '../progress.js'
 import { RATING } from '../fsrs.js'
@@ -20,7 +20,7 @@ describe('the stored layout', () => {
   it('splits into a head, card shards and lesson shards, and assembles to the same progress', () => {
     const p = learner()
     const layout = layoutOf(p)
-    const back = assemble('en-it', layout.head, [...layout.cards.values()], [...layout.lessons.values()], NOW, 'UTC', layout.mistakes)
+    const back = assemble('en-it', { ...textsOf(layout), words: null, stories: null }, NOW, 'UTC')
     expect(back?.dropped).toEqual([])
     expect(back?.progress).toEqual(p)
   })
@@ -75,7 +75,7 @@ describe('the stored layout', () => {
 
   it('a shard that cannot be read is reported, and the rest still reads', () => {
     const layout = layoutOf(learner())
-    const back = assemble('en-it', layout.head, ['{broken', ...layout.cards.values()], [...layout.lessons.values()], NOW)
+    const back = assemble('en-it', { ...textsOf(layout), cards: ['{broken', ...layout.cards.values()], mistakes: null, words: null, stories: null }, NOW)
     expect(back?.dropped.length).toBeGreaterThan(0)
     expect(Object.keys(back?.progress.cards ?? {}).length).toBe(4)
   })

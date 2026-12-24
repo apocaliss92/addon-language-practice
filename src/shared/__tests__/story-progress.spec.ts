@@ -103,12 +103,12 @@ describe('the stories where they are kept', () => {
     expect(keysOf('it-de').all()).toContain(keysOf('it-de').stories)
     const layout = layoutOf(after)
     expect(layout.head).not.toContain('der-brief')
-    expect(assemble('it-de', layout.head, [], [], NOW, 'UTC', null, null, layout.stories)?.progress.stories).toEqual(after.stories)
+    expect(assemble('it-de', { head: layout.head, cards: [], lessons: [], mistakes: null, words: null, stories: layout.stories }, NOW, 'UTC')?.progress.stories).toEqual(after.stories)
   })
 
   it('a value that cannot be read is named and the rest is kept', () => {
     const layout = layoutOf(after)
-    const read = assemble('it-de', layout.head, [], [], NOW, 'UTC', null, null, '{nope')
+    const read = assemble('it-de', { head: layout.head, cards: [], lessons: [], mistakes: null, words: null, stories: '{nope' }, NOW, 'UTC')
     expect(read?.progress.stories).toEqual({})
     expect(read?.dropped).toContainEqual({ part: 'stories', count: 1 })
   })
