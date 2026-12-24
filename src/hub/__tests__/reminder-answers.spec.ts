@@ -4,7 +4,7 @@ import { RATING } from '../../shared/fsrs.js'
 import { addWords, completeReview, emptyProgress, reviewWord, setReminder, type Progress } from '../../shared/progress.js'
 import { APPLIED_IDS_KEPT, diffOps, type ProgressOp } from '../../shared/progress-ops.js'
 import { ProgressStore } from '../progress-store.js'
-import { deliverAnswer, type AnswerDeps } from '../reminder-answers.js'
+import { callerOf, deliverAnswer, type AnswerDeps } from '../reminder-answers.js'
 import { POSTPONED_COLLECTION, RAISED_COLLECTION, postponementDue, type RaisedRow } from '../reminder-ledger.js'
 import { memoryDoor } from './memory-door.js'
 
@@ -15,6 +15,7 @@ const RAISED_AT = new Date('2026-03-09T18:10:00.000Z')
 const ANSWERED_AT = new Date('2026-03-09T18:20:00.000Z')
 const KEY = 'rem:u1:2026-03-09:0'
 const HUND = 'hund:recognise'
+const KATZE = 'katze:recognise'
 const GAP = 'gap-warten-abc'
 
 let counter = 0
@@ -122,6 +123,26 @@ describe('an answer to a word of the reminder', () => {
     expect(await w.store.get('u1', PAIR)).toEqual(once)
   })
 
+  it('is known again by its own id when the mark was lost, on every later hand-over', async () => {
+    const w = await seeded()
+    await deliver(w, step())
+    const once = await w.store.get('u1', PAIR)
+    for (const attempt of [2, 3]) {
+      await w.store.reminders.putRaised(raised())
+      // "accepted" and not "reviewed-today": the hub knows this very answer, not only that the word was reviewed.
+      expect(await deliver(w, step({ attempt }))).toEqual({ status: 'accepted' })
+    }
+    expect(await w.store.get('u1', PAIR)).toEqual(once)
+  })
+
+  it('is not taken for another answer: a second one on another card is applied too', async () => {
+    const w = await seeded()
+    await w.store.reminders.putRaised({ ...raised(), steps: raised().steps.map((s) => (s.step === 's2' ? { ...s, kind: 'word', cardId: KATZE } : s)) })
+    await deliver(w, step({ answerId: 'a'.repeat(64) }))
+    await deliver(w, step({ answerId: 'b'.repeat(64), stepId: 's2', choiceId: 'c' }))
+    expect([(await cardOf(w))?.reps, (await cardOf(w, KATZE))?.reps]).toEqual([1, 1])
+  })
+
   it('is not applied again when the mark was lost and the remembered ids rolled over', async () => {
     const w = await seeded()
     await deliver(w, step())
@@ -180,7 +201,7 @@ describe('an answer to a word of the reminder', () => {
 
   it('throws when the store fails, so it is handed over again', async () => {
     const w = await seeded()
-    const failing: AnswerDeps = { ...w.deps, store: { get: w.store.get.bind(w.store), reviewFromNotification: () => Promise.reject(new Error('store down')) } }
+    const failing: AnswerDeps = { ...w.deps, store: { get: w.store.get.bind(w.store), inReminderQueue: w.store.inReminderQueue.bind(w.store), reviewFromNotification: () => Promise.reject(new Error('store down')) } }
     await expect(deliverAnswer(failing, step(), NOTIFICATION_ANSWERS_CALLER)).rejects.toThrow('store down')
     expect(await deliver(w, step({ attempt: 2 }))).toEqual({ status: 'accepted' })
   })
@@ -212,6 +233,37 @@ describe('an answer to the sentence of the reminder', () => {
     await send(w.store, 'u1', completeReview(learnerAt(), '2026-03-09', [`w0/${GAP}`], ANSWERED_AT), learnerAt())
     expect(await deliver(w, sentence())).toEqual({ status: 'ignored', reason: 'reviewed-today' })
     expect((await w.store.get('u1', PAIR))?.daily).toEqual({ '2026-03-09': [`w0/${GAP}`] })
+  })
+})
+
+describe('answers that arrive at the same time', () => {
+  it('to two steps of one reminder are both kept on its row', async () => {
+    const w = await seeded()
+    const both = await Promise.all([deliver(w, step({ answerId: 'first' })), deliver(w, step({ answerId: 'second', stepId: 's2', choiceId: 'c' }))])
+    expect(both).toEqual([{ status: 'accepted' }, { status: 'accepted' }])
+    expect((await w.store.reminders.raised('u1', KEY))?.steps.map((s) => s.applied)).toEqual(['first', 'second'])
+  })
+
+  it('from a step and a button are both kept', async () => {
+    const w = await seeded()
+    await Promise.all([deliver(w, step({ answerId: 'first' })), deliver(w, choice('h1', ANSWERED_AT))])
+    const row = await w.store.reminders.raised('u1', KEY)
+    expect([row?.steps[0]?.applied, row?.postponed?.choice]).toEqual(['first', 'h1'])
+  })
+
+  it('from the two buttons: the first one stands', async () => {
+    const w = await seeded()
+    const both = await Promise.all([deliver(w, choice('h1', ANSWERED_AT)), deliver(w, choice('tm', ANSWERED_AT))])
+    expect(both).toEqual([{ status: 'accepted' }, { status: 'ignored', reason: 'already-postponed' }])
+    expect((await w.store.reminders.postponements()).map((p) => p.kind)).toEqual(['at'])
+  })
+})
+
+describe('callerOf', () => {
+  it('reads the stamp of the transport, and nothing else as one', () => {
+    expect(callerOf({ ...step(), callerAddonId: NOTIFICATION_ANSWERS_CALLER })).toBe(NOTIFICATION_ANSWERS_CALLER)
+    expect(callerOf({ callerAddonId: 'another-addon' })).toBe('another-addon')
+    for (const unstamped of [step(), { callerAddonId: '' }, { callerAddonId: 7 }, { callerAddonId: null }]) expect(callerOf(unstamped)).toBeNull()
   })
 })
 

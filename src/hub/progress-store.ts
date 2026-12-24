@@ -334,6 +334,14 @@ export class ProgressStore {
   }
 
   /**
+   * Runs work that reads and writes back the learner's reminder rows, one at a time per learner. Its key is not one
+   * of a language pair's, so the work may review a card, which waits in the queue of the pair.
+   */
+  inReminderQueue<T>(userId: string, work: () => Promise<T>): Promise<T> {
+    return this.serial(`${userId}\u0000`, work)
+  }
+
+  /**
    * Applies a batch of operations to the learner's document and answers the revisions and settings. An
    * operation seen before changes nothing. Only the head and the shards the batch touched are written. If
    * the stored shards were not whole, their raw copy goes to the damaged collection first; when that write

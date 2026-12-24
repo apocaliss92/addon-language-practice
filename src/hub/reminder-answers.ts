@@ -15,6 +15,8 @@ import { isPostponeChoice, POSTPONE_CHOICES, type PostponeChoice } from './remin
 export interface AnswerStore {
   get(userId: string, pair: string): Promise<Progress | null>
   reviewFromNotification(userId: string, pair: string, answerId: string, review: NotificationReview): Promise<NotificationReviewOutcome>
+  /** One piece of work at a time on the reminder rows of a learner. */
+  inReminderQueue<T>(userId: string, work: () => Promise<T>): Promise<T>
 }
 
 export interface AnswerDeps {
@@ -77,10 +79,13 @@ async function choiceTapped(deps: AnswerDeps, row: RaisedRow, input: Notificatio
  */
 export async function deliverAnswer(deps: AnswerDeps, input: NotificationAnswerDeliverInput, caller: string | null): Promise<NotificationAnswerDeliverOutput> {
   if (caller !== NOTIFICATION_ANSWERS_CALLER) throw new Error('an answer is taken from the notification centre only')
-  // The row is looked up by the person who answered: a member of a group the reminder was not raised for has none.
-  const row = await deps.ledger.raised(input.userId, input.occurrenceKey)
-  if (row === null) return ignored('not-raised-for-this-person')
-  if (input.kind === 'step') return stepAnswered(deps, row, input)
-  if (input.kind === 'choice') return choiceTapped(deps, row, input)
-  return ignored('unknown-kind')
+  // The row is read, changed and written back: two answers at once would each write over the mark of the other.
+  return deps.store.inReminderQueue(input.userId, async () => {
+    // The row is looked up by the person who answered: a member of a group the reminder was not raised for has none.
+    const row = await deps.ledger.raised(input.userId, input.occurrenceKey)
+    if (row === null) return ignored('not-raised-for-this-person')
+    if (input.kind === 'step') return stepAnswered(deps, row, input)
+    if (input.kind === 'choice') return choiceTapped(deps, row, input)
+    return ignored('unknown-kind')
+  })
 }
