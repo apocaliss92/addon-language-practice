@@ -4,6 +4,12 @@
   "level": "B1",
   "id": "ein-leben-lang-lernen",
   "title": "Imparare per tutta la vita",
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; participle, auxiliary, er-present, plural and genitive of the verbs and nouns of lessons 3 to 5 («abbrechen», «einschreiben», «zusammenfassen», «unterscheiden», «beibringen», «Dozent», «Studiengang», «Seminar», «Niveau» and the others) and the comparison forms of the adjectives of lessons 2 and 5 compared by the reader with the cached German Wiktionary pages; the plurals of Gedächtnis and Abitur (meist im Singular / Plural selten), Studium without a plural in the sense of university studies, the plural Weiterbildungen, «Professor» for a teacher at a Gymnasium (österreichisch, sonst veraltet) and «Wissen ist Macht» (after Francis Bacon) with the Duden; «am genauesten / am genausten», «eigen» (ohne Komparativ), «machbar» (Komparativ ungebräuchlich), «nimmermehr» (süddeutsch, österreichisch), «die Schulbank drücken» (no mark in its own entry), «aus dem Effeff» and «ein Brett vor dem Kopf» (salopp), «den Dreh raushaben» and «jmdm. geht ein Licht auf» (umgangssprachlich), «Probieren geht über Studieren» and «was Hänschen nicht lernt, lernt Hans nimmermehr» (sprichwörtlich) with the DWDS; «die Schulbank drücken», «aus dem Effeff», «ein Brett vor dem Kopf» with its origin, «jemandem geht ein Licht auf» (all umgangssprachlich) and «man lernt nie aus» (no mark) with the cached Duden pages; «val più la pratica che la grammatica», «a menadito», «essere duro di comprendonio» (familiar, joking) and «mi si accese la lampadina» with Treccani; «non si finisce mai di imparare», «sapere è potere», «stare sui banchi di scuola», «also» accepted for «perciò», the wrong options of the choices on «sonst», «solcher» and «derselbe», the register of «viel Wissen haben» and other usages judged by the reader; not checked by a native speaker",
+    "fixed": 20,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "freiheit-gesundheit-freundschaft",
@@ -452,7 +458,8 @@
           "prompt": "Solo una minoranza conosce la verità.",
           "answers": [
             "Nur eine Minderheit kennt die Wahrheit.",
-            "Die Wahrheit kennt nur eine Minderheit."
+            "Die Wahrheit kennt nur eine Minderheit.",
+            "Nur eine Minderheit weiß die Wahrheit."
           ],
           "full": "Nur eine Minderheit kennt die Wahrheit.",
           "id": "freiheit-gesundheit-freundschaft-t-minderheit",
@@ -502,7 +509,13 @@
             "Für eine Lehrerin sind Geduld und Aufmerksamkeit wichtige Eigenschaften.",
             "Für eine Lehrerin sind Aufmerksamkeit und Geduld wichtige Eigenschaften.",
             "Für Lehrer sind Geduld und Aufmerksamkeit wichtige Eigenschaften.",
-            "Für Lehrer sind Aufmerksamkeit und Geduld wichtige Eigenschaften."
+            "Für Lehrer sind Aufmerksamkeit und Geduld wichtige Eigenschaften.",
+            "Geduld und Aufmerksamkeit sind für einen Lehrer wichtige Eigenschaften.",
+            "Geduld und Aufmerksamkeit sind für eine Lehrerin wichtige Eigenschaften.",
+            "Geduld und Aufmerksamkeit sind für Lehrer wichtige Eigenschaften.",
+            "Aufmerksamkeit und Geduld sind für einen Lehrer wichtige Eigenschaften.",
+            "Aufmerksamkeit und Geduld sind für eine Lehrerin wichtige Eigenschaften.",
+            "Aufmerksamkeit und Geduld sind für Lehrer wichtige Eigenschaften."
           ],
           "full": "Geduld und Aufmerksamkeit sind wichtige Eigenschaften für einen Lehrer.",
           "id": "freiheit-gesundheit-freundschaft-t-eigenschaft",
@@ -653,7 +666,7 @@
       "title": "Impossibile o fattibile?",
       "canDo": "So capire aggettivi nuovi con un-, -los, -bar, -ig e -lich.",
       "topic": "education",
-      "grammar": "Molti aggettivi tedeschi si capiscono dai loro pezzi. «un-» nega, come «in-» o «s-» in italiano: «möglich» → «unmöglich», «höflich» → «unhöflich», «zufrieden» → «unzufrieden»; l'accento cade di solito su «un-». «-los» vuol dire «senza» e si attacca a un nome: «kostenlos» (senza costi), «arbeitslos», «erfolglos», «hoffnungslos», con una «s» di collegamento. «-bar» corrisponde a «-abile, -ibile» e parte da un verbo: «machen» → «machbar», «essen» → «essbar»; da «sehen» viene «sichtbar». «-ig» e «-lich» fanno aggettivi da nomi e da verbi: «die Geduld» → «geduldig», «verstehen» → «verständlich», «glauben» → «unglaublich». «-reich» (ricco di) è il contrario di «-los»: «erfolgreich». «nicht möglich» resta giusto, ma «unmöglich» va capito a prima vista. Non ogni aggettivo prende «un-»: il contrario di «teuer» è «billig».",
+      "grammar": "Molti aggettivi tedeschi si capiscono dai loro pezzi. «un-» nega, come «in-» o «s-» in italiano: «möglich» → «unmöglich», «höflich» → «unhöflich», «zufrieden» → «unzufrieden»; l'accento cade di solito su «un-». «-los» vuol dire «senza» e si attacca a un nome: «kostenlos» (senza costi), «erfolglos»; a volte con una «s» di collegamento: «arbeitslos», «hoffnungslos». «-bar» corrisponde a «-abile, -ibile» e parte da un verbo: «machen» → «machbar», «essen» → «essbar»; da «sehen» viene «sichtbar». «-ig» e «-lich» fanno aggettivi da nomi e da verbi: «die Geduld» → «geduldig», «verstehen» → «verständlich», «glauben» → «unglaublich». «-reich» (ricco di) è il contrario di «-los»: «erfolgreich». «nicht möglich» resta giusto, ma «unmöglich» va capito a prima vista. Non ogni aggettivo prende «un-»: il contrario di «teuer» è «billig».",
       "grammarTag": "word-formation-adjectives",
       "intro": {
         "text": "«un-» nega, «-los» vuol dire «senza», «-bar» corrisponde a «-abile, -ibile»: «unhöflich», «erfolglos», «machbar».",
@@ -1263,7 +1276,7 @@
       "title": "Poiché non avevo tempo",
       "canDo": "So motivare una scelta di studio in un testo scritto, con da al posto di weil.",
       "topic": "education",
-      "grammar": "«da» introduce una causa, come «weil», e manda il verbo coniugato in fondo: «Da ich keine Zeit hatte, blieb ich zu Hause». Di solito la frase con «da» apre il periodo e dà un motivo che chi legge conosce già o capisce da sé; dopo la virgola la frase principale comincia con il verbo. «da» è tipico dei testi scritti; parlando si usa quasi sempre «weil», e a una domanda con «warum» si risponde con «weil». Con «denn» l'ordine resta quello di una frase principale: «…, denn ich hatte keine Zeit». Attenzione: «da» è anche l'avverbio «lì» o «allora» («Da ist er!», «Da kam der Bus»): in quel caso il verbo sta al secondo posto e non segue una seconda frase. Parole dell'università: «studieren» e «der Student» valgono solo per l'università; «die Hochschule» è un'università, non la scuola superiore; «der Professor» insegna all'università, a scuola c'è «der Lehrer».",
+      "grammar": "«da» introduce una causa, come «weil», e manda il verbo coniugato in fondo: «Da ich keine Zeit hatte, blieb ich zu Hause». Di solito la frase con «da» apre il periodo e dà un motivo che chi legge conosce già o capisce da sé; dopo la virgola la frase principale comincia con il verbo. «da» è tipico dei testi scritti; parlando si usa quasi sempre «weil», e a una domanda con «warum» si risponde con «weil». Con «denn» l'ordine resta quello di una frase principale: «…, denn ich hatte keine Zeit». Attenzione: «da» è anche l'avverbio «lì» o «allora» («Da ist er!», «Da kam der Bus»): in quel caso il verbo sta al secondo posto e non segue una seconda frase. Parole dell'università: «studieren» e «der Student» valgono solo per l'università; «die Hochschule» è un'università, non la scuola superiore; «der Professor» insegna all'università, a scuola c'è «der Lehrer» (in Austria «Professor» è anche l'insegnante del liceo).",
       "grammarTag": "conjunction-da",
       "intro": {
         "text": "«da» = poiché, siccome: verbo in fondo, poi virgola e verbo della principale. «Da ich keine Zeit hatte, blieb ich zu Hause».",
@@ -1274,7 +1287,7 @@
           },
           {
             "text": "Da das Studium teuer ist, arbeitet sie am Wochenende.",
-            "translation": "Siccome gli studi sono cari, lavora nel fine settimana."
+            "translation": "Siccome gli studi costano molto, lavora nel fine settimana."
           },
           {
             "text": "Er studiert Geschichte, weil ihn das Fach interessiert.",
@@ -1310,7 +1323,7 @@
           "pos": "noun",
           "id": "studium",
           "term": "Studium",
-          "meaning": "studi universitari",
+          "meaning": "studi universitari (in tedesco al singolare)",
           "level": "B1",
           "gender": "neuter",
           "plural": "Studien",
@@ -1441,7 +1454,7 @@
             },
             {
               "text": "Ohne das Stipendium wäre das Studium für ihn zu teuer.",
-              "translation": "Senza la borsa di studio gli studi sarebbero troppo cari per lui."
+              "translation": "Senza la borsa di studio gli studi sarebbero troppo costosi per lui."
             }
           ]
         },
@@ -1497,7 +1510,7 @@
           "examples": [
             {
               "text": "Der Professor hält heute keine Vorlesung.",
-              "translation": "Oggi il professore non fa lezione."
+              "translation": "Oggi il professore non tiene lezione."
             },
             {
               "text": "Die Professoren dieser Universität sind international bekannt.",
@@ -1531,10 +1544,10 @@
           "pos": "noun",
           "id": "abitur",
           "term": "Abitur",
-          "meaning": "maturità (esame finale del liceo)",
+          "meaning": "maturità (esame finale del liceo; quasi sempre al singolare)",
           "level": "B1",
           "gender": "neuter",
-          "plural": null,
+          "plural": "Abiture",
           "examples": [
             {
               "text": "Sie hat vor einem Jahr das Abitur gemacht.",
@@ -1662,7 +1675,7 @@
             "stipendium",
             "studium"
           ],
-          "explanation": "Nella frase con «da» il verbo sta in fondo, prima della virgola: «Da ich kein Stipendium bekam, …».",
+          "explanation": "Nella frase con «da» il verbo sta in fondo, prima della virgola: «Da ich kein Stipendium bekam, …». «neben dem Studium»: accanto agli studi, mentre si studia.",
           "prompt": "Da ich kein Stipendium ___, musste ich neben dem Studium arbeiten. (bekommen, Präteritum)",
           "answers": [
             "bekam"
@@ -1749,7 +1762,11 @@
             "Nach zwei Semestern hat er das Studium abgebrochen.",
             "Nach zwei Semestern hat er sein Studium abgebrochen.",
             "Nach zwei Semestern brach er das Studium ab.",
-            "Nach zwei Semestern brach er sein Studium ab."
+            "Nach zwei Semestern brach er sein Studium ab.",
+            "Er hat nach zwei Semestern das Studium abgebrochen.",
+            "Er hat nach zwei Semestern sein Studium abgebrochen.",
+            "Er brach nach zwei Semestern das Studium ab.",
+            "Er brach nach zwei Semestern sein Studium ab."
           ],
           "full": "Er hat das Studium nach zwei Semestern abgebrochen.",
           "id": "da-ich-keine-zeit-hatte-t-abbrechen",
@@ -1765,7 +1782,8 @@
           "prompt": "In quale università studi?",
           "answers": [
             "An welcher Universität studierst du?",
-            "An welcher Hochschule studierst du?"
+            "An welcher Hochschule studierst du?",
+            "An welcher Uni studierst du?"
           ],
           "full": "An welcher Universität studierst du?",
           "id": "da-ich-keine-zeit-hatte-t-universitaet",
@@ -1903,7 +1921,7 @@
           "items": [
             "studium"
           ],
-          "explanation": "«das Studium», come «das Stipendium» e «das Museum». Il plurale è «die Studien», che vuol dire anche ricerche.",
+          "explanation": "«das Studium», come «das Stipendium» e «das Museum». Per gli studi universitari si usa solo al singolare; il plurale «die Studien» indica ricerche e indagini.",
           "noun": "Studium",
           "answer": "neuter",
           "id": "da-ich-keine-zeit-hatte-g-studium",
@@ -1917,7 +1935,7 @@
       "title": "Inoltre, altrimenti, quindi",
       "canDo": "So collegare le frasi in un testo: inoltre, altrimenti, quindi, però.",
       "topic": "education",
-      "grammar": "Per collegare due frasi il tedesco usa spesso un avverbio: «außerdem» (inoltre), «sonst» (altrimenti), «also» (quindi), «allerdings» e «jedoch» (però), «deswegen» e «daher» (perciò, come «deshalb»), «dagegen» (invece). Questi avverbi occupano il primo posto della frase, quindi subito dopo viene il verbo e poi il soggetto: «Außerdem habe ich keine Zeit», non «Außerdem ich habe». Con «aber», «und», «oder» e «denn» è diverso: non contano come primo posto, e si dice «Aber ich habe keine Zeit». Molti di questi avverbi possono stare anche in mezzo alla frase: «Ich habe außerdem keine Zeit», «Ich dagegen lese lieber». Attenzione ad «also»: vuol dire «quindi», mai «anche», che è «auch». «einerseits … andererseits» mette a confronto due lati di una cosa, e tutte e due le parti cominciano con l'avverbio seguito dal verbo. In un testo o in una relazione queste parole danno ordine: «zuerst», «dann», «danach», «außerdem», «zum Beispiel», e alla fine «also».",
+      "grammar": "Per collegare due frasi il tedesco usa spesso un avverbio: «außerdem» (inoltre), «sonst» (altrimenti), «also» (quindi), «allerdings» e «jedoch» (però), «deswegen» e «daher» (perciò, come «deshalb»), «dagegen» (invece). Quando aprono la frase, questi avverbi ne occupano il primo posto, quindi subito dopo viene il verbo e poi il soggetto: «Außerdem habe ich keine Zeit», non «Außerdem ich habe». Con «aber», «und», «oder» e «denn» è diverso: non contano come primo posto, e si dice «Aber ich habe keine Zeit». Molti di questi avverbi possono stare anche in mezzo alla frase: «Ich habe außerdem keine Zeit», «Ich dagegen lese lieber». Attenzione ad «also»: vuol dire «quindi», mai «anche», che è «auch». «einerseits … andererseits» mette a confronto due lati di una cosa, e di solito tutte e due le parti cominciano con l'avverbio seguito dal verbo. In un testo o in una relazione queste parole danno ordine: «zuerst», «dann», «danach», «außerdem», «zum Beispiel», e alla fine «also».",
       "grammarTag": "connector-adverbs",
       "intro": {
         "text": "L'avverbio che collega occupa il primo posto: poi viene il verbo. «Außerdem habe ich keine Zeit». «also» = quindi, non «anche».",
@@ -2267,7 +2285,7 @@
             "vortrag"
           ],
           "explanation": "«sonst» dice che cosa succede se non si fa una cosa: altrimenti. «also» e «deswegen» danno una conseguenza, «außerdem» aggiunge un fatto.",
-          "prompt": "Quale parola manca? «Wir müssen jetzt gehen, ___ verpassen wir den Vortrag.»",
+          "prompt": "«Dobbiamo andare adesso, altrimenti perdiamo la conferenza.» Quale parola manca? «Wir müssen jetzt gehen, ___ verpassen wir den Vortrag.»",
           "optionsIn": "learned",
           "options": [
             "außerdem",
@@ -2344,7 +2362,8 @@
           "answers": [
             "Der Kurs ist teuer. Außerdem habe ich keine Zeit.",
             "Der Kurs ist teuer. Ich habe außerdem keine Zeit.",
-            "Der Kurs ist teuer und außerdem habe ich keine Zeit."
+            "Der Kurs ist teuer und außerdem habe ich keine Zeit.",
+            "Der Kurs ist teuer und ich habe außerdem keine Zeit."
           ],
           "full": "Der Kurs ist teuer. Außerdem habe ich keine Zeit.",
           "id": "ausserdem-sonst-also-t-ausserdem",
@@ -2375,7 +2394,11 @@
             "Sie war krank. Deswegen ist sie nicht zum Vortrag gekommen.",
             "Sie war krank. Deswegen kam sie nicht zum Vortrag.",
             "Sie war krank. Also ist sie nicht zum Vortrag gekommen.",
-            "Sie war krank. Also kam sie nicht zum Vortrag."
+            "Sie war krank. Also kam sie nicht zum Vortrag.",
+            "Sie war krank und ist daher nicht zum Vortrag gekommen.",
+            "Sie war krank und ist deshalb nicht zum Vortrag gekommen.",
+            "Sie war krank und ist deswegen nicht zum Vortrag gekommen.",
+            "Sie war krank und ist also nicht zum Vortrag gekommen."
           ],
           "full": "Sie war krank, daher ist sie nicht zum Vortrag gekommen.",
           "id": "ausserdem-sonst-also-t-daher",
@@ -2396,7 +2419,9 @@
             "Das Thema ist interessant, jedoch schwierig.",
             "Das Thema ist interessant, jedoch schwer.",
             "Das Thema ist interessant, aber schwierig.",
-            "Das Thema ist interessant, aber schwer."
+            "Das Thema ist interessant, aber schwer.",
+            "Das Thema ist zwar interessant, aber schwierig.",
+            "Das Thema ist zwar interessant, aber schwer."
           ],
           "full": "Das Thema ist interessant, allerdings schwierig.",
           "id": "ausserdem-sonst-also-t-allerdings",
@@ -2411,7 +2436,7 @@
             "argument",
             "beispiel"
           ],
-          "explanation": "La frase intera, con la virgola: «Einerseits ist das Argument gut, andererseits fehlt ein Beispiel.» Dopo tutti e due gli avverbi viene il verbo.",
+          "explanation": "La frase intera, con la virgola: «Einerseits ist das Argument gut, andererseits fehlt ein Beispiel.» Quando aprono la loro parte, dopo i due avverbi viene il verbo; «einerseits» può stare anche dopo il verbo.",
           "prompt": "Da una parte l'argomento è buono, dall'altra manca un esempio.",
           "words": [
             "Argument",
@@ -2547,7 +2572,7 @@
       "title": "Lo stesso corso, la stessa idea",
       "canDo": "So dire che due persone hanno lo stesso insegnante o un metodo uguale.",
       "topic": "education",
-      "grammar": "«derselbe» si scrive in una parola sola, ma si declinano tutte e due le parti: la prima come l'articolo «der», la seconda come un aggettivo dopo l'articolo. Al nominativo «derselbe Lehrer», «dieselbe Idee», «dasselbe Buch», al plurale «dieselben Leute»; all'accusativo maschile «denselben Lehrer»; al dativo «mit demselben Lehrer», «in derselben Straße», «mit denselben Leuten»; al genitivo «desselben Kurses». Quando la preposizione si fonde con l'articolo, «selbe» resta staccato: «im selben Kurs», «am selben Tag», «zur selben Zeit». «der gleiche» si scrive in due parole e si declina allo stesso modo: «die gleiche Idee», «mit dem gleichen Lehrer». Di regola «derselbe» indica una sola e medesima cosa, «der gleiche» una cosa dello stesso tipo; nella lingua di tutti i giorni però si scambiano spesso. Il paragone si fa con «wie»: «derselbe Lehrer wie mein Bruder». «solcher» (tale, simile) prende le desinenze di «dieser»: «solche Fehler»; al singolare si dice di solito «ein solcher Kurs» o «so ein Kurs». «eigen» sta dopo un possessivo: «mein eigenes Zimmer».",
+      "grammar": "«derselbe» si scrive in una parola sola, ma si declinano tutte e due le parti: la prima come l'articolo «der», la seconda come un aggettivo dopo l'articolo. Al nominativo «derselbe Lehrer», «dieselbe Idee», «dasselbe Buch», al plurale «dieselben Leute»; all'accusativo maschile «denselben Lehrer»; al dativo «mit demselben Lehrer», «in derselben Straße», «mit denselben Leuten»; al genitivo «desselben Kurses». Quando la preposizione si fonde con l'articolo, «selbe» resta staccato: «im selben Kurs», «am selben Tag», «zur selben Zeit». «der gleiche» si scrive in due parole e si declina allo stesso modo: «die gleiche Idee», «mit dem gleichen Lehrer». Di regola «derselbe» indica una sola e medesima cosa, «der gleiche» una cosa dello stesso tipo; nella lingua di tutti i giorni però si scambiano spesso. Il paragone si fa con «wie»: «derselbe Lehrer wie mein Bruder». «solcher» (tale, simile) prende le desinenze di «dieser»: «solche Fehler»; al singolare si dice di solito «ein solcher Kurs» o «so ein Kurs». «eigen» sta spesso dopo un possessivo o dopo «ein»: «mein eigenes Zimmer», «ein eigenes Zimmer».",
       "grammarTag": "demonstrative-derselbe",
       "intro": {
         "text": "«derselbe» in una parola, ma si declinano le due parti: «derselbe Lehrer», «mit demselben Lehrer», «dieselbe Idee». «der gleiche» in due parole.",
@@ -2603,7 +2628,7 @@
             },
             {
               "text": "Diese zwei Kurse sind gleich teuer.",
-              "translation": "I due corsi costano uguale."
+              "translation": "Questi due corsi costano lo stesso."
             }
           ]
         },
@@ -2808,10 +2833,10 @@
           "pos": "noun",
           "id": "gedaechtnis",
           "term": "Gedächtnis",
-          "meaning": "memoria",
+          "meaning": "memoria (quasi sempre al singolare)",
           "level": "B1",
           "gender": "neuter",
-          "plural": null,
+          "plural": "Gedächtnisse",
           "examples": [
             {
               "text": "Mein Gedächtnis ist nicht mehr so gut wie früher.",
@@ -2932,7 +2957,7 @@
             "gleich-same"
           ],
           "explanation": "«die Idee» è femminile e qui è all'accusativo: «dieselbe Idee», in una parola, oppure «die gleiche Idee», in due.",
-          "prompt": "Meine Kollegin und ich hatten ___ Idee. (lo stesso; die Idee)",
+          "prompt": "Meine Kollegin und ich hatten ___ Idee. (la stessa; die Idee)",
           "answers": [
             "dieselbe",
             "die gleiche"
@@ -3005,15 +3030,15 @@
           "items": [
             "auswendig"
           ],
-          "explanation": "«auswendig lernen» = imparare a memoria. «der Text» all'accusativo: «diesen Text».",
-          "prompt": "Devo imparare questo testo a memoria.",
+          "explanation": "«auswendig lernen» = imparare a memoria. «der Text» è maschile e qui è all'accusativo: «derselbe» diventa «denselben Text»; si può dire anche «den gleichen Text».",
+          "prompt": "Dobbiamo imparare a memoria lo stesso testo.",
           "answers": [
-            "Ich muss diesen Text auswendig lernen.",
-            "Ich muss den Text auswendig lernen.",
-            "Diesen Text muss ich auswendig lernen.",
-            "Den Text muss ich auswendig lernen."
+            "Wir müssen denselben Text auswendig lernen.",
+            "Wir müssen den gleichen Text auswendig lernen.",
+            "Denselben Text müssen wir auswendig lernen.",
+            "Den gleichen Text müssen wir auswendig lernen."
           ],
-          "full": "Ich muss diesen Text auswendig lernen.",
+          "full": "Wir müssen denselben Text auswendig lernen.",
           "id": "derselbe-kurs-die-gleiche-idee-t-auswendig",
           "skill": "writing",
           "activity": "writing"
@@ -3061,7 +3086,25 @@
           ],
           "id": "derselbe-kurs-die-gleiche-idee-r-niveau",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Wir",
+              "alle",
+              "sind",
+              "auf",
+              "demselben",
+              "Niveau"
+            ],
+            [
+              "auf",
+              "demselben",
+              "Niveau",
+              "sind",
+              "Wir",
+              "alle"
+            ]
+          ]
         },
         {
           "type": "reorder",
