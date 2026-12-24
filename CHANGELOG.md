@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### For the learner
+
+- **Go through a finished lesson again.** In a lesson done before, "Next" goes to the following exercise without answering, and "Back" returns to the one just passed over. Nothing is stored for an exercise passed over: no mistake, no change to the review, and the best result stays (planning#1515).
+
+### Added
+
+- Lessons: an exercise of a lesson finished before can be passed over; a repeat that ends with exercises passed over opens from its start the next time (planning#1515).
+
 ## [0.4.0] - 2026-12-24
 
 ### For the learner

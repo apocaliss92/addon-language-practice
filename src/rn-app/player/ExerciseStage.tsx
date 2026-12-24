@@ -28,6 +28,7 @@ import { MatchBody } from './MatchBody.js'
 import { PickBody } from './PickBody.js'
 import { promptOf } from './prompt.js'
 import { ReadingBody } from './ReadingBody.js'
+import { PassButtons, type PassActions } from './PassButtons.js'
 import { ReorderBody } from './ReorderBody.js'
 import { TextBody } from './TextBody.js'
 
@@ -47,6 +48,8 @@ export interface ExerciseStageProps {
   /** Store and move on in one go (a silent run): the move happens even if the store fails. */
   readonly onSettle: (step: Step) => void
   readonly onSkip: (group: SkillGroup) => void
+  /** A lesson already done: go on without answering, and back to the one just passed over. Null or absent where every exercise is to be answered. */
+  readonly pass?: PassActions | null
 }
 
 /** What was checked: how it was judged, what the panel says, and the session as it will be after Continue. */
@@ -56,7 +59,7 @@ interface Checked {
 }
 
 /** One exercise: its answer area, the Check button, the panel after it, and the skip when the exercise is one a learner may skip. Keyed by exercise and attempt, so the draft starts empty each time. */
-export function ExerciseStage({ exercise, session, language, seed, silent, saving, onStore, onAdvance, onSettle, onSkip }: ExerciseStageProps): React.JSX.Element {
+export function ExerciseStage({ exercise, session, language, seed, silent, saving, onStore, onAdvance, onSettle, onSkip, pass = null }: ExerciseStageProps): React.JSX.Element {
   const t = useAppT()
   const { colors, spacing, typography } = useTheme()
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(exercise))
@@ -147,6 +150,7 @@ export function ExerciseStage({ exercise, session, language, seed, silent, savin
         ) : (
           <Button label={t('player.continue')} size="lg" onPress={() => advance(checked.step)} testID="continue" />
         )}
+        {pass === null || checked !== null ? null : <PassButtons {...pass} />}
         {group !== null && checked === null ? <Button label={t(`player.skip.${group}`)} kind="secondary" onPress={() => onSkip(group)} testID={`skip-${group}`} /> : null}
       </View>
     </>

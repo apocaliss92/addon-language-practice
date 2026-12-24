@@ -489,6 +489,18 @@ export function startRepeat(progress: Progress, lessonId: string, exerciseIds: r
   return stamped({ ...progress, completed: { ...progress.completed, [lessonId]: record } }, now)
 }
 
+/**
+ * A repeat that ended with exercises passed over is closed, so the lesson opens from its first exercise next time instead
+ * of holding the learner to the ones left. The run is not whole, so it gives no score: the best result stays as it was.
+ * A lesson never finished, or a run with no answer in it, is left as it is.
+ */
+export function closePassedRun(progress: Progress, lessonId: string, exerciseIds: readonly string[], now: Date): Progress {
+  const previous = progress.completed[lessonId]
+  if (previous === undefined || !previous.finished || Object.keys(previous.outcomes).length === 0 || runComplete(previous, exerciseIds)) return progress
+  const record = mergeLessonRecords(previous, { best: null, at: now.toISOString(), finished: true, run: previous.run + 1, outcomes: {}, ...(exerciseIds.length > 0 ? { size: exerciseIds.length } : {}) })
+  return stamped({ ...progress, completed: { ...progress.completed, [lessonId]: record } }, now)
+}
+
 export interface LessonShape {
   readonly id: string
   readonly exercises: readonly { readonly id: string }[]

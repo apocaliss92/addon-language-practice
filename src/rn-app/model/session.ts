@@ -30,6 +30,10 @@ export interface Session {
   readonly hidden: readonly string[]
   /** Answered wrong first and right on a later ask: the mistakes that were reviewed. */
   readonly recovered: readonly string[]
+  /** Passed over with "Next" in a lesson already done: never stored, never counted, nothing to do with a skip. */
+  readonly passed: readonly string[]
+  /** The ones passed over since the last answer, oldest first: "Back" goes through these. An answer is never taken back. */
+  readonly back: readonly string[]
 }
 
 /** An exercise that left the queue for good, with how its first attempt went. */
@@ -67,6 +71,8 @@ export function startSession(exercises: readonly Exercise[], doneIds: readonly s
     shown: {},
     skipped: [],
     recovered: [],
+    passed: [],
+    back: [],
     hidden: exercises.filter((e) => !shown(e)).map((e) => e.id),
   }
 }
@@ -112,6 +118,7 @@ export function recordResult(session: Session, grade: Grade, answer: string | nu
     first: { ...session.first, [exercise.id]: first },
     shown: session.first[exercise.id] === undefined && first === 'wrong' && answer !== null ? { ...session.shown, [exercise.id]: answer } : session.shown,
     recovered: first === 'wrong' && isRight(grade) ? [...session.recovered, exercise.id] : session.recovered,
+    back: [],
   }
   const entry: Settled = { exercise, outcome: first, shown: next.shown[exercise.id] ?? null }
   return { session: next, settled: again ? [] : [entry], waiting: again && first === 'wrong' ? [entry] : [] }
@@ -137,7 +144,25 @@ export function skipGroup(session: Session, group: SkillGroup): Step {
     first[id] = outcome
     settled.push({ exercise, outcome, shown: session.shown[id] ?? null })
   }
-  return { session: { ...session, queue, first, skipped: [...session.skipped, group] }, settled, waiting: [] }
+  return { session: { ...session, queue, first, back: [], skipped: [...session.skipped, group] }, settled, waiting: [] }
+}
+
+/**
+ * The learner goes on without answering (a lesson already done): the exercise leaves the queue and NOTHING is settled,
+ * so no mistake, no word for the review and no stored `skipped` (which would skip its whole group, see `heldSkips`).
+ * One answered wrong before and waiting to be asked again was stored then, and stays wrong.
+ */
+export function passOver(session: Session): Session {
+  const id = session.queue[0]
+  if (id === undefined) return session
+  return { ...session, queue: session.queue.slice(1), passed: [...session.passed, id], back: [...session.back, id] }
+}
+
+/** Back to the exercise just passed over; the session as it is when the one before was answered. */
+export function goBack(session: Session): Session {
+  const id = session.back.at(-1)
+  if (id === undefined) return session
+  return { ...session, queue: [id, ...session.queue], passed: session.passed.filter((p) => p !== id), back: session.back.slice(0, -1) }
 }
 
 /** Every exercise the device does not show leaves the queue: not asked, not stored, not counted. */
@@ -191,6 +216,8 @@ export interface SessionSummary {
   readonly recovered: number
   /** Skipped by the learner. */
   readonly skipped: number
+  /** Passed over without an answer: in no other count here. */
+  readonly passed: number
   /** The first attempt of each exercise by id, for a caller that needs them one by one (placement). */
   readonly first: Readonly<Record<string, Outcome>>
 }
@@ -200,5 +227,5 @@ export function summarise(session: Session): SessionSummary {
   const right = outcomes.filter((o) => o === 'right').length
   const wrong = outcomes.filter((o) => o === 'wrong').length
   const skipped = outcomes.filter((o) => o === 'skipped').length
-  return { score: right + wrong === 0 ? null : right / (right + wrong), right, wrong, recovered: session.recovered.length, skipped, first: session.first }
+  return { score: right + wrong === 0 ? null : right / (right + wrong), right, wrong, recovered: session.recovered.length, skipped, passed: session.passed.filter((id) => session.first[id] === undefined).length, first: session.first }
 }
