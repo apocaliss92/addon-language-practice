@@ -9,7 +9,7 @@
  */
 import { z } from 'zod'
 import { DaySchema } from '../shared/progress.js'
-import { localTime } from '../shared/time-zone.js'
+import { dayKey, localTime } from '../shared/time-zone.js'
 import type { StoreDoor } from './progress-store.js'
 
 export const RAISED_COLLECTION = 'language-practice:reminder-raised'
@@ -28,10 +28,12 @@ const RaisedStepSchema = z.object({
   kind: z.enum(['word', 'sentence']),
   cardId: z.string().min(1),
   lessonId: z.string().min(1).optional(),
+  /** What was shown, whole: a raise that has to be repeated asks exactly the same. */
+  subject: z.string().min(1),
+  choices: z.array(z.object({ id: z.string().min(1), text: z.string() })),
   /** The id of the right choice. */
   correct: z.string().min(1),
-  /** The choices of a sentence by id: a wrong pick is shown again in the mistakes. */
-  texts: z.record(z.string(), z.string()).optional(),
+  reveal: z.string().optional(),
   /** The answer that was applied to this step. */
   applied: z.string().min(1).optional(),
 })
@@ -74,6 +76,16 @@ export function postponementDue(postponement: Postponement, now: Date, zone: str
   const local = localTime(now, zone)
   const morning = dayAfter(postponement.fromDay)
   return local.day > morning || (local.day === morning && local.minutes >= MORNING_MINUTES)
+}
+
+/**
+ * Whether a postponed reminder takes the place of the regular one of `day`, so a learner gets one of the two:
+ * the morning one does on the day it is sent. The one an hour later does on the day it was asked for; asked for late in
+ * the evening it arrives after midnight and still belongs to that evening, so the next day keeps its own reminder.
+ */
+export function replacesReminderOf(postponement: Postponement, day: string, zone: string): boolean {
+  if (postponement.kind === 'morning') return dayAfter(postponement.fromDay) <= day
+  return dayKey(new Date(postponement.dueAt), zone) === day && dayKey(new Date(postponement.dueAt - HOUR_MS), zone) === day
 }
 
 /** A JSON column comes back parsed from the engine and as text from a plainer store: both read the same. */

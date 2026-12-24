@@ -39,7 +39,8 @@ async function stepAnswered(deps: AnswerDeps, row: RaisedRow, input: Notificatio
   if (step.applied === input.answerId) return ACCEPTED
   if (step.applied !== undefined) return ignored('already-answered')
   const right = input.correct ?? input.choiceId === step.correct
-  const shown = step.texts?.[input.choiceId]
+  // The wrong pick of a sentence is shown again in the mistakes.
+  const shown = step.kind === 'sentence' ? step.choices.find((c) => c.id === input.choiceId)?.text : undefined
   const review: NotificationReview = {
     kind: step.kind,
     cardId: step.cardId,

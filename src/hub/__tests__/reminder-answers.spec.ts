@@ -48,8 +48,8 @@ const raised = (userId = 'u1'): RaisedRow => ({
   raisedAt: RAISED_AT.toISOString(),
   seq: 0,
   steps: [
-    { step: 's1', kind: 'word', cardId: HUND, correct: 'b' },
-    { step: 's2', kind: 'sentence', cardId: GAP, lessonId: 'verbi', correct: 'c', texts: { a: 'an', b: 'um', c: 'auf' } },
+    { step: 's1', kind: 'word', cardId: HUND, subject: 'der Hund', choices: [{ id: 'a', text: 'il gatto' }, { id: 'b', text: 'il cane' }, { id: 'c', text: 'la sedia' }], correct: 'b' },
+    { step: 's2', kind: 'sentence', cardId: GAP, lessonId: 'verbi', subject: 'Ich warte ___ den Bus.', choices: [{ id: 'a', text: 'an' }, { id: 'b', text: 'um' }, { id: 'c', text: 'auf' }], correct: 'c', reveal: 'warten auf + Akkusativ' },
   ],
   postponed: null,
 })

@@ -38,6 +38,8 @@ function fixture(candidates: readonly ReminderCandidate[], answer: Answer = queu
   const rows = new Map<string, RaisedRow>()
   const pending = [...postponed]
   const warnings: string[] = []
+  /** The learner each warning names. */
+  const warnedOf: unknown[] = []
   const reminders: ReminderRows = {
     raised: async (userId, occurrenceKey) => rows.get(`${userId}|${occurrenceKey}`) ?? null,
     putRaised: async (row) => {
@@ -75,10 +77,16 @@ function fixture(candidates: readonly ReminderCandidate[], answer: Answer = queu
       },
     },
     course: (pair) => (pair === 'it-de' ? COURSE : []),
-    log: { warn: (message) => warnings.push(message), info: () => undefined },
+    log: {
+      warn: (message, extras) => {
+        warnings.push(message)
+        warnedOf.push(extras?.meta['userId'])
+      },
+      info: () => undefined,
+    },
     state: { cleanedDay: null },
   }
-  return { tick, reminded, raises, rows, pending, warnings }
+  return { tick, reminded, raises, rows, pending, warnings, warnedOf }
 }
 
 const one = (p: Progress = progress(), userId = 'u1'): readonly ReminderCandidate[] => [{ userId, progress: p, lastReminderDay: null }]
@@ -162,12 +170,11 @@ describe('what the centre answers', () => {
   it('a raise that failed, or was held back, leaves the day unmarked: the next tick raises again', async () => {
     for (const result of [
       { recipient: 0, status: 'failed', error: 'store down' },
-      { recipient: 0, status: 'refused', reason: 'rate-limited', retryAfterMs: 1000 },
+      { recipient: 0, status: 'refused', reason: 'rate-limited' },
     ] satisfies NotificationRaiseResult[]) {
       const f = fixture(one(), () => [result])
       await runReminderTick(f.tick, MON_EVENING)
       expect(f.reminded).toEqual([])
-      expect(f.rows.size).toBe(0)
       await runReminderTick(f.tick, new Date(MON_EVENING.getTime() + 60_000))
       expect(f.raises.map((r) => r.occurrenceKey)).toEqual(['rem:u1:2026-03-09:0', 'rem:u1:2026-03-09:0'])
     }
@@ -179,8 +186,66 @@ describe('what the centre answers', () => {
     await runReminderTick(f.tick, new Date(MON_EVENING.getTime() + 60_000))
     expect(f.raises).toHaveLength(1)
     expect(f.reminded).toEqual(['u1@2026-03-09'])
-    // What the centre holds was made by an earlier call: its questions are not known here, so none is claimed.
-    expect(f.rows.get('u1|rem:u1:2026-03-09:0')?.steps).toEqual([])
+    // The answer to the call that made it was lost: what it asked is on the row, so its answers count.
+    expect(f.rows.get('u1|rem:u1:2026-03-09:0')?.steps.map((s) => s.step)).toEqual(['s1', 's2'])
+  })
+
+  it('knows the questions of a reminder before the centre has it, so no answer finds an empty row', async () => {
+    const f = fixture(one())
+    const held: number[] = []
+    const raiser = { raise: async (input: NotificationRaiseInput): Promise<NotificationRaiseOutput> => {
+      held.push(f.rows.get(`u1|${input.occurrenceKey}`)?.steps.length ?? -1)
+      return { results: [{ recipient: 0, targetId: 't1', status: 'queued', deliveryId: 'd1' }] }
+    } }
+    await runReminderTick({ ...f.tick, raiser }, MON_EVENING)
+    expect(held).toEqual([2])
+  })
+
+  it('asks the same again when the first call was cut off, even if other words are due by then', async () => {
+    let calls = 0
+    // The centre took the first call, and its answer never came back.
+    const cutOff: Answer = () => ((calls += 1) === 1 ? new Error('timeout') : [{ recipient: 0, status: 'duplicate', deliveryId: 'd1' }])
+    const candidates: ReminderCandidate[] = [{ userId: 'u1', progress: progress(true, 'it-de', [HUND]), lastReminderDay: null }]
+    const f = fixture(candidates, cutOff)
+    await runReminderTick(f.tick, MON_EVENING)
+    candidates[0] = { userId: 'u1', progress: progress(true, 'it-de', ['stuhl:recognise', 'tisch:recognise', KATZE]), lastReminderDay: null }
+    const later = { ...f.tick, source: { ...f.tick.source, reminderCandidates: async () => candidates } }
+    await runReminderTick(later, new Date(MON_EVENING.getTime() + 60_000))
+    expect(f.raises).toHaveLength(2)
+    expect(f.raises[1]?.content?.ask?.steps).toEqual(f.raises[0]?.content?.ask?.steps)
+    expect(f.rows.get('u1|rem:u1:2026-03-09:0')?.steps.map((s) => s.cardId)).toEqual([HUND])
+  })
+
+  it('waits as long as the centre says before raising again, and the other learners do not wait', async () => {
+    const wait = 10 * 60_000
+    const f = fixture([...one(progress(), 'held'), ...one(progress(), 'free')], (input) => (input.recipients[0]?.kind === 'user' && input.recipients[0].userId === 'held' ? [{ recipient: 0, status: 'refused', reason: 'rate-limited', retryAfterMs: wait }] : queued(input)))
+    const raisedTo = (): readonly string[] => f.raises.map((r) => r.occurrenceKey.split(':')[1] ?? '')
+    await runReminderTick(f.tick, MON_EVENING)
+    expect(raisedTo()).toEqual(['held', 'free'])
+    await runReminderTick(f.tick, new Date(MON_EVENING.getTime() + wait - 1))
+    expect(raisedTo()).toEqual(['held', 'free'])
+    await runReminderTick(f.tick, new Date(MON_EVENING.getTime() + wait))
+    expect(raisedTo()).toEqual(['held', 'free', 'held'])
+    expect(f.reminded).toEqual(['free@2026-03-09'])
+  })
+
+  it('names the learner by id on every line about one', async () => {
+    const answers: readonly Answer[] = [
+      () => [{ recipient: 0, status: 'refused', reason: 'no-target' }],
+      () => [{ recipient: 0, status: 'refused', reason: 'too-late' }],
+      () => [{ recipient: 0, status: 'refused', reason: 'rate-limited', retryAfterMs: 1000 }],
+      () => new Error('no provider'),
+      (input) => (input.content === undefined ? queued(input) : [{ recipient: 0, status: 'refused', reason: 'content-refused' }]),
+    ]
+    for (const answer of answers) {
+      const f = fixture(one(), answer)
+      await runReminderTick(f.tick, MON_EVENING)
+      expect(f.warnedOf).toEqual(['u1'])
+    }
+    const long = 'u'.repeat(200)
+    const f = fixture(one(progress(), long))
+    await runReminderTick(f.tick, MON_EVENING)
+    expect(f.warnedOf).toEqual([long])
   })
 
   it('a duplicate never writes over the row of the raise that made it', async () => {
@@ -279,6 +344,73 @@ describe('a postponed reminder', () => {
     // The one of 19:00 that day is not raised on top of it.
     await runReminderTick(f.tick, new Date('2026-03-10T19:05:00.000Z'))
     expect(f.raises).toHaveLength(1)
+  })
+})
+
+describe('a postponed reminder and the one of the day', () => {
+  const daily = (time: string): Progress => {
+    const base = progress()
+    return setReminder(base, { ...base.reminder, time }, MON_EVENING)
+  }
+  const learner = (time: string, lastReminderDay = '2026-03-09'): readonly ReminderCandidate[] => [{ userId: 'u1', progress: daily(time), lastReminderDay }]
+  const morning: Postponement = { userId: 'u1', kind: 'morning', fromDay: '2026-03-09', seq: 0, pair: 'it-de' }
+  const inOneHour = (tapped: string): Postponement => ({ userId: 'u1', kind: 'at', dueAt: new Date(tapped).getTime() + 3_600_000, seq: 0, pair: 'it-de' })
+  const keys = (f: ReturnType<typeof fixture>): readonly string[] => f.raises.map((r) => r.occurrenceKey)
+
+  it('"tomorrow morning" takes the place of a daily reminder set before 08:00: one that morning, not two', async () => {
+    const f = fixture(learner('07:30'), queued, [morning])
+    await runReminderTick(f.tick, new Date('2026-03-10T07:30:00.000Z'))
+    expect(keys(f)).toEqual([])
+    await runReminderTick(f.tick, new Date('2026-03-10T08:00:00.000Z'))
+    await runReminderTick(f.tick, new Date('2026-03-10T08:01:00.000Z'))
+    expect(keys(f)).toEqual(['rem:u1:2026-03-10:1'])
+    // The day after has its own again.
+    await runReminderTick(f.tick, new Date('2026-03-11T07:30:00.000Z'))
+    expect(keys(f)).toEqual(['rem:u1:2026-03-10:1', 'rem:u1:2026-03-11:0'])
+  })
+
+  it('"tomorrow morning" that is stored after the daily one of that morning went is dropped', async () => {
+    const f = fixture(learner('07:30', '2026-03-10'), queued, [morning])
+    await runReminderTick(f.tick, new Date('2026-03-10T08:00:00.000Z'))
+    expect(keys(f)).toEqual([])
+    expect(f.pending).toEqual([])
+  })
+
+  it('the daily one goes after all when the postponed one is dropped with nothing sent', async () => {
+    const base = setReminder(emptyProgress('it-de', MON_EVENING), daily('07:30').reminder, MON_EVENING)
+    const f = fixture([{ userId: 'u1', progress: base, lastReminderDay: '2026-03-09' }], queued, [morning])
+    await runReminderTick(f.tick, new Date('2026-03-10T08:00:00.000Z'))
+    expect(keys(f)).toEqual(['rem:u1:2026-03-10:0'])
+  })
+
+  it('a postponed one that could not be raised yet still holds the place of the daily one', async () => {
+    const f = fixture(learner('07:30'), () => [{ recipient: 0, status: 'failed', error: 'store down' }], [morning])
+    await runReminderTick(f.tick, new Date('2026-03-10T08:00:00.000Z'))
+    expect(keys(f)).toEqual(['rem:u1:2026-03-10:1'])
+    expect(f.pending).toHaveLength(1)
+  })
+
+  it('"in 1 hour" tapped the day after, due past the daily time, takes its place too', async () => {
+    const f = fixture(learner('19:00'), queued, [inOneHour('2026-03-10T18:30:00.000Z')])
+    await runReminderTick(f.tick, new Date('2026-03-10T19:00:00.000Z'))
+    expect(keys(f)).toEqual([])
+    await runReminderTick(f.tick, new Date('2026-03-10T19:30:00.000Z'))
+    await runReminderTick(f.tick, new Date('2026-03-10T19:31:00.000Z'))
+    expect(keys(f)).toEqual(['rem:u1:2026-03-10:1'])
+  })
+
+  it('by decision, "in 1 hour" tapped late arrives after midnight and the daily one of the next evening still goes', async () => {
+    const f = fixture(learner('19:00'), queued, [inOneHour('2026-03-09T23:30:00.000Z')])
+    await runReminderTick(f.tick, new Date('2026-03-10T00:30:00.000Z'))
+    // Its key is one of the evening it was asked for, so it never uses up a key of the new day.
+    expect(keys(f)).toEqual(['rem:u1:2026-03-09:1'])
+    expect(f.reminded).toEqual([])
+    await runReminderTick(f.tick, new Date('2026-03-10T19:00:00.000Z'))
+    expect(keys(f)).toEqual(['rem:u1:2026-03-09:1', 'rem:u1:2026-03-10:0'])
+    // "In 1 hour" on that one is a new reminder too, not one the centre already has.
+    f.pending.push(inOneHour('2026-03-10T19:05:00.000Z'))
+    await runReminderTick(f.tick, new Date('2026-03-10T20:05:00.000Z'))
+    expect(keys(f)).toEqual(['rem:u1:2026-03-09:1', 'rem:u1:2026-03-10:0', 'rem:u1:2026-03-10:1'])
   })
 })
 

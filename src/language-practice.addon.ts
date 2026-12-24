@@ -19,7 +19,7 @@ import { buildExtraLessonPrompt, extraLessonFailure, parseExtraLesson } from './
 import { courseReader } from './hub/course.js'
 import { ProgressStore, settingsStoreDoor } from './hub/progress-store.js'
 import { callerOf, deliverAnswer } from './hub/reminder-answers.js'
-import { REMINDER_TICK_MS, runReminderTick, type ReminderTick } from './hub/reminders.js'
+import { REMINDER_TICK_MS, runReminderTick, type ReminderLog, type ReminderTick } from './hub/reminders.js'
 import { loadHubIdMaps } from './hub/content-maps.js'
 import { falseFriendsOf } from './hub/dictionary/false-friends.js'
 import { createPackDownloads, type PackDownloads } from './hub/dictionary/download.js'
@@ -83,6 +83,7 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
     await store.init()
 
     const packLog = { info: (message: string) => ctx.logger.info(message), warn: (message: string) => ctx.logger.warn(message) }
+    const reminderLog: ReminderLog = { info: (message, extras) => ctx.logger.info(message, extras), warn: (message, extras) => ctx.logger.warn(message, extras) }
     const packs = await openInstalledPacks(join(ctx.dataDir, DICTIONARY_DIR), packLog)
     this.packs = packs
     // Nothing is downloaded here: a download starts when a person asks for it from the dictionary screen.
@@ -106,7 +107,7 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
       source: store,
       raiser: { raise: (input) => ctx.api.notificationSend.raise.mutate(input) },
       course: courseReader(contentSource, (message) => ctx.logger.warn(message)),
-      log: packLog,
+      log: reminderLog,
       state: { cleanedDay: null },
       needs: readRequiredServer(PACKAGE_DIR) ?? undefined,
     }
