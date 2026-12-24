@@ -1,6 +1,7 @@
 import type { KitSpeechInput, KitSpeechOutput, RecognizeResult, SpeakStatus } from '@dominevo/viewer-kit'
 import type { Playback } from './playback.js'
-import { listenStateOf, speakStateOf, type VoiceStatus } from './status.js'
+import { isNotReady, listenStateNow } from './not-ready.js'
+import { speakStateOf, type VoiceStatus } from './status.js'
 
 /** How long the app waits for the phone's first answer; after it, what has not answered counts as not supported. */
 export const ASK_TIMEOUT_MS = 3000
@@ -39,10 +40,10 @@ export interface AskOptions {
 export function askAvailability({ tag, output, input, previous, timeoutMs = ASK_TIMEOUT_MS, publish, warn }: AskOptions): () => void {
   let current = true
   const timer = setTimeout(() => current && publish(answeredAs(previous)), timeoutMs)
-  Promise.all([output.availability(tag), input.availability(tag)]).then(
+  Promise.all([output.availability(tag), listenStateNow(input, tag)]).then(
     ([speak, listen]) => {
       clearTimeout(timer)
-      if (current) publish({ speak: speakStateOf(speak), listen: listenStateOf(listen) })
+      if (current) publish({ speak: speakStateOf(speak), listen })
     },
     (error: unknown) => {
       clearTimeout(timer)
@@ -75,10 +76,11 @@ export interface SpeakRequest {
   readonly voiceId?: string
 }
 
-/** What the engine reports of a play, for the log. It carries the length of the text, never the text. */
+/** What the engine reports of a play or of a try that gave no transcript, for the log. It carries the length of the text, never the text, and never what was said. */
 export type VoiceLog =
   | { readonly kind: 'play'; readonly place: string; readonly voiceId: string | null; readonly status: SpeakStatus; readonly length: number; readonly slow: boolean }
   | { readonly kind: 'fallback'; readonly place: string; readonly reason: 'voice-failed'; readonly voiceId: string }
+  | { readonly kind: 'listen'; readonly status: RecognizeResult['status']; readonly reason: 'not-ready' | 'failed-call' | null }
   | { readonly kind: 'sample-failed'; readonly place: string; readonly voiceId: string; readonly status: SpeakStatus }
 
 export interface VoiceEngine {
@@ -146,9 +148,11 @@ export function createVoiceEngine({ host, tag, onRecheck, voiceId, playback, log
       const language = tag()
       if (!alive) return { status: 'cancelled' }
       if (language === null) return { status: 'error' }
-      const result = await host()
+      const answer = await host()
         .input.recognizeOnce({ language, maxAlternatives: 3, hints })
-        .catch((): RecognizeResult => ({ status: 'error' }))
+        .catch((): null => null)
+      const result: RecognizeResult = answer ?? { status: 'error' }
+      if (result.status !== 'heard') log({ kind: 'listen', status: result.status, reason: answer === null ? 'failed-call' : isNotReady(answer) ? 'not-ready' : null })
       // A refusal or a language the phone cannot recognise changes what the phone can do: say it to the rest of the app.
       if (alive && (result.status === 'permission-denied' || result.status === 'language-missing' || result.status === 'not-supported')) onRecheck()
       return result

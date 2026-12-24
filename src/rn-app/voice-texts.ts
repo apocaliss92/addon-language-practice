@@ -10,10 +10,12 @@ export type VoiceWords = {
   readonly voice: string
   /** Names the language: "German" / "il tedesco". */
   readonly language: string
+  /** Names the keyboard as the phone's settings list it: "German" / "Tedesco". */
+  readonly keyboard: string
 }
 
 export function voiceWordsOf(t: Translate, language: Language | null): VoiceWords {
-  return language === null ? { voice: '', language: '' } : { voice: t(`voice.adjective.${language}`), language: t(`voice.language.${language}`) }
+  return language === null ? { voice: '', language: '', keyboard: '' } : { voice: t(`voice.adjective.${language}`), language: t(`voice.language.${language}`), keyboard: t(`voice.keyboard.${language}`) }
 }
 
 /** The language the active course teaches, or null with no course. */

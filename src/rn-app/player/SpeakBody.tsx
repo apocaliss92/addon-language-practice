@@ -12,6 +12,7 @@ import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
 import { useVoice } from '../voice.js'
 import { useLearnedLanguage, voiceWordsOf } from '../voice-texts.js'
+import { ReadySteps } from '../voice/ReadySteps.js'
 import { SpeakerControls } from './SpeakerControls.js'
 
 export interface SpeakBodyProps {
@@ -68,6 +69,14 @@ export function SpeakBody({ exerciseId, phrase, language, onHeard, onAccept, loc
     }
   }, [exerciseId, cancelListening])
 
+  // The phone says it cannot listen now, before a try or as the answer to one: the exercise stays, with what to turn on.
+  const { listen: ears } = voice.status
+  const notReady = turn.kind === 'problem' ? turn.outcome.kind === 'not-ready' : turn.kind === 'idle' && ears === 'not-ready'
+  // Asked again when the app comes back from the settings: a phone made ready takes the explanation away.
+  useEffect(() => {
+    if (ears === 'ready') setTurn((now) => (now.kind === 'problem' && now.outcome.kind === 'not-ready' ? { kind: 'idle' } : now))
+  }, [ears])
+
   const listen = (): void => {
     setTurn({ kind: 'listening' })
     voice.stopSpeaking()
@@ -82,12 +91,13 @@ export function SpeakBody({ exerciseId, phrase, language, onHeard, onAccept, loc
     })
   }
 
+  const micLabel = turn.kind === 'problem' || notReady ? t('voice.speak.retry') : t('voice.speak.start')
   const againText = (reason: AgainReason): string => t(`voice.again.${reason}`)
 
   return (
     <View style={{ gap: spacing.xl }}>
       <SpeakerControls text={phrase} testID="speak" />
-      {turn.kind === 'idle' || turn.kind === 'problem' ? <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{t('voice.speak.hint')}</Text> : null}
+      {!notReady && (turn.kind === 'idle' || turn.kind === 'problem') ? <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{t('voice.speak.hint')}</Text> : null}
 
       {turn.kind === 'listening' ? (
         <View style={{ alignItems: 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, borderWidth: 1, borderColor: colors.warning, backgroundColor: colors.surface }}>
@@ -97,6 +107,12 @@ export function SpeakBody({ exerciseId, phrase, language, onHeard, onAccept, loc
         </View>
       ) : null}
 
+      {notReady ? (
+        <View style={{ gap: spacing.lg }}>
+          <Notice icon="mic-off" text={t('voice.notReady.body', words)} testID="speak-not-ready" />
+          <ReadySteps words={words} />
+        </View>
+      ) : null}
       {turn.kind === 'problem' && turn.outcome.kind === 'again' ? <Notice icon="info" text={againText(turn.outcome.reason)} testID="speak-again" /> : null}
       {turn.kind === 'problem' && turn.outcome.kind === 'permission' ? (
         <View style={{ gap: spacing.lg }}>
@@ -137,9 +153,9 @@ export function SpeakBody({ exerciseId, phrase, language, onHeard, onAccept, loc
               </>
             )
           ) : turn.kind === 'problem' && turn.outcome.kind === 'unavailable' ? null : (
-            <Pressable accessibilityRole="button" accessibilityLabel={turn.kind === 'problem' ? t('voice.speak.retry') : t('voice.speak.start')} onPress={listen} testID="speak-mic" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: colors.primaryFill }}>
+            <Pressable accessibilityRole="button" accessibilityLabel={micLabel} onPress={listen} testID="speak-mic" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: colors.primaryFill }}>
               <Icon name="mic" size={typography.size.xl} color={colors.primaryOn} />
-              <Text style={{ color: colors.primaryOn, fontSize: typography.size.lg, fontWeight: typography.weight.bold }}>{turn.kind === 'problem' ? t('voice.speak.retry') : t('voice.speak.start')}</Text>
+              <Text style={{ color: colors.primaryOn, fontSize: typography.size.lg, fontWeight: typography.weight.bold }}>{micLabel}</Text>
             </Pressable>
           )}
         </View>

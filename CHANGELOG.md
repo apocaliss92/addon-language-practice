@@ -5,10 +5,12 @@
 ### For the learner
 
 - **Go through a finished lesson again.** In a lesson done before, "Next" goes to the following exercise without answering, and "Back" returns to the one just passed over. Nothing is stored for an exercise passed over: no mistake, no change to the review, and the best result stays (planning#1515).
+- **Speaking on a phone that is not set up yet.** When the phone knows the language but cannot listen now (dictation off, or its speech files missing), a speaking exercise stays and says what to turn on, on an iPhone and on Android, with "Try again" and "Skip". It is not a mistake. Before, it disappeared without a word (planning#1532).
 
 ### Added
 
 - Lessons: an exercise of a lesson finished before can be passed over; a repeat that ends with exercises passed over opens from its start the next time (planning#1515).
+- Speaking: the host's `not-ready` answer keeps speaking exercises in lessons, review and training with the steps to take, checked again when the app returns to the screen; a host that does not know the answer behaves as before. A try that gives no transcript is logged with its status and reason, never with what was said (planning#1532).
 
 ## [0.4.0] - 2026-12-24
 

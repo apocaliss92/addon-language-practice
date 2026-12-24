@@ -1,4 +1,5 @@
 import type { RecognizeResult } from '@dominevo/viewer-kit'
+import { isNotReady } from './not-ready.js'
 import { compareSpoken, type Compared, type Spelling } from './spoken.js'
 
 /** Why a try is offered again: nothing here is the learner's answer, so nothing here is a mistake. */
@@ -10,6 +11,8 @@ export type ListenOutcome =
   | { readonly kind: 'again'; readonly reason: AgainReason }
   /** The microphone is not allowed: the settings are the way on. */
   | { readonly kind: 'permission' }
+  /** The phone knows the language and is not set up to listen to it now: the learner can turn it on and try again. */
+  | { readonly kind: 'not-ready' }
   /** The phone cannot recognise this language. */
   | { readonly kind: 'unavailable' }
 
@@ -28,7 +31,7 @@ export function listenOutcomeOf(result: RecognizeResult, phrase: string, spellin
       return { kind: 'permission' }
     case 'language-missing':
     case 'not-supported':
-      return { kind: 'unavailable' }
+      return { kind: isNotReady(result) ? 'not-ready' : 'unavailable' }
     case 'available':
       return { kind: 'again', reason: 'error' }
   }

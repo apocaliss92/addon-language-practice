@@ -54,6 +54,8 @@ function speakingReason(status: VoiceStatus): UnavailableReason | null {
       return 'not-recognised'
     case 'denied':
       return 'permission-denied'
+    // Fixable on the phone: the exercise is asked and says how, instead of going missing.
+    case 'not-ready':
     case 'ready':
       return null
   }
