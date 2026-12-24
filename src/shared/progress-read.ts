@@ -28,6 +28,7 @@ import {
   StoredCardSchema,
   type Progress,
 } from './progress.js'
+import { capStories, StoryRecordSchema } from './story-progress.js'
 import { FALLBACK_ZONE, zoneFromUtcOffset } from './time-zone.js'
 
 export interface DroppedPart {
@@ -197,6 +198,7 @@ export function readProgress(raw: unknown, fallbackPair: string | null, now: Dat
     daily: normalizeDaily(readDaily(source['daily'], dropped)),
     mistakes: capMistakes(readMap(source['mistakes'], MistakeSchema, 'mistakes', dropped)),
     words: capWords(readWords(source['words'], dropped)),
+    stories: capStories(readMap(source['stories'], StoryRecordSchema, 'stories', dropped)),
     reminder: readOr(ReminderSchema, source['reminder'], DEFAULT_REMINDER, 'reminder', dropped),
     reviewMinutes: readOr(ReviewMinutesSchema, source['reviewMinutes'], DEFAULT_REVIEW_MINUTES, 'reviewMinutes', dropped),
     reviewMinutesToday: readOr(ReviewTodaySchema, source['reviewMinutesToday'] ?? null, null, 'reviewMinutesToday', dropped),

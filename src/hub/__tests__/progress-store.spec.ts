@@ -4,6 +4,7 @@ import { memoryDoor } from './memory-door.js'
 import { addDictionaryWord, addWords, emptyProgress, setReminder, reviewWord, DEFAULT_REMINDER, type Progress } from '../../shared/progress.js'
 import { diffOps, type ProgressOp } from '../../shared/progress-ops.js'
 import { RATING } from '../../shared/fsrs.js'
+import { placeInStory, readStoryChapter } from '../../shared/story-progress.js'
 import { finishLesson } from '../../shared/__tests__/fixtures.js'
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
@@ -63,6 +64,15 @@ describe('ProgressStore', () => {
     expect(got?.completed['l1']?.best).toBe(0.9)
     expect(got?.days).toEqual(['2026-03-10'])
     expect(got?.rev).toBe(1)
+  })
+
+  it('keeps the place in a story, and the chapters two devices read of it', async () => {
+    const { store } = await fresh()
+    const phone = readStoryChapter(emptyProgress('it-de', NOW), 'der-brief', 'eins', 'zwei', NOW)
+    const tablet = placeInStory(emptyProgress('it-de', NOW), 'der-brief', { chapter: 'drei', paragraph: 4 }, new Date(NOW.getTime() + 1000))
+    await store.apply('u1', 'it-de', opsFor(phone))
+    await store.apply('u1', 'it-de', opsFor(tablet))
+    expect((await store.get('u1', 'it-de'))?.stories['der-brief']).toMatchObject({ read: ['eins'], chapter: 'drei', paragraph: 4 })
   })
 
   it('keeps each user apart', async () => {

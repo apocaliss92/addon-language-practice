@@ -9,8 +9,9 @@
 import { applyIdMap, applyIdMapToOps, idMapOf } from './id-maps.js'
 import { emptyProgress, mergeLessonRecords, mergeProgress, type LessonRecord, type Progress, type StoredCard } from './progress.js'
 import { mergeMistake, type Mistake } from './mistakes.js'
+import { mergeStories, type StoryRecords } from './story-progress.js'
 import { mergeWord, type StoredWord } from './dictionary/review-words.js'
-import { MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_MISTAKES_PER_OP, MAX_OPS_PER_BATCH, MAX_WORDS_PER_OP, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
+import { MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_MISTAKES_PER_OP, MAX_OPS_PER_BATCH, MAX_STORIES_PER_OP, MAX_WORDS_PER_OP, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
 
 export interface SyncState {
   readonly progress: Progress
@@ -85,6 +86,7 @@ export function coalesceOutbox(outbox: readonly ProgressOp[], newId: () => strin
   const daily = new Map<string, Set<string>>()
   const mistakes = new Map<string, Mistake>()
   const words = new Map<string, StoredWord>()
+  let stories: StoryRecords = {}
   for (const op of outbox) {
     if (op.op === 'cards') for (const [id, card] of Object.entries(op.cards)) cards.set(id, card)
     else if (op.op === 'lesson') {
@@ -101,7 +103,8 @@ export function coalesceOutbox(outbox: readonly ProgressOp[], newId: () => strin
         const have = words.get(id)
         words.set(id, have === undefined ? word : mergeWord(have, word))
       }
-    } else if (op.op === 'daily') daily.set(op.day, new Set([...(daily.get(op.day) ?? []), ...op.blocks]))
+    } else if (op.op === 'stories') stories = mergeStories(stories, op.stories)
+    else if (op.op === 'daily') daily.set(op.day, new Set([...(daily.get(op.day) ?? []), ...op.blocks]))
   }
   const out: ProgressOp[] = []
   for (const [lessonId, { id, record }] of lessons) out.push({ op: 'lesson', id, lessonId, record })
@@ -110,6 +113,8 @@ export function coalesceOutbox(outbox: readonly ProgressOp[], newId: () => strin
   const dayList = [...days].toSorted()
   for (let i = 0; i < dayList.length; i += MAX_DAYS_PER_OP) out.push({ op: 'days', id: newId(), days: dayList.slice(i, i + MAX_DAYS_PER_OP) })
   for (const [day, blocks] of daily) out.push({ op: 'daily', id: newId(), day, blocks: [...blocks].slice(0, 50) })
+  const storyEntries = Object.entries(stories)
+  for (let i = 0; i < storyEntries.length; i += MAX_STORIES_PER_OP) out.push({ op: 'stories', id: newId(), stories: Object.fromEntries(storyEntries.slice(i, i + MAX_STORIES_PER_OP)) })
   const mistakeEntries = [...mistakes]
   for (let i = 0; i < mistakeEntries.length; i += MAX_MISTAKES_PER_OP) out.push({ op: 'mistakes', id: newId(), entries: Object.fromEntries(mistakeEntries.slice(i, i + MAX_MISTAKES_PER_OP)) })
   // Squeezed to one operation, but for a lone one that still says the same: that one may already be on the hub.
