@@ -15,7 +15,7 @@ vi.mock('../../today/use-day.js', () => ({ useDay: () => ({ day: '2030-03-10', z
 vi.mock('../../voice/ListenButton.js', () => ({ ListenButton: 'ListenButton' }))
 
 const onBack = vi.fn()
-const HEADER = { id: STORY.id, title: STORY.title, titleTranslation: STORY.titleTranslation, summary: STORY.summary, level: STORY.level, after: STORY.after, chapters: STORY.chapters.map((c) => c.id), words: 20, vocabulary: [] }
+const HEADER = { id: STORY.id, title: STORY.title, level: STORY.level, chapters: STORY.chapters.map((c) => c.id), words: 20, vocabulary: [] }
 
 async function open(): Promise<Screen> {
   const screen = render(createElement(StoryReader, { header: HEADER, onBack }))

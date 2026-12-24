@@ -8,9 +8,9 @@ import type { StoryChapter } from '../../shared/content/story.js'
 import { wordIdMatches } from '../../shared/content/id-format.js'
 import { profileOf } from '../../shared/languages/index.js'
 import { error, type Finding } from '../findings.js'
-import { formsFor, tokensOf } from '../known-words.js'
+import { formsFor, nameRulesFor, tokensOf } from '../known-words.js'
 import type { PairModel, StoryRef } from '../model.js'
-import { placeOf, wordsOfStory } from '../stories.js'
+import { placeOf, textsOfStory, wordsOfStory } from '../stories.js'
 import { checkItem } from './items.js'
 
 /** A story is read, not typed: two short main clauses may stand in one sentence, so it takes a little more than an exercise. */
@@ -38,7 +38,7 @@ function checkPlace(model: PairModel, { file, story }: StoryRef): Finding[] {
 
 const wordCount = (chapter: StoryChapter): number => chapter.paragraphs.flat().reduce((n, s) => n + tokensOf(s.text).length, 0)
 
-function checkChapter(model: PairModel, { file, story }: StoryRef, chapter: StoryChapter): Finding[] {
+function checkChapter(model: PairModel, { file, story }: StoryRef, chapter: StoryChapter, at: number): Finding[] {
   const findings: Finding[] = []
   const profile = profileOf(model.to)
   const cap = profile.maxWords[story.level] + STORY_EXTRA_WORDS
@@ -56,7 +56,8 @@ function checkChapter(model: PairModel, { file, story }: StoryRef, chapter: Stor
     findings.push(...checkItem(item, file, profile))
     if (item.kind === 'word' && !wordIdMatches(item.id, item.term)) says('item-id-format', `the id ${item.id} does not fit "${item.term}"`)
     if (levelIndex(item.level) < levelIndex(story.level)) says('item-level', `the new word ${item.id} is ${item.level}, below the story`)
-    const shown = chapter.paragraphs.flat().map((s) => s.text)
+    // The title of the story is read before the first chapter: a word it brings has it as its example.
+    const shown = [...(at === 0 ? [story.title] : []), ...chapter.paragraphs.flat().map((s) => s.text)]
     if (!item.examples.some((e) => shown.includes(e.text))) says('story-word-example', `no example of ${item.id} is a sentence of the chapter`)
   }
   return findings
@@ -67,6 +68,30 @@ function checkAnswers({ file, story }: StoryRef): Finding[] {
   const answers = story.chapters.flatMap((c) => c.questions.map((q) => q.answer))
   const most = Math.max(0, ...[0, 1, 2, 3].map((at) => answers.filter((a) => a === at).length))
   return answers.length >= 4 && most / answers.length > 0.5 ? [error('answer-position-story', file, `${most} of ${answers.length} right answers sit at one position`, [story.id])] : []
+}
+
+/**
+ * A name is left out of the reading, so it must be one: written with a capital, in the story, and used the
+ * way its kind is. What is listed as a name only to get past the check is a common word, and reads as one.
+ */
+function checkNames(model: PairModel, { file, story }: StoryRef): Finding[] {
+  const rules = nameRulesFor(model.to)
+  if (rules === null) return []
+  const findings: Finding[] = []
+  const says = (code: string, message: string): void => void findings.push(error(code, file, message, [story.id]))
+  const sentences = textsOfStory(story).map((text) => tokensOf(text).map((t) => t.text))
+  const seen = new Set<string>()
+  for (const { name, kind } of story.names) {
+    if (seen.has(name)) says('story-name-twice', `the name "${name}" is listed twice`)
+    seen.add(name)
+    if (!/^\p{Lu}[\p{L}'’-]*$/u.test(name)) says('story-name-form', `"${name}" is not one word with a capital, it is not a name`)
+    /** The words before each time the name is read, nearest first. */
+    const before = sentences.flatMap((tokens) => tokens.flatMap((token, at) => (token === name || token === `${name}s` ? [[tokens[at - 1]?.toLowerCase(), tokens[at - 2]?.toLowerCase()]] : [])))
+    if (before.length === 0) says('story-name-unused', `the name "${name}" is not in the story`)
+    else if (kind === 'person' && before.some(([one]) => one !== undefined && rules.articles.has(one))) says('story-name-person', `"${name}" is read after an article: it is a word, not the name of a person; list it as a new word`)
+    else if (kind === 'place' && !before.some(([one, two]) => (one !== undefined && rules.placeWords.has(one)) || (one !== undefined && rules.articles.has(one) && two !== undefined && rules.placeWords.has(two)))) says('story-name-place', `"${name}" is never said to be somewhere (${[...rules.placeWords].slice(0, 3).join(", ")} ...): it does not read as a place`)
+  }
+  return findings
 }
 
 function checkWords(model: PairModel, { file, story }: StoryRef): Finding[] {
@@ -100,8 +125,9 @@ export function checkStories(model: PairModel): Finding[] {
     ...repeated.map((id) => error('duplicate-id', `${model.pair}/stories`, `story or chapter id ${id} is used twice`, [id])),
     ...model.stories.flatMap((ref) => [
       ...checkPlace(model, ref),
-      ...ref.story.chapters.flatMap((chapter) => checkChapter(model, ref, chapter)),
+      ...ref.story.chapters.flatMap((chapter, at) => checkChapter(model, ref, chapter, at)),
       ...checkAnswers(ref),
+      ...checkNames(model, ref),
       ...(model.incomplete ? [] : checkWords(model, ref)),
     ]),
   ]

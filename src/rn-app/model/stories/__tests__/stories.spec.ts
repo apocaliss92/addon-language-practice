@@ -14,11 +14,8 @@ import { firstOf, openingOf, paragraphAt, topsOf, sentencesOf } from '../reader.
 const NOW = new Date('2026-12-01T10:00:00.000Z')
 const base = emptyProgress('it-de', NOW)
 const header = (over: Partial<StoryHeader> = {}): StoryHeader => ({
-  id: 'der-brief', level: 'A1', after: 'tiere', title: 'Der Brief', titleTranslation: 'La lettera', summary: 'Una lettera.', chapters: ['der-brief-a', 'der-brief-b'], words: 100,
-  vocabulary: [
-    { lesson: 'l1', level: 'A1', words: [{ n: 40, items: ['hund'] }, { n: 20, items: [] }] },
-    { lesson: 'l2', level: 'A1', words: [{ n: 36, items: ['katze', 'kater'] }] },
-  ],
+  id: 'der-brief', level: 'A1', title: 'Der Brief', chapters: ['der-brief-a', 'der-brief-b'], words: 100,
+  vocabulary: [{ level: 'A1', lessons: { l1: [20, { hund: 40 }], l2: [0, { 'katze kater': 36 }] } }],
   ...over,
 })
 
@@ -43,8 +40,8 @@ describe('how much of a story the learner knows', () => {
 
 describe('the order of the stories', () => {
   const easy = header({ id: 'easy' })
-  const hard = header({ id: 'hard', vocabulary: [{ lesson: 'l9', level: 'A1', words: [{ n: 90, items: [] }] }] })
-  const higher = header({ id: 'higher', level: 'A2', vocabulary: [{ lesson: 'm1', level: 'A2', words: [{ n: 90, items: [] }] }] })
+  const hard = header({ id: 'hard', vocabulary: [{ level: 'A1', lessons: { l9: [90, {}] } }] })
+  const higher = header({ id: 'higher', level: 'A2', vocabulary: [{ level: 'A2', lessons: { m1: [90, {}] } }] })
   const learner = finishLesson(finishLesson(base, 'l1', 1, NOW, 'UTC'), 'l2', 1, NOW, 'UTC')
   const idsOf = (p: Progress): string[] => storyGroups([hard, easy, higher], p).flatMap((g) => g.entries.map((e) => e.story.id))
 

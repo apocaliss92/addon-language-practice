@@ -1,7 +1,7 @@
 /** Stories in the build: the reading of a story's words against the course, and the files the hub serves. */
 import { CONTENT_SCHEMA_VERSION } from '../shared/content/common.js'
 import type { FileStamp } from '../shared/content/lesson.js'
-import type { CatalogStories, Story, StoryHeader, StoryIndex, StoryVocabulary } from '../shared/content/story.js'
+import type { CatalogStories, Story, StoryChapter, StoryHeader, StoryIndex, StoryLessonWords, StoryVocabulary } from '../shared/content/story.js'
 import { KnownWords, formsFor, isNumber, tokensOf, type Source, type Token } from './known-words.js'
 import { lessonsOf, type LessonRef, type PairModel } from './model.js'
 
@@ -20,6 +20,12 @@ export function placeOf(model: PairModel, story: Story): LessonRef | null {
   return lessonsOf(model).filter((l) => l.unit.id === story.after).at(-1) ?? null
 }
 
+/** What is read of a chapter: its title and its sentences, and before the first chapter the title of the story. */
+const textsOf = (story: Story, chapter: StoryChapter, at: number): readonly string[] => [...(at === 0 ? [story.title] : []), chapter.title, ...chapter.paragraphs.flat().map((s) => s.text)]
+
+/** Every text of a story a learner reads, in order. */
+export const textsOfStory = (story: Story): readonly string[] => story.chapters.flatMap((chapter, at) => textsOf(story, chapter, at))
+
 /** Every running word of a story, names and numbers left out; null when its language or its place is not known. */
 export function wordsOfStory(model: PairModel, story: Story): readonly StoryWord[] | null {
   const formsOf = formsFor(model.to)
@@ -27,10 +33,10 @@ export function wordsOfStory(model: PairModel, story: Story): readonly StoryWord
   if (formsOf === null || place === null) return null
   const known = KnownWords.upTo(model, formsOf, place.order)
   const own = KnownWords.ofItems(story.chapters.flatMap((c) => c.words), formsOf)
-  const names = new Set(story.names.flatMap((name) => [name, `${name}s`]))
+  const names = new Set(story.names.flatMap(({ name }) => [name, `${name}s`]))
   const counts = (token: Token): boolean => !names.has(token.text) && !isNumber(token.text)
-  return story.chapters.flatMap((chapter) =>
-    [chapter.title, ...chapter.paragraphs.flat().map((s) => s.text)].flatMap((sentence) => {
+  return story.chapters.flatMap((chapter, at) =>
+    textsOf(story, chapter, at).flatMap((sentence) => {
       const tokens = tokensOf(sentence)
       const inSentence = new Set(tokens.map((t) => t.text))
       return tokens.filter(counts).map((token) => ({
@@ -44,26 +50,28 @@ export function wordsOfStory(model: PairModel, story: Story): readonly StoryWord
   )
 }
 
-/** The known words grouped by the lesson they come from, and in it by the items they can be. */
+/** The known words by the level and the lesson they come from, and in the lesson by the items they can be. */
 function vocabularyOf(words: readonly StoryWord[]): StoryVocabulary[] {
-  const lessons = new Map<string, { readonly ref: LessonRef; readonly groups: ReadonlyMap<string, number> }>()
+  const lessons = new Map<string, { readonly ref: LessonRef; readonly plain: number; readonly items: ReadonlyMap<string, number> }>()
   for (const { known } of words) {
     if (known === null) continue
     const id = known.lesson.lesson.id
-    const groups = lessons.get(id)?.groups ?? new Map<string, number>()
+    const { plain, items } = lessons.get(id) ?? { plain: 0, items: new Map<string, number>() }
     const key = known.items.join(' ')
-    lessons.set(id, { ref: known.lesson, groups: new Map([...groups, [key, (groups.get(key) ?? 0) + 1]]) })
+    lessons.set(id, key === '' ? { ref: known.lesson, plain: plain + 1, items } : { ref: known.lesson, plain, items: new Map([...items, [key, (items.get(key) ?? 0) + 1]]) })
   }
-  return [...lessons.values()]
-    .toSorted((a, b) => a.ref.order - b.ref.order)
-    .map(({ ref, groups }) => ({ lesson: ref.lesson.id, level: ref.level, words: [...groups].map(([key, n]) => ({ n, items: key === '' ? [] : key.split(' ') })) }))
+  const ordered = [...lessons.values()].toSorted((a, b) => a.ref.order - b.ref.order)
+  return [...new Set(ordered.map((l) => l.ref.level))].map((level) => ({
+    level,
+    lessons: Object.fromEntries(ordered.filter((l) => l.ref.level === level).map((l): [string, StoryLessonWords] => [l.ref.lesson.id, [l.plain, Object.fromEntries(l.items)]])),
+  }))
 }
 
 function headerOf(model: PairModel, story: Story): StoryHeader | null {
   const words = wordsOfStory(model, story)
   if (words === null || words.length === 0) return null
-  const { id, level, after, title, titleTranslation, summary, chapters } = story
-  return { id, level, after, title, titleTranslation, summary, chapters: chapters.map((c) => c.id), words: words.length, vocabulary: vocabularyOf(words) }
+  const { id, level, title, chapters } = story
+  return { id, level, title, chapters: chapters.map((c) => c.id), words: words.length, vocabulary: vocabularyOf(words) }
 }
 
 export interface BuiltStories {

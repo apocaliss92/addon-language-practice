@@ -8,11 +8,11 @@
   "titleTranslation": "Lo zaino sbagliato",
   "summary": "Nora va a trovare la nonna. Sull'autobus apre lo zaino, ma dentro ci sono le cose di un altro.",
   "names": [
-    "Nora",
-    "Lehmann",
-    "Weber",
-    "Bremen",
-    "Gartenstraße"
+    { "name": "Nora", "kind": "person" },
+    { "name": "Lehmann", "kind": "person" },
+    { "name": "Weber", "kind": "person" },
+    { "name": "Bremen", "kind": "place" },
+    { "name": "Gartenstraße", "kind": "place" }
   ],
   "review": {
     "date": "2026-12-24",
@@ -122,6 +122,20 @@
         ]
       ],
       "words": [
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "falsch",
+          "term": "falsch",
+          "meaning": "sbagliato",
+          "level": "A1",
+          "examples": [
+            {
+              "text": "Der falsche Rucksack",
+              "translation": "Lo zaino sbagliato"
+            }
+          ]
+        },
         {
           "kind": "word",
           "pos": "verb",

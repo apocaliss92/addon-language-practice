@@ -35,6 +35,11 @@ export const UNIT_MAX_BYTES = 90_000
 export const CATALOG_MAX_BYTES = 100_000
 /** One story, three chapters with their translation: well under a unit. */
 export const STORY_MAX_BYTES = 40_000
+/**
+ * The list of the stories of a pair, read whole before any story opens: never more than one story may take.
+ * Every story adds its words by lesson to it; past this the list is to be split by level, not trimmed.
+ */
+export const STORY_INDEX_MAX_BYTES = 40_000
 
 /** The size limits, for the units of a catalog and the catalog itself. */
 export function sizeFindings(catalog: Catalog): Finding[] {
@@ -46,7 +51,8 @@ export function sizeFindings(catalog: Catalog): Finding[] {
       }
     }
   }
-  for (const { pair, files } of catalog.stories) {
+  for (const { pair, index, files } of catalog.stories) {
+    if (index.bytes > STORY_INDEX_MAX_BYTES) findings.push(error('story-index-size', `${pair}/stories/index.json`, `the list of the stories is ${index.bytes} bytes, over the ${STORY_INDEX_MAX_BYTES} it may take`))
     for (const story of files) {
       if (story.bytes > STORY_MAX_BYTES) findings.push(error('story-size', `${pair}/stories/${story.id}.json`, `story ${story.id} is ${story.bytes} bytes, over the ${STORY_MAX_BYTES} it may take`, [story.id]))
     }

@@ -7,6 +7,7 @@ import type { Language } from '../shared/content/common.js'
 import type { LessonItem } from '../shared/content/item.js'
 import type { FormTag, WordForm } from './german/forms.js'
 import { GERMAN_POINT_WORDS, germanForms } from './german/forms.js'
+import { GERMAN_NAMES, type NameRules } from './german/names.js'
 import { lessonsOf, type LessonRef, type PairModel } from './model.js'
 
 /** Where a word is known from: the lesson, and the items whose word it is (none for a word only an example showed). */
@@ -41,6 +42,10 @@ export type FormsOf = (item: LessonItem) => readonly WordForm[]
 const FORMS: Partial<Record<Language, FormsOf>> = { de: germanForms }
 export const formsFor = (language: Language): FormsOf | null => FORMS[language] ?? null
 
+/** What tells a proper name from a common word, for the languages the build can read. */
+const NAMES: Partial<Record<Language, NameRules>> = { de: GERMAN_NAMES }
+export const nameRulesFor = (language: Language): NameRules | null => NAMES[language] ?? null
+
 /** The words a grammar point of a language teaches by itself, by the tag of the point. */
 const POINT_WORDS: Partial<Record<Language, ReadonlyMap<string, readonly string[]>>> = { de: GERMAN_POINT_WORDS }
 
@@ -64,10 +69,13 @@ export class KnownWords {
     const lessons = lessonsOf(model).filter((l) => l.order <= order)
     const tagged = new Map<string, LessonRef>()
     for (const ref of lessons) if (ref.lesson.grammarTag !== undefined && !tagged.has(ref.lesson.grammarTag)) tagged.set(ref.lesson.grammarTag, ref)
-    const taughtTags = new Set(model.grammar === null ? [] : lessonsOf(model).flatMap((l) => l.lesson.grammarTag ?? []))
-    /** The later of the item's lesson and the lesson of the grammar point; null while that point is still to come. */
+    /**
+     * The later of the item's lesson and the lesson of the grammar point; null while no lesson up to here has
+     * taught that point. A tag no lesson carries at all (a pair without a spine, a tag the spine does not
+     * have) is the same case: the form is not known, it never counts as taught for want of a lesson.
+     */
     const from = (ref: LessonRef, tag: FormTag | undefined): LessonRef | null => {
-      if (tag === undefined || !taughtTags.has(tag)) return ref
+      if (tag === undefined) return ref
       const point = tagged.get(tag)
       return point === undefined ? null : point.order > ref.order ? point : ref
     }

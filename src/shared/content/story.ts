@@ -41,6 +41,10 @@ export const StoryChapterSchema = z.strictObject({
 })
 export type StoryChapter = z.infer<typeof StoryChapterSchema>
 
+/** A proper name of a story: a person (or an animal called by its name), or a place. */
+export const StoryNameSchema = z.strictObject({ name: text, kind: z.enum(['person', 'place']) })
+export type StoryName = z.infer<typeof StoryNameSchema>
+
 export const StorySchema = z.strictObject({
   schemaVersion,
   pair: PairIdSchema,
@@ -52,23 +56,34 @@ export const StorySchema = z.strictObject({
   titleTranslation: text,
   /** One or two sentences in the known language that make the learner want to read it. */
   summary: text,
-  /** The proper names of the story: they are not words to know. */
-  names: z.array(text),
+  /** The proper names of the story: they are not words to know. Each says what it names, and the build checks that it is used as one. */
+  names: z.array(StoryNameSchema),
   review: ReviewSchema.optional(),
   chapters: z.array(StoryChapterSchema).min(1),
 })
 export type Story = z.infer<typeof StorySchema>
 
-/** How many of a story's running words the learner can know from one lesson. */
-export const StoryVocabularySchema = z.strictObject({
-  lesson: ContentIdSchema,
-  level: LevelSchema,
-  words: z.array(z.strictObject({ n: z.number().int().min(1), items: z.array(ContentIdSchema) })),
-})
+/**
+ * How many of a story's running words one lesson brings: first those no item of it lists (an example showed
+ * them), then those of its items, under the item's id. A word that can be a form of several items stands
+ * under their ids, joined by a space. Written short: the list of the stories is read whole by a phone.
+ */
+export const StoryLessonWordsSchema = z.tuple([z.number().int().min(0), z.record(z.string().min(1), z.number().int().min(1))])
+export type StoryLessonWords = z.infer<typeof StoryLessonWordsSchema>
+
+/** The lessons of one level a story rests on, each with its words. */
+export const StoryVocabularySchema = z.strictObject({ level: LevelSchema, lessons: z.record(ContentIdSchema, StoryLessonWordsSchema) })
 export type StoryVocabulary = z.infer<typeof StoryVocabularySchema>
 
-/** What the list shows before a story is opened. */
-export const StoryHeaderSchema = StorySchema.omit({ schemaVersion: true, pair: true, names: true, review: true, chapters: true }).extend({
+/**
+ * What the list needs of a story before it is opened: what it shows (title, level, length), what it sorts by
+ * (the words against the learner's lessons) and the chapters, to say whether the story was read. The
+ * translation of the title and the summary stay in the story file, the unit it comes after in the catalog.
+ */
+export const StoryHeaderSchema = z.strictObject({
+  id: ContentIdSchema,
+  level: LevelSchema,
+  title: text,
   chapters: z.array(ContentIdSchema).min(1),
   /** The running words, names left out. */
   words: z.number().int().min(1),

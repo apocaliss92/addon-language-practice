@@ -22,7 +22,7 @@ vi.mock('../../today/use-today.js', async (original) => {
 vi.mock('../../review/use-idiom-decks.js', async () => ({ useIdiomDecks: (await import('../../test-kit/world.js')).decksOfWorld }))
 vi.mock('../../voice/ListenButton.js', () => ({ ListenButton: 'ListenButton' }))
 
-const header = (id: string, over: Partial<StoryHeader> = {}): StoryHeader => ({ id, title: id, titleTranslation: id, summary: 's', level: 'A1', after: 'tiere', chapters: [`${id}-eins`], words: 400, vocabulary: [], ...over })
+const header = (id: string, over: Partial<StoryHeader> = {}): StoryHeader => ({ id, title: id, level: 'A1', chapters: [`${id}-eins`], words: 400, vocabulary: [], ...over })
 const HEADERS = [header('der-hund'), header('die-reise', { level: 'A2' })]
 const index = (stories: readonly StoryHeader[]) => vi.fn(async () => ({ schemaVersion: 2 as const, pair: 'it-de', stories: [...stories] }))
 
@@ -51,7 +51,7 @@ describe('the list of the stories', () => {
   })
 
   it('writes the Italian article the number asks for', async () => {
-    world.stories = shelfOf(index([header('der-hund', { words: 100, vocabulary: [{ lesson: 'tiere-1', level: 'A1', words: [{ n: 87, items: [] }] }] })]))
+    world.stories = shelfOf(index([header('der-hund', { words: 100, vocabulary: [{ level: 'A1', lessons: { 'tiere-1': [87, {}] } }] })]))
     world.progress = { ...world.progress, level: 'A2' }
     expect((await open()).get('story-der-hund').props['description']).toContain("Conosci l'87% delle parole")
   })

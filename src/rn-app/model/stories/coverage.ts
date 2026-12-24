@@ -11,9 +11,12 @@ export const COMFORTABLE = 0.9
 export function knownShare(story: StoryHeader, progress: Progress): number {
   const from = progress.level === null ? -1 : levelIndex(progress.level)
   let known = 0
-  for (const { lesson, level, words } of story.vocabulary) {
-    const met = levelIndex(level) < from || progress.completed[lesson]?.finished === true
-    for (const { n, items } of words) if (met || items.some((id) => progress.cards[recogniseCard(id)] !== undefined)) known += n
+  for (const { level, lessons } of story.vocabulary) {
+    for (const [lesson, [plain, items]] of Object.entries(lessons)) {
+      const met = levelIndex(level) < from || progress.completed[lesson]?.finished === true
+      if (met) known += plain
+      for (const [ids, n] of Object.entries(items)) if (met || ids.split(' ').some((id) => progress.cards[recogniseCard(id)] !== undefined)) known += n
+    }
   }
   return story.words === 0 ? 0 : Math.min(1, known / story.words)
 }

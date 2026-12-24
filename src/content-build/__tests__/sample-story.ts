@@ -13,7 +13,7 @@ export function sampleStory(): Story {
     title: 'Minka ist klein',
     titleTranslation: 'Minka è piccola',
     summary: 'Un cane, una gatta e una giornata lunga.',
-    names: ['Minka'],
+    names: [{ name: 'Minka', kind: 'person' }],
     review: { date: '2026-12-24', checker: 'second pass', fixed: 0, dropped: 0 },
     chapters: [
       {
