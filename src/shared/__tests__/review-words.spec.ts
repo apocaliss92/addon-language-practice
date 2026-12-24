@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { MAX_REVIEW_WORDS, capWords, liveWords, type StoredWord } from '../dictionary/review-words.js'
 import { RATING } from '../fsrs.js'
-import { assemble, headOf, keysOf, layoutOf, valuesToWrite } from '../layout.js'
+import { assemble, headOf, keysOf, layoutOf, textsOf, valuesToWrite } from '../layout.js'
 import { addDictionaryWord, addWords, emptyProgress, isWordInReview, mergeProgress, reviewWord, type Progress } from '../progress.js'
 import { MAX_WORDS_PER_OP, ProgressOpSchema, applyOps, diffOps, type ProgressOp } from '../progress-ops.js'
 import { coalesceOutbox } from '../sync.js'
@@ -31,7 +31,7 @@ function before(): Progress {
 
 function stored(progress: Progress): Progress {
   const layout = layoutOf(progress)
-  const read = assemble(progress.pair, layout.head, [...layout.cards.values()], [...layout.lessons.values()], NOW, 'UTC', layout.mistakes, layout.words)
+  const read = assemble(progress.pair, textsOf(layout), NOW, 'UTC')
   if (read === null) throw new Error('unreadable')
   expect(read.dropped).toEqual([])
   return read.progress
@@ -77,7 +77,7 @@ describe('saved progress', () => {
     expect(JSON.parse(headOf(old))).not.toHaveProperty('words')
     expect(layout.words).toBeNull()
     expect([...valuesToWrite(null, old).keys()]).not.toContain(keysOf('it-de').words)
-    const read = assemble('it-de', layout.head, [...layout.cards.values()], [...layout.lessons.values()], NOW, 'UTC', layout.mistakes)
+    const read = assemble('it-de', { ...textsOf(layout), words: null }, NOW, 'UTC')
     expect(read?.progress).toEqual(old)
     expect(read?.dropped).toEqual([])
   })
@@ -103,7 +103,7 @@ describe('saved progress', () => {
   it('a word list that cannot be read is left out and named, the rest is kept', () => {
     const next = added(before(), 'wd.de.fahren.0000001', FAHREN, NOW)
     const layout = layoutOf(next)
-    const read = assemble('it-de', layout.head, [...layout.cards.values()], [...layout.lessons.values()], NOW, 'UTC', layout.mistakes, '{not json')
+    const read = assemble('it-de', { ...textsOf(layout), words: '{not json' }, NOW, 'UTC')
     expect(read?.dropped).toEqual([{ part: 'words', count: 1 }])
     expect(read?.progress.words).toEqual({})
     expect(read?.progress.cards).toEqual(next.cards)

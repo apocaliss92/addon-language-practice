@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { applyIdMap, applyIdMapToOps } from '../id-maps.js'
-import { assemble, headOf, keysOf, layoutOf, valuesToWrite } from '../layout.js'
+import { assemble, headOf, keysOf, layoutOf, textsOf, valuesToWrite } from '../layout.js'
 import { MAX_NOTE_LENGTH, MAX_NOTES, MAX_REMOVED_NOTES, NoteSchema, cleanNote, mergeNotes, noteOf, withNote, type Note } from '../notes.js'
 import { MAX_NOTES_PER_OP, ProgressOpSchema, ackOf, applyOps, diffOps, type Ack, type ProgressOp } from '../progress-ops.js'
 import { addWords, emptyProgress, mergeProgress, writeNote, type Progress } from '../progress.js'
@@ -84,15 +84,15 @@ describe('where a note is kept', () => {
     expect(keys.all()).toContain(keys.notes)
     expect(headOf(progress)).not.toContain('hound')
     const layout = layoutOf(progress)
-    const read = assemble('it-de', layout.head, [...layout.cards.values()], [], NOW, 'UTC', null, null, layout.notes)
+    const read = assemble('it-de', { ...textsOf(layout), lessons: [], mistakes: null, words: null }, NOW, 'UTC')
     expect(read?.dropped).toEqual([])
     expect(read?.progress.notes).toEqual(progress.notes)
   })
 
   it('a document written before notes existed has none, and an entry that cannot be read leaves the others', () => {
     const { head } = layoutOf(start())
-    expect(assemble('it-de', head, [], [], NOW)?.progress.notes).toEqual({})
-    const read = assemble('it-de', head, [], [], NOW, 'UTC', null, null, JSON.stringify({ hund: { text: 'come hound', at: 'x' }, katze: { text: 7 } }))
+    expect(assemble('it-de', { head, cards: [], lessons: [], mistakes: null, words: null, notes: null }, NOW)?.progress.notes).toEqual({})
+    const read = assemble('it-de', { head, cards: [], lessons: [], mistakes: null, words: null, notes: JSON.stringify({ hund: { text: 'come hound', at: 'x' }, katze: { text: 7 } }) }, NOW, 'UTC')
     expect(Object.keys(read?.progress.notes ?? {})).toEqual(['hund'])
     expect(read?.dropped).toEqual([{ part: 'notes', count: 1 }])
   })
