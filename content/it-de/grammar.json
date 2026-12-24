@@ -1220,6 +1220,131 @@
         "pluperfect",
         "konjunktiv-wishes"
       ]
+    },
+    {
+      "tag": "comparative-attributive",
+      "label": "ein besseres Auto, eine sauberere Stadt",
+      "dependsOn": [
+        "comparative-irregular",
+        "adjective-endings-indefinite",
+        "adjective-endings-dative"
+      ]
+    },
+    {
+      "tag": "comparison-je-desto",
+      "label": "je mehr ..., desto besser ...",
+      "dependsOn": [
+        "comparative-attributive",
+        "subordinate-first"
+      ]
+    },
+    {
+      "tag": "connector-sowohl-weder",
+      "label": "sowohl ... als auch, weder ... noch",
+      "dependsOn": [
+        "coordinating-conjunctions",
+        "negation-nicht-kein",
+        "conjunction-sondern"
+      ]
+    },
+    {
+      "tag": "connector-entweder-zwar",
+      "label": "entweder ... oder; zwar ..., aber",
+      "dependsOn": [
+        "connector-sowohl-weder",
+        "connector-trotzdem"
+      ]
+    },
+    {
+      "tag": "consecutive-sodass",
+      "label": "sodass; so ..., dass",
+      "dependsOn": [
+        "subordinate-dass",
+        "connector-deshalb",
+        "comparison-so-wie"
+      ]
+    },
+    {
+      "tag": "infinitive-lassen",
+      "label": "lassen: far fare, lasciare",
+      "dependsOn": [
+        "moechten-bracket",
+        "accusative-pronouns"
+      ]
+    },
+    {
+      "tag": "infinitive-without-zu",
+      "label": "Ich sehe ihn kommen",
+      "dependsOn": [
+        "infinitive-lassen",
+        "infinitive-zu-verbs"
+      ]
+    },
+    {
+      "tag": "brauchen-zu",
+      "label": "Du brauchst nicht zu kommen",
+      "dependsOn": [
+        "infinitive-zu-verbs",
+        "modal-muessen",
+        "negation-nicht-kein"
+      ]
+    },
+    {
+      "tag": "infinitive-ohne-statt-zu",
+      "label": "ohne ... zu, statt ... zu",
+      "dependsOn": [
+        "final-um-zu",
+        "genitive-prepositions"
+      ]
+    },
+    {
+      "tag": "da-compound-clause",
+      "label": "Ich freue mich darauf, dass ...",
+      "dependsOn": [
+        "da-compounds",
+        "infinitive-zu-verbs",
+        "subordinate-dass"
+      ]
+    },
+    {
+      "tag": "direction-hin-her",
+      "label": "herein, hinaus, rauf, runter",
+      "dependsOn": [
+        "two-way-prepositions-motion",
+        "separable-verbs"
+      ]
+    },
+    {
+      "tag": "prepositions-route",
+      "label": "entlang, um ... herum, an ... vorbei",
+      "dependsOn": [
+        "direction-hin-her",
+        "accusative-prepositions",
+        "dative-prepositions"
+      ]
+    },
+    {
+      "tag": "future-prediction",
+      "label": "Es wird wohl regnen",
+      "dependsOn": [
+        "future-werden"
+      ]
+    },
+    {
+      "tag": "conjunction-falls",
+      "label": "falls: nel caso in cui",
+      "dependsOn": [
+        "subordinate-wenn",
+        "subordinate-first"
+      ]
+    },
+    {
+      "tag": "conjunction-sobald-solange",
+      "label": "sobald, solange",
+      "dependsOn": [
+        "conjunction-seitdem-bis",
+        "conjunction-falls"
+      ]
     }
   ]
 }

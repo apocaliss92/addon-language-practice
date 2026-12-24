@@ -1,0 +1,3404 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B1",
+  "id": "reisen-und-begegnen",
+  "title": "Viaggi e incontri",
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; the plurals Mitten, Gastfreundschaften and Herkünfte, the use of «Waggon» (Duden: besonders Güterwagen), the auxiliaries of «aufbrechen» and «starten» in the senses taught and the dative after «entlang» compared by the reader with the cached Duden and DWDS pages; the wording and register of the nine idioms compared with the cached Duden and DWDS entries (the Duden gives «wenn einer eine Reise tut ...» as «nach M. Claudius»), «quanto è piccolo il mondo!», «tutto il mondo è paese», «non vedere più in là del proprio naso» and «a braccia aperte» with Treccani; the positive form «guardare più in là del proprio naso», the glosses «conta il viaggio, non la meta» and «chi vuole andare, vada», the wrong option «Komm hinein!» said from inside and other usages judged by the reader; not checked by a native speaker",
+    "fixed": 10,
+    "dropped": 0
+  },
+  "lessons": [
+    {
+      "id": "komm-herein",
+      "title": "Vieni dentro",
+      "canDo": "So dire dentro, fuori, su e giù secondo il punto di vista di chi parla.",
+      "topic": "personal",
+      "grammar": "In tedesco chi parla dice sempre da che parte va il movimento rispetto a sé. «her» vuol dire verso di me, «hin» via da me. Per questo «dentro» ha due parole: chi è in casa dice «Komm herein!», chi è fuori insieme a te dice «Geh hinein!». Allo stesso modo si dice «heraus» e «hinaus» (fuori), «herauf» e «hinauf» (su), «herunter» e «hinunter» (giù). Di solito «her» va con «kommen» e «hin» con «gehen». Queste parole si attaccano al verbo come un prefisso separabile: «Er geht hinaus», «Er ist hinausgegangen». Nel parlato quasi tutti usano le forme corte, che valgono per tutte e due le direzioni: «rein, raus, rauf, runter». Anche «wohin» e «woher» si possono dividere: «Wo gehst du hin?», «Wo kommst du her?». Per i luoghi ci sono «dorthin» (là, andandoci) e «hierher» (qui, venendoci).",
+      "grammarTag": "direction-hin-her",
+      "intro": {
+        "text": "«her» = verso chi parla, «hin» = via da chi parla: «Komm herein!», «Geh hinaus!». Nel parlato: «rein, raus, rauf, runter».",
+        "examples": [
+          {
+            "text": "Komm herein und setz dich!",
+            "translation": "Vieni dentro e siediti!"
+          },
+          {
+            "text": "Geh bitte kurz hinaus, ich muss telefonieren.",
+            "translation": "Esci un attimo, per favore, devo telefonare."
+          },
+          {
+            "text": "Wo gehst du denn hin?",
+            "translation": "Ma dove vai?"
+          },
+          {
+            "text": "Woher kommst du, und wohin fährst du?",
+            "translation": "Da dove vieni, e dove vai?"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "hin",
+          "term": "hin",
+          "meaning": "là, in là (via da chi parla)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Wo fährst du im Sommer hin?",
+              "translation": "Dove vai quest'estate?"
+            },
+            {
+              "text": "Das Fest ist heute Abend, aber ich gehe nicht hin.",
+              "translation": "La festa è stasera, ma io non ci vado."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "her",
+          "term": "her",
+          "meaning": "qua, in qua (verso chi parla)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Komm bitte her!",
+              "translation": "Vieni qua, per favore!"
+            },
+            {
+              "text": "Wo kommst du her?",
+              "translation": "Da dove vieni?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "herein",
+          "term": "herein",
+          "meaning": "dentro (verso chi parla); «Herein!»: avanti!",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Kommen Sie bitte herein!",
+              "translation": "Entri, prego!"
+            },
+            {
+              "text": "Es regnet, kommt schnell herein!",
+              "translation": "Piove, venite dentro, presto!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "hinaus",
+          "term": "hinaus",
+          "meaning": "fuori (via da chi parla)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich gehe kurz hinaus in den Garten.",
+              "translation": "Esco un attimo in giardino."
+            },
+            {
+              "text": "Die Katze schaut zum Fenster hinaus.",
+              "translation": "Il gatto guarda fuori dalla finestra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "hinauf",
+          "term": "hinauf",
+          "meaning": "su, lassù (via da chi parla)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Wir steigen zu Fuß auf den Turm hinauf.",
+              "translation": "Saliamo a piedi sulla torre."
+            },
+            {
+              "text": "Geh schon hinauf, ich komme gleich.",
+              "translation": "Vai pure su, arrivo subito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "hinunter",
+          "term": "hinunter",
+          "meaning": "giù, laggiù (via da chi parla)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Vom Turm schauen wir auf die Stadt hinunter.",
+              "translation": "Dalla torre guardiamo giù sulla città."
+            },
+            {
+              "text": "Der Weg führt bis zum Fluss hinunter.",
+              "translation": "Il sentiero scende fino al fiume."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "rein",
+          "term": "rein",
+          "meaning": "dentro (forma parlata di «herein» e «hinein»)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Geh schon rein, ich parke noch das Auto.",
+              "translation": "Entra pure, io parcheggio ancora la macchina."
+            },
+            {
+              "text": "Komm rein, draußen ist es kalt!",
+              "translation": "Vieni dentro, fuori fa freddo!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "raus",
+          "term": "raus",
+          "meaning": "fuori (forma parlata di «heraus» e «hinaus»)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Komm raus, die Sonne scheint!",
+              "translation": "Vieni fuori, c'è il sole!"
+            },
+            {
+              "text": "Ich muss mal kurz raus.",
+              "translation": "Devo uscire un attimo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "rauf",
+          "term": "rauf",
+          "meaning": "su (forma parlata di «herauf» e «hinauf»)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Aufzug ist kaputt, wir müssen zu Fuß rauf.",
+              "translation": "L'ascensore è rotto, dobbiamo salire a piedi."
+            },
+            {
+              "text": "Komm rauf, wir sind schon oben!",
+              "translation": "Vieni su, siamo già di sopra!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "runter",
+          "term": "runter",
+          "meaning": "giù (forma parlata di «herunter» e «hinunter»)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich gehe kurz runter und hole die Post.",
+              "translation": "Scendo un attimo a prendere la posta."
+            },
+            {
+              "text": "Komm sofort vom Baum runter!",
+              "translation": "Scendi subito dall'albero!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "dorthin",
+          "term": "dorthin",
+          "meaning": "là, lì (andandoci)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Dorthin fährt leider kein Bus.",
+              "translation": "Là purtroppo non arriva nessun autobus."
+            },
+            {
+              "text": "Das Dorf ist schön, aber wie kommt man dorthin?",
+              "translation": "Il paese è bello, ma come ci si arriva?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "hierher",
+          "term": "hierher",
+          "meaning": "qui, qua (venendoci)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Wir kommen jeden Sommer hierher.",
+              "translation": "Veniamo qui ogni estate."
+            },
+            {
+              "text": "Stell den Koffer bitte hierher!",
+              "translation": "Metti la valigia qui, per favore!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stufe",
+          "term": "Stufe",
+          "meaning": "gradino, scalino",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Stufen",
+          "examples": [
+            {
+              "text": "Die Treppe hat zwanzig Stufen.",
+              "translation": "La scala ha venti gradini."
+            },
+            {
+              "text": "Pass auf, hier ist eine Stufe!",
+              "translation": "Attento, qui c'è un gradino!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausgang",
+          "term": "Ausgang",
+          "meaning": "uscita",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Ausgänge",
+          "examples": [
+            {
+              "text": "Wo ist der Ausgang, bitte?",
+              "translation": "Dov'è l'uscita, per favore?"
+            },
+            {
+              "text": "Der Eingang ist rechts, der Ausgang links.",
+              "translation": "L'entrata è a destra, l'uscita a sinistra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hafen",
+          "term": "Hafen",
+          "meaning": "porto",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Häfen",
+          "examples": [
+            {
+              "text": "Das Schiff liegt seit gestern im Hafen.",
+              "translation": "La nave è in porto da ieri."
+            },
+            {
+              "text": "Abends gehen wir oft zum Hafen hinunter.",
+              "translation": "La sera scendiamo spesso al porto."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "herein"
+          ],
+          "explanation": "Tu sei dentro, e l'amica viene verso di te: «her» + «ein». «hinein» lo dice chi è fuori insieme a lei.",
+          "prompt": "Sei in casa. Un'amica è davanti alla porta: che cosa le dici?",
+          "optionsIn": "learned",
+          "options": [
+            "Komm hinein!",
+            "Geh herein!",
+            "Komm herein!",
+            "Komm hinaus!"
+          ],
+          "answer": 2,
+          "id": "komm-herein-c-herein",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "hinunter",
+            "treppe"
+          ],
+          "explanation": "Lui si allontana da te e scende: «hin» + «unter». «Komm herunter!» lo dice chi aspetta di sotto.",
+          "prompt": "Sei in cima alla scala e mandi tuo fratello di sotto: che cosa gli dici?",
+          "optionsIn": "learned",
+          "options": [
+            "Geh bitte die Treppe hinunter!",
+            "Komm bitte die Treppe herunter!",
+            "Geh bitte die Treppe hinauf!",
+            "Komm bitte die Treppe herauf!"
+          ],
+          "answer": 0,
+          "id": "komm-herein-c-hinunter",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "hinaus"
+          ],
+          "explanation": "«hin» = via da chi parla. Chi è fuori e vede uscire il capo dice «Er ist herausgekommen».",
+          "prompt": "«Der Chef ist gerade hinausgegangen.» Dov'è chi parla?",
+          "optionsIn": "known",
+          "options": [
+            "Fuori dalla stanza: il capo è venuto verso di lui.",
+            "Al piano di sopra: il capo è salito da lui.",
+            "Non si può sapere: «hinaus» non dice niente su chi parla.",
+            "Dentro la stanza: il capo si è allontanato da lui."
+          ],
+          "answer": 3,
+          "id": "komm-herein-c-hinaus-sinn",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "herein",
+            "rein"
+          ],
+          "explanation": "Chi parla è dentro: «herein», o nel parlato «rein». «hinein» qui non va: lo dice chi è ancora fuori.",
+          "prompt": "Ich bin schon im Haus und rufe: Komm doch ___! (dentro)",
+          "answers": [
+            "herein",
+            "rein"
+          ],
+          "full": "Ich bin schon im Haus und rufe: Komm doch herein!",
+          "id": "komm-herein-f-herein",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hinein"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "hin"
+          ],
+          "explanation": "«Wohin gehst du?» si può dividere: «Wo gehst du hin?». Nel parlato è la forma più comune.",
+          "prompt": "Wo gehst du heute Abend ___? (la parola «wohin» è divisa in due)",
+          "answers": [
+            "hin"
+          ],
+          "full": "Wo gehst du heute Abend hin?",
+          "id": "komm-herein-f-hin",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "her"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "her"
+          ],
+          "explanation": "«Woher kommst du?» si può dividere: «Wo kommst du her?». Con «kommen» si va verso chi parla: «her».",
+          "prompt": "Wo kommst du denn so spät ___? (la parola «woher» è divisa in due)",
+          "answers": [
+            "her"
+          ],
+          "full": "Wo kommst du denn so spät her?",
+          "id": "komm-herein-f-her",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hin"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "hierher",
+            "her"
+          ],
+          "explanation": "Con un movimento verso chi parla non basta «hier»: ci vuole «hierher», o solo «her».",
+          "prompt": "Vieni qui, per favore!",
+          "answers": [
+            "Komm bitte hierher!",
+            "Komm bitte her!",
+            "Komm hierher, bitte!",
+            "Komm her, bitte!",
+            "Bitte komm hierher!",
+            "Bitte komm her!",
+            "Kommen Sie bitte hierher!",
+            "Kommen Sie bitte her!",
+            "Kommen Sie hierher, bitte!",
+            "Kommen Sie her, bitte!",
+            "Bitte kommen Sie hierher!",
+            "Bitte kommen Sie her!",
+            "Kommt bitte hierher!",
+            "Kommt bitte her!",
+            "Kommt hierher, bitte!",
+            "Kommt her, bitte!",
+            "Bitte kommt hierher!",
+            "Bitte kommt her!"
+          ],
+          "full": "Komm bitte hierher!",
+          "id": "komm-herein-t-hierher",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "dorthin"
+          ],
+          "explanation": "«dort» dice dove una cosa è, «dorthin» dove si va. Nel parlato si sente anche «dahin».",
+          "prompt": "Come arrivo là?",
+          "answers": [
+            "Wie komme ich dorthin?",
+            "Wie komme ich dahin?",
+            "Wie komme ich da hin?",
+            "Wie komme ich dort hin?"
+          ],
+          "full": "Wie komme ich dorthin?",
+          "id": "komm-herein-t-dorthin",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "hinauf",
+            "treppe"
+          ],
+          "explanation": "Chi parla è rimasto di sotto: «hinauf». Al perfetto il prefisso resta attaccato: «hinaufgegangen».",
+          "prompt": "È appena salita per le scale.",
+          "words": [
+            "Treppe",
+            "Sie",
+            "hinaufgegangen",
+            "die",
+            "ist",
+            "gerade"
+          ],
+          "answer": [
+            "Sie",
+            "ist",
+            "gerade",
+            "die",
+            "Treppe",
+            "hinaufgegangen"
+          ],
+          "orders": [
+            [
+              "gerade",
+              "ist",
+              "Sie",
+              "die",
+              "Treppe",
+              "hinaufgegangen"
+            ],
+            [
+              "die",
+              "Treppe",
+              "ist",
+              "Sie",
+              "gerade",
+              "hinaufgegangen"
+            ],
+            [
+              "Sie",
+              "ist",
+              "die",
+              "Treppe",
+              "gerade",
+              "hinaufgegangen"
+            ]
+          ],
+          "id": "komm-herein-r-hinauf",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ausgang",
+            "stufe",
+            "hinunter"
+          ],
+          "explanation": "Con un modale il verbo torna intero in fondo: «hinuntergehen». «zum» = «zu dem».",
+          "prompt": "Per arrivare all'uscita devi scendere tre gradini.",
+          "words": [
+            "drei",
+            "Stufen",
+            "Zum",
+            "hinuntergehen",
+            "du",
+            "musst",
+            "Ausgang"
+          ],
+          "answer": [
+            "Zum",
+            "Ausgang",
+            "musst",
+            "du",
+            "drei",
+            "Stufen",
+            "hinuntergehen"
+          ],
+          "orders": [
+            [
+              "du",
+              "musst",
+              "Zum",
+              "Ausgang",
+              "drei",
+              "Stufen",
+              "hinuntergehen"
+            ],
+            [
+              "drei",
+              "Stufen",
+              "musst",
+              "du",
+              "Zum",
+              "Ausgang",
+              "hinuntergehen"
+            ],
+            [
+              "du",
+              "musst",
+              "drei",
+              "Stufen",
+              "Zum",
+              "Ausgang",
+              "hinuntergehen"
+            ]
+          ],
+          "id": "komm-herein-r-ausgang",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "hafen",
+            "hinunter"
+          ],
+          "explanation": "«die Treppe hinunter» = giù per la scala. «unten» dice dove sei quando sei sceso.",
+          "spoken": "Zum Hafen? Gehen Sie hier die Treppe hinunter und dann immer geradeaus. Unten sehen Sie schon die Schiffe.",
+          "options": [
+            "Per il porto si sale la scala e poi si va sempre dritto: da sopra si vedono già le navi.",
+            "Per il porto si scende la scala e poi si va sempre dritto: da sotto si vedono già le navi.",
+            "Per il porto si scende la scala e poi si gira a sinistra: sotto c'è la fermata.",
+            "Il porto oggi è chiuso: bisogna risalire la scala e tornare indietro."
+          ],
+          "answer": 1,
+          "id": "komm-herein-h-hafen",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "rein",
+            "raus"
+          ],
+          "explanation": "«rein» ha il suono «ai», «raus» il suono «au». Le forme corte valgono sia per «herein, heraus» sia per «hinein, hinaus».",
+          "spoken": "Die Kinder laufen den ganzen Tag rein und raus.",
+          "answers": [
+            "Die Kinder laufen den ganzen Tag rein und raus."
+          ],
+          "id": "komm-herein-d-raus",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "rauf",
+            "runter"
+          ],
+          "explanation": "La «r» all'inizio si pronuncia in gola. In «rauf» senti «au», in «runter» una «u» breve.",
+          "phrase": "Kommst du rauf, oder soll ich runterkommen?",
+          "meaning": "Sali tu, o devo scendere io?",
+          "id": "komm-herein-p-rauf",
+          "skill": "speaking",
+          "activity": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "am-fluss-entlang",
+      "title": "Lungo il fiume",
+      "canDo": "So descrivere un percorso: lungo, intorno a, davanti a, fino a.",
+      "topic": "public",
+      "grammar": "Per descrivere un percorso servono tre costruzioni. «entlang» (lungo) sta di solito dopo il nome, che è all'accusativo: «den Fluss entlang», «die Straße entlang». Si dice anche «am Fluss entlang», con «an» + dativo. Davanti al nome «entlang» non regge l'accusativo: «entlang den Fluss» è sbagliato (esiste «entlang dem Fluss», meno usato). «um ... herum» (intorno a) abbraccia il nome, all'accusativo: «um den See herum». «herum» si può anche lasciare via: «um den See». «an ... vorbei» (davanti a, oltre, senza fermarsi) vuole il dativo: «an der Kirche vorbei», «am Dom vorbei». Con i verbi di movimento «entlang», «herum» e «vorbei» vanno in fondo, come un prefisso: «Wir gehen am Dom vorbei», «Wir sind am Dom vorbeigegangen». «mitten» (nel bel mezzo) sta davanti a una preposizione: «mitten in der Stadt», «mitten auf dem Platz».",
+      "grammarTag": "prepositions-route",
+      "intro": {
+        "text": "«den Fluss entlang» (accusativo, dopo il nome), «um den See herum» (accusativo), «an der Kirche vorbei» (dativo), «mitten in der Stadt».",
+        "examples": [
+          {
+            "text": "Wir gehen den Fluss entlang.",
+            "translation": "Camminiamo lungo il fiume."
+          },
+          {
+            "text": "Der Weg führt um den See herum.",
+            "translation": "Il sentiero gira intorno al lago."
+          },
+          {
+            "text": "Fahren Sie an der Kirche vorbei und dann geradeaus!",
+            "translation": "Passi davanti alla chiesa e poi vada dritto!"
+          },
+          {
+            "text": "Das Hotel liegt mitten in der Altstadt.",
+            "translation": "L'albergo è nel cuore del centro storico."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "entlang",
+          "term": "entlang",
+          "meaning": "lungo (dopo il nome, con l'accusativo)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Gehen Sie immer diese Straße entlang!",
+              "translation": "Vada sempre lungo questa strada!"
+            },
+            {
+              "text": "Am Fluss entlang gibt es einen schönen Radweg.",
+              "translation": "Lungo il fiume c'è una bella pista ciclabile."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "um-herum",
+          "term": "um ... herum",
+          "meaning": "intorno a, attorno a (con l'accusativo)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Um den Brunnen herum sitzen viele junge Leute.",
+              "translation": "Intorno alla fontana sono seduti molti giovani."
+            },
+            {
+              "text": "Die Kinder laufen um den Tisch herum.",
+              "translation": "I bambini corrono intorno al tavolo."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "an-vorbei",
+          "term": "an ... vorbei",
+          "meaning": "davanti a, oltre (passando; con il dativo)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Bus fährt an der Schule vorbei.",
+              "translation": "L'autobus passa davanti alla scuola."
+            },
+            {
+              "text": "Jeden Morgen gehe ich am alten Brunnen vorbei.",
+              "translation": "Ogni mattina passo davanti alla vecchia fontana."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "mitten",
+          "term": "mitten",
+          "meaning": "in mezzo, nel bel mezzo («mitten in», «mitten auf»)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Brunnen steht mitten auf dem Platz.",
+              "translation": "La fontana è in mezzo alla piazza."
+            },
+            {
+              "text": "Mitten in der Nacht hat jemand geklingelt.",
+              "translation": "Nel cuore della notte qualcuno ha suonato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "route",
+          "term": "Route",
+          "meaning": "percorso, itinerario",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Routen",
+          "examples": [
+            {
+              "text": "Auf dem Stadtplan sehen Sie unsere Route.",
+              "translation": "Sulla piantina vede il nostro percorso."
+            },
+            {
+              "text": "Die Route führt durch drei kleine Dörfer.",
+              "translation": "L'itinerario passa per tre paesini."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "richtung",
+          "term": "Richtung",
+          "meaning": "direzione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Richtungen",
+          "examples": [
+            {
+              "text": "In welche Richtung müssen wir gehen?",
+              "translation": "In che direzione dobbiamo andare?"
+            },
+            {
+              "text": "Der Zug fährt in Richtung Süden.",
+              "translation": "Il treno va verso sud."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "altstadt",
+          "term": "Altstadt",
+          "meaning": "centro storico, città vecchia",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Altstädte",
+          "examples": [
+            {
+              "text": "Die Altstadt ist für Autos gesperrt.",
+              "translation": "Il centro storico è chiuso alle auto."
+            },
+            {
+              "text": "In der Altstadt gibt es viele kleine Geschäfte.",
+              "translation": "Nel centro storico ci sono molti negozietti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "marktplatz",
+          "term": "Marktplatz",
+          "meaning": "piazza del mercato",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Marktplätze",
+          "examples": [
+            {
+              "text": "Auf dem Marktplatz ist jeden Samstag Markt.",
+              "translation": "In piazza del mercato c'è il mercato ogni sabato."
+            },
+            {
+              "text": "Wir treffen uns um zehn auf dem Marktplatz.",
+              "translation": "Ci vediamo alle dieci in piazza del mercato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "dom",
+          "term": "Dom",
+          "meaning": "duomo, cattedrale",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Dome",
+          "examples": [
+            {
+              "text": "Der Dom ist über achthundert Jahre alt.",
+              "translation": "Il duomo ha più di ottocento anni."
+            },
+            {
+              "text": "Vom Dom aus sieht man die ganze Stadt.",
+              "translation": "Dal duomo si vede tutta la città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "burg",
+          "term": "Burg",
+          "meaning": "castello (fortificato), rocca",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Burgen",
+          "examples": [
+            {
+              "text": "Auf dem Berg steht eine alte Burg.",
+              "translation": "Sul monte c'è un vecchio castello."
+            },
+            {
+              "text": "Die Burg kann man nur im Sommer besichtigen.",
+              "translation": "Il castello si può visitare solo d'estate."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mitte",
+          "term": "Mitte",
+          "meaning": "centro, mezzo; metà (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Mitten",
+          "examples": [
+            {
+              "text": "In der Mitte des Platzes steht ein Baum.",
+              "translation": "Al centro della piazza c'è un albero."
+            },
+            {
+              "text": "Wir kommen Mitte August zurück.",
+              "translation": "Torniamo a metà agosto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "brunnen",
+          "term": "Brunnen",
+          "meaning": "fontana; pozzo",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Brunnen",
+          "examples": [
+            {
+              "text": "Das Wasser aus diesem Brunnen kann man trinken.",
+              "translation": "L'acqua di questa fontana si può bere."
+            },
+            {
+              "text": "Die Kinder spielen am Brunnen.",
+              "translation": "I bambini giocano alla fontana."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "viertel-district",
+          "term": "Viertel",
+          "meaning": "quartiere (di una città); è la stessa parola di «das Viertel», il quarto",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Viertel",
+          "examples": [
+            {
+              "text": "Wir wohnen in einem ruhigen Viertel.",
+              "translation": "Abitiamo in un quartiere tranquillo."
+            },
+            {
+              "text": "In diesem Viertel gibt es viele gute Restaurants.",
+              "translation": "In questo quartiere ci sono molti buoni ristoranti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ueberqueren",
+          "term": "überqueren",
+          "meaning": "attraversare (una strada, un fiume, un ponte)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "überquert",
+          "preterite": "überquerte",
+          "examples": [
+            {
+              "text": "Überqueren Sie die Brücke und biegen Sie rechts ab!",
+              "translation": "Attraversi il ponte e giri a destra!"
+            },
+            {
+              "text": "Hier darf man die Straße nicht überqueren.",
+              "translation": "Qui non si può attraversare la strada."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "besichtigen",
+          "term": "besichtigen",
+          "meaning": "visitare (un luogo, un monumento)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "besichtigt",
+          "preterite": "besichtigte",
+          "examples": [
+            {
+              "text": "Am Vormittag besichtigen wir den Dom.",
+              "translation": "In mattinata visitiamo il duomo."
+            },
+            {
+              "text": "In zwei Tagen kann man nicht alle Sehenswürdigkeiten besichtigen.",
+              "translation": "In due giorni non si possono visitare tutti i monumenti."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "entlang",
+            "fluss"
+          ],
+          "explanation": "«entlang» va dopo il nome, che è all'accusativo: «den Fluss entlang».",
+          "prompt": "Camminiamo lungo il fiume.",
+          "optionsIn": "learned",
+          "options": [
+            "Wir gehen entlang den Fluss.",
+            "Wir gehen den Fluss entlang.",
+            "Wir gehen den Fluss vorbei.",
+            "Wir gehen um den Fluss entlang."
+          ],
+          "answer": 1,
+          "id": "am-fluss-entlang-c-entlang",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "an-vorbei"
+          ],
+          "explanation": "«an ... vorbei» vuole il dativo, anche se c'è movimento: «an der Kirche vorbei».",
+          "prompt": "Passiamo davanti alla chiesa.",
+          "optionsIn": "learned",
+          "options": [
+            "Wir gehen an die Kirche vorbei.",
+            "Wir gehen die Kirche vorbei.",
+            "Wir gehen um die Kirche vorbei.",
+            "Wir gehen an der Kirche vorbei."
+          ],
+          "answer": 3,
+          "id": "am-fluss-entlang-c-vorbei",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "um-herum",
+            "route",
+            "altstadt"
+          ],
+          "explanation": "«um ... herum» = tutt'intorno. Per dire «attraverso» ci vuole «durch», per «in mezzo a» «mitten durch».",
+          "prompt": "«Die Route führt um die Altstadt herum.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Il percorso gira intorno al centro storico, senza entrarci.",
+            "Il percorso passa in mezzo al centro storico.",
+            "Il percorso finisce nel centro storico.",
+            "Il percorso parte dal centro storico."
+          ],
+          "answer": 0,
+          "id": "am-fluss-entlang-c-herum",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "mitten",
+            "marktplatz",
+            "brunnen"
+          ],
+          "explanation": "Davanti a una preposizione ci vuole l'avverbio «mitten». Il nome è «die Mitte»: «in der Mitte des Marktplatzes».",
+          "prompt": "Der Brunnen steht ___ auf dem Marktplatz. (proprio nel mezzo)",
+          "answers": [
+            "mitten"
+          ],
+          "full": "Der Brunnen steht mitten auf dem Marktplatz.",
+          "id": "am-fluss-entlang-f-mitten",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Mitte"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "entlang",
+            "bruecke"
+          ],
+          "explanation": "«den Fluss entlang»: prima il nome all'accusativo, poi «entlang».",
+          "prompt": "Gehen Sie immer den Fluss ___, bis Sie die Brücke sehen! (lungo)",
+          "answers": [
+            "entlang"
+          ],
+          "full": "Gehen Sie immer den Fluss entlang, bis Sie die Brücke sehen!",
+          "id": "am-fluss-entlang-f-entlang",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "an-vorbei",
+            "burg"
+          ],
+          "explanation": "«an ... vorbei» vuole il dativo: «die Burg» → «an der alten Burg vorbei».",
+          "prompt": "Wir gehen an ___ alten Burg vorbei. (articolo determinativo)",
+          "answers": [
+            "der"
+          ],
+          "full": "Wir gehen an der alten Burg vorbei.",
+          "id": "am-fluss-entlang-f-vorbei-dativ",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "die"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ueberqueren",
+            "richtung",
+            "dom"
+          ],
+          "explanation": "«überqueren» non è separabile: «Überqueren Sie ...». «in Richtung» sta senza articolo davanti a un nome: «in Richtung Dom».",
+          "prompt": "Attraversi il ponte e vada in direzione del duomo!",
+          "answers": [
+            "Überqueren Sie die Brücke und gehen Sie in Richtung Dom!",
+            "Überqueren Sie die Brücke und gehen Sie Richtung Dom!",
+            "Überqueren Sie die Brücke und gehen Sie in Richtung des Doms!",
+            "Überqueren Sie die Brücke und gehen Sie in die Richtung des Doms!",
+            "Gehen Sie über die Brücke und gehen Sie in Richtung Dom!",
+            "Gehen Sie über die Brücke und gehen Sie Richtung Dom!",
+            "Gehen Sie über die Brücke und gehen Sie in Richtung des Doms!",
+            "Gehen Sie über die Brücke und gehen Sie in die Richtung des Doms!",
+            "Überqueren Sie die Brücke und fahren Sie in Richtung Dom!",
+            "Überqueren Sie die Brücke und fahren Sie Richtung Dom!",
+            "Überqueren Sie die Brücke und fahren Sie in Richtung des Doms!",
+            "Überqueren Sie die Brücke und fahren Sie in die Richtung des Doms!",
+            "Fahren Sie über die Brücke und fahren Sie in Richtung Dom!",
+            "Fahren Sie über die Brücke und fahren Sie Richtung Dom!",
+            "Fahren Sie über die Brücke und fahren Sie in Richtung des Doms!",
+            "Fahren Sie über die Brücke und fahren Sie in die Richtung des Doms!",
+            "Gehen Sie über die Brücke und in Richtung Dom!",
+            "Gehen Sie über die Brücke und Richtung Dom!",
+            "Fahren Sie über die Brücke und in Richtung Dom!",
+            "Fahren Sie über die Brücke und Richtung Dom!"
+          ],
+          "full": "Überqueren Sie die Brücke und gehen Sie in Richtung Dom!",
+          "id": "am-fluss-entlang-t-richtung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "besichtigen",
+            "altstadt"
+          ],
+          "explanation": "«besichtigen» = visitare un luogo o un monumento da turista, guardandolo con attenzione. «besuchen» (una persona, ma anche una città o un museo) va bene anche qui.",
+          "prompt": "Domani visitiamo il centro storico.",
+          "answers": [
+            "Morgen besichtigen wir die Altstadt.",
+            "Morgen besuchen wir die Altstadt.",
+            "Wir besichtigen morgen die Altstadt.",
+            "Wir besuchen morgen die Altstadt.",
+            "Morgen werden wir die Altstadt besichtigen.",
+            "Morgen werden wir die Altstadt besuchen.",
+            "Wir werden morgen die Altstadt besichtigen.",
+            "Wir werden morgen die Altstadt besuchen."
+          ],
+          "full": "Morgen besichtigen wir die Altstadt.",
+          "id": "am-fluss-entlang-t-besichtigen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "um-herum",
+            "burg"
+          ],
+          "explanation": "«um» apre, «herum» chiude, e in mezzo c'è l'accusativo: «um die alte Burg herum».",
+          "prompt": "Il sentiero gira intorno al vecchio castello.",
+          "words": [
+            "alte",
+            "herum",
+            "Burg",
+            "die",
+            "Der",
+            "führt",
+            "um",
+            "Weg"
+          ],
+          "answer": [
+            "Der",
+            "Weg",
+            "führt",
+            "um",
+            "die",
+            "alte",
+            "Burg",
+            "herum"
+          ],
+          "orders": [
+            [
+              "um",
+              "die",
+              "alte",
+              "Burg",
+              "herum",
+              "führt",
+              "Der",
+              "Weg"
+            ]
+          ],
+          "id": "am-fluss-entlang-r-herum",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "mitte",
+            "viertel-district",
+            "brunnen"
+          ],
+          "explanation": "Dopo «in der Mitte» viene il genitivo: «des Viertels». Il verbo resta al secondo posto.",
+          "prompt": "Al centro del quartiere c'è una fontana.",
+          "words": [
+            "steht",
+            "Brunnen",
+            "ein",
+            "Viertels",
+            "In",
+            "Mitte",
+            "des",
+            "der"
+          ],
+          "answer": [
+            "In",
+            "der",
+            "Mitte",
+            "des",
+            "Viertels",
+            "steht",
+            "ein",
+            "Brunnen"
+          ],
+          "orders": [
+            [
+              "ein",
+              "Brunnen",
+              "steht",
+              "In",
+              "der",
+              "Mitte",
+              "des",
+              "Viertels"
+            ]
+          ],
+          "id": "am-fluss-entlang-r-mitte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "route",
+            "besichtigen",
+            "dom",
+            "burg"
+          ],
+          "explanation": "«durch die Altstadt» = attraverso il centro storico. «zur Burg» = al castello.",
+          "spoken": "Unsere Route für heute: Zuerst besichtigen wir den Dom, dann gehen wir durch die Altstadt zur Burg.",
+          "options": [
+            "Prima si visita il castello, poi si attraversa il centro storico fino al duomo.",
+            "Prima si visita il duomo, poi si gira intorno al centro storico fino al castello.",
+            "Prima si visita il duomo, poi si attraversa il centro storico fino al castello.",
+            "Oggi si visita solo il duomo: il castello è chiuso."
+          ],
+          "answer": 2,
+          "id": "am-fluss-entlang-h-route",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "viertel-district"
+          ],
+          "explanation": "«das Viertel», il quartiere, è neutro come «das Viertel», il quarto. Il plurale è uguale: «die Viertel».",
+          "noun": "Viertel",
+          "answer": "neuter",
+          "id": "am-fluss-entlang-g-viertel",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "match",
+          "items": [
+            "mitte",
+            "brunnen",
+            "richtung",
+            "marktplatz",
+            "altstadt",
+            "dom"
+          ],
+          "explanation": "Sei parole per orientarsi in una città. «die Altstadt» è una parola sola: «alt» + «Stadt».",
+          "pairs": [
+            {
+              "left": "die Mitte",
+              "right": "il centro, il mezzo"
+            },
+            {
+              "left": "der Brunnen",
+              "right": "la fontana"
+            },
+            {
+              "left": "die Richtung",
+              "right": "la direzione"
+            },
+            {
+              "left": "der Marktplatz",
+              "right": "la piazza del mercato"
+            },
+            {
+              "left": "die Altstadt",
+              "right": "il centro storico"
+            },
+            {
+              "left": "der Dom",
+              "right": "il duomo"
+            }
+          ],
+          "id": "am-fluss-entlang-m-stadt",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "es-wird-wohl-regnen",
+      "title": "Pioverà, probabilmente",
+      "canDo": "So fare una previsione, una promessa o una supposizione con werden.",
+      "topic": "personal",
+      "grammar": "Conosci già il futuro con «werden» + infinito in fondo. In tedesco però, per un fatto futuro sicuro, basta il presente: «Morgen fahre ich nach Hause.» «werden» serve soprattutto per tre cose. Una previsione: «Morgen wird es regnen.» Una promessa o un proposito: «Ich werde dir helfen.» Una supposizione sul presente, con «wohl»: «Er wird wohl zu Hause sein» vuol dire «Sarà a casa», come il futuro italiano di «Che ore saranno?». Senza «wohl» la stessa frase si può capire anche come un futuro: «wohl» toglie il dubbio. Quanto sei sicuro lo dici con un avverbio: «bestimmt» (di sicuro), «wahrscheinlich» e «vermutlich» (probabilmente), «wohl» (immagino), «voraussichtlich» (secondo le previsioni: è la lingua degli annunci). L'infinito resta sempre in fondo: «Ich werde morgen gehen», non «Ich werde gehen morgen».",
+      "grammarTag": "future-prediction",
+      "intro": {
+        "text": "«werden» + infinito in fondo per una previsione, una promessa o una supposizione: «Es wird wohl regnen», «Sie wird wohl im Büro sein» (sarà in ufficio).",
+        "examples": [
+          {
+            "text": "Morgen wird es wohl regnen.",
+            "translation": "Domani probabilmente pioverà."
+          },
+          {
+            "text": "Ich verspreche dir: Ich werde bestimmt pünktlich sein.",
+            "translation": "Te lo prometto: sarò di sicuro puntuale."
+          },
+          {
+            "text": "Sie wird wohl noch im Büro sein.",
+            "translation": "Sarà ancora in ufficio."
+          },
+          {
+            "text": "Wahrscheinlich kommen wir bald zurück.",
+            "translation": "Probabilmente torniamo presto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "wohl",
+          "term": "wohl",
+          "meaning": "probabilmente; con «werden»: sarà, immagino",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Er wird wohl krank sein.",
+              "translation": "Sarà malato."
+            },
+            {
+              "text": "Das ist wohl ein Fehler.",
+              "translation": "Sarà un errore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "vermutlich",
+          "term": "vermutlich",
+          "meaning": "probabilmente, presumibilmente",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Vermutlich kommt sie heute nicht mehr.",
+              "translation": "Probabilmente oggi non viene più."
+            },
+            {
+              "text": "Der Flug hat vermutlich Verspätung.",
+              "translation": "Il volo probabilmente è in ritardo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "voraussichtlich",
+          "term": "voraussichtlich",
+          "meaning": "previsto; come avverbio: secondo le previsioni, salvo imprevisti",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Zug hat voraussichtlich zwanzig Minuten Verspätung.",
+              "translation": "Il treno ha un ritardo previsto di venti minuti."
+            },
+            {
+              "text": "Wir kommen voraussichtlich am Freitag zurück.",
+              "translation": "Salvo imprevisti torniamo venerdì."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "demnaechst",
+          "term": "demnächst",
+          "meaning": "prossimamente, fra non molto",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Demnächst ziehen wir in eine größere Wohnung.",
+              "translation": "Fra non molto ci trasferiamo in una casa più grande."
+            },
+            {
+              "text": "Der Film kommt demnächst ins Kino.",
+              "translation": "Il film esce prossimamente al cinema."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vorhersage",
+          "term": "Vorhersage",
+          "meaning": "previsione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Vorhersagen",
+          "examples": [
+            {
+              "text": "Die Vorhersage für morgen ist gut.",
+              "translation": "Le previsioni per domani sono buone."
+            },
+            {
+              "text": "Nach der Vorhersage soll es am Wochenende schneien.",
+              "translation": "Secondo le previsioni nel fine settimana dovrebbe nevicare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vermutung",
+          "term": "Vermutung",
+          "meaning": "supposizione, ipotesi",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Vermutungen",
+          "examples": [
+            {
+              "text": "Ich weiß es nicht, ich habe nur eine Vermutung.",
+              "translation": "Non lo so, ho solo un'ipotesi."
+            },
+            {
+              "text": "Meine Vermutung war richtig: Er hatte den Zug verpasst.",
+              "translation": "La mia supposizione era giusta: aveva perso il treno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vermuten",
+          "term": "vermuten",
+          "meaning": "supporre, presumere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vermutet",
+          "preterite": "vermutete",
+          "examples": [
+            {
+              "text": "Ich vermute, dass er den Termin vergessen hat.",
+              "translation": "Suppongo che abbia dimenticato l'appuntamento."
+            },
+            {
+              "text": "Die Polizei vermutet einen Unfall.",
+              "translation": "La polizia ipotizza un incidente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "annehmen",
+          "term": "annehmen",
+          "meaning": "supporre; accettare",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angenommen",
+          "preterite": "nahm an",
+          "present": {
+            "du": "nimmst an",
+            "er": "nimmt an"
+          },
+          "examples": [
+            {
+              "text": "Ich nehme an, dass du müde bist.",
+              "translation": "Suppongo che tu sia stanco."
+            },
+            {
+              "text": "Sie hat die Einladung sofort angenommen.",
+              "translation": "Ha accettato subito l'invito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "bestimmt",
+          "term": "bestimmt",
+          "meaning": "sicuramente, di sicuro; come aggettivo: determinato, certo",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Du wirst die Prüfung bestimmt bestehen.",
+              "translation": "Supererai di sicuro l'esame."
+            },
+            {
+              "text": "Suchen Sie ein bestimmtes Buch?",
+              "translation": "Cerca un libro in particolare?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "eintreffen",
+          "term": "eintreffen",
+          "meaning": "arrivare (a destinazione), giungere",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "eingetroffen",
+          "preterite": "traf ein",
+          "present": {
+            "du": "triffst ein",
+            "er": "trifft ein"
+          },
+          "examples": [
+            {
+              "text": "Der Zug trifft in wenigen Minuten auf Gleis drei ein.",
+              "translation": "Il treno arriva fra pochi minuti al binario tre."
+            },
+            {
+              "text": "Die Gäste sind pünktlich eingetroffen.",
+              "translation": "Gli ospiti sono arrivati puntuali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aufbrechen",
+          "term": "aufbrechen",
+          "meaning": "partire, mettersi in cammino",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "aufgebrochen",
+          "preterite": "brach auf",
+          "present": {
+            "du": "brichst auf",
+            "er": "bricht auf"
+          },
+          "examples": [
+            {
+              "text": "Wir brechen morgen sehr früh auf.",
+              "translation": "Domani partiamo molto presto."
+            },
+            {
+              "text": "Sie sind schon vor einer Stunde aufgebrochen.",
+              "translation": "Sono già partiti un'ora fa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "landen",
+          "term": "landen",
+          "meaning": "atterrare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gelandet",
+          "preterite": "landete",
+          "examples": [
+            {
+              "text": "Das Flugzeug landet um halb elf.",
+              "translation": "L'aereo atterra alle dieci e mezza."
+            },
+            {
+              "text": "Hoffentlich landen wir pünktlich.",
+              "translation": "Speriamo di atterrare puntuali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "starten",
+          "term": "starten",
+          "meaning": "decollare; partire (in una gara, per un viaggio)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gestartet",
+          "preterite": "startete",
+          "examples": [
+            {
+              "text": "Das Flugzeug startet in zehn Minuten.",
+              "translation": "L'aereo decolla fra dieci minuti."
+            },
+            {
+              "text": "Wir sind mit einer Stunde Verspätung gestartet.",
+              "translation": "Siamo decollati con un'ora di ritardo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abflug",
+          "term": "Abflug",
+          "meaning": "partenza (di un volo), decollo",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Abflüge",
+          "examples": [
+            {
+              "text": "Der Abflug ist um sieben Uhr zwanzig.",
+              "translation": "La partenza del volo è alle sette e venti."
+            },
+            {
+              "text": "Zwei Stunden vor dem Abflug müssen wir am Flughafen sein.",
+              "translation": "Due ore prima del decollo dobbiamo essere in aeroporto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "aufenthalt",
+          "term": "Aufenthalt",
+          "meaning": "soggiorno, permanenza; sosta (di un treno)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Aufenthalte",
+          "examples": [
+            {
+              "text": "Der Zug hat hier zehn Minuten Aufenthalt.",
+              "translation": "Qui il treno fa dieci minuti di sosta."
+            },
+            {
+              "text": "Wir wünschen Ihnen einen schönen Aufenthalt!",
+              "translation": "Le auguriamo un buon soggiorno!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "wohl"
+          ],
+          "explanation": "«werden» + «wohl» è una supposizione sul presente: «Sarà ancora in treno».",
+          "prompt": "«Wo ist Jana?» – «Sie wird wohl noch im Zug sitzen.» Che cosa dice la risposta?",
+          "optionsIn": "known",
+          "options": [
+            "Lo sa di sicuro: Jana è ancora in treno.",
+            "Jana ha promesso di prendere il treno.",
+            "Jana prenderà il treno più tardi.",
+            "Non lo sa di preciso: immagina che Jana sia ancora in treno."
+          ],
+          "answer": 3,
+          "id": "es-wird-wohl-regnen-c-wohl",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "aufbrechen"
+          ],
+          "explanation": "Dopo «werden» l'infinito va in fondo, intero e senza «zu»: «aufbrechen».",
+          "prompt": "Partiremo domani mattina presto.",
+          "optionsIn": "learned",
+          "options": [
+            "Wir werden aufbrechen morgen früh.",
+            "Wir werden morgen früh aufbrechen.",
+            "Wir werden morgen früh aufzubrechen.",
+            "Wir werden brechen morgen früh auf."
+          ],
+          "answer": 1,
+          "id": "es-wird-wohl-regnen-c-aufbrechen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "wohl"
+          ],
+          "explanation": "Il futuro italiano di supposizione è «werden» + «wohl» + infinito in fondo.",
+          "prompt": "Saranno le otto.",
+          "optionsIn": "learned",
+          "options": [
+            "Es will wohl acht Uhr sein.",
+            "Es wird wohl acht Uhr zu sein.",
+            "Es wird wohl acht Uhr sein.",
+            "Es wohl wird acht Uhr sein."
+          ],
+          "answer": 2,
+          "id": "es-wird-wohl-regnen-c-saranno",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "vorhersage"
+          ],
+          "explanation": "«es wird regnen»: «werden» cambia la vocale con «du» e con «er, sie, es»: «du wirst, es wird».",
+          "prompt": "Nach der Vorhersage ___ es morgen den ganzen Tag regnen. (werden)",
+          "answers": [
+            "wird"
+          ],
+          "full": "Nach der Vorhersage wird es morgen den ganzen Tag regnen.",
+          "id": "es-wird-wohl-regnen-f-wird",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "werdet",
+            "wirst"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "landen",
+            "abflug"
+          ],
+          "explanation": "«landen» è un movimento verso una meta: il perfetto si fa con «sein». Dopo la «d» il participio prende «-et»: «gelandet».",
+          "prompt": "Der Abflug war pünktlich, und wir sind schon ___. (landen)",
+          "answers": [
+            "gelandet"
+          ],
+          "full": "Der Abflug war pünktlich, und wir sind schon gelandet.",
+          "id": "es-wird-wohl-regnen-f-landen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "eintreffen",
+            "voraussichtlich"
+          ],
+          "explanation": "«eintreffen» è separabile e cambia la vocale come «treffen»: «er trifft ein».",
+          "prompt": "Der Zug ___ voraussichtlich um neun Uhr ein. (eintreffen)",
+          "answers": [
+            "trifft"
+          ],
+          "full": "Der Zug trifft voraussichtlich um neun Uhr ein.",
+          "id": "es-wird-wohl-regnen-f-eintreffen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "trefft",
+            "treffe"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "vermuten",
+            "annehmen"
+          ],
+          "explanation": "«vermuten» e «annehmen» vogliono dire tutti e due «supporre». Dopo «dass» il verbo va in fondo, all'indicativo.",
+          "prompt": "Suppongo che il volo sia in ritardo.",
+          "answers": [
+            "Ich vermute, dass der Flug Verspätung hat.",
+            "Ich nehme an, dass der Flug Verspätung hat.",
+            "Ich vermute, der Flug hat Verspätung.",
+            "Ich nehme an, der Flug hat Verspätung."
+          ],
+          "full": "Ich vermute, dass der Flug Verspätung hat.",
+          "id": "es-wird-wohl-regnen-t-vermuten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bestimmt"
+          ],
+          "explanation": "«bestimmt» sta dopo il verbo coniugato, o al primo posto («Bestimmt kommt er»); l'infinito va in fondo. Anche il presente va bene: «Er kommt bestimmt.»",
+          "prompt": "Verrà di sicuro.",
+          "answers": [
+            "Er wird bestimmt kommen.",
+            "Er kommt bestimmt.",
+            "Er wird sicher kommen.",
+            "Er kommt sicher.",
+            "Sie wird bestimmt kommen.",
+            "Sie kommt bestimmt.",
+            "Sie wird sicher kommen.",
+            "Sie kommt sicher.",
+            "Bestimmt kommt er.",
+            "Bestimmt wird er kommen.",
+            "Sicher kommt er.",
+            "Sicher wird er kommen.",
+            "Bestimmt kommt sie.",
+            "Bestimmt wird sie kommen.",
+            "Sicher kommt sie.",
+            "Sicher wird sie kommen."
+          ],
+          "full": "Er wird bestimmt kommen.",
+          "id": "es-wird-wohl-regnen-t-bestimmt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "aufenthalt",
+            "vermutlich"
+          ],
+          "explanation": "Per «probabilmente» hai «wahrscheinlich», «vermutlich» e «wohl»; «voraussichtlich» è più da annuncio.",
+          "prompt": "Il soggiorno durerà probabilmente tre giorni.",
+          "answers": [
+            "Der Aufenthalt wird wahrscheinlich drei Tage dauern.",
+            "Der Aufenthalt wird vermutlich drei Tage dauern.",
+            "Der Aufenthalt wird wohl drei Tage dauern.",
+            "Der Aufenthalt wird voraussichtlich drei Tage dauern.",
+            "Der Aufenthalt dauert wahrscheinlich drei Tage.",
+            "Der Aufenthalt dauert vermutlich drei Tage.",
+            "Der Aufenthalt dauert wohl drei Tage.",
+            "Der Aufenthalt dauert voraussichtlich drei Tage.",
+            "Wahrscheinlich wird der Aufenthalt drei Tage dauern.",
+            "Vermutlich wird der Aufenthalt drei Tage dauern.",
+            "Voraussichtlich wird der Aufenthalt drei Tage dauern.",
+            "Wahrscheinlich dauert der Aufenthalt drei Tage.",
+            "Vermutlich dauert der Aufenthalt drei Tage.",
+            "Voraussichtlich dauert der Aufenthalt drei Tage."
+          ],
+          "full": "Der Aufenthalt wird wahrscheinlich drei Tage dauern.",
+          "id": "es-wird-wohl-regnen-t-aufenthalt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "starten"
+          ],
+          "explanation": "«wird» al secondo posto, l'infinito «starten» in fondo.",
+          "prompt": "L'aereo decollerà con due ore di ritardo.",
+          "words": [
+            "Stunden",
+            "Das",
+            "Verspätung",
+            "zwei",
+            "Flugzeug",
+            "starten",
+            "wird",
+            "mit"
+          ],
+          "answer": [
+            "Das",
+            "Flugzeug",
+            "wird",
+            "mit",
+            "zwei",
+            "Stunden",
+            "Verspätung",
+            "starten"
+          ],
+          "orders": [
+            [
+              "mit",
+              "zwei",
+              "Stunden",
+              "Verspätung",
+              "wird",
+              "Das",
+              "Flugzeug",
+              "starten"
+            ]
+          ],
+          "id": "es-wird-wohl-regnen-r-starten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "demnaechst",
+            "annehmen"
+          ],
+          "explanation": "Qui «annehmen» vuol dire «accettare». Dopo «werden» resta intero in fondo.",
+          "prompt": "Prossimamente accetterà un nuovo posto di lavoro.",
+          "words": [
+            "wird",
+            "Sie",
+            "demnächst",
+            "Stelle",
+            "annehmen",
+            "neue",
+            "eine"
+          ],
+          "answer": [
+            "Sie",
+            "wird",
+            "demnächst",
+            "eine",
+            "neue",
+            "Stelle",
+            "annehmen"
+          ],
+          "orders": [
+            [
+              "demnächst",
+              "wird",
+              "Sie",
+              "eine",
+              "neue",
+              "Stelle",
+              "annehmen"
+            ],
+            [
+              "eine",
+              "neue",
+              "Stelle",
+              "wird",
+              "Sie",
+              "demnächst",
+              "annehmen"
+            ]
+          ],
+          "id": "es-wird-wohl-regnen-r-demnaechst",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "voraussichtlich"
+          ],
+          "explanation": "«wird es regnen» è una previsione. «voraussichtlich» = secondo le previsioni.",
+          "spoken": "Hier ist der Wetterbericht: Am Vormittag wird es regnen, am Nachmittag scheint voraussichtlich wieder die Sonne.",
+          "options": [
+            "La mattina pioverà, nel pomeriggio dovrebbe tornare il sole.",
+            "La mattina ci sarà il sole, nel pomeriggio dovrebbe piovere.",
+            "Pioverà tutto il giorno, il sole torna solo domani.",
+            "La mattina nevicherà, nel pomeriggio dovrebbe tornare il sole."
+          ],
+          "answer": 0,
+          "id": "es-wird-wohl-regnen-h-wetter",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "vorhersage",
+            "vermutung"
+          ],
+          "explanation": "La «v» di «Vorhersage» e «Vermutung» si legge «f». I nomi in «-ung» sono femminili.",
+          "spoken": "Das ist keine Vorhersage, sondern nur eine Vermutung.",
+          "answers": [
+            "Das ist keine Vorhersage, sondern nur eine Vermutung."
+          ],
+          "id": "es-wird-wohl-regnen-d-vermutung",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "falls-der-zug-ausfaellt",
+      "title": "Nel caso il treno venga soppresso",
+      "canDo": "So dire che cosa faccio nel caso in cui qualcosa vada storto in viaggio.",
+      "topic": "public",
+      "grammar": "«falls» vuol dire «nel caso in cui», «se per caso». Come «wenn» apre una frase secondaria, con il verbo in fondo: «Falls der Zug ausfällt, nehmen wir den Bus.» La differenza: «wenn» vuol dire anche «quando», e spesso dà la cosa per probabile; «falls» è solo un'ipotesi, una cosa che può succedere ma che non ti aspetti. «Wenn ich ankomme, rufe ich an» = quando arrivo. «Falls ich zu spät ankomme, rufe ich an» = se per caso arrivo tardi. Se la frase con «falls» viene prima, la principale comincia con il verbo: «Falls es regnet, bleiben wir hier.» In italiano dopo «nel caso in cui» c'è il congiuntivo; in tedesco il normale indicativo. Dalla stessa famiglia vengono «der Fall» (il caso), «auf jeden Fall» (in ogni caso) e «auf keinen Fall» (in nessun caso).",
+      "grammarTag": "conjunction-falls",
+      "intro": {
+        "text": "«falls» = nel caso in cui, se per caso. Verbo in fondo, indicativo: «Falls der Zug ausfällt, nehmen wir den Bus.»",
+        "examples": [
+          {
+            "text": "Falls der Zug ausfällt, nehmen wir den Bus.",
+            "translation": "Nel caso il treno venga soppresso, prendiamo l'autobus."
+          },
+          {
+            "text": "Ruf mich an, falls du Hilfe brauchst!",
+            "translation": "Chiamami, se per caso hai bisogno di aiuto!"
+          },
+          {
+            "text": "Falls Sie Fragen haben, hilft Ihnen der Schaffner.",
+            "translation": "Nel caso abbia domande, La aiuta il controllore."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "falls",
+          "term": "falls",
+          "meaning": "nel caso (in cui), se per caso",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Falls es regnet, bleiben wir zu Hause.",
+              "translation": "Nel caso piova, restiamo a casa."
+            },
+            {
+              "text": "Ich gebe dir meine Nummer, falls etwas passiert.",
+              "translation": "Ti do il mio numero, nel caso succeda qualcosa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fall",
+          "term": "Fall",
+          "meaning": "caso",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Fälle",
+          "examples": [
+            {
+              "text": "Auf jeden Fall komme ich mit.",
+              "translation": "In ogni caso vengo anch'io."
+            },
+            {
+              "text": "In diesem Fall bekommen Sie Ihr Geld zurück.",
+              "translation": "In questo caso riceve indietro i soldi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausfall",
+          "term": "Ausfall",
+          "meaning": "soppressione, cancellazione (di un treno, di una lezione)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Ausfälle",
+          "examples": [
+            {
+              "text": "Wegen des Sturms gibt es viele Ausfälle.",
+              "translation": "Per la tempesta ci sono molte soppressioni."
+            },
+            {
+              "text": "Der Ausfall des Zuges kostet uns zwei Stunden.",
+              "translation": "La soppressione del treno ci costa due ore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "durchsage",
+          "term": "Durchsage",
+          "meaning": "annuncio (all'altoparlante)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Durchsagen",
+          "examples": [
+            {
+              "text": "Hast du die Durchsage verstanden?",
+              "translation": "Hai capito l'annuncio?"
+            },
+            {
+              "text": "Achten Sie bitte auf die Durchsagen am Bahnhof!",
+              "translation": "Faccia attenzione agli annunci in stazione!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bahnsteig",
+          "term": "Bahnsteig",
+          "meaning": "marciapiede (della stazione), banchina",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Bahnsteige",
+          "examples": [
+            {
+              "text": "Auf dem Bahnsteig warten schon viele Leute.",
+              "translation": "Sulla banchina aspetta già molta gente."
+            },
+            {
+              "text": "Der Bahnsteig ist voll, weil zwei Züge ausgefallen sind.",
+              "translation": "La banchina è piena perché due treni sono stati soppressi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fahrgast",
+          "term": "Fahrgast",
+          "meaning": "passeggero, viaggiatore",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Fahrgäste",
+          "examples": [
+            {
+              "text": "Alle Fahrgäste müssen hier aussteigen.",
+              "translation": "Tutti i passeggeri devono scendere qui."
+            },
+            {
+              "text": "Ein Fahrgast hat seine Tasche im Zug vergessen.",
+              "translation": "Un passeggero ha dimenticato la borsa in treno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sitzplatz",
+          "term": "Sitzplatz",
+          "meaning": "posto a sedere",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Sitzplätze",
+          "examples": [
+            {
+              "text": "Ich habe einen Sitzplatz am Fenster reserviert.",
+              "translation": "Ho prenotato un posto vicino al finestrino."
+            },
+            {
+              "text": "Im Bus gab es keinen freien Sitzplatz mehr.",
+              "translation": "In autobus non c'era più un posto a sedere libero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abteil",
+          "term": "Abteil",
+          "meaning": "scompartimento",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Abteile",
+          "examples": [
+            {
+              "text": "In unserem Abteil sitzen sechs Personen.",
+              "translation": "Nel nostro scompartimento sono sedute sei persone."
+            },
+            {
+              "text": "Im Abteil ist es warm und ruhig.",
+              "translation": "Nello scompartimento fa caldo e c'è silenzio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "waggon",
+          "term": "Waggon",
+          "meaning": "vagone, carrozza (negli annunci la carrozza dei passeggeri è «der Wagen»; «Waggon» si dice soprattutto dei vagoni merci)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Waggons",
+          "examples": [
+            {
+              "text": "Unser Abteil ist im letzten Waggon.",
+              "translation": "Il nostro scompartimento è nell'ultimo vagone."
+            },
+            {
+              "text": "Der Zug hat heute nur vier Waggons.",
+              "translation": "Oggi il treno ha solo quattro vagoni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erfahren",
+          "term": "erfahren",
+          "meaning": "venire a sapere, apprendere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erfahren",
+          "preterite": "erfuhr",
+          "present": {
+            "du": "erfährst",
+            "er": "erfährt"
+          },
+          "examples": [
+            {
+              "text": "Wann erfahren wir, auf welchem Gleis der Zug fährt?",
+              "translation": "Quando sapremo da che binario parte il treno?"
+            },
+            {
+              "text": "Ich habe am Bahnhof erfahren, dass der Zug ausfällt.",
+              "translation": "Ho saputo in stazione che il treno è soppresso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "stornieren",
+          "term": "stornieren",
+          "meaning": "annullare, disdire (una prenotazione, un volo)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "storniert",
+          "preterite": "stornierte",
+          "examples": [
+            {
+              "text": "Ich möchte den Flug stornieren.",
+              "translation": "Vorrei annullare il volo."
+            },
+            {
+              "text": "Sie können das Zimmer bis morgen kostenlos stornieren.",
+              "translation": "Può disdire la camera gratis fino a domani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "umbuchen",
+          "term": "umbuchen",
+          "meaning": "cambiare la prenotazione di, spostare (un volo, un viaggio)",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "umgebucht",
+          "preterite": "buchte um",
+          "examples": [
+            {
+              "text": "Ich buche den Flug auf Montag um.",
+              "translation": "Sposto il volo a lunedì."
+            },
+            {
+              "text": "Wir haben die Reise auf den Herbst umgebucht.",
+              "translation": "Abbiamo spostato il viaggio all'autunno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verlangen",
+          "term": "verlangen",
+          "meaning": "pretendere, esigere; chiedere",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verlangt",
+          "preterite": "verlangte",
+          "examples": [
+            {
+              "text": "Der Fahrgast verlangt sein Geld zurück.",
+              "translation": "Il passeggero pretende indietro i suoi soldi."
+            },
+            {
+              "text": "Der Schaffner hat meine Fahrkarte verlangt.",
+              "translation": "Il controllore mi ha chiesto il biglietto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schaffner",
+          "term": "Schaffner",
+          "meaning": "controllore (sul treno)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Schaffner",
+          "examples": [
+            {
+              "text": "Der Schaffner kontrolliert die Fahrkarten.",
+              "translation": "Il controllore controlla i biglietti."
+            },
+            {
+              "text": "Fragen wir den Schaffner, wo wir umsteigen müssen!",
+              "translation": "Chiediamo al controllore dove dobbiamo cambiare!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ausgebucht",
+          "term": "ausgebucht",
+          "meaning": "al completo, tutto esaurito",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Zug am Freitag ist leider ausgebucht.",
+              "translation": "Il treno di venerdì purtroppo è al completo."
+            },
+            {
+              "text": "Im August sind alle Hotels ausgebucht.",
+              "translation": "Ad agosto tutti gli alberghi sono al completo."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "falls"
+          ],
+          "explanation": "Dopo «falls» il verbo va in fondo, e il separabile si riattacca: «ausfällt». Poi la principale comincia con il verbo: «nehmen wir».",
+          "prompt": "Nel caso il treno venga soppresso, prendiamo un taxi.",
+          "optionsIn": "learned",
+          "options": [
+            "Falls der Zug fällt aus, nehmen wir ein Taxi.",
+            "Falls der Zug ausfällt, wir nehmen ein Taxi.",
+            "Falls der Zug ausfällt, nehmen wir ein Taxi.",
+            "Falls fällt der Zug aus, nehmen wir ein Taxi."
+          ],
+          "answer": 2,
+          "id": "falls-der-zug-ausfaellt-c-stellung",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "falls"
+          ],
+          "explanation": "«falls» = se per caso: perdere la coincidenza non è nei piani. Le altre frasi parlano del tempo: «wenn» qui vuol dire «quando», «bis» fino a quando, «seitdem» da quando.",
+          "prompt": "Quale frase parla di una cosa che può succedere, ma che non ti aspetti?",
+          "optionsIn": "learned",
+          "options": [
+            "Falls ich den Anschluss verpasse, schreibe ich dir.",
+            "Wenn ich im Zug sitze, schreibe ich dir.",
+            "Bis ich im Zug sitze, schreibe ich dir.",
+            "Seitdem ich im Zug sitze, schreibe ich dir."
+          ],
+          "answer": 0,
+          "id": "falls-der-zug-ausfaellt-c-falls-wenn",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ausfall",
+            "ausgebucht"
+          ],
+          "explanation": "«der Ausfall» è la soppressione; «ausgebucht» = con tutti i posti prenotati.",
+          "prompt": "«Wegen eines Ausfalls ist der nächste Zug ausgebucht.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Il prossimo treno è stato soppresso, e i biglietti sono stati annullati.",
+            "Un treno è in ritardo, e quello dopo è quasi vuoto.",
+            "Il prossimo treno è soppresso perché era troppo pieno.",
+            "Un treno è stato soppresso, e in quello dopo non ci sono più posti."
+          ],
+          "answer": 3,
+          "id": "falls-der-zug-ausfaellt-c-ausgebucht",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "falls",
+            "durchsage",
+            "schaffner"
+          ],
+          "explanation": "«falls» apre la frase secondaria: il verbo «verstehen» va in fondo, poi la principale comincia con il verbo. Anche «wenn» è una parola giusta, ma qui si chiede «nel caso in cui».",
+          "prompt": "___ Sie die Durchsage nicht verstehen, fragen Sie bitte den Schaffner! (nel caso in cui)",
+          "answers": [
+            "Falls"
+          ],
+          "full": "Falls Sie die Durchsage nicht verstehen, fragen Sie bitte den Schaffner!",
+          "id": "falls-der-zug-ausfaellt-f-falls",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Wenn"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "erfahren",
+            "fahrgast",
+            "bahnsteig"
+          ],
+          "explanation": "«erfahren» cambia la vocale come «fahren»: «du erfährst, er erfährt».",
+          "prompt": "Der Fahrgast ___ auf dem Bahnsteig, dass sein Zug ausfällt. (erfahren, presente)",
+          "answers": [
+            "erfährt"
+          ],
+          "full": "Der Fahrgast erfährt auf dem Bahnsteig, dass sein Zug ausfällt.",
+          "id": "falls-der-zug-ausfaellt-f-erfaehrt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "erfahrt"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "umbuchen"
+          ],
+          "explanation": "«umbuchen» è separabile: nella frase principale «um» va in fondo, «buchen wir ... um».",
+          "prompt": "Falls Sie den Anschluss verpassen, ___ wir Ihre Fahrkarte um. (umbuchen)",
+          "answers": [
+            "buchen"
+          ],
+          "full": "Falls Sie den Anschluss verpassen, buchen wir Ihre Fahrkarte um.",
+          "id": "falls-der-zug-ausfaellt-f-umbuchen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verlangen",
+            "falls"
+          ],
+          "explanation": "«falls» + verbo in fondo, all'indicativo: «ausfällt». Anche «wenn» è giusto, ma dice meno chiaramente che è solo un'ipotesi.",
+          "prompt": "Nel caso il treno venga soppresso, pretendo indietro i soldi.",
+          "answers": [
+            "Falls der Zug ausfällt, verlange ich mein Geld zurück.",
+            "Falls der Zug ausfällt, verlange ich das Geld zurück.",
+            "Wenn der Zug ausfällt, verlange ich mein Geld zurück.",
+            "Wenn der Zug ausfällt, verlange ich das Geld zurück.",
+            "Ich verlange mein Geld zurück, falls der Zug ausfällt.",
+            "Ich verlange mein Geld zurück, wenn der Zug ausfällt.",
+            "Ich verlange das Geld zurück, falls der Zug ausfällt.",
+            "Ich verlange das Geld zurück, wenn der Zug ausfällt."
+          ],
+          "full": "Falls der Zug ausfällt, verlange ich mein Geld zurück.",
+          "id": "falls-der-zug-ausfaellt-t-verlangen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "stornieren"
+          ],
+          "explanation": "«stornieren» finisce in «-ieren»: il participio non ha «ge-», «storniert».",
+          "prompt": "Posso annullare il biglietto?",
+          "answers": [
+            "Kann ich die Fahrkarte stornieren?",
+            "Kann ich meine Fahrkarte stornieren?",
+            "Darf ich die Fahrkarte stornieren?",
+            "Darf ich meine Fahrkarte stornieren?"
+          ],
+          "full": "Kann ich die Fahrkarte stornieren?",
+          "id": "falls-der-zug-ausfaellt-t-stornieren",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "sitzplatz",
+            "abteil"
+          ],
+          "explanation": "«es gibt» vuole l'accusativo: «keinen Sitzplatz». «non ... più» = «kein ... mehr».",
+          "prompt": "In questo scompartimento non c'è più nessun posto a sedere.",
+          "answers": [
+            "In diesem Abteil gibt es keinen Sitzplatz mehr.",
+            "Es gibt in diesem Abteil keinen Sitzplatz mehr.",
+            "Es gibt keinen Sitzplatz mehr in diesem Abteil.",
+            "In diesem Abteil ist kein Sitzplatz mehr frei.",
+            "In diesem Abteil gibt es keine Sitzplätze mehr.",
+            "Es gibt in diesem Abteil keine Sitzplätze mehr.",
+            "In diesem Abteil gibt es keinen freien Sitzplatz mehr."
+          ],
+          "full": "In diesem Abteil gibt es keinen Sitzplatz mehr.",
+          "id": "falls-der-zug-ausfaellt-t-sitzplatz",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "waggon",
+            "schaffner",
+            "falls"
+          ],
+          "explanation": "«Falls du Hilfe brauchst, findest du den Schaffner im ersten Waggon.» La secondaria occupa il primo posto, quindi subito dopo viene il verbo: «findest du».",
+          "prompt": "Nel caso ti serva aiuto, trovi il controllore nel primo vagone.",
+          "words": [
+            "du",
+            "Waggon",
+            "brauchst",
+            "ersten",
+            "im",
+            "findest",
+            "Schaffner",
+            "Falls",
+            "den",
+            "Hilfe",
+            "du"
+          ],
+          "answer": [
+            "Falls",
+            "du",
+            "Hilfe",
+            "brauchst",
+            "findest",
+            "du",
+            "den",
+            "Schaffner",
+            "im",
+            "ersten",
+            "Waggon"
+          ],
+          "orders": [
+            [
+              "du",
+              "findest",
+              "den",
+              "Schaffner",
+              "im",
+              "ersten",
+              "Waggon",
+              "Falls",
+              "du",
+              "Hilfe",
+              "brauchst"
+            ],
+            [
+              "den",
+              "Schaffner",
+              "findest",
+              "du",
+              "im",
+              "ersten",
+              "Waggon",
+              "Falls",
+              "du",
+              "Hilfe",
+              "brauchst"
+            ],
+            [
+              "im",
+              "ersten",
+              "Waggon",
+              "findest",
+              "du",
+              "den",
+              "Schaffner",
+              "Falls",
+              "du",
+              "Hilfe",
+              "brauchst"
+            ]
+          ],
+          "id": "falls-der-zug-ausfaellt-r-waggon",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "fall"
+          ],
+          "explanation": "«auf keinen Fall» = in nessun caso. Con il modale l'infinito va in fondo.",
+          "prompt": "Non dobbiamo in nessun caso perdere la coincidenza.",
+          "words": [
+            "Anschluss",
+            "keinen",
+            "dürfen",
+            "Wir",
+            "verpassen",
+            "auf",
+            "den",
+            "Fall"
+          ],
+          "answer": [
+            "Wir",
+            "dürfen",
+            "auf",
+            "keinen",
+            "Fall",
+            "den",
+            "Anschluss",
+            "verpassen"
+          ],
+          "orders": [
+            [
+              "auf",
+              "keinen",
+              "Fall",
+              "dürfen",
+              "Wir",
+              "den",
+              "Anschluss",
+              "verpassen"
+            ],
+            [
+              "den",
+              "Anschluss",
+              "dürfen",
+              "Wir",
+              "auf",
+              "keinen",
+              "Fall",
+              "verpassen"
+            ],
+            [
+              "Wir",
+              "dürfen",
+              "den",
+              "Anschluss",
+              "auf",
+              "keinen",
+              "Fall",
+              "verpassen"
+            ]
+          ],
+          "id": "falls-der-zug-ausfaellt-r-fall",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "durchsage",
+            "fahrgast"
+          ],
+          "explanation": "«fällt ... aus» = è soppresso. «die Durchsage» è l'annuncio all'altoparlante.",
+          "spoken": "Eine Durchsage für alle Fahrgäste: Der Zug um neun Uhr zehn fällt heute aus. Bitte nehmen Sie den Bus vor dem Bahnhof.",
+          "options": [
+            "Il treno delle nove e dieci oggi parte da un altro binario: i passeggeri devono cambiare banchina.",
+            "Il treno delle nove e dieci oggi è soppresso: i passeggeri devono prendere l'autobus davanti alla stazione.",
+            "Il treno delle nove e dieci ha un'ora di ritardo: i passeggeri aspettano davanti alla stazione.",
+            "L'autobus delle nove e dieci oggi è soppresso: i passeggeri devono prendere il treno."
+          ],
+          "answer": 1,
+          "id": "falls-der-zug-ausfaellt-h-durchsage",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "abteil"
+          ],
+          "explanation": "«das Abteil» è neutro, anche se «der Teil» di solito è maschile. Il plurale è «die Abteile».",
+          "noun": "Abteil",
+          "answer": "neuter",
+          "id": "falls-der-zug-ausfaellt-g-abteil",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "sobald-wir-ankommen",
+      "title": "Appena arriviamo",
+      "canDo": "So dire che cosa faccio appena arrivo e finché resto ospite in un posto.",
+      "topic": "personal",
+      "grammar": "«sobald» vuol dire «(non) appena»: una cosa succede subito dopo l'altra. «Sobald wir ankommen, rufe ich dich an.» «solange» vuol dire «finché», «per tutto il tempo che»: le due cose durano insieme. «Solange du hier bist, bist du unser Gast.» Tutte e due aprono una frase secondaria, con il verbo in fondo; se questa viene prima, la principale comincia con il verbo. Attenzione a «finché», che in italiano vuol dire due cose. «Finché resti» (per tutto il tempo) è «solange du bleibst». «Finché non arrivi» (fino a quel momento) è «bis du kommst», senza «nicht»: «Ich warte, bis du kommst.» E «sobald» è solo una congiunzione: «Sono appena arrivato» si dice «Ich bin gerade angekommen». Con «sobald», per il futuro, basta il presente; la cosa che finisce prima può stare al perfetto: «Sobald ich gegessen habe, komme ich.»",
+      "grammarTag": "conjunction-sobald-solange",
+      "intro": {
+        "text": "«sobald» = appena, «solange» = finché (per tutto il tempo che). Verbo in fondo: «Sobald wir ankommen, rufe ich an.» «Finché non» è «bis», senza «nicht».",
+        "examples": [
+          {
+            "text": "Sobald wir ankommen, rufe ich dich an.",
+            "translation": "Appena arriviamo ti chiamo."
+          },
+          {
+            "text": "Solange du hier bist, bist du unser Gast.",
+            "translation": "Finché sei qui, sei nostro ospite."
+          },
+          {
+            "text": "Ich warte hier, bis du zurückkommst.",
+            "translation": "Aspetto qui finché non torni."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "sobald",
+          "term": "sobald",
+          "meaning": "(non) appena",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Sobald ich Zeit habe, besuche ich euch.",
+              "translation": "Appena ho tempo vengo a trovarvi."
+            },
+            {
+              "text": "Schreib mir, sobald du gelandet bist!",
+              "translation": "Scrivimi appena sei atterrato!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "solange",
+          "term": "solange",
+          "meaning": "finché, per tutto il tempo che",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Solange es regnet, bleiben wir im Haus.",
+              "translation": "Finché piove restiamo in casa."
+            },
+            {
+              "text": "Du kannst bei uns wohnen, solange du willst.",
+              "translation": "Puoi stare da noi finché vuoi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gastgeber",
+          "term": "Gastgeber",
+          "meaning": "padrone di casa, chi ospita (una donna: «die Gastgeberin»)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Gastgeber",
+          "examples": [
+            {
+              "text": "Unser Gastgeber hat uns vom Bahnhof abgeholt.",
+              "translation": "Il nostro padrone di casa è venuto a prenderci in stazione."
+            },
+            {
+              "text": "Die Gastgeber haben für alle gekocht.",
+              "translation": "I padroni di casa hanno cucinato per tutti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gastfreundschaft",
+          "term": "Gastfreundschaft",
+          "meaning": "ospitalità (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Gastfreundschaften",
+          "examples": [
+            {
+              "text": "Dieses Land ist berühmt für seine Gastfreundschaft.",
+              "translation": "Questo paese è famoso per la sua ospitalità."
+            },
+            {
+              "text": "Die Gastfreundschaft der Familie war sehr groß.",
+              "translation": "L'ospitalità della famiglia è stata grandissima."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "begegnung",
+          "term": "Begegnung",
+          "meaning": "incontro",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Begegnungen",
+          "examples": [
+            {
+              "text": "Diese Begegnung werde ich nie vergessen.",
+              "translation": "Non dimenticherò mai questo incontro."
+            },
+            {
+              "text": "Auf Reisen gibt es oft interessante Begegnungen.",
+              "translation": "In viaggio capitano spesso incontri interessanti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "begegnen",
+          "term": "begegnen",
+          "meaning": "incontrare (per caso), imbattersi in",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "begegnet",
+          "preterite": "begegnete",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Ich bin ihm zufällig am Bahnhof begegnet.",
+              "translation": "L'ho incontrato per caso in stazione."
+            },
+            {
+              "text": "Im Dorf begegnet man selten einem Fremden.",
+              "translation": "In paese si incontra di rado un forestiero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "begruessen",
+          "term": "begrüßen",
+          "meaning": "salutare (chi arriva), dare il benvenuto a",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "begrüßt",
+          "preterite": "begrüßte",
+          "examples": [
+            {
+              "text": "Der Chef begrüßt jeden Morgen alle Kollegen.",
+              "translation": "Il capo saluta ogni mattina tutti i colleghi."
+            },
+            {
+              "text": "Sie hat uns sehr freundlich begrüßt.",
+              "translation": "Ci ha salutati con molta gentilezza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verhalten",
+          "term": "verhalten",
+          "meaning": "sich verhalten: comportarsi",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verhalten",
+          "preterite": "verhielt",
+          "present": {
+            "du": "verhältst",
+            "er": "verhält"
+          },
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Als Gast verhält man sich höflich.",
+              "translation": "Da ospiti ci si comporta con educazione."
+            },
+            {
+              "text": "Warum hast du dich gestern so verhalten?",
+              "translation": "Perché ieri ti sei comportato così?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "brauch",
+          "term": "Brauch",
+          "meaning": "usanza, costume",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Bräuche",
+          "examples": [
+            {
+              "text": "Das ist bei uns ein alter Brauch.",
+              "translation": "Da noi è una vecchia usanza."
+            },
+            {
+              "text": "Bräuche und Traditionen sind in jedem Land anders.",
+              "translation": "Usanze e tradizioni sono diverse in ogni paese."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vorurteil",
+          "term": "Vorurteil",
+          "meaning": "pregiudizio",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Vorurteile",
+          "examples": [
+            {
+              "text": "Gegen Fremde gibt es viele Vorurteile.",
+              "translation": "Contro gli stranieri ci sono molti pregiudizi."
+            },
+            {
+              "text": "Das stimmt nicht, das ist nur ein Vorurteil.",
+              "translation": "Non è vero, è solo un pregiudizio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "herkunft",
+          "term": "Herkunft",
+          "meaning": "origine, provenienza (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Herkünfte",
+          "examples": [
+            {
+              "text": "Meine Herkunft ist mir wichtig.",
+              "translation": "Le mie origini sono importanti per me."
+            },
+            {
+              "text": "Niemand fragt hier nach deiner Herkunft.",
+              "translation": "Qui nessuno ti chiede da dove vieni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "anpassen",
+          "term": "anpassen",
+          "meaning": "sich anpassen (an + acc.): adattarsi (a), adeguarsi",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angepasst",
+          "preterite": "passte an",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "an"
+          },
+          "examples": [
+            {
+              "text": "Er passt sich schnell an das neue Land an.",
+              "translation": "Si adatta in fretta al nuovo paese."
+            },
+            {
+              "text": "Die Kinder haben sich schnell angepasst.",
+              "translation": "I bambini si sono adattati in fretta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "respektieren",
+          "term": "respektieren",
+          "meaning": "rispettare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "respektiert",
+          "preterite": "respektierte",
+          "examples": [
+            {
+              "text": "Wir respektieren die Bräuche unserer Gastgeber.",
+              "translation": "Rispettiamo le usanze di chi ci ospita."
+            },
+            {
+              "text": "Bitte respektieren Sie die Regeln des Hauses!",
+              "translation": "La preghiamo di rispettare le regole della casa!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "neugierig",
+          "term": "neugierig",
+          "meaning": "curioso (di: auf + accusativo)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Kinder sind neugierig auf alles Neue.",
+              "translation": "I bambini sono curiosi di tutto ciò che è nuovo."
+            },
+            {
+              "text": "Ich bin neugierig auf deine Familie.",
+              "translation": "Sono curioso di conoscere la tua famiglia."
+            }
+          ],
+          "comparative": "neugieriger",
+          "superlative": "am neugierigsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "offen",
+          "term": "offen",
+          "meaning": "aperto (una porta, un negozio; anche di carattere)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Die Tür ist offen, komm herein!",
+              "translation": "La porta è aperta, vieni dentro!"
+            },
+            {
+              "text": "Sie ist offen für andere Kulturen.",
+              "translation": "È aperta verso le altre culture."
+            }
+          ],
+          "comparative": "offener",
+          "superlative": "am offensten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "sobald"
+          ],
+          "explanation": "Dopo «sobald» il verbo va in fondo: «ankommen». Poi la principale comincia con il verbo: «schreibe ich».",
+          "prompt": "Appena arriviamo, ti scrivo.",
+          "optionsIn": "learned",
+          "options": [
+            "Sobald wir ankommen, ich schreibe dir.",
+            "Sobald wir ankommen, schreibe ich dir.",
+            "Sobald wir kommen an, schreibe ich dir.",
+            "Solange wir ankommen, schreibe ich dir."
+          ],
+          "answer": 1,
+          "id": "sobald-wir-ankommen-c-sobald",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "bis"
+          ],
+          "explanation": "«finché non» = fino a quel momento: «bis», e senza «nicht». «solange» è solo «per tutto il tempo che».",
+          "prompt": "Aspetto qui finché non arrivi.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich warte hier, solange du kommst.",
+            "Ich warte hier, bis du nicht kommst.",
+            "Ich warte hier, sobald du kommst.",
+            "Ich warte hier, bis du kommst."
+          ],
+          "answer": 3,
+          "id": "sobald-wir-ankommen-c-finche-non",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "begegnen"
+          ],
+          "explanation": "«begegnen» vuole il dativo, «ihm», e fa il perfetto con «sein»: «Ich bin ihm begegnet.»",
+          "prompt": "L'ho incontrato per caso in città.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich bin ihm zufällig in der Stadt begegnet.",
+            "Ich habe ihn zufällig in der Stadt begegnet.",
+            "Ich bin ihn zufällig in der Stadt begegnet.",
+            "Ich habe ihm zufällig in der Stadt begegnet."
+          ],
+          "answer": 0,
+          "id": "sobald-wir-ankommen-c-begegnen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "solange"
+          ],
+          "explanation": "Le due cose durano insieme: «solange». «bis» direbbe «fino al momento in cui».",
+          "prompt": "___ Sie bei uns wohnen, sind Sie unser Gast. (per tutto il tempo che)",
+          "answers": [
+            "Solange"
+          ],
+          "full": "Solange Sie bei uns wohnen, sind Sie unser Gast.",
+          "id": "sobald-wir-ankommen-f-solange",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Bis",
+            "Sobald"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verhalten"
+          ],
+          "explanation": "«sich verhalten» cambia la vocale come «halten»: «du verhältst dich, er verhält sich».",
+          "prompt": "Er ___ sich immer höflich. (sich verhalten, presente)",
+          "answers": [
+            "verhält"
+          ],
+          "full": "Er verhält sich immer höflich.",
+          "id": "sobald-wir-ankommen-f-verhaelt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "verhaltet"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "neugierig",
+            "brauch"
+          ],
+          "explanation": "«neugierig auf» + accusativo: «auf die Bräuche». In italiano «curioso di».",
+          "prompt": "Wir sind neugierig ___ die Bräuche des Landes. (preposizione)",
+          "answers": [
+            "auf"
+          ],
+          "full": "Wir sind neugierig auf die Bräuche des Landes.",
+          "id": "sobald-wir-ankommen-f-neugierig",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "über",
+            "für"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gastfreundschaft"
+          ],
+          "explanation": "«Gastfreundschaft» mette insieme «Gast» e «Freundschaft», l'amicizia: è l'amicizia verso l'ospite.",
+          "prompt": "Grazie mille per la vostra ospitalità!",
+          "answers": [
+            "Vielen Dank für eure Gastfreundschaft!",
+            "Vielen Dank für Ihre Gastfreundschaft!",
+            "Danke für eure Gastfreundschaft!",
+            "Danke für Ihre Gastfreundschaft!",
+            "Danke schön für eure Gastfreundschaft!",
+            "Danke schön für Ihre Gastfreundschaft!",
+            "Herzlichen Dank für eure Gastfreundschaft!",
+            "Herzlichen Dank für Ihre Gastfreundschaft!",
+            "Danke sehr für eure Gastfreundschaft!",
+            "Danke sehr für Ihre Gastfreundschaft!",
+            "Tausend Dank für eure Gastfreundschaft!",
+            "Tausend Dank für Ihre Gastfreundschaft!"
+          ],
+          "full": "Vielen Dank für eure Gastfreundschaft!",
+          "id": "sobald-wir-ankommen-t-gastfreundschaft",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "anpassen",
+            "brauch"
+          ],
+          "explanation": "«sich anpassen an» + accusativo: «an die Bräuche». Alla fine torna il prefisso «an»: sono due «an» diversi. Si dice anche con il solo dativo: «den Bräuchen».",
+          "prompt": "Ci adattiamo alle usanze del paese.",
+          "answers": [
+            "Wir passen uns an die Bräuche des Landes an.",
+            "Wir passen uns den Bräuchen des Landes an."
+          ],
+          "full": "Wir passen uns an die Bräuche des Landes an.",
+          "id": "sobald-wir-ankommen-t-anpassen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "begegnung"
+          ],
+          "explanation": "«die Begegnung» viene da «begegnen»: è l'incontro che capita. L'incontro fissato è «das Treffen» (qui è accettato), l'appuntamento «der Termin».",
+          "prompt": "È stato un bell'incontro.",
+          "answers": [
+            "Das war eine schöne Begegnung.",
+            "Es war eine schöne Begegnung.",
+            "Das ist eine schöne Begegnung gewesen.",
+            "Es ist eine schöne Begegnung gewesen.",
+            "Das war ein schönes Treffen.",
+            "Es war ein schönes Treffen."
+          ],
+          "full": "Das war eine schöne Begegnung.",
+          "id": "sobald-wir-ankommen-t-begegnung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "sobald",
+            "vorurteil"
+          ],
+          "explanation": "«Sobald du ihn kennenlernst, vergisst du deine Vorurteile.» Dopo «sobald» il verbo separabile è riattaccato e in fondo: «kennenlernst».",
+          "prompt": "Appena lo conosci, dimentichi i tuoi pregiudizi.",
+          "words": [
+            "du",
+            "ihn",
+            "Sobald",
+            "kennenlernst",
+            "deine",
+            "vergisst",
+            "Vorurteile",
+            "du"
+          ],
+          "answer": [
+            "Sobald",
+            "du",
+            "ihn",
+            "kennenlernst",
+            "vergisst",
+            "du",
+            "deine",
+            "Vorurteile"
+          ],
+          "orders": [
+            [
+              "du",
+              "vergisst",
+              "deine",
+              "Vorurteile",
+              "Sobald",
+              "du",
+              "ihn",
+              "kennenlernst"
+            ],
+            [
+              "deine",
+              "Vorurteile",
+              "vergisst",
+              "du",
+              "Sobald",
+              "du",
+              "ihn",
+              "kennenlernst"
+            ]
+          ],
+          "id": "sobald-wir-ankommen-r-vorurteil",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "respektieren",
+            "herkunft"
+          ],
+          "explanation": "«jedes Gastes» è un genitivo: di ogni ospite. «respektieren» vuole l'accusativo.",
+          "prompt": "Rispettiamo le origini e la cultura di ogni ospite.",
+          "words": [
+            "und",
+            "jedes",
+            "die",
+            "Wir",
+            "Herkunft",
+            "die",
+            "Gastes",
+            "respektieren",
+            "Kultur"
+          ],
+          "answer": [
+            "Wir",
+            "respektieren",
+            "die",
+            "Herkunft",
+            "und",
+            "die",
+            "Kultur",
+            "jedes",
+            "Gastes"
+          ],
+          "orders": [
+            [
+              "Wir",
+              "respektieren",
+              "die",
+              "Kultur",
+              "und",
+              "die",
+              "Herkunft",
+              "jedes",
+              "Gastes"
+            ],
+            [
+              "die",
+              "Herkunft",
+              "und",
+              "die",
+              "Kultur",
+              "jedes",
+              "Gastes",
+              "respektieren",
+              "Wir"
+            ],
+            [
+              "die",
+              "Kultur",
+              "und",
+              "die",
+              "Herkunft",
+              "jedes",
+              "Gastes",
+              "respektieren",
+              "Wir"
+            ]
+          ],
+          "id": "sobald-wir-ankommen-r-herkunft",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "gastgeber",
+            "begruessen",
+            "offen",
+            "neugierig"
+          ],
+          "explanation": "«offen» qui è il carattere: aperto verso gli altri. «neugierig» = curioso.",
+          "spoken": "Unsere Gastgeber haben uns an der Tür begrüßt. Sie waren sehr offen und neugierig und wollten alles über unsere Reise wissen.",
+          "options": [
+            "Chi li ospitava li ha salutati alla porta, ma poi non ha voluto sapere niente del viaggio.",
+            "Gli ospiti erano curiosi: volevano sapere tutto della casa e del paese.",
+            "Chi li ospitava li ha salutati alla porta; era aperto e curioso, e voleva sapere tutto del viaggio.",
+            "Chi li ospitava ha aperto la porta, ma era troppo stanco per parlare del viaggio."
+          ],
+          "answer": 2,
+          "id": "sobald-wir-ankommen-h-gastgeber",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "vorurteil"
+          ],
+          "explanation": "«das Urteil» (il giudizio) è neutro, quindi anche «das Vorurteil». Il plurale è «die Vorurteile».",
+          "noun": "Vorurteil",
+          "answer": "neuter",
+          "id": "sobald-wir-ankommen-g-vorurteil",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "ausfallen",
+            "bahnsteig",
+            "wohl",
+            "entlang",
+            "herein",
+            "solange",
+            "hinaus",
+            "falls",
+            "sobald",
+            "ausfall",
+            "kennenlernen"
+          ],
+          "explanation": "Nel testo trovi le parole dell'unità: «fiel ... aus», «wird wohl», «die Straße entlang», «herein», «solange», «hinaus», «falls», «sobald».",
+          "passage": "An einem Abend im November fiel mein letzter Zug aus. Ich stand allein auf dem Bahnsteig eines kleinen Dorfes, und es regnete. Der nächste Zug wird wohl morgen früh kommen, dachte ich. Ich ging die Straße entlang bis zum ersten Haus und klingelte. Eine alte Frau machte die Tür auf. „Kommen Sie herein!“, sagte sie. „Solange es so regnet, gehen Sie nicht wieder hinaus.“ Sie hieß Hilde und kochte eine Suppe für uns beide. Ich erzählte von meiner Reise, sie erzählte von ihrem Dorf. „Falls Sie müde sind: Das Zimmer meines Sohnes ist frei“, sagte sie. Am nächsten Morgen brachte sie mich zum Bahnhof. „Schreiben Sie mir, sobald Sie zu Hause sind!“ Das habe ich gemacht. Seitdem schreiben wir uns jeden Monat, und im Sommer besuche ich sie in ihrem Dorf. Ohne den Ausfall hätte ich Hilde nie kennengelernt. Heute denke ich: Der Zug ist ausgefallen, aber ich habe eine Freundin gefunden.",
+          "questions": [
+            {
+              "prompt": "Perché chi racconta ha suonato a una casa del paese?",
+              "options": [
+                "Il suo ultimo treno era stato soppresso, e pioveva.",
+                "Aveva perso l'ultimo treno perché era arrivato tardi in stazione.",
+                "Cercava la casa di un'amica che abita in paese."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa ha offerto Hilde?",
+              "options": [
+                "Un passaggio in macchina fino in città.",
+                "Un ombrello per tornare subito in stazione.",
+                "Una minestra e una stanza per la notte."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa si capisce del figlio di Hilde?",
+              "options": [
+                "Quella sera ha cucinato lui per tutti.",
+                "Non abita più in casa con la madre.",
+                "La mattina dopo ha guidato fino alla stazione."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Com'è andata a finire?",
+              "options": [
+                "Dopo quella notte i due non si sono più sentiti.",
+                "Hilde si è trasferita in città.",
+                "I due si scrivono ogni mese e d'estate si vedono."
+              ],
+              "answer": 2
+            }
+          ],
+          "id": "sobald-wir-ankommen-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

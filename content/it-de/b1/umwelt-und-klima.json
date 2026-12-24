@@ -1,0 +1,3251 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B1",
+  "id": "umwelt-und-klima",
+  "title": "Ambiente e clima",
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; plurals, the comparative of «öffentlich» and the auxiliaries of «pendeln», «schmelzen» and «verbrennen» compared by the reader with the cached German Wiktionary and DWDS pages (DWDS gives «hat / ist gependelt» and a rare plural for Sonnenenergie, Windkraft, Atomkraft, Anzahl); the register and wording of the nine idioms compared with the cached DWDS entries, «la goccia scava la pietra», «darsi la zappa sui piedi», «dare il buon esempio» and «la punta dell'iceberg» with Treccani; genders and other forms judged by the reader; not checked by a native speaker",
+    "fixed": 15,
+    "dropped": 0
+  },
+  "lessons": [
+    {
+      "id": "eine-bessere-loesung",
+      "title": "Una soluzione migliore",
+      "canDo": "So confrontare prodotti e abitudini con un comparativo davanti al nome.",
+      "topic": "public",
+      "grammar": "In italiano il comparativo si fa con «più»: «una città più pulita». In tedesco il comparativo si forma con «-er», e non con «mehr» + aggettivo: «sauber» → «sauberer», «sparsam» → «sparsamer». Davanti a un nome il comparativo prende, dopo «-er», la stessa desinenza di un aggettivo qualsiasi: «ein gutes Auto» → «ein besseres Auto»; «eine saubere Stadt» → «eine sauberere Stadt»; «mit einem sparsamen Gerät» → «mit einem sparsameren Gerät». Senza desinenza è sbagliato: non «ein besser Auto». Valgono le forme che conosci già: «gut» → «besser», «hoch» → «höher», «groß» → «größer», «teuer» → «teurer» (ein teureres Auto). «mehr» e «weniger» davanti a un nome restano invece come sono, senza desinenza: «mehr Energie», «weniger Abgase». Il secondo termine si introduce con «als», non con «wie»: «Der Zug ist umweltfreundlicher als das Auto.»",
+      "grammarTag": "comparative-attributive",
+      "intro": {
+        "text": "Davanti a un nome il comparativo è «-er» + la desinenza normale dell'aggettivo: «ein besseres Auto», «eine sauberere Stadt». Mai «mehr» + aggettivo.",
+        "examples": [
+          {
+            "text": "Wir brauchen eine bessere Lösung.",
+            "translation": "Abbiamo bisogno di una soluzione migliore."
+          },
+          {
+            "text": "Ein kleineres Auto verbraucht weniger Benzin.",
+            "translation": "Una macchina più piccola consuma meno benzina."
+          },
+          {
+            "text": "Mit einer sparsameren Heizung verschwenden wir weniger Energie.",
+            "translation": "Con un riscaldamento che consuma meno sprechiamo meno energia."
+          },
+          {
+            "text": "Der Zug ist umweltfreundlicher als das Flugzeug.",
+            "translation": "Il treno è più ecologico dell'aereo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "klimawandel",
+          "term": "Klimawandel",
+          "meaning": "cambiamento climatico (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Klimawandel",
+          "examples": [
+            {
+              "text": "Der Klimawandel verändert das Wetter auf der ganzen Welt.",
+              "translation": "Il cambiamento climatico cambia il tempo in tutto il mondo."
+            },
+            {
+              "text": "Viele Menschen haben Angst vor dem Klimawandel.",
+              "translation": "Molte persone hanno paura del cambiamento climatico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erwaermung",
+          "term": "Erwärmung",
+          "meaning": "riscaldamento (il diventare più caldo, non l'impianto di casa; quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Erwärmungen",
+          "examples": [
+            {
+              "text": "Die Erwärmung des Klimas hat viele Folgen.",
+              "translation": "Il riscaldamento del clima ha molte conseguenze."
+            },
+            {
+              "text": "Die Experten sprechen von einer schnellen Erwärmung der Meere.",
+              "translation": "Gli esperti parlano di un rapido riscaldamento dei mari."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "temperatur",
+          "term": "Temperatur",
+          "meaning": "temperatura",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Temperaturen",
+          "examples": [
+            {
+              "text": "Welche Temperatur hat das Wasser?",
+              "translation": "Che temperatura ha l'acqua?"
+            },
+            {
+              "text": "Im Sommer steigen die Temperaturen oft über dreißig Grad.",
+              "translation": "D'estate le temperature salgono spesso sopra i trenta gradi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verschmutzung",
+          "term": "Verschmutzung",
+          "meaning": "inquinamento",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Verschmutzungen",
+          "examples": [
+            {
+              "text": "Die Verschmutzung der Luft ist in großen Städten ein Problem.",
+              "translation": "L'inquinamento dell'aria è un problema nelle grandi città."
+            },
+            {
+              "text": "Die Verschmutzung der Meere durch Plastik ist gefährlich für die Fische.",
+              "translation": "L'inquinamento dei mari dovuto alla plastica è pericoloso per i pesci."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abgas",
+          "term": "Abgas",
+          "meaning": "gas di scarico (quasi sempre al plurale: die Abgase)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Abgase",
+          "examples": [
+            {
+              "text": "Die Abgase der Autos verschmutzen die Luft.",
+              "translation": "I gas di scarico delle macchine inquinano l'aria."
+            },
+            {
+              "text": "Ein alter Motor produziert mehr Abgase.",
+              "translation": "Un motore vecchio produce più gas di scarico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verbrauch",
+          "term": "Verbrauch",
+          "meaning": "consumo (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Verbräuche",
+          "examples": [
+            {
+              "text": "Der Verbrauch von Strom ist im Winter höher.",
+              "translation": "Il consumo di corrente è più alto d'inverno."
+            },
+            {
+              "text": "Dieses Auto hat einen niedrigen Verbrauch.",
+              "translation": "Questa macchina ha un consumo basso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erde",
+          "term": "Erde",
+          "meaning": "Terra (il pianeta); terra, terreno",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Erden",
+          "examples": [
+            {
+              "text": "Die Erde wird langsam wärmer.",
+              "translation": "La Terra diventa lentamente più calda."
+            },
+            {
+              "text": "Die Pflanze braucht frische Erde.",
+              "translation": "La pianta ha bisogno di terra fresca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umweltschutz",
+          "term": "Umweltschutz",
+          "meaning": "tutela dell'ambiente (solo al singolare)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Umweltschutz beginnt zu Hause.",
+              "translation": "La tutela dell'ambiente comincia a casa."
+            },
+            {
+              "text": "Die Stadt gibt mehr Geld für den Umweltschutz aus.",
+              "translation": "La città spende più soldi per la tutela dell'ambiente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verschmutzen",
+          "term": "verschmutzen",
+          "meaning": "inquinare, sporcare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verschmutzt",
+          "preterite": "verschmutzte",
+          "examples": [
+            {
+              "text": "Die Fabrik verschmutzt den Fluss.",
+              "translation": "La fabbrica inquina il fiume."
+            },
+            {
+              "text": "Plastik hat den Strand verschmutzt.",
+              "translation": "La plastica ha sporcato la spiaggia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "belasten",
+          "term": "belasten",
+          "meaning": "gravare su, pesare su (l'ambiente, una persona)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "belastet",
+          "preterite": "belastete",
+          "examples": [
+            {
+              "text": "Die Abgase belasten die Umwelt.",
+              "translation": "I gas di scarico gravano sull'ambiente."
+            },
+            {
+              "text": "Die hohen Kosten belasten viele Familien.",
+              "translation": "I costi alti pesano su molte famiglie."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "senken",
+          "term": "senken",
+          "meaning": "abbassare, ridurre",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gesenkt",
+          "preterite": "senkte",
+          "examples": [
+            {
+              "text": "Wir müssen den Verbrauch senken.",
+              "translation": "Dobbiamo abbassare il consumo."
+            },
+            {
+              "text": "Das Geschäft hat die Preise gesenkt.",
+              "translation": "Il negozio ha abbassato i prezzi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "reduzieren",
+          "term": "reduzieren",
+          "meaning": "ridurre",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "reduziert",
+          "preterite": "reduzierte",
+          "examples": [
+            {
+              "text": "Die Stadt will den Verkehr reduzieren.",
+              "translation": "La città vuole ridurre il traffico."
+            },
+            {
+              "text": "Wir haben unseren Müll reduziert.",
+              "translation": "Abbiamo ridotto i nostri rifiuti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "umweltfreundlich",
+          "term": "umweltfreundlich",
+          "meaning": "ecologico, che rispetta l'ambiente",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Das Fahrrad ist sehr umweltfreundlich.",
+              "translation": "La bicicletta è molto ecologica."
+            },
+            {
+              "text": "Wir kaufen umweltfreundliche Produkte.",
+              "translation": "Compriamo prodotti ecologici."
+            }
+          ],
+          "comparative": "umweltfreundlicher",
+          "superlative": "am umweltfreundlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "schaedlich",
+          "term": "schädlich",
+          "meaning": "dannoso, nocivo",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Abgase sind schädlich für die Gesundheit.",
+              "translation": "I gas di scarico sono dannosi per la salute."
+            },
+            {
+              "text": "Zu viel Sonne ist schädlich für die Haut.",
+              "translation": "Troppo sole è dannoso per la pelle."
+            }
+          ],
+          "comparative": "schädlicher",
+          "superlative": "am schädlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "sparsam",
+          "term": "sparsam",
+          "meaning": "che consuma poco; parsimonioso",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Mein neuer Kühlschrank ist sehr sparsam.",
+              "translation": "Il mio frigorifero nuovo consuma molto poco."
+            },
+            {
+              "text": "Meine Großmutter war immer sparsam.",
+              "translation": "Mia nonna era sempre parsimoniosa."
+            }
+          ],
+          "comparative": "sparsamer",
+          "superlative": "am sparsamsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "loesung"
+          ],
+          "explanation": "Il comparativo di «gut» è «besser», non «mehr gut» e non «guter». Davanti a «Lösung» prende la desinenza di «eine gute»: «eine bessere».",
+          "prompt": "Abbiamo bisogno di una soluzione migliore.",
+          "optionsIn": "learned",
+          "options": [
+            "Wir brauchen eine mehr gute Lösung.",
+            "Wir brauchen eine besser Lösung.",
+            "Wir brauchen eine bessere Lösung.",
+            "Wir brauchen eine gutere Lösung."
+          ],
+          "answer": 2,
+          "id": "eine-bessere-loesung-c-besser",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "umweltfreundlich"
+          ],
+          "explanation": "Prima «-er» del comparativo, poi «-es» come in «ein gutes Auto»: «umweltfreundlich-er-es». Anche con gli aggettivi lunghi non si usa «mehr».",
+          "prompt": "Cerchiamo una macchina più ecologica.",
+          "optionsIn": "learned",
+          "options": [
+            "Wir suchen ein umweltfreundlicheres Auto.",
+            "Wir suchen ein mehr umweltfreundliches Auto.",
+            "Wir suchen ein umweltfreundlicher Auto.",
+            "Wir suchen ein umweltfreundlichere Auto."
+          ],
+          "answer": 0,
+          "id": "eine-bessere-loesung-c-umweltfreundlicher",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "abgas",
+            "belasten",
+            "schaedlich"
+          ],
+          "explanation": "«die Abgase» sono i gas che escono da un motore. «belasten» = pesare su qualcosa; «schädlich» = che fa danno.",
+          "prompt": "«Die Abgase belasten die Umwelt und sind schädlich für die Gesundheit.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "I gas di scarico proteggono l'ambiente, ma sono dannosi per la salute.",
+            "I rifiuti gravano sull'ambiente e sono dannosi per la salute.",
+            "I gas di scarico non pesano sull'ambiente e non fanno male alla salute.",
+            "I gas di scarico gravano sull'ambiente e sono dannosi per la salute."
+          ],
+          "answer": 3,
+          "id": "eine-bessere-loesung-c-abgase",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "sparsam"
+          ],
+          "explanation": "«ein sparsames Auto» → «ein sparsameres Auto»: «-er» per il comparativo e poi «-es», perché «Auto» è neutro e l'articolo è «ein».",
+          "prompt": "Ein ___ Auto verbraucht weniger Benzin. (sparsam: più ...)",
+          "answers": [
+            "sparsameres"
+          ],
+          "full": "Ein sparsameres Auto verbraucht weniger Benzin.",
+          "id": "eine-bessere-loesung-f-sparsameres",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "sparsamer",
+            "sparsamere",
+            "sparsameren"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verschmutzung",
+            "reduzieren"
+          ],
+          "explanation": "Dopo «muss» l'infinito va in fondo: «reduzieren». I verbi in «-ieren» fanno il participio senza «ge-»: «reduziert».",
+          "prompt": "Die Fabrik muss die Verschmutzung des Flusses ___. (ridurre: re...)",
+          "answers": [
+            "reduzieren"
+          ],
+          "full": "Die Fabrik muss die Verschmutzung des Flusses reduzieren.",
+          "id": "eine-bessere-loesung-f-reduzieren",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "temperatur",
+            "energie"
+          ],
+          "explanation": "«mit» vuole il dativo: «mit einer niedrigen Temperatur». Il comparativo aggiunge solo «-er» prima della desinenza: «niedrig-er-en».",
+          "prompt": "Mit einer ___ Temperatur in der Wohnung sparen wir Energie. (niedrig: più ...)",
+          "answers": [
+            "niedrigeren"
+          ],
+          "full": "Mit einer niedrigeren Temperatur in der Wohnung sparen wir Energie.",
+          "id": "eine-bessere-loesung-f-niedrigeren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "niedriger",
+            "niedrigere",
+            "niedrigeres"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "umweltschutz",
+            "loesung"
+          ],
+          "explanation": "Al plurale senza articolo l'aggettivo finisce in «-e», e il comparativo anche: «gute Lösungen» → «bessere Lösungen».",
+          "prompt": "La tutela dell'ambiente ha bisogno di soluzioni migliori.",
+          "answers": [
+            "Der Umweltschutz braucht bessere Lösungen.",
+            "Umweltschutz braucht bessere Lösungen."
+          ],
+          "full": "Der Umweltschutz braucht bessere Lösungen.",
+          "id": "eine-bessere-loesung-t-umweltschutz",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "erwaermung",
+            "erde",
+            "gefahr"
+          ],
+          "explanation": "«della Terra» è un genitivo: «der Erde». «un pericolo per» = «eine Gefahr für» + accusativo. Si dice anche in una parola sola: «die Erderwärmung».",
+          "prompt": "Il riscaldamento della Terra è un pericolo per tutti.",
+          "answers": [
+            "Die Erwärmung der Erde ist eine Gefahr für alle.",
+            "Für alle ist die Erwärmung der Erde eine Gefahr.",
+            "Die Erderwärmung ist eine Gefahr für alle.",
+            "Die Erwärmung der Erde ist für alle eine Gefahr.",
+            "Die Erderwärmung ist für alle eine Gefahr.",
+            "Für alle ist die Erderwärmung eine Gefahr."
+          ],
+          "full": "Die Erwärmung der Erde ist eine Gefahr für alle.",
+          "id": "eine-bessere-loesung-t-erwaermung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "senken",
+            "verbrauch",
+            "sparsam"
+          ],
+          "explanation": "Dopo «mit einer» l'aggettivo finisce in «-en», e il comparativo pure: «sparsameren». Il verbo «senken» resta al secondo posto.",
+          "prompt": "Con un riscaldamento che consuma meno abbassiamo il consumo.",
+          "words": [
+            "sparsameren",
+            "einer",
+            "wir",
+            "Verbrauch",
+            "senken",
+            "den",
+            "Heizung",
+            "Mit"
+          ],
+          "answer": [
+            "Mit",
+            "einer",
+            "sparsameren",
+            "Heizung",
+            "senken",
+            "wir",
+            "den",
+            "Verbrauch"
+          ],
+          "orders": [
+            [
+              "Wir",
+              "senken",
+              "den",
+              "Verbrauch",
+              "mit",
+              "einer",
+              "sparsameren",
+              "Heizung"
+            ],
+            [
+              "Den",
+              "Verbrauch",
+              "senken",
+              "wir",
+              "mit",
+              "einer",
+              "sparsameren",
+              "Heizung"
+            ],
+            [
+              "Wir",
+              "senken",
+              "mit",
+              "einer",
+              "sparsameren",
+              "Heizung",
+              "den",
+              "Verbrauch"
+            ]
+          ],
+          "id": "eine-bessere-loesung-r-verbrauch",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "umwelt",
+            "schuetzen",
+            "verschwenden"
+          ],
+          "explanation": "«wollen» regge tutti e due gli infiniti, che chiudono ciascuno la sua metà: «schützen» e «verschwenden».",
+          "prompt": "Vogliamo proteggere l'ambiente e non sprecare energia.",
+          "words": [
+            "wollen",
+            "keine",
+            "Energie",
+            "schützen",
+            "Wir",
+            "verschwenden",
+            "Umwelt",
+            "die",
+            "und"
+          ],
+          "answer": [
+            "Wir",
+            "wollen",
+            "die",
+            "Umwelt",
+            "schützen",
+            "und",
+            "keine",
+            "Energie",
+            "verschwenden"
+          ],
+          "id": "eine-bessere-loesung-r-umwelt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "verschmutzung",
+            "verschmutzen"
+          ],
+          "explanation": "«verschmutzen» è il verbo, «die Verschmutzung» il nome. «ist gesunken» = è sceso, è calato.",
+          "spoken": "Die Fabrik verschmutzt den Fluss nicht mehr, und die Verschmutzung der Luft ist auch gesunken.",
+          "options": [
+            "La fabbrica inquina ancora il fiume, ma l'inquinamento dell'aria è calato.",
+            "La fabbrica non inquina più il fiume, e anche l'inquinamento dell'aria è calato.",
+            "La fabbrica non inquina più l'aria, ma l'inquinamento del fiume è aumentato.",
+            "La fabbrica ha chiuso, perché inquinava il fiume e l'aria."
+          ],
+          "answer": 1,
+          "id": "eine-bessere-loesung-h-verschmutzung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "abgas"
+          ],
+          "explanation": "È «das Abgas»; plurale «die Abgase», che è la forma che si usa quasi sempre. In italiano «il gas» è maschile, in tedesco è neutro.",
+          "noun": "Abgas",
+          "answer": "neuter",
+          "id": "eine-bessere-loesung-g-abgas",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "klimawandel"
+          ],
+          "explanation": "«Klimawandel» è una parola sola: «das Klima» + «der Wandel», il cambiamento. Si scrive con una «m» e con «-el» alla fine.",
+          "spoken": "Der Klimawandel ist ein Problem für uns alle.",
+          "answers": [
+            "Der Klimawandel ist ein Problem für uns alle."
+          ],
+          "id": "eine-bessere-loesung-d-klimawandel",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "je-mehr-desto-besser",
+      "title": "Più..., meglio è",
+      "canDo": "So spiegare come una cosa cresce o cala insieme a un'altra.",
+      "topic": "public",
+      "grammar": "In italiano si dice «più studio, più capisco»: due volte «più», e basta. In tedesco servono due parole diverse: «je» nella prima metà, «desto» nella seconda. Al posto di «desto» puoi dire «umso»: è uguale. Dopo «je» viene il comparativo, e il verbo va in fondo, come dopo «wenn»: «Je mehr ich lerne, ...». Dopo «desto» viene il comparativo e subito dopo il verbo, prima del soggetto: «..., desto mehr verstehe ich.» Quindi non «Mehr ich lerne, mehr ich verstehe», e nemmeno «desto ich verstehe mehr». Tra le due metà c'è sempre la virgola. Se il comparativo accompagna un nome, il nome gli resta attaccato: «Je mehr Autos fahren, desto mehr Abgase gibt es.» Spesso la frase è corta, senza verbo: «Je früher, desto besser.» Per dire «sempre più», senza una seconda metà, si usa «immer» + comparativo: «Es wird immer wärmer.»",
+      "grammarTag": "comparison-je-desto",
+      "intro": {
+        "text": "«je» + comparativo, verbo in fondo; poi «desto» (o «umso») + comparativo e subito il verbo: «Je mehr ich lerne, desto mehr verstehe ich.»",
+        "examples": [
+          {
+            "text": "Je mehr ich lerne, desto mehr verstehe ich.",
+            "translation": "Più studio, più capisco."
+          },
+          {
+            "text": "Je wärmer es wird, desto schneller schmilzt das Eis.",
+            "translation": "Più fa caldo, più in fretta si scioglie il ghiaccio."
+          },
+          {
+            "text": "Je weniger Autos fahren, umso sauberer ist die Luft.",
+            "translation": "Meno macchine circolano, più l'aria è pulita."
+          },
+          {
+            "text": "Je früher, desto besser.",
+            "translation": "Quanto prima, tanto meglio."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "je",
+          "term": "je",
+          "meaning": "quanto più ... (apre la prima metà: «je» + comparativo, verbo in fondo)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Je älter ich werde, desto weniger schlafe ich.",
+              "translation": "Più invecchio, meno dormo."
+            },
+            {
+              "text": "Je länger wir warten, desto teurer wird es.",
+              "translation": "Più aspettiamo, più diventa caro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "desto",
+          "term": "desto",
+          "meaning": "tanto più ... (apre la seconda metà: «desto» + comparativo, poi subito il verbo)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Je früher wir anfangen, desto besser.",
+              "translation": "Prima cominciamo, meglio è."
+            },
+            {
+              "text": "Je mehr du übst, desto leichter wird es.",
+              "translation": "Più ti eserciti, più diventa facile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "umso",
+          "term": "umso",
+          "meaning": "tanto più ... (uguale a «desto»)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Je mehr wir sparen, umso niedriger ist die Rechnung.",
+              "translation": "Più risparmiamo, più la bolletta è bassa."
+            },
+            {
+              "text": "Je schneller du fährst, umso mehr Benzin verbrauchst du.",
+              "translation": "Più vai veloce, più benzina consumi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "menge",
+          "term": "Menge",
+          "meaning": "quantità; «eine Menge» (colloquiale) = un sacco di",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Mengen",
+          "examples": [
+            {
+              "text": "Wir wollen die Menge an Müll reduzieren.",
+              "translation": "Vogliamo ridurre la quantità di rifiuti."
+            },
+            {
+              "text": "Ich habe heute eine Menge Arbeit.",
+              "translation": "Oggi ho un sacco di lavoro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anzahl",
+          "term": "Anzahl",
+          "meaning": "numero (quanti sono; quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Anzahlen",
+          "examples": [
+            {
+              "text": "Die Anzahl der Autos in der Stadt steigt.",
+              "translation": "Il numero delle macchine in città sale."
+            },
+            {
+              "text": "Eine große Anzahl von Menschen fährt mit dem Fahrrad.",
+              "translation": "Un gran numero di persone va in bicicletta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anteil",
+          "term": "Anteil",
+          "meaning": "quota, parte",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Anteile",
+          "examples": [
+            {
+              "text": "Der Anteil der Radfahrer am Verkehr wächst.",
+              "translation": "La quota dei ciclisti nel traffico cresce."
+            },
+            {
+              "text": "Jeder muss seinen Anteil zahlen.",
+              "translation": "Ognuno deve pagare la sua parte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "durchschnitt",
+          "term": "Durchschnitt",
+          "meaning": "media",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Durchschnitte",
+          "examples": [
+            {
+              "text": "Im Durchschnitt regnet es hier an zehn Tagen im Monat.",
+              "translation": "In media qui piove dieci giorni al mese."
+            },
+            {
+              "text": "Ihre Noten liegen über dem Durchschnitt.",
+              "translation": "I suoi voti sono sopra la media."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zunahme",
+          "term": "Zunahme",
+          "meaning": "aumento, crescita (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Zunahmen",
+          "examples": [
+            {
+              "text": "Die Zunahme des Verkehrs ist ein Problem für die Stadt.",
+              "translation": "L'aumento del traffico è un problema per la città."
+            },
+            {
+              "text": "Die Experten erwarten eine Zunahme der Stürme.",
+              "translation": "Gli esperti si aspettano un aumento delle tempeste."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rueckgang",
+          "term": "Rückgang",
+          "meaning": "calo, diminuzione",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Rückgänge",
+          "examples": [
+            {
+              "text": "Den Rückgang der Gletscher kann man in den Alpen sehen.",
+              "translation": "Il ritiro dei ghiacciai si può vedere nelle Alpi."
+            },
+            {
+              "text": "Die Geschäfte melden einen Rückgang der Kunden.",
+              "translation": "I negozi segnalano un calo dei clienti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erhoehen",
+          "term": "erhöhen",
+          "meaning": "aumentare, alzare (qualcosa)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erhöht",
+          "preterite": "erhöhte",
+          "examples": [
+            {
+              "text": "Die Firma erhöht die Preise.",
+              "translation": "La ditta aumenta i prezzi."
+            },
+            {
+              "text": "Die Stadt hat die Anzahl der Busse erhöht.",
+              "translation": "La città ha aumentato il numero degli autobus."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verringern",
+          "term": "verringern",
+          "meaning": "ridurre, diminuire (qualcosa)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verringert",
+          "preterite": "verringerte",
+          "examples": [
+            {
+              "text": "Wir müssen die Menge an Abgasen verringern.",
+              "translation": "Dobbiamo ridurre la quantità di gas di scarico."
+            },
+            {
+              "text": "Die neue Straße hat den Verkehr im Dorf verringert.",
+              "translation": "La strada nuova ha ridotto il traffico in paese."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schmelzen",
+          "term": "schmelzen",
+          "meaning": "sciogliersi, fondere; con «haben»: sciogliere, fondere (qualcosa)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "geschmolzen",
+          "preterite": "schmolz",
+          "present": {
+            "du": "schmilzt",
+            "er": "schmilzt"
+          },
+          "examples": [
+            {
+              "text": "Im Frühling schmilzt der Schnee.",
+              "translation": "In primavera la neve si scioglie."
+            },
+            {
+              "text": "Das Eis ist in der Sonne geschmolzen.",
+              "translation": "Il ghiaccio si è sciolto al sole."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gletscher",
+          "term": "Gletscher",
+          "meaning": "ghiacciaio",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Gletscher",
+          "examples": [
+            {
+              "text": "Die Gletscher in den Alpen werden jedes Jahr kleiner.",
+              "translation": "I ghiacciai delle Alpi diventano ogni anno più piccoli."
+            },
+            {
+              "text": "Wir sind bis zum Gletscher gewandert.",
+              "translation": "Abbiamo camminato fino al ghiacciaio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "weiter",
+          "term": "weiter",
+          "meaning": "oltre, ancora, avanti (una cosa continua)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Die Preise steigen weiter.",
+              "translation": "I prezzi continuano a salire."
+            },
+            {
+              "text": "Bitte gehen Sie weiter!",
+              "translation": "Vada avanti, per favore!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ueberschwemmung",
+          "term": "Überschwemmung",
+          "meaning": "inondazione, allagamento",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Überschwemmungen",
+          "examples": [
+            {
+              "text": "Nach dem starken Regen gab es eine Überschwemmung.",
+              "translation": "Dopo la forte pioggia c'è stata un'inondazione."
+            },
+            {
+              "text": "Die Überschwemmung hat viele Häuser zerstört.",
+              "translation": "L'inondazione ha distrutto molte case."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "je",
+            "desto"
+          ],
+          "explanation": "Non due volte «mehr» come in italiano: «je» apre la prima metà, con il verbo in fondo; «desto mehr» apre la seconda, e il verbo viene subito dopo.",
+          "prompt": "Più studio, più capisco.",
+          "optionsIn": "learned",
+          "options": [
+            "Mehr ich lerne, mehr ich verstehe.",
+            "Je mehr ich lerne, desto mehr verstehe ich.",
+            "Je mehr ich lerne, desto ich verstehe mehr.",
+            "Je mehr lerne ich, desto mehr ich verstehe."
+          ],
+          "answer": 1,
+          "id": "je-mehr-desto-besser-c-ordine",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "gletscher",
+            "schmelzen"
+          ],
+          "explanation": "Dopo «je wärmer» il verbo «wird» va in fondo; dopo «desto schneller» viene subito «schmelzen», poi il soggetto. Il comparativo è «wärmer», non «mehr warm».",
+          "prompt": "Più fa caldo, più in fretta si sciolgono i ghiacciai.",
+          "optionsIn": "learned",
+          "options": [
+            "Je wärmer es wird, desto schneller die Gletscher schmelzen.",
+            "Je wärmer wird es, desto schneller schmelzen die Gletscher.",
+            "Je mehr warm es wird, desto mehr schnell schmelzen die Gletscher.",
+            "Je wärmer es wird, desto schneller schmelzen die Gletscher."
+          ],
+          "answer": 3,
+          "id": "je-mehr-desto-besser-c-gletscher",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "zunahme",
+            "rueckgang",
+            "ueberschwemmung"
+          ],
+          "explanation": "«die Zunahme» viene da «zunehmen», aumentare; «der Rückgang» è il contrario: una cosa che torna indietro, che cala.",
+          "prompt": "«Die Experten erwarten eine Zunahme der Überschwemmungen und einen Rückgang der Ernten.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Gli esperti si aspettano un aumento delle inondazioni e un calo dei raccolti.",
+            "Gli esperti si aspettano un calo delle inondazioni e un aumento dei raccolti.",
+            "Gli esperti escludono un aumento delle inondazioni e un calo dei raccolti.",
+            "Gli esperti si aspettano un aumento dei temporali e un calo dei prezzi."
+          ],
+          "answer": 0,
+          "id": "je-mehr-desto-besser-c-zunahme",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "desto",
+            "umso"
+          ],
+          "explanation": "La seconda metà comincia con «desto» oppure con «umso», seguiti dal comparativo e poi dal verbo: «desto sauberer ist».",
+          "prompt": "Je weniger Autos fahren, ___ sauberer ist die Luft. (tanto più)",
+          "answers": [
+            "desto",
+            "umso"
+          ],
+          "full": "Je weniger Autos fahren, desto sauberer ist die Luft.",
+          "id": "je-mehr-desto-besser-f-desto",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schmelzen",
+            "heiss"
+          ],
+          "explanation": "«schmelzen» cambia la vocale: «es schmilzt». Dopo «desto schneller» il verbo viene subito, prima di «das Eis».",
+          "prompt": "Je heißer der Sommer ist, desto schneller ___ das Eis. (schmelzen)",
+          "answers": [
+            "schmilzt"
+          ],
+          "full": "Je heißer der Sommer ist, desto schneller schmilzt das Eis.",
+          "id": "je-mehr-desto-besser-f-schmilzt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "hoch",
+            "je"
+          ],
+          "explanation": "Dopo «je» ci vuole il comparativo: «hoch» → «höher», senza la «c». Qui «höher» sta con «sind», non accompagna un nome: quindi niente desinenza.",
+          "prompt": "Je ___ die Preise sind, desto weniger kaufen die Leute. (hoch: più ...)",
+          "answers": [
+            "höher"
+          ],
+          "full": "Je höher die Preise sind, desto weniger kaufen die Leute.",
+          "id": "je-mehr-desto-besser-f-hoeher",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "je",
+            "desto"
+          ],
+          "explanation": "È la forma corta, senza verbo: «je» + comparativo, virgola, «desto» + comparativo. Va bene anche «umso besser».",
+          "prompt": "Quanto prima, tanto meglio.",
+          "answers": [
+            "Je früher, desto besser.",
+            "Je früher, umso besser."
+          ],
+          "full": "Je früher, desto besser.",
+          "id": "je-mehr-desto-besser-t-frueher",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "je",
+            "desto",
+            "verkehr"
+          ],
+          "explanation": "«zunimmt» va in fondo alla frase con «je», tutto attaccato. Dopo «desto schlechter» viene subito «wird», poi «die Luft».",
+          "prompt": "Più il traffico aumenta, più l'aria peggiora.",
+          "answers": [
+            "Je mehr der Verkehr zunimmt, desto schlechter wird die Luft.",
+            "Je mehr der Verkehr zunimmt, umso schlechter wird die Luft.",
+            "Je stärker der Verkehr zunimmt, desto schlechter wird die Luft.",
+            "Je stärker der Verkehr zunimmt, umso schlechter wird die Luft.",
+            "Die Luft wird desto schlechter, je mehr der Verkehr zunimmt.",
+            "Die Luft wird desto schlechter, je stärker der Verkehr zunimmt.",
+            "Die Luft wird umso schlechter, je mehr der Verkehr zunimmt.",
+            "Die Luft wird umso schlechter, je stärker der Verkehr zunimmt."
+          ],
+          "full": "Je mehr der Verkehr zunimmt, desto schlechter wird die Luft.",
+          "id": "je-mehr-desto-besser-t-verkehr",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "durchschnitt",
+            "weiter",
+            "temperatur"
+          ],
+          "explanation": "«in media» = «im Durchschnitt». «continuano a salire» non si traduce con due verbi: basta «steigen weiter».",
+          "prompt": "In media le temperature continuano a salire.",
+          "answers": [
+            "Im Durchschnitt steigen die Temperaturen weiter.",
+            "Die Temperaturen steigen im Durchschnitt weiter."
+          ],
+          "full": "Im Durchschnitt steigen die Temperaturen weiter.",
+          "id": "je-mehr-desto-besser-t-durchschnitt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "menge",
+            "verringern"
+          ],
+          "explanation": "«la quantità di» = «die Menge an» + dativo. L'infinito «verringern» va in fondo, dopo «will».",
+          "prompt": "La città vuole ridurre la quantità di rifiuti.",
+          "words": [
+            "an",
+            "verringern",
+            "Müll",
+            "Menge",
+            "Die",
+            "will",
+            "die",
+            "Stadt"
+          ],
+          "answer": [
+            "Die",
+            "Stadt",
+            "will",
+            "die",
+            "Menge",
+            "an",
+            "Müll",
+            "verringern"
+          ],
+          "id": "je-mehr-desto-besser-r-menge",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "anzahl",
+            "je",
+            "desto"
+          ],
+          "explanation": "«Je höher die Anzahl der Busse ist, desto weniger Autos fahren.» «ist» chiude la metà con «je». Dopo «desto» viene «weniger Autos», tutto insieme, e subito il verbo «fahren».",
+          "prompt": "Più alto è il numero degli autobus, meno macchine circolano.",
+          "words": [
+            "höher",
+            "fahren",
+            "Anzahl",
+            "Autos",
+            "weniger",
+            "der",
+            "desto",
+            "Je",
+            "ist",
+            "die",
+            "Busse"
+          ],
+          "answer": [
+            "Je",
+            "höher",
+            "die",
+            "Anzahl",
+            "der",
+            "Busse",
+            "ist",
+            "desto",
+            "weniger",
+            "Autos",
+            "fahren"
+          ],
+          "id": "je-mehr-desto-besser-r-anzahl",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "anteil",
+            "erhoehen",
+            "viel"
+          ],
+          "explanation": "«erhöhen» = alzare, aumentare. «viel größer» = molto più grande: davanti a un comparativo «molto» è «viel», non «sehr».",
+          "spoken": "Die Stadt hat die Preise für Parkplätze erhöht, und der Anteil der Radfahrer ist viel größer.",
+          "options": [
+            "La città ha abbassato i prezzi dei parcheggi, e la quota dei ciclisti è calata.",
+            "La città ha aumentato il numero dei parcheggi, e i ciclisti sono molti di meno.",
+            "La città ha aumentato i prezzi dei parcheggi, e la quota dei ciclisti è molto più grande.",
+            "La città ha aumentato i prezzi degli autobus, e la quota di chi va in macchina è cresciuta."
+          ],
+          "answer": 2,
+          "id": "je-mehr-desto-besser-h-anteil",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "rueckgang"
+          ],
+          "explanation": "È «der Rückgang»; plurale «die Rückgänge». Le parole che finiscono in «-gang» sono maschili, come «der Eingang».",
+          "noun": "Rückgang",
+          "answer": "masculine",
+          "id": "je-mehr-desto-besser-g-rueckgang",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "sowohl-sonne-als-auch-wind",
+      "title": "Sia il sole sia il vento",
+      "canDo": "So parlare delle fonti di energia: sia questa sia quella, né l'una né l'altra.",
+      "topic": "public",
+      "grammar": "Per dire «sia ... sia» il tedesco usa «sowohl ... als auch»: «Wir nutzen sowohl die Sonne als auch den Wind.» La seconda parte è «als auch» (trovi anche «wie auch»), mai «und» e mai «dass»: non «sowohl die Sonne und den Wind». Per dire «né ... né» si usa «weder ... noch». Attento: «weder ... noch» è già una negazione, quindi niente «nicht» e niente «kein»: «Ich habe weder Zeit noch Geld», non «Ich habe nicht weder Zeit noch Geld» e non «weder Zeit noch kein Geld». Le due coppie uniscono parole dello stesso tipo: due nomi, due aggettivi («weder billig noch sauber»), due verbi («Er hat weder angerufen noch geschrieben»). Quando fanno da soggetto, dopo «sowohl ... als auch» il verbo va di solito al plurale: «Sowohl die Kohle als auch das Gas sind teuer.» Dopo «weder ... noch» trovi tanto il singolare quanto il plurale.",
+      "grammarTag": "connector-sowohl-weder",
+      "intro": {
+        "text": "«sowohl ... als auch» = sia ... sia (mai «und»). «weder ... noch» = né ... né, ed è già una negazione: senza «nicht» e senza «kein».",
+        "examples": [
+          {
+            "text": "Wir nutzen sowohl die Sonne als auch den Wind.",
+            "translation": "Usiamo sia il sole sia il vento."
+          },
+          {
+            "text": "Das Dorf hat weder ein Kraftwerk noch eine Solaranlage.",
+            "translation": "Il paese non ha né una centrale né un impianto solare."
+          },
+          {
+            "text": "Die neue Heizung ist sowohl sparsam als auch leise.",
+            "translation": "Il riscaldamento nuovo è sia a basso consumo sia silenzioso."
+          },
+          {
+            "text": "Weder die Kohle noch das Erdöl ist sauber.",
+            "translation": "Né il carbone né il petrolio sono puliti."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "sowohl-als-auch",
+          "term": "sowohl ... als auch ...",
+          "meaning": "sia ... sia ...",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Sie spricht sowohl Deutsch als auch Italienisch.",
+              "translation": "Parla sia tedesco sia italiano."
+            },
+            {
+              "text": "Sowohl im Sommer als auch im Winter fahre ich mit dem Rad.",
+              "translation": "Sia d'estate sia d'inverno vado in bici."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "weder-noch",
+          "term": "weder ... noch ...",
+          "meaning": "né ... né ...",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Ich trinke weder Kaffee noch Tee.",
+              "translation": "Non bevo né caffè né tè."
+            },
+            {
+              "text": "Er hat weder angerufen noch geschrieben.",
+              "translation": "Non ha né telefonato né scritto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sonnenenergie",
+          "term": "Sonnenenergie",
+          "meaning": "energia solare (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Sonnenenergien",
+          "examples": [
+            {
+              "text": "Mit Sonnenenergie kann man Strom erzeugen.",
+              "translation": "Con l'energia solare si può produrre corrente."
+            },
+            {
+              "text": "Unser Haus nutzt Sonnenenergie für das warme Wasser.",
+              "translation": "La nostra casa usa l'energia solare per l'acqua calda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "windkraft",
+          "term": "Windkraft",
+          "meaning": "energia eolica (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Windkräfte",
+          "examples": [
+            {
+              "text": "An der Küste nutzt man die Windkraft.",
+              "translation": "Sulla costa si usa l'energia eolica."
+            },
+            {
+              "text": "Windkraft erzeugt Strom ohne Abgase.",
+              "translation": "L'energia eolica produce corrente senza gas di scarico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "windrad",
+          "term": "Windrad",
+          "meaning": "pala eolica; girandola",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Windräder",
+          "examples": [
+            {
+              "text": "Auf dem Berg stehen drei Windräder.",
+              "translation": "Sulla montagna ci sono tre pale eoliche."
+            },
+            {
+              "text": "Das Windrad erzeugt Strom für das ganze Dorf.",
+              "translation": "La pala eolica produce corrente per tutto il paese."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kraftwerk",
+          "term": "Kraftwerk",
+          "meaning": "centrale elettrica",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Kraftwerke",
+          "examples": [
+            {
+              "text": "Das alte Kraftwerk verbrennt Kohle.",
+              "translation": "La vecchia centrale brucia carbone."
+            },
+            {
+              "text": "In der Nähe der Stadt baut man ein neues Kraftwerk.",
+              "translation": "Vicino alla città costruiscono una nuova centrale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kohle",
+          "term": "Kohle",
+          "meaning": "carbone",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Kohlen",
+          "examples": [
+            {
+              "text": "Früher heizten viele Leute mit Kohle.",
+              "translation": "Una volta molta gente riscaldava la casa a carbone."
+            },
+            {
+              "text": "Wer Kohle verbrennt, verschmutzt die Luft.",
+              "translation": "Chi brucia carbone inquina l'aria."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gas",
+          "term": "Gas",
+          "meaning": "gas",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Gase",
+          "examples": [
+            {
+              "text": "Wir kochen mit Gas.",
+              "translation": "Cuciniamo a gas."
+            },
+            {
+              "text": "Der Preis für Gas ist gestiegen.",
+              "translation": "Il prezzo del gas è salito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erdoel",
+          "term": "Erdöl",
+          "meaning": "petrolio (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Erdöle",
+          "examples": [
+            {
+              "text": "Aus Erdöl macht man Benzin und Plastik.",
+              "translation": "Dal petrolio si fanno benzina e plastica."
+            },
+            {
+              "text": "Das Land verkauft Erdöl in die ganze Welt.",
+              "translation": "Il paese vende petrolio in tutto il mondo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "atomkraft",
+          "term": "Atomkraft",
+          "meaning": "energia nucleare (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Atomkräfte",
+          "examples": [
+            {
+              "text": "Über die Atomkraft diskutiert man in vielen Ländern.",
+              "translation": "Dell'energia nucleare si discute in molti paesi."
+            },
+            {
+              "text": "Manche Länder nutzen Atomkraft, andere nicht.",
+              "translation": "Alcuni paesi usano l'energia nucleare, altri no."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "solaranlage",
+          "term": "Solaranlage",
+          "meaning": "impianto solare",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Solaranlagen",
+          "examples": [
+            {
+              "text": "Auf unserem Dach ist eine Solaranlage.",
+              "translation": "Sul nostro tetto c'è un impianto solare."
+            },
+            {
+              "text": "Die Solaranlage erzeugt im Sommer viel Strom.",
+              "translation": "D'estate l'impianto solare produce molta corrente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "quelle",
+          "term": "Quelle",
+          "meaning": "sorgente; fonte",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Quellen",
+          "examples": [
+            {
+              "text": "Das Wasser kommt aus einer Quelle im Wald.",
+              "translation": "L'acqua viene da una sorgente nel bosco."
+            },
+            {
+              "text": "Die Sonne ist unsere wichtigste Quelle für Energie.",
+              "translation": "Il sole è la nostra fonte di energia più importante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erzeugen",
+          "term": "erzeugen",
+          "meaning": "produrre, generare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erzeugt",
+          "preterite": "erzeugte",
+          "examples": [
+            {
+              "text": "Das Kraftwerk erzeugt Strom für die ganze Stadt.",
+              "translation": "La centrale produce corrente per tutta la città."
+            },
+            {
+              "text": "Wind und Sonne erzeugen saubere Energie.",
+              "translation": "Il vento e il sole producono energia pulita."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "heizen",
+          "term": "heizen",
+          "meaning": "riscaldare (la casa), tenere acceso il riscaldamento",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geheizt",
+          "preterite": "heizte",
+          "examples": [
+            {
+              "text": "Im Winter heizen wir nur abends.",
+              "translation": "D'inverno accendiamo il riscaldamento solo la sera."
+            },
+            {
+              "text": "Die Nachbarn heizen noch mit Öl.",
+              "translation": "I vicini riscaldano ancora la casa a gasolio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verbrennen",
+          "term": "verbrennen",
+          "meaning": "bruciare (qualcosa); con «sein»: bruciare, andare distrutto dal fuoco",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verbrannt",
+          "preterite": "verbrannte",
+          "examples": [
+            {
+              "text": "Im Garten darf man keinen Müll verbrennen.",
+              "translation": "In giardino non si possono bruciare i rifiuti."
+            },
+            {
+              "text": "Der Motor verbrennt Benzin.",
+              "translation": "Il motore brucia benzina."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "sowohl-als-auch",
+            "sonne",
+            "wind"
+          ],
+          "explanation": "Dopo «sowohl» la seconda parte è «als auch»: non «und», non «dass», e «sowohl» non si ripete.",
+          "prompt": "Usiamo sia il sole sia il vento.",
+          "optionsIn": "learned",
+          "options": [
+            "Wir nutzen sowohl die Sonne und den Wind.",
+            "Wir nutzen sowohl die Sonne dass auch den Wind.",
+            "Wir nutzen sowohl die Sonne sowohl den Wind.",
+            "Wir nutzen sowohl die Sonne als auch den Wind."
+          ],
+          "answer": 3,
+          "id": "sowohl-sonne-als-auch-wind-c-sowohl",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "weder-noch"
+          ],
+          "explanation": "«weder ... noch» nega già da solo: niente «nicht», niente «kein». La seconda parte è «noch», «weder» non si ripete.",
+          "prompt": "Non ho né tempo né soldi.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich habe nicht weder Zeit noch Geld.",
+            "Ich habe weder Zeit noch Geld.",
+            "Ich habe weder Zeit noch kein Geld.",
+            "Ich habe weder Zeit weder Geld."
+          ],
+          "answer": 1,
+          "id": "sowohl-sonne-als-auch-wind-c-weder",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "kraftwerk",
+            "verbrennen",
+            "kohle",
+            "erzeugen"
+          ],
+          "explanation": "«weder Kohle noch Gas» = né carbone né gas. «Strom erzeugen» = produrre corrente.",
+          "prompt": "«Das Kraftwerk verbrennt weder Kohle noch Gas: Es erzeugt Strom mit Wasser.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "La centrale brucia sia carbone sia gas e produce anche acqua calda.",
+            "La centrale brucia carbone, ma non gas: produce corrente con l'acqua.",
+            "La centrale non brucia né carbone né gas: produce corrente con l'acqua.",
+            "La centrale non produce né corrente né acqua calda: brucia solo carbone."
+          ],
+          "answer": 2,
+          "id": "sowohl-sonne-als-auch-wind-c-kraftwerk",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "sowohl-als-auch",
+            "solaranlage",
+            "windrad"
+          ],
+          "explanation": "«sowohl ... als auch»: la parola che manca è «als». Si trova anche «wie auch», ma mai «und auch».",
+          "prompt": "Das Dorf hat sowohl eine Solaranlage ___ auch ein Windrad. (sia ... sia)",
+          "answers": [
+            "als",
+            "wie"
+          ],
+          "full": "Das Dorf hat sowohl eine Solaranlage als auch ein Windrad.",
+          "id": "sowohl-sonne-als-auch-wind-f-als",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "weder-noch",
+            "atomkraft"
+          ],
+          "explanation": "Dopo «weder» viene «noch». La frase è già negativa: non serve nessun «nicht».",
+          "prompt": "Dieses Land nutzt weder Atomkraft ___ Kohle. (né ... né)",
+          "answers": [
+            "noch"
+          ],
+          "full": "Dieses Land nutzt weder Atomkraft noch Kohle.",
+          "id": "sowohl-sonne-als-auch-wind-f-noch",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "heizen",
+            "gas",
+            "weder-noch"
+          ],
+          "explanation": "«riscaldare a gas» = «mit Gas heizen». «weder» sta dove in italiano c'è il primo «né»; «non» non si traduce.",
+          "prompt": "Non riscaldiamo né a gas né a carbone.",
+          "answers": [
+            "Wir heizen weder mit Gas noch mit Kohle.",
+            "Wir heizen weder mit Gas noch Kohle.",
+            "Weder mit Gas noch mit Kohle heizen wir.",
+            "Weder mit Gas noch Kohle heizen wir."
+          ],
+          "full": "Wir heizen weder mit Gas noch mit Kohle.",
+          "id": "sowohl-sonne-als-auch-wind-t-heizen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "sonnenenergie",
+            "windkraft",
+            "sowohl-als-auch"
+          ],
+          "explanation": "Con «sowohl ... als auch» il verbo va di solito al plurale, come in italiano: «sind». Il Duden ammette anche il singolare, più raro.",
+          "prompt": "Sia l'energia solare sia l'energia eolica sono pulite.",
+          "answers": [
+            "Sowohl die Sonnenenergie als auch die Windkraft sind sauber.",
+            "Sowohl die Sonnenenergie als auch die Windkraft ist sauber.",
+            "Sowohl die Sonnenenergie als auch die Windenergie sind sauber.",
+            "Sowohl die Sonnenenergie als auch die Windenergie ist sauber.",
+            "Sowohl die Sonnenenergie wie auch die Windkraft sind sauber.",
+            "Sowohl die Sonnenenergie wie auch die Windkraft ist sauber.",
+            "Sowohl die Sonnenenergie wie auch die Windenergie sind sauber.",
+            "Sowohl die Sonnenenergie wie auch die Windenergie ist sauber.",
+            "Sowohl Sonnenenergie als auch Windkraft sind sauber.",
+            "Sowohl Sonnenenergie als auch Windkraft ist sauber.",
+            "Sowohl Sonnenenergie als auch Windenergie sind sauber.",
+            "Sowohl Sonnenenergie als auch Windenergie ist sauber.",
+            "Sowohl Sonnenenergie wie auch Windkraft sind sauber.",
+            "Sowohl Sonnenenergie wie auch Windkraft ist sauber.",
+            "Sowohl Sonnenenergie wie auch Windenergie sind sauber.",
+            "Sowohl Sonnenenergie wie auch Windenergie ist sauber."
+          ],
+          "full": "Sowohl die Sonnenenergie als auch die Windkraft sind sauber.",
+          "id": "sowohl-sonne-als-auch-wind-t-sauber",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "quelle",
+            "sonne"
+          ],
+          "explanation": "«die Quelle» è la sorgente d'acqua e anche la fonte. In una parola sola si dice «die Energiequelle».",
+          "prompt": "Il sole è una fonte di energia pulita.",
+          "answers": [
+            "Die Sonne ist eine saubere Quelle für Energie.",
+            "Die Sonne ist eine saubere Energiequelle.",
+            "Die Sonne ist eine Quelle für saubere Energie.",
+            "Die Sonne ist eine Quelle sauberer Energie."
+          ],
+          "full": "Die Sonne ist eine saubere Quelle für Energie.",
+          "id": "sowohl-sonne-als-auch-wind-t-quelle",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "windrad",
+            "erzeugen",
+            "strom"
+          ],
+          "explanation": "«das Windrad» fa al plurale «die Windräder», con l'Umlaut, come «das Rad» → «die Räder».",
+          "prompt": "Le pale eoliche producono corrente senza gas di scarico.",
+          "words": [
+            "Abgase",
+            "ohne",
+            "Die",
+            "Strom",
+            "erzeugen",
+            "Windräder"
+          ],
+          "answer": [
+            "Die",
+            "Windräder",
+            "erzeugen",
+            "Strom",
+            "ohne",
+            "Abgase"
+          ],
+          "orders": [
+            [
+              "Ohne",
+              "Abgase",
+              "erzeugen",
+              "die",
+              "Windräder",
+              "Strom"
+            ],
+            [
+              "Strom",
+              "erzeugen",
+              "die",
+              "Windräder",
+              "ohne",
+              "Abgase"
+            ],
+            [
+              "Die",
+              "Windräder",
+              "erzeugen",
+              "ohne",
+              "Abgase",
+              "Strom"
+            ]
+          ],
+          "id": "sowohl-sonne-als-auch-wind-r-windrad",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "heizung",
+            "oel",
+            "weder-noch",
+            "gas"
+          ],
+          "explanation": "Il «non» italiano sparisce: «verbraucht weder Öl noch Gas». Con «nicht» la frase sarebbe sbagliata.",
+          "prompt": "Il riscaldamento nuovo non consuma né gasolio né gas.",
+          "words": [
+            "Öl",
+            "Die",
+            "noch",
+            "weder",
+            "neue",
+            "Gas",
+            "Heizung",
+            "verbraucht"
+          ],
+          "answer": [
+            "Die",
+            "neue",
+            "Heizung",
+            "verbraucht",
+            "weder",
+            "Öl",
+            "noch",
+            "Gas"
+          ],
+          "id": "sowohl-sonne-als-auch-wind-r-heizung",
+          "skill": "writing",
+          "activity": "writing",
+          "orders": [
+            [
+              "Weder",
+              "Öl",
+              "noch",
+              "Gas",
+              "verbraucht",
+              "die",
+              "neue",
+              "Heizung"
+            ]
+          ]
+        },
+        {
+          "type": "listening",
+          "items": [
+            "atomkraft",
+            "erdoel",
+            "kohle"
+          ],
+          "explanation": "«die Atomkraft» è l'energia nucleare. «das Erdöl» è il petrolio: alla lettera, l'olio della terra.",
+          "spoken": "Manche Länder nutzen Atomkraft, andere verbrennen Kohle oder Erdöl.",
+          "options": [
+            "Alcuni paesi usano l'energia nucleare, altri bruciano carbone o petrolio.",
+            "Tutti i paesi usano l'energia nucleare e nessuno brucia più carbone.",
+            "Alcuni paesi vendono carbone, altri comprano petrolio.",
+            "Alcuni paesi usano l'energia solare, altri bruciano gas."
+          ],
+          "answer": 0,
+          "id": "sowohl-sonne-als-auch-wind-h-atomkraft",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "erdoel"
+          ],
+          "explanation": "È «das Erdöl», come «das Öl»: nei nomi composti decide l'ultima parola. In italiano «il petrolio» è maschile.",
+          "noun": "Erdöl",
+          "answer": "neuter",
+          "id": "sowohl-sonne-als-auch-wind-g-erdoel",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "match",
+          "items": [
+            "sonnenenergie",
+            "windkraft",
+            "kraftwerk",
+            "quelle",
+            "solaranlage",
+            "kohle"
+          ],
+          "explanation": "Le fonti di energia e gli impianti che la producono.",
+          "pairs": [
+            {
+              "left": "die Windkraft",
+              "right": "l'energia eolica"
+            },
+            {
+              "left": "die Sonnenenergie",
+              "right": "l'energia solare"
+            },
+            {
+              "left": "das Kraftwerk",
+              "right": "la centrale elettrica"
+            },
+            {
+              "left": "die Quelle",
+              "right": "la sorgente, la fonte"
+            },
+            {
+              "left": "die Solaranlage",
+              "right": "l'impianto solare"
+            },
+            {
+              "left": "die Kohle",
+              "right": "il carbone"
+            }
+          ],
+          "id": "sowohl-sonne-als-auch-wind-m-energie",
+          "skill": "reading",
+          "activity": "cards"
+        }
+      ]
+    },
+    {
+      "id": "entweder-bus-oder-rad",
+      "title": "O l'autobus o la bici",
+      "canDo": "So presentare due alternative e ammettere un limite: è vero che..., ma...",
+      "topic": "public",
+      "grammar": "Per presentare due alternative, «o ... o», il tedesco usa «entweder ... oder»: «Ich fahre entweder mit dem Bus oder mit dem Rad.» Il primo «o» è «entweder»: non si dice «oder ... oder». Se «entweder» apre la frase, di solito il verbo viene subito dopo: «Entweder nehmen wir den Zug, oder wir bleiben zu Hause.» È corretto anche «Entweder wir nehmen den Zug, oder ...». Dopo «oder» l'ordine è quello normale: prima il soggetto, poi il verbo. Per ammettere una cosa e subito limitarla, «è vero che ..., ma ...», si usa «zwar ..., aber»: «Der Bus ist zwar langsam, aber er ist billig.» «zwar» sta di solito dopo il verbo; può anche aprire la frase, e allora il verbo lo segue: «Zwar ist der Bus langsam, aber ...». Dopo «aber» l'ordine non cambia: «aber er ist billig». Al posto di «aber» trovi anche «doch». «zwar» da solo, senza la seconda metà, lascia la frase in sospeso.",
+      "grammarTag": "connector-entweder-zwar",
+      "intro": {
+        "text": "«entweder ... oder» = o ... o (mai «oder ... oder»). «zwar ..., aber» = è vero che ..., ma: dopo «aber» l'ordine resta normale.",
+        "examples": [
+          {
+            "text": "Ich fahre entweder mit dem Bus oder mit dem Rad.",
+            "translation": "Vado o in autobus o in bici."
+          },
+          {
+            "text": "Entweder nehmen wir den Zug, oder wir bleiben zu Hause.",
+            "translation": "O prendiamo il treno, o restiamo a casa."
+          },
+          {
+            "text": "Der Bus ist zwar langsam, aber er ist billig.",
+            "translation": "È vero che l'autobus è lento, ma costa poco."
+          },
+          {
+            "text": "Zwar regnet es, aber ich fahre trotzdem mit dem Rad.",
+            "translation": "È vero che piove, ma vado in bici lo stesso."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "entweder-oder",
+          "term": "entweder ... oder ...",
+          "meaning": "o ... o ...",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Entweder kommst du mit, oder du bleibst hier.",
+              "translation": "O vieni con noi, o resti qui."
+            },
+            {
+              "text": "Wir treffen uns entweder heute oder morgen.",
+              "translation": "Ci vediamo o oggi o domani."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "zwar-aber",
+          "term": "zwar ..., aber ...",
+          "meaning": "è vero che ..., ma ...; sì ..., però ...",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Die Wohnung ist zwar klein, aber hell.",
+              "translation": "L'appartamento è sì piccolo, però luminoso."
+            },
+            {
+              "text": "Ich habe zwar wenig Zeit, aber ich helfe dir.",
+              "translation": "È vero che ho poco tempo, ma ti aiuto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nahverkehr",
+          "term": "Nahverkehr",
+          "meaning": "trasporto locale: autobus, tram e treni regionali (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Nahverkehre",
+          "examples": [
+            {
+              "text": "Der öffentliche Nahverkehr ist in dieser Stadt sehr gut.",
+              "translation": "In questa città il trasporto pubblico locale è molto buono."
+            },
+            {
+              "text": "Mit dieser Karte fährst du im ganzen Nahverkehr.",
+              "translation": "Con questa tessera viaggi su tutto il trasporto locale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fahrgemeinschaft",
+          "term": "Fahrgemeinschaft",
+          "meaning": "gruppo di persone che fanno il tragitto con una sola macchina (car pooling)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Fahrgemeinschaften",
+          "examples": [
+            {
+              "text": "Meine Kollegen und ich haben eine Fahrgemeinschaft.",
+              "translation": "I miei colleghi e io facciamo il viaggio con una macchina sola."
+            },
+            {
+              "text": "In einer Fahrgemeinschaft sparen alle Benzin.",
+              "translation": "Con il car pooling tutti risparmiano benzina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "elektroauto",
+          "term": "Elektroauto",
+          "meaning": "auto elettrica",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Elektroautos",
+          "examples": [
+            {
+              "text": "Ein Elektroauto fährt ohne Benzin.",
+              "translation": "Un'auto elettrica va senza benzina."
+            },
+            {
+              "text": "Wo kann ich mein Elektroauto laden?",
+              "translation": "Dove posso caricare la mia auto elettrica?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "radweg",
+          "term": "Radweg",
+          "meaning": "pista ciclabile",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Radwege",
+          "examples": [
+            {
+              "text": "Die Stadt baut neue Radwege.",
+              "translation": "La città costruisce nuove piste ciclabili."
+            },
+            {
+              "text": "Auf dem Radweg bin ich schneller als mit dem Auto.",
+              "translation": "Sulla pista ciclabile sono più veloce che in macchina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fussgaengerzone",
+          "term": "Fußgängerzone",
+          "meaning": "zona pedonale",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Fußgängerzonen",
+          "examples": [
+            {
+              "text": "In der Fußgängerzone dürfen keine Autos fahren.",
+              "translation": "Nella zona pedonale le macchine non possono circolare."
+            },
+            {
+              "text": "Das Café liegt in der Fußgängerzone.",
+              "translation": "Il bar è nella zona pedonale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "innenstadt",
+          "term": "Innenstadt",
+          "meaning": "centro (della città)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Innenstädte",
+          "examples": [
+            {
+              "text": "In der Innenstadt gibt es wenige Parkplätze.",
+              "translation": "In centro ci sono pochi parcheggi."
+            },
+            {
+              "text": "Wir gehen am Samstag in die Innenstadt.",
+              "translation": "Sabato andiamo in centro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lastwagen",
+          "term": "Lastwagen",
+          "meaning": "camion",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Lastwagen",
+          "examples": [
+            {
+              "text": "Der Lastwagen liefert Waren an die Geschäfte.",
+              "translation": "Il camion consegna merci ai negozi."
+            },
+            {
+              "text": "Auf der Autobahn fahren viele Lastwagen.",
+              "translation": "In autostrada circolano molti camion."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "strecke",
+          "term": "Strecke",
+          "meaning": "tratto, percorso, tragitto; linea (ferroviaria)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Strecken",
+          "examples": [
+            {
+              "text": "Die Strecke von zu Hause bis zur Arbeit ist kurz.",
+              "translation": "Il tragitto da casa al lavoro è breve."
+            },
+            {
+              "text": "Auf dieser Strecke fahren keine Züge mehr.",
+              "translation": "Su questa linea non passano più treni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "monatskarte",
+          "term": "Monatskarte",
+          "meaning": "abbonamento mensile",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Monatskarten",
+          "examples": [
+            {
+              "text": "Mit der Monatskarte fahre ich billiger.",
+              "translation": "Con l'abbonamento mensile viaggio spendendo meno."
+            },
+            {
+              "text": "Ich brauche eine neue Monatskarte für den Bus.",
+              "translation": "Mi serve un nuovo abbonamento mensile per l'autobus."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "pendeln",
+          "term": "pendeln",
+          "meaning": "fare il pendolare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "gependelt",
+          "preterite": "pendelte",
+          "examples": [
+            {
+              "text": "Ich pendle jeden Tag zwischen zwei Städten.",
+              "translation": "Faccio il pendolare ogni giorno tra due città."
+            },
+            {
+              "text": "Sie ist viele Jahre mit dem Zug gependelt.",
+              "translation": "Ha fatto la pendolare in treno per molti anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "pendler",
+          "term": "Pendler",
+          "meaning": "pendolare",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Pendler",
+          "examples": [
+            {
+              "text": "Morgens sind die Züge voll von Pendlern.",
+              "translation": "La mattina i treni sono pieni di pendolari."
+            },
+            {
+              "text": "Viele Pendler stehen jeden Morgen im Stau.",
+              "translation": "Molti pendolari ogni mattina restano fermi in coda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "foerdern",
+          "term": "fördern",
+          "meaning": "promuovere, sostenere, incentivare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gefördert",
+          "preterite": "förderte",
+          "examples": [
+            {
+              "text": "Die Stadt fördert den Nahverkehr.",
+              "translation": "La città sostiene il trasporto locale."
+            },
+            {
+              "text": "Das Land hat neue Radwege gefördert.",
+              "translation": "La regione (il Land) ha finanziato nuove piste ciclabili."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "oeffentlich",
+          "term": "öffentlich",
+          "meaning": "pubblico",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Park ist öffentlich.",
+              "translation": "Il parco è pubblico."
+            },
+            {
+              "text": "Ich fahre gern mit öffentlichen Verkehrsmitteln.",
+              "translation": "Viaggio volentieri con i mezzi pubblici."
+            }
+          ],
+          "comparative": "öffentlicher",
+          "superlative": "am öffentlichsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "entweder-oder",
+            "bus",
+            "fahrrad"
+          ],
+          "explanation": "Il primo «o» è «entweder», il secondo «oder». In tedesco non si dice «oder ... oder». «das Rad» è la forma corta di «das Fahrrad».",
+          "prompt": "Vado o in autobus o in bicicletta.",
+          "optionsIn": "learned",
+          "options": [
+            "Ich fahre oder mit dem Bus oder mit dem Fahrrad.",
+            "Ich fahre entweder mit dem Bus entweder mit dem Fahrrad.",
+            "Ich fahre entweder mit dem Bus oder mit dem Fahrrad.",
+            "Ich fahre entweder mit dem Bus aber mit dem Fahrrad."
+          ],
+          "answer": 2,
+          "id": "entweder-bus-oder-rad-c-entweder",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "zwar-aber",
+            "elektroauto"
+          ],
+          "explanation": "«zwar» sta dopo il verbo. Dopo «aber» l'ordine resta normale: «es ist». Se «zwar» apre la frase, il verbo lo segue: «Zwar ist das Elektroauto leise».",
+          "prompt": "È vero che l'auto elettrica è silenziosa, ma è cara.",
+          "optionsIn": "learned",
+          "options": [
+            "Das Elektroauto ist zwar leise, aber es ist teuer.",
+            "Das Elektroauto ist zwar leise, aber ist es teuer.",
+            "Zwar das Elektroauto ist leise, aber es ist teuer.",
+            "Das Elektroauto ist zwar leise, sondern es ist teuer."
+          ],
+          "answer": 0,
+          "id": "entweder-bus-oder-rad-c-zwar",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "pendler",
+            "innenstadt",
+            "stau",
+            "monatskarte"
+          ],
+          "explanation": "«die Monatskarte» vale un mese intero. «im Stau stehen» = essere fermi in coda nel traffico.",
+          "prompt": "«Die Pendler fahren mit der Monatskarte in die Innenstadt und stehen nie im Stau.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "I pendolari vanno in centro in macchina e restano sempre in coda.",
+            "I turisti vanno in centro con l'abbonamento mensile e restano spesso in coda.",
+            "I pendolari vanno fuori città con un biglietto singolo e non trovano mai parcheggio.",
+            "I pendolari vanno in centro con l'abbonamento mensile e non restano mai in coda."
+          ],
+          "answer": 3,
+          "id": "entweder-bus-oder-rad-c-pendler",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "entweder-oder",
+            "fahrgemeinschaft"
+          ],
+          "explanation": "Dopo «entweder» la seconda alternativa comincia con «oder». Dopo «oder» l'ordine è normale: «wir nehmen».",
+          "prompt": "Entweder fahren wir in einer Fahrgemeinschaft, ___ wir nehmen den Zug. (o ... o)",
+          "answers": [
+            "oder"
+          ],
+          "full": "Entweder fahren wir in einer Fahrgemeinschaft, oder wir nehmen den Zug.",
+          "id": "entweder-bus-oder-rad-f-oder",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zwar-aber",
+            "strecke",
+            "radweg"
+          ],
+          "explanation": "«zwar» annuncia un limite che arriva dopo la virgola, con «aber». Si trova anche «doch», con lo stesso ordine delle parole.",
+          "prompt": "Die Strecke ist zwar kurz, ___ es gibt keinen Radweg. (è vero che ..., ma)",
+          "answers": [
+            "aber",
+            "doch"
+          ],
+          "full": "Die Strecke ist zwar kurz, aber es gibt keinen Radweg.",
+          "id": "entweder-bus-oder-rad-f-aber",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "oeffentlich",
+            "verkehrsmittel"
+          ],
+          "explanation": "Dopo «die» al plurale l'aggettivo finisce in «-en»: «die öffentlichen Verkehrsmittel», i mezzi pubblici.",
+          "prompt": "Ich fahre zwar gern Auto, aber die ___ Verkehrsmittel sind billiger. (öffentlich)",
+          "answers": [
+            "öffentlichen"
+          ],
+          "full": "Ich fahre zwar gern Auto, aber die öffentlichen Verkehrsmittel sind billiger.",
+          "id": "entweder-bus-oder-rad-f-oeffentlichen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "entweder-oder",
+            "zug"
+          ],
+          "explanation": "Dopo «entweder» il verbo può venire subito («Entweder nehmen wir») oppure dopo il soggetto («Entweder wir nehmen»): tutte e due le forme sono corrette.",
+          "prompt": "O prendiamo il treno, o restiamo a casa.",
+          "answers": [
+            "Entweder nehmen wir den Zug, oder wir bleiben zu Hause.",
+            "Entweder nehmen wir den Zug, oder wir bleiben zuhause.",
+            "Entweder wir nehmen den Zug, oder wir bleiben zu Hause.",
+            "Entweder wir nehmen den Zug, oder wir bleiben zuhause.",
+            "Wir nehmen entweder den Zug, oder wir bleiben zu Hause.",
+            "Wir nehmen entweder den Zug oder bleiben zu Hause.",
+            "Entweder nehmen wir den Zug oder bleiben zu Hause.",
+            "Entweder wir nehmen den Zug oder bleiben zu Hause.",
+            "Wir nehmen entweder den Zug, oder wir bleiben zuhause.",
+            "Wir nehmen entweder den Zug oder bleiben zuhause.",
+            "Entweder nehmen wir den Zug oder bleiben zuhause.",
+            "Entweder wir nehmen den Zug oder bleiben zuhause."
+          ],
+          "full": "Entweder nehmen wir den Zug, oder wir bleiben zu Hause.",
+          "id": "entweder-bus-oder-rad-t-zug",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "nahverkehr",
+            "foerdern",
+            "oeffentlich"
+          ],
+          "explanation": "«den öffentlichen Nahverkehr»: accusativo maschile, quindi «-en». «fördern» è aiutare una cosa a crescere, anche con i soldi.",
+          "prompt": "La città sostiene il trasporto pubblico locale.",
+          "answers": [
+            "Die Stadt fördert den öffentlichen Nahverkehr.",
+            "Den öffentlichen Nahverkehr fördert die Stadt.",
+            "Die Stadt unterstützt den öffentlichen Nahverkehr.",
+            "Den öffentlichen Nahverkehr unterstützt die Stadt."
+          ],
+          "full": "Die Stadt fördert den öffentlichen Nahverkehr.",
+          "id": "entweder-bus-oder-rad-t-nahverkehr",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "lastwagen",
+            "zwar-aber"
+          ],
+          "explanation": "«der Lastwagen» al plurale resta uguale: «die Lastwagen». «ne abbiamo bisogno» = «wir brauchen sie», con l'accusativo.",
+          "prompt": "È vero che i camion sono rumorosi, ma ne abbiamo bisogno.",
+          "answers": [
+            "Die Lastwagen sind zwar laut, aber wir brauchen sie.",
+            "Die Lastwagen sind zwar laut, doch wir brauchen sie.",
+            "Lastwagen sind zwar laut, aber wir brauchen sie.",
+            "Lastwagen sind zwar laut, doch wir brauchen sie.",
+            "Zwar sind die Lastwagen laut, aber wir brauchen sie.",
+            "Zwar sind die Lastwagen laut, doch wir brauchen sie.",
+            "Zwar sind Lastwagen laut, aber wir brauchen sie.",
+            "Zwar sind Lastwagen laut, doch wir brauchen sie.",
+            "Es stimmt, dass die Lastwagen laut sind, aber wir brauchen sie.",
+            "Es stimmt, dass Lastwagen laut sind, aber wir brauchen sie.",
+            "Es ist wahr, dass die Lastwagen laut sind, aber wir brauchen sie.",
+            "Es ist wahr, dass Lastwagen laut sind, aber wir brauchen sie."
+          ],
+          "full": "Die Lastwagen sind zwar laut, aber wir brauchen sie.",
+          "id": "entweder-bus-oder-rad-t-lastwagen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "pendeln",
+            "innenstadt"
+          ],
+          "explanation": "«zwischen» qui vuole il dativo: «dem Dorf», «der Innenstadt». Con «ich» si dice di solito «ich pendle», senza la «e» prima della «l».",
+          "prompt": "Mio fratello fa il pendolare ogni giorno tra il paese e il centro.",
+          "words": [
+            "und",
+            "Dorf",
+            "Innenstadt",
+            "Tag",
+            "Mein",
+            "der",
+            "Bruder",
+            "pendelt",
+            "dem",
+            "zwischen",
+            "jeden"
+          ],
+          "answer": [
+            "Mein",
+            "Bruder",
+            "pendelt",
+            "jeden",
+            "Tag",
+            "zwischen",
+            "dem",
+            "Dorf",
+            "und",
+            "der",
+            "Innenstadt"
+          ],
+          "orders": [
+            [
+              "Jeden",
+              "Tag",
+              "pendelt",
+              "mein",
+              "Bruder",
+              "zwischen",
+              "dem",
+              "Dorf",
+              "und",
+              "der",
+              "Innenstadt"
+            ]
+          ],
+          "id": "entweder-bus-oder-rad-r-pendeln",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "fussgaengerzone",
+            "zwar-aber"
+          ],
+          "explanation": "«Die Fußgängerzone ist zwar klein, aber sehr schön.» «zwar» viene dopo il verbo «ist»; «aber» apre la seconda parte. Qui «aber» unisce solo due aggettivi.",
+          "prompt": "La zona pedonale è sì piccola, però molto bella.",
+          "words": [
+            "klein",
+            "Fußgängerzone",
+            "Die",
+            "schön",
+            "ist",
+            "sehr",
+            "zwar",
+            "aber"
+          ],
+          "answer": [
+            "Die",
+            "Fußgängerzone",
+            "ist",
+            "zwar",
+            "klein",
+            "aber",
+            "sehr",
+            "schön"
+          ],
+          "id": "entweder-bus-oder-rad-r-fussgaengerzone",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "fahrgemeinschaft",
+            "benzin",
+            "verkehr"
+          ],
+          "explanation": "«die Fahrgemeinschaft»: «fahren» + «die Gemeinschaft», la comunità. Più persone, una macchina sola.",
+          "spoken": "Mit unserer Fahrgemeinschaft sparen wir Benzin, und auf der Straße ist weniger Verkehr.",
+          "options": [
+            "Viaggiando ognuno con la sua macchina consumiamo più benzina, e c'è più traffico.",
+            "Viaggiando insieme con una macchina sola risparmiamo benzina, e sulla strada c'è meno traffico.",
+            "Con il nostro abbonamento risparmiamo benzina, ma sulla strada c'è più traffico.",
+            "Viaggiando insieme con una macchina sola spendiamo di più, ma arriviamo prima."
+          ],
+          "answer": 1,
+          "id": "entweder-bus-oder-rad-h-fahrgemeinschaft",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "radweg"
+          ],
+          "explanation": "«Radweg» si scrive con «d» e con «g», anche se si sentono «t» e «k». «zwar» si scrive con «z» e «w».",
+          "spoken": "Der neue Radweg ist zwar kurz, aber sicher.",
+          "answers": [
+            "Der neue Radweg ist zwar kurz, aber sicher."
+          ],
+          "id": "entweder-bus-oder-rad-d-radweg",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "so-warm-dass-nichts-waechst",
+      "title": "Così caldo che...",
+      "canDo": "So spiegare le conseguenze di un problema ambientale.",
+      "topic": "public",
+      "grammar": "Per dire la conseguenza di un fatto si usa «sodass» (si scrive anche «so dass»): «Es hat lange nicht geregnet, sodass der Fluss trocken ist.» Come dopo «dass», il verbo va in fondo, e prima c'è la virgola. La frase con «sodass» viene sempre dopo il fatto, mai all'inizio. Se vuoi dire «così ... che», «so» si stacca e va nella prima frase, davanti all'aggettivo o all'avverbio; dopo la virgola resta solo «dass»: «Es ist so warm, dass nichts wächst.» Non mescolare le due forme: non «so warm, sodass». La differenza: con «sodass» dici solo che cosa ne segue; con «so ..., dass» dici anche quanto è forte la causa. Per la conseguenza conosci già «deshalb», che però apre una frase principale, con il verbo subito dopo: «Es regnet nicht, deshalb ist der Fluss trocken.»",
+      "grammarTag": "consecutive-sodass",
+      "intro": {
+        "text": "«..., sodass» + verbo in fondo dice la conseguenza. Con «così ... che», «so» va davanti all'aggettivo e resta solo «dass»: «so warm, dass nichts wächst».",
+        "examples": [
+          {
+            "text": "Es hat lange nicht geregnet, sodass der Fluss fast trocken ist.",
+            "translation": "Non piove da molto tempo, cosicché il fiume è quasi asciutto."
+          },
+          {
+            "text": "Es ist so warm, dass hier nichts mehr wächst.",
+            "translation": "Fa così caldo che qui non cresce più niente."
+          },
+          {
+            "text": "Der Sturm war so stark, dass das Dach kaputt ist.",
+            "translation": "La tempesta è stata così forte che il tetto è rotto."
+          },
+          {
+            "text": "Viele Tiere finden kein Wasser, deshalb müssen wir handeln.",
+            "translation": "Molti animali non trovano acqua, perciò dobbiamo agire."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "sodass",
+          "term": "sodass",
+          "meaning": "cosicché, così che, per cui (si scrive anche «so dass»)",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Zug hatte Verspätung, sodass ich zu spät kam.",
+              "translation": "Il treno era in ritardo, per cui sono arrivato tardi."
+            },
+            {
+              "text": "Es schneit seit Tagen, sodass niemand ins Dorf kommt.",
+              "translation": "Nevica da giorni, cosicché nessuno arriva in paese."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ursache",
+          "term": "Ursache",
+          "meaning": "causa",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Ursachen",
+          "examples": [
+            {
+              "text": "Niemand kennt die Ursache des Feuers.",
+              "translation": "Nessuno conosce la causa dell'incendio."
+            },
+            {
+              "text": "Keine Ursache!",
+              "translation": "Non c'è di che!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wirkung",
+          "term": "Wirkung",
+          "meaning": "effetto",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Wirkungen",
+          "examples": [
+            {
+              "text": "Jede Ursache hat eine Wirkung.",
+              "translation": "Ogni causa ha un effetto."
+            },
+            {
+              "text": "Die Tablette hatte keine Wirkung.",
+              "translation": "La pastiglia non ha avuto effetto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "katastrophe",
+          "term": "Katastrophe",
+          "meaning": "catastrofe, disastro",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Katastrophen",
+          "examples": [
+            {
+              "text": "Das Erdbeben war eine Katastrophe für das ganze Land.",
+              "translation": "Il terremoto è stato una catastrofe per tutto il paese."
+            },
+            {
+              "text": "Die Prüfung war eine Katastrophe!",
+              "translation": "L'esame è stato un disastro!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erdbeben",
+          "term": "Erdbeben",
+          "meaning": "terremoto",
+          "level": "B1",
+          "gender": "neuter",
+          "plural": "Erdbeben",
+          "examples": [
+            {
+              "text": "Das Erdbeben hat viele Häuser zerstört.",
+              "translation": "Il terremoto ha distrutto molte case."
+            },
+            {
+              "text": "In Italien gibt es oft Erdbeben.",
+              "translation": "In Italia ci sono spesso terremoti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "flut",
+          "term": "Flut",
+          "meaning": "alta marea; piena, alluvione",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Fluten",
+          "examples": [
+            {
+              "text": "Bei Flut steigt das Wasser an der Küste.",
+              "translation": "Con l'alta marea l'acqua sale sulla costa."
+            },
+            {
+              "text": "Die Flut hat die Brücke zerstört.",
+              "translation": "La piena ha distrutto il ponte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "waldbrand",
+          "term": "Waldbrand",
+          "meaning": "incendio boschivo",
+          "level": "B1",
+          "gender": "masculine",
+          "plural": "Waldbrände",
+          "examples": [
+            {
+              "text": "Bei großer Hitze ist die Gefahr von Waldbränden hoch.",
+              "translation": "Con il gran caldo il pericolo di incendi boschivi è alto."
+            },
+            {
+              "text": "Der Waldbrand hat drei Tage gedauert.",
+              "translation": "L'incendio nel bosco è durato tre giorni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "trockenheit",
+          "term": "Trockenheit",
+          "meaning": "siccità (quasi sempre al singolare)",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Trockenheiten",
+          "examples": [
+            {
+              "text": "Wegen der Trockenheit ist die Ernte schlecht.",
+              "translation": "A causa della siccità il raccolto è scarso."
+            },
+            {
+              "text": "Nach Monaten der Trockenheit regnet es endlich.",
+              "translation": "Dopo mesi di siccità finalmente piove."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tierart",
+          "term": "Tierart",
+          "meaning": "specie animale",
+          "level": "B1",
+          "gender": "feminine",
+          "plural": "Tierarten",
+          "examples": [
+            {
+              "text": "In diesem Wald leben viele Tierarten.",
+              "translation": "In questo bosco vivono molte specie animali."
+            },
+            {
+              "text": "Diese Tierart gibt es nur auf einer Insel.",
+              "translation": "Questa specie animale esiste solo su un'isola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aussterben",
+          "term": "aussterben",
+          "meaning": "estinguersi",
+          "level": "B1",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "ausgestorben",
+          "preterite": "starb aus",
+          "present": {
+            "du": "stirbst aus",
+            "er": "stirbt aus"
+          },
+          "examples": [
+            {
+              "text": "Viele Tierarten sterben aus.",
+              "translation": "Molte specie animali si estinguono."
+            },
+            {
+              "text": "Dieser Vogel ist vor hundert Jahren ausgestorben.",
+              "translation": "Questo uccello si è estinto cento anni fa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bedrohen",
+          "term": "bedrohen",
+          "meaning": "minacciare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bedroht",
+          "preterite": "bedrohte",
+          "examples": [
+            {
+              "text": "Die Trockenheit bedroht die Ernte.",
+              "translation": "La siccità minaccia il raccolto."
+            },
+            {
+              "text": "Viele Tierarten sind bedroht.",
+              "translation": "Molte specie animali sono minacciate."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verursachen",
+          "term": "verursachen",
+          "meaning": "causare, provocare",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verursacht",
+          "preterite": "verursachte",
+          "examples": [
+            {
+              "text": "Der Sturm hat große Schäden verursacht.",
+              "translation": "La tempesta ha causato grossi danni."
+            },
+            {
+              "text": "Wer hat den Unfall verursacht?",
+              "translation": "Chi ha provocato l'incidente?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "fuehren",
+          "term": "führen",
+          "meaning": "portare a (una conseguenza: zu + dativo); guidare, condurre",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geführt",
+          "preterite": "führte",
+          "governs": {
+            "case": "dative",
+            "preposition": "zu"
+          },
+          "examples": [
+            {
+              "text": "Zu viel Regen führt zu Überschwemmungen.",
+              "translation": "Troppa pioggia porta a inondazioni."
+            },
+            {
+              "text": "Sie führt die Touristen durch die Stadt.",
+              "translation": "Guida i turisti per la città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ueberleben",
+          "term": "überleben",
+          "meaning": "sopravvivere (a)",
+          "level": "B1",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "überlebt",
+          "preterite": "überlebte",
+          "examples": [
+            {
+              "text": "Alle haben das Erdbeben überlebt.",
+              "translation": "Tutti sono sopravvissuti al terremoto."
+            },
+            {
+              "text": "Ohne Wasser kann keine Pflanze überleben.",
+              "translation": "Senz'acqua nessuna pianta può sopravvivere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "weltweit",
+          "term": "weltweit",
+          "meaning": "in tutto il mondo; mondiale",
+          "level": "B1",
+          "examples": [
+            {
+              "text": "Der Klimawandel ist ein weltweites Problem.",
+              "translation": "Il cambiamento climatico è un problema mondiale."
+            },
+            {
+              "text": "Die Firma verkauft ihre Produkte weltweit.",
+              "translation": "La ditta vende i suoi prodotti in tutto il mondo."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "sodass"
+          ],
+          "explanation": "Dopo «sodass» il verbo va in fondo: «trocken ist». La conseguenza viene dopo il fatto: una frase non comincia con «sodass».",
+          "prompt": "Non piove da molto tempo, cosicché il fiume è asciutto.",
+          "optionsIn": "learned",
+          "options": [
+            "Es hat lange nicht geregnet, sodass der Fluss ist trocken.",
+            "Es hat lange nicht geregnet, sodass der Fluss trocken ist.",
+            "Es hat lange nicht geregnet, sodass ist der Fluss trocken.",
+            "Sodass der Fluss trocken ist, es hat lange nicht geregnet."
+          ],
+          "answer": 1,
+          "id": "so-warm-dass-nichts-waechst-c-sodass",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "heiss",
+            "wachsen"
+          ],
+          "explanation": "«così caldo» = «so heiß»: «so» sta davanti all'aggettivo, e dopo la virgola resta solo «dass», con il verbo in fondo.",
+          "prompt": "Fa così caldo che non cresce niente.",
+          "optionsIn": "learned",
+          "options": [
+            "Es ist so heiß, sodass nichts wächst.",
+            "Es ist so heiß, dass wächst nichts.",
+            "Es ist sodass heiß, dass nichts wächst.",
+            "Es ist so heiß, dass nichts wächst."
+          ],
+          "answer": 3,
+          "id": "so-warm-dass-nichts-waechst-c-so-dass",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ursache",
+            "verursachen",
+            "waldbrand"
+          ],
+          "explanation": "«die Ursache» = la causa; «verursachen» = essere la causa di qualcosa. «die Hitze» è il gran caldo.",
+          "prompt": "«Niemand kennt die Ursache: Vielleicht hat die Hitze den Waldbrand verursacht.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Nessuno conosce la causa: forse il caldo ha provocato l'incendio nel bosco.",
+            "Tutti conoscono la causa: un uomo ha provocato l'incendio nel bosco.",
+            "Nessuno conosce le conseguenze: forse l'incendio ha provocato il caldo.",
+            "Nessuno conosce la causa: forse la tempesta ha distrutto il bosco."
+          ],
+          "answer": 0,
+          "id": "so-warm-dass-nichts-waechst-c-ursache",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "sodass",
+            "trockenheit",
+            "ueberleben"
+          ],
+          "explanation": "La conseguenza si introduce con «sodass», e il verbo «überleben» va in fondo. Si può scrivere anche staccato: «so dass».",
+          "prompt": "Die Trockenheit dauert schon Monate, ___ viele Pflanzen nicht überleben. (cosicché)",
+          "answers": [
+            "sodass",
+            "so dass"
+          ],
+          "full": "Die Trockenheit dauert schon Monate, sodass viele Pflanzen nicht überleben.",
+          "id": "so-warm-dass-nichts-waechst-f-sodass",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "erdbeben"
+          ],
+          "explanation": "C'è già «so» davanti a «stark»: dopo la virgola basta «dass». «so stark, sodass» sarebbe un doppione.",
+          "prompt": "Das Erdbeben war so stark, ___ viele Häuser zerstört wurden. (così ... che)",
+          "answers": [
+            "dass"
+          ],
+          "full": "Das Erdbeben war so stark, dass viele Häuser zerstört wurden.",
+          "id": "so-warm-dass-nichts-waechst-f-dass",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "fuehren",
+            "flut"
+          ],
+          "explanation": "«portare a» una conseguenza è «führen zu» + dativo: «zu einer Flut». Il verbo resta al secondo posto.",
+          "prompt": "Zu viel Regen in kurzer Zeit ___ oft zu einer Flut. (portare a)",
+          "answers": [
+            "führt"
+          ],
+          "full": "Zu viel Regen in kurzer Zeit führt oft zu einer Flut.",
+          "id": "so-warm-dass-nichts-waechst-f-fuehrt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "tierart",
+            "aussterben",
+            "bedrohen"
+          ],
+          "explanation": "«aussterben» è separabile: «sie sterben aus». Al passato vuole «sein»: «sie sind ausgestorben».",
+          "prompt": "Molte specie animali sono minacciate e si estinguono.",
+          "answers": [
+            "Viele Tierarten sind bedroht und sterben aus.",
+            "Viele Tierarten werden bedroht und sterben aus."
+          ],
+          "full": "Viele Tierarten sind bedroht und sterben aus.",
+          "id": "so-warm-dass-nichts-waechst-t-tierart",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "weltweit",
+            "klimawandel"
+          ],
+          "explanation": "«weltweit» davanti a un nome prende la desinenza: «ein weltweites Problem». Da solo vuol dire «in tutto il mondo».",
+          "prompt": "Il cambiamento climatico è un problema mondiale.",
+          "answers": [
+            "Der Klimawandel ist ein weltweites Problem.",
+            "Der Klimawandel ist weltweit ein Problem."
+          ],
+          "full": "Der Klimawandel ist ein weltweites Problem.",
+          "id": "so-warm-dass-nichts-waechst-t-weltweit",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "sturm",
+            "katastrophe",
+            "wald",
+            "tier"
+          ],
+          "explanation": "«für» vuole l'accusativo: «für den Wald», «für die Tiere». Con «sein» al passato si dice di solito «war».",
+          "prompt": "La tempesta è stata una catastrofe per il bosco e per gli animali.",
+          "answers": [
+            "Der Sturm war eine Katastrophe für den Wald und für die Tiere.",
+            "Der Sturm war eine Katastrophe für den Wald und die Tiere.",
+            "Der Sturm ist eine Katastrophe für den Wald und für die Tiere gewesen.",
+            "Der Sturm ist eine Katastrophe für den Wald und die Tiere gewesen.",
+            "Für den Wald und für die Tiere war der Sturm eine Katastrophe.",
+            "Für den Wald und die Tiere war der Sturm eine Katastrophe."
+          ],
+          "full": "Der Sturm war eine Katastrophe für den Wald und für die Tiere.",
+          "id": "so-warm-dass-nichts-waechst-t-sturm",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "wirkung",
+            "trockenheit"
+          ],
+          "explanation": "«un effetto su» = «eine Wirkung auf» + accusativo: «auf die Ernte».",
+          "prompt": "La siccità ha un forte effetto sul raccolto.",
+          "words": [
+            "die",
+            "auf",
+            "hat",
+            "Ernte",
+            "starke",
+            "Trockenheit",
+            "Wirkung",
+            "eine",
+            "Die"
+          ],
+          "answer": [
+            "Die",
+            "Trockenheit",
+            "hat",
+            "eine",
+            "starke",
+            "Wirkung",
+            "auf",
+            "die",
+            "Ernte"
+          ],
+          "id": "so-warm-dass-nichts-waechst-r-wirkung",
+          "skill": "writing",
+          "activity": "writing",
+          "orders": [
+            [
+              "Auf",
+              "die",
+              "Ernte",
+              "hat",
+              "die",
+              "Trockenheit",
+              "eine",
+              "starke",
+              "Wirkung"
+            ]
+          ]
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "bedrohen",
+            "deshalb"
+          ],
+          "explanation": "«Das Feuer bedroht das Dorf, deshalb müssen alle weggehen.» Dopo «deshalb» viene subito il verbo. Con «sodass» il verbo andrebbe in fondo: «sodass alle weggehen müssen».",
+          "prompt": "Il fuoco minaccia il paese, perciò tutti devono andare via.",
+          "words": [
+            "Dorf",
+            "bedroht",
+            "müssen",
+            "Das",
+            "alle",
+            "Feuer",
+            "weggehen",
+            "deshalb",
+            "das"
+          ],
+          "answer": [
+            "Das",
+            "Feuer",
+            "bedroht",
+            "das",
+            "Dorf",
+            "deshalb",
+            "müssen",
+            "alle",
+            "weggehen"
+          ],
+          "id": "so-warm-dass-nichts-waechst-r-deshalb",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "ueberleben",
+            "flut",
+            "katastrophe"
+          ],
+          "explanation": "«die Flut» è l'acqua che sale e allaga. «überleben» non è separabile: «haben überlebt», senza «ge-».",
+          "spoken": "Die Flut war eine Katastrophe, aber alle Bewohner haben überlebt.",
+          "options": [
+            "L'alluvione è stata una catastrofe: nessun abitante è sopravvissuto.",
+            "Il terremoto è stato una catastrofe, ma tutti gli abitanti sono sopravvissuti.",
+            "L'alluvione è stata una catastrofe, ma tutti gli abitanti sono sopravvissuti.",
+            "L'alluvione non è stata una catastrofe, e tutti gli abitanti sono rimasti a casa."
+          ],
+          "answer": 2,
+          "id": "so-warm-dass-nichts-waechst-h-ueberleben",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "erdbeben"
+          ],
+          "explanation": "È «das Erdbeben»: la terra («die Erde») che trema («beben»). Un verbo usato come nome è sempre neutro; il plurale resta uguale.",
+          "noun": "Erdbeben",
+          "answer": "neuter",
+          "id": "so-warm-dass-nichts-waechst-g-erdbeben",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "gletscher",
+            "schmelzen",
+            "je",
+            "desto",
+            "sodass",
+            "sowohl-als-auch",
+            "solaranlage",
+            "windrad",
+            "erzeugen",
+            "zwar-aber",
+            "klima"
+          ],
+          "explanation": "Nel testo trovi «je weniger ..., desto weniger ...», «sowohl ... als auch», «zwar ..., aber», due volte «sodass» con il verbo in fondo e un comparativo davanti a un nome: «eine bessere Zukunft».",
+          "passage": "Das Dorf Hochtal liegt hoch in den Bergen. Früher gab es hier von November bis April Schnee. Heute sind die Winter kürzer und wärmer. Der Gletscher über dem Dorf schmilzt, und im Sommer fehlt oft das Wasser. Je weniger Schnee fällt, desto weniger Touristen kommen. Vom Schnee allein konnte das Dorf nicht mehr leben, sodass es einen neuen Plan brauchte. Die Bewohner haben lange diskutiert. Jetzt hat das Dorf sowohl eine Solaranlage als auch zwei Windräder. Sie erzeugen sauberen Strom für alle Häuser. Ein kleiner Bus fährt jede Stunde ins Tal, sodass weniger Autos fahren. Im Sommer kommen jetzt mehr Gäste zum Wandern. Der Winter ist zwar nicht mehr wie früher, aber das Dorf lebt. Die Bewohner hoffen auf eine bessere Zukunft für ihre Kinder. Sie wissen: Ein Dorf allein kann das Klima nicht retten. Aber jeder Schritt zählt.",
+          "questions": [
+            {
+              "prompt": "Che cosa è cambiato a Hochtal?",
+              "options": [
+                "Gli inverni sono più corti e più caldi.",
+                "Nevica da novembre ad aprile, come una volta.",
+                "Una tempesta ha distrutto le case del paese."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa hanno fatto gli abitanti?",
+              "options": [
+                "Hanno chiuso il paese ai turisti durante l'estate.",
+                "Hanno lasciato il paese e sono scesi a valle.",
+                "Producono corrente pulita, e ogni ora un autobus scende a valle."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa pensano del futuro?",
+              "options": [
+                "Che il loro paese, da solo, salverà il clima.",
+                "Che ogni passo conta, anche se un paese da solo non basta.",
+                "Che l'inverno tornerà presto come una volta."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "so-warm-dass-nichts-waechst-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
