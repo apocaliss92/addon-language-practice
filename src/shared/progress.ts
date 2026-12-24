@@ -15,6 +15,7 @@ import { ACTIVITIES, LanguageSchema, LevelSchema, type ActivityId } from './cont
 import { answerEntry, capMistakes, effectiveMistake, mergeMistakes, MistakesSchema } from './mistakes.js'
 import { isDictionaryId } from './dictionary/ids.js'
 import { MAX_REVIEW_WORDS, boundWords, changedAt, isLiveWord, unionWords, ReviewWordsSchema, wordCardOf, wordOfCard, type ReviewWord } from './dictionary/review-words.js'
+import { mergeNotes, NoteSchema, withNote } from './notes.js'
 import { dayKey, FALLBACK_ZONE, isTimeZone, localTime } from './time-zone.js'
 
 export { dayKey } from './time-zone.js'
@@ -208,6 +209,8 @@ export const ProgressSchema = z.object({
   mistakes: MistakesSchema.default({}),
   /** The dictionary words the learner put in review, by their dictionary id (see `dictionary/review-words.ts`). Absent in documents an older app wrote. */
   words: ReviewWordsSchema.default({}),
+  /** The learner's own notes on their cards, by item id (see `notes.ts`). Absent in documents an older app wrote. */
+  notes: z.record(IdSchema, NoteSchema).default({}),
   reminder: ReminderSchema,
   /** How long the daily review is. Lessons are not timed. */
   reviewMinutes: ReviewMinutesSchema,
@@ -241,6 +244,7 @@ export function emptyProgress(pair: string, now: Date): Progress {
     daily: {},
     mistakes: {},
     words: {},
+    notes: {},
     reminder: DEFAULT_REMINDER,
     reviewMinutes: DEFAULT_REVIEW_MINUTES,
     reviewMinutesToday: null,
@@ -611,6 +615,13 @@ export function removeDictionaryWord(progress: Progress, id: string, now: Date):
   return stamped({ ...progress, words: bounded.words, cards: bounded.cards }, now)
 }
 
+/** Writes the learner's note on an item's card (an empty text takes it away); null when there is no room for another note. */
+export function writeNote(progress: Progress, itemId: string, typed: string, now: Date): Progress | null {
+  const notes = withNote(progress.notes, itemId, typed, now)
+  if (notes === null) return null
+  return notes === progress.notes ? progress : stamped({ ...progress, notes }, now)
+}
+
 export function reviewWord(progress: Progress, wordId: string, rating: Rating, now: Date, zone: string): Progress {
   const stored = progress.cards[wordId]
   if (stored === undefined) return progress
@@ -717,6 +728,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     daily: normalizeDaily(daily),
     mistakes: mergeMistakes(a.mistakes, b.mistakes),
     words: bounded.words,
+    notes: mergeNotes(a.notes, b.notes),
     reminder: settings.reminder,
     reviewMinutes: settings.reviewMinutes,
     reviewMinutesToday: mergeReviewToday(a.reviewMinutesToday, b.reviewMinutesToday),

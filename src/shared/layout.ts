@@ -23,6 +23,8 @@ export interface PairKeys {
   readonly mistakes: string
   /** The dictionary words in review, one value of its own for the same reason. */
   readonly words: string
+  /** The learner's notes on their cards, one value of its own as well. */
+  readonly notes: string
   /** Every key a pair can have (heads, outbox and all shards), for removing a pair. */
   readonly all: () => readonly string[]
 }
@@ -32,15 +34,15 @@ export function keysOf(pair: string): PairKeys {
   const cards = (shard: number): string => `${base}:c${shardName(shard)}`
   const lessons = (shard: number): string => `${base}:l${shardName(shard)}`
   const shards = Array.from({ length: SHARD_COUNT }, (_, i) => i)
-  return { head: `${base}:head`, outbox: `${base}:outbox`, dirty: `${base}:dirty`, cards, lessons, mistakes: `${base}:m`, words: `${base}:w`, all: () => [`${base}:head`, `${base}:outbox`, `${base}:dirty`, `${base}:m`, `${base}:w`, ...shards.map(cards), ...shards.map(lessons)] }
+  return { head: `${base}:head`, outbox: `${base}:outbox`, dirty: `${base}:dirty`, cards, lessons, mistakes: `${base}:m`, words: `${base}:w`, notes: `${base}:n`, all: () => [`${base}:head`, `${base}:outbox`, `${base}:dirty`, `${base}:m`, `${base}:w`, `${base}:n`, ...shards.map(cards), ...shards.map(lessons)] }
 }
 
 const OUTCOME_CODE: Readonly<Record<LessonOutcome, string>> = { right: 'r', wrong: 'w', ungraded: 'u', skipped: 's' }
 const OUTCOME_OF: Readonly<Record<string, LessonOutcome>> = { r: 'right', w: 'wrong', u: 'ungraded', s: 'skipped' }
 
-/** Everything of a progress but the cards, the lesson records, the mistakes list and the dictionary words. */
+/** Everything of a progress but the cards, the lesson records, the mistakes list, the dictionary words and the notes. */
 export function headOf(progress: Progress): string {
-  const { cards: _cards, completed: _completed, mistakes: _mistakes, words: _words, ...head } = progress
+  const { cards: _cards, completed: _completed, mistakes: _mistakes, words: _words, notes: _notes, ...head } = progress
   return JSON.stringify(head)
 }
 
@@ -81,6 +83,7 @@ function decodeLessons(text: string): { readonly records: Record<string, LessonR
 
 const encodeMistakes = (mistakes: Progress['mistakes']): string | null => (Object.keys(mistakes).length === 0 ? null : JSON.stringify(mistakes))
 const encodeWords = (words: Progress['words']): string | null => (Object.keys(words).length === 0 ? null : JSON.stringify(words))
+const encodeNotes = (notes: Progress['notes']): string | null => (Object.keys(notes).length === 0 ? null : JSON.stringify(notes))
 
 export interface Layout {
   readonly head: string
@@ -91,6 +94,8 @@ export interface Layout {
   readonly mistakes: string | null
   /** The dictionary words in review, null while there is none. */
   readonly words: string | null
+  /** The notes, null while there is none. */
+  readonly notes: string | null
 }
 
 function group<T>(entries: Readonly<Record<string, T>>, shardOfKey: (id: string) => number): Map<number, Record<string, T>> {
@@ -109,14 +114,14 @@ const cardShardOf = (cardId: string): number => shardOf(cardItemOf(cardId))
 export function layoutOf(progress: Progress): Layout {
   const cards = new Map([...group(progress.cards, cardShardOf)].map(([shard, bucket]) => [shard, encodeCardShard(bucket)]))
   const lessons = new Map([...group(progress.completed, shardOf)].map(([shard, bucket]) => [shard, encodeLessons(bucket)]))
-  return { head: headOf(progress), cards, lessons, mistakes: encodeMistakes(progress.mistakes), words: encodeWords(progress.words) }
+  return { head: headOf(progress), cards, lessons, mistakes: encodeMistakes(progress.mistakes), words: encodeWords(progress.words), notes: encodeNotes(progress.notes) }
 }
 
 /**
  * What a stored pair reads as: the head, then every card and lesson shard found. A part that cannot be
  * read is left out and named in `dropped`; `null` only when the head itself is unreadable.
  */
-export function assemble(pair: string, head: string, cardTexts: readonly string[], lessonTexts: readonly string[], now: Date, deviceZone: string = FALLBACK_ZONE, mistakesText: string | null = null, wordsText: string | null = null): ReadProgress | null {
+export function assemble(pair: string, head: string, cardTexts: readonly string[], lessonTexts: readonly string[], now: Date, deviceZone: string = FALLBACK_ZONE, mistakesText: string | null = null, wordsText: string | null = null, notesText: string | null = null): ReadProgress | null {
   let headValue: unknown
   try {
     headValue = JSON.parse(head)
@@ -141,23 +146,19 @@ export function assemble(pair: string, head: string, cardTexts: readonly string[
   }
   if (badCards > 0) dropped.push({ part: 'card-shards', count: badCards })
   if (badLessons > 0) dropped.push({ part: 'lesson-shards', count: badLessons })
-  let mistakes: unknown
-  if (mistakesText !== null) {
+  const parsed = (text: string | null, part: string): unknown => {
+    if (text === null) return undefined
     try {
-      mistakes = JSON.parse(mistakesText)
+      return JSON.parse(text)
     } catch {
-      dropped.push({ part: 'mistakes', count: 1 })
+      dropped.push({ part, count: 1 })
+      return undefined
     }
   }
-  let words: unknown
-  if (wordsText !== null) {
-    try {
-      words = JSON.parse(wordsText)
-    } catch {
-      dropped.push({ part: 'words', count: 1 })
-    }
-  }
-  const read = readProgress({ ...headValue, cards, completed, mistakes, words }, pair, now, deviceZone)
+  const mistakes = parsed(mistakesText, 'mistakes')
+  const words = parsed(wordsText, 'words')
+  const notes = parsed(notesText, 'notes')
+  const read = readProgress({ ...headValue, cards, completed, mistakes, words, notes }, pair, now, deviceZone)
   return read === null ? null : { ...read, dropped: [...dropped, ...read.dropped] }
 }
 
@@ -184,6 +185,8 @@ export function valuesToWrite(before: Progress | null, after: Progress): Map<str
   if (before === null ? mistakes !== null : encodeMistakes(before.mistakes) !== mistakes) writes.set(keys.mistakes, mistakes)
   const words = encodeWords(after.words)
   if (before === null ? words !== null : encodeWords(before.words) !== words) writes.set(keys.words, words)
+  const notes = encodeNotes(after.notes)
+  if (before === null ? notes !== null : encodeNotes(before.notes) !== notes) writes.set(keys.notes, notes)
   for (const shard of cardShards) {
     const bucket = Object.fromEntries(Object.entries(after.cards).filter(([id]) => cardShardOf(id) === shard))
     writes.set(keys.cards(shard), Object.keys(bucket).length === 0 ? null : encodeCardShard(bucket))

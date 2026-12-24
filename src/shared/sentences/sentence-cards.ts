@@ -6,10 +6,10 @@
  * Nothing is guessed: a sentence with any doubt about its gap or about one of its options gives no card.
  */
 import type { Language, Level, LevelContent } from '../content-schema.js'
-import type { Exercise } from '../content/exercise.js'
 import { BLANK } from '../content/exercise.js'
 import type { Governs, LessonItem } from '../content/item.js'
-import { profileOf, shownTerm, stripAccents } from '../languages/index.js'
+import { profileOf, shownTerm } from '../languages/index.js'
+import { saysItem, sentenceOf, type Sentence } from './course-sentences.js'
 import { impossibleBefore, phraseOf, WRONG_WITH } from './german.js'
 import { whyPreposition } from './texts.js'
 
@@ -50,11 +50,6 @@ export interface SentenceCardsInput {
   readonly options?: typeof NOTIFICATION_OPTIONS | typeof SENTENCE_OPTIONS
 }
 
-interface Sentence {
-  readonly text: string
-  readonly translation: string
-}
-
 interface Source {
   readonly item: LessonItem
   readonly governs: Governs & { readonly preposition: string }
@@ -67,36 +62,6 @@ function hashOf(text: string): number {
   let hash = 2166136261
   for (const char of text) hash = Math.imul(hash ^ (char.codePointAt(0) ?? 0), 16777619) >>> 0
   return hash
-}
-
-const endMark = /[.!?]$/
-
-/** The sentence of an exercise that is written in both languages, or null. A translation with a hint in it (`verbo + «mit»`) would give the gap away. */
-function sentenceOf(exercise: Exercise): Sentence | null {
-  const pair = ((): Sentence | null => {
-    switch (exercise.type) {
-      case 'translate':
-        return { text: exercise.full, translation: exercise.prompt }
-      case 'listening':
-        return { text: exercise.spoken, translation: exercise.options[exercise.answer] ?? '' }
-      case 'reorder':
-        return { text: exercise.answer.join(' '), translation: exercise.prompt }
-      default:
-        return null
-    }
-  })()
-  if (pair === null || pair.translation === '' || /[(«]/.test(pair.translation)) return null
-  const mark = endMark.exec(pair.translation)?.[0] ?? '.'
-  return endMark.test(pair.text) ? pair : { ...pair, text: `${pair.text}${mark}` }
-}
-
-const lettersOf = (text: string): readonly string[] => stripAccents(text).split(/[^\p{L}]+/u).filter((w) => w.length > 3)
-
-/** The written forms of the governing word: at least one must be in a sentence that was not written for it. */
-function saysItem(text: string, item: LessonItem): boolean {
-  const forms = item.kind === 'word' && item.pos === 'verb' ? [item.term, item.participle ?? '', item.preterite ?? '', ...Object.values(item.present ?? {})] : [item.term]
-  const starts = forms.flatMap(lettersOf).map((w) => w.slice(0, 4))
-  return lettersOf(text).some((w) => starts.includes(w.slice(0, 4)))
 }
 
 interface Gap {

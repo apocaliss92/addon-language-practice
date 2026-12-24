@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { NewerDocument, ProgressStore, SHARDS_COLLECTION, TooManyIds, type StoreDoor } from '../progress-store.js'
 import { memoryDoor } from './memory-door.js'
-import { addDictionaryWord, addWords, emptyProgress, setReminder, reviewWord, DEFAULT_REMINDER, type Progress } from '../../shared/progress.js'
+import { addDictionaryWord, addWords, emptyProgress, setReminder, reviewWord, DEFAULT_REMINDER, type Progress, writeNote } from '../../shared/progress.js'
 import { diffOps, type ProgressOp } from '../../shared/progress-ops.js'
 import { RATING } from '../../shared/fsrs.js'
 import { finishLesson } from '../../shared/__tests__/fixtures.js'
@@ -408,5 +408,18 @@ describe('ProgressStore and dictionary words in review', () => {
     const shards = (await door.query(SHARDS_COLLECTION, { userId: 'u1', pair: 'it-de' })).map((row) => String(row['shard']))
     expect(shards).not.toContain('w')
     expect((await store.get('u1', 'it-de'))?.words).toEqual({})
+  })
+})
+
+describe('ProgressStore and the notes on the cards', () => {
+  it('keeps a note across a reload, in a stored value of its own that no other learner reads', async () => {
+    const { door, store } = await fresh()
+    const noted = writeNote(emptyProgress('it-de', NOW), 'hund', 'come hound', NOW)
+    if (noted === null) throw new Error('no room')
+    await store.apply('u1', 'it-de', opsFor(noted))
+    expect((await store.get('u1', 'it-de'))?.notes).toEqual(noted.notes)
+    expect(await store.get('u2', 'it-de')).toBeNull()
+    const shards = (await door.query(SHARDS_COLLECTION, { userId: 'u1', pair: 'it-de' })).map((row) => String(row['shard']))
+    expect(shards).toContain('n')
   })
 })

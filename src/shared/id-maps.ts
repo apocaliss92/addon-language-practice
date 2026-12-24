@@ -8,6 +8,7 @@
 import { CatalogSchema, IdMapSchema, type IdMap } from './content/catalog.js'
 import { readContent } from './content/read.js'
 import { mergeMistake, type Mistake, type Mistakes } from './mistakes.js'
+import { renamedNotes } from './notes.js'
 import type { ProgressOp } from './progress-ops.js'
 import { laterCard, lessonScoreOf, mergeLessonRecords, mergeOutcomes, type LessonRecord, type Progress, type StoredCard } from './progress.js'
 
@@ -151,6 +152,9 @@ function cardTarget(map: IdMap, cardId: string): string | null {
   return `${item ?? viaWords.slice(0, at)}${viaWords.slice(at)}`
 }
 
+/** The item a stored item id becomes; the id itself when the renames do not know it. */
+const itemTarget = (map: IdMap, itemId: string): string => settled(map.renames ?? {}, itemId) ?? itemId
+
 /** The mistakes under the new exercise ids; two that become one keep the later wrong answer. */
 function renamedMistakes(map: IdMap, entries: Mistakes): Mistakes {
   const out: Record<string, Mistake> = {}
@@ -180,7 +184,7 @@ export function applyIdMap(progress: Progress, map: IdMap | null): Progress {
     const have = cards[id]
     cards[id] = have === undefined ? card : laterCard(have, card)
   }
-  return { ...progress, completed, cards, mistakes: renamedMistakes(map, progress.mistakes) }
+  return { ...progress, completed, cards, mistakes: renamedMistakes(map, progress.mistakes), notes: renamedNotes(progress.notes, (id) => itemTarget(map, id)) }
 }
 
 /**
@@ -209,6 +213,7 @@ export function applyIdMapToOps(ops: readonly ProgressOp[], map: IdMap | null): 
       const entries = renamedMistakes(map, op.entries)
       return Object.keys(entries).length === 0 ? [] : [{ ...op, entries }]
     }
+    if (op.op === 'notes') return [{ ...op, notes: { ...renamedNotes(op.notes, (id) => itemTarget(map, id)) } }]
     return [op]
   })
 }

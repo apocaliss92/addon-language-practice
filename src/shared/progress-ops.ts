@@ -11,6 +11,7 @@ import { applyIdMap, idMapOf } from './id-maps.js'
 import { capMistakes, mergeMistake, MistakeSchema, type Mistake } from './mistakes.js'
 import { isDictionaryId } from './dictionary/ids.js'
 import { boundWords, mergeWord, StoredWordSchema, type StoredWord } from './dictionary/review-words.js'
+import { mergeNotes, NoteSchema, type Note } from './notes.js'
 import { dayKey } from './time-zone.js'
 import {
   ACTIVITIES,
@@ -35,6 +36,7 @@ export const MAX_CARDS_PER_OP = 200
 export const MAX_DAYS_PER_OP = 60
 export const MAX_MISTAKES_PER_OP = 50
 export const MAX_WORDS_PER_OP = 50
+export const MAX_NOTES_PER_OP = 50
 export const MAX_OPS_PER_BATCH = 100
 /** The hub remembers this many applied operation ids per document. */
 export const APPLIED_IDS_KEPT = 300
@@ -53,6 +55,8 @@ export const ProgressOpSchema = z.discriminatedUnion('op', [
     id: OpIdSchema,
     words: z.record(IdSchema.refine(isDictionaryId, 'a dictionary word id'), StoredWordSchema).refine((w) => Object.keys(w).length <= MAX_WORDS_PER_OP, 'too many words'),
   }),
+  /** Notes the learner wrote or took away, by item id. */
+  z.object({ op: z.literal('notes'), id: OpIdSchema, notes: z.record(IdSchema, NoteSchema).refine((n) => Object.keys(n).length <= MAX_NOTES_PER_OP, 'too many notes') }),
   z.object({
     op: z.literal('settings'),
     id: OpIdSchema,
@@ -91,20 +95,23 @@ export const AckSchema = z.object({
    * the field leaves the phone's words as they are.
    */
   words: z.record(z.string(), StoredWordSchema).default({}),
+  /** The notes of the batch as the hub holds them now, for the same reason. */
+  notes: z.record(z.string(), NoteSchema).default({}),
 })
 export type Ack = z.infer<typeof AckSchema>
 
 export function ackOf(progress: Progress, applied: number, ops: readonly ProgressOp[] = []): Ack {
-  const words: Record<string, StoredWord> = {}
-  for (const op of ops) {
-    if (op.op !== 'words') continue
-    for (const id of Object.keys(op.words)) {
-      const held = progress.words[id]
-      if (held !== undefined) words[id] = held
+  const heldOf = <T>(held: Readonly<Record<string, T>>, ids: readonly string[]): Record<string, T> => {
+    const out: Record<string, T> = {}
+    for (const id of ids) {
+      const entry = held[id]
+      if (entry !== undefined) out[id] = entry
     }
+    return out
   }
   return {
-    words,
+    words: heldOf(progress.words, ops.flatMap((op) => (op.op === 'words' ? Object.keys(op.words) : []))),
+    notes: heldOf(progress.notes, ops.flatMap((op) => (op.op === 'notes' ? Object.keys(op.notes) : []))),
     rev: progress.rev,
     applied,
     settings: {
@@ -154,6 +161,8 @@ function applyOne(progress: Progress, op: ProgressOp): Progress {
       const bounded = boundWords(words, progress.cards)
       return { ...progress, words: bounded.words, cards: bounded.cards }
     }
+    case 'notes':
+      return { ...progress, notes: mergeNotes(progress.notes, op.notes) }
     case 'settings':
       return {
         ...progress,
@@ -219,6 +228,11 @@ export function clampOp(op: ProgressOp, now: Date): ProgressOp | null {
       for (const [id, word] of Object.entries(op.words)) words[id] = word.at > now.toISOString() ? { ...word, at: now.toISOString() } : word
       return { ...op, words }
     }
+    case 'notes': {
+      const notes: Record<string, Note> = {}
+      for (const [id, note] of Object.entries(op.notes)) notes[id] = note.at > now.toISOString() ? { ...note, at: now.toISOString() } : note
+      return { ...op, notes }
+    }
     case 'lesson':
       return op.record.at > now.toISOString() ? { ...op, record: { ...op.record, at: now.toISOString() } } : op
     case 'settings':
@@ -282,6 +296,8 @@ export function diffOps(before: Progress, after: Progress, newId: () => string):
   for (const group of chunks(changedMistakes, MAX_MISTAKES_PER_OP)) ops.push({ op: 'mistakes', id: newId(), entries: Object.fromEntries(group) })
   const changedWords = Object.entries(after.words).filter(([id, word]) => JSON.stringify(before.words[id]) !== JSON.stringify(word))
   for (const group of chunks(changedWords, MAX_WORDS_PER_OP)) ops.push({ op: 'words', id: newId(), words: Object.fromEntries(group) })
+  const changedNotes = Object.entries(after.notes).filter(([id, note]) => JSON.stringify(before.notes[id]) !== JSON.stringify(note))
+  for (const group of chunks(changedNotes, MAX_NOTES_PER_OP)) ops.push({ op: 'notes', id: newId(), notes: Object.fromEntries(group) })
   const level = JSON.stringify(before.level) !== JSON.stringify(after.level)
   const reminder = JSON.stringify(before.reminder) !== JSON.stringify(after.reminder)
   const reviewMinutes = before.reviewMinutes !== after.reviewMinutes

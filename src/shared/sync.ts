@@ -9,8 +9,8 @@
 import { applyIdMap, applyIdMapToOps, idMapOf } from './id-maps.js'
 import { activitiesFrom, emptyProgress, mergeLessonRecords, mergeProgress, type LessonRecord, type Progress, type StoredCard } from './progress.js'
 import { mergeMistake, type Mistake } from './mistakes.js'
-import { mergeWord, type StoredWord } from './dictionary/review-words.js'
-import { MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_MISTAKES_PER_OP, MAX_OPS_PER_BATCH, MAX_WORDS_PER_OP, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
+import { squeezedDatedOps, withHubDates, withKeptDatedOps } from './dated-ops.js'
+import { MAX_CARDS_PER_OP, MAX_DAYS_PER_OP, MAX_MISTAKES_PER_OP, MAX_OPS_PER_BATCH, diffOps, type Ack, type ProgressOp } from './progress-ops.js'
 
 export interface SyncState {
   readonly progress: Progress
@@ -84,7 +84,6 @@ export function coalesceOutbox(outbox: readonly ProgressOp[], newId: () => strin
   const days = new Set<string>()
   const daily = new Map<string, Set<string>>()
   const mistakes = new Map<string, Mistake>()
-  const words = new Map<string, StoredWord>()
   for (const op of outbox) {
     if (op.op === 'cards') for (const [id, card] of Object.entries(op.cards)) cards.set(id, card)
     else if (op.op === 'lesson') {
@@ -95,11 +94,6 @@ export function coalesceOutbox(outbox: readonly ProgressOp[], newId: () => strin
       for (const [id, entry] of Object.entries(op.entries)) {
         const have = mistakes.get(id)
         mistakes.set(id, have === undefined ? entry : mergeMistake(have, entry))
-      }
-    } else if (op.op === 'words') {
-      for (const [id, word] of Object.entries(op.words)) {
-        const have = words.get(id)
-        words.set(id, have === undefined ? word : mergeWord(have, word))
       }
     } else if (op.op === 'daily') daily.set(op.day, new Set([...(daily.get(op.day) ?? []), ...op.blocks]))
   }
@@ -112,37 +106,8 @@ export function coalesceOutbox(outbox: readonly ProgressOp[], newId: () => strin
   for (const [day, blocks] of daily) out.push({ op: 'daily', id: newId(), day, blocks: [...blocks].slice(0, 50) })
   const mistakeEntries = [...mistakes]
   for (let i = 0; i < mistakeEntries.length; i += MAX_MISTAKES_PER_OP) out.push({ op: 'mistakes', id: newId(), entries: Object.fromEntries(mistakeEntries.slice(i, i + MAX_MISTAKES_PER_OP)) })
-  // Squeezed to one operation, but for a lone one that still says the same: that one may already be on the hub.
-  const queuedWords = outbox.filter((op) => op.op === 'words')
-  out.push(...wordOps(queuedWords.length === 1 ? queuedWords : [], words, newId))
+  out.push(...squeezedDatedOps(outbox, newId))
   return coalesceSettings([...out, ...outbox.filter((op) => op.op === 'settings')])
-}
-
-/**
- * The operations that carry `words`. One already in the queue whose words are all still what is to be
- * sent stays as it is, id included: the hub may have taken it without the phone hearing the answer, and
- * under a new id it would be dated again, after whatever the others did in between.
- */
-function wordOps(queued: readonly ProgressOp[], words: ReadonlyMap<string, StoredWord>, newId: () => string): ProgressOp[] {
-  const left = new Map(words)
-  const out: ProgressOp[] = []
-  for (const op of queued) {
-    if (op.op !== 'words') continue
-    const entries = Object.entries(op.words)
-    if (entries.length === 0 || !entries.every(([id, word]) => left.has(id) && JSON.stringify(left.get(id)) === JSON.stringify(word))) continue
-    out.push(op)
-    for (const [id] of entries) left.delete(id)
-  }
-  const rest = [...left]
-  for (let i = 0; i < rest.length; i += MAX_WORDS_PER_OP) out.push({ op: 'words', id: newId(), words: Object.fromEntries(rest.slice(i, i + MAX_WORDS_PER_OP)) })
-  return out
-}
-
-/** A queue made again from the two documents, with the word operations of the old queue that still say the same. */
-function withKeptWordOps(previous: readonly ProgressOp[], next: readonly ProgressOp[], newId: () => string): ProgressOp[] {
-  const words = new Map<string, StoredWord>()
-  for (const op of next) if (op.op === 'words') for (const [id, word] of Object.entries(op.words)) words.set(id, word)
-  return [...next.filter((op) => op.op !== 'words'), ...wordOps(previous, words, newId)]
 }
 
 /**
@@ -197,15 +162,8 @@ function adoptAck(progress: Progress, ack: Ack, outbox: readonly ProgressOp[]): 
   const settled = hasPendingSettings(outbox) ? progress : withHubSettings(progress, ack.settings)
   // Our own batch moved the hub revision by one: when that is all that moved, nobody else wrote.
   const ours = ack.rev === progress.rev + (ack.applied > 0 ? 1 : 0)
-  const dated = withHubWords(settled, ack, outbox)
+  const dated = withHubDates(settled, ack, outbox)
   return ours ? { ...dated, rev: ack.rev } : dated
-}
-
-/** The acknowledged words as the hub holds them, date included; a word with a change still waiting keeps the phone's. */
-function withHubWords(progress: Progress, ack: Ack, outbox: readonly ProgressOp[]): Progress {
-  const waiting = new Set(outbox.flatMap((op) => (op.op === 'words' ? Object.keys(op.words) : [])))
-  const taken = Object.entries(ack.words).filter(([id, word]) => !waiting.has(id) && JSON.stringify(progress.words[id]) !== JSON.stringify(word))
-  return taken.length === 0 ? progress : { ...progress, words: { ...progress.words, ...Object.fromEntries(taken) } }
 }
 
 /**
@@ -263,7 +221,7 @@ export async function runSync(initial: SyncState, port: SyncPort, newId: () => s
       // A hub that has not read the map yet may still hold the old ids: they are moved before the two documents meet.
       const remote = fetched.progress === null ? emptyProgress(pair, now) : applyIdMap(fetched.progress, idMapOf(pair))
       progress = fetched.progress === null ? progress : adoptRemote(progress, remote, outbox)
-      outbox = withKeptWordOps(outbox, diffOps(remote, progress, newId), newId)
+      outbox = withKeptDatedOps(outbox, diffOps(remote, progress, newId), newId)
     }
     while (outbox.length > 0) await sendBatch(takeBatch(outbox).batch)
     return result(null)

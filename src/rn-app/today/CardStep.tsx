@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { Icon, KitScreenScroll } from '@dominevo/viewer-kit'
-import { Button } from '../kit.js'
+import { Button, SaveDiscardBar } from '../kit.js'
 import { RATING, type Rating } from '../../shared/fsrs.js'
 import { articleOf, profileOf } from '../../shared/languages/index.js'
 import { labelTerm, type CardView } from '../model/level-flow.js'
@@ -15,7 +15,9 @@ import { cardMeaningOf, friendOnCard } from '../model/dictionary/view.js'
 import { CreditLine, FalseFriendNotice } from '../dictionary/WordParts.js'
 import { isDictionaryId } from '../../shared/dictionary/ids.js'
 import { GenderBox } from '../review/GenderBox.js'
+import { CardHelp } from './CardHelp.js'
 import { GROUP_ICONS } from './PlanList.js'
+import { useCardHelp } from './use-card-help.js'
 import { useTheme } from '../theme.js'
 import { useAppT } from '../use-t.js'
 import { itemSpeechOf } from '../model/voice/listen-text.js'
@@ -61,6 +63,7 @@ export function CardStep({ card, group, intervals, saving, onRate, onSources, on
   const word = labelTerm(item, language)
   // The false friend of the word is on the back only: on the front it would give the answer away.
   const friend = friendOnCard(useCardFriends(), item.term, shown)
+  const help = useCardHelp(item, shown)
   const governs = governsOf(item)
   const governsLine = governs === null ? null : t(governs.preposition === null ? 'card.governsCase' : 'card.governs', { preposition: governs.preposition ?? '', case: t(`case.${governs.case}`) })
   return (
@@ -100,6 +103,7 @@ export function CardStep({ card, group, intervals, saving, onRate, onSources, on
                 </View>
               )}
               {friend === null ? null : <FalseFriendNotice entry={friend} testID="card-false-friend" />}
+              <CardHelp help={help} />
             </View>
           ) : (
             <View style={{ gap: spacing.lg }}>
@@ -111,27 +115,30 @@ export function CardStep({ card, group, intervals, saving, onRate, onSources, on
         {/* The meaning of a word added from the dictionary is the source's text: its credit is due where it is read. A lesson's card is ours. */}
         {shown && isDictionaryId(item.id) ? <CreditLine source={DICTIONARY_WORD_SOURCE} onSources={onSources} /> : null}
       </KitScreenScroll>
-      <View style={{ padding: spacing.xl, gap: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.backgroundElevated }}>
-        <SaveNoticeLine notice={saving} />
-        {shown ? (
-          <>
-            <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{t('session.remember')}</Text>
-            <View style={{ flexDirection: 'row', gap: spacing.md }}>
-              {RATINGS.map(([name, rating]) => (
-                <Pressable key={name} accessibilityRole="button" accessibilityLabel={`${t(`session.rate.${name}`)}${intervals === null ? '' : `, ${say(intervals[name])}`}`} onPress={() => onRate(rating)} testID={`rate-${name}`} style={{ flex: 1, alignItems: 'center', gap: spacing.xs, paddingVertical: spacing.lg, paddingHorizontal: spacing.sm, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}>
-                  <Text style={{ color: colors.foreground, fontSize: typography.size.lg, fontWeight: typography.weight.medium, textAlign: 'center' }}>{t(`session.rate.${name}`)}</Text>
-                  {intervals === null ? null : <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md, textAlign: 'center' }}>{say(intervals[name])}</Text>}
-                </Pressable>
-              ))}
-            </View>
-          </>
-        ) : (
-          <>
-            <Button label={t('card.turn')} onPress={() => setShown(true)} size="lg" testID="card-show" />
-            {onStop === undefined ? null : <Button label={t('train.stop')} kind="secondary" onPress={onStop} testID="train-stop" />}
-          </>
-        )}
-      </View>
+      {/* A note being written is saved or left first: rating the card would lose it. */}
+      {help.dirty ? <SaveDiscardBar onSave={help.save} onDiscard={help.discard} message={t('card.noteSave')} dirty /> : (
+        <View style={{ padding: spacing.xl, gap: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.backgroundElevated }}>
+          <SaveNoticeLine notice={saving} />
+          {shown ? (
+            <>
+              <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{t('session.remember')}</Text>
+              <View style={{ flexDirection: 'row', gap: spacing.md }}>
+                {RATINGS.map(([name, rating]) => (
+                  <Pressable key={name} accessibilityRole="button" accessibilityLabel={`${t(`session.rate.${name}`)}${intervals === null ? '' : `, ${say(intervals[name])}`}`} onPress={() => onRate(rating)} testID={`rate-${name}`} style={{ flex: 1, alignItems: 'center', gap: spacing.xs, paddingVertical: spacing.lg, paddingHorizontal: spacing.sm, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}>
+                    <Text style={{ color: colors.foreground, fontSize: typography.size.lg, fontWeight: typography.weight.medium, textAlign: 'center' }}>{t(`session.rate.${name}`)}</Text>
+                    {intervals === null ? null : <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md, textAlign: 'center' }}>{say(intervals[name])}</Text>}
+                  </Pressable>
+                ))}
+              </View>
+            </>
+          ) : (
+            <>
+              <Button label={t('card.turn')} onPress={() => setShown(true)} size="lg" testID="card-show" />
+              {onStop === undefined ? null : <Button label={t('train.stop')} kind="secondary" onPress={onStop} testID="train-stop" />}
+            </>
+          )}
+        </View>
+      )}
     </View>
   )
 }

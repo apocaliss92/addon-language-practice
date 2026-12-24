@@ -10,6 +10,7 @@ import { applyIdMap, idMapOf } from './id-maps.js'
 import { capMistakes, MistakeSchema } from './mistakes.js'
 import { isDictionaryId } from './dictionary/ids.js'
 import { capWords, StoredWordSchema } from './dictionary/review-words.js'
+import { capNotes, NoteSchema } from './notes.js'
 import {
   ACTIVITIES,
   activitiesFrom,
@@ -200,6 +201,7 @@ export function readProgress(raw: unknown, fallbackPair: string | null, now: Dat
     daily: normalizeDaily(readDaily(source['daily'], dropped)),
     mistakes: capMistakes(readMap(source['mistakes'], MistakeSchema, 'mistakes', dropped)),
     words: capWords(readWords(source['words'], dropped)),
+    notes: capNotes(readMap(source['notes'], NoteSchema, 'notes', dropped)),
     reminder: readOr(ReminderSchema, source['reminder'], DEFAULT_REMINDER, 'reminder', dropped),
     reviewMinutes: readOr(ReviewMinutesSchema, source['reviewMinutes'], DEFAULT_REVIEW_MINUTES, 'reviewMinutes', dropped),
     reviewMinutesToday: readOr(ReviewTodaySchema, source['reviewMinutesToday'] ?? null, null, 'reviewMinutesToday', dropped),
