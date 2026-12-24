@@ -91,6 +91,32 @@ describe('the published course', () => {
     expect(all.every((c) => formKindOf(c.id) === c.kind)).toBe(true)
   })
 
+  const termOf = (card: FormCard): string => {
+    const item: unknown = JSON.parse(stored.get(card.itemId) ?? '{}')
+    return typeof item === 'object' && item !== null && 'term' in item && typeof item.term === 'string' ? item.term : ''
+  }
+  const asked = (kind: FormCard['kind']): ReadonlySet<string> => new Set(all.filter((c) => c.kind === kind).map(termOf))
+
+  it('asks only the participle of a verb whose auxiliary turns on its meaning or its object (`ist gefahren`, `hat den Bus gefahren`)', () => {
+    for (const term of ['fahren', 'fliegen', 'frieren', 'laufen']) {
+      const perfect = all.filter((c) => c.kind === 'perfect' && termOf(c) === term)
+      expect(perfect, term).toHaveLength(1)
+      expect(perfect[0]?.answer.split(' '), term).toHaveLength(1)
+    }
+  })
+
+  it('does not ask a plural German writes in two ways, one unchanged after a number, or one hardly ever said', () => {
+    const plurals = asked('plural')
+    for (const term of ['Mund', 'Junge', 'Ding', 'Laden', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lager', 'Motor', 'Picknick', 'Briefkasten', 'Stück', 'Grad', 'Glas', 'Paar', 'Bier', 'Kaffee', 'Tee', 'Mittwoch', 'Montag', 'Sonntag']) expect(plurals.has(term), term).toBe(false)
+    expect(plurals.has('Hund')).toBe(true)
+  })
+
+  it('does not ask a comparative with a second form as right (`trockener`, `trockner`)', () => {
+    const comparatives = asked('comparative')
+    for (const term of ['trocken', 'sauber', 'lecker', 'sicher', 'wenig']) expect(comparatives.has(term), term).toBe(false)
+    expect(comparatives.has('klein')).toBe(true)
+  })
+
   it('asks only for text that is written in the content', () => {
     for (const card of all) {
       const item = stored.get(card.itemId) ?? ''
