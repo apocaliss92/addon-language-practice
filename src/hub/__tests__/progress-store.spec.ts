@@ -45,7 +45,7 @@ describe('ProgressStore', () => {
   it('declares its collections under the addon name', async () => {
     const door = memoryDoor()
     await new ProgressStore(door).init()
-    expect(door.declared).toEqual(['language-practice:progress', 'language-practice:progress-shards', 'language-practice:reminder-days', 'language-practice:progress-damaged', 'language-practice:pair-choice'])
+    expect(door.declared).toEqual(['language-practice:progress', 'language-practice:progress-shards', 'language-practice:reminder-days', 'language-practice:progress-damaged', 'language-practice:pair-choice', 'language-practice:reminder-raised', 'language-practice:reminder-postponed'])
   })
 
   it('never keys a collection on one column: the engine would store its own row id there instead of the person', async () => {

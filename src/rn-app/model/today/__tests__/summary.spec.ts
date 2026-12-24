@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { recordReviewMinutes } from '../../../../shared/progress.js'
-import { markerText, markersOf, parseMarker } from '../markers.js'
+import { markerText, markersOf, parseMarker } from '../../../../shared/markers.js'
 import { activityOf, activityStates, toggled, usableActivities } from '../activities.js'
 import { intervalOf, intervalsOf } from '../intervals.js'
 import { effectiveLength, parseLength, serialiseLength } from '../length.js'

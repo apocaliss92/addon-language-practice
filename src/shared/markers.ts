@@ -1,4 +1,4 @@
-import { MAX_ID_LENGTH } from '../../../shared/progress.js'
+import { MAX_ID_LENGTH } from './progress.js'
 
 /**
  * What the daily review writes into `daily[day]`, one id per entry done: the way it ended, then the run of the

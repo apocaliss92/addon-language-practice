@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { recordAnswer } from '../../../../shared/progress.js'
 import { isDueOn } from '../due.js'
-import { parseMarker } from '../markers.js'
+import { parseMarker } from '../../../../shared/markers.js'
 import { buildPlan } from '../plan.js'
 import { standingsOf } from '../mistakes.js'
 import { groupStats } from '../stats.js'

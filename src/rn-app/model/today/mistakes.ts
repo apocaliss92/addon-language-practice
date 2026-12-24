@@ -1,6 +1,6 @@
 import { effectiveStanding, legacyMistakes, type Mistake } from '../../../shared/mistakes.js'
 import type { Progress } from '../../../shared/progress.js'
-import { markersOf } from './markers.js'
+import { markersOf } from '../../../shared/markers.js'
 import { lastAnswer, type PoolExercise } from './pool.js'
 
 /** What the learner knows of one exercise: it was answered at some point, whether it is a mistake, and the wrong answer that was shown. */

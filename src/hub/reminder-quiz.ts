@@ -12,6 +12,7 @@ import { isLiveWord, wordOfCard } from '../shared/dictionary/review-words.js'
 import { recogniseCard } from '../shared/id-maps.js'
 import { profileOf, shownTerm } from '../shared/languages/index.js'
 import { dayKey, dueWordIds, type Progress } from '../shared/progress.js'
+import { sentenceAnsweredOn } from '../shared/notification-review.js'
 import { meaningOf } from '../shared/sentences/meaning.js'
 import { makesSentences, NOTIFICATION_OPTIONS, sentenceCards, type SentenceCard } from '../shared/sentences/sentence-cards.js'
 import { seedOf, shuffledOrder } from '../shared/shuffle.js'
@@ -170,11 +171,6 @@ function wordStep(asked: Asked, taught: readonly Taught[], progress: Progress, s
   return correct === undefined ? null : { step, kind: 'word', cardId: asked.cardId, subject: asked.subject, choices, correct }
 }
 
-/** Whether the learner answered this sentence card on `day`, in the app or in a notification. */
-function answeredOn(progress: Progress, day: string, cardId: string): boolean {
-  return (progress.daily[day] ?? []).some((marker) => marker.slice(marker.indexOf('/') + 1) === cardId)
-}
-
 function sentenceStep(input: QuizInput, step: string): QuizStep | null {
   const { modules, progress, now, occurrenceKey } = input
   if (!progress.activities.includes('sentences') || !makesSentences(modules[0]?.to ?? null)) return null
@@ -184,7 +180,7 @@ function sentenceStep(input: QuizInput, step: string): QuizStep | null {
     card.explanation.length <= MAX_REVEAL_TEXT &&
     card.options.length === NOTIFICATION_OPTIONS &&
     card.options.includes(card.answer) &&
-    !answeredOn(progress, day, card.id)
+    !sentenceAnsweredOn(progress, day, card.id)
   const cards = sentenceCards({ modules, accepts: (itemId) => progress.cards[recogniseCard(itemId)] !== undefined, options: NOTIFICATION_OPTIONS }).filter(fits)
   const card = cards[shuffledOrder(cards.length, `${occurrenceKey}:sentence`)[0] ?? 0]
   if (card === undefined) return null

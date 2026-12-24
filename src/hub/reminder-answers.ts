@@ -1,0 +1,86 @@
+/**
+ * What the learner answered inside a study reminder, as the notification centre hands it over: a guessed word or
+ * sentence (`step`), or one of the two "later" buttons (`choice`). The hand-over is at least once, so every answer
+ * is applied once whatever the number of calls, and everything it needs is read from the store: nothing is in memory.
+ */
+import { NOTIFICATION_ANSWERS_CALLER, type NotificationAnswerDeliverInput, type NotificationAnswerDeliverOutput } from '@dominevo/types'
+import type { NotificationReview } from '../shared/notification-review.js'
+import { dayKey, type Progress } from '../shared/progress.js'
+import { FALLBACK_ZONE } from '../shared/time-zone.js'
+import type { NotificationReviewOutcome } from './progress-store.js'
+import { HOUR_MS, type Postponement, type RaisedRow, type RaisedStep, type ReminderLedger } from './reminder-ledger.js'
+import { isPostponeChoice, POSTPONE_CHOICES, type PostponeChoice } from './reminder-text.js'
+
+/** The part of the progress store an answer needs. */
+export interface AnswerStore {
+  get(userId: string, pair: string): Promise<Progress | null>
+  reviewFromNotification(userId: string, pair: string, answerId: string, review: NotificationReview): Promise<NotificationReviewOutcome>
+}
+
+export interface AnswerDeps {
+  readonly store: AnswerStore
+  readonly ledger: Pick<ReminderLedger, 'raised' | 'putRaised' | 'postpone'>
+}
+
+/** The caller stamp the transport put on a hand-over, or null: read off the input, where the generated router leaves it. */
+export function callerOf(input: object): string | null {
+  const raw: unknown = Reflect.get(input, 'callerAddonId')
+  return typeof raw === 'string' && raw.length > 0 ? raw : null
+}
+
+const ACCEPTED: NotificationAnswerDeliverOutput = { status: 'accepted' }
+const ignored = (reason: string): NotificationAnswerDeliverOutput => ({ status: 'ignored', reason })
+
+async function stepAnswered(deps: AnswerDeps, row: RaisedRow, input: NotificationAnswerDeliverInput): Promise<NotificationAnswerDeliverOutput> {
+  const step = row.steps.find((s) => s.step === input.stepId)
+  if (step === undefined) return ignored('unknown-step')
+  if (step.applied === input.answerId) return ACCEPTED
+  if (step.applied !== undefined) return ignored('already-answered')
+  const right = input.correct ?? input.choiceId === step.correct
+  const shown = step.texts?.[input.choiceId]
+  const review: NotificationReview = {
+    kind: step.kind,
+    cardId: step.cardId,
+    ...(step.lessonId === undefined ? {} : { lessonId: step.lessonId }),
+    right,
+    ...(shown === undefined ? {} : { shown }),
+    at: new Date(input.answeredAt),
+  }
+  // A store failure throws from here: the centre hands the answer over again.
+  const outcome = await deps.store.reviewFromNotification(row.userId, row.pair, input.answerId, review)
+  if (outcome !== 'applied') return ignored(outcome)
+  const marked: readonly RaisedStep[] = row.steps.map((s) => (s.step === step.step ? { ...s, applied: input.answerId } : s))
+  await deps.ledger.putRaised({ ...row, steps: [...marked] })
+  return ACCEPTED
+}
+
+async function postponementFor(deps: AnswerDeps, row: RaisedRow, choice: PostponeChoice, answeredAt: number): Promise<Postponement> {
+  if (choice === POSTPONE_CHOICES.hour) return { userId: row.userId, kind: 'at', dueAt: answeredAt + HOUR_MS, seq: row.seq, pair: row.pair }
+  const zone = (await deps.store.get(row.userId, row.pair))?.reminder.timeZone ?? FALLBACK_ZONE
+  return { userId: row.userId, kind: 'morning', fromDay: dayKey(new Date(answeredAt), zone), seq: row.seq, pair: row.pair }
+}
+
+async function choiceTapped(deps: AnswerDeps, row: RaisedRow, input: NotificationAnswerDeliverInput): Promise<NotificationAnswerDeliverOutput> {
+  if (!isPostponeChoice(input.choiceId)) return ignored('unknown-choice')
+  if (row.postponed?.answerId === input.answerId) return ACCEPTED
+  // One choice per reminder stands: the first one tapped.
+  if (row.postponed !== null) return ignored('already-postponed')
+  // The time is counted from the tap, not from this call: a hand-over that comes late is due at the next tick.
+  await deps.ledger.postpone(await postponementFor(deps, row, input.choiceId, input.answeredAt))
+  await deps.ledger.putRaised({ ...row, postponed: { choice: input.choiceId, answerId: input.answerId, at: input.answeredAt } })
+  return ACCEPTED
+}
+
+/**
+ * One answer. `accepted` and `ignored` are both final; a throw is handed over again. `caller` is the transport's
+ * stamp (`callerOf`): only the notification centre hands answers over, anyone else is refused.
+ */
+export async function deliverAnswer(deps: AnswerDeps, input: NotificationAnswerDeliverInput, caller: string | null): Promise<NotificationAnswerDeliverOutput> {
+  if (caller !== NOTIFICATION_ANSWERS_CALLER) throw new Error('an answer is taken from the notification centre only')
+  // The row is looked up by the person who answered: a member of a group the reminder was not raised for has none.
+  const row = await deps.ledger.raised(input.userId, input.occurrenceKey)
+  if (row === null) return ignored('not-raised-for-this-person')
+  if (input.kind === 'step') return stepAnswered(deps, row, input)
+  if (input.kind === 'choice') return choiceTapped(deps, row, input)
+  return ignored('unknown-kind')
+}

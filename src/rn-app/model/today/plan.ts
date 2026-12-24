@@ -3,7 +3,7 @@ import { recogniseCard } from '../../../shared/id-maps.js'
 import { isCardShown, type Progress, type ReviewMinutes } from '../../../shared/progress.js'
 import { activityOf } from './activities.js'
 import { isDueOn } from './due.js'
-import { markersOf, type Marker } from './markers.js'
+import { markersOf, type Marker } from '../../../shared/markers.js'
 import { standingsOf } from './mistakes.js'
 import type { PoolExercise } from './pool.js'
 

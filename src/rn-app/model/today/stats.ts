@@ -1,6 +1,6 @@
 import type { Progress } from '../../../shared/progress.js'
 import { reviewMinutesOn } from '../../../shared/progress.js'
-import { markersOf } from './markers.js'
+import { markersOf } from '../../../shared/markers.js'
 import type { GroupId, Plan } from './plan.js'
 
 /** What one group of the plan shows: how many are done, and for the mistakes how many of the answered were right. */

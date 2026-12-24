@@ -13,8 +13,10 @@
 import type { SettingsStoreClient } from '@dominevo/types'
 import { assemble, valuesToWrite } from '../shared/layout.js'
 import { emptyProgress, type Progress } from '../shared/progress.js'
-import { applyOps, ackOf, type Ack, type ProgressOp } from '../shared/progress-ops.js'
+import { reviewFromNotification, type NotificationReview } from '../shared/notification-review.js'
+import { applyOps, ackOf, diffOps, type Ack, type ProgressOp } from '../shared/progress-ops.js'
 import { fingerprint, readProgress, type ReadProgress } from '../shared/progress-read.js'
+import { ReminderLedger } from './reminder-ledger.js'
 
 /** The earlier layout: one row per (user, pair) holding the whole document. Read and moved, never written. */
 export const PROGRESS_COLLECTION = 'language-practice:progress'
@@ -148,16 +150,26 @@ interface Loaded {
   readonly values: ReadonlyMap<string, string>
 }
 
+/** What became of an answer given inside a notification: applied, or why not (`reviewFromNotification` of the shared model). */
+export type NotificationReviewOutcome = 'applied' | 'no-card' | 'reviewed-today'
+
+/** An operation id may be 64 characters long, and an answer id is that long by itself: its head, then the place of the operation. */
+const answerOpId = (answerId: string, place: number): string => `na:${answerId.slice(0, 56)}:${place}`
+
 export class ProgressStore {
   /** One write at a time per (user, pair): the shards are read, changed and written back. */
   private readonly queues = new Map<string, Promise<unknown>>()
+  /** The reminders raised and postponed: rows of this store, declared and removed with it. */
+  readonly reminders: ReminderLedger
 
   constructor(
     private readonly door: StoreDoor,
     private readonly now: () => Date = () => new Date(),
     private readonly onDamaged: (userId: string, pair: string, parts: string) => void = () => undefined,
     private readonly limits: IdLimits = { cards: MAX_CARDS, lessons: MAX_LESSONS },
-  ) {}
+  ) {
+    this.reminders = new ReminderLedger(door)
+  }
 
   async init(): Promise<void> {
     await this.door.declare({
@@ -211,6 +223,7 @@ export class ProgressStore {
       ],
       primaryKey: ['userId', 'scope'],
     })
+    await this.reminders.declare()
     await this.moveOldRows()
   }
 
@@ -327,30 +340,55 @@ export class ProgressStore {
    * fails nothing is changed.
    */
   apply(userId: string, pair: string, ops: readonly ProgressOp[]): Promise<Ack> {
+    return this.serial(`${userId}\u0000${pair}`, async () => this.commit(userId, pair, await this.load(userId, pair), ops))
+  }
+
+  /**
+   * An answer given inside a study reminder, applied once. It runs in the same queue as a phone's batch, so the
+   * check "was this reviewed today?" and the write are one step. The changes go in as operations named after the
+   * answer: the same answer handed over twice finds them applied, and once those ids have rolled out of the
+   * remembered window the review of that day itself says so.
+   */
+  reviewFromNotification(userId: string, pair: string, answerId: string, review: NotificationReview): Promise<NotificationReviewOutcome> {
     return this.serial(`${userId}\u0000${pair}`, async () => {
-      const { read, values } = await this.load(userId, pair)
-      if (isNewer(read)) throw new NewerDocument()
-      if (values.has(HEAD) && (read === null || read.dropped.length > 0)) {
-        await this.keepRawIfRepaired(userId, pair, Object.fromEntries(values), read)
-      }
-      const base = read?.progress ?? emptyProgress(pair, this.now())
-      const known = parseIds(values.get(APPLIED))
-      const result = applyOps(base, ops, known, this.now())
-      const cards = Object.keys(result.progress.cards).length
-      const lessons = Object.keys(result.progress.completed).length
-      if (cards > this.limits.cards) throw new TooManyIds(`too many cards: ${cards} is past ${this.limits.cards}`)
-      if (lessons > this.limits.lessons) throw new TooManyIds(`too many lessons: ${lessons} is past ${this.limits.lessons}`)
-      // Shards that were not whole are written again from what could be read, so the raw copy is kept once and the next batch finds a working shard.
-      const repair = values.has(HEAD) && read !== null && read.dropped.length > 0
-      const writes = new Map(valuesToWrite(repair ? null : (read?.progress ?? null), result.progress))
-      if (repair) {
-        // A stored shard nothing could be read from is removed (its raw copy is kept), not left to be copied again.
-        const rewritten = new Set([...writes.keys()].map(shardKeyOf))
-        for (const name of values.keys()) if (name !== HEAD && name !== APPLIED && !rewritten.has(name)) writes.set(`${pair}:${name}`, null)
-      }
-      await this.write(userId, pair, writes, result.progress, result.appliedIds)
-      return ackOf(result.progress, result.applied, ops)
+      const loaded = await this.load(userId, pair)
+      if (isNewer(loaded.read)) throw new NewerDocument()
+      if (parseIds(loaded.values.get(APPLIED)).includes(answerOpId(answerId, 0))) return 'applied'
+      const base = loaded.read?.progress
+      if (base === undefined) return 'no-card'
+      const result = reviewFromNotification(base, review)
+      if (result.status !== 'apply') return result.status
+      let place = 0
+      const ops = diffOps(base, result.progress, () => answerOpId(answerId, place++))
+      if (ops.length === 0) return 'reviewed-today'
+      await this.commit(userId, pair, loaded, ops)
+      return 'applied'
     })
+  }
+
+  /** The body of a write, inside the learner's queue: applies the operations to what was loaded and stores what changed. */
+  private async commit(userId: string, pair: string, { read, values }: Loaded, ops: readonly ProgressOp[]): Promise<Ack> {
+    if (isNewer(read)) throw new NewerDocument()
+    if (values.has(HEAD) && (read === null || read.dropped.length > 0)) {
+      await this.keepRawIfRepaired(userId, pair, Object.fromEntries(values), read)
+    }
+    const base = read?.progress ?? emptyProgress(pair, this.now())
+    const known = parseIds(values.get(APPLIED))
+    const result = applyOps(base, ops, known, this.now())
+    const cards = Object.keys(result.progress.cards).length
+    const lessons = Object.keys(result.progress.completed).length
+    if (cards > this.limits.cards) throw new TooManyIds(`too many cards: ${cards} is past ${this.limits.cards}`)
+    if (lessons > this.limits.lessons) throw new TooManyIds(`too many lessons: ${lessons} is past ${this.limits.lessons}`)
+    // Shards that were not whole are written again from what could be read, so the raw copy is kept once and the next batch finds a working shard.
+    const repair = values.has(HEAD) && read !== null && read.dropped.length > 0
+    const writes = new Map(valuesToWrite(repair ? null : (read?.progress ?? null), result.progress))
+    if (repair) {
+      // A stored shard nothing could be read from is removed (its raw copy is kept), not left to be copied again.
+      const rewritten = new Set([...writes.keys()].map(shardKeyOf))
+      for (const name of values.keys()) if (name !== HEAD && name !== APPLIED && !rewritten.has(name)) writes.set(`${pair}:${name}`, null)
+    }
+    await this.write(userId, pair, writes, result.progress, result.appliedIds)
+    return ackOf(result.progress, result.applied, ops)
   }
 
   async reminderCandidates(): Promise<readonly ReminderCandidate[]> {
@@ -380,6 +418,7 @@ export class ProgressStore {
   /** Everything one user has here (the user is gone). Returns the number of stored shard rows removed. */
   async deleteUser(userId: string): Promise<number> {
     await this.door.deleteWhere(REMINDED_COLLECTION, { userId })
+    await this.reminders.deleteUser(userId)
     await this.door.deleteWhere(CHOICE_COLLECTION, { userId })
     await this.door.deleteWhere(DAMAGED_COLLECTION, { userId })
     await this.door.deleteWhere(PROGRESS_COLLECTION, { userId })

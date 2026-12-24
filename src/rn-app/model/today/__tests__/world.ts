@@ -4,7 +4,7 @@ import type { ActivityId, Exercise, Level } from '../../../../shared/content-sch
 import { recogniseCard } from '../../../../shared/id-maps.js'
 import { choice, fill, reading, listening } from '../../__tests__/make.js'
 import type { PoolExercise } from '../pool.js'
-import { markerText, type MarkerKind } from '../markers.js'
+import { markerText, type MarkerKind } from '../../../../shared/markers.js'
 
 export const ZONE = 'UTC'
 export const DAY = '2030-03-10'
