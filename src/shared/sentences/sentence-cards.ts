@@ -70,8 +70,12 @@ interface Gap {
   readonly next: string
 }
 
+/** The end of one sentence and the start of another: a card carries one sentence, and a text of two has a summary for its translation. */
+const SECOND_SENTENCE = /(?<!\d)[.!?]["“»]?\s+\p{Lu}/u
+
 /** The sentence with its preposition taken out, or null when the gap would not be certain. */
 function gapOf(text: string, preposition: string): Gap | null {
+  if (SECOND_SENTENCE.test(text)) return null
   const words = text.split(' ')
   const bare = (word: string): string => word.replace(/[^\p{L}]/gu, '').toLowerCase()
   const at = words.findIndex((word) => word === preposition)

@@ -10,7 +10,7 @@ import { BLANK } from '../content/exercise.js'
 import type { Adjective, LessonItem, Noun, Verb } from '../content/item.js'
 import { profileOf, shownTerm } from '../languages/index.js'
 import { meaningOf } from '../sentences/meaning.js'
-import { EITHER_AUXILIARY, RARE_PLURALS, TWO_RIGHT_FORMS } from './doubtful.js'
+import { EITHER_AUXILIARY, RARE_COMPARATIVES, RARE_PLURALS, TWO_RIGHT_FORMS } from './doubtful.js'
 import { formTexts, type FormTexts } from './texts.js'
 
 export const FORM_KINDS = ['present', 'perfect', 'preterite', 'plural', 'comparative'] as const
@@ -109,7 +109,7 @@ function pluralOf(noun: Noun, lemma: string, article: string, texts: FormTexts):
 
 function comparativeOf(adjective: Adjective, texts: FormTexts): readonly Asked[] {
   const { term, comparative, superlative } = adjective
-  if (comparative === undefined) return []
+  if (comparative === undefined || RARE_COMPARATIVES.has(term)) return []
   return [{ kind: 'comparative', key: 'comparative', prompt: `${term}, ${BLANK}`, answer: comparative, full: `${term}, ${comparative}`, hint: texts.comparative(meaningOf(adjective, term)), explanation: texts.whyComparative(term, superlative ?? null) }]
 }
 

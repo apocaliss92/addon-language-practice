@@ -20,5 +20,6 @@ const EN: SentenceTexts = {
 /** The explanation in the known language; in English for a course written in a language that has no texts here yet. */
 export function whyPreposition(known: Language, lemma: string, preposition: string, governed: Case, meaning: string): string {
   const texts = known === 'it' ? IT : EN
-  return texts.why(lemma, preposition, texts.cases[governed], meaning)
+  // A meaning that ends an abbreviation (`bei + dat.`) brings its own full stop.
+  return texts.why(lemma, preposition, texts.cases[governed], meaning.replace(/\.$/, ''))
 }

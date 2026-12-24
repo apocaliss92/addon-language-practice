@@ -29,6 +29,11 @@ describe('a sentence with its preposition taken out', () => {
     expect(inside?.explanation).toMatch(/Significa: aspettare\.$/)
     const [plain] = cardsOf({ ...warten('Ich warte auf Anna.'), meaning: 'scambiare (per)' })
     expect(plain?.explanation).toMatch(/Significa: scambiare \(per\)\.$/)
+    const [short] = cardsOf({ ...warten('Ich warte auf Anna.'), meaning: 'aspettare; il luogo: in + dat.' })
+    expect(short?.explanation).toMatch(/in \+ dat\.$/)
+    expect(short?.explanation).not.toMatch(/\.\.$/)
+    const [date] = cardsOf(warten('Ich warte am 3. Mai auf Anna.'))
+    expect(date?.sentence).toBe('Ich warte am 3. Mai ___ Anna.')
   })
 
   it('is made only where the gap is certain', () => {
@@ -38,6 +43,7 @@ describe('a sentence with its preposition taken out', () => {
     none('Auf den Bus warte ich.') // the first word
     none('Ich warte auf dem Bahnhof.') // the case is not the one the word governs: a place
     none('Er wartet darauf.') // no word of its own
+    none('Ich warte auf den Bus. Heute kommt er nicht.') // two sentences
     none('Er macht das Licht auf.') // nothing after it
     none('Er wartet auf acht Leute.') // no noun phrase that can be read
   })

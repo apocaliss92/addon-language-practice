@@ -8,27 +8,29 @@ import type { FormKind } from './form-cards.js'
 export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = {
   // backst / bäckst; ich handle / handele, and the like.
   present: new Set(['backen', 'handeln', 'zweifeln', 'lagern', 'erweitern']),
-  // The perfect of a modal verb is normally made with its infinitive (hat kommen können), not with the stored participle.
-  perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen']),
-  // backte / buk.
-  preterite: new Set(['backen']),
+  // The perfect of a modal verb is normally made with its infinitive (hat kommen können), not with the stored participle; gesendet / gesandt.
+  perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen', 'senden']),
+  // backte / buk, sendete / sandte.
+  preterite: new Set(['backen', 'senden']),
   plural: new Set([
     // Pizzas / Pizzen, Konten / Kontos, Balkone / Balkons.
     ...['Pizza', 'Konto', 'Balkon', 'Karton', 'Parfüm', 'Zahnpasta', 'Denkmal', 'Geschmack', 'Park', 'Schal', 'Stau', 'Thema', 'Risiko', 'Visum', 'Wort', 'Taxi', 'Onkel'],
-    // A second plural the dictionaries list beside the stored one: Münder / Munde, Motoren / Motore, Lager / Läger, Picknicks / Picknicke, Briefkästen / Briefkasten, Läden / Laden.
-    ...['Mund', 'Motor', 'Lager', 'Picknick', 'Briefkasten', 'Laden'],
-    // A second plural by region or in everyday speech: Jungen / Jungs, Dinge / Dinger, Cremes / Cremen, Wagen / Wägen.
-    ...['Junge', 'Ding', 'Creme', 'Sonnencreme', 'Krankenwagen'],
-    // After a number the word stays as it is: `drei Euro`, `zwei Stück`, `zehn Grad`, `zwei Glas Wein`, `drei Paar Schuhe`, `zwei Bier`, `zwei Kaffee`.
-    ...['Euro', 'Cent', 'Gramm', 'Kilo', 'Stück', 'Grad', 'Glas', 'Paar', 'Bier', 'Kaffee', 'Tee'],
+    // A second plural the dictionaries list beside the stored one: Motoren / Motore, Lager / Läger, Picknicks / Picknicke, Briefkästen / Briefkasten, Läden / Laden,
+    // Streiks / Streike, Schwäger / Schwager, Passwörter / Passworte.
+    // `Mund` is asked: its other plurals are marked rare or poetic, and a second form counts only when a dictionary lists it unmarked.
+    ...['Motor', 'Lager', 'Picknick', 'Briefkasten', 'Laden', 'Streik', 'Schwager', 'Passwort'],
+    // A second plural by region or in everyday speech: Jungen / Jungs, Dinge / Dinger, Cremes / Cremen, Wagen / Wägen, Waggons / Waggone.
+    ...['Junge', 'Ding', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon'],
+    // After a number the word stays as it is: `drei Euro`, `zwei Stück`, `zehn Grad`, `drei Paar Schuhe`, `zwei Bier`, `zwei Kaffee`.
+    // `Glas` is asked: the card writes the article (`die ___`), and with it only `Gläser` is right.
+    ...['Euro', 'Cent', 'Gramm', 'Kilo', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee'],
   ]),
   comparative: new Set([
     // nasser / nässer, gesünder / gesunder.
     ...['nass', 'glatt', 'schmal', 'gesund', 'ungesund'],
-    // The `e` of the ending may go: trockener / trockner, sauberer / saubrer, leckerer / leckrer, sicherer / sichrer.
-    ...['trocken', 'sauber', 'lecker', 'sicher'],
-    // weniger / minder.
-    'wenig',
+    // The `e` of the ending may go where a dictionary lists both: sauberer / saubrer, leckerer / leckrer, sicherer / sichrer, bitterer / bittrer.
+    // `trocken` is asked like `offen` and `selten`: no dictionary lists `trockner`. So is `wenig`: `minder` is a word of its own.
+    ...['sauber', 'lecker', 'sicher', 'bitter'],
   ]),
 }
 
@@ -37,10 +39,24 @@ export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = 
  * only the participle is asked. `Er ist nach Rom gefahren` and `er hat den Bus gefahren`, `ist geflogen` and
  * `hat die Maschine geflogen`, `ich habe gefroren` and `der See ist gefroren`, `ist gelaufen` and `hat sich eine Blase gelaufen`.
  */
-export const EITHER_AUXILIARY: ReadonlySet<string> = new Set(['schwimmen', 'tauchen', 'klettern', 'joggen', 'stehen', 'liegen', 'sitzen', 'hängen', 'fahren', 'fliegen', 'frieren', 'laufen'])
+export const EITHER_AUXILIARY: ReadonlySet<string> = new Set([
+  ...['schwimmen', 'tauchen', 'klettern', 'joggen', 'stehen', 'liegen', 'sitzen', 'hängen', 'fahren', 'fliegen', 'frieren', 'laufen'],
+  // `Das Eis ist geschmolzen` and `die Sonne hat das Eis geschmolzen`, `das Haus ist verbrannt` and `er hat den Brief verbrannt`, `hat` or `ist gesurft`.
+  ...['schmelzen', 'verbrennen', 'surfen'],
+])
 
-/** Nouns whose plural is written in the content and hardly ever said: the months and the days of the week (`jeden Mittwoch`, `mittwochs`). */
+/**
+ * Nouns whose plural is written in the content and hardly ever said: the months and the days of the week (`jeden Mittwoch`,
+ * `mittwochs`), and the nouns whose own meaning tells the learner they are nearly always singular (`Herkünfte`, `Verbräuche`).
+ */
 export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'],
   ...['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+  ...['Wirklichkeit', 'Sicherheit', 'Himmel', 'Vergangenheit', 'Klimawandel', 'Erwärmung', 'Verbrauch', 'Anzahl', 'Zunahme', 'Sonnenenergie', 'Windkraft'],
+  ...['Erdöl', 'Atomkraft', 'Nahverkehr', 'Trockenheit', 'Spam', 'Privatsphäre', 'Betrug', 'Mitte', 'Gastfreundschaft', 'Herkunft'],
+  // The dictionary marks the plural rare: `Frühstücke`.
+  'Frühstück',
 ])
+
+/** Adjectives whose comparative is written in the content and hardly ever said: the dictionary marks it rare (`bereiter`, `erleichterter`). */
+export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig'])

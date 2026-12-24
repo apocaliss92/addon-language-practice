@@ -98,7 +98,7 @@ describe('the published course', () => {
   const asked = (kind: FormCard['kind']): ReadonlySet<string> => new Set(all.filter((c) => c.kind === kind).map(termOf))
 
   it('asks only the participle of a verb whose auxiliary turns on its meaning or its object (`ist gefahren`, `hat den Bus gefahren`)', () => {
-    for (const term of ['fahren', 'fliegen', 'frieren', 'laufen']) {
+    for (const term of ['fahren', 'fliegen', 'frieren', 'laufen', 'schmelzen', 'verbrennen', 'surfen']) {
       const perfect = all.filter((c) => c.kind === 'perfect' && termOf(c) === term)
       expect(perfect, term).toHaveLength(1)
       expect(perfect[0]?.answer.split(' '), term).toHaveLength(1)
@@ -107,14 +107,29 @@ describe('the published course', () => {
 
   it('does not ask a plural German writes in two ways, one unchanged after a number, or one hardly ever said', () => {
     const plurals = asked('plural')
-    for (const term of ['Mund', 'Junge', 'Ding', 'Laden', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lager', 'Motor', 'Picknick', 'Briefkasten', 'Stück', 'Grad', 'Glas', 'Paar', 'Bier', 'Kaffee', 'Tee', 'Mittwoch', 'Montag', 'Sonntag']) expect(plurals.has(term), term).toBe(false)
-    expect(plurals.has('Hund')).toBe(true)
+    for (const term of ['Junge', 'Ding', 'Laden', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon', 'Lager', 'Motor', 'Picknick', 'Briefkasten', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee', 'Mittwoch', 'Montag', 'Sonntag', 'Streik', 'Passwort', 'Herkunft', 'Verbrauch', 'Frühstück']) expect(plurals.has(term), term).toBe(false)
+    // A second plural the dictionaries mark rare or poetic (`Munde`) does not count, nor does the form after a number when the article is written (`die Gläser`).
+    for (const term of ['Hund', 'Mund', 'Glas']) expect(plurals.has(term), term).toBe(true)
   })
 
-  it('does not ask a comparative with a second form as right (`trockener`, `trockner`)', () => {
+  it('does not ask a comparative with a second form as right (`sauberer`, `saubrer`), and asks one whose second form no dictionary lists', () => {
     const comparatives = asked('comparative')
-    for (const term of ['trocken', 'sauber', 'lecker', 'sicher', 'wenig']) expect(comparatives.has(term), term).toBe(false)
-    expect(comparatives.has('klein')).toBe(true)
+    for (const term of ['sauber', 'lecker', 'sicher', 'bitter']) expect(comparatives.has(term), term).toBe(false)
+    for (const term of ['klein', 'trocken', 'wenig']) expect(comparatives.has(term), term).toBe(true)
+  })
+
+  it('does not ask a comparative the dictionary marks rare (`bereiter`)', () => {
+    for (const term of ['bereit', 'erleichtert', 'anonym']) expect(asked('comparative').has(term), term).toBe(false)
+  })
+
+  it('does not ask the plural of a noun whose meaning says it is nearly always singular', () => {
+    const singular = all.filter((c) => c.kind === 'plural' && (stored.get(c.itemId) ?? '').includes('quasi sempre al singolare'))
+    expect(singular.map(termOf)).toEqual([])
+  })
+
+  it('does not ask the past of a verb with two (`sendete`, `sandte`)', () => {
+    expect(asked('perfect').has('senden')).toBe(false)
+    expect(asked('preterite').has('senden')).toBe(false)
   })
 
   it('asks only for text that is written in the content', () => {
