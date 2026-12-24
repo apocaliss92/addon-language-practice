@@ -1472,6 +1472,38 @@
         "adjective-endings-definite",
         "adjective-endings-dative"
       ]
+    },
+    {
+      "tag": "adjective-endings-no-article-dative",
+      "label": "mit freundlichen Grüßen, bei schlechtem Wetter",
+      "dependsOn": [
+        "adjective-endings-dative",
+        "dative-prepositions-bei-von"
+      ]
+    },
+    {
+      "tag": "noun-preposition",
+      "label": "die Antwort auf, die Angst vor, das Interesse an",
+      "dependsOn": [
+        "verb-preposition-accusative",
+        "verb-preposition-dative"
+      ]
+    },
+    {
+      "tag": "time-prepositions-more",
+      "label": "innerhalb, außerhalb, ab, bis zum",
+      "dependsOn": [
+        "genitive-prepositions",
+        "time-accusative"
+      ]
+    },
+    {
+      "tag": "relative-genitive",
+      "label": "dessen, deren",
+      "dependsOn": [
+        "relative-dative",
+        "genitive-articles"
+      ]
     }
   ]
 }

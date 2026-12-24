@@ -107,7 +107,7 @@ describe('the published course', () => {
 
   it('does not ask a plural German writes in two ways, one unchanged after a number, or one hardly ever said', () => {
     const plurals = asked('plural')
-    for (const term of ['Junge', 'Ding', 'Laden', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon', 'Lager', 'Motor', 'Picknick', 'Briefkasten', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee', 'Mittwoch', 'Montag', 'Sonntag', 'Streik', 'Passwort', 'Herkunft', 'Verbrauch', 'Frühstück', 'Verdacht', 'Flucht', 'Inflation', 'Nachfrage', 'Gedächtnis', 'Abitur']) expect(plurals.has(term), term).toBe(false)
+    for (const term of ['Junge', 'Ding', 'Laden', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon', 'Lager', 'Motor', 'Picknick', 'Briefkasten', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee', 'Mittwoch', 'Montag', 'Sonntag', 'Streik', 'Passwort', 'Herkunft', 'Verbrauch', 'Frühstück', 'Verdacht', 'Flucht', 'Inflation', 'Nachfrage', 'Gedächtnis', 'Abitur', 'Teilnahme', 'Suche', 'Dauer', 'Service', 'Verständnis']) expect(plurals.has(term), term).toBe(false)
     // A second plural the dictionaries mark rare or poetic (`Munde`) does not count, nor does the form after a number when the article is written (`die Gläser`).
     for (const term of ['Hund', 'Mund', 'Glas']) expect(plurals.has(term), term).toBe(true)
   })
@@ -135,9 +135,11 @@ describe('the published course', () => {
     expect(singular.map(termOf)).toEqual([])
   })
 
-  it('does not ask the past of a verb with two (`sendete`, `sandte`)', () => {
-    expect(asked('perfect').has('senden')).toBe(false)
-    expect(asked('preterite').has('senden')).toBe(false)
+  it('does not ask the past of a verb with two (`sendete`, `sandte`; `wendete`, `wandte`)', () => {
+    for (const term of ['senden', 'wenden']) {
+      expect(asked('perfect').has(term), term).toBe(false)
+      expect(asked('preterite').has(term), term).toBe(false)
+    }
   })
 
   it('asks only for text that is written in the content', () => {

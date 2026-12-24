@@ -9,9 +9,9 @@ export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = 
   // backst / bäckst; ich handle / handele, and the like.
   present: new Set(['backen', 'handeln', 'zweifeln', 'lagern', 'erweitern']),
   // The perfect of a modal verb is normally made with its infinitive (hat kommen können), not with the stored participle; gesendet / gesandt.
-  perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen', 'senden']),
+  perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen', 'senden', 'wenden']),
   // backte / buk, sendete / sandte.
-  preterite: new Set(['backen', 'senden']),
+  preterite: new Set(['backen', 'senden', 'wenden']),
   plural: new Set([
     // Pizzas / Pizzen, Konten / Kontos, Balkone / Balkons.
     ...['Pizza', 'Konto', 'Balkon', 'Karton', 'Parfüm', 'Zahnpasta', 'Denkmal', 'Geschmack', 'Park', 'Schal', 'Stau', 'Thema', 'Risiko', 'Visum', 'Wort', 'Taxi', 'Onkel'],
@@ -56,6 +56,7 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Erdöl', 'Atomkraft', 'Nahverkehr', 'Trockenheit', 'Spam', 'Privatsphäre', 'Betrug', 'Mitte', 'Gastfreundschaft', 'Herkunft'],
   ...['Einsamkeit', 'Verzweiflung'],
   ...['Verdacht', 'Flucht', 'Inflation', 'Nachfrage', 'Gedächtnis', 'Abitur'],
+  ...['Teilnahme', 'Suche', 'Dauer', 'Service', 'Verständnis'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])
