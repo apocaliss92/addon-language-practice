@@ -14,8 +14,8 @@
   ],
   "review": {
     "date": "2026-12-24",
-    "checker": "Reread sentence by sentence by its own author, a language model; the forms of the new words compared with German Wiktionary. Not yet read by an independent second reader or a native speaker",
-    "fixed": 0,
+    "checker": "Second read by another language model (independent of the author): every sentence, translation, word note and question; not checked by a native speaker",
+    "fixed": 2,
     "dropped": 0
   },
   "chapters": [
@@ -74,8 +74,8 @@
             "translation": "Jana non lo trova divertente."
           },
           {
-            "text": "„Gut, ich laufe mit! Das ist eine Wette“, sagt sie laut.",
-            "translation": "«Bene, corro anch'io! È una scommessa» dice ad alta voce."
+            "text": "„Gut, ich laufe mit! Machen wir eine Wette!“, sagt sie laut.",
+            "translation": "«Bene, corro anch'io! Facciamo una scommessa!» dice ad alta voce."
           },
           {
             "text": "„Wenn ich im Ziel ankomme, kochst du für das Büro.“",
@@ -96,8 +96,8 @@
         ],
         [
           {
-            "text": "Am Abend sucht Jana ihre alten Schuhe für den Sport.",
-            "translation": "La sera Jana cerca le sue vecchie scarpe per lo sport."
+            "text": "Am Abend sucht Jana ihre alten Sportschuhe.",
+            "translation": "La sera Jana cerca le sue vecchie scarpe da ginnastica."
           },
           {
             "text": "Sie liegen unten im Schrank, unter einem dicken Pullover.",
@@ -125,8 +125,8 @@
           "plural": "Wetten",
           "examples": [
             {
-              "text": "„Gut, ich laufe mit! Das ist eine Wette“, sagt sie laut.",
-              "translation": "«Bene, corro anch'io! È una scommessa» dice ad alta voce."
+              "text": "„Gut, ich laufe mit! Machen wir eine Wette!“, sagt sie laut.",
+              "translation": "«Bene, corro anch'io! Facciamo una scommessa!» dice ad alta voce."
             }
           ]
         },
@@ -175,6 +175,22 @@
             {
               "text": "„Wenn ich im Ziel ankomme, kochst du für das Büro.“",
               "translation": "«Se arrivo al traguardo, cucini tu per l'ufficio.»"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sportschuh",
+          "term": "Sportschuh",
+          "meaning": "scarpa da ginnastica",
+          "level": "A2",
+          "gender": "masculine",
+          "plural": "Sportschuhe",
+          "examples": [
+            {
+              "text": "Am Abend sucht Jana ihre alten Sportschuhe.",
+              "translation": "La sera Jana cerca le sue vecchie scarpe da ginnastica."
             }
           ]
         }

@@ -10,7 +10,7 @@
 
 - Stories, content: `content/<pair>/stories/<id>.json` with its schema, ids in the lock, built with the course and listed in the catalog; a unit that is downloaded brings the stories placed after it. The build refuses a story with a word that is neither taught up to its unit nor listed as new, or with more than 4% of new words (planning#1515)
 - Stories, app: the list, the reader and the reading aloud with the phone's own voice; the place in a story and the chapters read are kept on the hub with the progress (planning#1515)
-- The six stories were reread by their author only; an independent reading of the German is still to be done (planning#1515)
+- The six stories had an independent second read by another language model: 27 texts corrected (a card signed «Dein M.» can no longer come from a woman, an empty flat «steht leer», a cat missing since Monday is gone for two days on Wednesday, quoted speech is in the perfect); a native speaker has not read them yet (planning#1515)
 
 ## [0.4.0] - 2026-12-24
 

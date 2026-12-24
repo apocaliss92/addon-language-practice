@@ -9,7 +9,7 @@
   "summary": "Paul riceve una cartolina firmata solo «M.»: qualcuno verrà a cena da lui sabato. Ma chi?",
   "names": [
     "Paul",
-    "Marie",
+    "Markus",
     "Max",
     "Martin",
     "Sofia",
@@ -19,8 +19,8 @@
   ],
   "review": {
     "date": "2026-12-24",
-    "checker": "Reread sentence by sentence by its own author, a language model; the forms of the new words compared with German Wiktionary. Not yet read by an independent second reader or a native speaker",
-    "fixed": 3,
+    "checker": "Second read by another language model (independent of the author): every sentence, translation, word note and question; not checked by a native speaker",
+    "fixed": 4,
     "dropped": 0
   },
   "chapters": [
@@ -57,8 +57,8 @@
             "translation": "Sulla cartolina c'è un indirizzo: Parkstraße 5."
           },
           {
-            "text": "Das ist richtig, aber es steht kein Name auf der Karte.",
-            "translation": "È giusto, ma sulla cartolina non c'è nessun nome."
+            "text": "Die Adresse ist richtig, aber es steht kein Name auf der Karte.",
+            "translation": "L'indirizzo è giusto, ma sulla cartolina non c'è nessun nome."
           }
         ],
         [
@@ -67,16 +67,16 @@
             "translation": "Chi è M.?"
           },
           {
-            "text": "Paul ruft seine Freundin Marie an.",
-            "translation": "Paul telefona alla sua amica Marie."
+            "text": "Paul ruft seinen Freund Markus an.",
+            "translation": "Paul telefona al suo amico Markus."
           },
           {
             "text": "„Hast du mir eine Postkarte geschickt?“, fragt er.",
             "translation": "«Mi hai mandato una cartolina?» chiede."
           },
           {
-            "text": "„Nein“, antwortet Marie und lacht. „Ich bin im Büro und nicht am Meer.“",
-            "translation": "«No» risponde Marie e ride. «Sono in ufficio, non al mare.»"
+            "text": "„Nein“, antwortet Markus und lacht. „Ich bin im Büro und nicht am Meer.“",
+            "translation": "«No» risponde Markus e ride. «Sono in ufficio, non al mare.»"
           }
         ],
         [
@@ -85,8 +85,8 @@
             "translation": "Poi Paul telefona a Max."
           },
           {
-            "text": "Max ist sein Cousin, aber er ist krank.",
-            "translation": "Max è suo cugino, ma è malato."
+            "text": "Max ist sein Cousin, und er ist krank.",
+            "translation": "Max è suo cugino, ed è malato."
           },
           {
             "text": "Er hat Fieber und liegt im Bett.",
@@ -105,8 +105,8 @@
             "translation": "Paul mette la cartolina sul tavolo."
           },
           {
-            "text": "M. ist nicht Marie, und M. ist nicht Max.",
-            "translation": "M. non è Marie e M. non è Max."
+            "text": "M. ist nicht Markus, und M. ist nicht Max.",
+            "translation": "M. non è Markus e M. non è Max."
           }
         ]
       ],
@@ -218,8 +218,8 @@
             "translation": "Poi mette in ordine il soggiorno e pulisce il bagno."
           },
           {
-            "text": "Um sechs Uhr beginnt er in der Küche.",
-            "translation": "Alle sei comincia in cucina."
+            "text": "Um sechs Uhr geht er in die Küche.",
+            "translation": "Alle sei va in cucina."
           },
           {
             "text": "Er kocht sehr viele Nudeln, denn M. hat vielleicht viel Hunger.",
@@ -309,7 +309,7 @@
           "options": [
             "M. forse ha molta fame",
             "Viene anche la signora Sommer",
-            "Ha invitato Max e Marie"
+            "Ha invitato Max e Markus"
           ],
           "answer": 0,
           "explanation": "«denn M. hat vielleicht viel Hunger»."
@@ -439,7 +439,7 @@
           "options": [
             "Per la signora Sommer",
             "Per Sofia, che abita sopra Paul",
-            "Per Marie, l'amica di Paul"
+            "Per Markus, l'amico di Paul"
           ],
           "answer": 1,
           "explanation": "«Ich habe sie Sofia geschickt»; Paul spiega: «Sofia wohnt über mir»."

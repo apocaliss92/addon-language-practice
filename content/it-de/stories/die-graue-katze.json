@@ -19,8 +19,8 @@
   ],
   "review": {
     "date": "2026-12-24",
-    "checker": "Reread sentence by sentence by its own author, a language model; the forms of the new words compared with German Wiktionary. Not yet read by an independent second reader or a native speaker",
-    "fixed": 3,
+    "checker": "Second read by another language model (independent of the author): every sentence, translation, word note and question; not checked by a native speaker",
+    "fixed": 9,
     "dropped": 0
   },
   "chapters": [
@@ -32,7 +32,7 @@
         [
           {
             "text": "In dem Haus am Lindenplatz wohnten sechs Familien, aber sie kannten sich nicht gut.",
-            "translation": "Nella casa in Lindenplatz abitavano sei famiglie, ma non si conoscevano bene."
+            "translation": "Nel palazzo di Lindenplatz abitavano sei famiglie, ma non si conoscevano bene."
           },
           {
             "text": "Man grüßte sich auf der Treppe, und das war alles.",
@@ -76,7 +76,7 @@
         [
           {
             "text": "Danach kam Minka jeden Abend um sechs.",
-            "translation": "Da allora Minka venne ogni sera alle sei."
+            "translation": "Da allora Minka veniva ogni sera alle sei."
           },
           {
             "text": "Sie aß ein bisschen, sie schlief zwei Stunden, und dann wollte sie wieder nach draußen.",
@@ -150,7 +150,7 @@
       ],
       "questions": [
         {
-          "prompt": "Com'era la vita nella casa all'inizio?",
+          "prompt": "Com'era la vita nel palazzo all'inizio?",
           "options": [
             "I vicini mangiavano spesso insieme",
             "I vicini litigavano per la gatta",
@@ -202,8 +202,8 @@
         ],
         [
           {
-            "text": "Auf dem Zettel von Familie Yilmaz stand: „Unsere Katze Bruno ist weg! Sie ist grau und hat weiße Füße.“",
-            "translation": "Sul biglietto della famiglia Yilmaz c'era scritto: «Il nostro gatto Bruno è sparito! È grigio e ha le zampe bianche.»"
+            "text": "Auf dem Zettel von Familie Yilmaz stand: „Unsere Katze Bruno ist weg! Sie ist grau und hat grüne Augen.“",
+            "translation": "Sul biglietto della famiglia Yilmaz c'era scritto: «Il nostro gatto Bruno è sparito! È grigio e ha gli occhi verdi.»"
           },
           {
             "text": "Auf dem Zettel von Ben stand: „Wer hat meine Katze gesehen? Sie heißt Professor, ist grau und klug und isst gern Käse.“",
@@ -215,7 +215,7 @@
           },
           {
             "text": "Dann klingelte sie bei Familie Yilmaz.",
-            "translation": "Poi suonò alla famiglia Yilmaz."
+            "translation": "Poi suonò alla porta della famiglia Yilmaz."
           }
         ],
         [
@@ -266,12 +266,12 @@
             "translation": "Tutti risero, ma non a lungo."
           },
           {
-            "text": "Draußen lag Schnee, und die Katze war schon seit drei Tagen weg.",
-            "translation": "Fuori c'era la neve, e la gatta era sparita già da tre giorni."
+            "text": "Draußen lag Schnee, und die Katze war schon seit zwei Tagen weg.",
+            "translation": "Fuori c'era la neve, e la gatta era sparita già da due giorni."
           },
           {
-            "text": "„Wir suchen sie zusammen“, sagte Frau Berger. „Nehmen Sie Ihre Mäntel mit!“",
-            "translation": "«La cerchiamo insieme» disse la signora Berger. «Prendete i cappotti!»"
+            "text": "„Wir suchen sie zusammen“, sagte Frau Berger. „Ziehen Sie Ihre Mäntel an!“",
+            "translation": "«La cerchiamo insieme» disse la signora Berger. «Mettetevi i cappotti!»"
           }
         ]
       ],
@@ -302,7 +302,7 @@
             "I vicini non vogliono gatti in casa"
           ],
           "answer": 0,
-          "explanation": "Tutti e tre cercano un gatto grigio: «Ihr Bruno ist auch meine Minka»."
+          "explanation": "Tutti e tre cercano un gatto grigio: «Ich glaube, dass Ihr Bruno auch meine Minka ist»."
         },
         {
           "prompt": "Perché la gatta mangiava così poco da ognuno?",
@@ -318,11 +318,11 @@
           "prompt": "Perché smettono presto di ridere?",
           "options": [
             "Il signor Yilmaz è arrabbiato",
-            "Fuori c'è la neve e la gatta manca da tre giorni",
+            "Fuori c'è la neve e la gatta manca da due giorni",
             "Ben vuole tenere la gatta"
           ],
           "answer": 1,
-          "explanation": "«Draußen lag Schnee, und die Katze war schon seit drei Tagen weg.»"
+          "explanation": "«Draußen lag Schnee, und die Katze war schon seit zwei Tagen weg.»"
         }
       ]
     },
@@ -337,8 +337,8 @@
             "translation": "Cercarono in cortile, per strada e nel parco."
           },
           {
-            "text": "Elif, die kleine Tochter von Familie Yilmaz, sagte laut alle drei Namen, aber keine Katze antwortete.",
-            "translation": "Elif, la figlia piccola della famiglia Yilmaz, disse forte tutti e tre i nomi, ma nessuna gatta rispose."
+            "text": "Elif, die kleine Tochter von Familie Yilmaz, rief laut alle drei Namen, aber keine Katze antwortete.",
+            "translation": "Elif, la figlia piccola della famiglia Yilmaz, chiamò ad alta voce tutti e tre i nomi, ma nessuna gatta rispose."
           },
           {
             "text": "Nach einer Stunde hatten alle kalte Hände.",
@@ -403,8 +403,8 @@
         ],
         [
           {
-            "text": "Im Frühling fanden die kleinen Katzen im Haus eine Familie.",
-            "translation": "In primavera i gattini trovarono una famiglia nella casa."
+            "text": "Im Frühling fanden die kleinen Katzen im Haus neue Familien.",
+            "translation": "In primavera i gattini trovarono nuove famiglie nel palazzo."
           },
           {
             "text": "Seit dem Winter grüßen sich die Leute am Lindenplatz nicht nur auf der Treppe.",
@@ -424,7 +424,26 @@
           }
         ]
       ],
-      "words": [],
+      "words": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "rufen",
+          "term": "rufen",
+          "meaning": "chiamare ad alta voce, gridare",
+          "level": "A2",
+          "separable": false,
+          "participle": "gerufen",
+          "preterite": "rief",
+          "auxiliary": "haben",
+          "examples": [
+            {
+              "text": "Elif, die kleine Tochter von Familie Yilmaz, rief laut alle drei Namen, aber keine Katze antwortete.",
+              "translation": "Elif, la figlia piccola della famiglia Yilmaz, chiamò ad alta voce tutti e tre i nomi, ma nessuna gatta rispose."
+            }
+          ]
+        }
+      ],
       "questions": [
         {
           "prompt": "Dove trovano la gatta?",

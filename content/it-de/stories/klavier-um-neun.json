@@ -14,8 +14,8 @@
   ],
   "review": {
     "date": "2026-12-24",
-    "checker": "Reread sentence by sentence by its own author, a language model; the forms of the new words compared with German Wiktionary. Not yet read by an independent second reader or a native speaker",
-    "fixed": 0,
+    "checker": "Second read by another language model (independent of the author): every sentence, translation, word note and question; not checked by a native speaker",
+    "fixed": 6,
     "dropped": 0
   },
   "chapters": [
@@ -70,8 +70,8 @@
             "translation": "Mercoledì anche."
           },
           {
-            "text": "Immer das Lied, und immer der Fehler!",
-            "translation": "Sempre la canzone, e sempre l'errore!"
+            "text": "Wieder das Lied, und wieder der Fehler!",
+            "translation": "Di nuovo la canzone, e di nuovo l'errore!"
           }
         ],
         [
@@ -106,7 +106,7 @@
             "translation": "«Non è possibile» dice poi a bassa voce."
           },
           {
-            "text": "„Über Ihnen wohnt niemand. Die Wohnung ist seit einem Jahr leer.“",
+            "text": "„Über Ihnen wohnt niemand. Die Wohnung steht seit einem Jahr leer.“",
             "translation": "«Sopra di Lei non abita nessuno. L'appartamento è vuoto da un anno.»"
           }
         ]
@@ -121,7 +121,7 @@
           "level": "A2",
           "examples": [
             {
-              "text": "„Über Ihnen wohnt niemand. Die Wohnung ist seit einem Jahr leer.“",
+              "text": "„Über Ihnen wohnt niemand. Die Wohnung steht seit einem Jahr leer.“",
               "translation": "«Sopra di Lei non abita nessuno. L'appartamento è vuoto da un anno.»"
             }
           ]
@@ -146,13 +146,13 @@
             "La canzone è sempre la stessa, con un errore"
           ],
           "answer": 2,
-          "explanation": "«Immer das Lied, und immer der Fehler!»"
+          "explanation": "«Wieder das Lied, und wieder der Fehler!»"
         },
         {
           "prompt": "Perché la signora Krüger dice «Das ist nicht möglich»?",
           "options": [
             "L'appartamento di sopra è vuoto da un anno",
-            "Nella casa nessuno ha un pianoforte",
+            "Nel palazzo nessuno ha un pianoforte",
             "Emil le ha detto una bugia"
           ],
           "answer": 0,
@@ -201,7 +201,7 @@
             "translation": "«Forse è un ladro» dice piano la signora Krüger."
           },
           {
-            "text": "„Ein Dieb spielt kein Klavier!“, antwortet Emil und muss lachen.",
+            "text": "„Ein Dieb spielt nicht Klavier!“, antwortet Emil und muss lachen.",
             "translation": "«Un ladro non suona il pianoforte!» risponde Emil, e gli viene da ridere."
           }
         ],
@@ -215,8 +215,8 @@
             "translation": "La musica smette subito."
           },
           {
-            "text": "Dann ist auch das Licht aus.",
-            "translation": "Poi anche la luce è spenta."
+            "text": "Dann geht auch das Licht aus.",
+            "translation": "Poi si spegne anche la luce."
           },
           {
             "text": "Niemand öffnet die Tür.",
@@ -250,7 +250,7 @@
           },
           {
             "text": "In der Nacht kann Emil lange nicht schlafen.",
-            "translation": "Di notte Emil non riesce a dormire per molto tempo."
+            "translation": "Quella notte Emil per molto tempo non riesce a dormire."
           },
           {
             "text": "Wer spielt oben Klavier?",
@@ -327,7 +327,7 @@
             "La signora Krüger cade sulle scale"
           ],
           "answer": 1,
-          "explanation": "«Ein Dieb spielt doch kein Klavier!»: un ladro non si farebbe sentire."
+          "explanation": "«Ein Dieb spielt nicht Klavier!»: un ladro non si farebbe sentire."
         },
         {
           "prompt": "Che cosa trovano sulle scale?",
