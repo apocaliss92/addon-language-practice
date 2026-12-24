@@ -1345,6 +1345,48 @@
         "conjunction-seitdem-bis",
         "conjunction-falls"
       ]
+    },
+    {
+      "tag": "verbs-dative-more",
+      "label": "Das ist mir gelungen",
+      "dependsOn": [
+        "dative-pronouns-plural",
+        "perfect-haben-or-sein"
+      ]
+    },
+    {
+      "tag": "reciprocal-einander",
+      "label": "sich, einander, miteinander",
+      "dependsOn": [
+        "reflexive-accusative",
+        "verbs-dative-more"
+      ]
+    },
+    {
+      "tag": "adjective-preposition",
+      "label": "stolz auf, zufrieden mit",
+      "dependsOn": [
+        "verb-preposition-accusative",
+        "verb-preposition-dative",
+        "da-compounds"
+      ]
+    },
+    {
+      "tag": "modal-particles",
+      "label": "doch, mal, ja, eben, denn",
+      "dependsOn": [
+        "answer-doch",
+        "imperative-du-ihr"
+      ]
+    },
+    {
+      "tag": "negation-extended",
+      "label": "nicht mehr, kein ... mehr, gar nicht",
+      "dependsOn": [
+        "negation-nicht-kein",
+        "perfect-questions-negation",
+        "pronoun-jemand-irgend"
+      ]
     }
   ]
 }
