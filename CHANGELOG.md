@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-24
+
 ### For the learner
 
 - **German B1 for Italian speakers is complete.** The last five units, 37 to 41 of the course: Cronaca e attualità, Imparare per tutta la vita, Reclami e soluzioni, Società e partecipazione, Vivere la cultura (25 lessons, with a reading passage and idioms in each unit). B1 now has all its 15 units, 27 to 41: 75 lessons, 1,125 words and 140 idioms. The new words also come in the sentences to complete and in the forms training. Who had finished the ten units published before sees B1 at about two thirds and goes on from unit 37; nothing already done is lost. These texts were written and then read a second time by another language model; no native speaker checked them yet.
