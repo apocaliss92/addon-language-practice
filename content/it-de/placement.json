@@ -292,6 +292,166 @@
         ],
         "full": "Weißt du, wo der Bahnhof ist?"
       }
+    },
+    {
+      "level": "B1",
+      "exercise": {
+        "id": "placement-b1-1",
+        "type": "fill",
+        "items": [],
+        "skill": "writing",
+        "activity": "writing",
+        "explanation": "Quello che era successo prima di un altro fatto passato va al Plusquamperfekt: «hatten» + participio. «essen» vuole l'ausiliare «haben».",
+        "prompt": "Als ich ankam, ___ sie schon gegessen. (avevano già mangiato)",
+        "answers": [
+          "hatten"
+        ],
+        "full": "Als ich ankam, hatten sie schon gegessen.",
+        "others": [
+          "haben",
+          "hatte",
+          "waren"
+        ]
+      }
+    },
+    {
+      "level": "B1",
+      "exercise": {
+        "id": "placement-b1-2",
+        "type": "choice",
+        "items": [],
+        "skill": "reading",
+        "activity": "cards",
+        "explanation": "Lo scopo con lo stesso soggetto si dice con «um ... zu» + infinito: «um ... zu arbeiten». «für» non regge un infinito e «damit» apre una frase con il suo soggetto.",
+        "prompt": "Quale parola manca? «Ich lerne Deutsch, ___ in Deutschland zu arbeiten.» (per lavorare in Germania)",
+        "optionsIn": "learned",
+        "options": [
+          "für",
+          "um",
+          "damit"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "level": "B1",
+      "exercise": {
+        "id": "placement-b1-3",
+        "type": "choice",
+        "items": [],
+        "skill": "reading",
+        "activity": "cards",
+        "explanation": "«wegen» vuole il genitivo. «das Wetter» è neutro: «des schlechten Wetters», con la «-s» in fondo al nome.",
+        "prompt": "Quale parola manca? «Wegen ___ schlechten Wetters blieben wir zu Hause.» (a causa del brutto tempo)",
+        "optionsIn": "learned",
+        "options": [
+          "dem",
+          "der",
+          "des"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "level": "B1",
+      "exercise": {
+        "id": "placement-b1-4",
+        "type": "choice",
+        "items": [],
+        "skill": "reading",
+        "activity": "cards",
+        "explanation": "Il caso del pronome relativo dipende dalla preposizione: «in» per dire dove, senza movimento, vuole il dativo. «das Geschäft» è neutro: «in dem».",
+        "prompt": "Quale parola manca? «Das ist das Geschäft, in ___ ich immer einkaufe.» (in cui compro sempre)",
+        "optionsIn": "learned",
+        "options": [
+          "dem",
+          "das",
+          "der"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "level": "B1",
+      "exercise": {
+        "id": "placement-b1-5",
+        "type": "fill",
+        "items": [],
+        "skill": "writing",
+        "activity": "writing",
+        "explanation": "Il passivo al preterito si forma con «wurde» + participio: «wurde gebaut». «war gebaut» dice lo stato, non l'azione.",
+        "prompt": "Das Rathaus ___ 1890 gebaut. (fu costruito)",
+        "answers": [
+          "wurde"
+        ],
+        "full": "Das Rathaus wurde 1890 gebaut.",
+        "others": [
+          "war",
+          "ist",
+          "wird",
+          "würde",
+          "wurden"
+        ]
+      }
+    },
+    {
+      "level": "B1",
+      "exercise": {
+        "id": "placement-b1-6",
+        "type": "fill",
+        "items": [],
+        "skill": "writing",
+        "activity": "writing",
+        "explanation": "Un'ipotesi non reale vuole il Konjunktiv II: «hätte», se avessi. «hatte» è il passato: avevo.",
+        "prompt": "Wenn ich mehr Zeit ___, würde ich eine Weltreise machen. (avessi)",
+        "answers": [
+          "hätte"
+        ],
+        "full": "Wenn ich mehr Zeit hätte, würde ich eine Weltreise machen.",
+        "others": [
+          "hatte",
+          "habe",
+          "würde"
+        ]
+      }
+    },
+    {
+      "level": "B1",
+      "exercise": {
+        "id": "placement-b1-7",
+        "type": "choice",
+        "items": [],
+        "skill": "reading",
+        "activity": "cards",
+        "explanation": "«più ..., più ...» si dice «je ..., desto ...»: tutte e due le parti hanno un comparativo, e dopo «desto mehr» viene subito il verbo.",
+        "prompt": "Quale parola manca? «Je mehr ich lerne, ___ mehr verstehe ich.» (più studio, più capisco)",
+        "optionsIn": "learned",
+        "options": [
+          "als",
+          "dann",
+          "desto"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "level": "B1",
+      "exercise": {
+        "id": "placement-b1-8",
+        "type": "choice",
+        "items": [],
+        "skill": "reading",
+        "activity": "cards",
+        "explanation": "Il perfetto del passivo si forma con «ist» + participio + «worden», senza «ge-». «geworden» vuol dire «diventato».",
+        "prompt": "Quale parola manca? «Das Interview ist gestern veröffentlicht ___.» (è stata pubblicata)",
+        "optionsIn": "learned",
+        "options": [
+          "geworden",
+          "worden",
+          "wurde"
+        ],
+        "answer": 1
+      }
     }
   ]
 }
