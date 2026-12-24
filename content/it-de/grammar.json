@@ -1263,6 +1263,48 @@
         "connector-deshalb",
         "comparison-so-wie"
       ]
+    },
+    {
+      "tag": "infinitive-lassen",
+      "label": "lassen: far fare, lasciare",
+      "dependsOn": [
+        "moechten-bracket",
+        "accusative-pronouns"
+      ]
+    },
+    {
+      "tag": "infinitive-without-zu",
+      "label": "Ich sehe ihn kommen",
+      "dependsOn": [
+        "infinitive-lassen",
+        "infinitive-zu-verbs"
+      ]
+    },
+    {
+      "tag": "brauchen-zu",
+      "label": "Du brauchst nicht zu kommen",
+      "dependsOn": [
+        "infinitive-zu-verbs",
+        "modal-muessen",
+        "negation-nicht-kein"
+      ]
+    },
+    {
+      "tag": "infinitive-ohne-statt-zu",
+      "label": "ohne ... zu, statt ... zu",
+      "dependsOn": [
+        "final-um-zu",
+        "genitive-prepositions"
+      ]
+    },
+    {
+      "tag": "da-compound-clause",
+      "label": "Ich freue mich darauf, dass ...",
+      "dependsOn": [
+        "da-compounds",
+        "infinitive-zu-verbs",
+        "subordinate-dass"
+      ]
     }
   ]
 }
