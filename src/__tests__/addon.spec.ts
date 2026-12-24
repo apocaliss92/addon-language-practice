@@ -1,10 +1,13 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { AppDeclarationSchema, validateAddonDataFolders } from '@dominevo/types'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { APP_ID, buildApp, PLUGIN_HOST_API } from '../app-source.js'
+import { buildContent } from '../content-build/build.js'
+import { readTree } from '../content-build/read-tree.js'
 import { BACKEND_ACCESS, CONTENT_PATH, DICTIONARY_DIR, LANGUAGE_PRACTICE_EVENTS } from '../language-practice.addon.js'
 import { PLUGIN_NATIVE_ASSET, PLUGIN_WEB_ASSET, readPluginVersion } from '../plugin-version.js'
 
@@ -113,8 +116,14 @@ describe('the served content', () => {
     for (const path of ['catalog.json', 'it-de/placement.json', 'en-it/id-map.json', 'it-de/grammar.json', 'it-de/a1/index.json', 'it-de/a1/kennenlernen.json', 'it-de/a1/idioms.json']) expect(CONTENT_PATH.test(path), path).toBe(true)
   })
 
+  it('lets through every file the build of the real course writes, the stories and their list included', () => {
+    const built = buildContent(readTree(fileURLToPath(new URL('../../content', import.meta.url))), new Date(0))
+    expect(built.files.some((file) => file.path === 'it-de/stories/index.json')).toBe(true)
+    expect(built.files.filter((file) => !CONTENT_PATH.test(file.path)).map((file) => file.path)).toEqual([])
+  }, 120_000)
+
   it('refuses a path that leaves the content folder', () => {
-    for (const path of ['../secret.json', 'it-de/../../x.json', 'it-de/grammar.json/x', 'it-de/a1/../grammar.txt']) expect(CONTENT_PATH.test(path), path).toBe(false)
+    for (const path of ['../secret.json', 'it-de/../../x.json', 'it-de/grammar.json/x', 'it-de/a1/../grammar.txt', 'it-de/stories/../grammar.json', 'it-de/stories/a/b.json', 'stories/index.json']) expect(CONTENT_PATH.test(path), path).toBe(false)
   })
 })
 

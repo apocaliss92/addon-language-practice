@@ -43,8 +43,8 @@ const PACKAGE_DIR = fileURLToPath(new URL('..', import.meta.url))
 const CONTENT_DIR = join(PACKAGE_DIR, 'dist', 'content')
 /** Under the addon's own data folder: where the dictionary packs and their `manifest.json` are installed. They are data under another licence than the package, so they are not in it. */
 export const DICTIONARY_DIR = 'dictionary'
-/** The built files the hub serves: the catalog, and per pair its placement, id map, grammar spine and each level's index, units and idioms. A file the build writes that is not here is a 404 on the phone. */
-export const CONTENT_PATH = /^(catalog|[a-z0-9-]+\/(placement|id-map|grammar)|[a-z0-9-]+\/[a-c][12]\/[a-z0-9-]+)\.json$/
+/** The built files the hub serves: the catalog, and per pair its placement, id map, grammar spine, each level's index, units and idioms, and the stories with their list. A file the build writes that is not here is a 404 on the phone. */
+export const CONTENT_PATH = /^(catalog|[a-z0-9-]+\/(placement|id-map|grammar)|[a-z0-9-]+\/([a-c][12]|stories)\/[a-z0-9-]+)\.json$/
 
 const ReminderPayload = z.object({ userId: z.string(), dueCount: z.number().int(), title: z.string(), body: z.string() })
 
