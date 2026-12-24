@@ -4,6 +4,12 @@
   "level": "B1",
   "id": "was-ist-geschehen",
   "title": "Cronaca e attualità",
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; the plurals of Verdacht, Inflation and Nachfrage, the senses without a plural of Wirtschaft, Konkurrenz, Schuld and Presse, «Schulden» (meist im Plural) and the idioms «wie ein Lauffeuer», «hinter Schloss und Riegel» (umgangssprachlich), «Schlagzeilen machen» (no mark), «kurzen Prozess machen» (umgangssprachlich), «mit einem blauen Auge davonkommen» and «jemandem auf die Schliche kommen» compared by the reader with the cached Duden pages; the entries «hinter Schloss und Riegel», «kurzen Prozess machen», «ans Licht kommen» (no mark), «das Weite suchen» (gehoben), «jmdm. auf die Schliche kommen», «mit einem blauen Auge davonkommen» (umgangssprachlich), «Dreck am Stecken haben» (salopp), «Gelegenheit macht Diebe» (sprichwörtlich) and «ein Ereignis macht Schlagzeilen» under Schlagzeile (umgangssprachlich) with the cached DWDS pages; «venire alla luce» for things that were hidden, «darsela a gambe» and «cavarsela» with Treccani; «dietro le sbarre», «scoprire il gioco di qualcuno», «cavarsela con poco», «fare notizia», «andare per le spicce», the fifteen adjectival nouns stored in the form after «der» with the plural after «die», «tot» without comparative, the plural Fluchten, Handel and Wachstum without a plural, the glosses of «festnehmen» and «sich ereignen», the wrong options «Einer Bekannter» and «Die Presse wird … berichtet», the greeting «Guten Tag, Herr Weber!» and other usages judged by the reader; not checked by a native speaker",
+    "fixed": 18,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "das-gestohlene-auto",
@@ -28,8 +34,8 @@
             "translation": "Del quadro sparito non c'è nessuna traccia."
           },
           {
-            "text": "Das Fenster ist aufgebrochen: das aufgebrochene Fenster.",
-            "translation": "La finestra è forzata: la finestra forzata."
+            "text": "Jemand hat das Fenster aufgebrochen: das aufgebrochene Fenster.",
+            "translation": "Qualcuno ha forzato la finestra: la finestra forzata."
           }
         ]
       },
@@ -173,8 +179,8 @@
           "level": "B1",
           "examples": [
             {
-              "text": "Der Dieb ließ einen toten Vogel im Garten liegen.",
-              "translation": "Il ladro lasciò un uccello morto in giardino."
+              "text": "Im Garten liegt ein toter Vogel.",
+              "translation": "In giardino c'è un uccello morto."
             },
             {
               "text": "Zum Glück ist niemand tot oder verletzt.",
@@ -466,7 +472,8 @@
           "prompt": "Die Täter sind nachts ___ Museum eingebrochen. (in + articolo: dove sono entrati?)",
           "answers": [
             "ins",
-            "in das"
+            "in das",
+            "in ein"
           ],
           "full": "Die Täter sind nachts ins Museum eingebrochen.",
           "id": "das-gestohlene-auto-f-einbrechen",
@@ -907,7 +914,7 @@
             },
             {
               "text": "Auf diesem Markt ist die Konkurrenz groß.",
-              "translation": "Su questo mercato la concorrenza è grande."
+              "translation": "Su questo mercato la concorrenza è forte."
             }
           ]
         },
@@ -1133,7 +1140,15 @@
             "Die steigende Konkurrenz ist ein Problem für die kleinen Geschäfte.",
             "Die steigende Konkurrenz ist ein Problem für die kleinen Läden.",
             "Die steigende Konkurrenz ist ein Problem für kleine Geschäfte.",
-            "Die steigende Konkurrenz ist ein Problem für kleine Läden."
+            "Die steigende Konkurrenz ist ein Problem für kleine Läden.",
+            "Die wachsende Konkurrenz ist für die kleinen Geschäfte ein Problem.",
+            "Die wachsende Konkurrenz ist für die kleinen Läden ein Problem.",
+            "Die wachsende Konkurrenz ist für kleine Geschäfte ein Problem.",
+            "Die wachsende Konkurrenz ist für kleine Läden ein Problem.",
+            "Die steigende Konkurrenz ist für die kleinen Geschäfte ein Problem.",
+            "Die steigende Konkurrenz ist für die kleinen Läden ein Problem.",
+            "Die steigende Konkurrenz ist für kleine Geschäfte ein Problem.",
+            "Die steigende Konkurrenz ist für kleine Läden ein Problem."
           ],
           "full": "Die wachsende Konkurrenz ist ein Problem für die kleinen Geschäfte.",
           "id": "die-steigenden-preise-t-konkurrenz",
@@ -1163,7 +1178,7 @@
             "konkurrenz",
             "preis"
           ],
-          "explanation": "Dopo «je» il verbo va in fondo; dopo «desto» + comparativo viene subito il verbo: «desto niedriger sind die Preise».",
+          "explanation": "Dopo «je» il verbo va in fondo; dopo «desto» + comparativo viene subito il verbo: «Je stärker die Konkurrenz ist, desto niedriger sind die Preise».",
           "prompt": "Più forte è la concorrenza, più bassi sono i prezzi.",
           "words": [
             "Preise",
@@ -1257,6 +1272,20 @@
               "mit",
               "dem",
               "Ausland"
+            ],
+            [
+              "Der",
+              "Handel",
+              "mit",
+              "dem",
+              "Ausland",
+              "ist",
+              "für",
+              "die",
+              "Wirtschaft",
+              "des",
+              "Landes",
+              "wichtig"
             ]
           ],
           "id": "die-steigenden-preise-r-handel",
@@ -1675,7 +1704,7 @@
             "Viele Deutschen verbringen den Urlaub in Italien.",
             "Viele Deutsche verbringen den Urlaub in Italien.",
             "Viele Deutscher verbringen den Urlaub in Italien.",
-            "Viel Deutsche verbringen den Urlaub in Italien."
+            "Viele Deutsch verbringen den Urlaub in Italien."
           ],
           "answer": 1,
           "id": "die-verletzten-und-die-reisenden-c-deutsche",
@@ -1786,7 +1815,8 @@
             "Die Zahl der Arbeitslosen ist gesunken.",
             "Die Zahl der Arbeitslosen ist gefallen.",
             "Die Zahl der Arbeitslosen sank.",
-            "Die Zahl der Arbeitslosen fiel."
+            "Die Zahl der Arbeitslosen fiel.",
+            "Die Zahl der Arbeitslosen ist zurückgegangen."
           ],
           "full": "Die Zahl der Arbeitslosen ist gesunken.",
           "id": "die-verletzten-und-die-reisenden-t-arbeitslose",
@@ -1805,7 +1835,11 @@
             "Ein Fremder hat das Kind gerettet.",
             "Ein Fremder hat den Jungen gerettet.",
             "Ein Fremder rettete das Kind.",
-            "Ein Fremder rettete den Jungen."
+            "Ein Fremder rettete den Jungen.",
+            "Ein Unbekannter hat das Kind gerettet.",
+            "Ein Unbekannter hat den Jungen gerettet.",
+            "Ein Unbekannter rettete das Kind.",
+            "Ein Unbekannter rettete den Jungen."
           ],
           "full": "Ein Fremder hat das Kind gerettet.",
           "id": "die-verletzten-und-die-reisenden-t-fremde",
@@ -1889,6 +1923,15 @@
               "schlafen",
               "Im",
               "Winter",
+              "viele",
+              "Obdachlose"
+            ],
+            [
+              "Im",
+              "Winter",
+              "schlafen",
+              "am",
+              "Bahnhof",
               "viele",
               "Obdachlose"
             ]
@@ -2114,7 +2157,7 @@
           "plural": "Gesetze",
           "examples": [
             {
-              "text": "Das neue Gesetz gilt ab Januar.",
+              "text": "Das neue Gesetz gilt seit Januar.",
               "translation": "La nuova legge vale da gennaio."
             },
             {
@@ -2318,7 +2361,7 @@
           "items": [
             "schuld"
           ],
-          "explanation": "«die Schuld» è la colpa e non ha plurale; «die Schulden», sempre al plurale, sono i debiti.",
+          "explanation": "«die Schuld» nel senso di colpa non ha plurale; «die Schulden», quasi sempre al plurale, sono i debiti.",
           "prompt": "«Er hat Schuld» e «Er hat Schulden»: che differenza c'è?",
           "optionsIn": "known",
           "options": [
@@ -2382,7 +2425,12 @@
           "answers": [
             "Der Junge ist nicht bestraft worden.",
             "Der Junge wurde nicht bestraft.",
-            "Man hat den Jungen nicht bestraft."
+            "Man hat den Jungen nicht bestraft.",
+            "Man bestrafte den Jungen nicht.",
+            "Der Jugendliche ist nicht bestraft worden.",
+            "Der Jugendliche wurde nicht bestraft.",
+            "Man hat den Jugendlichen nicht bestraft.",
+            "Man bestrafte den Jugendlichen nicht."
           ],
           "full": "Der Junge ist nicht bestraft worden.",
           "id": "er-ist-verurteilt-worden-t-bestrafen",
@@ -2426,7 +2474,7 @@
           "items": [
             "gesetz"
           ],
-          "explanation": "Nella frase secondaria il verbo coniugato va in fondo: prima il participio, poi «worden», poi «ist».",
+          "explanation": "Nella frase secondaria il verbo coniugato va in fondo: prima il participio, poi «worden», poi «ist»: «Ich habe gehört, dass das Gesetz geändert worden ist».",
           "prompt": "Ho sentito che la legge è stata cambiata.",
           "words": [
             "Gesetz",
@@ -2452,7 +2500,20 @@
           ],
           "id": "er-ist-verurteilt-worden-r-nebensatz",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "dass",
+              "das",
+              "Gesetz",
+              "geändert",
+              "worden",
+              "ist",
+              "habe",
+              "Ich",
+              "gehört"
+            ]
+          ]
         },
         {
           "type": "reorder",
@@ -2484,7 +2545,19 @@
           ],
           "id": "er-ist-verurteilt-worden-r-recht",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "das",
+              "Recht",
+              "auf",
+              "einen",
+              "Anwalt",
+              "hat",
+              "Jede",
+              "Person"
+            ]
+          ]
         },
         {
           "type": "listening",
@@ -2621,7 +2694,7 @@
             },
             {
               "text": "Die Zeitung bringt jeden Tag kurze Meldungen aus der Stadt.",
-              "translation": "Il giornale porta ogni giorno brevi notizie dalla città."
+              "translation": "Il giornale riporta ogni giorno brevi notizie dalla città."
             }
           ]
         },
@@ -2697,7 +2770,7 @@
           "examples": [
             {
               "text": "Der Richter gibt keine Interviews.",
-              "translation": "Il giudice non dà interviste."
+              "translation": "Il giudice non rilascia interviste."
             },
             {
               "text": "Im Interview spricht sie über ihre Jugend.",
@@ -2795,7 +2868,7 @@
           "pos": "verb",
           "id": "ereignen",
           "term": "ereignen",
-          "meaning": "sich ereignen: verificarsi, avere luogo",
+          "meaning": "sich ereignen: verificarsi, avvenire",
           "level": "B1",
           "separable": false,
           "auxiliary": "hat",
@@ -3007,7 +3080,7 @@
             "interview"
           ],
           "explanation": "«mitteilen» è separabile: «teilt» al secondo posto, «mit» alla fine della frase principale.",
-          "prompt": "Die Redaktion ___ mit, dass das Interview am Samstag erscheint. (mitteilen)",
+          "prompt": "Die Redaktion ___ mit, dass das Interview am Samstag erscheint. (mitteilen, presente)",
           "answers": [
             "teilt"
           ],
@@ -3029,7 +3102,8 @@
           "prompt": "Hai letto il titolo di oggi?",
           "answers": [
             "Hast du die Schlagzeile von heute gelesen?",
-            "Hast du heute die Schlagzeile gelesen?"
+            "Hast du heute die Schlagzeile gelesen?",
+            "Hast du die heutige Schlagzeile gelesen?"
           ],
           "full": "Hast du die Schlagzeile von heute gelesen?",
           "id": "werden-wird-wurde-t-schlagzeile",
@@ -3083,7 +3157,7 @@
             "vorfall",
             "ereignen"
           ],
-          "explanation": "«sich ereignen» fa il perfetto con «haben»: «hat sich ereignet». «sich» segue subito il verbo coniugato.",
+          "explanation": "«sich ereignen» fa il perfetto con «haben»: «hat sich ereignet». «sich» segue subito il verbo coniugato; quando il soggetto è un nome e viene dopo il verbo, «sich» può stare anche dopo il soggetto.",
           "prompt": "L'episodio si è verificato ieri sera.",
           "words": [
             "gestern",
@@ -3168,6 +3242,17 @@
               "der",
               "Redaktion",
               "angekommen"
+            ],
+            [
+              "in",
+              "der",
+              "Redaktion",
+              "ist",
+              "Die",
+              "Meldung",
+              "heute",
+              "Morgen",
+              "angekommen"
             ]
           ],
           "id": "werden-wird-wurde-r-meldung",
@@ -3219,8 +3304,8 @@
             "vorfall",
             "redaktion"
           ],
-          "explanation": "Nella notizia i fatti sono al Präteritum («wurde verhaftet»); nella lettera, più vicina al parlato, c'è il perfetto («verhaftet worden ist»). Nella lettera «werden» compare in tutti e tre gli usi: «wird gefunden» (passivo), «wird vorsichtiger» (diventa), «werden … hängen» (futuro).",
-          "passage": "Einbruch im Museum am Markt. In der Nacht zum Sonntag brachen zwei Männer in das Museum am Markt ein. Sie kamen durch ein aufgebrochenes Fenster und stahlen drei alte Bilder. Eine Nachbarin hörte den Alarm und rief die Polizei. Ein Täter wurde noch in der Nacht verhaftet. Der andere floh mit einem gestohlenen Auto. Verletzte gab es nicht. Die Polizei verfolgt eine neue Spur. Zwei Tage später schrieb die Nachbarin an die Redaktion: „Guten Tag, Herr Weber! Ihren Artikel über den Einbruch habe ich gern gelesen. Eine Sache fehlt aber. Nicht ich habe den Alarm zuerst gehört, sondern mein Sohn. Er ist davon aufgewacht und hat mich gerufen. Dann haben wir zwei Fremde mit einer Taschenlampe gesehen. Ich bin froh, dass ein Täter verhaftet worden ist. Hoffentlich wird auch der andere bald gefunden. Die steigende Zahl der Einbrüche macht uns Sorgen. Seit diesem Vorfall wird in unserer Straße jeder vorsichtiger. Die Bilder werden bestimmt bald wieder im Museum hängen. Mit freundlichen Grüßen Jana Brandt“",
+          "explanation": "Nella notizia i fatti sono al Präteritum («wurde verhaftet»); nella lettera, più vicina al parlato, c'è il perfetto («verhaftet worden ist»). Nella lettera «werden» compare in tutti e tre gli usi: «wird gefunden» (passivo), «ist vorsichtiger geworden» (è diventato), «werden … hängen» (futuro). «aufbrechen» con un oggetto è forzare una porta o una finestra; senza oggetto, con «sein», è partire.",
+          "passage": "Einbruch im Museum am Markt. In der Nacht zum Sonntag brachen zwei Männer in das Museum am Markt ein. Sie kamen durch ein aufgebrochenes Fenster und stahlen drei alte Bilder. Eine Nachbarin hörte den Alarm und rief die Polizei. Ein Täter wurde noch in der Nacht verhaftet. Der andere floh mit einem gestohlenen Auto. Verletzte gab es nicht. Die Polizei verfolgt eine neue Spur. Zwei Tage später schrieb die Nachbarin an die Redaktion: „Guten Tag, Herr Weber! Ihren Artikel über den Einbruch habe ich mit Interesse gelesen. Eine Sache fehlt aber. Nicht ich habe den Alarm zuerst gehört, sondern mein Sohn. Er ist davon aufgewacht und hat mich gerufen. Dann haben wir zwei Fremde mit einer Taschenlampe gesehen. Ich bin froh, dass ein Täter verhaftet worden ist. Hoffentlich wird auch der andere bald gefunden. Die steigende Zahl der Einbrüche macht uns Sorgen. Seit diesem Vorfall ist in unserer Straße jeder vorsichtiger geworden. Die Bilder werden bestimmt bald wieder im Museum hängen. Viele Grüße Jana Brandt“",
           "questions": [
             {
               "prompt": "Come sono entrati i ladri nel museo?",
