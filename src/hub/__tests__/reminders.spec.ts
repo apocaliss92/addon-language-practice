@@ -11,6 +11,8 @@ import { REMINDER_KEEP_MS, runReminderTick, type ReminderRows, type ReminderTick
 /** Monday 9 March 2026, 19:10 UTC. */
 const MON_EVENING = new Date('2026-03-09T19:10:00.000Z')
 const HUND = 'hund:recognise'
+/** The reminder that was tapped, unless a spec says another. */
+const TAPPED = 'rem:u1:2026-03-09:0'
 const KATZE = 'katze:recognise'
 
 const noun = (id: string, term: string, meaning: string): LessonItem => ({ id, kind: 'word', pos: 'noun', term, meaning, level: 'A1', gender: 'masculine', examples: [says(`Das ist ${term}.`)] })
@@ -46,13 +48,13 @@ function fixture(candidates: readonly ReminderCandidate[], answer: Answer = queu
       rows.set(`${row.userId}|${row.occurrenceKey}`, row)
     },
     postponements: async () => [...pending],
-    clearPostponement: async (userId) => {
-      for (let i = pending.length - 1; i >= 0; i -= 1) if (pending[i]?.userId === userId) pending.splice(i, 1)
+    clearPostponement: async ({ userId, tappedKey }) => {
+      for (let i = pending.length - 1; i >= 0; i -= 1) if (pending[i]?.userId === userId && pending[i]?.tappedKey === tappedKey) pending.splice(i, 1)
     },
     dropRaisedBefore: async (day) => {
       let removed = 0
       for (const [key, row] of rows) {
-        if (row.day < day) {
+        if (row.raisedAt < day) {
           rows.delete(key)
           removed += 1
         }
@@ -66,6 +68,7 @@ function fixture(candidates: readonly ReminderCandidate[], answer: Answer = queu
       markReminded: async (userId, day) => {
         reminded.push(`${userId}@${day}`)
       },
+      inReminderQueue: (_userId, work) => work(),
       reminders,
     },
     raiser: {
@@ -302,17 +305,17 @@ describe('what the centre answers', () => {
 
 describe('a postponed reminder', () => {
   const HOUR_LATER = new Date('2026-03-09T20:12:00.000Z')
-  const at = (dueAt: Date, pair = 'it-de'): Postponement => ({ userId: 'u1', kind: 'at', dueAt: dueAt.getTime(), seq: 0, pair })
+  const at = (dueAt: Date, pair = 'it-de'): Postponement => ({ userId: 'u1', kind: 'at', dueAt: dueAt.getTime(), seq: 0, pair, tappedKey: TAPPED })
   const reminded = (p: Progress = progress()): readonly ReminderCandidate[] => [{ userId: 'u1', progress: p, lastReminderDay: '2026-03-09' }]
 
-  it('is raised when its time comes, under the next key, and then forgotten', async () => {
+  it('is raised when its time comes, under the key of the tapped one, and then forgotten', async () => {
     const f = fixture(reminded(), queued, [at(new Date('2026-03-09T20:11:00.000Z'))])
     await runReminderTick(f.tick, new Date('2026-03-09T20:10:00.000Z'))
     expect(f.raises).toEqual([])
     await runReminderTick(f.tick, HOUR_LATER)
-    expect(f.raises.map((r) => r.occurrenceKey)).toEqual(['rem:u1:2026-03-09:1'])
+    expect(f.raises.map((r) => r.occurrenceKey)).toEqual(['rem:u1:2026-03-09:0:p1'])
     expect(f.pending).toEqual([])
-    expect(f.rows.get('u1|rem:u1:2026-03-09:1')).toMatchObject({ seq: 1 })
+    expect(f.rows.get('u1|rem:u1:2026-03-09:0:p1')).toMatchObject({ seq: 1 })
     await runReminderTick(f.tick, new Date(HOUR_LATER.getTime() + 60_000))
     expect(f.raises).toHaveLength(1)
   })
@@ -335,11 +338,11 @@ describe('a postponed reminder', () => {
   })
 
   it('for the morning is raised at 08:00 of the next day and counts as that day reminder', async () => {
-    const f = fixture(reminded(), queued, [{ userId: 'u1', kind: 'morning', fromDay: '2026-03-09', seq: 0, pair: 'it-de' }])
+    const f = fixture(reminded(), queued, [{ userId: 'u1', kind: 'morning', fromDay: '2026-03-09', seq: 0, pair: 'it-de', tappedKey: TAPPED }])
     await runReminderTick(f.tick, new Date('2026-03-10T07:59:00.000Z'))
     expect(f.raises).toEqual([])
     await runReminderTick(f.tick, new Date('2026-03-10T08:00:00.000Z'))
-    expect(f.raises.map((r) => r.occurrenceKey)).toEqual(['rem:u1:2026-03-10:1'])
+    expect(f.raises.map((r) => r.occurrenceKey)).toEqual(['rem:u1:2026-03-09:0:p1'])
     expect(f.reminded).toEqual(['u1@2026-03-10'])
     // The one of 19:00 that day is not raised on top of it.
     await runReminderTick(f.tick, new Date('2026-03-10T19:05:00.000Z'))
@@ -353,8 +356,8 @@ describe('a postponed reminder and the one of the day', () => {
     return setReminder(base, { ...base.reminder, time }, MON_EVENING)
   }
   const learner = (time: string, lastReminderDay = '2026-03-09'): readonly ReminderCandidate[] => [{ userId: 'u1', progress: daily(time), lastReminderDay }]
-  const morning: Postponement = { userId: 'u1', kind: 'morning', fromDay: '2026-03-09', seq: 0, pair: 'it-de' }
-  const inOneHour = (tapped: string): Postponement => ({ userId: 'u1', kind: 'at', dueAt: new Date(tapped).getTime() + 3_600_000, seq: 0, pair: 'it-de' })
+  const morning: Postponement = { userId: 'u1', kind: 'morning', fromDay: '2026-03-09', seq: 0, pair: 'it-de', tappedKey: TAPPED }
+  const inOneHour = (tapped: string, tappedKey = TAPPED): Postponement => ({ userId: 'u1', kind: 'at', dueAt: new Date(tapped).getTime() + 3_600_000, seq: 0, pair: 'it-de', tappedKey })
   const keys = (f: ReturnType<typeof fixture>): readonly string[] => f.raises.map((r) => r.occurrenceKey)
 
   it('"tomorrow morning" takes the place of a daily reminder set before 08:00: one that morning, not two', async () => {
@@ -363,10 +366,10 @@ describe('a postponed reminder and the one of the day', () => {
     expect(keys(f)).toEqual([])
     await runReminderTick(f.tick, new Date('2026-03-10T08:00:00.000Z'))
     await runReminderTick(f.tick, new Date('2026-03-10T08:01:00.000Z'))
-    expect(keys(f)).toEqual(['rem:u1:2026-03-10:1'])
+    expect(keys(f)).toEqual(['rem:u1:2026-03-09:0:p1'])
     // The day after has its own again.
     await runReminderTick(f.tick, new Date('2026-03-11T07:30:00.000Z'))
-    expect(keys(f)).toEqual(['rem:u1:2026-03-10:1', 'rem:u1:2026-03-11:0'])
+    expect(keys(f)).toEqual(['rem:u1:2026-03-09:0:p1', 'rem:u1:2026-03-11:0'])
   })
 
   it('"tomorrow morning" that is stored after the daily one of that morning went is dropped', async () => {
@@ -386,7 +389,7 @@ describe('a postponed reminder and the one of the day', () => {
   it('a postponed one that could not be raised yet still holds the place of the daily one', async () => {
     const f = fixture(learner('07:30'), () => [{ recipient: 0, status: 'failed', error: 'store down' }], [morning])
     await runReminderTick(f.tick, new Date('2026-03-10T08:00:00.000Z'))
-    expect(keys(f)).toEqual(['rem:u1:2026-03-10:1'])
+    expect(keys(f)).toEqual(['rem:u1:2026-03-09:0:p1'])
     expect(f.pending).toHaveLength(1)
   })
 
@@ -396,21 +399,21 @@ describe('a postponed reminder and the one of the day', () => {
     expect(keys(f)).toEqual([])
     await runReminderTick(f.tick, new Date('2026-03-10T19:30:00.000Z'))
     await runReminderTick(f.tick, new Date('2026-03-10T19:31:00.000Z'))
-    expect(keys(f)).toEqual(['rem:u1:2026-03-10:1'])
+    expect(keys(f)).toEqual(['rem:u1:2026-03-09:0:p1'])
   })
 
   it('by decision, "in 1 hour" tapped late arrives after midnight and the daily one of the next evening still goes', async () => {
     const f = fixture(learner('19:00'), queued, [inOneHour('2026-03-09T23:30:00.000Z')])
     await runReminderTick(f.tick, new Date('2026-03-10T00:30:00.000Z'))
-    // Its key is one of the evening it was asked for, so it never uses up a key of the new day.
-    expect(keys(f)).toEqual(['rem:u1:2026-03-09:1'])
+    // It is the reminder of the evening it was asked for, so the new day is not marked.
+    expect(keys(f)).toEqual(['rem:u1:2026-03-09:0:p1'])
     expect(f.reminded).toEqual([])
     await runReminderTick(f.tick, new Date('2026-03-10T19:00:00.000Z'))
-    expect(keys(f)).toEqual(['rem:u1:2026-03-09:1', 'rem:u1:2026-03-10:0'])
+    expect(keys(f)).toEqual(['rem:u1:2026-03-09:0:p1', 'rem:u1:2026-03-10:0'])
     // "In 1 hour" on that one is a new reminder too, not one the centre already has.
-    f.pending.push(inOneHour('2026-03-10T19:05:00.000Z'))
+    f.pending.push(inOneHour('2026-03-10T19:05:00.000Z', 'rem:u1:2026-03-10:0'))
     await runReminderTick(f.tick, new Date('2026-03-10T20:05:00.000Z'))
-    expect(keys(f)).toEqual(['rem:u1:2026-03-09:1', 'rem:u1:2026-03-10:0', 'rem:u1:2026-03-10:1'])
+    expect(keys(f)).toEqual(['rem:u1:2026-03-09:0:p1', 'rem:u1:2026-03-10:0', 'rem:u1:2026-03-10:0:p1'])
   })
 })
 

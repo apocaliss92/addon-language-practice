@@ -8,8 +8,8 @@
  * Nothing of this is held in memory: an answer that arrives after a restart finds everything here.
  */
 import { z } from 'zod'
-import { DaySchema } from '../shared/progress.js'
-import { dayKey, localTime } from '../shared/time-zone.js'
+import { DaySchema, type Progress } from '../shared/progress.js'
+import { localTime } from '../shared/time-zone.js'
 import type { StoreDoor } from './progress-store.js'
 
 export const RAISED_COLLECTION = 'language-practice:reminder-raised'
@@ -18,7 +18,7 @@ export const POSTPONED_COLLECTION = 'language-practice:reminder-postponed'
 const POSTPONE_SCOPE = 'postpone'
 /** A reminder's row is kept this many local days: an answer to an older one is not expected. */
 export const RAISED_KEPT_DAYS = 3
-/** "Tomorrow morning" is not before this local time. */
+/** "Tomorrow morning" is not before this local time, and the night before it ends here (`reminderDay`). */
 export const MORNING_MINUTES = 8 * 60
 export const HOUR_MS = 3_600_000
 const PAGE = 500
@@ -46,7 +46,7 @@ const RaisedRowSchema = z.object({
   userId: z.string().min(1),
   occurrenceKey: z.string().min(1),
   pair: z.string().min(1),
-  /** The learner's local day it was raised on. */
+  /** The learner's day it is the reminder of (`dayOfPostponed`), not always the one it was raised on. */
   day: DaySchema,
   raisedAt: z.string().min(1),
   /** 0 for the day's reminder, one more each time it is sent again. */
@@ -56,19 +56,43 @@ const RaisedRowSchema = z.object({
 })
 export type RaisedRow = z.infer<typeof RaisedRowSchema>
 
+const postponementBase = {
+  userId: z.string().min(1),
+  seq: z.number().int().min(0),
+  pair: z.string().min(1),
+  /** The key of the reminder that was tapped: the key of the one sent again is made from it. */
+  tappedKey: z.string().min(1),
+}
+
 const PostponementSchema = z.discriminatedUnion('kind', [
   /** At an instant: an hour after the tap. */
-  z.object({ userId: z.string().min(1), kind: z.literal('at'), dueAt: z.number().int(), seq: z.number().int().min(0), pair: z.string().min(1) }),
+  z.object({ ...postponementBase, kind: z.literal('at'), dueAt: z.number().int() }),
   /** The morning after the local day of the tap. No instant is kept, so a clock change cannot move it. */
-  z.object({ userId: z.string().min(1), kind: z.literal('morning'), fromDay: DaySchema, seq: z.number().int().min(0), pair: z.string().min(1) }),
+  z.object({ ...postponementBase, kind: z.literal('morning'), fromDay: DaySchema }),
 ])
 export type Postponement = z.infer<typeof PostponementSchema>
 
-/** The calendar day after `day` (`YYYY-MM-DD`): days are counted on the calendar, never as 24 hours of a clock. */
-function dayAfter(day: string): string {
-  const [year = 1970, month = 1, date = 1] = day.split('-').map(Number)
-  return new Date(Date.UTC(year, month - 1, date + 1)).toISOString().slice(0, 10)
+/** The key of the reminder of a day. The notification centre and the ledger take a key whole: nothing reads it back into its parts. */
+export function reminderKey(userId: string, day: string, seq: number): string {
+  return `rem:${userId}:${day}:${seq}`
 }
+
+/**
+ * The key of a reminder sent again: the one of the tapped reminder with how many times it was postponed (`…:p1`,
+ * `…:p2`). A reminder takes one "later", so no two taps make the same key, and the same tap always makes the same one.
+ */
+export function postponedKey(tappedKey: string): string {
+  const [, root = tappedKey, times = '0'] = /^(.*):p(\d+)$/.exec(tappedKey) ?? []
+  return `${root}:p${Number(times) + 1}`
+}
+
+/** The calendar day `days` after `day` (`YYYY-MM-DD`): days are counted on the calendar, never as 24 hours of a clock. */
+function dayPlus(day: string, days: number): string {
+  const [year = 1970, month = 1, date = 1] = day.split('-').map(Number)
+  return new Date(Date.UTC(year, month - 1, date + days)).toISOString().slice(0, 10)
+}
+const dayAfter = (day: string): string => dayPlus(day, 1)
+const dayBefore = (day: string): string => dayPlus(day, -1)
 
 /** Whether a postponed reminder is to be sent now, in the learner's zone. One that is long past (a hub that was down) is due at once. */
 export function postponementDue(postponement: Postponement, now: Date, zone: string): boolean {
@@ -78,14 +102,36 @@ export function postponementDue(postponement: Postponement, now: Date, zone: str
   return local.day > morning || (local.day === morning && local.minutes >= MORNING_MINUTES)
 }
 
+/** When a learner is reminded: what decides which day an instant belongs to. */
+export type ReminderClock = Pick<Progress['reminder'], 'time' | 'timeZone'>
+
 /**
- * Whether a postponed reminder takes the place of the regular one of `day`, so a learner gets one of the two:
- * the morning one does on the day it is sent. The one an hour later does on the day it was asked for; asked for late in
- * the evening it arrives after midnight and still belongs to that evening, so the next day keeps its own reminder.
+ * The day an instant belongs to for the reminders: the night is still the day before, until 08:00, or until the
+ * learner's reminder time when that is earlier.
  */
-export function replacesReminderOf(postponement: Postponement, day: string, zone: string): boolean {
-  if (postponement.kind === 'morning') return dayAfter(postponement.fromDay) <= day
-  return dayKey(new Date(postponement.dueAt), zone) === day && dayKey(new Date(postponement.dueAt - HOUR_MS), zone) === day
+export function reminderDay(at: Date, { time, timeZone }: ReminderClock): string {
+  const [hours = 0, minutes = 0] = time.split(':').map(Number)
+  const nightEnds = Math.min(MORNING_MINUTES, hours * 60 + minutes)
+  const local = localTime(at, timeZone)
+  return local.minutes >= nightEnds ? local.day : dayBefore(local.day)
+}
+
+/** The day of the tap: the calendar one for "tomorrow morning", which is the morning after it. */
+export function dayOfTap(postponement: Postponement, clock: ReminderClock): string {
+  return postponement.kind === 'morning' ? postponement.fromDay : reminderDay(new Date(postponement.dueAt - HOUR_MS), clock)
+}
+
+/**
+ * The day a postponed reminder is the reminder of, and so whose own reminder it replaces: the day of the tap for "in
+ * 1 hour", the morning after it for "tomorrow morning". One sent on a later day than the one it was due on (a hub that
+ * was down) is the reminder of the day it is sent.
+ */
+export function dayOfPostponed(postponement: Postponement, now: Date, clock: ReminderClock): string {
+  const morning = postponement.kind === 'morning'
+  const meant = morning ? dayAfter(postponement.fromDay) : dayOfTap(postponement, clock)
+  const due = morning ? meant : reminderDay(new Date(postponement.dueAt), clock)
+  const today = reminderDay(now, clock)
+  return today > due ? today : meant
 }
 
 /** A JSON column comes back parsed from the engine and as text from a plainer store: both read the same. */
@@ -104,10 +150,17 @@ function raisedOf(row: Readonly<Record<string, unknown>>): RaisedRow | null {
   return read.success ? read.data : null
 }
 
+/** The tapped key of a row stored before it was kept: the reminder of the day of the tap, under the count the row has. */
+function tappedKeyOf(row: Readonly<Record<string, unknown>>): string {
+  const { userId, fromDay, dueAt, seq } = row
+  const day = typeof fromDay === 'string' ? fromDay : new Date(Number(dueAt) - HOUR_MS).toISOString().slice(0, 10)
+  return reminderKey(String(userId), day, Number(seq))
+}
+
 function postponementOf(row: Readonly<Record<string, unknown>>): Postponement | null {
   const { scope: _scope, ...rest } = row
-  const kept = Object.fromEntries(Object.entries(rest).filter(([, value]) => value !== null))
-  const read = PostponementSchema.safeParse(kept)
+  const kept = Object.fromEntries(Object.entries(rest).filter(([, value]) => value !== null && value !== undefined))
+  const read = PostponementSchema.safeParse('tappedKey' in kept ? kept : { ...kept, tappedKey: tappedKeyOf(kept) })
   return read.success ? read.data : null
 }
 
@@ -139,6 +192,8 @@ export class ReminderLedger {
         { name: 'fromDay', type: 'TEXT' },
         { name: 'seq', type: 'INTEGER', notNull: true },
         { name: 'pair', type: 'TEXT', notNull: true },
+        // Not in the rows of the first version of this collection.
+        { name: 'tappedKey', type: 'TEXT' },
       ],
       primaryKey: ['userId', 'scope'],
     })
@@ -154,19 +209,19 @@ export class ReminderLedger {
     await this.door.upsert(RAISED_COLLECTION, ['userId', 'occurrenceKey'], [{ ...row, steps: [...row.steps] }])
   }
 
-  /** Removes the rows of reminders raised before `day`; returns how many. */
+  /** Removes the rows of reminders raised before `day` (UTC), whatever day they are the reminder of; returns how many. */
   async dropRaisedBefore(day: string): Promise<number> {
     const old = new Set<string>()
     for (let offset = 0; ; offset += PAGE) {
       const rows = await this.door.query(RAISED_COLLECTION, {}, { limit: PAGE, offset })
       for (const row of rows) {
-        const at = row['day']
+        const at = row['raisedAt']
         if (typeof at === 'string' && at < day) old.add(at)
       }
       if (rows.length < PAGE) break
     }
     let removed = 0
-    for (const at of old) removed += await this.door.deleteWhere(RAISED_COLLECTION, { day: at })
+    for (const at of old) removed += await this.door.deleteWhere(RAISED_COLLECTION, { raisedAt: at })
     return removed
   }
 
@@ -189,7 +244,10 @@ export class ReminderLedger {
     await this.door.upsert(POSTPONED_COLLECTION, ['userId', 'scope'], [{ ...row, scope: POSTPONE_SCOPE }])
   }
 
-  async clearPostponement(userId: string): Promise<void> {
+  /** Forgets this postponement, and not one stored after it was read. Called in the learner's queue, where taps are stored. */
+  async clearPostponement({ userId, tappedKey }: Postponement): Promise<void> {
+    const [row] = await this.door.query(POSTPONED_COLLECTION, { userId, scope: POSTPONE_SCOPE })
+    if (row === undefined || postponementOf(row)?.tappedKey !== tappedKey) return
     await this.door.deleteWhere(POSTPONED_COLLECTION, { userId, scope: POSTPONE_SCOPE })
   }
 

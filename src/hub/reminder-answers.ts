@@ -58,9 +58,10 @@ async function stepAnswered(deps: AnswerDeps, row: RaisedRow, input: Notificatio
 }
 
 async function postponementFor(deps: AnswerDeps, row: RaisedRow, choice: PostponeChoice, answeredAt: number): Promise<Postponement> {
-  if (choice === POSTPONE_CHOICES.hour) return { userId: row.userId, kind: 'at', dueAt: answeredAt + HOUR_MS, seq: row.seq, pair: row.pair }
+  const again = { userId: row.userId, seq: row.seq, pair: row.pair, tappedKey: row.occurrenceKey }
+  if (choice === POSTPONE_CHOICES.hour) return { ...again, kind: 'at', dueAt: answeredAt + HOUR_MS }
   const zone = (await deps.store.get(row.userId, row.pair))?.reminder.timeZone ?? FALLBACK_ZONE
-  return { userId: row.userId, kind: 'morning', fromDay: dayKey(new Date(answeredAt), zone), seq: row.seq, pair: row.pair }
+  return { ...again, kind: 'morning', fromDay: dayKey(new Date(answeredAt), zone) }
 }
 
 async function choiceTapped(deps: AnswerDeps, row: RaisedRow, input: NotificationAnswerDeliverInput): Promise<NotificationAnswerDeliverOutput> {

@@ -11,7 +11,7 @@ import { splitPair } from '../shared/content/common.js'
 import { REVIEW_TODAY_TARGET } from '../shared/landing.js'
 import { dayKey, dueCount, guessWordsOf, practisedOn, shouldRemind } from '../shared/progress.js'
 import type { ReminderCandidate } from './progress-store.js'
-import { HOUR_MS, postponementDue, RAISED_KEPT_DAYS, replacesReminderOf, type Postponement, type RaisedRow, type RaisedStep } from './reminder-ledger.js'
+import { dayOfPostponed, dayOfTap, HOUR_MS, postponedKey, postponementDue, RAISED_KEPT_DAYS, reminderKey, type Postponement, type RaisedRow, type RaisedStep } from './reminder-ledger.js'
 import { quizSteps, type QuizStep } from './reminder-quiz.js'
 import { reminderNotice } from './reminder-text.js'
 
@@ -27,7 +27,8 @@ export interface ReminderRows {
   raised(userId: string, occurrenceKey: string): Promise<RaisedRow | null>
   putRaised(row: RaisedRow): Promise<void>
   postponements(): Promise<readonly Postponement[]>
-  clearPostponement(userId: string): Promise<void>
+  /** Forgets this postponement, and not one stored since. */
+  clearPostponement(postponement: Postponement): Promise<void>
   dropRaisedBefore(day: string): Promise<number>
 }
 
@@ -35,6 +36,8 @@ export interface ReminderSource {
   reminderCandidates(): Promise<readonly ReminderCandidate[]>
   /** Records the local day a learner was reminded: one day per learner, whatever the pair. */
   markReminded(userId: string, day: string): Promise<void>
+  /** One piece of work at a time on the reminder rows of a learner: the queue their answers are applied in. */
+  inReminderQueue<T>(userId: string, work: () => Promise<T>): Promise<T>
   readonly reminders: ReminderRows
 }
 
@@ -74,10 +77,6 @@ export interface ReminderTick {
   readonly needs?: string
 }
 
-export function reminderKey(userId: string, day: string, seq: number): string {
-  return `rem:${userId}:${day}:${seq}`
-}
-
 /** What became of one raise. `retry`: the day is not marked, a later tick tries again. */
 type Outcome = 'sent' | 'retry' | 'nowhere' | 'refused'
 
@@ -87,7 +86,8 @@ interface Sending {
   readonly candidate: ReminderCandidate
   /** The words due in every pair of the learner. */
   readonly due: number
-  /** The learner's day the reminder belongs to: part of its key. */
+  readonly occurrenceKey: string
+  /** The learner's day it is the reminder of. */
   readonly day: string
   readonly seq: number
 }
@@ -102,12 +102,19 @@ const stepRow = (step: QuizStep): RaisedStep => ({ ...step, choices: step.choice
 const waitOf = (results: readonly NotificationRaiseResult[]): number =>
   Math.min(...results.filter(isLater).map((r) => (r.status === 'refused' ? (r.retryAfterMs ?? 0) : 0)))
 
+/** Moves the time a reminder was raised at; what was answered in the meantime is on the row and stays. */
+async function raisedNow(source: ReminderSource, { userId, occurrenceKey }: RaisedRow, now: Date): Promise<void> {
+  await source.inReminderQueue(userId, async () => {
+    const row = await source.reminders.raised(userId, occurrenceKey)
+    if (row !== null) await source.reminders.putRaised({ ...row, raisedAt: now.toISOString() })
+  })
+}
+
 async function send(tick: ReminderTick, sending: Sending, now: Date): Promise<Outcome> {
   const { source, raiser, log, state } = tick
-  const { userId, candidate, day, seq } = sending
+  const { userId, candidate, occurrenceKey, day, seq } = sending
   const { progress } = candidate
   if (now.getTime() < (state.heldUntil?.get(userId) ?? 0)) return 'retry'
-  const occurrenceKey = reminderKey(userId, day, seq)
   const about: ReminderLogExtras = { meta: { userId } }
   if (occurrenceKey.length > 200) {
     log.warn('a reminder is not raised: its key is longer than the notification centre takes', about)
@@ -144,6 +151,8 @@ async function send(tick: ReminderTick, sending: Sending, now: Date): Promise<Ou
     await remember([])
     results = (await raiser.raise(input([], false))).results
   }
+  // Raised only now, after earlier tries: its row is kept from now on.
+  if (known !== null && results.some((r) => r.status === 'queued')) await raisedNow(source, known, now)
   if (results.some(isSent)) return 'sent'
   if (results.some(isLater)) {
     const wait = waitOf(results)
@@ -175,88 +184,72 @@ async function attempt(tick: ReminderTick, sending: Sending, now: Date): Promise
   }
 }
 
-type CandidatesByUser = ReadonlyMap<string, readonly ReminderCandidate[]>
-
-/** What the postponed reminders of one pass leave for the reminders of the day. */
-interface PostponedPass {
-  /** The days marked in this pass, by learner. */
-  readonly marked: ReadonlyMap<string, string>
-  /** The postponed reminders still to be sent, by learner. */
-  readonly waiting: ReadonlyMap<string, Postponement>
-}
-
 const wordsDue = (candidates: readonly ReminderCandidate[], now: Date): number => candidates.reduce((sum, c) => sum + dueCount(c.progress, now), 0)
 
-/** What became of one postponed reminder. */
-interface PostponedOutcome {
-  /** It is still to be sent. */
-  readonly waiting: boolean
-  /** The day it was sent as the reminder of. */
-  readonly marked: string | null
+/** One learner in one pass. */
+interface Learner {
+  readonly userId: string
+  /** Their pairs with reminders on; none when they turned them off. */
+  readonly candidates: readonly ReminderCandidate[]
+  /** The last day they were reminded, over all their pairs. */
+  readonly last: string | null
 }
 
-async function sendPostponed(tick: ReminderTick, postponement: Postponement, candidates: readonly ReminderCandidate[], now: Date): Promise<PostponedOutcome> {
-  const { source } = tick
-  const { userId } = postponement
-  const over = async (marked: string | null): Promise<PostponedOutcome> => {
-    await source.reminders.clearPostponement(userId)
-    return { waiting: false, marked }
-  }
+/** A postponed reminder that still stands, and the pair and the day it is the reminder of. */
+interface Standing {
+  readonly postponement: Postponement
+  readonly candidate: ReminderCandidate
+  readonly day: string
+}
+
+const forget = ({ source }: ReminderTick, postponement: Postponement): Promise<void> =>
+  source.inReminderQueue(postponement.userId, () => source.reminders.clearPostponement(postponement))
+
+/** The postponed reminder when it is still to be sent, now or later; null when it is over, and then it is forgotten. */
+async function standing(tick: ReminderTick, postponement: Postponement, { candidates, last }: Learner, now: Date): Promise<Standing | null> {
   const candidate = candidates.find((c) => c.progress.pair === postponement.pair)
-  // Reminders were turned off in the meantime: it is not sent.
-  if (candidate === undefined) return over(null)
-  const zone = candidate.progress.reminder.timeZone
-  if (!postponementDue(postponement, now, zone)) return { waiting: true, marked: null }
-  const day = dayKey(now, zone)
-  // The day's own reminder went before this one was stored (a tap handed over late): one of the two is enough.
-  if (postponement.kind === 'morning' && candidates.some((c) => c.lastReminderDay === day)) return over(null)
-  const due = wordsDue(candidates, now)
-  if (due === 0) return over(null)
-  // One that arrives after midnight keeps the day of its tap: under the new day's keys it would take the one that
-  // the "In 1 hour" of the next evening needs.
-  const keyDay = postponement.kind === 'at' ? dayKey(new Date(postponement.dueAt - HOUR_MS), zone) : day
-  const outcome = await attempt(tick, { userId, candidate, due, day: keyDay, seq: postponement.seq + 1 }, now)
-  if (outcome === 'retry') return { waiting: true, marked: null }
-  if (outcome !== 'sent' || !replacesReminderOf(postponement, day, zone)) return over(null)
+  if (candidate !== undefined) {
+    const clock = candidate.progress.reminder
+    const day = dayOfPostponed(postponement, now, clock)
+    if (!postponementDue(postponement, now, clock.timeZone)) return { postponement, candidate, day }
+    // The reminder of a day after the tap went already: one of the two is enough.
+    const overtaken = last !== null && last > dayOfTap(postponement, clock)
+    if (!overtaken && wordsDue(candidates, now) > 0) return { postponement, candidate, day }
+  }
+  await forget(tick, postponement)
+  return null
+}
+
+/** Sends the reminder of today when its time has come. False when there is none to send. */
+async function sendDaily(tick: ReminderTick, { userId, candidates, last }: Learner, postponed: Standing | null, now: Date): Promise<boolean> {
+  if (candidates.some((c) => practisedOn(c.progress, dayKey(now, c.progress.reminder.timeZone)))) return false
+  const candidate = candidates.find((c) => shouldRemind(now, c.progress, last))
+  if (candidate === undefined) return false
+  const day = dayKey(now, candidate.progress.reminder.timeZone)
+  if (postponed?.day === day) return false
+  const outcome = await attempt(tick, { userId, candidate, due: wordsDue(candidates, now), occurrenceKey: reminderKey(userId, day, 0), day, seq: 0 }, now)
+  if (outcome !== 'retry') await tick.source.markReminded(userId, day)
+  return true
+}
+
+/** Sends a postponed reminder when its time has come. False when the learner is left without one: it cannot be delivered. */
+async function sendPostponed(tick: ReminderTick, { postponement, candidate, day }: Standing, { userId, candidates, last }: Learner, now: Date): Promise<boolean> {
+  if (!postponementDue(postponement, now, candidate.progress.reminder.timeZone)) return true
+  const sending = { userId, candidate, due: wordsDue(candidates, now), occurrenceKey: postponedKey(postponement.tappedKey), day, seq: postponement.seq + 1 }
+  const outcome = await attempt(tick, sending, now)
+  if (outcome === 'retry') return true
   // Marked before it is forgotten: if either fails it is raised again under the same key, which the centre knows.
-  await source.markReminded(userId, day)
-  return over(day)
+  if (outcome === 'sent' && day !== last) await tick.source.markReminded(userId, day)
+  await forget(tick, postponement)
+  return outcome === 'sent'
 }
 
-async function runPostponed(tick: ReminderTick, byUser: CandidatesByUser, now: Date): Promise<PostponedPass> {
-  const marked = new Map<string, string>()
-  const waiting = new Map<string, Postponement>()
-  for (const postponement of await tick.source.reminders.postponements()) {
-    const { userId } = postponement
-    try {
-      const done = await sendPostponed(tick, postponement, byUser.get(userId) ?? [], now)
-      if (done.waiting) waiting.set(userId, postponement)
-      if (done.marked !== null) marked.set(userId, done.marked)
-    } catch (error) {
-      waiting.set(userId, postponement)
-      tick.log.warn(`a postponed reminder could not be handled (${String(error)}); the next tick tries again`, { meta: { userId } })
-    }
-  }
-  return { marked, waiting }
-}
-
-async function runDaily(tick: ReminderTick, byUser: CandidatesByUser, { marked, waiting }: PostponedPass, now: Date): Promise<void> {
-  for (const [userId, candidates] of byUser) {
-    const last = [...candidates.map((c) => c.lastReminderDay), marked.get(userId) ?? null].filter((d): d is string => d !== null).sort().at(-1) ?? null
-    const practisedToday = candidates.some((c) => practisedOn(c.progress, dayKey(now, c.progress.reminder.timeZone)))
-    const candidate = practisedToday ? undefined : candidates.find((c) => shouldRemind(now, c.progress, last))
-    if (candidate === undefined) continue
-    const zone = candidate.progress.reminder.timeZone
-    const day = dayKey(now, zone)
-    const postponed = waiting.get(userId)
-    if (postponed !== undefined && replacesReminderOf(postponed, day, zone)) continue
-    try {
-      const outcome = await attempt(tick, { userId, candidate, due: wordsDue(candidates, now), day, seq: 0 }, now)
-      if (outcome !== 'retry') await tick.source.markReminded(userId, day)
-    } catch (error) {
-      tick.log.warn(`a reminder could not be recorded (${String(error)}); the next tick tries again`, { meta: { userId } })
-    }
-  }
+/** At most one reminder for one learner: the one of today, or the postponed one, which goes first when it is the reminder of today. */
+async function remind(tick: ReminderTick, learner: Learner, postponement: Postponement | undefined, now: Date): Promise<void> {
+  const postponed = postponement === undefined ? null : await standing(tick, postponement, learner, now)
+  if (await sendDaily(tick, learner, postponed, now)) return
+  if (postponed === null || (await sendPostponed(tick, postponed, learner, now))) return
+  await sendDaily(tick, learner, null, now)
 }
 
 async function removeOldRows({ source, state, log }: ReminderTick, now: Date): Promise<void> {
@@ -271,17 +264,26 @@ async function removeOldRows({ source, state, log }: ReminderTick, now: Date): P
 }
 
 /**
- * Runs one pass. A learner gets at most ONE reminder per local day, however many language pairs they study: it is
- * raised for the first pair whose picked time has passed, and it counts the words due in all of their pairs. A
- * postponed reminder due that same day takes its place (`replacesReminderOf`). A learner who practised any pair today
- * is left alone. A raise that failed marks no day, so a later tick tries again; nothing a single learner causes stops
- * the others.
+ * Runs one pass. Every reminder is the reminder of ONE day of the learner, and a day has at most one, however many
+ * language pairs they study: it is raised for the first pair whose picked time has passed, and it counts the words
+ * due in all of their pairs. A postponed reminder of that day takes its place (`dayOfPostponed`). A learner who
+ * practised any pair today is left alone. A raise that failed marks no day, so a later tick tries again; nothing a
+ * single learner causes stops the others.
  */
 export async function runReminderTick(tick: ReminderTick, now: Date): Promise<void> {
   const byUser = new Map<string, readonly ReminderCandidate[]>()
   for (const candidate of await tick.source.reminderCandidates()) {
     byUser.set(candidate.userId, [...(byUser.get(candidate.userId) ?? []), candidate])
   }
-  await runDaily(tick, byUser, await runPostponed(tick, byUser, now), now)
+  const postponed = new Map((await tick.source.reminders.postponements()).map((p) => [p.userId, p]))
+  for (const userId of new Set([...postponed.keys(), ...byUser.keys()])) {
+    const candidates = byUser.get(userId) ?? []
+    const last = candidates.map((c) => c.lastReminderDay).filter((d) => d !== null).sort().at(-1) ?? null
+    try {
+      await remind(tick, { userId, candidates, last }, postponed.get(userId), now)
+    } catch (error) {
+      tick.log.warn(`a reminder could not be handled (${String(error)}); the next tick tries again`, { meta: { userId } })
+    }
+  }
   await removeOldRows(tick, now)
 }

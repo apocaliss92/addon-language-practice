@@ -275,7 +275,7 @@ describe('a reminder sent again later', () => {
     const w = await seeded()
     expect(await deliver(w, choice('h1', ANSWERED_AT))).toEqual({ status: 'accepted' })
     const [kept] = await w.store.reminders.postponements()
-    expect(kept).toEqual({ userId: 'u1', kind: 'at', dueAt: ANSWERED_AT.getTime() + 3_600_000, seq: 0, pair: PAIR })
+    expect(kept).toEqual({ userId: 'u1', kind: 'at', dueAt: ANSWERED_AT.getTime() + 3_600_000, seq: 0, pair: PAIR, tappedKey: KEY })
     if (kept === undefined) throw new Error('nothing was kept')
     expect(postponementDue(kept, new Date(ANSWERED_AT.getTime() + 3_599_000), ZONE)).toBe(false)
     expect(postponementDue(kept, new Date(ANSWERED_AT.getTime() + 3_600_000), ZONE)).toBe(true)
@@ -285,7 +285,7 @@ describe('a reminder sent again later', () => {
     const w = await seeded()
     await deliver(w, choice('tm', EARLY))
     const [kept] = await w.store.reminders.postponements()
-    expect(kept).toEqual({ userId: 'u1', kind: 'morning', fromDay: '2026-03-10', seq: 0, pair: PAIR })
+    expect(kept).toEqual({ userId: 'u1', kind: 'morning', fromDay: '2026-03-10', seq: 0, pair: PAIR, tappedKey: KEY })
     if (kept === undefined) throw new Error('nothing was kept')
     const due = (iso: string): boolean => postponementDue(kept, new Date(iso), ZONE)
     expect(due('2026-03-10T07:30:00.000Z')).toBe(false) // 08:30 the same day
@@ -308,7 +308,7 @@ describe('a reminder sent again later', () => {
     const w = await seeded()
     await deliver(w, choice('tm', EARLY))
     const again = await world(w.door)
-    expect(await again.store.reminders.postponements()).toEqual([{ userId: 'u1', kind: 'morning', fromDay: '2026-03-10', seq: 0, pair: PAIR }])
+    expect(await again.store.reminders.postponements()).toEqual([{ userId: 'u1', kind: 'morning', fromDay: '2026-03-10', seq: 0, pair: PAIR, tappedKey: KEY }])
     expect(await deliver(again, step())).toEqual({ status: 'accepted' })
     expect(await deliver(again, choice('tm', EARLY, { attempt: 2 }))).toEqual({ status: 'accepted' })
   })
@@ -336,8 +336,8 @@ describe('the rows of the reminders', () => {
 
   it('of reminders older than three days are removed', async () => {
     const w = await seeded()
-    await w.store.reminders.putRaised({ ...raised(), occurrenceKey: 'rem:u1:2026-03-05:0', day: '2026-03-05' })
-    await w.store.reminders.putRaised({ ...raised(), occurrenceKey: 'rem:u1:2026-03-06:0', day: '2026-03-06' })
+    await w.store.reminders.putRaised({ ...raised(), occurrenceKey: 'rem:u1:2026-03-05:0', raisedAt: '2026-03-05T19:00:00.000Z' })
+    await w.store.reminders.putRaised({ ...raised(), occurrenceKey: 'rem:u1:2026-03-06:0', raisedAt: '2026-03-06T19:00:00.000Z' })
     expect(await w.store.reminders.dropRaisedBefore('2026-03-06')).toBe(1)
     expect(await w.store.reminders.raised('u1', 'rem:u1:2026-03-05:0')).toBeNull()
     expect(await w.store.reminders.raised('u1', 'rem:u1:2026-03-06:0')).not.toBeNull()
