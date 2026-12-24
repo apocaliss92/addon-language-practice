@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { Exercise } from '../../../shared/content-schema.js'
 import * as make from './make.js'
-import { choiceOrder, shuffledOrder } from '../choice-order.js'
+import { shuffledOrder } from '../../../shared/shuffle.js'
+import { choiceOrder } from '../choice-order.js'
 import { isShown } from '../shown.js'
 import { attemptOf, currentExercise, groupOf, isOver, MAX_ASKS, progressOf, heldSkips, openSession, recordResult, skipGroup, startSession, summarise, type SkillGroup, type Step } from '../session.js'
 

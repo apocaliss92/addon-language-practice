@@ -1,5 +1,5 @@
 import { typedAnswers, type Exercise, type Language } from '../../shared/content-schema.js'
-import { shuffledOrder } from './choice-order.js'
+import { shuffledOrder } from '../../shared/shuffle.js'
 
 /** The tile that writes a space, in an answer of two words. */
 export const SPACE_TILE = ' '
