@@ -2,8 +2,17 @@
 
 ## [Unreleased]
 
+Planned as 0.6.0.
+
+### For the learner
+
+- **German B1 for Italian speakers is complete.** The last five units, 37 to 41 of the course: Cronaca e attualità, Imparare per tutta la vita, Reclami e soluzioni, Società e partecipazione, Vivere la cultura (25 lessons, with a reading passage and idioms in each unit). B1 now has all its 15 units, 27 to 41: 75 lessons, 1,125 words and 140 idioms. The new words also come in the sentences to complete and in the forms training. Who had finished the ten units published before sees B1 at about two thirds and goes on from unit 37; nothing already done is lost. These texts were written and then read a second time by another language model; no native speaker checked them yet.
+- **The placement test goes up to B1.** Eight questions on B1 follow those on A1 and A2; six right answers of eight pass a level. Who passes B1 too starts at B1, the last level for now, with all its units open: B2 is not there yet.
+- **The end of a level.** With every unit of a level done, the course page says "You have finished every unit of B1", no longer "published so far".
+
 ### Added
 
+- German placement test: eight B1 items, `placement-b1-1` to `placement-b1-8` (the pluperfect, «um ... zu», the genitive after «wegen», the relative pronoun after a preposition, the passive in the preterite, the unreal condition, «je ..., desto ...» and the perfect of the passive). Every sentence is an example of a B1 unit that was already read twice; the blanks, the wrong options and the explanations are new and had no second read (planning#1396).
 - German B1 unit 37 for Italian speakers (batch 11, first version): Cronaca e attualità (participles before a noun, «das gestohlene Auto» and «die steigenden Preise»; adjectives used as nouns, «der Bekannte, ein Bekannter»; the perfect of the passive, «ist verhaftet worden»; and the three uses of «werden»); 5 lessons of 15 items, 66 exercises with a reading passage, 10 idioms, 5 new grammar points. Not reviewed yet (planning#1396).
 - German B1 unit 38 for Italian speakers (batch 12, first version): Imparare per tutta la vita (word formation, nouns in «-heit, -keit, -schaft, -ung, -chen» and adjectives with «un-, -los, -bar, -ig, -lich»; «da» for a cause; the connecting adverbs «außerdem, sonst, also, allerdings»; and «derselbe, der gleiche»); 5 lessons of 15 items, 66 exercises with a reading passage, 9 idioms, 5 new grammar points. Not reviewed yet (planning#1396).
 - German B1 unit 39 for Italian speakers (batch 13, first version): Reclami e soluzioni (the opening and the closing of a formal letter and the adjective without an article in the dative, «mit freundlichen Grüßen», «bei schlechtem Wetter»; nouns with a fixed preposition, «die Antwort auf», «die Bitte um», «die Kritik an»; «innerhalb», «außerhalb», «ab» and «spätestens» for a deadline; the relative pronoun in the genitive, «dessen» and «deren»; and the past of the Konjunktiv II in a complaint, «Das hätten Sie mir sagen sollen»), 75 words, 66 exercises, a complaint letter to read and 10 idioms. The plurals of «Teilnahme», «Suche», «Dauer», «Service» and «Verständnis» and the two pasts of «wenden» are not asked by the form cards.
@@ -17,6 +26,7 @@
 
 ### Fixed
 
+- German B1 unit 35: the grammar of «um ... herum» says that «herum» "si può anche omettere"; the text had a word-for-word copy of a German verb (planning#1396).
 - Form cards: the plurals of six nouns of units 37 and 38 that are nearly always singular («Verdachte», «Fluchten», «Inflationen», «Nachfragen», «Gedächtnisse», «Abiture») and the rare comparative «machbarer» are no longer asked; under the comparative of «genau» and «ungenau» the superlative is not written, since «am genauesten» and «am genausten» are both right.
 
 ## [0.5.0] - 2026-12-24
