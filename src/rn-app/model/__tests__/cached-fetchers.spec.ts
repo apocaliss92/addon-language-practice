@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ContentUnreadableError, IdiomDeckSchema, LevelIndexSchema, UnitFileSchema, type Catalog, type CatalogLevel, type LevelIndex } from '../../../shared/content-schema.js'
+import { ContentUnreadableError, IdiomDeckSchema, LevelIndexSchema, UnitFileSchema, type Catalog, type CatalogLevel, type CatalogStories, type LevelIndex } from '../../../shared/content-schema.js'
 import { ContentCache } from '../content-cache.js'
 import { cachedFetchers, catalogThroughCache } from '../cached-fetchers.js'
 import { FileStoreError, type FileStore } from '../file-store.js'
 import type { LevelFetchers } from '../level-loader.js'
+import { StoryShelf } from '../stories/fetch.js'
+import { sampleStory } from '../../../content-build/__tests__/sample-story.js'
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../../../content/en-it/a1/${path}`, import.meta.url), 'utf8'))
 const unitA = UnitFileSchema.parse(readJson('meeting-people.json'))
@@ -152,6 +154,24 @@ describe('pruning what the catalog no longer lists', () => {
     const { store, cache } = await seeded()
     await catalogThroughCache(async () => catalog, cache)
     expect([...store.files.keys()].sort()).toEqual(['catalog.json', 'index-0000000000000001.json', 'unit-aaaaaaaaaaaaaaaa.json', 'unit-bbbbbbbbbbbbbbbb.json'])
+  })
+
+  it('a catalog read again keeps the stories on the phone and their list, and drops a story it lists under another hash', async () => {
+    const story = sampleStory()
+    const file = { id: story.id, after: story.after, level: story.level, bytes: 1, hash: 'cccccccccccccccc' }
+    const listed: CatalogStories = { pair: 'it-de', index: { bytes: 1, hash: 'dddddddddddddddd' }, files: [file] }
+    const told: Catalog = { ...catalog, stories: [listed] }
+    const { store, cache } = await seeded()
+    const shelf = new StoryShelf({ storyIndex: async () => ({ schemaVersion: 2, pair: 'it-de', stories: [] }), story: async () => story }, cache)
+    // the list is read and the story comes with its unit, the way the app brings them
+    await shelf.index(listed)
+    await shelf.bring('it-de', file)
+    const stories = (): string[] => [...store.files.keys()].filter((name) => name.startsWith('stor')).sort()
+    expect(stories()).toEqual(['stories-dddddddddddddddd.json', 'story-cccccccccccccccc.json'])
+    await catalogThroughCache(async () => told, cache)
+    expect(stories()).toEqual(['stories-dddddddddddddddd.json', 'story-cccccccccccccccc.json'])
+    await catalogThroughCache(async () => ({ ...told, stories: [{ ...listed, files: [{ ...file, hash: 'eeeeeeeeeeeeeeee' }] }] }), cache)
+    expect(stories()).toEqual(['stories-dddddddddddddddd.json'])
   })
 
   it('removes nothing when the read failed, or when the new catalog could not be kept', async () => {
