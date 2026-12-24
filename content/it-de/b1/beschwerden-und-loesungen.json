@@ -4,6 +4,12 @@
   "level": "B1",
   "id": "beschwerden-und-loesungen",
   "title": "Reclami e soluzioni",
+  "review": {
+    "date": "2026-12-24",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; participle, auxiliary, er-present, plural and gender of the verbs and nouns of the five lessons read again by the reader; «innerhalb» (Genitiv; mit Dativ, wenn der Genitiv nicht erkennbar ist: «innerhalb acht Tagen, fünf Wochen»; «innerhalb dreier Wochen») with the DWDS entry, so «innerhalb zwei Wochen» is no longer a wrong option; the plural «Einigungen» (wird meist im Singular verwendet), «Service» (Maskulinum, österreichisch auch Neutrum; meist im Singular), «Teilnahme» and «Suche» (meist im Singular), «Dank» (nur im Singular), «ablaufen» (ist / hat: «ist» in the two senses taught), «der Ton macht die Musik» (sprichwörtlich), «etw. in Kauf nehmen» (no mark), «jmdm. reinen Wein einschenken» (no mark), «jmdn. auf die Palme bringen» and «den Spieß umdrehen» (umgangssprachlich) with the cached DWDS pages; «auf taube Ohren stoßen», «ein dickes Fell haben» and «den Spieß umdrehen/umkehren» with its image (all umgangssprachlich), «etwas in Kauf nehmen» and «jemandem reinen/klaren Wein einschenken» (no mark), «der, selten: das Kompromiss», the plural «Einigungen» and «das Kleingedruckte / das klein Gedruckte» with the cached Duden pages; «mettere in conto» (includere in una nota; serbare memoria di un torto) with Treccani, so it is no longer given as the equivalent of «etwas in Kauf nehmen»; the register of the letter, «Herzliche Grüße» accepted for «Cordiali saluti», «Vorbereitung für», «fünf Mal», «cadere nel vuoto», «avere la pelle dura», «far uscire dai gangheri», «il cliente ha sempre ragione», the wrong options of the choices and the other usages judged by the reader; not checked by a native speaker",
+    "fixed": 31,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "mit-freundlichen-gruessen",
@@ -334,8 +340,8 @@
               "translation": "La prego di mandarmi la risposta per iscritto."
             },
             {
-              "text": "Eine Kündigung muss immer schriftlich sein.",
-              "translation": "Una disdetta deve sempre essere scritta."
+              "text": "Die Kündigung einer Wohnung muss schriftlich sein.",
+              "translation": "La disdetta di un appartamento deve essere fatta per iscritto."
             }
           ]
         }
@@ -463,12 +469,14 @@
           "items": [
             "mit-freundlichen-gruessen"
           ],
-          "explanation": "«Mit freundlichen Grüßen» è la formula più usata. Esistono anche «Freundliche Grüße» e, al singolare, «Mit freundlichem Gruß».",
+          "explanation": "«Mit freundlichen Grüßen» è la formula più usata. Esistono anche «Freundliche Grüße» e, al singolare, «Mit freundlichem Gruß». «Herzliche Grüße» è più caloroso: si scrive a chi si conosce.",
           "prompt": "Cordiali saluti",
           "answers": [
             "Mit freundlichen Grüßen",
             "Freundliche Grüße",
-            "Mit freundlichem Gruß"
+            "Mit freundlichem Gruß",
+            "Herzliche Grüße",
+            "Mit herzlichen Grüßen"
           ],
           "full": "Mit freundlichen Grüßen",
           "id": "mit-freundlichen-gruessen-t-gruesse",
@@ -640,7 +648,7 @@
           "items": [
             "schreiben-letter"
           ],
-          "explanation": "«das Schreiben»: un verbo usato come nome è sempre neutro, e al plurale non cambia.",
+          "explanation": "«das Schreiben»: un infinito usato come nome è sempre neutro, e al plurale non cambia.",
           "noun": "Schreiben",
           "answer": "neuter",
           "id": "mit-freundlichen-gruessen-g-schreiben",
@@ -695,14 +703,14 @@
       "title": "La risposta alla mia domanda",
       "canDo": "So usare la preposizione giusta dopo nomi come Antwort, Angst, Interesse e Bitte.",
       "topic": "public",
-      "grammar": "Come molti verbi, anche molti nomi vogliono una preposizione fissa, e spesso non è quella dell'italiano. Di solito il nome prende la preposizione del suo verbo: «antworten auf» e «die Antwort auf», «bitten um» e «die Bitte um», «sich beschweren über» e «die Beschwerde über», «reagieren auf» e «die Reaktion auf», «teilnehmen an» e «die Teilnahme an», «suchen nach» e «die Suche nach», «danken für» e «der Dank für». Ma non sempre: si dice «sich interessieren für», e con il nome di solito «das Interesse an». Dopo «auf», «über», «um» e «für» viene l'accusativo: «die Antwort auf meinen Brief», «der Anspruch auf eine Antwort», «der Einfluss auf den Preis», «die Vorbereitung auf die Prüfung». Dopo «nach», «vor» e, con questi nomi, «an» viene il dativo: «die Forderung nach einer Lösung», «die Angst vor dem Hund», «die Kritik an der Firma», «der Wunsch nach Ruhe». Altre coppie utili: «die Lust auf» con l'accusativo, «der Grund für» con l'accusativo, «die Frage nach» con il dativo. Per chiedere una cosa a qualcuno si usa «bitten um», non «fragen»: «Ich bitte Sie um Hilfe».",
+      "grammar": "Come molti verbi, anche molti nomi vogliono una preposizione fissa, e spesso non è quella dell'italiano. Di solito il nome prende la preposizione del suo verbo: «antworten auf» e «die Antwort auf», «bitten um» e «die Bitte um», «sich beschweren über» e «die Beschwerde über», «reagieren auf» e «die Reaktion auf», «teilnehmen an» e «die Teilnahme an», «suchen nach» e «die Suche nach», «danken für» e «der Dank für». Ma non sempre: si dice «sich interessieren für», e con il nome di solito «das Interesse an». Dopo «auf», «über», «um» e «für» viene l'accusativo: «die Antwort auf meinen Brief», «der Anspruch auf eine Antwort», «der Einfluss auf den Preis», «die Vorbereitung auf die Prüfung». Dopo «nach», «vor» e, con questi nomi, «an» viene il dativo: «die Forderung nach einer Lösung», «die Angst vor dem Hund», «die Kritik an der Firma», «der Wunsch nach Ruhe». Altre coppie utili: «die Lust auf» con l'accusativo, «der Grund für» con l'accusativo, «die Frage nach» con il dativo. Per chiedere a qualcuno di dare o di fare una cosa si usa «bitten um»: «Ich bitte Sie um Hilfe»; «fragen» è chiedere per sapere.",
       "grammarTag": "noun-preposition",
       "intro": {
         "text": "Anche i nomi hanno la loro preposizione: «die Antwort auf», «die Angst vor», «das Interesse an», «die Bitte um».",
         "examples": [
           {
-            "text": "Ich warte auf eine Antwort auf meine Frage.",
-            "translation": "Aspetto una risposta alla mia domanda."
+            "text": "Ich habe keine Antwort auf meine Frage bekommen.",
+            "translation": "Non ho ricevuto nessuna risposta alla mia domanda."
           },
           {
             "text": "Hast du Angst vor der Prüfung?",
@@ -794,8 +802,8 @@
               "translation": "La richiesta di un salario più alto non è nuova."
             },
             {
-              "text": "Der Wunsch nach Ruhe ist keine große Forderung.",
-              "translation": "Il desiderio di tranquillità non è una grande pretesa."
+              "text": "Das ist kein Wunsch, das ist eine Forderung.",
+              "translation": "Non è un desiderio, è una richiesta ferma."
             }
           ]
         },
@@ -1154,7 +1162,9 @@
             "Das Unternehmen reagierte nicht auf meine Beschwerde.",
             "Das Unternehmen reagierte auf meine Beschwerde nicht.",
             "Auf meine Beschwerde hat die Firma nicht reagiert.",
-            "Auf meine Beschwerde hat das Unternehmen nicht reagiert."
+            "Auf meine Beschwerde hat das Unternehmen nicht reagiert.",
+            "Auf meine Beschwerde reagierte die Firma nicht.",
+            "Auf meine Beschwerde reagierte das Unternehmen nicht."
           ],
           "full": "Die Firma hat nicht auf meine Beschwerde reagiert.",
           "id": "die-antwort-auf-meine-frage-t-reagiert",
@@ -1227,7 +1237,18 @@
           ],
           "id": "die-antwort-auf-meine-frage-r-kritisieren",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "die",
+              "Reaktion",
+              "der",
+              "Firma",
+              "kritisieren",
+              "Viele",
+              "Kunden"
+            ]
+          ]
         },
         {
           "type": "reorder",
@@ -1294,7 +1315,7 @@
       "title": "Entro due settimane",
       "canDo": "So indicare scadenze e periodi: entro, fuori da, a partire da, al più tardi.",
       "topic": "public",
-      "grammar": "Per dire entro quando o da quando succede una cosa servono poche parole precise. «innerhalb» vuol dire «entro, nel giro di» e vuole il genitivo: «innerhalb einer Woche», «innerhalb der Frist». Davanti a un numero senza articolo il genitivo non si vede, e allora si dice «innerhalb von» con il dativo: «innerhalb von zwei Wochen», mai «innerhalb zwei Wochen». «außerhalb» è il contrario: «außerhalb der Öffnungszeiten»; per i luoghi, «außerhalb der Stadt». «ab» indica l'inizio e vuole il dativo: «ab dem ersten Mai», «ab nächster Woche»; spesso sta senza articolo: «ab morgen», «ab Montag». «bis» indica la fine; davanti a una data con l'articolo si dice «bis zum»: «bis zum ersten Mai», ma «bis Freitag». «spätestens» è «al più tardi», «frühestens» è «non prima di». «erst» davanti a un'indicazione di tempo dice che una cosa succede più tardi di quanto ci si aspettava: «Der Techniker kommt erst am Montag», viene soltanto lunedì. «bisher» vuol dire «finora». Attenzione alla differenza: «innerhalb von zwei Wochen» indica un periodo, «bis Freitag» un giorno preciso.",
+      "grammar": "Per dire entro quando o da quando succede una cosa servono poche parole precise. «innerhalb» vuol dire «entro, nel giro di» e vuole il genitivo: «innerhalb einer Woche», «innerhalb der Frist». Davanti a un numero senza articolo il genitivo non si vede, e allora si dice di solito «innerhalb von» con il dativo: «innerhalb von zwei Wochen». I dizionari danno anche il dativo da solo, «innerhalb zwei Wochen», e il genitivo «innerhalb zweier Wochen». «außerhalb» è il contrario: «außerhalb der Öffnungszeiten»; per i luoghi, «außerhalb der Stadt». «ab» indica l'inizio e vuole di solito il dativo: «ab dem ersten Mai», «ab nächster Woche»; spesso sta senza articolo: «ab morgen», «ab Montag». «bis» indica la fine; davanti a una data con l'articolo si dice «bis zum»: «bis zum ersten Mai», ma «bis Freitag». «spätestens» è «al più tardi», «frühestens» è «non prima di». «erst» davanti a un'indicazione di tempo dice che una cosa succede più tardi di quanto ci si aspettava: «Der Techniker kommt erst am Montag», viene soltanto lunedì. «bisher» vuol dire «finora». Attenzione alla differenza: «innerhalb von zwei Wochen» indica un periodo, «bis Freitag» un giorno preciso.",
       "grammarTag": "time-prepositions-more",
       "intro": {
         "text": "«innerhalb» + genitivo, o «innerhalb von» + dativo davanti a un numero: «innerhalb von zwei Wochen». «ab» + dativo: «ab dem ersten Mai».",
@@ -1571,8 +1592,8 @@
               "translation": "Il contratto ha una durata di due anni."
             },
             {
-              "text": "Nach der Laufzeit können Sie jeden Monat kündigen.",
-              "translation": "Finita la durata del contratto può disdire ogni mese."
+              "text": "Am Ende der Laufzeit von zwölf Monaten können Sie den Vertrag kündigen oder verlängern.",
+              "translation": "Alla fine dei dodici mesi di durata può disdire il contratto o prorogarlo."
             }
           ]
         },
@@ -1621,11 +1642,11 @@
           "items": [
             "innerhalb"
           ],
-          "explanation": "Davanti a un numero senza articolo: «innerhalb von» + dativo plurale, «von zwei Wochen». Con l'articolo basta il genitivo: «innerhalb einer Woche».",
+          "explanation": "Davanti a un numero senza articolo di solito «innerhalb von» + dativo plurale: «von zwei Wochen». Dopo «innerhalb» non viene un'altra preposizione di tempo come «in» o «für». Con l'articolo basta il genitivo: «innerhalb einer Woche».",
           "prompt": "Come si dice «entro due settimane»?",
           "optionsIn": "learned",
           "options": [
-            "innerhalb zwei Wochen",
+            "innerhalb in zwei Wochen",
             "innerhalb von zwei Woche",
             "innerhalb für zwei Wochen",
             "innerhalb von zwei Wochen"
@@ -1756,7 +1777,15 @@
             "Ich habe bisher keine Antwort bekommen.",
             "Ich habe bisher keine Antwort erhalten.",
             "Ich habe bis jetzt keine Antwort bekommen.",
-            "Ich habe bis jetzt keine Antwort erhalten."
+            "Ich habe bis jetzt keine Antwort erhalten.",
+            "Bisher habe ich noch keine Antwort bekommen.",
+            "Bisher habe ich noch keine Antwort erhalten.",
+            "Bis jetzt habe ich noch keine Antwort bekommen.",
+            "Bis jetzt habe ich noch keine Antwort erhalten.",
+            "Ich habe bisher noch keine Antwort bekommen.",
+            "Ich habe bisher noch keine Antwort erhalten.",
+            "Ich habe bis jetzt noch keine Antwort bekommen.",
+            "Ich habe bis jetzt noch keine Antwort erhalten."
           ],
           "full": "Bisher habe ich keine Antwort bekommen.",
           "id": "innerhalb-von-zwei-wochen-t-bisher",
@@ -1785,7 +1814,7 @@
           "items": [
             "fruehestens"
           ],
-          "explanation": "«frühestens am Montag»: non prima di lunedì. Si può dire anche «erst am Montag».",
+          "explanation": "«frühestens am Montag»: non prima di lunedì. Si può dire anche «erst am Montag» o «nicht vor Montag».",
           "prompt": "Il tecnico può venire non prima di lunedì.",
           "answers": [
             "Der Techniker kann frühestens am Montag kommen.",
@@ -1795,7 +1824,9 @@
             "Frühestens am Montag kann der Techniker kommen.",
             "Frühestens Montag kann der Techniker kommen.",
             "Erst am Montag kann der Techniker kommen.",
-            "Erst Montag kann der Techniker kommen."
+            "Erst Montag kann der Techniker kommen.",
+            "Der Techniker kann nicht vor Montag kommen.",
+            "Vor Montag kann der Techniker nicht kommen."
           ],
           "full": "Der Techniker kann frühestens am Montag kommen.",
           "id": "innerhalb-von-zwei-wochen-t-fruehestens",
@@ -1805,40 +1836,61 @@
         {
           "type": "reorder",
           "items": [
-            "zeitraum"
+            "zeitraum",
+            "innerhalb"
           ],
-          "explanation": "«in diesem Zeitraum»: «der Zeitraum» è maschile, e «in» qui vuole il dativo. Poi viene subito il verbo: «war ich».",
-          "prompt": "In questo periodo non ero a casa.",
+          "explanation": "«innerhalb» vuole il genitivo: «dieses Zeitraums», con la «-s» del maschile. Quando «Innerhalb dieses Zeitraums» apre la frase, poi viene subito il verbo: «können Sie».",
+          "prompt": "Entro questo periodo può disdire il contratto.",
           "words": [
-            "war",
-            "zu",
-            "In",
-            "diesem",
-            "nicht",
-            "Zeitraum",
-            "ich",
-            "Hause"
+            "können",
+            "den",
+            "Zeitraums",
+            "Sie",
+            "kündigen",
+            "Innerhalb",
+            "Vertrag",
+            "dieses"
           ],
           "answer": [
-            "In",
-            "diesem",
-            "Zeitraum",
-            "war",
-            "ich",
-            "nicht",
-            "zu",
-            "Hause"
+            "Innerhalb",
+            "dieses",
+            "Zeitraums",
+            "können",
+            "Sie",
+            "den",
+            "Vertrag",
+            "kündigen"
           ],
           "orders": [
             [
-              "ich",
-              "war",
-              "In",
-              "diesem",
-              "Zeitraum",
-              "nicht",
-              "zu",
-              "Hause"
+              "Sie",
+              "können",
+              "den",
+              "Vertrag",
+              "Innerhalb",
+              "dieses",
+              "Zeitraums",
+              "kündigen"
+            ],
+            [
+              "Sie",
+              "können",
+              "Innerhalb",
+              "dieses",
+              "Zeitraums",
+              "den",
+              "Vertrag",
+              "kündigen"
+            ],
+            [
+              "den",
+              "Vertrag",
+              "können",
+              "Sie",
+              "Innerhalb",
+              "dieses",
+              "Zeitraums",
+              "kündigen"
             ]
           ],
           "id": "innerhalb-von-zwei-wochen-r-zeitraum",
@@ -1852,8 +1904,8 @@
             "fruehestens",
             "verzoegerung"
           ],
-          "explanation": "«frühestens am Donnerstag»: non prima di giovedì. «die Verzögerung» è il ritardo di cui l'azienda si scusa.",
-          "spoken": "Guten Tag, hier ist der Kundendienst. Heute ist leider kein guter Zeitpunkt: Der Techniker ist krank. Er kommt frühestens am Donnerstag. Wir bitten um Entschuldigung für die Verzögerung.",
+          "explanation": "«frühestens am Donnerstag»: non prima di giovedì. «der genaue Zeitpunkt» è il momento preciso della visita; «die Verzögerung» è il ritardo di cui l'azienda si scusa.",
+          "spoken": "Guten Tag, hier ist der Kundendienst. Unser Techniker ist heute leider krank. Er kommt frühestens am Donnerstag. Den genauen Zeitpunkt teilen wir Ihnen noch mit. Wir bitten um Entschuldigung für die Verzögerung.",
           "options": [
             "Il tecnico viene oggi, ma più tardi del previsto.",
             "Il tecnico è venuto giovedì scorso e torna oggi.",
@@ -1886,10 +1938,10 @@
       "title": "L'azienda il cui servizio...",
       "canDo": "So capire e scrivere una frase con dessen e deren in un reclamo.",
       "topic": "public",
-      "grammar": "«dessen» e «deren» sono il genitivo del pronome relativo: corrispondono a «il cui, la cui, i cui, le cui». La forma dipende dalla parola a cui si riferiscono, non da quella che segue: «dessen» per un nome maschile o neutro, «deren» per un nome femminile o plurale. «Der Kunde, dessen Vertrag abgelaufen ist»: il cliente il cui contratto è scaduto. «Die Firma, deren Service ich kritisiere»: l'azienda il cui servizio critico. «Die Kunden, deren Rechnungen falsch waren»: i clienti le cui fatture erano sbagliate. In italiano c'è l'articolo, «il cui servizio»; in tedesco no: subito dopo «dessen» o «deren» viene il nome, mai «dessen der Vertrag». Come in ogni frase relativa, il verbo va in fondo e la frase sta fra due virgole. Davanti può esserci una preposizione: «die Mitarbeiterin, mit deren Hilfe ich alles geklärt habe», l'impiegata con il cui aiuto ho chiarito tutto. Queste forme si trovano soprattutto nei testi scritti, per esempio in un reclamo: servono a dire con precisione di chi o di che cosa si parla.",
+      "grammar": "«dessen» e «deren» sono il genitivo del pronome relativo: corrispondono a «il cui, la cui, i cui, le cui». La forma dipende dalla parola a cui si riferiscono, non da quella che segue: «dessen» per un nome maschile o neutro, «deren» per un nome femminile o plurale. «Der Kunde, dessen Vertrag abgelaufen ist»: il cliente il cui contratto è scaduto. «Die Firma, deren Service ich kritisiere»: l'azienda il cui servizio critico. «Die Kunden, deren Rechnungen falsch waren»: i clienti le cui fatture erano sbagliate. In italiano c'è l'articolo, «il cui servizio»; in tedesco no: dopo «dessen» o «deren» il nome non ha l'articolo, mai «dessen der Vertrag». Come in ogni frase relativa, il verbo va in fondo e la frase è separata dalle virgole. Davanti può esserci una preposizione: «die Mitarbeiterin, mit deren Hilfe ich alles geklärt habe», l'impiegata con il cui aiuto ho chiarito tutto. Queste forme si trovano soprattutto nei testi scritti, per esempio in un reclamo: servono a dire con precisione di chi o di che cosa si parla.",
       "grammarTag": "relative-genitive",
       "intro": {
-        "text": "«dessen» per un nome maschile o neutro, «deren» per un nome femminile o plurale: il cui, la cui. Dopo viene subito il nome, senza articolo.",
+        "text": "«dessen» per un nome maschile o neutro, «deren» per un nome femminile o plurale: il cui, la cui. Il nome che segue non ha l'articolo.",
         "examples": [
           {
             "text": "Der Kunde, dessen Vertrag abgelaufen ist, hat angerufen.",
@@ -1982,7 +2034,7 @@
             },
             {
               "text": "Die Chefin ist im Urlaub, ihr Vertreter hilft Ihnen gern.",
-              "translation": "La capa è in ferie, il suo sostituto L'aiuta volentieri."
+              "translation": "La direttrice è in ferie, il suo sostituto La aiuterà volentieri."
             }
           ]
         },
@@ -2057,12 +2109,12 @@
           "plural": "Hotlines",
           "examples": [
             {
-              "text": "Die Hotline ist jeden Tag von acht bis zwanzig Uhr besetzt.",
-              "translation": "Il numero di assistenza è attivo ogni giorno dalle otto alle venti."
+              "text": "Die Hotline ist jeden Tag von acht bis zwanzig Uhr erreichbar.",
+              "translation": "Il numero di assistenza risponde ogni giorno dalle otto alle venti."
             },
             {
-              "text": "Ich habe dreißig Minuten in der Hotline gewartet.",
-              "translation": "Ho aspettato trenta minuti in linea con l'assistenza."
+              "text": "Ich habe die Hotline angerufen und dreißig Minuten gewartet.",
+              "translation": "Ho chiamato il numero di assistenza e ho aspettato trenta minuti."
             }
           ]
         },
@@ -2144,7 +2196,7 @@
           "examples": [
             {
               "text": "Ich bin gerade im Gespräch, kann ich Sie zurückrufen?",
-              "translation": "Sono occupato in una conversazione, La posso richiamare?"
+              "translation": "In questo momento sono impegnato in un colloquio, La posso richiamare?"
             },
             {
               "text": "Sie hat versprochen, mich heute zurückzurufen.",
@@ -2242,7 +2294,7 @@
           "items": [
             "vertreter"
           ],
-          "explanation": "«der Vertreter» è maschile: «dessen». Subito dopo viene il nome senza articolo, e il verbo va in fondo: «verloren habe».",
+          "explanation": "«der Vertreter» è maschile: «dessen». Il nome che segue non ha l'articolo, e il verbo va in fondo: «verloren habe».",
           "prompt": "Come si dice «il rappresentante di cui ho perso il numero»?",
           "optionsIn": "learned",
           "options": [
@@ -2300,7 +2352,7 @@
             "geschaeftsfuehrer"
           ],
           "explanation": "«der Geschäftsführer» è maschile: «dessen Brief», la cui lettera. Dopo «dessen» non c'è l'articolo.",
-          "prompt": "Der Geschäftsführer, ___ Brief ich gestern bekommen habe, heißt Keller. (il cui)",
+          "prompt": "Der Geschäftsführer, ___ Brief ich gestern bekommen habe, heißt Keller. (la cui)",
           "answers": [
             "dessen"
           ],
@@ -2486,7 +2538,7 @@
           "items": [
             "dienst"
           ],
-          "explanation": "«der Dienst». Anche «der Kundendienst» è maschile; «die Dienstleistung» invece è femminile, come tutti i nomi in «-ung».",
+          "explanation": "«der Dienst». Anche «der Kundendienst» è maschile; «die Dienstleistung» invece è femminile, come i nomi formati con «-ung».",
           "noun": "Dienst",
           "answer": "masculine",
           "id": "die-firma-deren-service-g-dienst",
@@ -2500,7 +2552,7 @@
       "title": "Avrei preferito telefonare",
       "canDo": "So scrivere un reclamo: che cosa mi aspettavo e che cosa sarebbe stato giusto fare.",
       "topic": "public",
-      "grammar": "Per dire che cosa ci si aspettava, o che cosa sarebbe stato giusto fare, si usa il congiuntivo II al passato: «hätte» o «wäre» con il participio. «Ich hätte eine schnellere Antwort erwartet»: mi sarei aspettato una risposta più rapida. «Ich wäre gern früher gekommen»: sarei venuto volentieri prima. L'ausiliare è lo stesso del perfetto, e non si dice mai «Ich würde erwartet haben». Con «lieber» si dice che cosa si sarebbe preferito: «Ich hätte lieber angerufen», avrei preferito telefonare. Per dire che cosa un altro avrebbe dovuto o potuto fare si aggiunge «sollen» o «können»: restano all'infinito e stanno in fondo, dopo l'altro verbo. «Das hätten Sie mir sagen sollen»: questo avrebbe dovuto dirmelo. «Sie hätten mich anrufen können»: avrebbe potuto telefonarmi. In un reclamo queste frasi dicono con chiarezza che cosa non è andato bene, senza essere scortesi. Poi si dice che cosa ci si aspetta adesso: «Ich erwarte eine angemessene Lösung», «Ich bitte Sie um eine Gutschrift».",
+      "grammar": "Per dire che cosa ci si aspettava, o che cosa sarebbe stato giusto fare, si usa il congiuntivo II al passato: «hätte» o «wäre» con il participio. «Ich hätte eine schnellere Antwort erwartet»: mi sarei aspettato una risposta più rapida. «Ich wäre gern früher gekommen»: sarei venuto volentieri prima. L'ausiliare è lo stesso del perfetto, e di regola non si dice «Ich würde erwartet haben». Con «lieber» si dice che cosa si sarebbe preferito: «Ich hätte lieber angerufen», avrei preferito telefonare. Per dire che cosa un altro avrebbe dovuto o potuto fare si aggiunge «sollen» o «können»: restano all'infinito e stanno in fondo, dopo l'altro verbo. «Das hätten Sie mir sagen sollen»: questo avrebbe dovuto dirmelo. «Sie hätten mich anrufen können»: avrebbe potuto telefonarmi. In un reclamo queste frasi dicono con chiarezza che cosa non è andato bene, senza essere scortesi. Poi si dice che cosa ci si aspetta adesso: «Ich erwarte eine angemessene Lösung», «Ich bitte Sie um eine Gutschrift».",
       "grammarTag": "konjunktiv-past",
       "intro": {
         "text": "«hätte» o «wäre» + participio: «Ich hätte eine schnellere Antwort erwartet». Con «sollen» e «können» in fondo: «Das hätten Sie mir sagen sollen».",
@@ -2539,8 +2591,8 @@
               "translation": "Ci scusiamo per il disagio."
             },
             {
-              "text": "Die Verspätung hat uns viele Unannehmlichkeiten gebracht.",
-              "translation": "Il ritardo ci ha causato molti disagi."
+              "text": "Wegen der Verspätung hatten wir viele Unannehmlichkeiten.",
+              "translation": "A causa del ritardo abbiamo avuto molti disagi."
             }
           ]
         },
@@ -2591,7 +2643,7 @@
           "pos": "noun",
           "id": "einigung",
           "term": "Einigung",
-          "meaning": "accordo, intesa",
+          "meaning": "accordo, intesa (quasi sempre al singolare)",
           "level": "B1",
           "gender": "feminine",
           "plural": "Einigungen",
@@ -2688,7 +2740,7 @@
           "pos": "verb",
           "id": "versaeumen",
           "term": "versäumen",
-          "meaning": "lasciar passare (un termine, un'occasione), mancare di fare",
+          "meaning": "lasciar passare (un termine, un'occasione), omettere di fare",
           "level": "B1",
           "separable": false,
           "auxiliary": "hat",
@@ -2701,7 +2753,7 @@
             },
             {
               "text": "Sie hat es versäumt, uns rechtzeitig zu informieren.",
-              "translation": "Ha mancato di informarci in tempo."
+              "translation": "Ha omesso di informarci in tempo."
             }
           ]
         },
@@ -2896,7 +2948,7 @@
           "items": [
             "verstaendnis"
           ],
-          "explanation": "«das Verständnis» è la comprensione che si ha per qualcuno, non il fatto di capire un testo.",
+          "explanation": "Qui «das Verständnis» è la comprensione che si ha per qualcuno o per una situazione: l'avviso chiede pazienza.",
           "prompt": "In fondo a un avviso leggi: «Wir bitten um Ihr Verständnis.» Che cosa vuol dire?",
           "optionsIn": "known",
           "options": [
@@ -3146,7 +3198,7 @@
             "verstaendnis"
           ],
           "explanation": "È un reclamo scritto: Jonas dice che cosa non va, che cosa si sarebbe aspettato («hätte ich … erwartet», «hätten … zurückrufen können») e che cosa chiede adesso, con una scadenza: «innerhalb von zehn Tagen».",
-          "passage": "Sehr geehrter Herr Brandt,\nseit dem ersten März bin ich Kunde Ihrer Firma. Leider funktioniert mein Internet seit drei Wochen nicht. Das ist für mich sehr unangenehm, weil ich oft zu Hause arbeite.\nIch habe mindestens fünf Mal Ihre Hotline angerufen. Zwei Mal versprach man mir einen Techniker, dessen Besuch dann abgesagt wurde. Auf meine schriftliche Beschwerde vom 2. Mai kam bisher keine Reaktion. Darüber bin ich sehr verärgert.\nIch verstehe, dass Fehler passieren können. Von einem Anbieter, dessen Preise so hoch sind, hätte ich einen besseren Service erwartet. Ihre Mitarbeiter hätten mich wenigstens zurückrufen können.\nIch bitte Sie deshalb, den Anschluss innerhalb von zehn Tagen zu reparieren. Außerdem habe ich Anspruch auf eine Gutschrift für die drei Wochen ohne Internet. Die Rechnung für April habe ich trotzdem rechtzeitig bezahlt. Eine Kopie finden Sie in der Anlage.\nIch hoffe auf eine Einigung ohne weitere Verzögerung. Sonst muss ich den Vertrag leider kündigen.\nVielen Dank für Ihr Verständnis und Ihre schnelle Rückmeldung.\nMit freundlichen Grüßen\nJonas Keller",
+          "passage": "Sehr geehrter Herr Brandt,\nseit dem ersten März bin ich Kunde Ihrer Firma. Leider funktioniert mein Internet seit drei Wochen nicht. Das ist für mich sehr unangenehm, weil ich oft zu Hause arbeite.\nIch habe mindestens fünf Mal Ihre Hotline angerufen. Zwei Mal versprach man mir einen Techniker, dessen Besuch dann abgesagt wurde. Auf meine schriftliche Beschwerde vom 2. Mai kam bisher keine Reaktion. Darüber bin ich sehr verärgert.\nIch verstehe, dass Fehler passieren können. Von einem Anbieter, dessen Preise so hoch sind, hätte ich aber einen besseren Service erwartet. Ihre Mitarbeiter hätten mich wenigstens zurückrufen können.\nIch bitte Sie deshalb, den Anschluss innerhalb von zehn Tagen zu reparieren. Außerdem habe ich Anspruch auf eine Gutschrift für die drei Wochen ohne Internet. Die Rechnung für April habe ich trotzdem rechtzeitig bezahlt. Eine Kopie finden Sie in der Anlage.\nIch hoffe auf eine Einigung ohne weitere Verzögerung. Sonst muss ich den Vertrag leider kündigen.\nVielen Dank für Ihr Verständnis und Ihre schnelle Rückmeldung.\nMit freundlichen Grüßen\nJonas Keller",
           "questions": [
             {
               "prompt": "Da quanto tempo non funziona internet a casa di Jonas?",
