@@ -25,14 +25,15 @@ export interface ReviewHomeProps {
   readonly onWords: () => void
   readonly onErrors: () => void
   readonly onIdioms: () => void
+  readonly onStories: () => void
 }
 
-/** Review: train what you like, without a limit. One mode, one button, then the learner's own words, mistakes and idioms. */
-export function ReviewHome({ today, onSession, onWords, onErrors, onIdioms }: ReviewHomeProps): React.JSX.Element {
+/** Review: train what you like, without a limit. One mode, one button, then the stories and the learner's own words, mistakes and idioms. */
+export function ReviewHome({ today, onSession, onWords, onErrors, onIdioms, onStories }: ReviewHomeProps): React.JSX.Element {
   const t = useAppT()
   const texts = useReasonTexts()
   const { colors, spacing, typography } = useTheme()
-  const { modules, pair, progress } = usePractice()
+  const { modules, pair, progress, stories } = usePractice()
   const [mode, setMode] = useState<TrainingMode>('cards')
   const decks = useIdiomDecks(today.pair)
   const mine = modules.filter((m) => `${m.from}-${m.to}` === pair)
@@ -62,6 +63,7 @@ export function ReviewHome({ today, onSession, onWords, onErrors, onIdioms }: Re
         <Button label={t(`train.start.${mode}`)} size="lg" onPress={start} testID="train-start" />
         <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md, paddingHorizontal: spacing.md }}>{t('train.mine')}</Text>
         <Section>
+          {stories === null ? null : <Row icon="book-open" label={t('stories.title')} description={t('stories.rowHint')} onPress={onStories} testID="train-stories" />}
           <Row icon="library" label={t('train.words')} description={wordsDesc} onPress={onWords} testID="train-words" />
           <Row icon="rotate-ccw" label={t('train.mistakes')} description={mistakes === 0 ? t('train.none') : t('train.mistakesValue', { n: mistakes })} onPress={onErrors} testID="train-errors" />
           <Row icon="quote" label={t('train.idioms')} {...(learning === null ? {} : { description: learning === 0 ? t('train.none') : t('train.idiomsValue', { n: learning }) })} onPress={onIdioms} last testID="train-idioms" />

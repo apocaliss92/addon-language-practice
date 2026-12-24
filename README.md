@@ -23,6 +23,7 @@ Generating or extending content: follow `.claude/skills/generate-language-conten
 | Path | What |
 | --- | --- |
 | `content/<pair>/<level>/index.json`, `<unit>.json`, `idioms.json` | The authored level: the units in order, one file per unit, the idiom deck. |
+| `content/<pair>/stories/<id>.json` | The graded stories: `after` names the unit a story is placed after, `names` the proper names that are not words to know, each chapter has its paragraphs (sentence and translation), its new words and its questions. The build (`src/content-build/checks/stories.ts`) refuses a word that is neither taught up to that unit nor listed as new, and more than 4% of new words. |
 | `content/<pair>/placement.json`, `ids.lock.json`, `id-map.json` | The placement test, the lock of every id ever published, and (when the ids changed) the map from the old ids to the new. |
 | `src/shared/content/` | The content schema (v2), split by concern: `common`, `item`, `exercise`, `lesson`, `catalog`. Discriminated unions: an item by `kind` then `pos`, an exercise by `type`. |
 | `src/shared/languages/` | One profile per language: genders and articles, whether plurals are required, which verb fields from which level, the answer normaliser. A new language is a profile and its tests. |
@@ -39,7 +40,7 @@ A lesson is fixed (10 to 14 exercises of at least four types), names what the le
 
 ## Backend routes (`/addon/language-practice/backend/...`, hub login required)
 
-`GET catalog`, `GET level/<pair>/<level>` (the index), `GET unit/<pair>/<level>/<unit>`, `GET idioms/<pair>/<level>`, `GET placement/<pair>`, `GET progress?pair=`, `PUT progress`, `POST extra-lesson`. Content is read from `dist/content`; progress is one row per (user, pair) in the addon's own collection `language-practice:progress` (`declareCollection`). The caller is the id the hub puts in the `x-dominevo-user-id` header. Content files are plain bytes with a known `Content-Length`, never base64 on a capability method.
+`GET catalog`, `GET level/<pair>/<level>` (the index), `GET unit/<pair>/<level>/<unit>`, `GET idioms/<pair>/<level>`, `GET stories/<pair>` (the list), `GET story/<pair>/<story>`, `GET placement/<pair>`, `GET progress?pair=`, `PUT progress`, `POST extra-lesson`. Content is read from `dist/content`; progress is one row per (user, pair) in the addon's own collection `language-practice:progress` (`declareCollection`). The caller is the id the hub puts in the `x-dominevo-user-id` header. Content files are plain bytes with a known `Content-Length`, never base64 on a capability method.
 
 ### Dictionary
 

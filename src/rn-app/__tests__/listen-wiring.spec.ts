@@ -33,7 +33,7 @@ describe('the one play button', () => {
   })
   it('is the only component that draws a play button outside the listening exercises', () => {
     const own = new Set(['ListenButton.tsx', 'SpeakerControls.tsx', 'SpeakBody.tsx'])
-    const dirs = ['../player/', '../review/', '../today/', '../path/', '../voice/']
+    const dirs = ['../player/', '../review/', '../today/', '../path/', '../voice/', '../stories/']
     const strays = dirs.flatMap((dir) =>
       readdirSync(new URL(dir, import.meta.url))
         .filter((name) => name.endsWith('.tsx') && !own.has(name))
@@ -57,6 +57,7 @@ describe('every place with a text of the learned language has the button', () =>
     ['../review/IdiomsScreen.tsx', ['idioms.row']],
     ['../review/IdiomDetail.tsx', ['idiom.term', 'idiom.example']],
     ['../voice/VoiceList.tsx', ['settings.sample']],
+    ['../stories/StoryWords.tsx', ['story.word']],
   ]
   it.each(places)('%s', (path, names) => {
     const text = source(path)

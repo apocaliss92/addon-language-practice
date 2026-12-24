@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### For the learner
+
+- **Stories.** Review has a Stories list for German: six original stories in three short chapters, two for A1, three for A2 and one for B1. Each says how many minutes it takes and how many of its words you already know; none is locked, and the ones that suit you come first. In a chapter every paragraph has its translation on request, the new words are listed under the text, the phone can read it aloud sentence by sentence, also slower, and a few questions can be answered or skipped. Another device goes on from where you stopped.
+
+### Added
+
+- Stories, content: `content/<pair>/stories/<id>.json` with its schema, ids in the lock, built with the course and listed in the catalog; a unit that is downloaded brings the stories placed after it. The build refuses a story with a word that is neither taught up to its unit nor listed as new, or with more than 4% of new words (planning#1515)
+- Stories, app: the list, the reader and the reading aloud with the phone's own voice; the place in a story and the chapters read are kept on the hub with the progress (planning#1515)
+- The six stories were reread by their author only; an independent reading of the German is still to be done (planning#1515)
+
 ## [0.4.0] - 2026-12-24
 
 ### For the learner

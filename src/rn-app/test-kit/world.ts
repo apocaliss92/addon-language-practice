@@ -9,6 +9,7 @@ import type { FalseFriendEntry, SearchReply, SourcesReply, WordPage, WordReply }
 import type { PackAction, PackJob, PackStatus } from '../../shared/dictionary/download.js'
 import { DICTIONARY_SOURCES } from '../../shared/dictionary/sources.js'
 import { emptyProgress, type Progress } from '../../shared/progress.js'
+import type { PairStories } from '../use-story-shelf.js'
 import type { DeckState } from '../model/review/idiom-list.js'
 import type { SearchRequest } from '../model/dictionary/search.js'
 import { renderState } from './hooks.js'
@@ -39,6 +40,8 @@ export interface World {
   /** The hub client, one object for the life of the world, as the real one keeps its identity across passes. */
   api: { readonly dictionary: FakeDictionaryApi }
   decks: FakeDecks
+  /** Null: the catalog lists no story of the pair. */
+  stories: PairStories | null
 }
 
 export const packStatus = (job: PackJob, installed = false, pair = 'it-de', update = false, canRemove = true): PackStatus => ({ pair, installed, update, job, canRemove })
@@ -61,6 +64,7 @@ function fresh(pair: string): World {
     dictionary,
     api: { dictionary },
     decks: { state: 'ready', idioms: [], failed: [], retry: vi.fn() },
+    stories: null,
   }
 }
 
@@ -79,8 +83,10 @@ export const practiceOfWorld = (): unknown => ({
   pair: world.pair,
   pairs: [world.pair],
   modules: [],
+  gapsByLevel: {},
   catalog: null,
   progress: world.progress,
+  stories: world.stories,
   update: (change: (progress: Progress, now: Date) => Progress): void => {
     world.progress = change(world.progress, NOW)
     renderState.markDirty()

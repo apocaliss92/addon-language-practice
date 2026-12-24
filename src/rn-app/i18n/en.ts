@@ -1,6 +1,7 @@
 import type { AppCatalog } from './translate.js'
 import { DICTIONARY_EN } from './dictionary-en.js'
 import { REVIEW_EN } from './review-en.js'
+import { STORIES_EN } from './stories-en.js'
 import { TODAY_EN } from './today-en.js'
 import { VOICE_EN } from './voice-en.js'
 
@@ -12,6 +13,7 @@ export const EN: AppCatalog = {
     ...VOICE_EN,
     ...REVIEW_EN,
     ...DICTIONARY_EN,
+    ...STORIES_EN,
     'app.sections.lessons': 'Lessons',
     'app.sections.review': 'Review',
     'app.sections.today': 'Today',

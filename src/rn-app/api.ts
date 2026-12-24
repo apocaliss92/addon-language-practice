@@ -6,6 +6,7 @@ import { FalseFriendsReplySchema, SearchReplySchema, SourcesReplySchema, WordRep
 import { PackStatusSchema, type PackAction, type PackStatus } from '../shared/dictionary/download.js'
 import { dictionaryPaths } from './model/dictionary/paths.js'
 import type { SearchRequest } from './model/dictionary/search.js'
+import { readStory, readStoryIndex, type StoryFetchers } from './model/stories/fetch.js'
 import type { LevelFetchers } from './model/level-loader.js'
 import { loadIdMaps, pairsOfCatalog } from '../shared/id-maps.js'
 import { PairSchema } from '../shared/progress.js'
@@ -57,6 +58,8 @@ export interface LanguageApi {
   catalog(): Promise<Catalog>
   /** The three content requests, each by the name the catalog lists; `loadLevel` and `loadIdioms` (model/level-loader) cache them by hash. */
   readonly files: LevelFetchers
+  /** The stories of a pair and each one of them. Only for a pair the catalog lists some for. */
+  readonly stories: StoryFetchers
   placement(pair: string): Promise<PlacementTest>
   /** The grammar spine of a pair (the labels of its grammar points). Only for a pair the catalog lists one for: the hub answers 404 otherwise. */
   grammar(pair: string): Promise<GrammarSpine>
@@ -134,6 +137,10 @@ export function useLanguageApi(): LanguageApi {
           return contentOrThrow(read)
         },
         idioms: async (entry) => contentOrThrow(readContent(IdiomDeckSchema, json(await request(`/idioms/${levelPath(entry)}`)))),
+      },
+      stories: {
+        storyIndex: async (pair) => readStoryIndex(json(await request(`/stories/${encodeURIComponent(pair)}`))),
+        story: async (pair, id) => readStory(json(await request(`/story/${encodeURIComponent(pair)}/${encodeURIComponent(id)}`))),
       },
       placement: async (pair) => contentOrThrow(readPlacement(json(await request(`/placement/${encodeURIComponent(pair)}`)))),
       grammar: async (pair) => contentOrThrow(readContent(GrammarSpineSchema, json(await request(`/grammar/${encodeURIComponent(pair)}`)))),

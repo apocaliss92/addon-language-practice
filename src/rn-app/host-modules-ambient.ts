@@ -186,8 +186,14 @@ declare module 'react-native' {
     readonly keyboardShouldPersistTaps?: 'always' | 'never' | 'handled'
     readonly nestedScrollEnabled?: boolean
     readonly showsHorizontalScrollIndicator?: boolean
+    readonly onScroll?: (e: ScrollEvent) => void
+    /** The least time between two `onScroll` calls, in milliseconds. */
+    readonly scrollEventThrottle?: number
     readonly testID?: string
     readonly children?: ReactNode
+  }
+  export interface ScrollEvent {
+    readonly nativeEvent: { readonly contentOffset: { readonly x: number; readonly y: number } }
   }
   /** The imperative handle of a ScrollView ref. */
   export interface ScrollViewHandle {
