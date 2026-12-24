@@ -1305,6 +1305,46 @@
         "infinitive-zu-verbs",
         "subordinate-dass"
       ]
+    },
+    {
+      "tag": "direction-hin-her",
+      "label": "herein, hinaus, rauf, runter",
+      "dependsOn": [
+        "two-way-prepositions-motion",
+        "separable-verbs"
+      ]
+    },
+    {
+      "tag": "prepositions-route",
+      "label": "entlang, um ... herum, an ... vorbei",
+      "dependsOn": [
+        "direction-hin-her",
+        "accusative-prepositions",
+        "dative-prepositions"
+      ]
+    },
+    {
+      "tag": "future-prediction",
+      "label": "Es wird wohl regnen",
+      "dependsOn": [
+        "future-werden"
+      ]
+    },
+    {
+      "tag": "conjunction-falls",
+      "label": "falls: nel caso in cui",
+      "dependsOn": [
+        "subordinate-wenn",
+        "subordinate-first"
+      ]
+    },
+    {
+      "tag": "conjunction-sobald-solange",
+      "label": "sobald, solange",
+      "dependsOn": [
+        "conjunction-seitdem-bis",
+        "conjunction-falls"
+      ]
     }
   ]
 }
