@@ -86,9 +86,9 @@ export function LessonResult({ lesson, result, words, score, recovered, passed, 
           <Text style={{ color: colors.foreground, fontSize: typography.size.lg }}>{t('result.lookedBody')}</Text>
         ) : (
           <View style={{ flexDirection: 'row', gap: spacing.lg }}>
-            <Stat value={words} label={t('result.words')} />
-            <Stat value={result.right} label={t('result.right')} />
-            <Stat value={result.wrong} label={t('result.wrong')} />
+            <Stat value={words} label={plural(t, 'result.words', words)} />
+            <Stat value={result.right} label={plural(t, 'result.right', result.right)} />
+            <Stat value={result.wrong} label={plural(t, 'result.wrong', result.wrong)} />
           </View>
         )}
         {recovered === 0 ? null : <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.lg }}>{plural(t, 'result.recovered', recovered)}</Text>}

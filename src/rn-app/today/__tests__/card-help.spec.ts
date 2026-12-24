@@ -6,7 +6,6 @@ import type { CardView } from '../../model/level-flow.js'
 import { MAX_NOTES, noteOf } from '../../../shared/notes.js'
 import { addWords, writeNote } from '../../../shared/progress.js'
 import { CardStep } from '../CardStep.js'
-import { LAPSES_FOR_HELP } from '../use-card-help.js'
 
 vi.mock('react', async (original) => (await import('../../test-kit/hooks.js')).reactWithTestHooks(original))
 vi.mock('../../practice.js', async () => ({ usePractice: (await import('../../test-kit/world.js')).practiceOfWorld }))
@@ -51,12 +50,14 @@ const ask = (screen: ReturnType<typeof render>, what: 'onSave' | 'onDiscard'): v
 }
 
 describe('another way to remember a word', () => {
-  beforeEach(() => missed(LAPSES_FOR_HELP))
+  beforeEach(() => missed(4))
 
   it('is offered on the back of a word missed four times, and not before', () => {
     expect(turned().find('card-help')).not.toBeNull()
-    missed(LAPSES_FOR_HELP - 1)
+    missed(3)
     expect(turned().find('card-help')).toBeNull()
+    missed(5)
+    expect(turned().find('card-help')).not.toBeNull()
   })
 
   it('shows other sentences and a place for a note once it is asked for', () => {

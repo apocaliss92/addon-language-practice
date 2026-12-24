@@ -32,6 +32,7 @@ function NoteField({ draft, full, onWrite }: { readonly draft: string; readonly 
   return (
     <View style={{ gap: spacing.sm }}>
       <Text style={{ color: colors.foregroundMuted, fontSize: typography.size.md }}>{t('card.note')}</Text>
+      {/* React Native's own input: the host kit's text field is one line, and its only multiline field lives inside a form sheet, not on a card. */}
       <TextInput
         value={draft}
         onChangeText={onWrite}

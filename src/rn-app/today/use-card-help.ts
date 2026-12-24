@@ -7,7 +7,7 @@ import { otherSentences, type Sentence } from '../../shared/sentences/course-sen
 import { usePractice } from '../practice.js'
 
 /** A word missed this many times is offered another way to remember it. */
-export const LAPSES_FOR_HELP = 4
+const LAPSES_FOR_HELP = 4
 const MORE_SENTENCES = 2
 
 export interface CardHelpState {
