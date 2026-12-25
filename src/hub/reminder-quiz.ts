@@ -3,8 +3,10 @@
  * them right. A pure function of the course, the learner's progress and the key of the reminder, so the same
  * reminder always asks the same thing.
  *
- * Nothing is guessed. A wrong meaning is offered only when it is certainly wrong, and a word that does not get
- * two of them is not asked at all: the next due word takes its place.
+ * A wrong meaning is another word's, refused when the course itself shows it could be right: a meaning the two words
+ * share, a meaning of one in a note of the other, or one word named in the meaning of the other, both ways. A near
+ * meaning that no text of the two words shows is not found here. A word that does not get two wrong meanings is not
+ * asked at all: the next due word takes its place.
  */
 import type { LessonItem, Level, LevelContent, Topic } from '../shared/content-schema.js'
 import { levelIndex } from '../shared/content/common.js'
@@ -78,6 +80,8 @@ interface Asked {
   readonly term: string
   readonly subject: string
   readonly right: string
+  /** Its meaning with the notes. */
+  readonly meaning: string
   /** `noun`, `verb`…, or `phrase`: wrong meanings come from words of the same class. Null when nobody said. */
   readonly wordClass: string | null
   readonly topic: Topic | null
@@ -94,6 +98,17 @@ export function meaningParts(meaning: string): readonly string[] {
     .map((part) => part.trim().toLowerCase().replace(/\s+/g, ' ').replace(ARTICLE, '').trim())
     .filter((part) => part !== '')
 }
+
+/** A text shorter than this is in many notes by chance (`di`, `con`). */
+const MIN_IN_NOTE = 4
+
+/** What the notes in brackets say, as they are compared: `rete (anche Internet)` gives `anche internet`. */
+function noteTexts(meaning: string): readonly string[] {
+  return [...meaning.matchAll(/\(([^)]*)\)/g)].map(([, note = '']) => ` ${note.toLowerCase().replace(/[^\p{L}]+/gu, ' ').trim()} `)
+}
+
+/** Whether a note holds one of the meanings, as whole words. */
+const noted = (notes: readonly string[], parts: readonly string[]): boolean => parts.some((part) => part.length >= MIN_IN_NOTE && notes.some((note) => note.includes(` ${part} `)))
 
 const overlaps = (a: readonly string[], b: readonly string[]): boolean => a.some((x) => b.some((y) => x === y || x.includes(y) || y.includes(x)))
 
@@ -149,11 +164,11 @@ function askedOf(cardId: string, taught: ReadonlyMap<string, Taught>, progress: 
   if (wordId !== null) {
     const word = progress.words[wordId]
     if (word === undefined || !isLiveWord(word)) return null
-    return { cardId, term: word.term, subject: word.term, right: word.meaning, wordClass: word.pos ?? null, topic: null, level: null }
+    return { cardId, term: word.term, subject: word.term, right: word.meaning, meaning: word.meaning, wordClass: word.pos ?? null, topic: null, level: null }
   }
   const found = taught.get(cardId.slice(0, -RECOGNISE.length))
   if (found === undefined) return null
-  return { cardId, term: found.item.term, subject: found.shown, right: found.text, wordClass: classOf(found.item), topic: found.topic, level: found.item.level }
+  return { cardId, term: found.item.term, subject: found.shown, right: found.text, meaning: found.meaning, wordClass: classOf(found.item), topic: found.topic, level: found.item.level }
 }
 
 /** Every meaning that would be right for a term: of each item written the same, and of the learner's own dictionary word. */
@@ -163,23 +178,27 @@ function acceptedParts(asked: Asked, taught: readonly Taught[], progress: Progre
   return [...new Set([...meaningParts(asked.right), ...same, ...own])]
 }
 
-/** Two meanings that are certainly wrong for the word, or null when there are not two. */
+/** Whether a meaning names a word of the learned language. A short one is in any text by chance. */
+const names = (meaning: string, term: string): boolean => term.length >= MIN_INFLECTED && namesTerm(meaning, term)
+
+/** Two meanings that nothing in the course shows to be right for the word, or null when there are not two. */
 function wrongMeanings(asked: Asked, taught: readonly Taught[], progress: Progress, seed: string): readonly string[] | null {
   if (asked.wordClass === null) return null
   const accepted = acceptedParts(asked, taught, progress)
   if (accepted.length === 0) return null
+  const askedNotes = noteTexts(asked.meaning)
   const limit = levelIndex(progress.level ?? asked.level ?? 'A1')
   // Another lesson topic first (a word of the same topic is more often a near meaning), then the words the learner has met.
   const rank = (t: Taught): number => (t.topic === asked.topic ? 2 : 0) + (progress.cards[recogniseCard(t.item.id)] === undefined ? 1 : 0)
   const candidates = taught
-    .filter((t) => classOf(t.item) === asked.wordClass && t.item.term !== asked.term && !(asked.term.length >= MIN_INFLECTED && namesTerm(t.meaning, asked.term)) && levelIndex(t.item.level) <= limit && t.text.length <= MAX_CHOICE_TEXT)
+    .filter((t) => classOf(t.item) === asked.wordClass && t.item.term !== asked.term && !names(t.meaning, asked.term) && !names(asked.meaning, t.item.term) && levelIndex(t.item.level) <= limit && t.text.length <= MAX_CHOICE_TEXT)
     .map((t) => ({ taught: t, rank: rank(t), order: seedOf(`${seed}|${t.item.id}`) }))
     .toSorted((a, b) => a.rank - b.rank || a.order - b.order || a.taught.item.id.localeCompare(b.taught.item.id))
   const chosen: string[] = []
   const taken: string[] = [...accepted]
   for (const { taught: candidate } of candidates) {
     const parts = [...meaningParts(candidate.text), ...meaningParts(candidate.meaning)]
-    if (parts.length === 0 || overlaps(parts, taken)) continue
+    if (parts.length === 0 || overlaps(parts, taken) || noted(askedNotes, parts) || noted(noteTexts(candidate.meaning), accepted)) continue
     chosen.push(candidate.text)
     taken.push(...parts)
     if (chosen.length === WRONG_MEANINGS) return chosen

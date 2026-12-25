@@ -146,6 +146,31 @@ describe('a wrong meaning is certainly wrong', () => {
     for (const key of KEYS) expect(wrongOf(ask([level([shops, own])], learner('fleischer'), 3, key)[0]).toSorted()).toEqual(['il tavolo', 'la sedia'])
   })
 
+  it('is refused both ways when one of the two words names the other', () => {
+    const states = lesson('stati', 'public', [noun('land', 'Land', 'paese, nazione'), noun('tisch', 'Tisch', 'il tavolo'), noun('stuhl', 'Stuhl', 'la sedia')])
+    const home = lesson('regioni', 'work', [noun('bundesland', 'Bundesland', 'Land, stato federato (in Germania e in Austria)')])
+    for (const key of KEYS) {
+      expect(wrongOf(ask([level([states, home])], learner('bundesland'), 3, key)[0]).toSorted()).toEqual(['il tavolo', 'la sedia'])
+      expect(wrongOf(ask([level([states, home])], learner('land'), 3, key)[0]).toSorted()).toEqual(['il tavolo', 'la sedia'])
+    }
+  })
+
+  it('is refused both ways when a note of one holds a meaning of the other', () => {
+    // `Schloss` is a lock too, and says so in brackets only.
+    const locks = lesson('serrature', 'public', [noun('tuerschloss', 'Türverriegelung', 'serratura'), noun('tisch', 'Tisch', 'il tavolo'), noun('stuhl', 'Stuhl', 'la sedia')])
+    const castle = lesson('castelli', 'work', [noun('schloss', 'Schloss', 'castello (anche: serratura)')])
+    for (const key of KEYS) {
+      expect(wrongOf(ask([level([locks, castle])], learner('schloss'), 3, key)[0]).toSorted()).toEqual(['il tavolo', 'la sedia'])
+      expect(wrongOf(ask([level([locks, castle])], learner('tuerschloss'), 3, key)[0]).toSorted()).toEqual(['il tavolo', 'la sedia'])
+    }
+  })
+
+  it('does not offer the net for the Internet, nor the Internet for the net', () => {
+    const nets = lesson('reti', 'public', [noun('internet', 'Internet', 'Internet (sempre senza plurale)'), noun('tisch', 'Tisch', 'il tavolo'), noun('stuhl', 'Stuhl', 'la sedia')])
+    const net = lesson('rete', 'work', [noun('netz', 'Netz', 'rete (anche Internet)')])
+    for (const key of KEYS) for (const word of ['netz', 'internet']) expect(wrongOf(ask([level([nets, net])], learner(word), 3, key)[0]).toSorted()).toEqual(['il tavolo', 'la sedia'])
+  })
+
   it('is never longer than a choice can be, and a word whose own meaning is too long is not asked', () => {
     const long = 'x'.repeat(61)
     const other = lesson('altro', 'work', [noun('lang', 'Lang', long), noun('tisch', 'Tisch', 'il tavolo'), noun('stuhl', 'Stuhl', 'la sedia')])
