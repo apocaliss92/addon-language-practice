@@ -52,6 +52,8 @@ export interface Practice {
   readonly pair: string | null
   readonly pairs: readonly string[]
   readonly progress: Progress | null
+  /** The pair whose progress was last compared with the hub, or could not be: before that, a pair new to this phone looks empty. */
+  readonly comparedPair: string | null
   /** The progress is saved on this phone but the hub has not confirmed it yet. */
   readonly syncPending: boolean
   /** The phone could not write the progress (no space): the answer is kept in memory and sent to the hub, but a restart would lose what the hub has not taken. */
@@ -111,6 +113,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   const deviceChoice = useRef<string | null>(null)
   const chosenNow = useRef(false)
   const [progress, setProgress] = useState<Progress | null>(null)
+  const [comparedPair, setComparedPair] = useState<string | null>(null)
   const [syncPending, setSyncPending] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
   const [needsUpdate, setNeedsUpdate] = useState(false)
@@ -304,7 +307,8 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
         during.current = []
         const result = await runSync(start, port, newId, new Date())
         const latest = stateRef.current
-        if (latest === null || latest.progress.pair !== start.progress.pair) break
+        // The pair changed meanwhile: this answer is of the one that was left, and the new one asked for its own turn (`syncAgain`).
+        if (latest === null || latest.progress.pair !== start.progress.pair) continue
         const late = during.current
         during.current = []
         // What the phone held while the sync ran is moved to the current ids too, or the old ones would come back beside the new.
@@ -314,6 +318,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
           outbox: [...result.state.outbox, ...applyIdMapToOps(late, map)],
           ...(result.state.dirty === true ? { dirty: true } : {}),
         })
+        setComparedPair(start.progress.pair)
         // An unreachable hub with nothing queued leaves nothing at risk: only unsent answers are "not on the hub".
         const pending = hubBehind(result.state)
         setSyncPending(pending)
@@ -437,8 +442,8 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   )
 
   const value = useMemo<Practice>(
-    () => ({ ready, api, catalog, content, missingUnits, gapsByLevel, downloads, stories, unitRefs, keepUnitOf, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, loadIdioms: readIdioms }),
-    [ready, api, catalog, content, missingUnits, gapsByLevel, downloads, stories, unitRefs, keepUnitOf, modules, unreadableLevels, pair, pairs, progress, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, readIdioms],
+    () => ({ ready, api, catalog, content, missingUnits, gapsByLevel, downloads, stories, unitRefs, keepUnitOf, modules, unreadableLevels, pair, pairs, progress, comparedPair, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, loadIdioms: readIdioms }),
+    [ready, api, catalog, content, missingUnits, gapsByLevel, downloads, stories, unitRefs, keepUnitOf, modules, unreadableLevels, pair, pairs, progress, comparedPair, syncPending, saveFailed, needsUpdate, choosePair, retryContent, update, loadPlacement, readIdioms],
   )
   return <PracticeContext.Provider value={value}>{children}</PracticeContext.Provider>
 }
