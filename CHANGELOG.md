@@ -7,8 +7,8 @@
 - **The study reminder reaches you by itself.** It arrives as a notification on your own phones and tablets, with no rule to set up.
 - **It asks you a few words.** Guess the meaning of some of the words that are due, right in the notification: the word is then reviewed as in the app. In German the last question can be a sentence to complete.
 - **You choose how many words.** A new row in Settings, under the reminder's time, from none to ten; three to start with.
-- **"In 1 hour" and "Tomorrow morning".** Two buttons send the reminder again later, in place of that day's own, and only if words are still due.
-- **A tap opens the day's review.** Leaving it shows the section you were in.
+- **"In 1 hour" and "Tomorrow morning".** Two buttons send the reminder again later, in place of that day's own, and only if words are still due. Tapped in the night, "Tomorrow morning" is the coming morning. With no word due the reminder has no buttons.
+- **A tap opens the day's review** of the language the reminder asked about; if the app was on another one, it moves to it. Leaving the review shows the section you were in.
 - Where the app does not show questions and buttons yet, the reminder says the same in its text (planning#1504).
 
 ### Changed
@@ -17,7 +17,7 @@
 
 ### Removed
 
-- The event kind `language-practice/reminder`. A notification rule written on it no longer fires and can be deleted: the reminder does not need one (planning#1504).
+- **The reminder no longer goes anywhere else.** It reaches only your own phones and tablets with the app. If you had a notification rule that sent it to an e-mail address, a chat, a speaker or another person, or that sent it at its own times or under its own conditions, that rule gets nothing any more and nothing takes its place: only the time and the days in the app's Settings count. The rule can be deleted. It was written on the event kind `language-practice/reminder`, which is gone (planning#1504).
 
 ## [0.6.0] - 2026-12-24
 
