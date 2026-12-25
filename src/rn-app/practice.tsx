@@ -17,6 +17,7 @@ import { HashCache, catalogAskOf, contentStateOf, keepEqualLevels, loadIdioms, l
 import type { UnitGap } from './model/path.js'
 import { hubBehind } from './model/save-notice.js'
 import { PairWriter } from './model/pair-writer.js'
+import { pairOwners } from './model/pair-owners.js'
 import { cleanLeftovers, leavePair, loadPair } from './model/phone-store.js'
 import { activePair } from './model/stored.js'
 import { reconcileChoice } from './model/choice.js'
@@ -78,6 +79,15 @@ export function usePractice(): Practice {
   return value
 }
 
+export interface PracticeProviderProps {
+  readonly children: ReactNode
+  /**
+   * Serve this pair, whatever the learner has chosen: the review of a reminder about another language, drawn over the
+   * app while a lesson of the chosen one may be open. The choice is neither read nor written, on the phone or on the hub.
+   */
+  readonly only?: string
+}
+
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error))
 
 /**
@@ -85,9 +95,9 @@ const messageOf = (error: unknown): string => (error instanceof Error ? error.me
  * hub, and the course content read online. The phone is the first copy of progress: it is written before
  * anything is sent, every change is queued as small operations (`outbox`, also on the phone) and a send that
  * fails leaves `syncPending` set; the next sync merges the hub's copy in (`runSync`). One provider above
- * `AppSections`, so every section sees the same state.
+ * `AppSections`, so every section sees the same state; a second one serves a review of another pair (`only`).
  */
-export function PracticeProvider({ children }: { readonly children: ReactNode }): React.JSX.Element {
+export function PracticeProvider({ children, only }: PracticeProviderProps): React.JSX.Element {
   const api = useLanguageApi()
   const storage = useKitStorage(NAMESPACE)
   const store = useRef(storage)
@@ -120,7 +130,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
 
   const pairs = useMemo(() => [...new Set((catalog?.levels ?? []).map((l) => l.pair))], [catalog])
   // Progress lives on the phone: without the catalog the chosen pair still works.
-  const pair = pairs.length > 0 ? activePair(chosen, pairs) : chosen
+  const pair = only ?? (pairs.length > 0 ? activePair(chosen, pairs) : chosen)
 
   const writeKey = useCallback((key: string, value: string): void => {
     store.current.setItem(key, value).catch((error: unknown) => logger.warn('language-practice', `could not save ${key}`, { error: messageOf(error) }))
@@ -129,6 +139,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
   // 1. read the device
   useEffect(() => {
     if (!storage.ready) return
+    if (only !== undefined) return setReady(true)
     let alive = true
     void (async () => {
       const pairName = await storage.getItem(KEY_PAIR)
@@ -144,11 +155,11 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     return () => {
       alive = false
     }
-  }, [storage.ready, storage])
+  }, [storage.ready, storage, only])
 
   // 1b. the choice belongs to the person: the hub keeps it, so a new phone, a new browser or a cleared storage opens on it too
   useEffect(() => {
-    if (!ready) return
+    if (!ready || only !== undefined) return
     let alive = true
     api.choice().then(
       (hub) => {
@@ -165,7 +176,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     return () => {
       alive = false
     }
-  }, [ready, api, writeKey])
+  }, [ready, api, writeKey, only])
 
   // 2. the content, online: the catalog, then the levels of the active pair; files are cached in memory by hash
   const indexes = useRef(new HashCache<LevelIndex>())
@@ -280,7 +291,10 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
       ),
     [],
   )
-  const save = useCallback((next: SyncState): void => writer.save(next), [writer])
+  // A pair another provider has taken over is that one's to write: a sync still under way here only sends.
+  const save = useCallback((next: SyncState): void => {
+    if (pairOwners.owns(next.progress.pair, writer)) writer.save(next)
+  }, [writer])
 
   const commit = useCallback(
     (next: SyncState): void => {
@@ -346,6 +360,8 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
     }
     let alive = true
     void (async () => {
+      await pairOwners.claim(pair, writer)
+      if (!alive) return
       const loaded = await loadPair(store.current, pair, new Date(), deviceTimeZone(), newId)
       if (!alive) return
       setNeedsUpdate(loaded.newerVersion)
@@ -404,6 +420,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
 
   const choosePair = useCallback(
     (next: string): void => {
+      if (only !== undefined) return
       const previous = pair
       chosenNow.current = true
       setChosen(next)
@@ -418,7 +435,7 @@ export function PracticeProvider({ children }: { readonly children: ReactNode })
         ),
       )
     },
-    [pair, writeKey, api, port, newId],
+    [pair, writeKey, api, port, newId, only],
   )
 
   const loadPlacement = useCallback(async (): Promise<PlacementTest | null> => {

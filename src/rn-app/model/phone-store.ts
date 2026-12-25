@@ -1,5 +1,6 @@
 /**
- * What the phone keeps for the ACTIVE language pair, in the device key-value store: a head (settings,
+ * What the phone keeps for the ACTIVE language pair (and for one reviewed from a reminder, until the learner next moves
+ * away from it), in the device key-value store: a head (settings,
  * streak, days), 32 card shards, 32 lesson shards and the queue of unsent operations, each its own value
  * (`src/shared/layout.ts`). One answer rewrites the queue, one shard and the head. Unit and idiom files are
  * never kept here.

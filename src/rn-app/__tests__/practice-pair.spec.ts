@@ -1,4 +1,4 @@
-/** The pair changes while the first sync is still under way, as a tap on a reminder about another pair does (planning#1504). */
+/** The pair changes while the first sync is still under way (planning#1504). */
 import { createElement } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Catalog, CatalogLevel } from '../../shared/content-schema.js'

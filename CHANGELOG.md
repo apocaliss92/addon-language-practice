@@ -8,7 +8,7 @@
 - **It asks you a few words.** Guess the meaning of some of the words that are due, right in the notification: the word is then reviewed as in the app. In German the last question can be a sentence to complete.
 - **You choose how many words.** A new row in Settings, under the reminder's time, from none to ten; three to start with.
 - **"In 1 hour" and "Tomorrow morning".** Two buttons send the reminder again later, in place of that day's own, and only if words are still due. Tapped in the night, "Tomorrow morning" is the coming morning. With no word due the reminder has no buttons.
-- **A tap opens the day's review** of the language the reminder asked about; if the app was on another one, it moves to it. Leaving the review shows the section you were in.
+- **A tap opens the day's review** of the language the reminder asked about, even when you are learning another one in the app: that one stays chosen. Leaving the review shows what you had open, a lesson or a test included, where you left it.
 - Where the app does not show questions and buttons yet, the reminder says the same in its text (planning#1504).
 
 ### Changed
