@@ -4,7 +4,12 @@
 
 ### For the learner
 
-- **The reminder asks you a few words.** The daily reminder now reaches you by itself, with no rule to set up, and asks you to guess the meaning of some of the words that are due: answer in the notification and the word is reviewed as in the app. Two buttons send it again in one hour or tomorrow morning (then in place of that day's own reminder); a tap opens the day's review. How many words it asks, none to ten, is a new row in Settings under the reminder's time (three to start with). Where the app does not show questions and buttons yet (Android), the reminder says the same in its text (planning#1504).
+- **The study reminder reaches you by itself.** It arrives as a notification on your own phones and tablets, with no rule to set up.
+- **It asks you a few words.** Guess the meaning of some of the words that are due, right in the notification: the word is then reviewed as in the app. In German the last question can be a sentence to complete.
+- **You choose how many words.** A new row in Settings, under the reminder's time, from none to ten; three to start with.
+- **"In 1 hour" and "Tomorrow morning".** Two buttons send the reminder again later, in place of that day's own, and only if words are still due.
+- **A tap opens the day's review.** Leaving it shows the section you were in.
+- Where the app does not show questions and buttons yet, the reminder says the same in its text (planning#1504).
 
 ### Changed
 
