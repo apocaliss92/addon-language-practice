@@ -33,12 +33,12 @@ export class PairWriter {
   }
 
   /**
-   * Queues a task after everything before it. The caller sees the task's own rejection; the chain itself
+   * Queues a task after everything before it. Never a call to the hub: others wait on this queue (`idle`). The caller sees the task's own rejection; the chain itself
    * goes on, so one failed write never stops the ones behind it. A failure is logged and reported through
    * `onTaskFailed`, never swallowed.
    */
-  run(task: () => Promise<unknown>): Promise<void> {
-    const mine = this.chain.then(task).then(() => undefined)
+  run<T>(task: () => Promise<T>): Promise<T> {
+    const mine = this.chain.then(task)
     this.chain = mine.catch((error: unknown) => {
       const message = error instanceof Error ? error.message : String(error)
       this.log.warn('a write on the phone failed; the writes behind it still run', { error: message })

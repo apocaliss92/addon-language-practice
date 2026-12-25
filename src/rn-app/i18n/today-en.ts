@@ -73,6 +73,7 @@ export const TODAY_EN: Readonly<Record<string, string>> = {
   'activities.unavailable': 'Not available',
   'activities.lastOne': 'At least one must stay on.',
   'activities.save': 'Applies from the next review. Lessons do not change.',
+  'session.notOpened': 'The review could not be opened now. Try again in a moment.',
   'session.title': 'Today’s review',
   'session.progress': '{{n}} of {{total}} · {{what}}',
   'session.cards': 'Cards',

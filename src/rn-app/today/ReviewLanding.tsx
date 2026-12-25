@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { logger, useKitLaunchParams } from '@dominevo/viewer-kit'
+import { logger, useKitLaunchParams, useNotice } from '@dominevo/viewer-kit'
 import { landingOf, type Landing } from '../model/launch-target.js'
 import { PracticeProvider, usePractice, type Practice } from '../practice.js'
 import { useTheme } from '../theme.js'
+import { useAppT } from '../use-t.js'
 import { CourseVoice, useVoice } from '../voice.js'
 import { ReviewSession } from './ReviewSession.js'
 import { useToday } from './use-today.js'
@@ -11,6 +12,8 @@ import { useToday } from './use-today.js'
 /** `pending`: the app was opened for the review and the course is not known yet. */
 type LandingState = { readonly kind: 'idle' } | { readonly kind: 'pending' | 'open'; readonly landing: Landing }
 const IDLE: LandingState = { kind: 'idle' }
+/** How long a review of another pair may take to open. After it the learner is told, and nothing opens later on its own. */
+export const OPEN_LIMIT_MS = 20_000
 
 /** Whether the course and the progress held are both of the pair in use: just after a change they are still of the other. */
 function holdsItsPair({ pair, progress, modules }: Practice): boolean {
@@ -23,13 +26,15 @@ interface LandedReviewProps {
   readonly open: boolean
   readonly onOpen: () => void
   readonly onLeave: () => void
+  /** The review cannot be opened: nothing will open, and the learner is told. */
+  readonly onGiveUp: (reason: string) => void
 }
 
 /**
  * The review a reminder asked for, of the pair of the provider above it. It is decided once the course is known: a
  * course still loading reads as "nothing to review", which it is not. When there really is nothing to review, the app just opens.
  */
-function LandedReview({ apart, open, onOpen, onLeave }: LandedReviewProps): React.JSX.Element | null {
+function LandedReview({ apart, open, onOpen, onLeave, onGiveUp }: LandedReviewProps): React.JSX.Element | null {
   const { colors } = useTheme()
   const practice = usePractice()
   const { ready, content, pair, comparedPair } = practice
@@ -38,12 +43,11 @@ function LandedReview({ apart, open, onOpen, onLeave }: LandedReviewProps): Reac
   const holds = holdsItsPair(practice)
   // A pair the app is not on is often new to this phone, and looks empty until the hub was asked.
   const known = ready && content === 'ready' && settled && holds && (!apart || comparedPair === pair) ? today : null
-  // Nobody is shown the course of a pair apart, so nobody can ask for it again: it is given up, and said.
+  // Nobody is shown the course of a pair apart, so nobody can ask for it again.
   const unread = apart && !open && content !== 'ready' && content !== 'loading'
   useEffect(() => {
     if (unread) {
-      logger.warn('language-practice', `the review a reminder asked for cannot be opened: the course of ${pair ?? 'no pair'} is ${content}`)
-      onLeave()
+      onGiveUp(`its course is ${content}`)
       return
     }
     if (open || known === null) return
@@ -51,7 +55,7 @@ function LandedReview({ apart, open, onOpen, onLeave }: LandedReviewProps): Reac
       logger.info('language-practice', 'the reminder opened the app with nothing to review')
       onLeave()
     } else onOpen()
-  }, [unread, pair, content, open, known, onOpen, onLeave])
+  }, [unread, content, open, known, onOpen, onLeave, onGiveUp])
   if (!open || today === null || !holds) return null
   return (
     <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: colors.background }}>
@@ -60,14 +64,39 @@ function LandedReview({ apart, open, onOpen, onLeave }: LandedReviewProps): Reac
   )
 }
 
+interface AskedReviewProps extends Omit<LandedReviewProps, 'apart' | 'onGiveUp'> {
+  readonly landing: Landing
+}
+
 /**
  * The review of the pair the reminder asked about. When the app is on another one, it stands on a provider and a voice of
  * its own: the app keeps its pair, and what is open below (a lesson, a placement test, a review) stays as it was.
  * A reminder that names no pair, or one the hub has no more, is about the pair the app is on.
  */
-function AskedReview({ asked, ...review }: Omit<LandedReviewProps, 'apart'> & { readonly asked: string | null }): React.JSX.Element {
+function AskedReview({ landing, ...own }: AskedReviewProps): React.JSX.Element {
+  const t = useAppT()
+  const notice = useNotice()
   const { pair, pairs } = usePractice()
-  if (asked === null || asked === pair || !pairs.includes(asked)) return <LandedReview apart={false} {...review} />
+  const asked = landing.pair
+  const apart = asked !== null && asked !== pair && pairs.includes(asked)
+  const onGiveUp = (reason: string): void => {
+    logger.warn('language-practice', `the review of ${asked ?? 'the day'} a reminder asked for is not opened: ${reason}`)
+    notice({ title: t('session.notOpened') })
+    own.onLeave()
+  }
+  // The wait goes on when the learner moves the app to that pair meanwhile: it is still the same tap.
+  const started = useRef(false)
+  if (apart) started.current = true
+  const waiting = started.current && !own.open
+  const giveUp = useRef(onGiveUp)
+  giveUp.current = onGiveUp
+  useEffect(() => {
+    if (!waiting) return undefined
+    const timer = setTimeout(() => giveUp.current(`it was not ready in ${OPEN_LIMIT_MS / 1000} s`), OPEN_LIMIT_MS)
+    return () => clearTimeout(timer)
+  }, [waiting, landing])
+  const review = { ...own, onGiveUp }
+  if (!apart) return <LandedReview apart={false} {...review} />
   return (
     <PracticeProvider only={asked}>
       <CourseVoice>
@@ -92,5 +121,5 @@ export function ReviewLanding(): React.JSX.Element | null {
   }, [params])
   if (state.kind === 'idle') return null
   const { landing } = state
-  return <AskedReview key={landing.pair ?? ''} asked={landing.pair} open={state.kind === 'open'} onOpen={() => setState({ kind: 'open', landing })} onLeave={() => setState(IDLE)} />
+  return <AskedReview key={landing.pair ?? ''} landing={landing} open={state.kind === 'open'} onOpen={() => setState({ kind: 'open', landing })} onLeave={() => setState(IDLE)} />
 }

@@ -1,6 +1,6 @@
 /**
- * What the phone keeps for the ACTIVE language pair (and for one reviewed from a reminder, until the learner next moves
- * away from it), in the device key-value store: a head (settings,
+ * What the phone keeps for the ACTIVE language pair (and for one left, or reviewed from a reminder, until the
+ * hub has all of it), in the device key-value store: a head (settings,
  * streak, days), 32 card shards, 32 lesson shards and the queue of unsent operations, each its own value
  * (`src/shared/layout.ts`). One answer rewrites the queue, one shard and the head. Unit and idiom files are
  * never kept here.
@@ -169,23 +169,35 @@ export async function migrateLegacy(store: KeyValues, pair: string, loaded: Load
   return true
 }
 
+/** How leaving a pair takes its turn among the other writes of the phone. */
+export interface LeaveQueue {
+  readonly run: <T>(task: () => Promise<T>) => Promise<T>
+  /** False once somebody has taken the pair again. */
+  readonly stillLeft: () => boolean
+}
+const AT_ONCE: LeaveQueue = { run: (task) => task(), stillLeft: () => true }
+
 /**
  * The learner moved to another pair: the hub is the authority, so this pair leaves the phone only after the
  * hub has taken every change of it. Unsent changes, an unreachable hub or a failed save keep it. Resolves
- * true when the pair was removed.
+ * true when the pair was removed. The hub is asked outside the queue of the writes: whoever needs the pair meanwhile
+ * takes it without waiting for the hub, and then nothing is removed.
  */
-export async function leavePair(store: KeyValues, pair: string, port: SyncPort, newId: () => string, now: Date, zone: string): Promise<boolean> {
-  const loaded = await loadPair(store, pair, now, zone, newId)
-  if (loaded.fresh || loaded.newerVersion) return false
+export async function leavePair(store: KeyValues, pair: string, port: SyncPort, newId: () => string, now: Date, zone: string, queue: LeaveQueue = AT_ONCE): Promise<boolean> {
+  const loaded = await queue.run(() => loadPair(store, pair, now, zone, newId))
+  if (loaded.fresh || loaded.newerVersion || !queue.stillLeft()) return false
   const result = await runSync(loaded.state, port, newId, now)
   // A batch the hub refused is data the hub does not have: the pair stays, whatever the queue looks like now.
   if (result.error !== null || result.rejected > 0 || result.state.dirty === true || result.state.outbox.length > 0) return false
-  if (!loaded.migrate) {
-    const saved = await persistPair(store, loaded.state, result.state)
-    if (saved.failed.length > 0 || saved.dirty) return false
-  }
-  for (const key of [...keysOf(pair).all(), ...legacyKeysOf(pair)]) await store.removeItem(key)
-  return true
+  return queue.run(async () => {
+    if (!queue.stillLeft()) return false
+    if (!loaded.migrate) {
+      const saved = await persistPair(store, loaded.state, result.state)
+      if (saved.failed.length > 0 || saved.dirty) return false
+    }
+    for (const key of [...keysOf(pair).all(), ...legacyKeysOf(pair)]) await store.removeItem(key)
+    return true
+  })
 }
 
 /**

@@ -73,6 +73,7 @@ export const TODAY_IT: Readonly<Record<string, string>> = {
   'activities.unavailable': 'Non disponibile',
   'activities.lastOne': 'Ne deve restare almeno una attiva.',
   'activities.save': 'Vale dal prossimo ripasso. Le lezioni non cambiano.',
+  'session.notOpened': 'Il ripasso non si è potuto aprire ora. Riprova tra poco.',
   'session.title': 'Ripasso di oggi',
   'session.progress': '{{n}} di {{total}} · {{what}}',
   'session.cards': 'Schede',

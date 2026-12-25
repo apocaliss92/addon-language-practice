@@ -19,11 +19,15 @@ import { hubBehind } from './model/save-notice.js'
 import { PairWriter } from './model/pair-writer.js'
 import { pairOwners } from './model/pair-owners.js'
 import { cleanLeftovers, leavePair, loadPair } from './model/phone-store.js'
+import { keysOf } from '../shared/layout.js'
+import { useKitNetwork } from './kit.js'
 import { activePair } from './model/stored.js'
 import { reconcileChoice } from './model/choice.js'
 
 const NAMESPACE = 'language-practice'
 const KEY_PAIR = 'pair'
+/** A pair that could not leave the phone is not tried again before this. */
+const LEAVE_AGAIN_MS = 60_000
 
 export type ProgressUpdate = (progress: Progress, now: Date) => Progress
 
@@ -307,6 +311,52 @@ export function PracticeProvider({ children, only }: PracticeProviderProps): Rea
 
   const port = useMemo<SyncPort>(() => ({ fetch: (p, rev) => api.progress(p, rev), send: (p, ops) => api.sendOps(p, ops) }), [api])
 
+  /** Sends what the phone still holds of a pair nobody is on, and takes it off the phone once the hub has all of it. */
+  const leave = useCallback(
+    (left: string, turn: number): Promise<boolean> =>
+      leavePair(store.current, left, port, newId, new Date(), deviceTimeZone(), { run: (task) => writer.run(task), stillLeft: () => pairOwners.turnOf(left) === turn }).then(
+        (removed) => {
+          logger.info('language-practice', removed ? `${left} is on the hub only now` : `${left} stays on the phone until the hub has taken it`, {})
+          return removed
+        },
+        (error: unknown) => {
+          logger.warn('language-practice', `could not leave ${left}`, { error: messageOf(error) })
+          return false
+        },
+      ),
+    [port, newId, writer],
+  )
+
+  const others = useRef<readonly string[]>([])
+  others.current = only === undefined ? pairs.filter((p) => p !== pair) : []
+  const sweeping = useRef(false)
+  /** The turn each other pair was found gone from the phone at, and when one that stayed was last tried. */
+  const gone = useRef<ReadonlyMap<string, number>>(new Map())
+  const triedAt = useRef<ReadonlyMap<string, number>>(new Map())
+  /**
+   * The hub answers: what was answered in another pair while it did not (a review from a reminder, a pair left) goes to
+   * it now, without waiting for that pair to be opened again. A pair in use elsewhere is left alone.
+   */
+  const sendOthers = useCallback(async (): Promise<void> => {
+    if (sweeping.current) return
+    sweeping.current = true
+    try {
+      for (const other of others.current) {
+        if (gone.current.get(other) === pairOwners.turnOf(other)) continue
+        if (Date.now() - (triedAt.current.get(other) ?? 0) < LEAVE_AGAIN_MS) continue
+        const turn = await pairOwners.claimIfFree(other, writer)
+        if (turn === null) continue
+        const held = (await store.current.getItem(keysOf(other).head)) !== null
+        if (!held || (await leave(other, turn))) gone.current = new Map([...gone.current, [other, turn]])
+        else triedAt.current = new Map([...triedAt.current, [other, Date.now()]])
+      }
+    } catch (error: unknown) {
+      logger.warn('language-practice', 'could not send what the phone holds of the other languages', { error: messageOf(error) })
+    } finally {
+      sweeping.current = false
+    }
+  }, [leave, writer])
+
   const sync = useCallback(async (): Promise<void> => {
     if (syncing.current) {
       syncAgain.current = true
@@ -344,12 +394,21 @@ export function PracticeProvider({ children, only }: PracticeProviderProps): Rea
           if (result.waiting > 0) logger.warn('language-practice', 'the hub does not take some kinds of change yet; they stay on this phone and are sent once it does', { waiting: String(result.waiting), kinds: [...new Set(result.state.outbox.map((op) => op.op))].join(', ') })
           else logger.info('language-practice', 'the hub now takes the changes that were waiting on this phone', {})
         }
+        if (result.error === null) void sendOthers()
         if (result.error !== null) logger.warn('language-practice', 'progress kept on the phone; the hub did not take it', { error: messageOf(result.error) })
       } while (syncAgain.current)
     } finally {
       syncing.current = false
     }
-  }, [port, newId, commit])
+  }, [port, newId, commit, sendOthers])
+
+  // Back online: what waited on this phone goes now, not at the next answer.
+  const offline = useKitNetwork()?.kind === 'offline'
+  const wasOffline = useRef(offline)
+  useEffect(() => {
+    if (wasOffline.current && !offline) void sync()
+    wasOffline.current = offline
+  }, [offline, sync])
 
   useEffect(() => {
     if (!ready || pair === null) {
@@ -361,7 +420,7 @@ export function PracticeProvider({ children, only }: PracticeProviderProps): Rea
     let alive = true
     void (async () => {
       await pairOwners.claim(pair, writer)
-      if (!alive) return
+      if (!alive || !pairOwners.owns(pair, writer)) return
       const loaded = await loadPair(store.current, pair, new Date(), deviceTimeZone(), newId)
       if (!alive) return
       setNeedsUpdate(loaded.newerVersion)
@@ -386,6 +445,7 @@ export function PracticeProvider({ children, only }: PracticeProviderProps): Rea
     })().catch((error: unknown) => logger.warn('language-practice', 'working from the progress on the phone', { error: messageOf(error) }))
     return () => {
       alive = false
+      pairOwners.release(pair, writer)
     }
   }, [ready, pair, commit, sync, newId, writer])
 
@@ -428,14 +488,9 @@ export function PracticeProvider({ children, only }: PracticeProviderProps): Rea
       api.chooseOnHub(next).catch((error: unknown) => logger.warn('language-practice', 'the hub did not keep the chosen language', { error: messageOf(error) }))
       if (previous === null || previous === next) return
       // The hub is the authority: the old pair leaves the phone only once the hub has taken every change of it.
-      writer.run(() =>
-        leavePair(store.current, previous, port, newId, new Date(), deviceTimeZone()).then(
-          (removed) => logger.info('language-practice', removed ? `${previous} is on the hub only now` : `${previous} stays on the phone until the hub has taken it`, {}),
-          (error: unknown) => logger.warn('language-practice', `could not leave ${previous}`, { error: messageOf(error) }),
-        ),
-      )
+      void leave(previous, pairOwners.turnOf(previous))
     },
-    [pair, writeKey, api, port, newId, only],
+    [pair, writeKey, api, leave, only],
   )
 
   const loadPlacement = useCallback(async (): Promise<PlacementTest | null> => {

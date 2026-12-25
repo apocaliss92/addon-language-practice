@@ -4,6 +4,7 @@ import { logger, useAuthHeaders, useHubUrl } from '@dominevo/viewer-kit'
 import { CatalogSchema, ExerciseSchema, GrammarSpineSchema, IdiomDeckSchema, LevelIndexSchema, contentOrThrow, readContent, readPlacement, readUnit, type Catalog, type CatalogLevel, type Exercise, type GrammarSpine, type Language, type Level, type PlacementTest, type Topic } from '../shared/content-schema.js'
 import { FalseFriendsReplySchema, SearchReplySchema, SourcesReplySchema, WordReplySchema, type FalseFriendEntry, type SearchReply, type SourcesReply, type WordReply } from '../shared/dictionary/schema.js'
 import { PackStatusSchema, type PackAction, type PackStatus } from '../shared/dictionary/download.js'
+import { EXTRA_LESSON_LIMIT_MS, HUB_LIMIT_MS, withLimit } from './model/hub-request.js'
 import { dictionaryPaths } from './model/dictionary/paths.js'
 import type { SearchRequest } from './model/dictionary/search.js'
 import { readStory, readStoryIndex, type StoryFetchers } from './model/stories/fetch.js'
@@ -87,16 +88,19 @@ export function useLanguageApi(): LanguageApi {
   latest.current = { hubUrl, authHeaders }
 
   return useMemo<LanguageApi>(() => {
-    async function request(path: string, init?: { readonly method: string; readonly body: string }): Promise<string> {
+    async function request(path: string, init?: { readonly method: string; readonly body: string }, limitMs = HUB_LIMIT_MS): Promise<string> {
       const url = latest.current.hubUrl(`${BACKEND_PATH}${path}`)
       const headers = latest.current.authHeaders(url)
-      const response = await fetch(url, {
-        ...(init ?? {}),
-        headers: { ...(headers ?? {}), ...(init === undefined ? {} : { 'content-type': 'application/json' }) },
+      return withLimit(path, limitMs, async (signal) => {
+        const response = await fetch(url, {
+          ...(init ?? {}),
+          signal,
+          headers: { ...(headers ?? {}), ...(init === undefined ? {} : { 'content-type': 'application/json' }) },
+        })
+        const text = await response.text()
+        if (!response.ok) throw new ApiError(response.status, `${path} answered ${response.status}`)
+        return text
       })
-      const text = await response.text()
-      if (!response.ok) throw new ApiError(response.status, `${path} answered ${response.status}`)
-      return text
     }
     const json = (text: string): unknown => JSON.parse(text)
     const levelPath = (entry: CatalogLevel): string => `${encodeURIComponent(entry.pair)}/${entry.level.toLowerCase()}`
@@ -169,7 +173,7 @@ export function useLanguageApi(): LanguageApi {
         pack: async (pair) => PackStatusSchema.parse(json(await request(dictionaryPaths.pack(pair)))),
         packAsk: async (pair, action) => PackStatusSchema.parse(json(await request(dictionaryPaths.packAsk, { method: 'POST', body: JSON.stringify({ pair, action }) }))),
       },
-      extraLesson: async (input) => ExtraAnswerSchema.parse(json(await request('/extra-lesson', { method: 'POST', body: JSON.stringify(input) }))),
+      extraLesson: async (input) => ExtraAnswerSchema.parse(json(await request('/extra-lesson', { method: 'POST', body: JSON.stringify(input) }, EXTRA_LESSON_LIMIT_MS))),
     }
   }, [])
 }

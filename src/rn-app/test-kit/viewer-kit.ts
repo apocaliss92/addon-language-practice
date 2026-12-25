@@ -82,8 +82,8 @@ export const useNotice = () => (notice: unknown): void => {
 }
 export const useAppSectionsHidden = (_hidden: boolean): void => undefined
 export const useHostBack = (_back: () => boolean): void => undefined
-export const useHubUrl = (): string => 'https://hub.example.com'
-export const useAuthHeaders = () => async (): Promise<Readonly<Record<string, string>>> => ({})
+export const useHubUrl = () => (path: string): string => `https://hub.example.com${path}`
+export const useAuthHeaders = () => (_url: string): Readonly<Record<string, string>> => ({})
 
 export const AppSections = 'AppSections'
 export const Button = 'Button'

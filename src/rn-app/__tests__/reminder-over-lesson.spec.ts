@@ -16,7 +16,7 @@ import { PracticeProvider, usePractice, type Practice } from '../practice.js'
 import { renderState } from '../test-kit/hooks.js'
 import { fire, render, type HostNode, type Screen } from '../test-kit/render.js'
 import { host, resetHost } from '../test-kit/viewer-kit.js'
-import { ReviewLanding } from '../today/ReviewLanding.js'
+import { OPEN_LIMIT_MS, ReviewLanding } from '../today/ReviewLanding.js'
 import { CourseVoice } from '../voice.js'
 
 const hub = vi.hoisted((): { api: unknown } => ({ api: null }))
@@ -57,7 +57,7 @@ const courseFor = (pair: string, level?: string): Course => {
 
 /** A hub that keeps what it is sent, as the real one does. */
 /** `down`: what does not answer. */
-interface FakeHub { /** Holds the batches sent while it is set. */ gate: Promise<void> | null; down: 'nothing' | 'progress' | 'all'; readonly held: Map<string, Progress>; readonly sent: { readonly pair: string; readonly op: ProgressOp }[]; readonly chosen: string[] }
+interface FakeHub { /** Holds every progress call made while it is set. */ gate: Promise<void> | null; down: 'nothing' | 'progress' | 'all'; readonly held: Map<string, Progress>; readonly sent: { readonly pair: string; readonly op: ProgressOp }[]; readonly chosen: string[] }
 const LONG_AGO = new Date(Date.now() - 10 * 86_400_000)
 const english = COURSES['en-it'].unit.lessons[0]
 const english1 = finishLesson(addWords(emptyProgress('en-it', LONG_AGO), (english?.items ?? []).slice(0, 3).map((item) => ({ id: recogniseCard(item.id) })), LONG_AGO), english?.id ?? '', 1, LONG_AGO, 'UTC')
@@ -78,7 +78,11 @@ function startHub(german: Progress = emptyProgress('it-de', LONG_AGO)): FakeHub 
     choice: async () => 'it-de',
     chooseOnHub: async (pair: string) => void fake.chosen.push(pair),
     placement: async (pair: string) => courseFor(pair).placement,
-    progress: async (pair: string) => up('progress') && ({ progress: progressOf(pair), notModified: false }),
+    progress: async (pair: string) => {
+      up('progress')
+      if (fake.gate !== null) await fake.gate
+      return { progress: progressOf(pair), notModified: false }
+    },
     sendOps: async (pair: string, ops: readonly ProgressOp[]) => {
       up('progress')
       if (fake.gate !== null) await fake.gate
@@ -138,6 +142,17 @@ async function reviewOneCard(screen: Screen): Promise<void> {
 /** How many times the cards were reviewed (the phone keeps the times to the minute, so they are not compared). */
 const repsOf = (progress: Progress | null | undefined): number => Object.values(progress?.cards ?? {}).reduce((sum, card) => sum + card.reps, 0)
 const pairsWritten = (fake: FakeHub, kind: string): readonly string[] => [...new Set(fake.sent.filter(({ op }) => op.op === kind).map(({ pair }) => pair))]
+/** From now on a write on the phone lands only once the function returned is called. */
+function slowPhone(): () => void {
+  let write = (): void => undefined
+  const slow = new Promise<void>((resolve) => (write = resolve))
+  const setItem = host.storage.setItem
+  host.storage.setItem = async (key, value) => {
+    await slow
+    return setItem(key, value)
+  }
+  return () => write()
+}
 const chosenOnPhone = (): string | null => host.storage.items.get('pair') ?? null
 
 describe('a reminder about another pair, tapped over what is open', () => {
@@ -230,13 +245,7 @@ describe('a reminder about another pair, tapped over what is open', () => {
     await screen.settle()
     await tap(screen, 'review:today@en-it')
     fake.down = 'progress'
-    let write = (): void => undefined
-    const slow = new Promise<void>((resolve) => (write = resolve))
-    const setItem = host.storage.setItem
-    host.storage.setItem = async (key, value) => {
-      await slow
-      return setItem(key, value)
-    }
+    const write = slowPhone()
     await reviewOneCard(screen)
     await leaveReview(screen)
     seen.practice?.choosePair('en-it')
@@ -244,6 +253,115 @@ describe('a reminder about another pair, tapped over what is open', () => {
     write()
     await screen.settle()
     expect(repsOf(seen.practice?.progress)).toBe(1)
+  })
+
+  it('a slow phone, the review opened twice and then the pair chosen: the first answer is not lost', async () => {
+    const fake = startHub()
+    const screen = app()
+    await screen.settle()
+    await tap(screen, 'review:today@en-it')
+    fake.down = 'progress'
+    const write = slowPhone()
+    await reviewOneCard(screen)
+    await leaveReview(screen)
+    await tap(screen, 'review:today@en-it')
+    // The first writes are still under way: nothing is read past them.
+    expect(toolbars(screen)).toHaveLength(1)
+    seen.practice?.choosePair('en-it')
+    await screen.settle()
+    write()
+    await screen.settle()
+    expect(repsOf(seen.practice?.progress)).toBe(1)
+  })
+
+  it('the hub not answering while a pair is put away does not hold a review of that pair', async () => {
+    const fake = startHub()
+    const screen = app()
+    await screen.settle()
+    fake.gate = new Promise<void>(() => undefined)
+    seen.practice?.choosePair('en-it')
+    await screen.settle()
+    fake.gate = null
+    fake.held.set('it-de', { ...addWords(finishLesson(emptyProgress('it-de', LONG_AGO), COURSES['it-de'].unit.lessons[0]?.id ?? '', 1, LONG_AGO, 'UTC'), (COURSES['it-de'].unit.lessons[0]?.items ?? []).map((item) => ({ id: recogniseCard(item.id) })), LONG_AGO), rev: 7 })
+    await tap(screen, 'review:today@it-de')
+    expect(toolbars(screen)).toHaveLength(2)
+  })
+
+  it('a pair chosen again while the hub was taking it stays on the phone', async () => {
+    const fake = startHub()
+    const screen = app()
+    await screen.settle()
+    let answer = (): void => undefined
+    fake.gate = new Promise<void>((resolve) => (answer = resolve))
+    seen.practice?.choosePair('en-it')
+    await screen.settle()
+    fake.gate = null
+    seen.practice?.choosePair('it-de')
+    await screen.settle()
+    answer()
+    await screen.settle()
+    expect(seen.practice).toMatchObject({ pair: 'it-de', progress: { pair: 'it-de' } })
+    expect(host.storage.items.has(keysOf('it-de').head)).toBe(true)
+  })
+
+  it('a review that is not ready in time is given up: the learner is told, and it does not open later', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    try {
+      const fake = startHub()
+      const screen = app()
+      await screen.settle()
+      let answer = (): void => undefined
+      fake.gate = new Promise<void>((resolve) => (answer = resolve))
+      await tap(screen, 'review:today@en-it')
+      vi.advanceTimersByTime(OPEN_LIMIT_MS - 1)
+      await screen.settle()
+      expect(host.notices).toEqual([])
+      vi.advanceTimersByTime(1)
+      await screen.settle()
+      expect(host.notices).toHaveLength(1)
+      answer()
+      await screen.settle()
+      expect(toolbars(screen)).toHaveLength(1)
+      expect(host.notices).toHaveLength(1)
+      // Asked again, it opens, and an open review is never given up.
+      fake.gate = null
+      await tap(screen, 'review:today@en-it')
+      vi.advanceTimersByTime(2 * OPEN_LIMIT_MS)
+      await screen.settle()
+      expect(toolbars(screen)).toHaveLength(2)
+      expect(host.notices).toHaveLength(1)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('back online, the answers of the review go to the hub without that pair being opened, and leave the phone', async () => {
+    const fake = startHub()
+    const screen = app()
+    await screen.settle()
+    await tap(screen, 'review:today@en-it')
+    fake.down = 'progress'
+    host.network = { kind: 'offline' }
+    await reviewOneCard(screen)
+    await leaveReview(screen)
+    expect(repsOf(fake.held.get('en-it'))).toBe(0)
+    fake.down = 'nothing'
+    host.network = { kind: 'wifi' }
+    renderState.markDirty()
+    await screen.settle()
+    expect(repsOf(fake.held.get('en-it'))).toBe(1)
+    expect(host.storage.items.has(keysOf('en-it').head)).toBe(false)
+    expect(seen.practice?.pair).toBe('it-de')
+  })
+
+  it('a review that is open is never put away by the app below', async () => {
+    startHub()
+    const screen = app()
+    await screen.settle()
+    await tap(screen, 'review:today@en-it')
+    seen.practice?.update((p, now) => addWords(p, [{ id: 'other-word:recognise' }], now))
+    await screen.settle()
+    expect(host.storage.items.has(keysOf('en-it').head)).toBe(true)
   })
 
   it('an answer of the hub that comes after the review was left does not write over what the app holds since', async () => {
