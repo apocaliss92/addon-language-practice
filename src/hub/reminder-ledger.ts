@@ -67,7 +67,7 @@ const postponementBase = {
 const PostponementSchema = z.discriminatedUnion('kind', [
   /** At an instant: an hour after the tap. */
   z.object({ ...postponementBase, kind: z.literal('at'), dueAt: z.number().int() }),
-  /** The morning after the local day of the tap. No instant is kept, so a clock change cannot move it. */
+  /** The morning after `fromDay`, the day the tap belongs to (`reminderDay`). No instant is kept, so a clock change cannot move it. */
   z.object({ ...postponementBase, kind: z.literal('morning'), fromDay: DaySchema }),
 ])
 export type Postponement = z.infer<typeof PostponementSchema>
@@ -116,7 +116,7 @@ export function reminderDay(at: Date, { time, timeZone }: ReminderClock): string
   return local.minutes >= nightEnds ? local.day : dayBefore(local.day)
 }
 
-/** The day of the tap: the calendar one for "tomorrow morning", which is the morning after it. */
+/** The day the tap belongs to (`reminderDay`). */
 export function dayOfTap(postponement: Postponement, clock: ReminderClock): string {
   return postponement.kind === 'morning' ? postponement.fromDay : reminderDay(new Date(postponement.dueAt - HOUR_MS), clock)
 }
@@ -238,10 +238,13 @@ export class ReminderLedger {
     return out
   }
 
-  /** One per learner: a later one takes the place of the earlier. */
-  async postpone(postponement: Postponement): Promise<void> {
+  /** One per learner: a later one takes the place of the earlier, which is returned. Null when it replaces none. */
+  async postpone(postponement: Postponement): Promise<Postponement | null> {
+    const [held] = await this.door.query(POSTPONED_COLLECTION, { userId: postponement.userId, scope: POSTPONE_SCOPE })
+    const before = held === undefined ? null : postponementOf(held)
     const row = postponement.kind === 'at' ? { ...postponement, fromDay: null } : { ...postponement, dueAt: null }
     await this.door.upsert(POSTPONED_COLLECTION, ['userId', 'scope'], [{ ...row, scope: POSTPONE_SCOPE }])
+    return before === null || before.tappedKey === postponement.tappedKey ? null : before
   }
 
   /** Forgets this postponement, and not one stored after it was read. Called in the learner's queue, where taps are stored. */

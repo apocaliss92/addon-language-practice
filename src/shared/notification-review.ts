@@ -7,7 +7,7 @@
  * - a sentence: the mistakes list takes the answer, the day counts as practised and keeps the sentence's marker.
  *   No card moves.
  *
- * What was already reviewed that local day is left alone: the app got there first.
+ * What was already reviewed that local day, or since the question was asked, is left alone: the app got there first.
  */
 import { RATING } from './fsrs.js'
 import { markerText, parseMarker } from './markers.js'
@@ -24,6 +24,8 @@ export interface NotificationReview {
   readonly right: boolean
   /** The wrong word the learner picked in a sentence, when it is known. */
   readonly shown?: string
+  /** When the reminder with this question was raised. */
+  readonly askedAt: Date
   /** When the answer was given. */
   readonly at: Date
 }
@@ -32,7 +34,7 @@ export type NotificationReviewResult =
   | { readonly status: 'apply'; readonly progress: Progress }
   /** The word has no card any more (or its dictionary word left the review). */
   | { readonly status: 'no-card' }
-  /** Reviewed on the local day of the answer, or later. */
+  /** Reviewed on the local day of the answer or later, or since the question was asked. */
   | { readonly status: 'reviewed-today' }
 
 /** Whether a sentence card was answered on `day`, in the app or in a notification. */
@@ -43,17 +45,27 @@ export function sentenceAnsweredOn(progress: Pick<Progress, 'daily'>, day: strin
   })
 }
 
+/**
+ * Whether a sentence card was answered since it was asked. A day marker has no time, but a sentence answered on a day
+ * is not asked again on it (`quizSteps`), so a marker of the day it was asked on is of an answer that came after.
+ */
+function sentenceAnsweredSince(progress: Pick<Progress, 'daily'>, askedOn: string, cardId: string): boolean {
+  return Object.keys(progress.daily).some((day) => day >= askedOn && sentenceAnsweredOn(progress, day, cardId))
+}
+
 function reviewedWord(progress: Progress, review: NotificationReview, zone: string, day: string): NotificationReviewResult {
   const card = progress.cards[review.cardId]
   if (card === undefined || !isCardShown(progress, review.cardId)) return { status: 'no-card' }
-  if (card.lastReview !== null && dayKey(new Date(card.lastReview), zone) >= day) return { status: 'reviewed-today' }
+  const last = card.lastReview === null ? null : new Date(card.lastReview)
+  if (last !== null && (dayKey(last, zone) >= day || last >= review.askedAt)) return { status: 'reviewed-today' }
   const marker = markerText({ kind: 'card', id: review.cardId, run: 0 })
   const rated = reviewWord(progress, review.cardId, review.right ? RATING.good : RATING.again, review.at, zone)
   return { status: 'apply', progress: completeReview(rated, day, marker === null ? [] : [marker], review.at) }
 }
 
 function reviewedSentence(progress: Progress, review: NotificationReview, zone: string, day: string): NotificationReviewResult {
-  if (sentenceAnsweredOn(progress, day, review.cardId)) return { status: 'reviewed-today' }
+  const askedOn = dayKey(review.askedAt, zone)
+  if (sentenceAnsweredSince(progress, askedOn < day ? askedOn : day, review.cardId)) return { status: 'reviewed-today' }
   const outcome = review.right ? 'right' : 'wrong'
   const run = review.lessonId === undefined ? 0 : (progress.completed[review.lessonId]?.run ?? 0)
   const marker = markerText({ kind: outcome, id: review.cardId, run })

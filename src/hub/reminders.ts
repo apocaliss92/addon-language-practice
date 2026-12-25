@@ -4,11 +4,11 @@
  * notification centre (`notification-send`), with a few words to guess and two buttons that send it again later.
  * It also sends the reminders a person postponed, when their time comes.
  */
-import type { NotificationRaiseInput, NotificationRaiseOutput, NotificationRaiseResult } from '@dominevo/types'
+import { isCapMethodAbsent, type NotificationRaiseInput, type NotificationRaiseOutput, type NotificationRaiseResult } from '@dominevo/types'
 import { APP_ID } from '../app-source.js'
 import type { LevelContent } from '../shared/content/lesson.js'
 import { splitPair } from '../shared/content/common.js'
-import { REVIEW_TODAY_TARGET } from '../shared/landing.js'
+import { reviewTargetOf } from '../shared/landing.js'
 import { dayKey, dueCount, guessWordsOf, practisedOn, shouldRemind } from '../shared/progress.js'
 import type { ReminderCandidate } from './progress-store.js'
 import { dayOfPostponed, dayOfTap, HOUR_MS, postponedKey, postponementDue, RAISED_KEPT_DAYS, reminderKey, type Postponement, type RaisedRow, type RaisedStep } from './reminder-ledger.js'
@@ -18,8 +18,6 @@ import { reminderNotice } from './reminder-text.js'
 export const REMINDER_TICK_MS = 60_000
 /** After this long an unsent reminder is not sent any more: it would arrive when the evening is over. */
 export const REMINDER_KEEP_MS = 4 * HOUR_MS
-/** What a tap on the reminder opens in the app. */
-export const REMINDER_TARGET = REVIEW_TODAY_TARGET
 const DAY_MS = 24 * HOUR_MS
 
 /** The part of the reminder ledger the tick uses. */
@@ -56,12 +54,20 @@ export interface ReminderLog {
   info(message: string, extras?: ReminderLogExtras): void
 }
 
+/** One reminder that keeps failing. */
+interface Failing {
+  /** What was said of it. */
+  readonly said: ReadonlySet<string>
+  /** The tick (epoch ms) it was last tried in: one that is not tried any more is forgotten. */
+  readonly triedAt: number
+}
+
 /** What one process remembers between ticks. */
 export interface ReminderTickState {
   /** The UTC day the old rows were last removed on. */
   cleanedDay: string | null
-  /** The reasons a raise threw, each said once. */
-  said?: ReadonlySet<string>
+  /** The reminders that cannot be raised now, by key: each is said once per reason, and once when it is over. */
+  failing?: ReadonlyMap<string, Failing>
   /** Until when (epoch ms) the centre asked not to raise again, by learner. */
   heldUntil?: ReadonlyMap<string, number>
 }
@@ -110,12 +116,35 @@ async function raisedNow(source: ReminderSource, { userId, occurrenceKey }: Rais
   })
 }
 
+/** The entry of a hub that does not have the call, which is the same for every learner. */
+const HUB = 'hub'
+
+/** Notes that a reminder is still not raised, and says why when this reason is new. */
+function trouble({ state, log }: ReminderTick, key: string, now: Date, reason: string, message: string, extras: ReminderLogExtras): void {
+  const said = state.failing?.get(key)?.said ?? new Set<string>()
+  if (!said.has(reason)) log.warn(message, extras)
+  state.failing = new Map([...(state.failing ?? []), [key, { said: new Set([...said, reason]), triedAt: now.getTime() }]])
+}
+
+/** The reminder is raised, or given up: what was failing is over. */
+function settled({ state, log }: ReminderTick, key: string, outcome: Outcome, extras: ReminderLogExtras): void {
+  const over = [key, HUB].filter((k) => state.failing?.has(k) ?? false)
+  if (over.length === 0) return
+  state.failing = new Map([...(state.failing ?? [])].filter(([k]) => !over.includes(k)))
+  if (outcome === 'sent') log.info('a reminder that could not be raised before is raised now', extras)
+}
+
 async function send(tick: ReminderTick, sending: Sending, now: Date): Promise<Outcome> {
   const { source, raiser, log, state } = tick
   const { userId, candidate, occurrenceKey, day, seq } = sending
   const { progress } = candidate
-  if (now.getTime() < (state.heldUntil?.get(userId) ?? 0)) return 'retry'
   const about: ReminderLogExtras = { meta: { userId } }
+  if (now.getTime() < (state.heldUntil?.get(userId) ?? 0)) {
+    // Still tried, so what was said of it is not said again.
+    const failing = state.failing?.get(occurrenceKey)
+    if (failing !== undefined) state.failing = new Map([...(state.failing ?? []), [occurrenceKey, { ...failing, triedAt: now.getTime() }]])
+    return 'retry'
+  }
   if (occurrenceKey.length > 200) {
     log.warn('a reminder is not raised: its key is longer than the notification centre takes', about)
     return 'refused'
@@ -137,10 +166,10 @@ async function send(tick: ReminderTick, sending: Sending, now: Date): Promise<Ou
       title,
       body,
       category: 'home',
-      open: { app: APP_ID, target: REMINDER_TARGET },
+      open: { app: APP_ID, target: reviewTargetOf(pair) },
       notAfter: now.getTime() + REMINDER_KEEP_MS,
       ...(withContent ? { content } : {}),
-      choices: [...choices],
+      ...(choices.length === 0 ? {} : { choices: [...choices] }),
     }
   }
   let { results } = await raiser.raise(input(steps, true))
@@ -158,8 +187,9 @@ async function send(tick: ReminderTick, sending: Sending, now: Date): Promise<Ou
     const wait = waitOf(results)
     if (wait > 0) {
       state.heldUntil = new Map([...(state.heldUntil ?? []), [userId, now.getTime() + wait]])
-      log.warn(`the notification centre holds a reminder back; it is raised again in ${Math.ceil(wait / 1000)} s`, about)
     }
+    const reason = [...new Set(results.filter(isLater).map(reasonOf))].join(', ')
+    trouble(tick, occurrenceKey, now, reason, `the notification centre did not take a reminder (${reason}); it is raised again ${wait > 0 ? `in ${Math.ceil(wait / 1000)} s` : 'at every tick'} until it does`, about)
     return 'retry'
   }
   if (results.every((r) => r.status === 'refused' && r.reason === 'no-target')) {
@@ -170,16 +200,18 @@ async function send(tick: ReminderTick, sending: Sending, now: Date): Promise<Ou
   return 'refused'
 }
 
-/** A raise that threw (a hub without the capability, a store that is down): said once per reason, never out of the tick. */
+/** A raise that threw (a hub without the call, a store that is down) never leaves the tick. */
 async function attempt(tick: ReminderTick, sending: Sending, now: Date): Promise<Outcome> {
+  const about: ReminderLogExtras = { meta: { userId: sending.userId } }
   try {
-    return await send(tick, sending, now)
+    const outcome = await send(tick, sending, now)
+    if (outcome !== 'retry') settled(tick, sending.occurrenceKey, outcome, about)
+    return outcome
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error)
-    if (!(tick.state.said?.has(reason) ?? false)) {
-      tick.state.said = new Set([...(tick.state.said ?? []), reason])
-      tick.log.warn(`a study reminder cannot be raised (${reason})${tick.needs === undefined ? '' : `; it needs a hub server ${tick.needs}`}; the next tick tries again`, { meta: { userId: sending.userId } })
-    }
+    const unknown = isCapMethodAbsent(error)
+    const needs = unknown && tick.needs !== undefined ? `; it needs a hub server ${tick.needs}` : ''
+    trouble(tick, unknown ? HUB : sending.occurrenceKey, now, reason, `a study reminder cannot be raised (${reason})${needs}; every tick tries again`, about)
     return 'retry'
   }
 }
@@ -202,21 +234,32 @@ interface Standing {
   readonly day: string
 }
 
+/** Forgets a postponed reminder that will not come, and says why: the person asked for it. */
+async function drop(tick: ReminderTick, postponement: Postponement, why: string): Promise<void> {
+  await forget(tick, postponement)
+  tick.log.info(`a postponed reminder is dropped (${why})`, { meta: { userId: postponement.userId } })
+}
+
 const forget = ({ source }: ReminderTick, postponement: Postponement): Promise<void> =>
   source.inReminderQueue(postponement.userId, () => source.reminders.clearPostponement(postponement))
 
 /** The postponed reminder when it is still to be sent, now or later; null when it is over, and then it is forgotten. */
 async function standing(tick: ReminderTick, postponement: Postponement, { candidates, last }: Learner, now: Date): Promise<Standing | null> {
   const candidate = candidates.find((c) => c.progress.pair === postponement.pair)
-  if (candidate !== undefined) {
-    const clock = candidate.progress.reminder
-    const day = dayOfPostponed(postponement, now, clock)
-    if (!postponementDue(postponement, now, clock.timeZone)) return { postponement, candidate, day }
-    // The reminder of a day after the tap went already: one of the two is enough.
-    const overtaken = last !== null && last > dayOfTap(postponement, clock)
-    if (!overtaken && wordsDue(candidates, now) > 0) return { postponement, candidate, day }
+  if (candidate === undefined) {
+    await drop(tick, postponement, 'the reminder of its language is off')
+    return null
   }
-  await forget(tick, postponement)
+  const clock = candidate.progress.reminder
+  const standing: Standing = { postponement, candidate, day: dayOfPostponed(postponement, now, clock) }
+  if (!postponementDue(postponement, now, clock.timeZone)) return standing
+  // The reminder of a day after the tap went already: one of the two is enough.
+  if (last !== null && last > dayOfTap(postponement, clock)) {
+    await drop(tick, postponement, 'the reminder of a later day went first')
+    return null
+  }
+  if (wordsDue(candidates, now) > 0) return standing
+  await drop(tick, postponement, 'no word is due any more')
   return null
 }
 
@@ -240,7 +283,8 @@ async function sendPostponed(tick: ReminderTick, { postponement, candidate, day 
   if (outcome === 'retry') return true
   // Marked before it is forgotten: if either fails it is raised again under the same key, which the centre knows.
   if (outcome === 'sent' && day !== last) await tick.source.markReminded(userId, day)
-  await forget(tick, postponement)
+  if (outcome === 'sent') await forget(tick, postponement)
+  else await drop(tick, postponement, outcome === 'nowhere' ? 'no device takes notifications' : 'the notification centre refused it')
   return outcome === 'sent'
 }
 
@@ -285,5 +329,6 @@ export async function runReminderTick(tick: ReminderTick, now: Date): Promise<vo
       tick.log.warn(`a reminder could not be handled (${String(error)}); the next tick tries again`, { meta: { userId } })
     }
   }
+  tick.state.failing = new Map([...(tick.state.failing ?? [])].filter(([, { triedAt }]) => triedAt === now.getTime()))
   await removeOldRows(tick, now)
 }

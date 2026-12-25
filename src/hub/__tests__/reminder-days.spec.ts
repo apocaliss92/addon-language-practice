@@ -62,7 +62,7 @@ async function learnerWith(time: string): Promise<Learner> {
     },
     tap: (occurrenceKey, choiceId, at) =>
       deliverAnswer(
-        { store, ledger: store.reminders },
+        { store, ledger: store.reminders, log: { info: () => undefined } },
         { answerId: `${occurrenceKey}|${choiceId}`, kind: 'choice', occurrenceKey, userId: 'u1', choiceId, answeredAt: new Date(at).getTime(), attempt: 1 },
         NOTIFICATION_ANSWERS_CALLER,
       ),
@@ -123,6 +123,19 @@ describe('the day "in 1 hour" belongs to', () => {
     await l.tick('2026-03-10T07:50:00.000Z')
     expect(l.got).toEqual(['03-09T07:00', '03-10T07:00'])
     expect(await l.store.reminders.postponements()).toEqual([])
+  })
+})
+
+describe('"tomorrow morning" tapped after midnight', () => {
+  it('comes at 08:00 of the same day, once, in place of the one of that evening', async () => {
+    const l = await learnerWith('22:00')
+    await l.tick('2026-03-09T22:00:00.000Z')
+    await l.tap(last(l), 'tm', '2026-03-10T00:30:00.000Z')
+    await l.tick('2026-03-10T07:59:00.000Z')
+    await l.tick('2026-03-10T08:00:00.000Z')
+    await l.tick('2026-03-10T22:00:00.000Z')
+    await l.tick('2026-03-11T22:00:00.000Z')
+    expect(l.got).toEqual(['03-09T22:00', '03-10T08:00', '03-11T22:00'])
   })
 })
 

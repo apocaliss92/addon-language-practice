@@ -40,6 +40,7 @@ function fixture(candidates: readonly ReminderCandidate[], answer: Answer = queu
   const rows = new Map<string, RaisedRow>()
   const pending = [...postponed]
   const warnings: string[] = []
+  const infos: string[] = []
   /** The learner each warning names. */
   const warnedOf: unknown[] = []
   const reminders: ReminderRows = {
@@ -85,11 +86,11 @@ function fixture(candidates: readonly ReminderCandidate[], answer: Answer = queu
         warnings.push(message)
         warnedOf.push(extras?.meta['userId'])
       },
-      info: () => undefined,
+      info: (message, extras) => void infos.push(`${extras?.meta['userId']}: ${message}`),
     },
     state: { cleanedDay: null },
   }
-  return { tick, reminded, raises, rows, pending, warnings, warnedOf }
+  return { tick, reminded, raises, rows, pending, warnings, infos, warnedOf }
 }
 
 const one = (p: Progress = progress(), userId = 'u1'): readonly ReminderCandidate[] => [{ userId, progress: p, lastReminderDay: null }]
@@ -105,7 +106,7 @@ describe('runReminderTick', () => {
       recipients: [{ kind: 'user', userId: 'u1' }],
       title: 'È ora di esercitarsi',
       category: 'home',
-      open: { app: 'language-practice', target: 'review:today' },
+      open: { app: 'language-practice', target: 'review:today@it-de' },
       notAfter: MON_EVENING.getTime() + REMINDER_KEEP_MS,
     })
     expect(raise?.body.startsWith('2 parole da ripassare. Ricordi che cosa significa «')).toBe(true)
@@ -135,6 +136,14 @@ describe('runReminderTick', () => {
     expect(plain.raises[0]).toMatchObject({ body: '2 parole da ripassare' })
     expect(plain.raises[0]?.choices).toHaveLength(2)
     expect(plain.rows.get('u1|rem:u1:2026-03-09:0')?.steps).toEqual([])
+  })
+
+  it('offers no button to send it again when no word is due, since it would not be', async () => {
+    const f = fixture(one(progress(true, 'it-de', [])))
+    await runReminderTick(f.tick, MON_EVENING)
+    expect(f.raises).toHaveLength(1)
+    // The centre refuses an empty list: there is none at all.
+    expect(f.raises[0]).not.toHaveProperty('choices')
   })
 
   it('does not raise twice on the same day, nor for a learner who practised today', async () => {
@@ -181,6 +190,27 @@ describe('what the centre answers', () => {
       await runReminderTick(f.tick, new Date(MON_EVENING.getTime() + 60_000))
       expect(f.raises.map((r) => r.occurrenceKey)).toEqual(['rem:u1:2026-03-09:0', 'rem:u1:2026-03-09:0'])
     }
+  })
+
+  it('says a raise that keeps failing once, a new reason too, and once that it is over', async () => {
+    const minute = (n: number): Date => new Date(MON_EVENING.getTime() + n * 60_000)
+    let error = 'store down'
+    const f = fixture(one(), (input) => (error === '' ? queued(input) : [{ recipient: 0, status: 'failed', error }]))
+    for (const n of [0, 1, 2]) await runReminderTick(f.tick, minute(n))
+    expect(f.warnings).toHaveLength(1)
+    expect(f.warnings[0]).toContain('store down')
+    error = 'catalogue unreadable'
+    for (const n of [3, 4]) await runReminderTick(f.tick, minute(n))
+    expect(f.warnings).toHaveLength(2)
+    expect(f.infos).toEqual([])
+    error = ''
+    for (const n of [5, 6]) await runReminderTick(f.tick, minute(n))
+    expect(f.infos).toEqual(['u1: a reminder that could not be raised before is raised now'])
+    expect(f.warnings).toHaveLength(2)
+    // The reminder of the next day that fails is another one: it is said again.
+    error = 'store down'
+    await runReminderTick(f.tick, new Date('2026-03-10T19:10:00.000Z'))
+    expect(f.warnings).toHaveLength(3)
   })
 
   it('a reminder the centre already holds marks the day, and is not raised a third time', async () => {
@@ -291,15 +321,29 @@ describe('what the centre answers', () => {
     expect(f.warnings.join(' ')).toContain('no such capability')
   })
   it('says a hub without the capability once, with the server it needs, however many ticks pass', async () => {
-    const f = fixture(one(), () => new Error('no provider for notification-send'))
+    let up = false
+    const f = fixture(one(), (input) => (up ? queued(input) : new Error('No procedure found on path "notificationSend.raise"')))
     const tick = { ...f.tick, needs: '>=9.9.9' }
     await runReminderTick(tick, MON_EVENING)
     await runReminderTick(tick, new Date(MON_EVENING.getTime() + 60_000))
     expect(f.raises).toHaveLength(2)
     expect(f.reminded).toEqual([])
     expect(f.warnings).toHaveLength(1)
-    expect(f.warnings[0]).toContain('no provider for notification-send')
+    expect(f.warnings[0]).toContain('No procedure found')
     expect(f.warnings[0]).toContain('>=9.9.9')
+    up = true
+    await runReminderTick(tick, new Date(MON_EVENING.getTime() + 120_000))
+    expect(f.infos).toHaveLength(1)
+  })
+
+  it('does not blame the server version for any other error', async () => {
+    for (const message of ['no provider registered for cap "notification-send"', 'timeout after 30000 ms']) {
+      const f = fixture(one(), () => new Error(message))
+      await runReminderTick({ ...f.tick, needs: '>=9.9.9' }, MON_EVENING)
+      expect(f.warnings).toHaveLength(1)
+      expect(f.warnings[0]).toContain(message)
+      expect(f.warnings[0]).not.toContain('9.9.9')
+    }
   })
 })
 
@@ -331,10 +375,21 @@ describe('a postponed reminder', () => {
     await runReminderTick(nothing.tick, HOUR_LATER)
     expect(nothing.raises).toEqual([])
     expect(nothing.pending).toEqual([])
+    expect(nothing.infos).toEqual(['u1: a postponed reminder is dropped (no word is due any more)'])
     const off = fixture([], queued, [at(new Date('2026-03-09T20:11:00.000Z'))])
     await runReminderTick(off.tick, HOUR_LATER)
     expect(off.raises).toEqual([])
     expect(off.pending).toEqual([])
+    expect(off.infos).toEqual(['u1: a postponed reminder is dropped (the reminder of its language is off)'])
+  })
+
+  it('says why when it is dropped because it cannot be delivered', async () => {
+    for (const [reason, why] of [['no-target', 'no device takes notifications'], ['too-late', 'the notification centre refused it']] as const) {
+      const f = fixture(reminded(), () => [{ recipient: 0, status: 'refused', reason }], [at(new Date('2026-03-09T20:11:00.000Z'))])
+      await runReminderTick(f.tick, HOUR_LATER)
+      expect(f.pending).toEqual([])
+      expect(f.infos).toEqual([`u1: a postponed reminder is dropped (${why})`])
+    }
   })
 
   it('for the morning is raised at 08:00 of the next day and counts as that day reminder', async () => {
@@ -377,6 +432,7 @@ describe('a postponed reminder and the one of the day', () => {
     await runReminderTick(f.tick, new Date('2026-03-10T08:00:00.000Z'))
     expect(keys(f)).toEqual([])
     expect(f.pending).toEqual([])
+    expect(f.infos).toEqual(['u1: a postponed reminder is dropped (the reminder of a later day went first)'])
   })
 
   it('the daily one goes after all when the postponed one is dropped with nothing sent', async () => {

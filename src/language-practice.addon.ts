@@ -116,7 +116,7 @@ export class LanguagePracticeAddon extends BaseAddon<Record<string, never>> {
     }, REMINDER_TICK_MS)
 
     // What a person answers in a reminder: the notification centre hands it over, and only it may.
-    const answers: INotificationAnswersProvider = { deliver: (input) => deliverAnswer({ store, ledger: store.reminders }, input, callerOf(input)) }
+    const answers: INotificationAnswersProvider = { deliver: (input) => deliverAnswer({ store, ledger: store.reminders, log: reminderLog }, input, callerOf(input)) }
 
     ctx.logger.info('Language Practice addon initialized')
     return [

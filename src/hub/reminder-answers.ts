@@ -5,10 +5,9 @@
  */
 import { NOTIFICATION_ANSWERS_CALLER, type NotificationAnswerDeliverInput, type NotificationAnswerDeliverOutput } from '@dominevo/types'
 import type { NotificationReview } from '../shared/notification-review.js'
-import { dayKey, type Progress } from '../shared/progress.js'
-import { FALLBACK_ZONE } from '../shared/time-zone.js'
+import { DEFAULT_REMINDER, type Progress } from '../shared/progress.js'
 import type { NotificationReviewOutcome } from './progress-store.js'
-import { HOUR_MS, type Postponement, type RaisedRow, type RaisedStep, type ReminderLedger } from './reminder-ledger.js'
+import { HOUR_MS, reminderDay, type Postponement, type RaisedRow, type RaisedStep, type ReminderLedger } from './reminder-ledger.js'
 import { isPostponeChoice, POSTPONE_CHOICES, type PostponeChoice } from './reminder-text.js'
 
 /** The part of the progress store an answer needs. */
@@ -19,7 +18,13 @@ export interface AnswerStore {
   inReminderQueue<T>(userId: string, work: () => Promise<T>): Promise<T>
 }
 
+/** Says why a postponed reminder will not come. */
+export interface AnswerLog {
+  info(message: string, extras: { readonly meta: { readonly userId: string } }): void
+}
+
 export interface AnswerDeps {
+  readonly log: AnswerLog
   readonly store: AnswerStore
   readonly ledger: Pick<ReminderLedger, 'raised' | 'putRaised' | 'postpone'>
 }
@@ -46,6 +51,7 @@ async function stepAnswered(deps: AnswerDeps, row: RaisedRow, input: Notificatio
     cardId: step.cardId,
     ...(step.lessonId === undefined ? {} : { lessonId: step.lessonId }),
     right,
+    askedAt: new Date(row.raisedAt),
     ...(shown === undefined ? {} : { shown }),
     at: new Date(input.answeredAt),
   }
@@ -60,8 +66,9 @@ async function stepAnswered(deps: AnswerDeps, row: RaisedRow, input: Notificatio
 async function postponementFor(deps: AnswerDeps, row: RaisedRow, choice: PostponeChoice, answeredAt: number): Promise<Postponement> {
   const again = { userId: row.userId, seq: row.seq, pair: row.pair, tappedKey: row.occurrenceKey }
   if (choice === POSTPONE_CHOICES.hour) return { ...again, kind: 'at', dueAt: answeredAt + HOUR_MS }
-  const zone = (await deps.store.get(row.userId, row.pair))?.reminder.timeZone ?? FALLBACK_ZONE
-  return { ...again, kind: 'morning', fromDay: dayKey(new Date(answeredAt), zone) }
+  const clock = (await deps.store.get(row.userId, row.pair))?.reminder ?? DEFAULT_REMINDER
+  // A tap in the night is still of the evening before, so its morning is the coming one.
+  return { ...again, kind: 'morning', fromDay: reminderDay(new Date(answeredAt), clock) }
 }
 
 async function choiceTapped(deps: AnswerDeps, row: RaisedRow, input: NotificationAnswerDeliverInput): Promise<NotificationAnswerDeliverOutput> {
@@ -70,7 +77,8 @@ async function choiceTapped(deps: AnswerDeps, row: RaisedRow, input: Notificatio
   // One choice per reminder stands: the first one tapped.
   if (row.postponed !== null) return ignored('already-postponed')
   // The time is counted from the tap, not from this call: a hand-over that comes late is due at the next tick.
-  await deps.ledger.postpone(await postponementFor(deps, row, input.choiceId, input.answeredAt))
+  const replaced = await deps.ledger.postpone(await postponementFor(deps, row, input.choiceId, input.answeredAt))
+  if (replaced !== null) deps.log.info('a postponed reminder is dropped (another one was postponed after it)', { meta: { userId: row.userId } })
   await deps.ledger.putRaised({ ...row, postponed: { choice: input.choiceId, answerId: input.answerId, at: input.answeredAt } })
   return ACCEPTED
 }

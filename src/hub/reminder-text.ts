@@ -85,6 +85,7 @@ export interface ReminderNoticeInput {
 /** A reminder as it is raised: words that stand alone, what the expanded notification shows, and the buttons that send it again later. */
 export interface ReminderNotice extends ReminderMessage {
   readonly content: NotificationContentDraft
+  /** None when no word is due: a reminder is sent again only while words are, so a button would promise nothing. */
   readonly choices: readonly NotificationRaiseChoice[]
 }
 
@@ -122,9 +123,12 @@ export function reminderNotice(locale: string | undefined, { dueCount, steps, le
       data: { records: { practice: { due: { t: 'text', v: plain.body }, course: { t: 'text', v: texts.languages[learned] ?? learned } } }, collections: {} },
       ...(ask === undefined ? {} : { ask }),
     },
-    choices: [
-      { id: POSTPONE_CHOICES.hour, label: texts.postpone.h1, icon: 'snooze' },
-      { id: POSTPONE_CHOICES.morning, label: texts.postpone.tm, icon: 'snooze' },
-    ],
+    choices:
+      dueCount === 0
+        ? []
+        : [
+            { id: POSTPONE_CHOICES.hour, label: texts.postpone.h1, icon: 'snooze' },
+            { id: POSTPONE_CHOICES.morning, label: texts.postpone.tm, icon: 'snooze' },
+          ],
   }
 }

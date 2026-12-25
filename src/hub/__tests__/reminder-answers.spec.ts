@@ -29,13 +29,17 @@ interface World {
   readonly store: ProgressStore
   readonly deps: AnswerDeps
   readonly setNow: (now: Date) => void
+  /** What was said of postponed reminders. */
+  readonly said: string[]
 }
 
 async function world(door = memoryDoor()): Promise<World> {
   let now = ANSWERED_AT
   const store = new ProgressStore(door, () => now)
   await store.init()
-  return { door, store, deps: { store, ledger: store.reminders }, setNow: (next) => (now = next) }
+  const said: string[] = []
+  const log = { info: (message: string, extras: { readonly meta: { readonly userId: string } }): void => void said.push(`${extras.meta.userId}: ${message}`) }
+  return { door, store, said, deps: { store, ledger: store.reminders, log }, setNow: (next) => (now = next) }
 }
 
 const send = (store: ProgressStore, userId: string, to: Progress, from: Progress = emptyProgress(PAIR, START)): Promise<unknown> => store.apply(userId, PAIR, diffOps(from, to, newId))
@@ -175,6 +179,17 @@ describe('an answer to a word of the reminder', () => {
     expect((await w.store.get('u1', PAIR))?.days).toContain('2026-03-10')
   })
 
+  it('after midnight is ignored for a word the app reviewed since the question was asked', async () => {
+    const w = await seeded()
+    // Raised at 19:10, reviewed in the app at 19:30, tapped at 00:10 of the 10th.
+    await send(w.store, 'u1', reviewWord(learnerAt(), HUND, RATING.good, new Date('2026-03-09T18:30:00.000Z'), ZONE), learnerAt())
+    const before = await cardOf(w)
+    const late = new Date('2026-03-09T23:10:00.000Z')
+    w.setNow(late)
+    expect(await deliver(w, step({ answeredAt: late.getTime() }))).toEqual({ status: 'ignored', reason: 'reviewed-today' })
+    expect(await cardOf(w)).toEqual(before)
+  })
+
   it('is ignored for a card that is gone, and for a step the reminder never had', async () => {
     const w = await world()
     await send(w.store, 'u1', setReminder(addWords(emptyProgress(PAIR, START), [{ id: 'katze:recognise' }], START), reminder, START))
@@ -236,6 +251,22 @@ describe('an answer to the sentence of the reminder', () => {
   })
 })
 
+describe('an answer to a sentence after midnight', () => {
+  const late = new Date('2026-03-09T23:10:00.000Z')
+  const tapped = step({ answerId: 'late-sentence', stepId: 's2', choiceId: 'c', correct: true, answeredAt: late.getTime() })
+
+  it('is ignored when the app had that sentence since it was asked, and counts when it had it the day before that', async () => {
+    const since = await seeded()
+    await send(since.store, 'u1', completeReview(learnerAt(), '2026-03-09', [`r0/${GAP}`], ANSWERED_AT), learnerAt())
+    since.setNow(late)
+    expect(await deliver(since, tapped)).toEqual({ status: 'ignored', reason: 'reviewed-today' })
+    const earlier = await seeded()
+    await send(earlier.store, 'u1', completeReview(learnerAt(), '2026-03-08', [`r0/${GAP}`], ANSWERED_AT), learnerAt())
+    earlier.setNow(late)
+    expect(await deliver(earlier, tapped)).toEqual({ status: 'accepted' })
+  })
+})
+
 describe('answers that arrive at the same time', () => {
   it('to two steps of one reminder are both kept on its row', async () => {
     const w = await seeded()
@@ -281,9 +312,50 @@ describe('a reminder sent again later', () => {
     expect(postponementDue(kept, new Date(ANSWERED_AT.getTime() + 3_600_000), ZONE)).toBe(true)
   })
 
-  it('tomorrow morning: not before 08:00 of the next local day, even when tapped before 08:00', async () => {
+  /** Whether a "tomorrow morning" tapped at `tap` is due at `at`. */
+  async function dueAfterTap(tap: string): Promise<(at: string) => boolean> {
     const w = await seeded()
-    await deliver(w, choice('tm', EARLY))
+    await deliver(w, choice('tm', new Date(tap)))
+    const [kept] = await w.store.reminders.postponements()
+    if (kept === undefined) throw new Error('nothing was kept')
+    return (at) => postponementDue(kept, new Date(at), ZONE)
+  }
+
+  it('tomorrow morning tapped in the night is the coming morning, until the night ends at 08:00', async () => {
+    // 00:30, and 07:59, in Rome on the 10th.
+    for (const tap of ['2026-03-09T23:30:00.000Z', '2026-03-10T06:59:00.000Z']) {
+      const due = await dueAfterTap(tap)
+      expect(due('2026-03-10T06:59:00.000Z')).toBe(false)
+      expect(due('2026-03-10T07:00:00.000Z')).toBe(true) // 08:00 the same day
+    }
+    const byDay = await dueAfterTap('2026-03-10T07:00:00.000Z') // 08:00
+    expect(byDay('2026-03-10T22:59:00.000Z')).toBe(false)
+    expect(byDay('2026-03-11T07:00:00.000Z')).toBe(true)
+  })
+
+  it.each([
+    ['the clock goes forward', '2026-03-28T23:30:00.000Z', '2026-03-29T05:59:00.000Z', '2026-03-29T06:00:00.000Z'],
+    ['the clock goes back', '2026-10-24T22:30:00.000Z', '2026-10-25T06:59:00.000Z', '2026-10-25T07:00:00.000Z'],
+    ['the evening before the clock goes forward', '2026-03-28T19:00:00.000Z', '2026-03-29T05:59:00.000Z', '2026-03-29T06:00:00.000Z'],
+  ])('tomorrow morning is 08:00 on the clock there in the night %s', async (_name, tap, before, at) => {
+    const due = await dueAfterTap(tap)
+    expect([due(before), due(at)]).toEqual([false, true])
+  })
+
+  it('says that a postponed reminder is dropped when another one is postponed after it, and not for the same tap', async () => {
+    const w = await seeded()
+    await deliver(w, choice('h1', ANSWERED_AT))
+    await deliver(w, choice('h1', ANSWERED_AT, { attempt: 2 }))
+    expect(w.said).toEqual([])
+    const other = 'rem:u1:2026-03-10:0'
+    await w.store.reminders.putRaised({ ...raised(), occurrenceKey: other })
+    await deliver(w, choice('h1', EARLY, { occurrenceKey: other }))
+    expect(w.said).toEqual(['u1: a postponed reminder is dropped (another one was postponed after it)'])
+  })
+
+  it('tomorrow morning tapped by day: not before 08:00 of the next local day', async () => {
+    const w = await seeded()
+    await deliver(w, choice('tm', new Date('2026-03-10T07:15:00.000Z')))
     const [kept] = await w.store.reminders.postponements()
     expect(kept).toEqual({ userId: 'u1', kind: 'morning', fromDay: '2026-03-10', seq: 0, pair: PAIR, tappedKey: KEY })
     if (kept === undefined) throw new Error('nothing was kept')
@@ -308,7 +380,7 @@ describe('a reminder sent again later', () => {
     const w = await seeded()
     await deliver(w, choice('tm', EARLY))
     const again = await world(w.door)
-    expect(await again.store.reminders.postponements()).toEqual([{ userId: 'u1', kind: 'morning', fromDay: '2026-03-10', seq: 0, pair: PAIR, tappedKey: KEY }])
+    expect(await again.store.reminders.postponements()).toEqual([{ userId: 'u1', kind: 'morning', fromDay: '2026-03-09', seq: 0, pair: PAIR, tappedKey: KEY }])
     expect(await deliver(again, step())).toEqual({ status: 'accepted' })
     expect(await deliver(again, choice('tm', EARLY, { attempt: 2 }))).toEqual({ status: 'accepted' })
   })

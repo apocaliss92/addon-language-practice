@@ -9,7 +9,7 @@ import { APP_ID, buildApp, PLUGIN_HOST_API } from '../app-source.js'
 import { buildContent } from '../content-build/build.js'
 import { readTree } from '../content-build/read-tree.js'
 import { BACKEND_ACCESS, CONTENT_PATH, DICTIONARY_DIR } from '../language-practice.addon.js'
-import { REMINDER_TARGET } from '../hub/reminders.js'
+import { reviewTargetOf } from '../shared/landing.js'
 import { PLUGIN_NATIVE_ASSET, PLUGIN_WEB_ASSET, readPluginVersion, readRequiredServer } from '../plugin-version.js'
 
 const ManifestShape = z.object({
@@ -102,7 +102,7 @@ describe('the study reminder', () => {
 
   it('opens a target of a kind the app declares it accepts', () => {
     const [app] = buildApp('1.2.3+abc')
-    expect(app?.acceptsTargets).toEqual([REMINDER_TARGET.split(':')[0]])
+    expect(app?.acceptsTargets).toEqual([reviewTargetOf('it-de').split(':')[0]])
   })
 
   it('names the hub server it needs from the manifest, the one place the number is written', () => {
