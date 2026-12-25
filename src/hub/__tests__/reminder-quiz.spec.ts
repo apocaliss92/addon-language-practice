@@ -84,6 +84,39 @@ describe('the words a reminder asks', () => {
   })
 })
 
+describe('a choice does not name the word it is the meaning of', () => {
+  const others = lesson('altro', 'work', [noun('tisch', 'Tisch', 'il tavolo'), noun('stuhl', 'Stuhl', 'la sedia')])
+  const shownFor = (term: string, meaning: string): string | undefined => rightOf(ask([level([lesson('uno', 'personal', [noun('x', term, meaning)]), others])], learner('x'))[0])
+
+  it.each([
+    ['Autor', 'autore (una donna: «die Autorin»)', 'autore'],
+    ['Haar', 'capello (singolo); i capelli: die Haare', 'capello (singolo)'],
+    ['Steuer', 'imposta, tassa («das Steuer», neutro, è il volante)', 'imposta, tassa'],
+    ['Abgas', '(das) Abgas: gas di scarico', 'gas di scarico'],
+  ])('%s: the note of the meaning that writes the word is left out', (term, meaning, shown) => {
+    expect(shownFor(term, meaning)).toBe(shown)
+  })
+
+  it.each([
+    ['Film', 'film'],
+    ['Pass', 'passaporto'],
+    ['Internet', 'Internet (sempre senza plurale)'],
+    ['Schloss', 'castello (anche: serratura)'],
+    ['da', 'poiché; come avverbio: dato che'],
+  ])('%s: a meaning with no such note stays whole', (term, meaning) => {
+    expect(shownFor(term, meaning)).toBe(meaning)
+  })
+
+  it('asks a word whose meaning fits once that note is out', () => {
+    expect(shownFor('Eindruck', 'impressione (einen guten Eindruck machen: fare una buona impressione)')).toBe('impressione')
+  })
+
+  it('leaves the same note out of a wrong meaning', () => {
+    const jobs = lesson('lavoro', 'work', [noun('autor', 'Autor', 'autore (una donna: «die Autorin»)'), noun('leser', 'Leser', 'lettore (una donna: «die Leserin»)')])
+    expect(wrongOf(ask([level([HOME, jobs])], learner('hund'))[0]).toSorted()).toEqual(['autore', 'lettore'])
+  })
+})
+
 describe('a wrong meaning is certainly wrong', () => {
   it('is never a meaning of another word written the same, nor one that holds it', () => {
     const park = lesson('parco', 'public', [noun('bank-sitz', 'Bank', 'la panchina'), noun('sitzbank', 'Sitzbank', 'la panchina'), noun('parkbank', 'Parkbank', 'la panchina del parco'), noun('geldhaus', 'Geldhaus', 'banca')])
@@ -104,6 +137,13 @@ describe('a wrong meaning is certainly wrong', () => {
       const step = ask([level([park, money])], added.progress, 3, key).find((s) => s.cardId === 'bank-geld:recognise')
       expect(wrongOf(step).toSorted()).toEqual(['il tavolo', 'la sedia'])
     }
+  })
+
+  it('is never the meaning of a word whose note names the word asked', () => {
+    // `Fleischer` is given as another word for `Metzger`: as a choice for `Fleischer` it would be right.
+    const shops = lesson('negozi', 'public', [noun('metzger', 'Metzger', 'macellaio (al nord: «Fleischer»)'), noun('tisch', 'Tisch', 'il tavolo'), noun('stuhl', 'Stuhl', 'la sedia')])
+    const own = lesson('mestieri', 'work', [noun('fleischer', 'Fleischer', 'chi vende carne')])
+    for (const key of KEYS) expect(wrongOf(ask([level([shops, own])], learner('fleischer'), 3, key)[0]).toSorted()).toEqual(['il tavolo', 'la sedia'])
   })
 
   it('is never longer than a choice can be, and a word whose own meaning is too long is not asked', () => {

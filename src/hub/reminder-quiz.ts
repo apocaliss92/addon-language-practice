@@ -66,6 +66,8 @@ interface Taught {
   readonly topic: Topic
   /** The item as written on a card. */
   readonly shown: string
+  /** Its meaning with every note the course writes there: what a wrong choice is checked against. */
+  readonly meaning: string
   /** Its meaning as a choice shows it. */
   readonly text: string
 }
@@ -95,6 +97,29 @@ export function meaningParts(meaning: string): readonly string[] {
 
 const overlaps = (a: readonly string[], b: readonly string[]): boolean => a.some((x) => b.some((y) => x === y || x.includes(y) || y.includes(x)))
 
+/** From this length on, a term is found in a meaning in its inflected forms too (`Haare`, `nächsten`), and not by chance (`da`, `in`). */
+const MIN_INFLECTED = 4
+/** The longest ending an inflected form adds. */
+const MAX_ENDING = 3
+
+/** Whether a text writes the term, as it is or with an ending. German capitals count: `Film` is not in `film`. */
+function namesTerm(text: string, term: string): boolean {
+  const word = term.replace(/^sich /, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const ending = term.length < MIN_INFLECTED ? '' : `\\p{L}{0,${MAX_ENDING}}`
+  return new RegExp(`(?<!\\p{L})${word}${ending}(?!\\p{L})`, 'u').test(text)
+}
+
+/**
+ * A meaning without its notes that write the term itself: `autore (una donna: «die Autorin»)` would give the answer
+ * away. The meaning comes first and always stays, so a word that is the same in both languages keeps it.
+ */
+function withoutOwnTerm(meaning: string, term: string): string {
+  const [first = '', ...notes] = meaning.replace(/ ?\([^)]*\)/g, (note) => (namesTerm(note, term) ? '' : note)).split(/;\s*/)
+  const colon = first.indexOf(': ')
+  const own = colon > 0 && namesTerm(first.slice(0, colon), term) ? first.slice(colon + 2) : first
+  return [own, ...notes.filter((note) => !namesTerm(note, term))].join('; ').trim() || meaning
+}
+
 const classOf = (item: LessonItem): string => (item.kind === 'word' ? item.pos : item.kind)
 
 /** Every item of the pair once, with the topic of the first lesson that teaches it. */
@@ -109,7 +134,8 @@ function taughtIn(modules: readonly LevelContent[]): readonly Taught[] {
         for (const item of lesson.items) {
           if (seen.has(item.id)) continue
           const shown = shownTerm(profile, item)
-          seen.set(item.id, { item, topic: lesson.topic, shown, text: meaningOf(item, shown) })
+          const meaning = meaningOf(item, shown)
+          seen.set(item.id, { item, topic: lesson.topic, shown, meaning, text: withoutOwnTerm(meaning, item.term) })
         }
       }
     }
@@ -132,7 +158,7 @@ function askedOf(cardId: string, taught: ReadonlyMap<string, Taught>, progress: 
 
 /** Every meaning that would be right for a term: of each item written the same, and of the learner's own dictionary word. */
 function acceptedParts(asked: Asked, taught: readonly Taught[], progress: Progress): readonly string[] {
-  const same = taught.filter((t) => t.item.term === asked.term).flatMap((t) => [...meaningParts(t.item.meaning), ...meaningParts(t.text)])
+  const same = taught.filter((t) => t.item.term === asked.term).flatMap((t) => [...meaningParts(t.item.meaning), ...meaningParts(t.meaning)])
   const own = Object.values(progress.words).flatMap((word) => (isLiveWord(word) && word.term.toLowerCase() === asked.term.toLowerCase() ? meaningParts(word.meaning) : []))
   return [...new Set([...meaningParts(asked.right), ...same, ...own])]
 }
@@ -146,13 +172,13 @@ function wrongMeanings(asked: Asked, taught: readonly Taught[], progress: Progre
   // Another lesson topic first (a word of the same topic is more often a near meaning), then the words the learner has met.
   const rank = (t: Taught): number => (t.topic === asked.topic ? 2 : 0) + (progress.cards[recogniseCard(t.item.id)] === undefined ? 1 : 0)
   const candidates = taught
-    .filter((t) => classOf(t.item) === asked.wordClass && t.item.term !== asked.term && levelIndex(t.item.level) <= limit && t.text.length <= MAX_CHOICE_TEXT)
+    .filter((t) => classOf(t.item) === asked.wordClass && t.item.term !== asked.term && !(asked.term.length >= MIN_INFLECTED && namesTerm(t.meaning, asked.term)) && levelIndex(t.item.level) <= limit && t.text.length <= MAX_CHOICE_TEXT)
     .map((t) => ({ taught: t, rank: rank(t), order: seedOf(`${seed}|${t.item.id}`) }))
     .toSorted((a, b) => a.rank - b.rank || a.order - b.order || a.taught.item.id.localeCompare(b.taught.item.id))
   const chosen: string[] = []
   const taken: string[] = [...accepted]
   for (const { taught: candidate } of candidates) {
-    const parts = meaningParts(candidate.text)
+    const parts = [...meaningParts(candidate.text), ...meaningParts(candidate.meaning)]
     if (parts.length === 0 || overlaps(parts, taken)) continue
     chosen.push(candidate.text)
     taken.push(...parts)
