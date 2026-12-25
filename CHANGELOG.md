@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-25
+
 ### For the learner
 
 - **The study reminder reaches you by itself.** It arrives as a notification on your own phones and tablets, with no rule to set up.
