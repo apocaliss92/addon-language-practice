@@ -6,10 +6,10 @@
  */
 import { normalizeAnswer } from '../../shared/answer-check.js'
 import { BLANK, type Exercise } from '../../shared/content/exercise.js'
-import { isVerb, type Item } from '../../shared/content/item.js'
+import { isVerb, type Item, type Verb } from '../../shared/content/item.js'
 import type { Lesson } from '../../shared/content/lesson.js'
 import { error, warning, type Finding } from '../findings.js'
-import { germanMoodForms } from '../german/forms.js'
+import { germanForms, germanMoodForms } from '../german/forms.js'
 import { exercisesOf, itemsOf, lessonsOf, type PairModel } from '../model.js'
 
 /** Letters only, accents dropped, `ß` and the umlaut digraphs folded, so Mädchen and Maedchen are one word. */
@@ -80,18 +80,38 @@ export function germanTextOf(e: Exercise): readonly string[] {
 
 const REFLEXIVE: ReadonlySet<string> = new Set(['sich', 'mich', 'mir', 'dich', 'dir', 'uns', 'euch'])
 
+/** The verbs of fixed phrases (in Kraft treten) that no lesson teaches as words of their own. A new one is added here. */
+const PHRASE_VERBS: readonly Verb[] = [
+  { kind: 'word', pos: 'verb', id: 'phrase-ergreifen', term: 'ergreifen', meaning: 'prendere', level: 'B2', auxiliary: 'hat', participle: 'ergriffen', preterite: 'ergriff', examples: [] },
+  { kind: 'word', pos: 'verb', id: 'phrase-treten', term: 'treten', meaning: 'entrare', level: 'B2', auxiliary: 'ist', participle: 'getreten', preterite: 'trat', present: { du: 'trittst', er: 'tritt' }, examples: [] },
+]
+
+/** Every form of the verbs a fixed phrase can end in, by infinitive, in lower case with their umlauts. */
+function phraseVerbForms(items: Iterable<Item>): ReadonlyMap<string, ReadonlySet<string>> {
+  const out = new Map<string, ReadonlySet<string>>()
+  for (const verb of [...PHRASE_VERBS, ...[...items].filter(isVerb).filter((v) => v.separable !== true)]) {
+    out.set(verb.term, new Set([...(out.get(verb.term) ?? []), ...germanForms(verb).map((f) => f.text)]))
+  }
+  return out
+}
+
 /**
  * `words` are folded, `written` are the same words in lower case with their umlauts: the Konjunktiv is compared as
  * written, because folded `stünde` is `Stunde`.
  */
-function occurs(item: Item, words: ReadonlySet<string>, written: ReadonlySet<string>): boolean {
+function occurs(item: Item, words: ReadonlySet<string>, written: ReadonlySet<string>, phraseVerbs: ReadonlyMap<string, ReadonlySet<string>>): boolean {
   const verb = item.kind === 'word' && item.pos === 'verb'
   const parts = (term: string): readonly string[] => wordsIn(term).map(foldWord)
   if (item.kind === 'phrase') {
     // a phrase cited with "sich" is conjugated in a sentence: the pronoun follows the person (ich mache mir Sorgen) and the last word is its verb
     const cited = parts(item.term)
     const reflexive = cited[0] === 'sich'
-    return cited.every((p, k) => [...words].some((w) => (reflexive && k === 0 ? REFLEXIVE.has(w) : formMatches(w, p, reflexive && k === cited.length - 1))))
+    // the last word of "eine Entscheidung treffen" is conjugated too, wherever it stands: er trifft heute eine Entscheidung
+    const conjugated = [...(phraseVerbs.get(wordsIn(item.term).at(-1) ?? '') ?? [])].some((form) => written.has(form))
+    return cited.every((p, k) => {
+      const last = k === cited.length - 1
+      return (last && conjugated) || [...words].some((w) => (reflexive && k === 0 ? REFLEXIVE.has(w) : formMatches(w, p, reflexive && last)))
+    })
   }
   if (formsOf(item).some((form) => parts(form).every((p) => [...words].some((w) => formMatches(w, p, verb))))) return true
   return isVerb(item) && germanMoodForms(item).some((form) => written.has(form.text) && (form.prefix === undefined || written.has(form.prefix)))
@@ -184,6 +204,7 @@ export function checkAuthoring(model: PairModel): Finding[] {
   const findings: Finding[] = []
   const known = translationsOf(model)
   const items = new Map(itemsOf(model).map((r) => [r.item.id, r.item]))
+  const phraseVerbs = model.to === 'de' ? phraseVerbForms(items.values()) : new Map<string, ReadonlySet<string>>()
   for (const { lesson, file } of lessonsOf(model)) findings.push(...unpractised(lesson, file))
   for (const { exercise: e, file } of exercisesOf(model)) {
     if (e.type === 'fill' || e.type === 'idiom-complete') findings.push(...hintGivesAnswer(e, file))
@@ -195,7 +216,7 @@ export function checkAuthoring(model: PairModel): Finding[] {
     const written = new Set(tokens.map((w) => w.toLowerCase()))
     for (const id of model.to === 'de' ? e.items : []) {
       const item = items.get(id)
-      if (item !== undefined && !occurs(item, words, written)) findings.push(error('item-not-in-exercise', file, `exercise ${e.id} names ${id}, but no form of "${item.term}" occurs in its text`, [e.id, id]))
+      if (item !== undefined && !occurs(item, words, written, phraseVerbs)) findings.push(error('item-not-in-exercise', file, `exercise ${e.id} names ${id}, but no form of "${item.term}" occurs in its text`, [e.id, id]))
     }
   }
   return findings

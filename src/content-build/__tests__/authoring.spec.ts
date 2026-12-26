@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { sampleUnit } from '../../shared/content/__tests__/sample.js'
 import type { Exercise } from '../../shared/content/exercise.js'
+import type { LessonItem } from '../../shared/content/item.js'
 import type { UnitFile } from '../../shared/content/lesson.js'
 import { answerKeysOf, describeKey } from '../answer-keys.js'
 import { buildContent } from '../build.js'
@@ -129,6 +130,37 @@ describe('item-not-in-exercise: the items an exercise names occur in its text', 
     expect(findingsOf(of('Der Hund muss sich keine Sorgen machen'))).not.toContain('item-not-in-exercise')
     expect(findingsOf(of('Der Hund macht mir Freude'))).toContain('item-not-in-exercise')
     expect(findingsOf(of('Der Hund macht viele Sorgen'))).toContain('item-not-in-exercise')
+  })
+
+  describe('a fixed phrase whose verb is conjugated', () => {
+    const treffen: LessonItem = { kind: 'word', pos: 'verb', id: 'treffen', term: 'treffen', meaning: 'incontrare', level: 'A1', separable: false, auxiliary: 'hat', participle: 'getroffen', preterite: 'traf', present: { du: 'triffst', er: 'trifft' }, examples: [{ text: 'Er trifft den Hund.', translation: 'Incontra il cane.' }, { text: 'Wir treffen den Hund.', translation: 'Incontriamo il cane.' }] }
+    /** The sample with `term` as a phrase and the taught verbs beside it, practised by one translation. */
+    const phraseIn = (term: string, text: string, taught: readonly LessonItem[] = []): readonly string[] => {
+      const phrase: LessonItem = { kind: 'phrase', id: 'fixed-phrase', term, meaning: 'x', level: 'A1', examples: [{ text: `${term}.`, translation: 'x' }, { text: `${term}!`, translation: 'x' }] }
+      const unit = plus({ ...base, id: 'hund-und-katze-phrase', items: ['hund', 'fixed-phrase'], type: 'translate', prompt: 'Frase sul cane.', answers: [`${text}, der Hund`], full: `${text}, der Hund.` })
+      return findingsOf({ ...unit, lessons: unit.lessons.map((l) => ({ ...l, items: [...l.items, ...taught, phrase] })) })
+    }
+
+    it.each([
+      'Er trifft eine Entscheidung', 'Triffst du heute noch eine Entscheidung', 'Wir trafen gestern eine schwere Entscheidung',
+      'Sie hat eine gute Entscheidung getroffen', 'Es ist Zeit, eine Entscheidung zu treffen', 'Er träfe nie allein eine Entscheidung',
+    ])('knows "eine Entscheidung treffen" in "%s"', (text) => {
+      expect(phraseIn('eine Entscheidung treffen', text, [treffen])).not.toContain('item-not-in-exercise')
+    })
+
+    it.each([
+      ['in Kraft treten', 'Das Gesetz tritt morgen in Kraft'], ['in Kraft treten', 'Das Gesetz ist im Mai in Kraft getreten'], ['in Kraft treten', 'Als das Gesetz in Kraft trat'],
+      ['Maßnahmen ergreifen', 'Die Stadt ergreift endlich Maßnahmen'], ['Maßnahmen ergreifen', 'Die Stadt ergriff neue Maßnahmen'], ['Maßnahmen ergreifen', 'Maßnahmen wurden ergriffen'],
+    ])('knows "%s", whose verb the course does not teach alone, in "%s"', (term, text) => {
+      expect(phraseIn(term, text)).not.toContain('item-not-in-exercise')
+    })
+
+    it.each([
+      ['eine Entscheidung treffen', 'Er fällt eine Entscheidung'], ['eine Entscheidung treffen', 'Er macht eine Entscheidung'], ['eine Entscheidung treffen', 'Er trifft eine Freundin'],
+      ['in Kraft treten', 'Das Gesetz bleibt in Kraft'], ['in Kraft treten', 'Das Gesetz tritt morgen auf'], ['Maßnahmen ergreifen', 'Die Stadt plant Maßnahmen'],
+    ])('refuses "%s" in "%s": another verb, or another noun', (term, text) => {
+      expect(phraseIn(term, text, [treffen])).toContain('item-not-in-exercise')
+    })
   })
 })
 
