@@ -1648,6 +1648,45 @@
         "infinitive-zu",
         "passive-modal"
       ]
+    },
+    {
+      "tag": "passive-sich-lassen",
+      "label": "Das lässt sich messen",
+      "dependsOn": [
+        "infinitive-lassen",
+        "passive-modal"
+      ]
+    },
+    {
+      "tag": "connector-indem",
+      "label": "indem, dadurch dass",
+      "dependsOn": [
+        "da-compound-clause"
+      ]
+    },
+    {
+      "tag": "participle-extended-present",
+      "label": "die im Labor arbeitende Frau",
+      "dependsOn": [
+        "participle-present-adjective",
+        "relative-nominative"
+      ]
+    },
+    {
+      "tag": "participle-extended-past",
+      "label": "der gestern veröffentlichte Bericht",
+      "dependsOn": [
+        "participle-past-adjective",
+        "participle-extended-present"
+      ]
+    },
+    {
+      "tag": "passive-modal-past",
+      "label": "konnte nicht geklärt werden",
+      "dependsOn": [
+        "passive-modal",
+        "modal-preterite"
+      ]
     }
   ]
 }

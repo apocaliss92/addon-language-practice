@@ -1,0 +1,3430 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B2",
+  "id": "forschung-und-entdeckung",
+  "title": "Scienza e scoperte",
+  "lessons": [
+    {
+      "id": "das-laesst-sich-messen",
+      "title": "Si può misurare",
+      "canDo": "So dire che cosa si può misurare e calcolare.",
+      "topic": "education",
+      "grammar": "Per dire che una cosa si può fare conosci «man kann» e il passivo con «können»: «Die Temperatur kann gemessen werden». C'è una terza forma, molto usata nei testi di scienza: «sich lassen» + infinito. «Die Temperatur lässt sich messen» (la temperatura si può misurare). Il soggetto è la cosa, il senso è passivo, ma l'infinito è attivo e sta in fondo, senza «zu». Il verbo segue il soggetto: «Der Fehler lässt sich finden», «Die Fehler lassen sich finden». Al passato: «ließ sich», «ließen sich». Con «nicht» si dice che non è possibile: «Das lässt sich nicht ändern». Attenzione: «sich lassen» parla di ciò che è possibile, non di un permesso. E con una persona come soggetto vuol dire di solito «farsi fare» qualcosa: «Er lässt sich vom Arzt untersuchen». Spesso c'è anche un aggettivo in «-bar»: «messbar» = «was sich messen lässt».",
+      "grammarTag": "passive-sich-lassen",
+      "intro": {
+        "text": "«sich lassen» + infinito in fondo, senza «zu» = «können» + passivo: «Das lässt sich messen» = «Das kann gemessen werden». Plurale: «lassen sich». Passato: «ließ sich».",
+        "examples": [
+          {
+            "text": "Die Temperatur lässt sich leicht messen.",
+            "translation": "La temperatura si può misurare facilmente."
+          },
+          {
+            "text": "Diese Fehler lassen sich nicht vermeiden.",
+            "translation": "Questi errori non si possono evitare."
+          },
+          {
+            "text": "Das Problem ließ sich schnell lösen.",
+            "translation": "Il problema si poté risolvere in fretta."
+          },
+          {
+            "text": "Er lässt sich vom Arzt untersuchen.",
+            "translation": "Si fa visitare dal medico."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "messen",
+          "term": "messen",
+          "meaning": "misurare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gemessen",
+          "preterite": "maß",
+          "present": {
+            "du": "misst",
+            "er": "misst"
+          },
+          "examples": [
+            {
+              "text": "Die Ärztin misst jeden Morgen meine Temperatur.",
+              "translation": "La dottoressa mi misura la temperatura ogni mattina."
+            },
+            {
+              "text": "Wir haben die Höhe des Baumes gemessen.",
+              "translation": "Abbiamo misurato l'altezza dell'albero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "berechnen",
+          "term": "berechnen",
+          "meaning": "calcolare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "berechnet",
+          "preterite": "berechnete",
+          "examples": [
+            {
+              "text": "Das Programm berechnet den schnellsten Weg.",
+              "translation": "Il programma calcola la strada più veloce."
+            },
+            {
+              "text": "Wie hast du den Preis berechnet?",
+              "translation": "Come hai calcolato il prezzo?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "nachweisen",
+          "term": "nachweisen",
+          "meaning": "dimostrare, provare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "nachgewiesen",
+          "preterite": "wies nach",
+          "examples": [
+            {
+              "text": "Sie konnte den Fehler nachweisen.",
+              "translation": "È riuscita a dimostrare l'errore."
+            },
+            {
+              "text": "In dem Wasser wurde Salz nachgewiesen.",
+              "translation": "Nell'acqua è stata accertata la presenza di sale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beziffern",
+          "term": "beziffern",
+          "meaning": "quantificare, indicare in cifre (auf + accusativo: in)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beziffert",
+          "preterite": "bezifferte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Die Firma beziffert den Schaden auf zwei Millionen Euro.",
+              "translation": "L'azienda quantifica il danno in due milioni di euro."
+            },
+            {
+              "text": "Die Kosten lassen sich noch nicht beziffern.",
+              "translation": "I costi non si possono ancora quantificare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ableiten",
+          "term": "ableiten",
+          "meaning": "derivare, dedurre (aus + dativo: da)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgeleitet",
+          "preterite": "leitete ab",
+          "governs": {
+            "case": "dative",
+            "preposition": "aus"
+          },
+          "examples": [
+            {
+              "text": "Aus den Daten leitete sie eine Regel ab.",
+              "translation": "Dai dati dedusse una regola."
+            },
+            {
+              "text": "Das lässt sich aus dem Text nicht ableiten.",
+              "translation": "Questo non si può dedurre dal testo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "messung",
+          "term": "Messung",
+          "meaning": "misurazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Messungen",
+          "examples": [
+            {
+              "text": "Die erste Messung war nicht genau.",
+              "translation": "La prima misurazione non era precisa."
+            },
+            {
+              "text": "Wir wiederholen die Messungen im Winter.",
+              "translation": "In inverno ripetiamo le misurazioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "messgeraet",
+          "term": "Messgerät",
+          "meaning": "strumento di misura",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Messgeräte",
+          "examples": [
+            {
+              "text": "Das Messgerät zeigt dreißig Grad.",
+              "translation": "Lo strumento di misura segna trenta gradi."
+            },
+            {
+              "text": "Neue Messgeräte sind sehr teuer.",
+              "translation": "I nuovi strumenti di misura sono molto cari."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "formel",
+          "term": "Formel",
+          "meaning": "formula",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Formeln",
+          "examples": [
+            {
+              "text": "Diese Formel lernt man in der Schule.",
+              "translation": "Questa formula si impara a scuola."
+            },
+            {
+              "text": "Mit der Formel kann man die Geschwindigkeit berechnen.",
+              "translation": "Con la formula si può calcolare la velocità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "groessenordnung",
+          "term": "Größenordnung",
+          "meaning": "ordine di grandezza",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Größenordnungen",
+          "examples": [
+            {
+              "text": "In welcher Größenordnung liegen die Kosten?",
+              "translation": "Di che ordine di grandezza sono i costi?"
+            },
+            {
+              "text": "Ein Schaden in dieser Größenordnung ist selten.",
+              "translation": "Un danno di questo ordine di grandezza è raro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abweichung",
+          "term": "Abweichung",
+          "meaning": "scarto, deviazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Abweichungen",
+          "examples": [
+            {
+              "text": "Die Abweichung beträgt nur ein Prozent.",
+              "translation": "Lo scarto è solo dell'uno per cento."
+            },
+            {
+              "text": "Kleine Abweichungen sind normal.",
+              "translation": "Piccoli scarti sono normali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "labor",
+          "term": "Labor",
+          "meaning": "laboratorio",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Labore",
+          "examples": [
+            {
+              "text": "Das Blut wird im Labor untersucht.",
+              "translation": "Il sangue viene analizzato in laboratorio."
+            },
+            {
+              "text": "Sie arbeitet seit Jahren in einem Labor.",
+              "translation": "Lavora da anni in un laboratorio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "forscher",
+          "term": "Forscher",
+          "meaning": "ricercatore",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Forscher",
+          "examples": [
+            {
+              "text": "Die Forscher haben zehn Jahre gearbeitet.",
+              "translation": "I ricercatori hanno lavorato dieci anni."
+            },
+            {
+              "text": "Ein junger Forscher hat den Fehler entdeckt.",
+              "translation": "Un giovane ricercatore ha scoperto l'errore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "messbar",
+          "term": "messbar",
+          "meaning": "misurabile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der Unterschied ist kaum messbar.",
+              "translation": "La differenza è a malapena misurabile."
+            },
+            {
+              "text": "Wir brauchen messbare Ergebnisse.",
+              "translation": "Ci servono risultati misurabili."
+            }
+          ],
+          "comparative": "messbarer",
+          "superlative": "am messbarsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "exakt",
+          "term": "exakt",
+          "meaning": "esatto, preciso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ich brauche die exakte Uhrzeit.",
+              "translation": "Mi serve l'ora esatta."
+            },
+            {
+              "text": "Er hat alles exakt berechnet.",
+              "translation": "Ha calcolato tutto con esattezza."
+            }
+          ],
+          "comparative": "exakter",
+          "superlative": "am exaktesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "winzig",
+          "term": "winzig",
+          "meaning": "minuscolo",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "In dem Wasser leben winzige Tiere.",
+              "translation": "Nell'acqua vivono animali minuscoli."
+            },
+            {
+              "text": "Die Wohnung ist winzig, aber hell.",
+              "translation": "L'appartamento è minuscolo, ma luminoso."
+            }
+          ],
+          "comparative": "winziger",
+          "superlative": "am winzigsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "messen"
+          ],
+          "explanation": "«sich lassen» + infinito: ci vuole «sich», e l'infinito sta in fondo senza «zu». Il participio serve solo con «werden».",
+          "prompt": "«Die Temperatur kann leicht gemessen werden.» Quale frase dice la stessa cosa?",
+          "optionsIn": "learned",
+          "options": [
+            "Die Temperatur lässt leicht messen.",
+            "Die Temperatur lässt sich leicht gemessen.",
+            "Die Temperatur lässt sich leicht messen.",
+            "Die Temperatur lässt sich leicht zu messen."
+          ],
+          "answer": 2,
+          "id": "das-laesst-sich-messen-c-messen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "berechnen"
+          ],
+          "explanation": "Il soggetto è «die Kosten», plurale: «lassen sich». Con «können» la frase sarebbe: «Die Kosten können nicht genau berechnet werden».",
+          "prompt": "Die Kosten ___ sich nicht genau berechnen. (non si possono calcolare)",
+          "answers": [
+            "lassen"
+          ],
+          "full": "Die Kosten lassen sich nicht genau berechnen.",
+          "id": "das-laesst-sich-messen-f-berechnen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "lässt",
+            "können",
+            "werden"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "nachweisen"
+          ],
+          "explanation": "Quattro modi: «lässt sich nachweisen», «kann nachgewiesen werden», «man kann … nachweisen», «ist nachzuweisen».",
+          "prompt": "L'errore si può dimostrare facilmente.",
+          "answers": [
+            "Der Fehler lässt sich leicht nachweisen.",
+            "Der Fehler lässt sich leicht beweisen.",
+            "Der Fehler lässt sich einfach nachweisen.",
+            "Der Fehler lässt sich einfach beweisen.",
+            "Der Fehler kann leicht nachgewiesen werden.",
+            "Der Fehler kann leicht bewiesen werden.",
+            "Der Fehler kann einfach nachgewiesen werden.",
+            "Der Fehler kann einfach bewiesen werden.",
+            "Man kann den Fehler leicht nachweisen.",
+            "Man kann den Fehler leicht beweisen.",
+            "Man kann den Fehler einfach nachweisen.",
+            "Man kann den Fehler einfach beweisen.",
+            "Der Fehler ist leicht nachzuweisen.",
+            "Der Fehler ist leicht zu beweisen.",
+            "Der Fehler ist einfach nachzuweisen.",
+            "Der Fehler ist einfach zu beweisen."
+          ],
+          "full": "Der Fehler lässt sich leicht nachweisen.",
+          "id": "das-laesst-sich-messen-t-nachweisen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ableiten",
+            "formel"
+          ],
+          "explanation": "«ableiten aus» + dativo: dedurre da. Si trova anche «von», per esempio quando una parola deriva da un'altra.",
+          "prompt": "Quale parola manca? «Das Ergebnis lässt sich ___ der Formel ableiten.»",
+          "optionsIn": "learned",
+          "options": [
+            "aus",
+            "bei",
+            "über",
+            "für"
+          ],
+          "answer": 0,
+          "id": "das-laesst-sich-messen-c-ableiten",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "forscher"
+          ],
+          "explanation": "Qui «lassen» senza «sich» vuol dire «far fare» a un altro: «Er lässt das Ergebnis prüfen». Anche qui l'infinito sta in fondo, senza «zu».",
+          "prompt": "Il ricercatore fa controllare il risultato ancora una volta.",
+          "words": [
+            "das",
+            "einmal",
+            "Der",
+            "Forscher",
+            "noch",
+            "lässt",
+            "Ergebnis",
+            "prüfen"
+          ],
+          "answer": [
+            "Der",
+            "Forscher",
+            "lässt",
+            "das",
+            "Ergebnis",
+            "noch",
+            "einmal",
+            "prüfen"
+          ],
+          "orders": [
+            [
+              "das",
+              "Ergebnis",
+              "lässt",
+              "Der",
+              "Forscher",
+              "noch",
+              "einmal",
+              "prüfen"
+            ],
+            [
+              "noch",
+              "einmal",
+              "lässt",
+              "Der",
+              "Forscher",
+              "das",
+              "Ergebnis",
+              "prüfen"
+            ],
+            [
+              "Der",
+              "Forscher",
+              "lässt",
+              "noch",
+              "einmal",
+              "das",
+              "Ergebnis",
+              "prüfen"
+            ]
+          ],
+          "id": "das-laesst-sich-messen-r-forscher",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "infinitive-lassen"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "messung"
+          ],
+          "explanation": "Passivo con un modale: participio + «werden». «wiederholen» non si separa, quindi niente «ge-»: «wiederholt».",
+          "prompt": "Die Messung muss morgen ___ werden. (ripetere: participio)",
+          "answers": [
+            "wiederholt"
+          ],
+          "full": "Die Messung muss morgen wiederholt werden.",
+          "id": "das-laesst-sich-messen-f-messung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wiederholen",
+            "gewiederholt",
+            "wiedergeholt"
+          ],
+          "grammarTag": "passive-modal"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "messgeraet",
+            "labor"
+          ],
+          "explanation": "«far fare» = «lassen» + infinito. Se è lo strumento il soggetto, «sich» cambia il senso: «Das Messgerät lässt sich reparieren», si può riparare.",
+          "prompt": "Il laboratorio fa riparare lo strumento di misura.",
+          "answers": [
+            "Das Labor lässt das Messgerät reparieren."
+          ],
+          "full": "Das Labor lässt das Messgerät reparieren.",
+          "id": "das-laesst-sich-messen-t-messgeraet",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "infinitive-lassen"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "beziffern"
+          ],
+          "explanation": "«muss … werden» = va fatto. In «beziffern» c'è «die Ziffer», la cifra. Se fosse solo possibile: «lässt sich beziffern».",
+          "prompt": "«Der Schaden muss noch beziffert werden.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Il danno è già stato indicato in cifre.",
+            "Il danno va ancora riparato.",
+            "Il danno non si può indicare in cifre.",
+            "Bisogna ancora indicare in cifre il danno."
+          ],
+          "answer": 3,
+          "id": "das-laesst-sich-messen-c-beziffern",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "passive-modal"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "groessenordnung"
+          ],
+          "explanation": "In tedesco i costi «liegen in einer Größenordnung». «in derselben» + femminile, al dativo: indica dove si trovano.",
+          "prompt": "I costi dei due apparecchi sono dello stesso ordine di grandezza.",
+          "words": [
+            "Größenordnung",
+            "Die",
+            "Geräte",
+            "Kosten",
+            "in",
+            "für",
+            "beide",
+            "derselben",
+            "liegen"
+          ],
+          "answer": [
+            "Die",
+            "Kosten",
+            "für",
+            "beide",
+            "Geräte",
+            "liegen",
+            "in",
+            "derselben",
+            "Größenordnung"
+          ],
+          "orders": [
+            [
+              "in",
+              "derselben",
+              "Größenordnung",
+              "liegen",
+              "Die",
+              "Kosten",
+              "für",
+              "beide",
+              "Geräte"
+            ]
+          ],
+          "id": "das-laesst-sich-messen-r-groessenordnung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "abweichung",
+            "winzig"
+          ],
+          "explanation": "«sie» è «die Abweichung», singolare: «lässt sich messen», cioè «ist messbar».",
+          "prompt": "Die Abweichung ist winzig, aber sie ___ sich messen. (si può misurare)",
+          "answers": [
+            "lässt"
+          ],
+          "full": "Die Abweichung ist winzig, aber sie lässt sich messen.",
+          "id": "das-laesst-sich-messen-f-abweichung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "lassen",
+            "kann",
+            "wird"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "messbar",
+            "winzig"
+          ],
+          "explanation": "«-bar» dice che cosa si può fare: «messbar» = «was sich messen lässt».",
+          "prompt": "La differenza è minuscola, ma misurabile.",
+          "answers": [
+            "Der Unterschied ist winzig, aber messbar.",
+            "Der Unterschied ist sehr klein, aber messbar.",
+            "Der Unterschied ist minimal, aber messbar.",
+            "Der Unterschied ist winzig, aber er ist messbar.",
+            "Der Unterschied ist sehr klein, aber er ist messbar.",
+            "Der Unterschied ist minimal, aber er ist messbar.",
+            "Der Unterschied ist winzig, aber er lässt sich messen.",
+            "Der Unterschied ist winzig, aber lässt sich messen.",
+            "Der Unterschied ist sehr klein, aber er lässt sich messen.",
+            "Der Unterschied ist sehr klein, aber lässt sich messen.",
+            "Der Unterschied ist minimal, aber er lässt sich messen.",
+            "Der Unterschied ist minimal, aber lässt sich messen.",
+            "Der Unterschied ist winzig, aber man kann ihn messen.",
+            "Der Unterschied ist sehr klein, aber man kann ihn messen.",
+            "Der Unterschied ist minimal, aber man kann ihn messen."
+          ],
+          "full": "Der Unterschied ist winzig, aber messbar.",
+          "id": "das-laesst-sich-messen-t-messbar",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "labor",
+            "exakt"
+          ],
+          "explanation": "«nie exakt gleich» = mai esattamente uguali, ma gli scarti erano minuscoli. «immer wieder» = più e più volte.",
+          "spoken": "Im Labor haben wir die Temperatur immer wieder gemessen. Die Ergebnisse waren nie exakt gleich, aber die Abweichungen waren winzig.",
+          "options": [
+            "Hanno misurato la temperatura una volta sola.",
+            "I risultati erano quasi uguali.",
+            "I risultati erano molto diversi tra loro.",
+            "Lo strumento si è rotto durante le misurazioni."
+          ],
+          "answer": 1,
+          "id": "das-laesst-sich-messen-h-labor",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "messen",
+            "winzig"
+          ],
+          "explanation": "Soggetto plurale: «lassen sich». «kaum» = quasi non, a malapena. L'infinito «messen» ha due «s», il preterito «maß» ha «ß».",
+          "spoken": "Winzige Mengen lassen sich kaum messen.",
+          "answers": [
+            "Winzige Mengen lassen sich kaum messen."
+          ],
+          "id": "das-laesst-sich-messen-d-messen",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "indem-man-vergleicht",
+      "title": "Confrontando",
+      "canDo": "So spiegare con quale metodo si arriva a un risultato.",
+      "topic": "education",
+      "grammar": "Alla domanda «in che modo?» l'italiano risponde spesso con il gerundio: «Si impara parlando». Il tedesco usa «indem» e una frase intera, con il verbo in fondo: «Man lernt, indem man spricht». Il soggetto c'è sempre, anche quando è lo stesso della principale. Se la frase con «indem» viene per prima, la principale comincia con il verbo: «Indem man vergleicht, findet man Fehler». Lo stesso senso ha «dadurch, dass» (per il fatto che), che va bene anche quando i soggetti sono diversi: «Der Versuch scheiterte dadurch, dass ein Gerät nicht funktionierte». «dadurch» da solo riprende la frase precedente: «Wir haben alles verglichen. Dadurch haben wir den Fehler gefunden». Non confondere il mezzo con lo scopo, che si dice con «um … zu». E attenzione: non ogni gerundio è un mezzo. «Mangiando guardo la TV» parla solo di due azioni contemporanee: «Während ich esse, sehe ich fern».",
+      "grammarTag": "connector-indem",
+      "intro": {
+        "text": "«indem» + soggetto + verbo in fondo: il mezzo, spesso un gerundio in italiano. «dadurch, dass»: per il fatto che. «dadurch»: in questo modo. Lo scopo invece è «um … zu».",
+        "examples": [
+          {
+            "text": "Man lernt eine Sprache, indem man sie spricht.",
+            "translation": "Una lingua si impara parlandola."
+          },
+          {
+            "text": "Indem man Daten vergleicht, findet man Fehler.",
+            "translation": "Confrontando i dati si trovano gli errori."
+          },
+          {
+            "text": "Der Versuch scheiterte dadurch, dass ein Gerät nicht funktionierte.",
+            "translation": "L'esperimento fallì perché un apparecchio non funzionava."
+          },
+          {
+            "text": "Wir haben alles geprüft. Dadurch haben wir viel gelernt.",
+            "translation": "Abbiamo controllato tutto. In questo modo abbiamo imparato molto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "indem",
+          "term": "indem",
+          "meaning": "(mezzo) facendo …; con il verbo in fondo",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er spart Geld, indem er zu Hause kocht.",
+              "translation": "Risparmia cucinando a casa."
+            },
+            {
+              "text": "Indem wir zusammenarbeiten, schaffen wir es.",
+              "translation": "Lavorando insieme ce la facciamo."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "dadurch-dass",
+          "term": "dadurch, dass",
+          "meaning": "per il fatto che",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Dadurch, dass alle halfen, waren wir schnell fertig.",
+              "translation": "Per il fatto che tutti aiutarono, finimmo in fretta."
+            },
+            {
+              "text": "Das Problem entstand dadurch, dass niemand gefragt hatte.",
+              "translation": "Il problema nacque dal fatto che nessuno aveva chiesto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "dadurch",
+          "term": "dadurch",
+          "meaning": "in questo modo, così",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ich fahre mit dem Rad. Dadurch spare ich viel Geld.",
+              "translation": "Vado in bici. In questo modo risparmio molto."
+            },
+            {
+              "text": "Er hat viel gelernt und dadurch die Prüfung bestanden.",
+              "translation": "Ha studiato molto e così ha superato l'esame."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "versuch",
+          "term": "Versuch",
+          "meaning": "tentativo; esperimento",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Versuche",
+          "examples": [
+            {
+              "text": "Der erste Versuch hat nicht geklappt.",
+              "translation": "Il primo tentativo non è riuscito."
+            },
+            {
+              "text": "Im Labor macht man jeden Tag Versuche.",
+              "translation": "In laboratorio si fanno esperimenti ogni giorno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "experiment",
+          "term": "Experiment",
+          "meaning": "esperimento",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Experimente",
+          "examples": [
+            {
+              "text": "Das Experiment dauerte drei Wochen.",
+              "translation": "L'esperimento durò tre settimane."
+            },
+            {
+              "text": "Die Kinder machen ein Experiment mit Wasser.",
+              "translation": "I bambini fanno un esperimento con l'acqua."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hypothese",
+          "term": "Hypothese",
+          "meaning": "ipotesi",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Hypothesen",
+          "examples": [
+            {
+              "text": "Am Anfang steht eine Hypothese.",
+              "translation": "All'inizio c'è un'ipotesi."
+            },
+            {
+              "text": "Ihre Hypothese war falsch.",
+              "translation": "La sua ipotesi era sbagliata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "beobachtung",
+          "term": "Beobachtung",
+          "meaning": "osservazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Beobachtungen",
+          "examples": [
+            {
+              "text": "Sie hat ihre Beobachtungen in ein Heft geschrieben.",
+              "translation": "Ha scritto le sue osservazioni in un quaderno."
+            },
+            {
+              "text": "Die Beobachtung der Vögel braucht Geduld.",
+              "translation": "L'osservazione degli uccelli richiede pazienza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "auswertung",
+          "term": "Auswertung",
+          "meaning": "analisi (dei dati)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Auswertungen",
+          "examples": [
+            {
+              "text": "Die Auswertung der Daten dauert lange.",
+              "translation": "L'analisi dei dati richiede molto tempo."
+            },
+            {
+              "text": "Nach der Auswertung wissen wir mehr.",
+              "translation": "Dopo l'analisi dei dati ne sapremo di più."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stichprobe",
+          "term": "Stichprobe",
+          "meaning": "campione (statistico); controllo a campione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Stichproben",
+          "examples": [
+            {
+              "text": "Die Stichprobe war zu klein.",
+              "translation": "Il campione era troppo piccolo."
+            },
+            {
+              "text": "Auf dem Markt wurden Stichproben gemacht.",
+              "translation": "Al mercato sono stati fatti controlli a campione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "versuchsperson",
+          "term": "Versuchsperson",
+          "meaning": "partecipante a un esperimento",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Versuchspersonen",
+          "examples": [
+            {
+              "text": "Die Versuchspersonen durften nicht schlafen.",
+              "translation": "I partecipanti all'esperimento non potevano dormire."
+            },
+            {
+              "text": "Jede Versuchsperson bekam zwanzig Euro.",
+              "translation": "Ogni partecipante all'esperimento ricevette venti euro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "auswerten",
+          "term": "auswerten",
+          "meaning": "analizzare (dati, risultati)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgewertet",
+          "preterite": "wertete aus",
+          "examples": [
+            {
+              "text": "Ein Computer wertet die Fotos aus.",
+              "translation": "Un computer analizza le foto."
+            },
+            {
+              "text": "Die Umfrage ist noch nicht ausgewertet worden.",
+              "translation": "Il sondaggio non è ancora stato analizzato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "experimentieren",
+          "term": "experimentieren",
+          "meaning": "sperimentare, fare esperimenti (mit + dativo: con)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "experimentiert",
+          "preterite": "experimentierte",
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          },
+          "examples": [
+            {
+              "text": "Der Koch experimentiert gern mit neuen Rezepten.",
+              "translation": "Il cuoco sperimenta volentieri nuove ricette."
+            },
+            {
+              "text": "Sie haben lange mit dem Licht experimentiert.",
+              "translation": "Hanno fatto a lungo esperimenti con la luce."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "durchfuehren",
+          "term": "durchführen",
+          "meaning": "eseguire, condurre",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "durchgeführt",
+          "preterite": "führte durch",
+          "examples": [
+            {
+              "text": "Wir führen im Mai eine Umfrage durch.",
+              "translation": "A maggio conduciamo un sondaggio."
+            },
+            {
+              "text": "Die Kontrolle wurde gestern durchgeführt.",
+              "translation": "Il controllo è stato eseguito ieri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "eingrenzen",
+          "term": "eingrenzen",
+          "meaning": "circoscrivere",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingegrenzt",
+          "preterite": "grenzte ein",
+          "examples": [
+            {
+              "text": "Sie grenzt ihr Thema ein.",
+              "translation": "Circoscrive il suo argomento."
+            },
+            {
+              "text": "Die Polizei konnte die Suche eingrenzen.",
+              "translation": "La polizia è riuscita a circoscrivere la ricerca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gezielt",
+          "term": "gezielt",
+          "meaning": "mirato; come avverbio: in modo mirato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sie stellt gezielte Fragen.",
+              "translation": "Fa domande mirate."
+            },
+            {
+              "text": "Wir suchen gezielt nach Fehlern.",
+              "translation": "Cerchiamo gli errori in modo mirato."
+            }
+          ],
+          "comparative": "gezielter",
+          "superlative": "am gezieltesten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "indem"
+          ],
+          "explanation": "«indem» dà il mezzo e vuole una frase intera: soggetto e verbo in fondo. Con «um … zu» il cucinare sarebbe lo scopo.",
+          "prompt": "«Risparmia cucinando a casa.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Sie spart Geld, um zu Hause zu kochen.",
+            "Sie spart Geld, indem sie zu Hause kocht.",
+            "Sie spart Geld, indem sie kocht zu Hause.",
+            "Sie spart Geld, indem zu Hause kochen."
+          ],
+          "answer": 1,
+          "id": "indem-man-vergleicht-c-indem",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "dadurch"
+          ],
+          "explanation": "«Dadurch» riprende tutta la frase di prima e occupa il primo posto: subito dopo viene il verbo. Qui vanno bene anche «So» e «Damit».",
+          "prompt": "Wir haben die Daten von zwei Jahren verglichen. ___ haben wir den Fehler gefunden. (in questo modo)",
+          "answers": [
+            "Dadurch",
+            "So",
+            "Damit"
+          ],
+          "full": "Wir haben die Daten von zwei Jahren verglichen. Dadurch haben wir den Fehler gefunden.",
+          "id": "indem-man-vergleicht-f-dadurch",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Indem",
+            "Davon",
+            "Dafür"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "indem"
+          ],
+          "explanation": "Il gerundio «facendo» diventa «indem» + «sie» + verbo in fondo. In tedesco il soggetto si ripete. «eine Frage stellen» = fare una domanda.",
+          "prompt": "Ha risolto il problema facendo molte domande. (lei)",
+          "answers": [
+            "Sie hat das Problem gelöst, indem sie viele Fragen gestellt hat.",
+            "Sie hat das Problem gelöst, indem sie viele Fragen stellte.",
+            "Sie löste das Problem, indem sie viele Fragen stellte.",
+            "Indem sie viele Fragen gestellt hat, hat sie das Problem gelöst.",
+            "Indem sie viele Fragen stellte, hat sie das Problem gelöst.",
+            "Sie hat das Problem dadurch gelöst, dass sie viele Fragen gestellt hat.",
+            "Sie hat das Problem dadurch gelöst, dass sie viele Fragen stellte."
+          ],
+          "full": "Sie hat das Problem gelöst, indem sie viele Fragen gestellt hat.",
+          "id": "indem-man-vergleicht-t-indem",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "experimentieren"
+          ],
+          "explanation": "È lo scopo, e dopo la virgola c'è «zu» + infinito: «um … zu». «indem» e «damit» vogliono una frase con il soggetto.",
+          "prompt": "Quale parola manca? «Sie experimentieren mit neuen Methoden, ___ Zeit zu sparen.»",
+          "optionsIn": "learned",
+          "options": [
+            "indem",
+            "damit",
+            "dadurch",
+            "um"
+          ],
+          "answer": 3,
+          "id": "indem-man-vergleicht-c-experimentieren",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "final-um-zu"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "hypothese"
+          ],
+          "explanation": "«Um die Hypothese zu prüfen, müssen wir weitere Daten sammeln.» Lo scopo si dice con «um … zu». Se viene per primo, dopo la virgola c'è subito il verbo.",
+          "prompt": "Per verificare l'ipotesi dobbiamo raccogliere altri dati.",
+          "words": [
+            "müssen",
+            "Hypothese",
+            "weitere",
+            "die",
+            "Daten",
+            "prüfen",
+            "zu",
+            "wir",
+            "Um",
+            "sammeln"
+          ],
+          "answer": [
+            "Um",
+            "die",
+            "Hypothese",
+            "zu",
+            "prüfen",
+            "müssen",
+            "wir",
+            "weitere",
+            "Daten",
+            "sammeln"
+          ],
+          "orders": [
+            [
+              "wir",
+              "müssen",
+              "weitere",
+              "Daten",
+              "sammeln",
+              "Um",
+              "die",
+              "Hypothese",
+              "zu",
+              "prüfen"
+            ]
+          ],
+          "id": "indem-man-vergleicht-r-hypothese",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "final-um-zu"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "auswertung"
+          ],
+          "explanation": "«abhängen von»: davanti a una frase con «dass» la preposizione diventa «davon». «dadurch, dass» funziona allo stesso modo.",
+          "prompt": "Das Ergebnis der Auswertung hängt ___ ab, dass alle Daten stimmen. (abhängen von)",
+          "answers": [
+            "davon"
+          ],
+          "full": "Das Ergebnis der Auswertung hängt davon ab, dass alle Daten stimmen.",
+          "id": "indem-man-vergleicht-f-auswertung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "von",
+            "dadurch",
+            "darauf"
+          ],
+          "grammarTag": "da-compound-clause"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "versuchsperson"
+          ],
+          "explanation": "«achten auf» + frase: «darauf achten, dass …». Il tedesco usa l'indicativo, dove l'italiano ha il congiuntivo.",
+          "prompt": "Abbiamo badato al fatto che tutti i partecipanti all'esperimento fossero sani.",
+          "answers": [
+            "Wir haben darauf geachtet, dass alle Versuchspersonen gesund waren.",
+            "Wir haben darauf geachtet, dass alle Versuchspersonen gesund sind.",
+            "Wir achteten darauf, dass alle Versuchspersonen gesund waren."
+          ],
+          "full": "Wir haben darauf geachtet, dass alle Versuchspersonen gesund waren.",
+          "id": "indem-man-vergleicht-t-versuchsperson",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "da-compound-clause"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "dadurch-dass",
+            "stichprobe"
+          ],
+          "explanation": "«dadurch, dass» introduce ciò che ha portato al risultato: «per il fatto che». Qui è vicino a «weil».",
+          "prompt": "«Dadurch, dass die Stichprobe so klein war, ist das Ergebnis unsicher.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Il risultato non è sicuro perché il campione era molto piccolo.",
+            "Il risultato è sicuro, anche se il campione era molto piccolo.",
+            "Il campione era molto piccolo perché il risultato non era sicuro.",
+            "Il campione era molto piccolo per avere un risultato sicuro in fretta."
+          ],
+          "answer": 0,
+          "id": "indem-man-vergleicht-c-dadurch-dass",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "durchfuehren",
+            "experiment"
+          ],
+          "explanation": "Con i giorni si usa «an» + dativo: «an zwei Tagen». «durchführen» è separabile: «durchgeführt», con «-ge-» in mezzo.",
+          "prompt": "L'esperimento è stato condotto in due giorni diversi.",
+          "words": [
+            "an",
+            "Das",
+            "Tagen",
+            "durchgeführt",
+            "Experiment",
+            "verschiedenen",
+            "wurde",
+            "zwei"
+          ],
+          "answer": [
+            "Das",
+            "Experiment",
+            "wurde",
+            "an",
+            "zwei",
+            "verschiedenen",
+            "Tagen",
+            "durchgeführt"
+          ],
+          "orders": [
+            [
+              "an",
+              "zwei",
+              "verschiedenen",
+              "Tagen",
+              "wurde",
+              "Das",
+              "Experiment",
+              "durchgeführt"
+            ]
+          ],
+          "id": "indem-man-vergleicht-r-durchfuehren",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "eingrenzen"
+          ],
+          "explanation": "«ein|grenzen»: separabile, «-ge-» sta tra «ein» e il verbo. In «eingrenzen» c'è «die Grenze», il confine.",
+          "prompt": "Durch gezielte Fragen haben wir das Problem ___. (circoscrivere: participio)",
+          "answers": [
+            "eingegrenzt"
+          ],
+          "full": "Durch gezielte Fragen haben wir das Problem eingegrenzt.",
+          "id": "indem-man-vergleicht-f-eingrenzen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "eingrenzt",
+            "geeingrenzt",
+            "begrenzen"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gezielt",
+            "auswerten"
+          ],
+          "explanation": "«in modo mirato» = «gezielt», senza desinenza: qui fa da avverbio. Dati e risultati si «werten aus».",
+          "prompt": "I ricercatori hanno analizzato i dati in modo mirato.",
+          "answers": [
+            "Die Forscher haben die Daten gezielt ausgewertet.",
+            "Die Forscher haben die Daten gezielt analysiert.",
+            "Die Forscher haben gezielt die Daten ausgewertet.",
+            "Die Forscher haben gezielt die Daten analysiert.",
+            "Die Forscher werteten die Daten gezielt aus."
+          ],
+          "full": "Die Forscher haben die Daten gezielt ausgewertet.",
+          "id": "indem-man-vergleicht-t-gezielt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "beobachtung",
+            "versuch"
+          ],
+          "explanation": "«dadurch» riprende il fallimento: grazie a quello hanno imparato qualcosa. «scheitern» forma il Perfekt con «sein»: «ist gescheitert».",
+          "spoken": "Unser erster Versuch ist leider gescheitert. Aber dadurch haben wir etwas Wichtiges gelernt: Eine einzige Beobachtung reicht nicht, man muss sie oft wiederholen.",
+          "options": [
+            "Il primo tentativo è riuscito bene.",
+            "Non vogliono più ripetere l'esperimento.",
+            "Un'osservazione sola non basta.",
+            "Hanno osservato troppe cose insieme."
+          ],
+          "answer": 2,
+          "id": "indem-man-vergleicht-h-beobachtung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "indem",
+            "hypothese"
+          ],
+          "explanation": "Virgola prima di «indem», verbo in fondo. «Hypothese» si scrive con «y» e «th».",
+          "spoken": "Man prüft eine Hypothese, indem man Daten sammelt.",
+          "answers": [
+            "Man prüft eine Hypothese, indem man Daten sammelt."
+          ],
+          "id": "indem-man-vergleicht-d-indem",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "die-im-labor-arbeitende-forscherin",
+      "title": "La ricercatrice che lavora in laboratorio",
+      "canDo": "So capire una descrizione densa in un testo scientifico.",
+      "topic": "education",
+      "grammar": "Il participio presente davanti a un nome lo conosci: «die arbeitende Frau». Nei testi scritti può portare con sé altre parole, e allora sostituisce una frase relativa intera: «die Frau, die im Labor arbeitet» → «die im Labor arbeitende Frau». L'ordine è fisso: articolo, poi le parole in più, poi il participio con la sua desinenza, poi il nome. La desinenza è quella di un aggettivo normale: «der im Garten spielende Hund», «mit dem im Garten spielenden Hund», «ein im Garten spielender Hund». Il participio presente (infinito + «-d») ha senso attivo e dice una cosa che succede nello stesso momento. Per capire queste frasi, parti dall'articolo e salta al nome: «die … Frau»; poi leggi che cosa c'è in mezzo. Le devi soprattutto capire. A voce si usa quasi sempre la frase relativa. L'italiano mette tutto dopo il nome: «la donna che lavora in laboratorio».",
+      "grammarTag": "participle-extended-present",
+      "intro": {
+        "text": "Articolo + parole in più + participio in «-d» con la desinenza + nome: «die im Labor arbeitende Frau» = «die Frau, die im Labor arbeitet».",
+        "examples": [
+          {
+            "text": "Die im Labor arbeitende Frau ist meine Tante.",
+            "translation": "La donna che lavora in laboratorio è mia zia."
+          },
+          {
+            "text": "Kennst du den vor der Tür wartenden Kunden?",
+            "translation": "Conosci il cliente che aspetta davanti alla porta?"
+          },
+          {
+            "text": "Ein im Garten spielender Hund hat uns begrüßt.",
+            "translation": "Un cane che giocava in giardino ci ha dato il benvenuto."
+          },
+          {
+            "text": "Wir helfen den an der Universität forschenden Frauen.",
+            "translation": "Aiutiamo le donne che fanno ricerca all'università."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "forschung",
+          "term": "Forschung",
+          "meaning": "ricerca (scientifica)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Forschungen",
+          "examples": [
+            {
+              "text": "Die Forschung kostet viel Geld.",
+              "translation": "La ricerca costa molto."
+            },
+            {
+              "text": "Er arbeitet seit zehn Jahren in der Forschung.",
+              "translation": "Lavora nella ricerca da dieci anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nachwuchs",
+          "term": "Nachwuchs",
+          "meaning": "nuove leve, giovani (di una professione); prole; senza plurale",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Verein sucht Nachwuchs.",
+              "translation": "L'associazione cerca nuove leve."
+            },
+            {
+              "text": "Unsere Nachbarn haben Nachwuchs bekommen.",
+              "translation": "I nostri vicini hanno avuto un bambino."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fachgebiet",
+          "term": "Fachgebiet",
+          "meaning": "campo di specializzazione",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Fachgebiete",
+          "examples": [
+            {
+              "text": "Das ist nicht mein Fachgebiet.",
+              "translation": "Questo non è il mio campo."
+            },
+            {
+              "text": "Auf diesem Fachgebiet gibt es wenige Experten.",
+              "translation": "In questo campo ci sono pochi esperti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "institut",
+          "term": "Institut",
+          "meaning": "istituto",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Institute",
+          "examples": [
+            {
+              "text": "Das Institut gehört zur Universität.",
+              "translation": "L'istituto fa parte dell'università."
+            },
+            {
+              "text": "An unserem Institut arbeiten zwanzig Personen.",
+              "translation": "Nel nostro istituto lavorano venti persone."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zusammenarbeit",
+          "term": "Zusammenarbeit",
+          "meaning": "collaborazione (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Zusammenarbeiten",
+          "examples": [
+            {
+              "text": "Vielen Dank für die gute Zusammenarbeit!",
+              "translation": "Grazie mille per la buona collaborazione!"
+            },
+            {
+              "text": "Die Zusammenarbeit mit der Firma hat gut geklappt.",
+              "translation": "La collaborazione con l'azienda ha funzionato bene."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fakultaet",
+          "term": "Fakultät",
+          "meaning": "facoltà (universitaria)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Fakultäten",
+          "examples": [
+            {
+              "text": "Die Fakultät liegt in der Innenstadt.",
+              "translation": "La facoltà si trova in centro."
+            },
+            {
+              "text": "Unsere Universität hat acht Fakultäten.",
+              "translation": "La nostra università ha otto facoltà."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lehrstuhl",
+          "term": "Lehrstuhl",
+          "meaning": "cattedra (universitaria)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Lehrstühle",
+          "examples": [
+            {
+              "text": "Sie hat einen Lehrstuhl für Geschichte.",
+              "translation": "Ha una cattedra di storia."
+            },
+            {
+              "text": "Der Lehrstuhl ist seit einem Jahr frei.",
+              "translation": "La cattedra è libera da un anno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fachwissen",
+          "term": "Fachwissen",
+          "meaning": "conoscenze specialistiche; senza plurale",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Für diese Arbeit braucht man Fachwissen.",
+              "translation": "Per questo lavoro servono conoscenze specialistiche."
+            },
+            {
+              "text": "Ihr Fachwissen hat alle beeindruckt.",
+              "translation": "Le sue conoscenze specialistiche hanno colpito tutti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "forschen",
+          "term": "forschen",
+          "meaning": "fare ricerca; cercare di scoprire (nach + dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geforscht",
+          "preterite": "forschte",
+          "governs": {
+            "case": "dative",
+            "preposition": "nach"
+          },
+          "examples": [
+            {
+              "text": "Sie forscht seit Jahren an der Universität.",
+              "translation": "Fa ricerca all'università da anni."
+            },
+            {
+              "text": "Man forscht noch nach den Ursachen.",
+              "translation": "Si cercano ancora le cause."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "befassen",
+          "term": "befassen",
+          "meaning": "sich befassen: occuparsi (mit + dativo: di)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "befasst",
+          "preterite": "befasste",
+          "reflexive": true,
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          },
+          "examples": [
+            {
+              "text": "Das Buch befasst sich mit der Geschichte der Stadt.",
+              "translation": "Il libro si occupa della storia della città."
+            },
+            {
+              "text": "Mit dieser Frage habe ich mich nie befasst.",
+              "translation": "Di questa questione non mi sono mai occupato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "spezialisieren",
+          "term": "spezialisieren",
+          "meaning": "sich spezialisieren: specializzarsi (auf + accusativo: in)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "spezialisiert",
+          "preterite": "spezialisierte",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Nach dem Studium spezialisierte er sich auf alte Musik.",
+              "translation": "Dopo gli studi si specializzò in musica antica."
+            },
+            {
+              "text": "Die Werkstatt hat sich auf alte Autos spezialisiert.",
+              "translation": "L'officina si è specializzata in auto d'epoca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "promovieren",
+          "term": "promovieren",
+          "meaning": "fare il dottorato",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "promoviert",
+          "preterite": "promovierte",
+          "examples": [
+            {
+              "text": "Sie promoviert in Geschichte.",
+              "translation": "Fa il dottorato in storia."
+            },
+            {
+              "text": "Er hat vor zehn Jahren promoviert.",
+              "translation": "Ha preso il dottorato dieci anni fa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "fuehrend",
+          "term": "führend",
+          "meaning": "di punta, tra i più importanti",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das ist ein führendes Unternehmen.",
+              "translation": "È un'azienda di punta."
+            },
+            {
+              "text": "Die Stadt ist in der Forschung führend.",
+              "translation": "La città è all'avanguardia nella ricerca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "wegweisend",
+          "term": "wegweisend",
+          "meaning": "che apre la strada, pionieristico",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ihre Arbeit war wegweisend.",
+              "translation": "Il suo lavoro ha aperto la strada."
+            },
+            {
+              "text": "Das war eine wegweisende Entscheidung.",
+              "translation": "È stata una decisione che ha aperto la strada."
+            }
+          ],
+          "comparative": "wegweisender",
+          "superlative": "am wegweisendsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "umfassend",
+          "term": "umfassend",
+          "meaning": "ampio, esauriente",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er hat umfassende Kenntnisse.",
+              "translation": "Ha ampie conoscenze."
+            },
+            {
+              "text": "Wir wurden umfassend informiert.",
+              "translation": "Siamo stati informati in modo esauriente."
+            }
+          ],
+          "comparative": "umfassender",
+          "superlative": "am umfassendsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "forschung"
+          ],
+          "explanation": "Le parole in più stanno tra l'articolo e il participio, che prende la desinenza dell'aggettivo: «arbeitende». Con il senso attivo si usa la forma in «-d».",
+          "prompt": "«die Frau, die in der Forschung arbeitet»: quale forma dice la stessa cosa?",
+          "optionsIn": "learned",
+          "options": [
+            "die arbeitende in der Forschung Frau",
+            "die in der Forschung gearbeitete Frau",
+            "die in der Forschung arbeitend Frau",
+            "die in der Forschung arbeitende Frau"
+          ],
+          "answer": 3,
+          "id": "die-im-labor-arbeitende-forscherin-c-erweitert",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "forschen",
+            "nachwuchs"
+          ],
+          "explanation": "«forschend» + desinenza: dopo «der», al nominativo, «-e». In altre parole: «der Nachwuchs, der an den Universitäten forscht».",
+          "prompt": "Der an den Universitäten ___ Nachwuchs braucht sichere Verträge. (forschen: participio presente, con la desinenza)",
+          "answers": [
+            "forschende"
+          ],
+          "full": "Der an den Universitäten forschende Nachwuchs braucht sichere Verträge.",
+          "id": "die-im-labor-arbeitende-forscherin-f-forschen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "forschender",
+            "forschenden",
+            "geforschte"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "institut"
+          ],
+          "explanation": "«den … Forscher»: all'accusativo il participio prende «-en». Con la relativa: «den Forscher, der in diesem Institut arbeitet».",
+          "prompt": "Conosci il ricercatore che lavora in questo istituto? (participio davanti al nome, senza frase relativa)",
+          "answers": [
+            "Kennst du den in diesem Institut arbeitenden Forscher?",
+            "Kennst du den in diesem Institut tätigen Forscher?",
+            "Kennst du den an diesem Institut arbeitenden Forscher?",
+            "Kennst du den an diesem Institut tätigen Forscher?",
+            "Kennen Sie den in diesem Institut arbeitenden Forscher?",
+            "Kennen Sie den in diesem Institut tätigen Forscher?",
+            "Kennen Sie den an diesem Institut arbeitenden Forscher?",
+            "Kennen Sie den an diesem Institut tätigen Forscher?",
+            "Kennt ihr den in diesem Institut arbeitenden Forscher?",
+            "Kennt ihr den in diesem Institut tätigen Forscher?",
+            "Kennt ihr den an diesem Institut arbeitenden Forscher?",
+            "Kennt ihr den an diesem Institut tätigen Forscher?"
+          ],
+          "full": "Kennst du den in diesem Institut arbeitenden Forscher?",
+          "id": "die-im-labor-arbeitende-forscherin-t-institut",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "fuehrend",
+            "institut"
+          ],
+          "explanation": "«führend» è un participio presente usato come aggettivo. Dopo «einem», al dativo, la desinenza è «-en».",
+          "prompt": "Quale forma manca? «Sie arbeitet an einem ___ Institut.»",
+          "optionsIn": "learned",
+          "options": [
+            "führende",
+            "führenden",
+            "führendes",
+            "führender"
+          ],
+          "answer": 1,
+          "id": "die-im-labor-arbeitende-forscherin-c-fuehrend",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "participle-present-adjective"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "forschung"
+          ],
+          "explanation": "«steigend», participio presente di «steigen»: con «die» al plurale prende «-en». In italiano sta dopo il nome, in tedesco prima.",
+          "prompt": "I costi crescenti sono un problema per la ricerca.",
+          "words": [
+            "Problem",
+            "Kosten",
+            "die",
+            "steigenden",
+            "Forschung",
+            "ein",
+            "sind",
+            "für",
+            "Die"
+          ],
+          "answer": [
+            "Die",
+            "steigenden",
+            "Kosten",
+            "sind",
+            "ein",
+            "Problem",
+            "für",
+            "die",
+            "Forschung"
+          ],
+          "orders": [
+            [
+              "für",
+              "die",
+              "Forschung",
+              "sind",
+              "Die",
+              "steigenden",
+              "Kosten",
+              "ein",
+              "Problem"
+            ],
+            [
+              "Die",
+              "steigenden",
+              "Kosten",
+              "sind",
+              "für",
+              "die",
+              "Forschung",
+              "ein",
+              "Problem"
+            ],
+            [
+              "ein",
+              "Problem",
+              "für",
+              "die",
+              "Forschung",
+              "sind",
+              "Die",
+              "steigenden",
+              "Kosten"
+            ]
+          ],
+          "id": "die-im-labor-arbeitende-forscherin-r-forschung",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "participle-present-adjective"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "befassen"
+          ],
+          "explanation": "La relativa al nominativo: «die» è il soggetto di «befasst». Il pronome «sich» viene subito dopo «die»; il verbo chiude la frase.",
+          "prompt": "È una ricercatrice che si occupa del clima.",
+          "answers": [
+            "Sie ist eine Forscherin, die sich mit dem Klima befasst.",
+            "Sie ist eine Forscherin, die sich mit dem Klima beschäftigt.",
+            "Das ist eine Forscherin, die sich mit dem Klima befasst.",
+            "Das ist eine Forscherin, die sich mit dem Klima beschäftigt.",
+            "Es ist eine Forscherin, die sich mit dem Klima befasst.",
+            "Es ist eine Forscherin, die sich mit dem Klima beschäftigt.",
+            "Sie ist eine Wissenschaftlerin, die sich mit dem Klima befasst.",
+            "Sie ist eine Wissenschaftlerin, die sich mit dem Klima beschäftigt."
+          ],
+          "full": "Sie ist eine Forscherin, die sich mit dem Klima befasst.",
+          "id": "die-im-labor-arbeitende-forscherin-t-befassen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "relative-nominative"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "lehrstuhl"
+          ],
+          "explanation": "Il relativo è maschile come «Professor» ed è il soggetto di «hat»: nominativo, «der». «welcher» è possibile, ma più raro e formale.",
+          "prompt": "Mein Professor, ___ diesen Lehrstuhl hat, geht bald in Rente. (pronome relativo)",
+          "answers": [
+            "der",
+            "welcher"
+          ],
+          "full": "Mein Professor, der diesen Lehrstuhl hat, geht bald in Rente.",
+          "id": "die-im-labor-arbeitende-forscherin-f-lehrstuhl",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "den",
+            "dem",
+            "wer"
+          ],
+          "grammarTag": "relative-nominative"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "spezialisieren"
+          ],
+          "explanation": "«sich spezialisieren auf» + accusativo. L'italiano «in» non si traduce con «in».",
+          "prompt": "Quale parola manca? «Er hat sich ___ alte Sprachen spezialisiert.»",
+          "optionsIn": "learned",
+          "options": [
+            "in",
+            "mit",
+            "auf",
+            "an"
+          ],
+          "answer": 2,
+          "id": "die-im-labor-arbeitende-forscherin-c-spezialisieren",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "fakultaet"
+          ],
+          "explanation": "«Die … Studenten» sta alle due estremità, in mezzo c'è «vor der Fakultät wartenden». Dopo «die» al plurale la desinenza è «-en».",
+          "prompt": "Gli studenti che aspettano davanti alla facoltà sono nervosi.",
+          "words": [
+            "der",
+            "vor",
+            "Studenten",
+            "nervös",
+            "wartenden",
+            "sind",
+            "Fakultät",
+            "Die"
+          ],
+          "answer": [
+            "Die",
+            "vor",
+            "der",
+            "Fakultät",
+            "wartenden",
+            "Studenten",
+            "sind",
+            "nervös"
+          ],
+          "orders": [
+            [
+              "nervös",
+              "sind",
+              "Die",
+              "vor",
+              "der",
+              "Fakultät",
+              "wartenden",
+              "Studenten"
+            ]
+          ],
+          "id": "die-im-labor-arbeitende-forscherin-r-fakultaet",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "promovieren"
+          ],
+          "explanation": "I verbi in «-ieren» formano il participio senza «ge-»: «hat promoviert».",
+          "prompt": "Sie hat an unserer Fakultät ___. (fare il dottorato: participio)",
+          "answers": [
+            "promoviert"
+          ],
+          "full": "Sie hat an unserer Fakultät promoviert.",
+          "id": "die-im-labor-arbeitende-forscherin-f-promovieren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "gepromoviert",
+            "promovierte",
+            "promovieren"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "wegweisend"
+          ],
+          "explanation": "«wegweisend»: «der Weg» + «weisen», indicare. È un participio presente con il nome già dentro, scritto in una parola sola.",
+          "prompt": "È stata un'idea che ha aperto la strada. (con un aggettivo davanti al nome)",
+          "answers": [
+            "Das war eine wegweisende Idee.",
+            "Das war eine bahnbrechende Idee.",
+            "Es war eine wegweisende Idee.",
+            "Es war eine bahnbrechende Idee.",
+            "Das ist eine wegweisende Idee gewesen.",
+            "Das ist eine bahnbrechende Idee gewesen.",
+            "Es ist eine wegweisende Idee gewesen.",
+            "Es ist eine bahnbrechende Idee gewesen."
+          ],
+          "full": "Das war eine wegweisende Idee.",
+          "id": "die-im-labor-arbeitende-forscherin-t-wegweisend",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "zusammenarbeit",
+            "umfassend"
+          ],
+          "explanation": "«umfassend» = che comprende tutto l'argomento. «sechs Jahre lang» dice la durata.",
+          "spoken": "Zwei Institute haben sechs Jahre lang Daten gesammelt. Das Ergebnis dieser Zusammenarbeit ist ein umfassendes Buch über die Vögel an unserer Küste.",
+          "options": [
+            "Due istituti hanno lavorato insieme a un libro completo sugli uccelli.",
+            "Un istituto ha comprato i dati di un altro.",
+            "Il libro parla della vita in un istituto.",
+            "Dopo sei anni la collaborazione è fallita."
+          ],
+          "answer": 0,
+          "id": "die-im-labor-arbeitende-forscherin-h-zusammenarbeit",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "fachwissen",
+            "fachgebiet"
+          ],
+          "explanation": "Due parole con «Fach», la materia. «Fachwissen» non ha plurale: «viel Fachwissen», al singolare, dove l'italiano dice «molte conoscenze».",
+          "spoken": "Für dieses Fachgebiet braucht man viel Fachwissen.",
+          "answers": [
+            "Für dieses Fachgebiet braucht man viel Fachwissen."
+          ],
+          "id": "die-im-labor-arbeitende-forscherin-d-fachwissen",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "der-mit-spannung-erwartete-bericht",
+      "title": "Il rapporto tanto atteso",
+      "canDo": "So riassumere un articolo e dire se le fonti sono credibili.",
+      "topic": "education",
+      "grammar": "Anche il participio passato può portare con sé altre parole davanti al nome: «der Bericht, der gestern veröffentlicht wurde» → «der gestern veröffentlichte Bericht». L'ordine è lo stesso della lezione precedente: articolo, parole in più, participio con la desinenza, nome. Il senso però cambia. Con un verbo che ha un oggetto è passivo: la cosa è già stata fatta, e chi l'ha fatta può stare dentro con «von»: «der von allen erwartete Bericht». Con molti verbi di movimento o di cambiamento che hanno «sein» è attivo e passato: «der gestern angekommene Gast» (l'ospite arrivato ieri). Confronta: «die forschende Frau» fa ricerca, «das erforschte Tier» è stato studiato. Un verbo come «arbeiten», con «haben» e senza oggetto, qui non si usa: si dice «die Frau, die gearbeitet hat». L'italiano fa qualcosa di simile, ma dopo il nome: «il rapporto pubblicato ieri».",
+      "grammarTag": "participle-extended-past",
+      "intro": {
+        "text": "Articolo + parole in più + participio passato con la desinenza + nome: «der gestern veröffentlichte Bericht» = «der Bericht, der gestern veröffentlicht wurde».",
+        "examples": [
+          {
+            "text": "Der gestern veröffentlichte Bericht ist lang.",
+            "translation": "Il rapporto pubblicato ieri è lungo."
+          },
+          {
+            "text": "Das von allen erwartete Buch ist da.",
+            "translation": "Il libro atteso da tutti è arrivato."
+          },
+          {
+            "text": "Ein vor kurzem entdeckter Brief erklärt alles.",
+            "translation": "Una lettera scoperta da poco spiega tutto."
+          },
+          {
+            "text": "Die gestern angekommenen Gäste schlafen noch.",
+            "translation": "Gli ospiti arrivati ieri dormono ancora."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fachartikel",
+          "term": "Fachartikel",
+          "meaning": "articolo specialistico",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Fachartikel",
+          "examples": [
+            {
+              "text": "Sie hat einen Fachartikel über Schlaf geschrieben.",
+              "translation": "Ha scritto un articolo specialistico sul sonno."
+            },
+            {
+              "text": "Viele Fachartikel sind auf Englisch.",
+              "translation": "Molti articoli specialistici sono in inglese."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fachzeitschrift",
+          "term": "Fachzeitschrift",
+          "meaning": "rivista specializzata",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Fachzeitschriften",
+          "examples": [
+            {
+              "text": "Der Artikel steht in einer Fachzeitschrift.",
+              "translation": "L'articolo è in una rivista specializzata."
+            },
+            {
+              "text": "Ärzte lesen regelmäßig Fachzeitschriften.",
+              "translation": "I medici leggono regolarmente riviste specializzate."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "veroeffentlichung",
+          "term": "Veröffentlichung",
+          "meaning": "pubblicazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Veröffentlichungen",
+          "examples": [
+            {
+              "text": "Die Veröffentlichung ist für Mai geplant.",
+              "translation": "La pubblicazione è prevista per maggio."
+            },
+            {
+              "text": "Auf ihrer Seite stehen alle Veröffentlichungen.",
+              "translation": "Sulla sua pagina ci sono tutte le pubblicazioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "studie",
+          "term": "Studie",
+          "meaning": "studio, ricerca (su un tema)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Studien",
+          "examples": [
+            {
+              "text": "Die Studie dauerte fünf Jahre.",
+              "translation": "Lo studio durò cinque anni."
+            },
+            {
+              "text": "Laut einer Studie schlafen viele Menschen zu wenig.",
+              "translation": "Secondo uno studio molte persone dormono troppo poco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gutachten",
+          "term": "Gutachten",
+          "meaning": "perizia, parere di un esperto",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Gutachten",
+          "examples": [
+            {
+              "text": "Das Gericht hat ein Gutachten verlangt.",
+              "translation": "Il tribunale ha chiesto una perizia."
+            },
+            {
+              "text": "In zwei Gutachten steht das Gegenteil.",
+              "translation": "In due perizie c'è scritto il contrario."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "durchbruch",
+          "term": "Durchbruch",
+          "meaning": "svolta decisiva; affermazione (di un artista)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Durchbrüche",
+          "examples": [
+            {
+              "text": "Nach langer Arbeit gelang ihr der Durchbruch.",
+              "translation": "Dopo un lungo lavoro raggiunse la svolta decisiva."
+            },
+            {
+              "text": "Mit diesem Lied kam für die Band der Durchbruch.",
+              "translation": "Con questa canzone arrivò il successo per il gruppo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "faelschung",
+          "term": "Fälschung",
+          "meaning": "falsificazione, falso",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Fälschungen",
+          "examples": [
+            {
+              "text": "Das Bild im Museum ist eine Fälschung.",
+              "translation": "Il quadro nel museo è un falso."
+            },
+            {
+              "text": "Fälschungen erkennt man oft am Papier.",
+              "translation": "I falsi si riconoscono spesso dalla carta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "befund",
+          "term": "Befund",
+          "meaning": "risultato di un esame, referto",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Befunde",
+          "examples": [
+            {
+              "text": "Der Arzt erklärt mir den Befund.",
+              "translation": "Il medico mi spiega il referto."
+            },
+            {
+              "text": "Die Befunde kommen nächste Woche.",
+              "translation": "I referti arrivano la settimana prossima."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fussnote",
+          "term": "Fußnote",
+          "meaning": "nota a piè di pagina",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Fußnoten",
+          "examples": [
+            {
+              "text": "Die Quelle steht in der Fußnote.",
+              "translation": "La fonte è nella nota a piè di pagina."
+            },
+            {
+              "text": "Das Buch hat zu viele Fußnoten.",
+              "translation": "Il libro ha troppe note a piè di pagina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "begutachten",
+          "term": "begutachten",
+          "meaning": "esaminare (da esperto), fare una perizia su",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "begutachtet",
+          "preterite": "begutachtete",
+          "examples": [
+            {
+              "text": "Ein Experte begutachtet den Schaden.",
+              "translation": "Un esperto esamina il danno."
+            },
+            {
+              "text": "Das alte Haus wurde gestern begutachtet.",
+              "translation": "Ieri è stata fatta una perizia sulla vecchia casa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "faelschen",
+          "term": "fälschen",
+          "meaning": "falsificare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gefälscht",
+          "preterite": "fälschte",
+          "examples": [
+            {
+              "text": "Er hat die Unterschrift gefälscht.",
+              "translation": "Ha falsificato la firma."
+            },
+            {
+              "text": "Man kann Geld nicht so leicht fälschen.",
+              "translation": "Non è così facile falsificare i soldi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zitieren",
+          "term": "zitieren",
+          "meaning": "citare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "zitiert",
+          "preterite": "zitierte",
+          "examples": [
+            {
+              "text": "Der Lehrer zitiert gern alte Gedichte.",
+              "translation": "Il professore cita volentieri vecchie poesie."
+            },
+            {
+              "text": "Sie hat den Satz falsch zitiert.",
+              "translation": "Ha citato la frase in modo sbagliato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "belegen",
+          "term": "belegen",
+          "meaning": "documentare, comprovare; frequentare (un corso)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "belegt",
+          "preterite": "belegte",
+          "examples": [
+            {
+              "text": "Diese Zahlen belegen den Erfolg.",
+              "translation": "Questi numeri comprovano il successo."
+            },
+            {
+              "text": "Im Winter habe ich einen Kurs belegt.",
+              "translation": "In inverno ho frequentato un corso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "bahnbrechend",
+          "term": "bahnbrechend",
+          "meaning": "rivoluzionario (di una scoperta, un'idea)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das war eine bahnbrechende Idee.",
+              "translation": "È stata un'idea rivoluzionaria."
+            },
+            {
+              "text": "Ihre Arbeit gilt als bahnbrechend.",
+              "translation": "Il suo lavoro è considerato rivoluzionario."
+            }
+          ],
+          "comparative": "bahnbrechender",
+          "superlative": "am bahnbrechendsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "glaubwuerdig",
+          "term": "glaubwürdig",
+          "meaning": "credibile, attendibile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der Zeuge war nicht glaubwürdig.",
+              "translation": "Il testimone non era credibile."
+            },
+            {
+              "text": "Wir brauchen eine glaubwürdige Quelle.",
+              "translation": "Ci serve una fonte attendibile."
+            }
+          ],
+          "comparative": "glaubwürdiger",
+          "superlative": "am glaubwürdigsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "fachartikel"
+          ],
+          "explanation": "Senso passivo e già compiuto: participio passato, con la desinenza «-e» dopo «der». «gestern» sta prima del participio.",
+          "prompt": "«der Fachartikel, der gestern veröffentlicht wurde»: quale forma dice la stessa cosa?",
+          "optionsIn": "learned",
+          "options": [
+            "der gestern veröffentlichende Fachartikel",
+            "der veröffentlichte gestern Fachartikel",
+            "der gestern veröffentlichte Fachartikel",
+            "der gestern veröffentlicht Fachartikel"
+          ],
+          "answer": 2,
+          "id": "der-mit-spannung-erwartete-bericht-c-erweitert",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zitieren",
+            "studie"
+          ],
+          "explanation": "«die Studie, die oft zitiert wird» → «die oft zitierte Studie». Dopo «die», al nominativo singolare, la desinenza è «-e».",
+          "prompt": "Die oft ___ Studie ist zehn Jahre alt. (zitieren: participio passato, con la desinenza)",
+          "answers": [
+            "zitierte"
+          ],
+          "full": "Die oft zitierte Studie ist zehn Jahre alt.",
+          "id": "der-mit-spannung-erwartete-bericht-f-zitieren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "zitierten",
+            "zitierende",
+            "gezitierte"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "glaubwuerdig",
+            "studie"
+          ],
+          "explanation": "Il tempo sta tra «die» e il participio: «die letztes Jahr veröffentlichte Studie». Anche «erschienene» va bene: «erscheinen» ha «sein».",
+          "prompt": "Lo studio pubblicato l'anno scorso è credibile. (participio davanti al nome)",
+          "answers": [
+            "Die letztes Jahr veröffentlichte Studie ist glaubwürdig.",
+            "Die letztes Jahr erschienene Studie ist glaubwürdig.",
+            "Die letztes Jahr publizierte Studie ist glaubwürdig.",
+            "Die im letzten Jahr veröffentlichte Studie ist glaubwürdig.",
+            "Die im letzten Jahr erschienene Studie ist glaubwürdig.",
+            "Die im letzten Jahr publizierte Studie ist glaubwürdig.",
+            "Die voriges Jahr veröffentlichte Studie ist glaubwürdig.",
+            "Die voriges Jahr erschienene Studie ist glaubwürdig.",
+            "Die voriges Jahr publizierte Studie ist glaubwürdig.",
+            "Die im vorigen Jahr veröffentlichte Studie ist glaubwürdig.",
+            "Die im vorigen Jahr erschienene Studie ist glaubwürdig.",
+            "Die im vorigen Jahr publizierte Studie ist glaubwürdig.",
+            "Die vergangenes Jahr veröffentlichte Studie ist glaubwürdig.",
+            "Die vergangenes Jahr erschienene Studie ist glaubwürdig.",
+            "Die vergangenes Jahr publizierte Studie ist glaubwürdig.",
+            "Die im vergangenen Jahr veröffentlichte Studie ist glaubwürdig.",
+            "Die im vergangenen Jahr erschienene Studie ist glaubwürdig.",
+            "Die im vergangenen Jahr publizierte Studie ist glaubwürdig."
+          ],
+          "full": "Die letztes Jahr veröffentlichte Studie ist glaubwürdig.",
+          "id": "der-mit-spannung-erwartete-bericht-t-glaubwuerdig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "faelschen"
+          ],
+          "explanation": "«ein» davanti a un neutro non mostra il genere, quindi lo mostra il participio: «-es». Il quadro è stato falsificato: participio passato, non «fälschend».",
+          "prompt": "Quale forma manca? «Das Museum hat ein ___ Bild gekauft.»",
+          "optionsIn": "learned",
+          "options": [
+            "gefälschtes",
+            "gefälschte",
+            "gefälschten",
+            "fälschendes"
+          ],
+          "answer": 0,
+          "id": "der-mit-spannung-erwartete-bericht-c-faelschen",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "participle-past-adjective"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "fachzeitschrift"
+          ],
+          "explanation": "«eine Fachzeitschrift, die monatlich erscheint»: un'azione che si ripete, senso attivo, quindi participio presente. «für» vuole l'accusativo.",
+          "prompt": "Scrive per una rivista specializzata che esce ogni mese. (lui)",
+          "words": [
+            "monatlich",
+            "Er",
+            "schreibt",
+            "Fachzeitschrift",
+            "erscheinende",
+            "eine",
+            "für"
+          ],
+          "answer": [
+            "Er",
+            "schreibt",
+            "für",
+            "eine",
+            "monatlich",
+            "erscheinende",
+            "Fachzeitschrift"
+          ],
+          "orders": [
+            [
+              "für",
+              "eine",
+              "monatlich",
+              "erscheinende",
+              "Fachzeitschrift",
+              "schreibt",
+              "Er"
+            ]
+          ],
+          "id": "der-mit-spannung-erwartete-bericht-r-fachzeitschrift",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "participle-extended-present"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "fussnote"
+          ],
+          "explanation": "«die Fußnoten, die unten auf der Seite stehen»: participio presente «stehend» + «-en» dopo «die» al plurale.",
+          "prompt": "Die unten auf der Seite ___ Fußnoten sind wichtig. (stehen: participio presente, con la desinenza)",
+          "answers": [
+            "stehenden"
+          ],
+          "full": "Die unten auf der Seite stehenden Fußnoten sind wichtig.",
+          "id": "der-mit-spannung-erwartete-bericht-f-fussnote",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "stehende",
+            "gestandenen",
+            "stehen"
+          ],
+          "grammarTag": "participle-extended-present"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "belegen"
+          ],
+          "explanation": "«belegt», participio di «belegen», davanti a «These» prende «-e». «gut» è avverbio e resta senza desinenza.",
+          "prompt": "Una tesi ben documentata convince tutti.",
+          "answers": [
+            "Eine gut belegte These überzeugt alle.",
+            "Eine gut belegte These überzeugt jeden.",
+            "Eine gut dokumentierte These überzeugt alle.",
+            "Eine gut dokumentierte These überzeugt jeden."
+          ],
+          "full": "Eine gut belegte These überzeugt alle.",
+          "id": "der-mit-spannung-erwartete-bericht-t-belegen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "participle-past-adjective"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "begutachten"
+          ],
+          "explanation": "«begutachten» viene da «das Gutachten», la perizia. Il parere può essere anche negativo: «gut» qui non vuol dire che l'opera piace.",
+          "prompt": "«Eine Expertin hat das Bild begutachtet.» Che cosa ha fatto?",
+          "optionsIn": "known",
+          "options": [
+            "Lo ha falsificato.",
+            "Ha detto che è molto bello.",
+            "Lo ha comprato per il museo.",
+            "Lo ha esaminato e ha dato un parere."
+          ],
+          "answer": 3,
+          "id": "der-mit-spannung-erwartete-bericht-c-begutachten",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "durchbruch"
+          ],
+          "explanation": "«der Durchbruch, der von allen erwartet wurde»: chi aspetta sta dentro il gruppo con «von» + dativo, prima del participio.",
+          "prompt": "Dopo anni arrivò la svolta attesa da tutti.",
+          "words": [
+            "Jahren",
+            "Nach",
+            "kam",
+            "allen",
+            "der",
+            "von",
+            "erwartete",
+            "Durchbruch"
+          ],
+          "answer": [
+            "Nach",
+            "Jahren",
+            "kam",
+            "der",
+            "von",
+            "allen",
+            "erwartete",
+            "Durchbruch"
+          ],
+          "orders": [
+            [
+              "der",
+              "von",
+              "allen",
+              "erwartete",
+              "Durchbruch",
+              "kam",
+              "Nach",
+              "Jahren"
+            ]
+          ],
+          "id": "der-mit-spannung-erwartete-bericht-r-durchbruch",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "veroeffentlichung"
+          ],
+          "explanation": "«veröffentlichen» → «die Veröffentlichung»: con «-ung» il nome è femminile. Dopo «vor» di tempo c'è il dativo, «der».",
+          "prompt": "Vor der ___ der Studie prüfen zwei Experten den Text. (il nome che viene da «veröffentlichen»)",
+          "answers": [
+            "Veröffentlichung"
+          ],
+          "full": "Vor der Veröffentlichung der Studie prüfen zwei Experten den Text.",
+          "id": "der-mit-spannung-erwartete-bericht-f-veroeffentlichung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Veröffentlichen",
+            "Veröffentlicht",
+            "Öffentlichkeit"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "befund"
+          ],
+          "explanation": "«ankommen» ha «sein», quindi il participio passato può stare davanti al nome con senso attivo: «der Befund, der gestern angekommen ist».",
+          "prompt": "Il referto arrivato ieri è normale. (participio davanti al nome)",
+          "answers": [
+            "Der gestern angekommene Befund ist normal.",
+            "Der gestern angekommene Befund ist unauffällig.",
+            "Der gestern gekommene Befund ist normal.",
+            "Der gestern gekommene Befund ist unauffällig.",
+            "Der gestern eingetroffene Befund ist normal.",
+            "Der gestern eingetroffene Befund ist unauffällig."
+          ],
+          "full": "Der gestern angekommene Befund ist normal.",
+          "id": "der-mit-spannung-erwartete-bericht-t-befund",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "faelschung",
+            "bahnbrechend"
+          ],
+          "explanation": "«bahnbrechend» è una grande lode. «sich bei jemandem entschuldigen» = scusarsi con qualcuno.",
+          "spoken": "Vor zwei Jahren nannten alle diese Studie bahnbrechend. Heute weiß man: Die Fotos waren eine Fälschung. Die Zeitschrift hat sich bei ihren Lesern entschuldigt.",
+          "options": [
+            "Le foto hanno confermato lo studio.",
+            "Uno studio molto lodato si basava su immagini false.",
+            "La rivista non ha mai pubblicato lo studio.",
+            "I lettori hanno falsificato le foto."
+          ],
+          "answer": 1,
+          "id": "der-mit-spannung-erwartete-bericht-h-faelschung",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "gutachten"
+          ],
+          "explanation": "«lange» sta dentro il gruppo, prima del participio: «das Gutachten, das man lange erwartet hat». «vorliegen» = essere disponibile.",
+          "spoken": "Das lange erwartete Gutachten liegt endlich vor.",
+          "answers": [
+            "Das lange erwartete Gutachten liegt endlich vor."
+          ],
+          "id": "der-mit-spannung-erwartete-bericht-d-gutachten",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "konnte-nicht-geklaert-werden",
+      "title": "Non si è potuto chiarire",
+      "canDo": "So parlare di domande della scienza ancora aperte.",
+      "topic": "education",
+      "grammar": "Il passivo con un modale lo conosci al presente: «Das muss geklärt werden». Per raccontare al passato cambia solo il modale, che va al preterito: «Das musste geklärt werden», «Das konnte nicht geklärt werden». In fondo resta la stessa coppia: participio + «werden». Ricordati che il preterito dei modali non ha la dieresi: «konnte, musste, durfte». Con la dieresi il senso cambia: «könnte geklärt werden» vuol dire «potrebbe essere chiarito». Nella frase secondaria il modale va all'ultimo posto: «…, weil das Rätsel nicht gelöst werden konnte». L'italiano ha spesso «si» o «è stato possibile»: «Non si è potuto chiarire», «Non è stato possibile chiarirlo». Esiste anche il Perfekt, «hat nicht geklärt werden können», ma è pesante: basta capirlo. Se il soggetto è chi fa l'azione, la frase è attiva: «Niemand konnte das klären».",
+      "grammarTag": "passive-modal-past",
+      "intro": {
+        "text": "Preterito del modale + … + participio + «werden»: «Das konnte nicht geklärt werden». Nella secondaria: «…, weil es nicht geklärt werden konnte».",
+        "examples": [
+          {
+            "text": "Die Ursache konnte nicht geklärt werden.",
+            "translation": "La causa non si è potuta chiarire."
+          },
+          {
+            "text": "Der Versuch musste wiederholt werden.",
+            "translation": "L'esperimento ha dovuto essere ripetuto."
+          },
+          {
+            "text": "Die Fotos durften nicht veröffentlicht werden.",
+            "translation": "Le foto non potevano essere pubblicate."
+          },
+          {
+            "text": "Sie gaben auf, weil das Problem nicht gelöst werden konnte.",
+            "translation": "Rinunciarono, perché il problema non si poteva risolvere."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "raetsel",
+          "term": "Rätsel",
+          "meaning": "enigma, mistero; indovinello",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Rätsel",
+          "examples": [
+            {
+              "text": "Dieses Rätsel hat noch niemand gelöst.",
+              "translation": "Questo enigma non l'ha ancora risolto nessuno."
+            },
+            {
+              "text": "Meine Kinder lösen gern Rätsel.",
+              "translation": "Ai miei figli piace risolvere indovinelli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "phaenomen",
+          "term": "Phänomen",
+          "meaning": "fenomeno",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Phänomene",
+          "examples": [
+            {
+              "text": "Das Phänomen ist seit Jahren bekannt.",
+              "translation": "Il fenomeno è noto da anni."
+            },
+            {
+              "text": "Solche Phänomene sieht man nur im Norden.",
+              "translation": "Fenomeni del genere si vedono solo al nord."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zusammenhang",
+          "term": "Zusammenhang",
+          "meaning": "nesso, legame; contesto",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Zusammenhänge",
+          "examples": [
+            {
+              "text": "Zwischen Schlaf und Gesundheit besteht ein Zusammenhang.",
+              "translation": "Tra sonno e salute c'è un nesso."
+            },
+            {
+              "text": "In diesem Zusammenhang habe ich eine Frage.",
+              "translation": "In questo contesto ho una domanda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "annahme",
+          "term": "Annahme",
+          "meaning": "supposizione, ipotesi",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Annahmen",
+          "examples": [
+            {
+              "text": "Diese Annahme ist falsch.",
+              "translation": "Questa supposizione è sbagliata."
+            },
+            {
+              "text": "Er ging von falschen Annahmen aus.",
+              "translation": "Partiva da supposizioni sbagliate."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schwerkraft",
+          "term": "Schwerkraft",
+          "meaning": "forza di gravità (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Schwerkräfte",
+          "examples": [
+            {
+              "text": "Auf dem Mond ist die Schwerkraft schwächer.",
+              "translation": "Sulla Luna la forza di gravità è più debole."
+            },
+            {
+              "text": "Wegen der Schwerkraft fällt der Ball nach unten.",
+              "translation": "Per la forza di gravità la palla cade verso il basso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "weltall",
+          "term": "Weltall",
+          "meaning": "universo, spazio; senza plurale",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Wie groß ist das Weltall?",
+              "translation": "Quanto è grande l'universo?"
+            },
+            {
+              "text": "Sie träumt von einer Reise ins Weltall.",
+              "translation": "Sogna un viaggio nello spazio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "planet",
+          "term": "Planet",
+          "meaning": "pianeta",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Planeten",
+          "examples": [
+            {
+              "text": "Die Erde ist ein Planet.",
+              "translation": "La Terra è un pianeta."
+            },
+            {
+              "text": "Auf diesem Planeten gibt es kein Wasser.",
+              "translation": "Su questo pianeta non c'è acqua."
+            }
+          ],
+          "genitive": "Planeten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "raumfahrt",
+          "term": "Raumfahrt",
+          "meaning": "esplorazione spaziale, astronautica (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Raumfahrten",
+          "examples": [
+            {
+              "text": "Die Raumfahrt ist teuer.",
+              "translation": "L'esplorazione spaziale è costosa."
+            },
+            {
+              "text": "Er interessiert sich für Raumfahrt.",
+              "translation": "Si interessa di astronautica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umlaufbahn",
+          "term": "Umlaufbahn",
+          "meaning": "orbita",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Umlaufbahnen",
+          "examples": [
+            {
+              "text": "Der Mond hat eine Umlaufbahn um die Erde.",
+              "translation": "La Luna ha un'orbita intorno alla Terra."
+            },
+            {
+              "text": "Die Umlaufbahnen lassen sich genau berechnen.",
+              "translation": "Le orbite si possono calcolare con precisione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entraetseln",
+          "term": "enträtseln",
+          "meaning": "decifrare, svelare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "enträtselt",
+          "preterite": "enträtselte",
+          "examples": [
+            {
+              "text": "Niemand konnte den alten Text enträtseln.",
+              "translation": "Nessuno riusciva a decifrare l'antico testo."
+            },
+            {
+              "text": "Nach hundert Jahren wurde die Nachricht enträtselt.",
+              "translation": "Dopo cent'anni il messaggio fu decifrato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erforschen",
+          "term": "erforschen",
+          "meaning": "studiare, esplorare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erforscht",
+          "preterite": "erforschte",
+          "examples": [
+            {
+              "text": "Sie erforscht das Leben der Bären.",
+              "translation": "Studia la vita degli orsi."
+            },
+            {
+              "text": "Das Meer ist noch wenig erforscht.",
+              "translation": "Il mare è ancora poco esplorato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "widerrufen",
+          "term": "widerrufen",
+          "meaning": "ritrattare; revocare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "widerrufen",
+          "preterite": "widerrief",
+          "examples": [
+            {
+              "text": "Der Zeuge hat alles widerrufen.",
+              "translation": "Il testimone ha ritrattato tutto."
+            },
+            {
+              "text": "Man kann den Vertrag zwei Wochen lang widerrufen.",
+              "translation": "Si può recedere dal contratto entro due settimane."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beheben",
+          "term": "beheben",
+          "meaning": "eliminare, riparare (un guasto, un errore)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "behoben",
+          "preterite": "behob",
+          "examples": [
+            {
+              "text": "Der Techniker behob den Fehler sofort.",
+              "translation": "Il tecnico eliminò subito l'errore."
+            },
+            {
+              "text": "Das Problem ist behoben.",
+              "translation": "Il problema è risolto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "unerklaerlich",
+          "term": "unerklärlich",
+          "meaning": "inspiegabile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sein Verhalten ist mir unerklärlich.",
+              "translation": "Il suo comportamento per me è inspiegabile."
+            },
+            {
+              "text": "Aus unerklärlichen Gründen ging das Licht aus.",
+              "translation": "Per motivi inspiegabili la luce si spense."
+            }
+          ],
+          "comparative": "unerklärlicher",
+          "superlative": "am unerklärlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "raetselhaft",
+          "term": "rätselhaft",
+          "meaning": "enigmatico, misterioso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sie bekam einen rätselhaften Brief.",
+              "translation": "Ricevette una lettera misteriosa."
+            },
+            {
+              "text": "Die Ursache bleibt rätselhaft.",
+              "translation": "La causa resta misteriosa."
+            }
+          ],
+          "comparative": "rätselhafter",
+          "superlative": "am rätselhaftesten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "raetsel"
+          ],
+          "explanation": "Preterito del modale, poi participio + «werden» in fondo. «worden» serve al Perfekt del passivo: «ist nicht gelöst worden».",
+          "prompt": "«Non si è potuto risolvere l'enigma.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Das Rätsel konnte nicht gelöst worden.",
+            "Das Rätsel konnte nicht gelöst werden.",
+            "Das Rätsel konnte nicht lösen werden.",
+            "Das Rätsel wurde nicht gelöst können."
+          ],
+          "answer": 1,
+          "id": "konnte-nicht-geklaert-werden-c-raetsel",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "beheben"
+          ],
+          "explanation": "«beheben» fa come «heben»: behob, hat behoben, senza «ge-». «musste … werden»: era un obbligo, al passato.",
+          "prompt": "Der Fehler musste sofort ___ werden. (eliminare: participio)",
+          "answers": [
+            "behoben"
+          ],
+          "full": "Der Fehler musste sofort behoben werden.",
+          "id": "konnte-nicht-geklaert-werden-f-beheben",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "behebt",
+            "gehoben",
+            "beheben"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "widerrufen"
+          ],
+          "explanation": "Modale al preterito + participio + «werden». «widerrufen» ha il participio uguale all'infinito; si scrive con «wider-» (contro), non con «wieder-».",
+          "prompt": "La dichiarazione ha dovuto essere ritrattata.",
+          "answers": [
+            "Die Erklärung musste widerrufen werden.",
+            "Die Erklärung musste zurückgenommen werden.",
+            "Die Aussage musste widerrufen werden.",
+            "Die Aussage musste zurückgenommen werden.",
+            "Man musste die Erklärung widerrufen.",
+            "Man musste die Erklärung zurücknehmen.",
+            "Man musste die Aussage widerrufen.",
+            "Man musste die Aussage zurücknehmen."
+          ],
+          "full": "Die Erklärung musste widerrufen werden.",
+          "id": "konnte-nicht-geklaert-werden-t-widerrufen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "erforschen",
+            "phaenomen"
+          ],
+          "explanation": "Al presente: «muss» + participio + «werden». Al passato cambierebbe solo il modale: «musste noch erforscht werden».",
+          "prompt": "«Il fenomeno deve ancora essere studiato.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Das Phänomen muss noch erforschen werden.",
+            "Das Phänomen muss noch erforscht worden.",
+            "Das Phänomen muss noch werden erforscht.",
+            "Das Phänomen muss noch erforscht werden."
+          ],
+          "answer": 3,
+          "id": "konnte-nicht-geklaert-werden-c-erforschen",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "passive-modal"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "planet"
+          ],
+          "explanation": "Il modale sta al secondo posto, «gesehen werden» in fondo. Si può dire anche «lässt sich nur nachts sehen».",
+          "prompt": "Da qui il pianeta può essere visto solo di notte.",
+          "words": [
+            "Planet",
+            "nachts",
+            "gesehen",
+            "hier",
+            "Der",
+            "werden",
+            "von",
+            "kann",
+            "nur"
+          ],
+          "answer": [
+            "Der",
+            "Planet",
+            "kann",
+            "von",
+            "hier",
+            "nur",
+            "nachts",
+            "gesehen",
+            "werden"
+          ],
+          "orders": [
+            [
+              "von",
+              "hier",
+              "kann",
+              "Der",
+              "Planet",
+              "nur",
+              "nachts",
+              "gesehen",
+              "werden"
+            ],
+            [
+              "nur",
+              "nachts",
+              "kann",
+              "Der",
+              "Planet",
+              "von",
+              "hier",
+              "gesehen",
+              "werden"
+            ],
+            [
+              "Der",
+              "Planet",
+              "kann",
+              "nur",
+              "nachts",
+              "von",
+              "hier",
+              "gesehen",
+              "werden"
+            ]
+          ],
+          "id": "konnte-nicht-geklaert-werden-r-planet",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "passive-modal"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "weltall"
+          ],
+          "explanation": "Preterito di «können»: «konnte», senza dieresi. «könnte» sarebbe «potrebbe».",
+          "prompt": "Lange ___ niemand ins Weltall fliegen. (können: preterito)",
+          "answers": [
+            "konnte"
+          ],
+          "full": "Lange konnte niemand ins Weltall fliegen.",
+          "id": "konnte-nicht-geklaert-werden-f-weltall",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "könnte",
+            "kann",
+            "konnten"
+          ],
+          "grammarTag": "modal-preterite"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "zusammenhang"
+          ],
+          "explanation": "«riuscire a» qui è «können»: al passato «konnte». Il soggetto è chi dovrebbe spiegare, «niemand», quindi la frase è attiva.",
+          "prompt": "All'inizio nessuno riusciva a spiegare il nesso.",
+          "answers": [
+            "Am Anfang konnte niemand den Zusammenhang erklären.",
+            "Zuerst konnte niemand den Zusammenhang erklären.",
+            "Zunächst konnte niemand den Zusammenhang erklären.",
+            "Anfangs konnte niemand den Zusammenhang erklären.",
+            "Am Anfang konnte keiner den Zusammenhang erklären.",
+            "Am Anfang konnte keiner diesen Zusammenhang erklären.",
+            "Am Anfang konnte niemand diesen Zusammenhang erklären.",
+            "Zuerst konnte keiner den Zusammenhang erklären.",
+            "Zuerst konnte keiner diesen Zusammenhang erklären.",
+            "Zuerst konnte niemand diesen Zusammenhang erklären.",
+            "Zunächst konnte keiner den Zusammenhang erklären.",
+            "Zunächst konnte keiner diesen Zusammenhang erklären.",
+            "Zunächst konnte niemand diesen Zusammenhang erklären.",
+            "Niemand konnte am Anfang den Zusammenhang erklären.",
+            "Niemand konnte zuerst den Zusammenhang erklären.",
+            "Niemand konnte zunächst den Zusammenhang erklären.",
+            "Niemand konnte den Zusammenhang am Anfang erklären."
+          ],
+          "full": "Am Anfang konnte niemand den Zusammenhang erklären.",
+          "id": "konnte-nicht-geklaert-werden-t-zusammenhang",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "modal-preterite"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "entraetseln"
+          ],
+          "explanation": "«konnte … werden»: fu possibile. «erst spät» = solo tardi. «ent-» + «Rätsel»: togliere il mistero.",
+          "prompt": "«Der alte Brief konnte erst spät enträtselt werden.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Si riuscì a decifrare la vecchia lettera solo tardi.",
+            "La vecchia lettera non fu mai decifrata.",
+            "La vecchia lettera si potrebbe decifrare tra poco.",
+            "Bisognava decifrare la vecchia lettera in poco tempo."
+          ],
+          "answer": 0,
+          "id": "konnte-nicht-geklaert-werden-c-entraetseln",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "umlaufbahn"
+          ],
+          "explanation": "«in» + accusativo, perché c'è un movimento verso l'orbita. «nicht» sta prima di «in die Umlaufbahn».",
+          "prompt": "Non si è potuto portare l'apparecchio in orbita.",
+          "words": [
+            "konnte",
+            "Umlaufbahn",
+            "Das",
+            "Gerät",
+            "die",
+            "in",
+            "nicht",
+            "werden",
+            "gebracht"
+          ],
+          "answer": [
+            "Das",
+            "Gerät",
+            "konnte",
+            "nicht",
+            "in",
+            "die",
+            "Umlaufbahn",
+            "gebracht",
+            "werden"
+          ],
+          "orders": [
+            [
+              "in",
+              "die",
+              "Umlaufbahn",
+              "konnte",
+              "Das",
+              "Gerät",
+              "nicht",
+              "gebracht",
+              "werden"
+            ]
+          ],
+          "id": "konnte-nicht-geklaert-werden-r-umlaufbahn",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "annahme"
+          ],
+          "explanation": "Dopo un modale il passivo ha l'infinito «werden» in fondo. «worden» serve ai tempi composti con «sein»: «ist nicht bestätigt worden».",
+          "prompt": "Die Annahme konnte nicht bestätigt ___.",
+          "answers": [
+            "werden"
+          ],
+          "full": "Die Annahme konnte nicht bestätigt werden.",
+          "id": "konnte-nicht-geklaert-werden-f-annahme",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "worden",
+            "wurde",
+            "geworden"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "raetselhaft"
+          ],
+          "explanation": "«rätselhaft»: «das Rätsel» + «-haft». Dopo «bleiben» l'aggettivo non prende desinenza.",
+          "prompt": "Queste tracce restano misteriose.",
+          "answers": [
+            "Diese Spuren bleiben rätselhaft.",
+            "Diese Spuren bleiben geheimnisvoll.",
+            "Diese Spuren bleiben mysteriös.",
+            "Diese Spuren bleiben ein Rätsel."
+          ],
+          "full": "Diese Spuren bleiben rätselhaft.",
+          "id": "konnte-nicht-geklaert-werden-t-raetselhaft",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "schwerkraft",
+            "unerklaerlich"
+          ],
+          "explanation": "«es liegt an» + dativo = dipende da. «beides» = tutte e due le cose, al singolare.",
+          "spoken": "Warum fällt der Apfel vom Baum, und warum bleibt der Mond in seiner Umlaufbahn? Früher war das unerklärlich. Heute wissen wir: Beides liegt an der Schwerkraft.",
+          "options": [
+            "La gravità vale solo per la mela.",
+            "Non si sa ancora perché la mela cade.",
+            "La stessa forza spiega la mela e la luna.",
+            "La luna un giorno cadrà come una mela."
+          ],
+          "answer": 2,
+          "id": "konnte-nicht-geklaert-werden-h-schwerkraft",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "raumfahrt",
+            "beheben"
+          ],
+          "explanation": "Tre verbi: «müssen» al secondo posto, «behoben werden» in fondo. Al passato: «mussten … behoben werden».",
+          "spoken": "In der Raumfahrt müssen Fehler schnell behoben werden.",
+          "answers": [
+            "In der Raumfahrt müssen Fehler schnell behoben werden."
+          ],
+          "id": "konnte-nicht-geklaert-werden-d-raumfahrt",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "raetsel",
+            "phaenomen",
+            "fachartikel",
+            "indem"
+          ],
+          "explanation": "Il luogo e le persone sono inventati, la spiegazione no: in un lago asciutto i ricercatori hanno osservato davvero pietre spinte dal ghiaccio sottile. «der Stein» = la pietra, «das Eisstück» = il pezzo di ghiaccio. Nel testo trovi «ließ sich nachweisen», «konnte nicht gelöst werden», «indem sie … maßen» e «die auf dem Wasser schwimmenden Eisstücke». L'ultima risposta si ricava dalle parole di Marbach: aspettavano una tempesta.",
+          "passage": "Der See im Falmertal ist fast das ganze Jahr trocken. Auf dem Boden liegen schwere Steine, und hinter jedem Stein sieht man eine lange Spur. Die Steine wandern also, aber niemand hat es je gesehen. Manche glaubten an Stürme, andere an Tiere, wieder andere an einen Witz von Studenten. Nichts davon ließ sich nachweisen, und das Rätsel konnte lange nicht gelöst werden. Dann kam die Forscherin Ilse Marbach mit einem kleinen Team. Sie untersuchten das Phänomen, indem sie zwei Winter lang das Wetter maßen und jede Stunde ein Foto machten. An einem Morgen im Januar hatten sie Glück. Nach langem Regen stand etwas Wasser im See, und in der Nacht war es gefroren. Als die Sonne kam, brach das Eis in viele Stücke. Ein leichter Wind bewegte die auf dem Wasser schwimmenden Eisstücke. Mit ihnen wanderten auch die Steine ganz langsam über den nassen Boden. „Wir hatten auf einen Sturm gewartet“, erzählt Marbach. „An diesem Morgen habe ich den Wind kaum bemerkt.“ Der lange erwartete Fachartikel erschien ein Jahr später. Fertig ist die Arbeit aber noch nicht. Auch in anderen trockenen Seen findet man solche Spuren, und dort muss die Erklärung erst geprüft werden.",
+          "questions": [
+            {
+              "prompt": "Perché il mistero restò a lungo senza soluzione?",
+              "options": [
+                "Perché le tracce sparivano ogni inverno.",
+                "Perché nessuno aveva mai visto le pietre muoversi.",
+                "Perché era vietato entrare nel lago."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Come ha lavorato il gruppo di Ilse Marbach?",
+              "options": [
+                "Ha misurato il tempo atmosferico e fatto una foto ogni ora.",
+                "Ha spostato le pietre e misurato le tracce.",
+                "Ha intervistato gli abitanti della valle."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa ha spinto le pietre?",
+              "options": [
+                "Un forte temporale estivo.",
+                "L'acqua che scorreva dopo la pioggia.",
+                "Pezzi di ghiaccio mossi dal vento."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa ha sorpreso probabilmente Ilse Marbach?",
+              "options": [
+                "Che bastasse un vento così debole.",
+                "Che nel lago ci fosse del ghiaccio.",
+                "Che le pietre fossero così leggere."
+              ],
+              "answer": 0
+            }
+          ],
+          "id": "konnte-nicht-geklaert-werden-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

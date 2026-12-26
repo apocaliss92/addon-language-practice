@@ -107,7 +107,7 @@ describe('the published course', () => {
 
   it('does not ask a plural German writes in two ways, one unchanged after a number, or one hardly ever said', () => {
     const plurals = asked('plural')
-    for (const term of ['Junge', 'Ding', 'Laden', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon', 'Lager', 'Motor', 'Picknick', 'Briefkasten', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee', 'Mittwoch', 'Montag', 'Sonntag', 'Streik', 'Passwort', 'Herkunft', 'Verbrauch', 'Frühstück', 'Verdacht', 'Flucht', 'Inflation', 'Nachfrage', 'Gedächtnis', 'Abitur', 'Teilnahme', 'Suche', 'Dauer', 'Service', 'Verständnis', 'Einigung', 'Prozent', 'Bevölkerung', 'Einwanderung', 'Politik', 'Integration', 'Gleichberechtigung', 'Gerechtigkeit', 'Toleranz', 'Gewalt', 'Würde', 'Frieden', 'Kunst', 'Literatur', 'Applaus', 'Ehrgeiz', 'Genugtuung', 'Einarbeitung', 'Beförderung', 'Fachkräftemangel', 'Kurzarbeit', 'Homeoffice', 'Gleitzeit', 'Aufwand']) expect(plurals.has(term), term).toBe(false)
+    for (const term of ['Junge', 'Ding', 'Laden', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon', 'Lager', 'Motor', 'Picknick', 'Briefkasten', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee', 'Mittwoch', 'Montag', 'Sonntag', 'Streik', 'Passwort', 'Herkunft', 'Verbrauch', 'Frühstück', 'Verdacht', 'Flucht', 'Inflation', 'Nachfrage', 'Gedächtnis', 'Abitur', 'Teilnahme', 'Suche', 'Dauer', 'Service', 'Verständnis', 'Einigung', 'Prozent', 'Bevölkerung', 'Einwanderung', 'Politik', 'Integration', 'Gleichberechtigung', 'Gerechtigkeit', 'Toleranz', 'Gewalt', 'Würde', 'Frieden', 'Kunst', 'Literatur', 'Applaus', 'Ehrgeiz', 'Genugtuung', 'Einarbeitung', 'Beförderung', 'Fachkräftemangel', 'Kurzarbeit', 'Homeoffice', 'Gleitzeit', 'Aufwand', 'Labor', 'Zusammenarbeit', 'Schwerkraft', 'Raumfahrt']) expect(plurals.has(term), term).toBe(false)
     // A second plural the dictionaries mark rare or poetic (`Munde`) does not count, nor does the form after a number when the article is written (`die Gläser`).
     for (const term of ['Hund', 'Mund', 'Glas']) expect(plurals.has(term), term).toBe(true)
   })
@@ -119,11 +119,11 @@ describe('the published course', () => {
   })
 
   it('does not ask a comparative the dictionary marks rare (`bereiter`)', () => {
-    for (const term of ['bereit', 'erleichtert', 'anonym', 'machbar', 'freiwillig']) expect(asked('comparative').has(term), term).toBe(false)
+    for (const term of ['bereit', 'erleichtert', 'anonym', 'machbar', 'freiwillig', 'unerklärlich']) expect(asked('comparative').has(term), term).toBe(false)
   })
 
   it('asks the comparative of an adjective with two superlatives (`am genauesten`, `am genausten`) and writes neither', () => {
-    for (const term of ['genau', 'ungenau', 'unerwartet']) {
+    for (const term of ['genau', 'ungenau', 'unerwartet', 'gezielt']) {
       const card = all.find((c) => c.kind === 'comparative' && termOf(c) === term)
       expect(card?.explanation, term).toBe(`Comparativo di «${term}».`)
     }
