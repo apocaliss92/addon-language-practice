@@ -98,7 +98,7 @@ describe('the published course', () => {
   const asked = (kind: FormCard['kind']): ReadonlySet<string> => new Set(all.filter((c) => c.kind === kind).map(termOf))
 
   it('asks only the participle of a verb whose auxiliary turns on its meaning or its object (`ist gefahren`, `hat den Bus gefahren`)', () => {
-    for (const term of ['fahren', 'fliegen', 'frieren', 'laufen', 'schmelzen', 'verbrennen', 'surfen']) {
+    for (const term of ['fahren', 'fliegen', 'frieren', 'laufen', 'schmelzen', 'verbrennen', 'surfen', 'einlenken']) {
       const perfect = all.filter((c) => c.kind === 'perfect' && termOf(c) === term)
       expect(perfect, term).toHaveLength(1)
       expect(perfect[0]?.answer.split(' '), term).toHaveLength(1)

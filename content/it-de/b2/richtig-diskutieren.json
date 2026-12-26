@@ -4,13 +4,19 @@
   "level": "B2",
   "id": "richtig-diskutieren",
   "title": "Discutere e convincere",
+  "review": {
+    "date": "2026-12-26",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; the DWDS grammar line of the words with a cached page; «zum einen ..., zum anderen ...», «nachvollziehen» («vollzieht nach, vollzog nach»), «erst» with a quantity («nicht mehr als») and «doch» (trotzdem, dennoch) with DWDS; «den Stein ins Rollen bringen», «den Wind aus den Segeln nehmen» (umgangssprachlich) with DWDS, «auf einen gemeinsamen Nenner kommen», «das Wort abschneiden», «ins Wort fallen» and «das letzte Wort haben» (no mark), «den Teufel an die Wand malen» and «die Katze aus dem Sack lassen» (umgangssprachlich) with the Duden; «troncare la parola in bocca», «togliere la parola», «smontare», «spiazzare», «uccello del malaugurio», «denominatore comune» and «la parola è d'argento, il silenzio è d'oro» with Treccani; the comparatives of «hartnäckig», «kompromissbereit», «plausibel», «sachlich» and «stichhaltig», not on the DWDS page, with the German Wiktionary alone; the line between «obwohl», «auch wenn» and «selbst wenn», the place of «selbst», «insbesondere» before an adjective, «mettere in moto le cose», «scoprire le carte», the accepted answers, the wrong options and the other usages judged by the reader; not checked by a native speaker",
+    "fixed": 17,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "zum-einen-zum-anderen",
       "title": "Da un lato, dall'altro",
       "canDo": "So presentare i miei argomenti in ordine.",
       "topic": "public",
-      "grammar": "Per mettere in fila gli argomenti ci sono gli avverbi: «erstens», «zweitens» (in primo luogo, in secondo luogo), «zum einen …, zum anderen …», e per aggiungere «zudem» e «darüber hinaus», che vogliono dire «außerdem» ma suonano più formali. Non sono congiunzioni: se aprono la frase, il verbo viene subito dopo. «Zum einen ist das Projekt zu teuer, zum anderen fehlt uns die Zeit». Possono anche stare dopo il verbo: «Das Projekt ist zum einen zu teuer». L'italiano «da un lato …, dall'altro …» si usa per due casi. Se i due argomenti vanno nella stessa direzione, il tedesco dice «zum einen …, zum anderen …»; se si oppongono, di solito «einerseits …, andererseits …»: «Einerseits möchte ich verreisen, andererseits will ich sparen». «nicht zuletzt» presenta un motivo che arriva per ultimo ma pesa molto: «nicht zuletzt wegen der Kosten» (anche, e non poco, per i costi).",
+      "grammar": "Per mettere in fila gli argomenti ci sono gli avverbi: «erstens», «zweitens» (in primo luogo, in secondo luogo), «zum einen …, zum anderen …», e per aggiungere «zudem» e «darüber hinaus», che vogliono dire «außerdem» ma suonano più formali. Non sono congiunzioni: se aprono la frase, il verbo viene subito dopo. «Zum einen ist das Projekt zu teuer, zum anderen fehlt uns die Zeit». Possono anche stare dopo il verbo: «Das Projekt ist zum einen zu teuer». L'italiano «da un lato …, dall'altro …» si usa per due casi. Se i due argomenti vanno nella stessa direzione, il tedesco dice di solito «zum einen …, zum anderen …»; se si oppongono, di solito «einerseits …, andererseits …»: «Einerseits möchte ich verreisen, andererseits will ich sparen». «nicht zuletzt» presenta un motivo che arriva per ultimo ma pesa molto: «nicht zuletzt wegen der Kosten» (anche, e non poco, per i costi).",
       "grammarTag": "connector-enumerate",
       "intro": {
         "text": "«Erstens» / «Zweitens» / «Zum einen» / «Zum anderen» / «Zudem» / «Darüber hinaus» in apertura: poi subito il verbo.",
@@ -20,8 +26,8 @@
             "translation": "Da un lato il progetto è troppo caro, dall'altro ci manca il tempo."
           },
           {
-            "text": "Erstens ist der Bus billiger, zweitens schützt er die Umwelt.",
-            "translation": "In primo luogo l'autobus costa meno, in secondo luogo protegge l'ambiente."
+            "text": "Erstens ist der Bus billiger, zweitens ist er besser für die Umwelt.",
+            "translation": "In primo luogo l'autobus costa meno, in secondo luogo è migliore per l'ambiente."
           },
           {
             "text": "Darüber hinaus entstehen neue Arbeitsplätze.",
@@ -1112,7 +1118,8 @@
             "Ich zweifle daran, dass seine These stimmt.",
             "Ich zweifele daran, dass seine These richtig ist.",
             "Ich zweifele daran, dass seine These stimmt.",
-            "Ich bezweifele, dass seine These richtig ist."
+            "Ich bezweifele, dass seine These richtig ist.",
+            "Ich bezweifele, dass seine These stimmt."
           ],
           "full": "Ich bezweifle, dass seine These richtig ist.",
           "id": "dennoch-bin-ich-dagegen-t-bezweifeln",
@@ -1143,11 +1150,12 @@
           "items": [
             "einwand"
           ],
-          "explanation": "Dopo il vuoto c'è subito il verbo: serve un avverbio. Con «aber» l'ordine sarebbe «aber ich habe einen Einwand».",
+          "explanation": "Dopo il vuoto c'è subito il verbo: serve un avverbio. Anche «doch» può stare qui, con il verbo subito dopo. Con «aber» l'ordine sarebbe «aber ich habe einen Einwand».",
           "prompt": "Der Vorschlag ist zwar gut, ___ habe ich einen Einwand. (ciononostante)",
           "answers": [
             "dennoch",
-            "trotzdem"
+            "trotzdem",
+            "doch"
           ],
           "full": "Der Vorschlag ist zwar gut, dennoch habe ich einen Einwand.",
           "id": "dennoch-bin-ich-dagegen-f-einwand",
@@ -1222,6 +1230,14 @@
               "Dennoch",
               "ihre",
               "Überzeugung"
+            ],
+            [
+              "sie",
+              "verteidigt",
+              "Dennoch",
+              "ihre",
+              "Überzeugung",
+              "hartnäckig"
             ]
           ],
           "id": "dennoch-bin-ich-dagegen-r-hartnaeckig",
@@ -1259,7 +1275,8 @@
             "Es ist wahr, dass die Idee gut ist, aber ich brauche deine Zustimmung.",
             "Es ist richtig, dass die Idee gut ist, aber ich brauche deine Zustimmung.",
             "Die Idee ist zwar gut, dennoch brauche ich deine Zustimmung.",
-            "Die Idee ist zwar gut, trotzdem brauche ich deine Zustimmung."
+            "Die Idee ist zwar gut, trotzdem brauche ich deine Zustimmung.",
+            "Die Idee ist zwar gut, doch ich brauche deine Zustimmung."
           ],
           "full": "Die Idee ist zwar gut, aber ich brauche deine Zustimmung.",
           "id": "dennoch-bin-ich-dagegen-t-zustimmung",
@@ -1855,6 +1872,18 @@
               "deine",
               "Entscheidung",
               "nachvollziehen"
+            ],
+            [
+              "nachvollziehen",
+              "kann",
+              "Ich",
+              "deine",
+              "Entscheidung",
+              "auch",
+              "wenn",
+              "ich",
+              "sie",
+              "bedaure"
             ]
           ],
           "id": "selbst-wenn-du-recht-hast-r-nachvollziehen",
@@ -1918,7 +1947,12 @@
             "Nach meiner Meinung ist diese Haltung falsch.",
             "Ich finde diese Haltung falsch.",
             "Ich finde, diese Haltung ist falsch.",
-            "Ich finde, dass diese Haltung falsch ist."
+            "Ich finde, dass diese Haltung falsch ist.",
+            "Ich bin der Ansicht, dass diese Haltung falsch ist.",
+            "Ich bin der Meinung, dass diese Haltung falsch ist.",
+            "Für mich ist diese Haltung falsch.",
+            "Meiner Meinung nach ist diese Einstellung falsch.",
+            "Meiner Ansicht nach ist diese Einstellung falsch."
           ],
           "full": "Meiner Ansicht nach ist diese Haltung falsch.",
           "id": "selbst-wenn-du-recht-hast-t-ansicht",
@@ -2036,7 +2070,11 @@
             "Wir haben keine Lösung gefunden, obwohl sie kompromissbereit war.",
             "Wir haben keine Lösung gefunden, wenngleich sie kompromissbereit war.",
             "Wir fanden keine Lösung, obwohl sie kompromissbereit war.",
-            "Wir fanden keine Lösung, wenngleich sie kompromissbereit war."
+            "Wir fanden keine Lösung, wenngleich sie kompromissbereit war.",
+            "Wir haben keine Lösung gefunden, auch wenn sie kompromissbereit war.",
+            "Wir fanden keine Lösung, auch wenn sie kompromissbereit war.",
+            "Obwohl sie zu einem Kompromiss bereit war, haben wir keine Lösung gefunden.",
+            "Obwohl sie zu einem Kompromiss bereit war, fanden wir keine Lösung."
           ],
           "full": "Obwohl sie kompromissbereit war, haben wir keine Lösung gefunden.",
           "id": "selbst-wenn-du-recht-hast-t-kompromissbereit",
@@ -2085,7 +2123,7 @@
       "title": "Mentre altri tacciono",
       "canDo": "So mettere a confronto due posizioni opposte.",
       "topic": "public",
-      "grammar": "«während» lo conosci per il tempo: due cose succedono insieme, «Während ich koche, deckt er den Tisch». La stessa parola mette anche a confronto due fatti opposti, e allora il tempo non conta: «Während er alles kritisiert, macht sie Vorschläge». L'italiano fa lo stesso con «mentre». È il contesto a decidere. Per il solo contrasto ci sono altre due parole, più formali. «wohingegen» è una congiunzione: la sua frase viene di solito per seconda e ha il verbo in fondo, «Er ist dafür, wohingegen sie skeptisch bleibt». «hingegen» è un avverbio (invece): spesso sta subito dopo la parola messa a confronto, «Sie hingegen bleibt skeptisch», oppure dopo il verbo, «Sie bleibt hingegen skeptisch». Se apre la frase, il verbo lo segue. Non confondere questi confronti con «sondern», che corregge una negazione: «Er ist nicht dafür, sondern dagegen».",
+      "grammar": "«während» lo conosci per il tempo: due cose succedono insieme, «Während ich koche, deckt er den Tisch». La stessa parola mette anche a confronto due fatti opposti, e allora il tempo non conta: «Während er alles kritisiert, macht sie Vorschläge». L'italiano fa lo stesso con «mentre». È il contesto a decidere. Per il solo contrasto ci sono anche parole più formali, come «wohingegen» e «hingegen». «wohingegen» è una congiunzione: la sua frase viene di solito per seconda e ha il verbo in fondo, «Er ist dafür, wohingegen sie skeptisch bleibt». «hingegen» è un avverbio (invece): spesso sta subito dopo la parola messa a confronto, «Sie hingegen bleibt skeptisch», oppure dopo il verbo, «Sie bleibt hingegen skeptisch». Se apre la frase, il verbo lo segue. Non confondere questi confronti con «sondern», che corregge una negazione: «Er ist nicht dafür, sondern dagegen».",
       "grammarTag": "connector-adversative",
       "intro": {
         "text": "«während» (mentre, tempo o contrasto) e «wohingegen» (solo contrasto): verbo in fondo. «hingegen» (invece): avverbio, la frase resta principale.",
@@ -2257,11 +2295,11 @@
           "examples": [
             {
               "text": "Sie vermittelt zwischen den beiden Parteien.",
-              "translation": "Fa da mediatrice tra i due partiti."
+              "translation": "Fa da mediatrice tra le due parti."
             },
             {
-              "text": "Der Kurs vermittelt einfache Kenntnisse.",
-              "translation": "Il corso trasmette conoscenze semplici."
+              "text": "Der Kurs vermittelt praktische Kenntnisse.",
+              "translation": "Il corso trasmette conoscenze pratiche."
             }
           ]
         },
@@ -2280,8 +2318,8 @@
               "translation": "Tra i vicini ci fu uno scontro."
             },
             {
-              "text": "Eine ernste Auseinandersetzung mit dem Thema braucht Zeit.",
-              "translation": "Un confronto serio con il tema richiede tempo."
+              "text": "Die Auseinandersetzung mit diesem Thema braucht Zeit.",
+              "translation": "Il confronto con questo tema richiede tempo."
             }
           ]
         },
@@ -2671,7 +2709,7 @@
             "gegner",
             "hingegen"
           ],
-          "explanation": "«hingegen» può stare subito dopo la parola messa a confronto o dopo il verbo. Al passivo «nicht» sta davanti al participio.",
+          "explanation": "«hingegen» può stare subito dopo la parola messa a confronto o dopo il verbo. «nicht» sta davanti al participio, anche quando insieme aprono la frase.",
           "prompt": "Gli avversari invece non sono stati interrogati.",
           "words": [
             "nicht",
@@ -2705,6 +2743,14 @@
               "Gegner",
               "nicht",
               "befragt"
+            ],
+            [
+              "nicht",
+              "befragt",
+              "wurden",
+              "hingegen",
+              "die",
+              "Gegner"
             ]
           ],
           "id": "waehrend-andere-schweigen-r-gegner",
@@ -2736,7 +2782,7 @@
             "auseinandersetzung",
             "umstritten"
           ],
-          "explanation": "«Auseinandersetzung»: «auseinander» + «Setzung», una parola sola. «nach» vuole il dativo: «dieser».",
+          "explanation": "«Auseinandersetzung» viene da «auseinandersetzen» e si scrive in una parola sola. «nach» vuole il dativo: «dieser».",
           "spoken": "Der Plan bleibt auch nach dieser Auseinandersetzung umstritten.",
           "answers": [
             "Der Plan bleibt auch nach dieser Auseinandersetzung umstritten."
@@ -2752,10 +2798,10 @@
       "title": "Non lo sa neanche lui",
       "canDo": "So mettere in risalto la parola che conta.",
       "topic": "public",
-      "grammar": "Alcune piccole parole puntano su una parte della frase e stanno di solito subito prima: spostale, e la frase dice un'altra cosa. «sogar» (perfino) segnala qualcosa di inatteso: «Sogar mein Chef hat gelacht». Il suo opposto è «nicht einmal» (nemmeno, neanche): «Nicht einmal er weiß es». In italiano dici «non lo sa neanche lui», con due negazioni; in tedesco la negazione è già dentro «nicht einmal» e non ne serve un'altra. «selbst» cambia senso con il posto: prima della parola vuol dire «perfino» (con una negazione «nemmeno»), «Selbst der Lehrer wusste es nicht», dopo vuol dire «stesso», «Der Lehrer selbst wusste es nicht». «nur» ed «erst» sono tutti e due «solo», ma «nur» limita la quantità, «Ich habe nur eine Stunde Zeit», mentre «erst» dice che è presto o che succede più tardi del previsto: «Es ist erst acht Uhr», «Er kommt erst morgen». Queste parole formano un solo posto con la parola che mettono in risalto, quindi il verbo viene subito dopo.",
+      "grammar": "Alcune piccole parole puntano su una parte della frase e stanno di solito subito prima: spostale, e la frase dice un'altra cosa. «sogar» (perfino) segnala qualcosa di inatteso: «Sogar mein Chef hat gelacht». Il suo opposto è «nicht einmal» (nemmeno, neanche): «Nicht einmal er weiß es». In italiano dici «non lo sa neanche lui», con due negazioni; in tedesco la negazione è già dentro «nicht einmal» e non ne serve un'altra. «selbst» cambia senso con il posto: prima della parola vuol dire «perfino» (con una negazione «nemmeno»), «Selbst der Lehrer wusste es nicht», dopo vuol dire «stesso», «Der Lehrer selbst wusste es nicht». «nur» ed «erst» sono tutti e due «solo», ma «nur» limita, «Ich habe nur eine Stunde Zeit», mentre «erst» dice che è presto, che succede più tardi del previsto o che il resto deve ancora venire: «Es ist erst acht Uhr», «Er kommt erst morgen», «Ich habe erst zwei Kapitel gelesen» (finora solo due). Queste parole formano un solo posto con la parola che mettono in risalto, quindi il verbo viene subito dopo.",
       "grammarTag": "focus-particles",
       "intro": {
-        "text": "«sogar» / «selbst» + parola: perfino. «nicht einmal»: nemmeno, senza altra negazione. «nur»: solo (quantità). «erst»: solo (tempo), non prima di.",
+        "text": "«sogar» / «selbst» + parola: perfino. «nicht einmal»: nemmeno, senza altra negazione. «nur»: solo, non di più. «erst»: solo (finora), non prima di.",
         "examples": [
           {
             "text": "Sogar mein Chef hat gelacht.",
@@ -2987,7 +3033,7 @@
           "examples": [
             {
               "text": "Diese Äußerung war ein Fehler.",
-              "translation": "Quell'affermazione è stata un errore."
+              "translation": "Questa affermazione è stata un errore."
             },
             {
               "text": "Über seine Äußerungen wurde viel diskutiert.",
@@ -3128,7 +3174,8 @@
             "Unterbrich mich nie mehr!",
             "Unterbrich mich nie wieder!",
             "Unterbrich mich niemals mehr!",
-            "Unterbrich mich niemals wieder!"
+            "Unterbrich mich niemals wieder!",
+            "Hör auf, mich zu unterbrechen!"
           ],
           "full": "Unterbrich mich nicht mehr!",
           "id": "nicht-einmal-er-weiss-es-t-unterbrechen",
@@ -3145,7 +3192,7 @@
           "prompt": "«Selbst die Chefin kannte das Schlusswort nicht.» Che cosa vuol dire?",
           "optionsIn": "known",
           "options": [
-            "La direttrice in persona non conosceva l'intervento finale.",
+            "La direttrice conosceva tutto, ma non l'intervento finale.",
             "La direttrice conosceva solo l'intervento finale.",
             "Solo la direttrice non conosceva l'intervento finale.",
             "Nemmeno la direttrice conosceva l'intervento finale."
@@ -3192,6 +3239,26 @@
               "Chef",
               "zu",
               "spät"
+            ],
+            [
+              "Ausgerechnet",
+              "der",
+              "Chef",
+              "kam",
+              "zur",
+              "Besprechung",
+              "zu",
+              "spät"
+            ],
+            [
+              "zu",
+              "spät",
+              "zur",
+              "Besprechung",
+              "kam",
+              "Ausgerechnet",
+              "der",
+              "Chef"
             ]
           ],
           "id": "nicht-einmal-er-weiss-es-r-ausgerechnet",
@@ -3204,7 +3271,7 @@
           "items": [
             "sachlich"
           ],
-          "explanation": "Con il tempo «solo» è «erst»: sono passati pochi minuti, ne verranno altri. «nur» limita una quantità: «nur zehn Minuten».",
+          "explanation": "Per dire che è presto, «solo» è «erst»: sono passati pochi minuti, ne verranno altri. «nur» limita una quantità: «nur zehn Minuten».",
           "prompt": "Die Diskussion hat ___ vor zehn Minuten begonnen und ist noch sachlich. (solo: è presto)",
           "answers": [
             "erst"
@@ -3223,17 +3290,17 @@
             "vor-allem",
             "kernpunkt"
           ],
-          "explanation": "«Vor allem dieser Kernpunkt» è un posto solo, poi viene il verbo. «vor allem» si scrive in due parole.",
+          "explanation": "«Vor allem dieser Kernpunkt» è un posto solo, poi viene il verbo. Il posto conta: «Dieser Kernpunkt ist besonders wichtig» vuol dire che è particolarmente importante. «vor allem» si scrive in due parole.",
           "prompt": "Soprattutto questo punto centrale è importante.",
           "answers": [
             "Vor allem dieser Kernpunkt ist wichtig.",
             "Besonders dieser Kernpunkt ist wichtig.",
             "Insbesondere dieser Kernpunkt ist wichtig.",
             "Wichtig ist vor allem dieser Kernpunkt.",
-            "Dieser Kernpunkt ist vor allem wichtig.",
-            "Dieser Kernpunkt ist besonders wichtig.",
-            "Dieser Kernpunkt ist insbesondere wichtig.",
-            "Vor allem ist dieser Kernpunkt wichtig."
+            "Vor allem ist dieser Kernpunkt wichtig.",
+            "Wichtig ist insbesondere dieser Kernpunkt.",
+            "Wichtig ist besonders dieser Kernpunkt.",
+            "Vor allem dieser zentrale Punkt ist wichtig."
           ],
           "full": "Vor allem dieser Kernpunkt ist wichtig.",
           "id": "nicht-einmal-er-weiss-es-t-vor-allem",
@@ -3326,6 +3393,18 @@
               "insbesondere",
               "für",
               "Rentner"
+            ],
+            [
+              "Der",
+              "Kurs",
+              "ist",
+              "ausschließlich",
+              "für",
+              "Erwachsene",
+              "insbesondere",
+              "für",
+              "Rentner",
+              "gedacht"
             ]
           ],
           "id": "nicht-einmal-er-weiss-es-r-ausschliesslich",
@@ -3343,7 +3422,9 @@
             "Du hättest dich zumindest entschuldigen können.",
             "Du hättest dich wenigstens entschuldigen können.",
             "Du hättest zumindest um Entschuldigung bitten können.",
-            "Du hättest wenigstens um Entschuldigung bitten können."
+            "Du hättest wenigstens um Entschuldigung bitten können.",
+            "Zumindest hättest du dich entschuldigen können.",
+            "Wenigstens hättest du dich entschuldigen können."
           ],
           "full": "Du hättest dich zumindest entschuldigen können.",
           "id": "nicht-einmal-er-weiss-es-t-zumindest",
@@ -3392,7 +3473,7 @@
             "zugegebenermassen"
           ],
           "explanation": "Lei ammette un punto («Zugegebenermaßen …») e poi lo supera con «Selbst wenn … wäre»: un'ipotesi. Lui comincia da ciò che li unisce e passa a «Dennoch». «nicht einmal» = nemmeno, «lediglich» = soltanto, «Erst letzte Woche» = appena la settimana scorsa. Nell'ultima domanda la risposta non è scritta: si ricava dai «neue Mitarbeiter» di lei e dagli «zu wenige Mitarbeiter» di lui.",
-          "passage": "Soll die Bibliothek sonntags öffnen? Zwei Leser äußern sich dazu. Renate Hollerbach ist dafür. „Zum einen haben viele Leute nur am Wochenende Zeit, zum anderen fehlt sonntags ein Ort, an dem man nichts kaufen muss. Während ein Café Geld kostet, ist die Bibliothek für alle offen. Zudem könnten Studenten dort in Ruhe lernen. Zugegebenermaßen braucht die Stadt dann neue Mitarbeiter. Selbst wenn die Bibliothek nur vier Stunden geöffnet wäre, würde sich das jedoch lohnen.“ Volker Amsinck ist dagegen. „Ich lese viel und gehe oft in die Bibliothek. Dennoch halte ich den Plan für falsch. Erstens ist der Sonntag für viele Familien der einzige gemeinsame Tag. Das gilt auch für die Angestellten, und die wurden nicht einmal befragt. Zweitens gibt es schon jetzt zu wenige Mitarbeiter: Erst letzte Woche war die Bibliothek an zwei Nachmittagen geschlossen. Außerdem bezweifle ich, dass viele Leute kommen. Im letzten Winter war sie schon einmal an vier Sonntagen geöffnet, und es sind lediglich zwölf Leser am Tag gekommen. Sogar die Zeitungen hat niemand gelesen.“ Im Herbst entscheidet die Stadt, und bis zur Entscheidung werden die Gegner und die Befürworter wohl noch viel diskutieren.",
+          "passage": "Soll die Bibliothek sonntags öffnen? Zwei Leser äußern sich dazu. Renate Hollerbach ist dafür. „Zum einen haben viele Leute nur am Wochenende Zeit, zum anderen fehlt sonntags ein Ort, an dem man nichts kaufen muss. Während man im Café bezahlen muss, ist die Bibliothek für alle offen. Zudem könnten Studenten dort in Ruhe lernen. Zugegebenermaßen braucht die Stadt dann neue Mitarbeiter. Selbst wenn die Bibliothek nur vier Stunden geöffnet wäre, würde sich das jedoch lohnen.“ Volker Amsinck ist dagegen. „Ich lese viel und gehe oft in die Bibliothek. Dennoch halte ich den Plan für falsch. Erstens ist der Sonntag für viele Familien der einzige gemeinsame Tag. Das gilt auch für die Angestellten, und die wurden nicht einmal befragt. Zweitens gibt es schon jetzt zu wenige Mitarbeiter: Erst letzte Woche war die Bibliothek an zwei Nachmittagen geschlossen. Außerdem bezweifle ich, dass viele Leute kommen. Im letzten Winter war sie schon einmal an vier Sonntagen geöffnet, und es sind lediglich zwölf Leser am Tag gekommen. Nicht einmal die Zeitungen wurden gelesen.“ Im Herbst entscheidet die Stadt, und bis zur Entscheidung werden die Gegner und die Befürworter wohl noch viel diskutieren.",
           "questions": [
             {
               "prompt": "Che cosa manca in città la domenica, secondo Renate Hollerbach?",

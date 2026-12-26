@@ -46,6 +46,8 @@ export const EITHER_AUXILIARY: ReadonlySet<string> = new Set([
   // `Das Gespräch ist gut verlaufen` and `wir haben uns verlaufen`, `hat die Stelle angetreten` and `ist zum Wettkampf angetreten`,
   // `ein Feuer ist ausgebrochen` and `er hat einen Stein aus der Mauer ausgebrochen`.
   ...['verlaufen', 'antreten', 'ausbrechen'],
+  // `Die Firma hat eingelenkt` and `das Auto ist in die Straße eingelenkt`.
+  ...['einlenken'],
 ])
 
 /**
