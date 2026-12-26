@@ -1,11 +1,14 @@
 import { createServer, type Server } from 'node:http'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { NewerDocument } from '../progress-store.js'
 import { languageRoutes, type RouteDeps } from '../routes.js'
 import { ProgressSchema, emptyProgress } from '../../shared/progress.js'
 import { OP_KINDS, ackOf, type ProgressOp } from '../../shared/progress-ops.js'
 import { finishLesson } from '../../shared/__tests__/fixtures.js'
+
+// The extra lesson is switched off in the app; its route is tested as it is when on (`ai-features.spec.ts` has it off).
+vi.mock('../../shared/ai-features.js', () => ({ AI_FEATURES_ENABLED: true }))
 
 const NOW = new Date('2026-03-10T08:00:00.000Z')
 const ACK = ackOf(emptyProgress('en-it', NOW), 0)

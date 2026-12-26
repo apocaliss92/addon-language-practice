@@ -3,6 +3,7 @@ import { useState, type ReactElement } from 'react'
 import { View } from 'react-native'
 import { EmptyState, Icon, SelectRow, Section } from '@dominevo/viewer-kit'
 import { Button, Row } from './kit.js'
+import { AI_FEATURES_ENABLED } from '../shared/ai-features.js'
 import { LANGUAGES, TOPICS, type Exercise, type Language, type Topic } from '../shared/content-schema.js'
 import { ExercisePlayer } from './player/ExercisePlayer.js'
 import { pairLabel } from './pair-label.js'
@@ -31,7 +32,8 @@ export interface ExtraLesson {
 
 /**
  * What the old "More" section held, now part of Settings: the optional AI extra lesson (through the hub's
- * language model, off with the reason when there is none), the language and the sync state.
+ * language model, off with the reason when there is none; hidden while `AI_FEATURES_ENABLED` is off), the
+ * language and the sync state.
  */
 export function useExtraLesson(): ExtraLesson {
   const t = useAppT()
@@ -80,11 +82,15 @@ export function useExtraLesson(): ExtraLesson {
   const reason = !ready ? t('more.extraNeedsLevel') : extra.kind === 'refused' ? t(`more.refused.${extra.reason}`) : null
   const sections = (
     <View style={{ gap: spacing.xl }}>
-      <Section title={t('more.extraSection')}>
-        <SelectRow label={t('more.topic')} options={TOPICS.map((value) => ({ value, label: t(`topic.${value}`) }))} value={topic} onChange={setTopic} last />
-      </Section>
-      <Button label={extra.kind === 'busy' ? t('more.creating') : t('more.create')} disabled={!ready || extra.kind === 'busy'} onPress={create} />
-      <Note>{reason ?? t('more.extraHint')}</Note>
+      {AI_FEATURES_ENABLED ? (
+        <>
+          <Section title={t('more.extraSection')}>
+            <SelectRow label={t('more.topic')} options={TOPICS.map((value) => ({ value, label: t(`topic.${value}`) }))} value={topic} onChange={setTopic} last />
+          </Section>
+          <Button label={extra.kind === 'busy' ? t('more.creating') : t('more.create')} disabled={!ready || extra.kind === 'busy'} onPress={create} />
+          <Note>{reason ?? t('more.extraHint')}</Note>
+        </>
+      ) : null}
 
       {pairs.length > 1 && pair !== null ? (
         <Section title={t('more.languageSection')}>

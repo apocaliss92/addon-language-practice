@@ -3,7 +3,7 @@
  *
  * - `app-source` declares the app (`src/app-source.ts`).
  * - `ctx.dataPlane.serve` hosts the routes (`src/hub/routes.ts`): the content modules the app
- *   downloads, the per-user progress, and the optional AI extra lesson.
+ *   downloads, the per-user progress, and the optional AI extra lesson (hidden while `shared/ai-features.ts` is off).
  * - Progress lives in this addon's own collection of the settings store (`src/hub/progress-store.ts`).
  * - A minute tick raises a study reminder for each learner whose picked time has passed, to that person, through
  *   the notification centre (`notification-send`); what the person answers in the notification comes back through

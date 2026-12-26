@@ -12,6 +12,7 @@ import { PairSchema, type Progress } from '../shared/progress.js'
 import { OP_KINDS, OpBatchSchema, type Ack, type OpBatch } from '../shared/progress-ops.js'
 import { NewerDocument, TooManyIds } from './progress-store.js'
 import type { ExtraLessonRequest } from './extra-lesson.js'
+import { AI_FEATURES_ENABLED } from '../shared/ai-features.js'
 import type { Exercise } from '../shared/content-schema.js'
 import { PairIdSchema } from '../shared/content/common.js'
 import { PackAskSchema, type PackAction, type PackProgress, type PackStatus } from '../shared/dictionary/download.js'
@@ -206,7 +207,9 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
         if (parsed.data.action === 'remove' && !callerIsAdmin(req)) return sendJson(res, 403, { error: 'administrator-only' })
         return sendJson(res, 200, packStatusFor(req, deps.dictionary.pack.ask(parsed.data.pair, parsed.data.action)))
       }
-      if (head === 'progress' || head === 'extra-lesson' || head === 'choice') {
+      // Switched off, the route is not one: no caller check, no body read, the same 404 as any other path.
+      const extraLesson = AI_FEATURES_ENABLED && head === 'extra-lesson'
+      if (head === 'progress' || extraLesson || head === 'choice') {
         const userId = callerId(req)
         if (userId === null) return sendJson(res, 401, { error: 'unauthenticated' })
         if (head === 'choice' && req.method === 'GET') return sendJson(res, 200, { pair: await deps.store.getChoice(userId) })
@@ -232,7 +235,7 @@ export function languageRoutes(deps: RouteDeps): DataPlaneHandler {
           if (!parsed.success) return sendJson(res, 400, { error: 'invalid operations' })
           return sendJson(res, 200, { ack: await deps.store.apply(userId, pair, parsed.data.ops) })
         }
-        if (head === 'extra-lesson' && req.method === 'POST') {
+        if (extraLesson && req.method === 'POST') {
           const parsed = ExtraRequestSchema.safeParse(await readJson(req))
           if (!parsed.success) return sendJson(res, 400, { error: 'invalid request' })
           if (!takeExtraSlot(userId)) return sendJson(res, 429, { error: 'rate-limited' })
