@@ -2,9 +2,15 @@
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-26
+
+### For the learner
+
+- **German B2 begins, with units 42 and 43.** Ten new lessons for Italian speakers, each unit with idioms and a reading. Because the course now goes past B1, the placement test also asks its B1 questions.
+
 ### Content
 
-- Preparation for German B2, no new lesson yet: a unit may take 110,000 bytes (it was 90,000), and the content check knows the Konjunktiv I of reported speech, the Konjunktiv II that takes its place and declined participles, each from the lesson that teaches it. It also knows a fixed phrase whose verb is conjugated («er trifft eine Entscheidung» for «eine Entscheidung treffen») (planning#1396).
+- Preparation for German B2: a unit may take 110,000 bytes (it was 90,000), and the content check knows the Konjunktiv I of reported speech, the Konjunktiv II that takes its place and declined participles, each from the lesson that teaches it. It also knows a fixed phrase whose verb is conjugated («er trifft eine Entscheidung» for «eine Entscheidung treffen») (planning#1396).
 - German B2, unit 42 «Strade e deviazioni»: five lessons on the place of «nicht», «ich hätte … sollen», the adverbs that order a story, «es» before a clause and «geschafft zu haben», with 12 idioms and a reading (planning#1396).
 - German B2 unit 42: independent second read by another language model, 12 texts and exercises corrected (the rule on the subject of «geschafft zu haben» no longer holds for every verb; «kein» also stands for «ein»; the reading puts «daraufhin» after what it answers), 24 more answers and word orders accepted, among them «Am Vortag hatte ich meine Arbeit verloren» and «Bemerkenswert ist es, dass …»; 5 answers taken out. Not checked by a native speaker (planning#1396).
 - German B2, unit 43 «Discutere e convincere»: five lessons on putting arguments in order, «dennoch», «auch wenn» and «selbst wenn», «während» and «hingegen» for contrast, «nicht einmal», «sogar» and «erst», with 11 idioms and a reading (planning#1396).
