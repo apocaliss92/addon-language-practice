@@ -99,6 +99,25 @@ describe('item-not-in-exercise: the items an exercise names occur in its text', 
     expect(findingsOf(withPreterite(of('aufstzuehen')))).toContain('item-not-in-exercise')
   })
 
+  it('knows the forms of reported speech whose stem is not the one of the infinitive, as they are written', () => {
+    /** The sample, with one more verb among the items of its lesson. */
+    const withVerb = (item: { id: string; term: string; preterite: string; separable?: boolean }, text: string): UnitFile => {
+      const unit = plus({ ...base, id: 'hund-und-katze-rede', items: ['hund', item.id], type: 'translate', prompt: 'Frase sul cane.', answers: [text], full: `${text}.` })
+      return { ...unit, lessons: unit.lessons.map((l) => ({ ...l, items: [...l.items, { kind: 'word', pos: 'verb', meaning: 'verbo', level: 'A1', examples: [{ text: 'Beispiel.', translation: 'Esempio.' }], ...item }] })) }
+    }
+    const handeln = { id: 'handeln', term: 'handeln', preterite: 'handelte' }
+    expect(findingsOf(withVerb(handeln, 'Sie sagt, es handle sich um einen Hund'))).not.toContain('item-not-in-exercise')
+    const verstehen = { id: 'verstehen', term: 'verstehen', preterite: 'verstand' }
+    expect(findingsOf(withVerb(verstehen, 'Er sagt, die Hunde verstünden alles'))).not.toContain('item-not-in-exercise')
+    const antun = { id: 'antun', term: 'antun', preterite: 'tat an', separable: true }
+    expect(findingsOf(withVerb(antun, 'Er sagt, er tue dem Hund nichts an'))).not.toContain('item-not-in-exercise')
+    // the prefix must be there, and the umlaut: a noun or a misspelling is not the verb
+    expect(findingsOf(withVerb(antun, 'Er sagt, er tue dem Hund nichts'))).toContain('item-not-in-exercise')
+    const stehen = { id: 'stehen', term: 'stehen', preterite: 'stand' }
+    expect(findingsOf(withVerb(stehen, 'Der Hund schläft eine Stunde'))).toContain('item-not-in-exercise')
+    expect(findingsOf(withVerb({ id: 'helfen', term: 'helfen', preterite: 'half' }, 'Er sagt, die Hunde hulfen allen'))).toContain('item-not-in-exercise')
+  })
+
   it('knows a reflexive phrase when it is conjugated: the pronoun follows the person, the verb its subject', () => {
     /** The sample, with the phrase "sich Sorgen machen" among the items of its lesson. */
     const withPhrase = (unit: UnitFile): UnitFile => ({

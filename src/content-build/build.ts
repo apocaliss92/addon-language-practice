@@ -28,10 +28,11 @@ export interface BuiltContent {
 }
 
 /**
- * One unit file is read whole by a phone: it stays under 90 kB of minified JSON, and the catalog the hub lists first
- * under 100 KB. A unit is never split to fit: a B1 unit has 5 lessons of 15 items and is about 65 to 85 kB.
+ * One unit file is read whole by a phone: it stays under 110 kB of minified JSON, and the catalog the hub lists first
+ * under 100 KB. A unit is never split to fit: a unit of B1 or B2 has 5 lessons of 15 items,
+ * about 75 to 90 kB in B1 and more in B2. The phone keeps a unit as one file, and its store takes 1 MB a file.
  */
-export const UNIT_MAX_BYTES = 90_000
+export const UNIT_MAX_BYTES = 110_000
 export const CATALOG_MAX_BYTES = 100_000
 /** One story, three chapters with their translation: well under a unit. */
 export const STORY_MAX_BYTES = 40_000

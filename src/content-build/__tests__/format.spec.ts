@@ -96,17 +96,17 @@ describe('B7 the first lock', () => {
 })
 
 describe('B8 sizes', () => {
-  it('lets a B1 unit of 75 items through: 75 kB is under the limit, and the limit is 90,000 bytes', () => {
-    const b1 = withExercise(0, (e) => ({ ...e, explanation: 'x'.repeat(75_000) }))
-    expect(codes(build({ unit: b1 }).findings)).not.toContain('unit-size')
-    expect(UNIT_MAX_BYTES).toBe(90_000)
+  it('lets a B2 unit of 75 items through: 95 kB is under the limit, and the limit is 110,000 bytes', () => {
+    const b2 = withExercise(0, (e) => ({ ...e, explanation: 'x'.repeat(95_000) }))
+    expect(codes(build({ unit: b2 }).findings)).not.toContain('unit-size')
+    expect(UNIT_MAX_BYTES).toBe(110_000)
   })
 
-  it('refuses a unit over 90 kB without telling the author to split it, and a catalog over 100 KB', () => {
+  it('refuses a unit over 110 kB without telling the author to split it, and a catalog over 100 KB', () => {
     const huge = withExercise(0, (e) => ({ ...e, explanation: 'x'.repeat(UNIT_MAX_BYTES) }))
     const found = build({ unit: huge }).findings.find((f) => f.code === 'unit-size')
     expect(found?.severity).toBe('error')
-    expect(found?.message).toContain('over the 90000 bytes a unit may take')
+    expect(found?.message).toContain('over the 110000 bytes a unit may take')
     expect(found?.message).toContain('a unit is not split')
     const catalog = build().catalog
     const level = catalog.levels[0]

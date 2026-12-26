@@ -133,6 +133,29 @@ describe('stories in the content build', () => {
     expect(taught.findings.filter((f) => f.code === 'story-word').map((f) => f.message).join()).not.toContain('"Hunden"')
   })
 
+  it('takes reported speech and a declined participle only once a lesson has taught the point', () => {
+    /** The words the build refuses in a story with this text, when the one lesson teaches `aufstehen` with its preterite, and `tag`. */
+    const refused = (text: string, tag: string): string => {
+      const unit = unitTeaching(tag)
+      const lessons = unit.lessons.map((l) => ({ ...l, items: l.items.map((i) => (i.kind === 'word' && i.pos === 'verb' ? { ...i, preterite: 'stand auf', participle: 'aufgestanden' } : i)) }))
+      return buildStory(saying(text), sampleLock(), { ...unit, lessons }).findings.filter((f) => f.code === 'story-word').map((f) => f.message).join()
+    }
+    const cases = [
+      ['Die Katze schläft, Minka stünde früh auf.', '"stünde"', 'konjunktiv-strong-forms'],
+      ['Die Katze schläft, der aufgestandene Hund ist klein.', '"aufgestandene"', 'participle-past-adjective'],
+      ['Die Katze schläft, der aufstehende Hund ist klein.', '"aufstehende"', 'participle-present-adjective'],
+      ['Die Katze schläft, ihr stehet früh auf.', '"stehet"', 'konjunktiv-1-forms'],
+    ] as const
+    for (const [text, word, tag] of cases) {
+      expect(refused(text, 'dative-plural')).toContain(word)
+      expect(refused(text, tag)).not.toContain(word)
+    }
+    // the prefix is still asked for, and a wrong form stays wrong with the point taught
+    expect(refused('Die Katze schläft, Minka stünde früh.', 'konjunktiv-strong-forms')).toContain('"stünde"')
+    expect(refused('Die Katze schläft, Minka stande früh auf.', 'konjunktiv-strong-forms')).toContain('"stande"')
+    expect(refused('Die Katze schläft, der aufgestehene Hund ist klein.', 'participle-past-adjective')).toContain('"aufgestehene"')
+  })
+
   it('refuses too many new words, a new word that is not in the story and one the course teaches already', () => {
     const word = sampleStory().chapters[0]?.words[0]
     if (word === undefined) throw new Error('the sample story has a new word')

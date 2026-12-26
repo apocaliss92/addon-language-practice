@@ -6,9 +6,10 @@
  */
 import { normalizeAnswer } from '../../shared/answer-check.js'
 import { BLANK, type Exercise } from '../../shared/content/exercise.js'
-import type { Item } from '../../shared/content/item.js'
+import { isVerb, type Item } from '../../shared/content/item.js'
 import type { Lesson } from '../../shared/content/lesson.js'
 import { error, warning, type Finding } from '../findings.js'
+import { germanMoodForms } from '../german/forms.js'
 import { exercisesOf, itemsOf, lessonsOf, type PairModel } from '../model.js'
 
 /** Letters only, accents dropped, `ß` and the umlaut digraphs folded, so Mädchen and Maedchen are one word. */
@@ -79,7 +80,11 @@ export function germanTextOf(e: Exercise): readonly string[] {
 
 const REFLEXIVE: ReadonlySet<string> = new Set(['sich', 'mich', 'mir', 'dich', 'dir', 'uns', 'euch'])
 
-function occurs(item: Item, words: ReadonlySet<string>): boolean {
+/**
+ * `words` are folded, `written` are the same words in lower case with their umlauts: the Konjunktiv is compared as
+ * written, because folded `stünde` is `Stunde`.
+ */
+function occurs(item: Item, words: ReadonlySet<string>, written: ReadonlySet<string>): boolean {
   const verb = item.kind === 'word' && item.pos === 'verb'
   const parts = (term: string): readonly string[] => wordsIn(term).map(foldWord)
   if (item.kind === 'phrase') {
@@ -88,7 +93,8 @@ function occurs(item: Item, words: ReadonlySet<string>): boolean {
     const reflexive = cited[0] === 'sich'
     return cited.every((p, k) => [...words].some((w) => (reflexive && k === 0 ? REFLEXIVE.has(w) : formMatches(w, p, reflexive && k === cited.length - 1))))
   }
-  return formsOf(item).some((form) => parts(form).every((p) => [...words].some((w) => formMatches(w, p, verb))))
+  if (formsOf(item).some((form) => parts(form).every((p) => [...words].some((w) => formMatches(w, p, verb))))) return true
+  return isVerb(item) && germanMoodForms(item).some((form) => written.has(form.text) && (form.prefix === undefined || written.has(form.prefix)))
 }
 
 /** (a) every item a lesson introduces is practised by at least one of its exercises. */
@@ -184,10 +190,12 @@ export function checkAuthoring(model: PairModel): Finding[] {
     if (e.type === 'reorder') findings.push(...tilePunctuation(e, file))
     if (e.type === 'translate') findings.push(...questionMark(e, file))
     if (e.type === 'listening') findings.push(...listeningKey(e, file, known))
-    const words = new Set(germanTextOf(e).flatMap((t) => wordsIn(t.replaceAll(BLANK, ' '))).map(foldWord))
+    const tokens = germanTextOf(e).flatMap((t) => wordsIn(t.replaceAll(BLANK, ' ')))
+    const words = new Set(tokens.map(foldWord))
+    const written = new Set(tokens.map((w) => w.toLowerCase()))
     for (const id of model.to === 'de' ? e.items : []) {
       const item = items.get(id)
-      if (item !== undefined && !occurs(item, words)) findings.push(error('item-not-in-exercise', file, `exercise ${e.id} names ${id}, but no form of "${item.term}" occurs in its text`, [e.id, id]))
+      if (item !== undefined && !occurs(item, words, written)) findings.push(error('item-not-in-exercise', file, `exercise ${e.id} names ${id}, but no form of "${item.term}" occurs in its text`, [e.id, id]))
     }
   }
   return findings

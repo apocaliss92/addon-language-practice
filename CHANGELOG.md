@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Content
+
+- Preparation for German B2, no new lesson yet: a unit may take 110,000 bytes (it was 90,000), and the content check knows the Konjunktiv I of reported speech, the Konjunktiv II that takes its place and declined participles, each from the lesson that teaches it (planning#1396).
+
 ## [0.7.1] - 2026-12-26
 
 ### For the learner

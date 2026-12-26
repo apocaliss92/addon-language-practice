@@ -137,7 +137,7 @@ checker accepts; `full` that does not match; the answer inside its own prompt; a
 gender exercise on a non-noun; an activity not valid for the type; a choice whose right answer sits in one
 position in more than half of a unit's choices; a duplicate exercise or item; an item above its level; a `distinct` entry equal to a choice's own options
 (without the other form listed); a dictation whose `spoken` is not an accepted answer; a missing
-`ids.lock.json`; an id not in the id format; a unit over 90,000 bytes of minified JSON (`unit-size`) or a catalog over 100 KB; a plural-only noun with
+`ids.lock.json`; an id not in the id format; a unit over 110,000 bytes of minified JSON (`unit-size`) or a catalog over 100 KB; a plural-only noun with
 a gender exercise; a `governs` case, article form or present person the profile does not know; the answer
 inside its prompt as two or more whole words (accents compared exactly); a real person's name;
 a sentence over the level's word limit; a real-looking name, an address, an e-mail or a number string; a
@@ -154,7 +154,7 @@ Authoring checks (`src/content-build/checks/authoring.ts`), each one a mistake a
 `item-unpractised` (error: an item a lesson introduces is named by none of its exercises), `fill-hint-is-answer` (error:
 the trailing "(hint)" of a fill contains the answer), `item-not-in-exercise` (error, German only: an item an exercise names has
 no form in its German text, which is its prompt, right option, answers, tiles or spoken sentence; a wrong option or a word
-only the explanation mentions does not count), `reorder-tile-punctuation` (error: a tile ends in `. , ; : ! ?`),
+only the explanation mentions does not count; Konjunktiv I and II count as they are written, umlaut included), `reorder-tile-punctuation` (error: a tile ends in `. , ; : ! ?`),
 `listening-key-unrelated` (warning: the right option shares no word with the translation the course already gives of the spoken
 text, or a wrong option is closer to it; the translation comes from an item, its examples, an intro example, a translate,
 reorder, match or pronunciation exercise. An option in digits is compared with the digits a match gives; with none, it is
@@ -170,12 +170,19 @@ npm run content:answers -- it-de/<unit>
 
 Grammar tags are checked against the spine (`grammar-tag-missing`, `grammar-tag-unknown`, `grammar-tag-order`, `grammar-spine-duplicate`, `grammar-spine-order`).
 
+The words of a story are read against the forms written out in `src/content-build/german/`, each waiting for the lesson of
+its grammar point: Konjunktiv I (`konjunktiv-1-forms`), the Konjunktiv II that takes its place where it looks like the
+indicative (`konjunktiv-haette`, `-koennte`, `-wuerde`, `-strong-forms`) and declined participles (`participle-past-adjective`,
+`participle-present-adjective`). The build does not judge whether a sentence of a lesson needs the Konjunktiv, whether the
+participle of a verb may stand before a noun (`die geholfene Frau` may not), or whether its ending fits the noun: the
+second read does.
+
 Not checked yet: that a tag is recycled by the lessons the syllabus names, and cross-checks against an open lexicon.
 
 ## 6. Size
 
 An `en-it` unit of two lessons is about 8 KB; an `it-de` A2 unit of 5 lessons and 59 items is about 54 KB and a B1
-unit of 5 lessons and 75 items about 65 to 85 KB. A unit may take 90,000 bytes of minified JSON (`UNIT_MAX_BYTES`
+unit of 5 lessons and 75 items about 75 to 90 KB; a B2 unit is expected near 95 KB. A unit may take 110,000 bytes of minified JSON (`UNIT_MAX_BYTES`
 in `src/content-build/build.ts`); a unit is never split to fit, so shorten explanations before anything else and
 leave about 1,500 bytes free for the `review` record and the second read. Keep the catalog (a few dozen bytes per
 unit, listed with its hash) far under 100 KB. Never inline audio or images in a unit.
