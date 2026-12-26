@@ -4,7 +4,8 @@
 
 ### Content
 
-- German B2, unit 44 «Il lavoro che cambia»: five lessons on fixed pairs of noun and verb («eine Entscheidung treffen»), a preposition and a noun in place of a clause («nach der Entlassung», «aufgrund der Lage»), «ohne dass» and «anstatt dass», and «Das ist zu erledigen», with 12 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
+- German B2, unit 44 «Il lavoro che cambia»: five lessons on fixed pairs of noun and verb («eine Entscheidung treffen»), a preposition and a noun in place of a clause («nach der Entlassung», «aufgrund der Lage»), «ohne dass» and «anstatt dass», and «Das ist zu erledigen», with 12 idioms and a reading (planning#1396).
+- German B2 unit 44: independent second read by another language model, 5 texts corrected in the unit and 3 in its idioms («übernehmen» is inseparable in the sense taught, not always; «Anstatt dass alle warten» no longer reads as waiting for everybody; «das Heft in die Hand nehmen» is elevated in the Duden; «die Fäden in der Hand halten» is «reggere le fila»), 57 more answers and word orders accepted, among them «Vor Eintritt in die Firma habe ich den Vertrag unterschrieben» and «Seit Monaten suchen wir wegen des Fachkräftemangels einen Elektriker». Not checked by a native speaker (planning#1396).
 - German B2, unit 45 «Scienza e scoperte»: five lessons on «Das lässt sich messen», «indem» and «dadurch, dass», the participles that carry other words before a noun («die im Labor arbeitende Frau», «der gestern veröffentlichte Bericht») and «konnte nicht geklärt werden», with 11 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
 
 ## [0.8.0] - 2026-12-26

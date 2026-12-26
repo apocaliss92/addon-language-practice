@@ -4,6 +4,12 @@
   "level": "B2",
   "id": "arbeitswelt-im-wandel",
   "title": "Il lavoro che cambia",
+  "review": {
+    "date": "2026-12-26",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; with the DWDS: the plurals of «Wandel», «Fachkräftemangel», «Kurzarbeit» and «Aufwand», «übernehmen» (separable only in the sense of putting on), «Viele Hände machen bald ein Ende» (under «Hand»), the entries for «Vordermann», «Fäden», «Heft», «Uhr», «Laden», «Schulter», «Dienst nach Vorschrift», «alles stehen und liegen lassen» and «Klinke»; with the Duden: «Einarbeitung», «Heft» (elevated), «Vordermann», «Hase», «Löwenanteil», «Faden», «Uhr»; with Treccani: «rimettere in sesto», «reggere le fila», «veterano», «avere in mano la situazione», «mandare avanti la baracca»; the noun and verb pairs, «aus» and «vor» with feelings, the genitives, «ohne dass», «sein zu», the accepted answers, the wrong options and the other usages judged by the reader, no grammar page opened for them; not checked by a native speaker",
+    "fixed": 5,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "eine-entscheidung-treffen",
@@ -154,7 +160,7 @@
             },
             {
               "text": "Du musst diese Chance ergreifen.",
-              "translation": "Devi cogliere questa possibilità."
+              "translation": "Devi cogliere questa occasione."
             }
           ]
         },
@@ -384,7 +390,11 @@
             "Sofort muss der Vorstand Maßnahmen ergreifen.",
             "Sofort muss der Vorstand Maßnahmen treffen.",
             "Gleich muss der Vorstand Maßnahmen ergreifen.",
-            "Gleich muss der Vorstand Maßnahmen treffen."
+            "Gleich muss der Vorstand Maßnahmen treffen.",
+            "Der Vorstand muss unverzüglich Maßnahmen ergreifen.",
+            "Der Vorstand muss unverzüglich Maßnahmen treffen.",
+            "Der Vorstand muss umgehend Maßnahmen ergreifen.",
+            "Der Vorstand muss umgehend Maßnahmen treffen."
           ],
           "full": "Der Vorstand muss sofort Maßnahmen ergreifen.",
           "id": "eine-entscheidung-treffen-t-massnahmen",
@@ -488,7 +498,7 @@
           "items": [
             "uebernehmen"
           ],
-          "explanation": "«übernehmen» non è separabile: il participio è «übernommen», senza «ge-», con il cambio di vocale di «nehmen, genommen».",
+          "explanation": "«übernehmen» in questo senso non è separabile: il participio è «übernommen», senza «ge-», con il cambio di vocale di «nehmen, genommen».",
           "prompt": "Chi si è assunto questo compito?",
           "answers": [
             "Wer hat diese Aufgabe übernommen?",
@@ -609,6 +619,30 @@
               "der",
               "Besprechung",
               "kritisiert"
+            ],
+            [
+              "den",
+              "neuen",
+              "Vorstand",
+              "haben",
+              "In",
+              "der",
+              "Besprechung",
+              "die",
+              "Führungskräfte",
+              "kritisiert"
+            ],
+            [
+              "In",
+              "der",
+              "Besprechung",
+              "haben",
+              "den",
+              "neuen",
+              "Vorstand",
+              "die",
+              "Führungskräfte",
+              "kritisiert"
             ]
           ],
           "id": "eine-entscheidung-treffen-r-fuehrungskraft",
@@ -632,7 +666,9 @@
             "Diese Entscheidung ist bindend für alle.",
             "Die Entscheidung ist verbindlich für alle.",
             "Die Entscheidung ist bindend für alle.",
-            "Für alle ist diese Entscheidung verbindlich."
+            "Für alle ist diese Entscheidung verbindlich.",
+            "Dieser Beschluss ist für alle verbindlich.",
+            "Dieser Beschluss ist für alle bindend."
           ],
           "full": "Diese Entscheidung ist für alle verbindlich.",
           "id": "eine-entscheidung-treffen-t-verbindlich",
@@ -648,8 +684,8 @@
           "explanation": "«Das fällt nicht in meine Zuständigkeit»: non rientra nelle mie competenze. Attenzione: «Kompetenz» in tedesco è soprattutto la capacità di fare bene qualcosa.",
           "spoken": "Tut mir leid, das fällt nicht in meine Zuständigkeit. Fragen Sie bitte die Kollegin nebenan, sie schreibt auch das Protokoll.",
           "options": [
-            "Oggi scrive lui il verbale, ma non ha tempo.",
-            "Non se ne occupa lui: bisogna chiedere a una collega.",
+            "Chi parla deve scrivere il verbale, ma non ha tempo.",
+            "Chi parla non se ne occupa: bisogna chiedere a una collega.",
             "Nemmeno la collega se ne occupa.",
             "Il verbale si trova nel suo ufficio."
           ],
@@ -1093,7 +1129,15 @@
             "Ich habe den Vertrag vor meinem Eintritt in das Unternehmen unterschrieben.",
             "Ich habe den Vertrag vor meinem Eintritt ins Unternehmen unterschrieben.",
             "Bevor ich in die Firma eintrat, habe ich den Vertrag unterschrieben.",
-            "Bevor ich in die Firma eingetreten bin, habe ich den Vertrag unterschrieben."
+            "Bevor ich in die Firma eingetreten bin, habe ich den Vertrag unterschrieben.",
+            "Vor Eintritt in die Firma habe ich den Vertrag unterschrieben.",
+            "Vor Eintritt in das Unternehmen habe ich den Vertrag unterschrieben.",
+            "Vor Eintritt ins Unternehmen habe ich den Vertrag unterschrieben.",
+            "Bevor ich in die Firma eintrat, unterschrieb ich den Vertrag.",
+            "Ich habe vor dem Eintritt in den Betrieb den Vertrag unterschrieben.",
+            "Ich habe den Vertrag vor dem Eintritt in den Betrieb unterschrieben.",
+            "Ich habe vor meinem Eintritt in den Betrieb den Vertrag unterschrieben.",
+            "Ich habe den Vertrag vor meinem Eintritt in den Betrieb unterschrieben."
           ],
           "full": "Vor dem Eintritt in die Firma habe ich den Vertrag unterschrieben.",
           "id": "bei-der-einarbeitung-t-eintritt",
@@ -1214,7 +1258,9 @@
             "Sie verdient mehr nach ihrer Beförderung.",
             "Nachdem sie befördert worden ist, verdient sie mehr.",
             "Seit der Beförderung verdient sie mehr.",
-            "Seit ihrer Beförderung verdient sie mehr."
+            "Seit ihrer Beförderung verdient sie mehr.",
+            "Sie verdient seit der Beförderung mehr.",
+            "Sie verdient seit ihrer Beförderung mehr."
           ],
           "full": "Nach der Beförderung verdient sie mehr.",
           "id": "bei-der-einarbeitung-t-befoerderung",
@@ -1317,6 +1363,62 @@
               "Meister",
               "eingewiesen",
               "hatte"
+            ],
+            [
+              "wir",
+              "fingen",
+              "Nachdem",
+              "der",
+              "Meister",
+              "uns",
+              "eingewiesen",
+              "hatte",
+              "mit",
+              "der",
+              "Arbeit",
+              "an"
+            ],
+            [
+              "wir",
+              "fingen",
+              "Nachdem",
+              "uns",
+              "der",
+              "Meister",
+              "eingewiesen",
+              "hatte",
+              "mit",
+              "der",
+              "Arbeit",
+              "an"
+            ],
+            [
+              "mit",
+              "der",
+              "Arbeit",
+              "fingen",
+              "wir",
+              "an",
+              "Nachdem",
+              "der",
+              "Meister",
+              "uns",
+              "eingewiesen",
+              "hatte"
+            ],
+            [
+              "mit",
+              "der",
+              "Arbeit",
+              "fingen",
+              "wir",
+              "an",
+              "Nachdem",
+              "uns",
+              "der",
+              "Meister",
+              "eingewiesen",
+              "hatte"
             ]
           ],
           "id": "bei-der-einarbeitung-r-einweisen",
@@ -1369,7 +1471,9 @@
             "Diese Lösung ist bloß vorläufig.",
             "Diese Lösung ist bloß provisorisch.",
             "Diese Lösung ist lediglich vorläufig.",
-            "Diese Lösung ist lediglich provisorisch."
+            "Diese Lösung ist lediglich provisorisch.",
+            "Das ist nur eine vorübergehende Lösung.",
+            "Das ist nur eine Übergangslösung."
           ],
           "full": "Das ist nur eine vorläufige Lösung.",
           "id": "bei-der-einarbeitung-t-vorlaeufig",
@@ -1809,7 +1913,9 @@
             "Der Vorstand ändert trotz der Kritik den Plan nicht.",
             "Der Vorstand ändert trotz der Kritik seinen Plan nicht.",
             "Ungeachtet aller Kritik ändert der Vorstand den Plan nicht.",
-            "Trotz aller Kritik ändert der Vorstand den Plan nicht."
+            "Trotz aller Kritik ändert der Vorstand den Plan nicht.",
+            "Trotz Kritik ändert der Vorstand den Plan nicht.",
+            "Trotz Kritik ändert der Vorstand seinen Plan nicht."
           ],
           "full": "Ungeachtet der Kritik ändert der Vorstand den Plan nicht.",
           "id": "aufgrund-der-lage-t-ungeachtet",
@@ -1891,6 +1997,18 @@
               "hohen",
               "Belastung",
               "ein"
+            ],
+            [
+              "die",
+              "Firma",
+              "stellt",
+              "neue",
+              "Mitarbeiter",
+              "Angesichts",
+              "der",
+              "hohen",
+              "Belastung",
+              "ein"
             ]
           ],
           "id": "aufgrund-der-lage-r-angesichts",
@@ -1936,7 +2054,12 @@
             "Wir suchen wegen dem Fachkräftemangel seit Monaten einen Elektriker.",
             "Wir suchen seit Monaten aufgrund des Fachkräftemangels einen Elektriker.",
             "Wir suchen seit Monaten wegen des Fachkräftemangels einen Elektriker.",
-            "Wir suchen seit Monaten wegen dem Fachkräftemangel einen Elektriker."
+            "Wir suchen seit Monaten wegen dem Fachkräftemangel einen Elektriker.",
+            "Seit Monaten suchen wir aufgrund des Fachkräftemangels einen Elektriker.",
+            "Seit Monaten suchen wir wegen des Fachkräftemangels einen Elektriker.",
+            "Seit Monaten suchen wir wegen dem Fachkräftemangel einen Elektriker.",
+            "Aufgrund von Fachkräftemangel suchen wir seit Monaten einen Elektriker.",
+            "Wegen Fachkräftemangels suchen wir seit Monaten einen Elektriker."
           ],
           "full": "Aufgrund des Fachkräftemangels suchen wir seit Monaten einen Elektriker.",
           "id": "aufgrund-der-lage-t-fachkraeftemangel",
@@ -2064,7 +2187,11 @@
             "Die Firma lagert die Produktion aus, denn es fehlen Arbeitskräfte.",
             "Das Unternehmen lagert die Produktion aus, denn es fehlen Arbeitskräfte.",
             "Die Firma lagert ihre Produktion aus, weil Arbeitskräfte fehlen.",
-            "Die Firma lagert ihre Produktion aus, da Arbeitskräfte fehlen."
+            "Die Firma lagert ihre Produktion aus, da Arbeitskräfte fehlen.",
+            "Die Firma lagert die Produktion aus, weil es an Arbeitskräften mangelt.",
+            "Das Unternehmen lagert die Produktion aus, weil es an Arbeitskräften mangelt.",
+            "Die Firma lagert die Produktion aus, denn Arbeitskräfte fehlen.",
+            "Das Unternehmen lagert seine Produktion aus, weil Arbeitskräfte fehlen."
           ],
           "full": "Die Firma lagert die Produktion aus, weil Arbeitskräfte fehlen.",
           "id": "aufgrund-der-lage-t-auslagern",
@@ -2162,7 +2289,7 @@
             },
             {
               "text": "Anstatt dass alle warten, kann einer schon anfangen.",
-              "translation": "Invece di aspettare tutti, uno può già cominciare."
+              "translation": "Invece di stare tutti ad aspettare, uno può già cominciare."
             }
           ]
         },
@@ -2526,7 +2653,13 @@
             "Ohne dass ich es bemerkte, ging sie.",
             "Ohne dass ich es bemerkte, ist sie gegangen.",
             "Ohne dass ich es merkte, ging sie.",
-            "Ohne dass ich es merkte, ist sie gegangen."
+            "Ohne dass ich es merkte, ist sie gegangen.",
+            "Sie ging weg, ohne dass ich es bemerkte.",
+            "Sie ging weg, ohne dass ich es merkte.",
+            "Sie ist gegangen, ohne dass ich es bemerkt hätte.",
+            "Sie ist weggegangen, ohne dass ich es bemerkt hätte.",
+            "Ohne dass ich es bemerkte, ist sie weggegangen.",
+            "Sie ist gegangen, ohne dass ich es mitbekommen habe."
           ],
           "full": "Sie ist gegangen, ohne dass ich es bemerkt habe.",
           "id": "ohne-dass-jemand-fragt-t-ohne-dass",
@@ -2590,6 +2723,16 @@
               "Aufgaben",
               "zu",
               "delegieren"
+            ],
+            [
+              "alles",
+              "macht",
+              "er",
+              "selbst",
+              "Statt",
+              "Aufgaben",
+              "zu",
+              "delegieren"
             ]
           ],
           "id": "ohne-dass-jemand-fragt-r-delegieren",
@@ -2630,7 +2773,9 @@
             "Ich weiß, dass du mir diese Arbeit zutraust.",
             "Ich weiß, du traust mir diese Aufgabe zu.",
             "Ich weiß, du traust mir diese Arbeit zu.",
-            "Dass du mir diese Aufgabe zutraust, weiß ich."
+            "Dass du mir diese Aufgabe zutraust, weiß ich.",
+            "Ich weiß, dass du mir zutraust, diese Aufgabe zu erledigen.",
+            "Ich weiß, dass du mich für fähig hältst, diese Aufgabe zu erledigen."
           ],
           "full": "Ich weiß, dass du mir diese Aufgabe zutraust.",
           "id": "ohne-dass-jemand-fragt-t-zutrauen",
@@ -2739,7 +2884,11 @@
             "Alle arbeiten in unserem Team eigenständig.",
             "Alle arbeiten in unserem Team selbstständig.",
             "Alle in unserem Team arbeiten eigenständig.",
-            "Alle in unserem Team arbeiten selbstständig."
+            "Alle in unserem Team arbeiten selbstständig.",
+            "In unserem Team arbeiten alle autonom.",
+            "In unserem Team arbeitet jeder autonom.",
+            "Jeder arbeitet in unserem Team eigenständig.",
+            "Jeder in unserem Team arbeitet eigenständig."
           ],
           "full": "In unserem Team arbeiten alle eigenständig.",
           "id": "ohne-dass-jemand-fragt-t-eigenstaendig",
@@ -3184,7 +3333,8 @@
             "Wir müssen bis zum Stichtag noch viel erledigen.",
             "Bis zum Stichtag müssen wir noch viel tun.",
             "Bis zum Stichtag müssen wir noch viel machen.",
-            "Bis zum Stichtag müssen wir noch viel erledigen."
+            "Bis zum Stichtag müssen wir noch viel erledigen.",
+            "Bis zum Stichtag haben wir noch eine Menge zu tun."
           ],
           "full": "Wir haben bis zum Stichtag noch viel zu tun.",
           "id": "noch-viel-zu-tun-t-stichtag",
@@ -3284,6 +3434,32 @@
               "sorgfältig",
               "zu",
               "prüfen"
+            ],
+            [
+              "Es",
+              "ist",
+              "wichtig",
+              "vor",
+              "der",
+              "Reise",
+              "sorgfältig",
+              "die",
+              "Checkliste",
+              "zu",
+              "prüfen"
+            ],
+            [
+              "vor",
+              "der",
+              "Reise",
+              "ist",
+              "Es",
+              "wichtig",
+              "sorgfältig",
+              "die",
+              "Checkliste",
+              "zu",
+              "prüfen"
             ]
           ],
           "id": "noch-viel-zu-tun-r-checkliste",
@@ -3333,7 +3509,10 @@
             "Man muss jeden Arbeitsschritt überprüfen.",
             "Alle Arbeitsschritte müssen kontrolliert werden.",
             "Alle Arbeitsschritte müssen geprüft werden.",
-            "Alle Arbeitsschritte müssen überprüft werden."
+            "Alle Arbeitsschritte müssen überprüft werden.",
+            "Jede Arbeitsphase muss kontrolliert werden.",
+            "Jede Arbeitsphase muss geprüft werden.",
+            "Jede Arbeitsphase muss überprüft werden."
           ],
           "full": "Jeder Arbeitsschritt muss kontrolliert werden.",
           "id": "noch-viel-zu-tun-t-arbeitsschritt",
@@ -3481,7 +3660,9 @@
             "Die fehlenden Unterlagen können später eingereicht werden.",
             "Die fehlenden Unterlagen können später abgegeben werden.",
             "Die fehlenden Dokumente können später eingereicht werden.",
-            "Die fehlenden Dokumente können später abgegeben werden."
+            "Die fehlenden Dokumente können später abgegeben werden.",
+            "Fehlende Unterlagen können nachgereicht werden.",
+            "Die fehlenden Unterlagen lassen sich nachreichen."
           ],
           "full": "Die fehlenden Unterlagen können nachgereicht werden.",
           "id": "noch-viel-zu-tun-t-nachreichen",
@@ -3530,7 +3711,7 @@
             "arbeitsschritt"
           ],
           "explanation": "Il testo usa lo stile dell'unità: «traf eine Entscheidung», «nahm Stellung», «Maßnahmen wurden ergriffen», «aufgrund des Fachkräftemangels», «bei der Umstellung». «Bilanz ziehen» = fare un bilancio. «es bleibt bei vier Tagen» = si resta a quattro giorni. Nell'ultima domanda la risposta si ricava dal confronto: undici candidature contro le due di prima.",
-          "passage": "Die kleine Firma Ohlsen baut Tische und Schränke. Vor einem Jahr hatte sie ein Problem: Aufgrund des Fachkräftemangels fand sie keine neuen Handwerker mehr. Da traf die Chefin Greta Ohlsen eine mutige Entscheidung. Die Belegschaft arbeitet seitdem nur vier Tage in der Woche, aber neun Stunden am Tag, und verdient genauso viel wie vorher. Der Betriebsrat nahm zu dem Plan Stellung und verlangte klare Regeln. Bei der Umstellung gab es zunächst Schwierigkeiten. Zwei Aufträge wurden nicht termingerecht fertig, und einige Kunden beschwerten sich, weil sie am Freitag niemanden erreichten. Daraufhin wurden Maßnahmen ergriffen: Seitdem ist das Büro auch freitags besetzt, und eine Checkliste zeigt, welche Arbeitsschritte noch zu erledigen sind. „Früher haben wir viel Zeit verloren, ohne dass es jemand gemerkt hat“, sagt Meister Tarek Yildiz. Heute sprechen sich die Kollegen jeden Morgen kurz ab. Nach einem Jahr zieht Greta Ohlsen Bilanz. Die Firma baut genauso viele Tische wie früher. Auf die letzte Stellenanzeige kamen elf Bewerbungen, ein Jahr vorher waren es zwei. „Unser Modell passt sicher nicht zu jedem Betrieb“, sagt sie, „und am Donnerstag sind abends alle müde.“ Trotzdem bleibt es bei vier Tagen.",
+          "passage": "Die kleine Firma Ohlsen baut Tische und Schränke. Vor einem Jahr hatte sie ein Problem: Aufgrund des Fachkräftemangels fand sie keine neuen Handwerker mehr. Da traf die Chefin Greta Ohlsen eine mutige Entscheidung. Die Belegschaft arbeitet seitdem nur vier Tage in der Woche, aber neun Stunden am Tag, und verdient genauso viel wie vorher. Der Betriebsrat nahm zu dem Plan Stellung und verlangte klare Regeln. Bei der Umstellung gab es zunächst Schwierigkeiten. Zwei Aufträge wurden nicht termingerecht fertig, und einige Kunden beschwerten sich, weil sie am Freitag niemanden erreichten. Daraufhin wurden Maßnahmen ergriffen: Seitdem ist das Büro auch freitags besetzt, und eine Checkliste zeigt, welche Arbeitsschritte noch zu erledigen sind. „Früher haben wir viel Zeit verloren, ohne dass es jemand gemerkt hat“, sagt Meister Tarek Yildiz. Heute sprechen sich die Kollegen jeden Morgen kurz ab. Nach einem Jahr zieht Greta Ohlsen Bilanz. Die Firma baut genauso viele Tische wie früher. Auf die letzte Stellenanzeige kamen elf Bewerbungen, ein Jahr vorher waren es zwei. „Unser Modell passt sicher nicht zu jedem Betrieb“, sagt sie, „und am Donnerstagabend sind alle müde.“ Trotzdem bleibt es bei vier Tagen.",
           "questions": [
             {
               "prompt": "Perché la titolare ha introdotto la settimana di quattro giorni?",
