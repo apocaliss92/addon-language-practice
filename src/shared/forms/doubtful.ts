@@ -71,7 +71,7 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
 export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig', 'machbar', 'freiwillig'])
 
 /**
- * Adjectives with two superlatives as right as each other (`am genauesten`, `am genausten`). The superlative is never asked, only written
+ * Adjectives with two superlatives as right as each other (`am genauesten`, `am genausten`; `am unerwartetsten`, `am unerwartetesten`). The superlative is never asked, only written
  * under the comparative; for these it is left out, as the perfect of `senden` is under its preterite.
  */
-export const TWO_RIGHT_SUPERLATIVES: ReadonlySet<string> = new Set(['genau', 'ungenau'])
+export const TWO_RIGHT_SUPERLATIVES: ReadonlySet<string> = new Set(['genau', 'ungenau', 'unerwartet'])

@@ -123,7 +123,7 @@ describe('the published course', () => {
   })
 
   it('asks the comparative of an adjective with two superlatives (`am genauesten`, `am genausten`) and writes neither', () => {
-    for (const term of ['genau', 'ungenau']) {
+    for (const term of ['genau', 'ungenau', 'unerwartet']) {
       const card = all.find((c) => c.kind === 'comparative' && termOf(c) === term)
       expect(card?.explanation, term).toBe(`Comparativo di «${term}».`)
     }

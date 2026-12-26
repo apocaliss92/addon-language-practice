@@ -4,13 +4,19 @@
   "level": "B2",
   "id": "wege-und-umwege",
   "title": "Strade e deviazioni",
+  "review": {
+    "date": "2026-12-26",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; the DWDS grammar line of the 75 words with a cached page, among them «Reue», «Ansporn», «Fleiß», «Zuversicht», «Durchhaltevermögen» (nur im Singular) and «Neubeginn» (plural «Neubeginne», no mark); «unerwartet», whose superlative the DWDS gives as «am unerwartetesten» and the German Wiktionary as «am unerwartetsten» (not printed by the form cards); the comparatives of «bedauerlich», «geradlinig», «leichtsinnig», «selbstverständlich», «ungewiss» and «voreilig», not on the DWDS page, with the German Wiktionary alone; «wieder aufbauen» beside «wiederaufbauen» with DWDS and Duden; the wording and register of the idioms with «Ruder», «Brücken», «Flinte», «Hochzeiten», «Kopf», «Tage», «Blatt», «Steine» and «Wille» with the cached DWDS pages, of those with «Scheideweg», «Schlussstrich», «Flinte», «Blatt», «Brücken», «Ruder» and «Wille» with the Duden; «es» dropped after a «dass» clause in first place with search results that quote papers on the correlate «es»; the place of «nicht», «hätte ... sollen», the Italian equivalents of the idioms, the accepted answers, the wrong options and the other usages judged by the reader, no grammar page opened for them; not checked by a native speaker",
+    "fixed": 12,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "nicht-immer-nach-plan",
       "title": "Non sempre secondo i piani",
       "canDo": "So dire che cosa è andato diversamente da come volevo.",
       "topic": "personal",
-      "grammar": "Dove si mette «nicht»? Se nega tutta la frase, va verso la fine: dopo il verbo coniugato, dopo l'oggetto determinato e di solito dopo il tempo. «Ich verstehe diese Entscheidung nicht», «Ich komme morgen nicht». Resta però davanti a quello che chiude la frase: il participio o l'infinito («Wir haben den Plan nicht geändert»), l'aggettivo o il nome dopo «sein» («Das war nicht leicht»), il luogo o il complemento con preposizione legato al verbo («Er wohnt nicht hier», «Ich denke nicht an die Arbeit»). Se nega una parola sola, sta davanti a quella parola, e il giusto arriva con «sondern»: «Nicht das Geld war wichtig, sondern die Freiheit». Per questo «Ich habe nicht alles verstanden» vuol dire «ho capito solo una parte». «keineswegs» (niente affatto) e «nicht unbedingt» (non per forza) occupano di solito lo stesso posto di «nicht». Con un nome senza articolo determinato resta «kein»: «Ich habe keinen Plan», «Ich habe keine Angst mehr».",
+      "grammar": "Dove si mette «nicht»? Se nega tutta la frase, va verso la fine: dopo il verbo coniugato, dopo l'oggetto determinato e di solito dopo il tempo. «Ich verstehe diese Entscheidung nicht», «Ich komme morgen nicht». Resta però davanti a quello che chiude la frase: il participio o l'infinito («Wir haben den Plan nicht geändert»), l'aggettivo o il nome dopo «sein» («Das war nicht leicht»), il luogo o il complemento con preposizione legato al verbo («Er wohnt nicht hier», «Ich denke nicht an die Arbeit»). Se nega una parola sola, sta davanti a quella parola, e il giusto arriva con «sondern»: «Nicht das Geld war wichtig, sondern die Freiheit». Per questo «Ich habe nicht alles verstanden» vuol dire «ho capito solo una parte». «keineswegs» (niente affatto) e «nicht unbedingt» (non per forza) occupano di solito lo stesso posto di «nicht». Con un nome senza articolo o con «ein» resta di solito «kein»: «Ich habe keinen Plan», «Ich habe keine Angst mehr».",
       "grammarTag": "negation-position",
       "intro": {
         "text": "«nicht» per tutta la frase: verso la fine, ma davanti a participio, infinito, aggettivo e luogo. «nicht» per una parola: davanti a quella parola, poi «sondern».",
@@ -426,7 +432,9 @@
             "Mein Lebensweg ist nicht geradlinig verlaufen.",
             "Mein Lebensweg verlief nicht geradlinig.",
             "Mein Lebensweg war nicht geradlinig.",
-            "Mein Leben war nicht geradlinig."
+            "Mein Leben war nicht geradlinig.",
+            "Mein Leben ist nicht linear verlaufen.",
+            "Mein Leben verlief nicht linear."
           ],
           "full": "Mein Leben ist nicht geradlinig verlaufen.",
           "id": "nicht-immer-nach-plan-t-geradlinig",
@@ -530,6 +538,17 @@
               "sondern",
               "gern",
               "gemacht"
+            ],
+            [
+              "nicht",
+              "unter",
+              "Zwang",
+              "habe",
+              "Ich",
+              "das",
+              "gemacht",
+              "sondern",
+              "gern"
             ]
           ],
           "id": "nicht-immer-nach-plan-r-zwang",
@@ -1023,8 +1042,7 @@
             "Du hättest deine Fähigkeiten nicht überschätzen sollen.",
             "Du hättest deine Fähigkeiten nicht überschätzen dürfen.",
             "Deine Fähigkeiten hättest du nicht überschätzen sollen.",
-            "Deine Fähigkeiten hättest du nicht überschätzen dürfen.",
-            "Du hättest nicht deine Fähigkeiten überschätzen sollen."
+            "Deine Fähigkeiten hättest du nicht überschätzen dürfen."
           ],
           "full": "Du hättest deine Fähigkeiten nicht überschätzen sollen.",
           "id": "das-haette-ich-tun-sollen-t-ueberschaetzen",
@@ -1183,7 +1201,12 @@
             "Es tut mir noch heute leid: Ich hätte im Ausland studieren können.",
             "Es tut mir heute noch leid: Ich hätte im Ausland studieren können.",
             "Mir tut es noch heute leid: Ich hätte im Ausland studieren können.",
-            "Mir tut es heute noch leid: Ich hätte im Ausland studieren können."
+            "Mir tut es heute noch leid: Ich hätte im Ausland studieren können.",
+            "Ich bedaure das noch heute: Ich hätte im Ausland studieren können.",
+            "Ich bedauere das noch heute: Ich hätte im Ausland studieren können.",
+            "Ich bereue das noch heute: Ich hätte im Ausland studieren können.",
+            "Ich bedaure es bis heute: Ich hätte im Ausland studieren können.",
+            "Ich bereue es bis heute: Ich hätte im Ausland studieren können."
           ],
           "full": "Ich bedaure es noch heute: Ich hätte im Ausland studieren können.",
           "id": "das-haette-ich-tun-sollen-t-bedauern",
@@ -1371,7 +1394,7 @@
           "examples": [
             {
               "text": "Am Abend zuvor hatten sie noch zusammen gegessen.",
-              "translation": "La sera prima avevano ancora mangiato insieme."
+              "translation": "Ancora la sera prima avevano mangiato insieme."
             },
             {
               "text": "Nie zuvor war er so weit gereist.",
@@ -1716,7 +1739,7 @@
             "phase",
             "ergeben"
           ],
-          "explanation": "«sich ergeben aus» + dativo: nascere da una situazione. Se apre la frase «Aus dieser Phase», il soggetto viene dopo «sich».",
+          "explanation": "«sich ergeben aus» + dativo: nascere da una situazione. Se apre la frase «Aus dieser Phase», il soggetto con il nome viene di solito dopo «sich».",
           "prompt": "Da questa fase è nato un nuovo progetto.",
           "words": [
             "ein",
@@ -1893,7 +1916,11 @@
             "Ich hatte am Tag vorher meine Arbeit verloren.",
             "Ich hatte am Tag vorher die Arbeit verloren.",
             "Ich hatte am Tag vorher meine Stelle verloren.",
-            "Ich hatte am Tag vorher meinen Job verloren."
+            "Ich hatte am Tag vorher meinen Job verloren.",
+            "Am Vortag hatte ich meine Arbeit verloren.",
+            "Am Vortag hatte ich die Arbeit verloren.",
+            "Am Vortag hatte ich meine Stelle verloren.",
+            "Am Vortag hatte ich meinen Job verloren."
           ],
           "full": "Am Tag zuvor hatte ich meine Arbeit verloren.",
           "id": "kurz-darauf-kam-der-anruf-t-zuvor",
@@ -2232,7 +2259,7 @@
           "pos": "noun",
           "id": "zuversicht",
           "term": "Zuversicht",
-          "meaning": "fiducia nel futuro",
+          "meaning": "fiducia nel futuro (senza plurale)",
           "level": "B2",
           "gender": "feminine",
           "plural": null,
@@ -2419,7 +2446,9 @@
             "Es ist selbstverständlich, dass wir dir helfen werden.",
             "Es ist selbstverständlich, dass wir dich unterstützen.",
             "Selbstverständlich helfen wir dir.",
-            "Natürlich helfen wir dir."
+            "Natürlich helfen wir dir.",
+            "Es versteht sich von selbst, dass wir dir helfen.",
+            "Dass wir dir helfen, versteht sich von selbst."
           ],
           "full": "Es ist selbstverständlich, dass wir dir helfen.",
           "id": "es-freut-mich-dass-du-da-bist-t-selbstverstaendlich",
@@ -2478,7 +2507,9 @@
             "Wir fürchten, dass das Projekt schiefgeht.",
             "Wir haben Angst, dass das Projekt scheitert.",
             "Wir haben Angst, dass das Projekt scheitern wird.",
-            "Wir haben Angst, dass das Projekt schiefgeht."
+            "Wir haben Angst, dass das Projekt schiefgeht.",
+            "Wir befürchten, das Projekt scheitert.",
+            "Wir befürchten, das Projekt könnte scheitern."
           ],
           "full": "Wir befürchten, dass das Projekt scheitert.",
           "id": "es-freut-mich-dass-du-da-bist-t-befuerchten",
@@ -2491,7 +2522,7 @@
           "items": [
             "bemerkenswert"
           ],
-          "explanation": "«Es ist bemerkenswert, dass sie trotz der Kritik weitermacht.» «Es» occupa il primo posto, la frase con «dass» viene dopo la virgola e finisce con il verbo.",
+          "explanation": "«Es ist bemerkenswert, dass sie trotz der Kritik weitermacht.» La frase con «dass» viene dopo la virgola e finisce con il verbo. Se apre «bemerkenswert», «es» resta dopo il verbo: «Bemerkenswert ist es, dass …».",
           "prompt": "È notevole che lei vada avanti nonostante la critica.",
           "words": [
             "weitermacht",
@@ -2517,7 +2548,20 @@
           ],
           "id": "es-freut-mich-dass-du-da-bist-r-bemerkenswert",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "bemerkenswert",
+              "ist",
+              "Es",
+              "dass",
+              "sie",
+              "trotz",
+              "der",
+              "Kritik",
+              "weitermacht"
+            ]
+          ]
         },
         {
           "type": "choice",
@@ -2564,9 +2608,7 @@
             "Ich bin zuversichtlich, dass wir eine Lösung finden.",
             "Ich bin zuversichtlich, dass wir eine Lösung finden werden.",
             "Ich bin optimistisch, dass wir eine Lösung finden.",
-            "Ich bin optimistisch, dass wir eine Lösung finden werden.",
-            "Ich bin zuversichtlich, dass wir noch eine Lösung finden.",
-            "Ich bin zuversichtlich, dass wir bald eine Lösung finden."
+            "Ich bin optimistisch, dass wir eine Lösung finden werden."
           ],
           "full": "Ich bin zuversichtlich, dass wir eine Lösung finden.",
           "id": "es-freut-mich-dass-du-da-bist-t-zuversichtlich",
@@ -2684,7 +2726,7 @@
       "title": "Fiero di avercela fatta",
       "canDo": "So parlare di quello che ho raggiunto e di come ci sono arrivato.",
       "topic": "personal",
-      "grammar": "L'infinito con «zu» ha anche una forma per il passato: participio + «zu haben» o «zu sein». Serve quando il fatto viene prima di ciò che dice la frase principale: «Ich bin stolz, es geschafft zu haben» (sono fiero di avercela fatta). È l'italiano «di aver fatto», ma in ordine inverso: prima il participio, poi «zu haben», e tutto in fondo. L'ausiliare è quello del Perfekt: «hat geschafft» → «geschafft zu haben», «ist gekommen» → «gekommen zu sein». Con i verbi separabili il participio non cambia: «aufgegeben zu haben». Il soggetto deve essere lo stesso nelle due parti; se cambia, ci vuole «dass»: «Ich bin froh, dass du es geschafft hast». Confronta: «Er behauptet, nichts zu wissen» (di non sapere niente, adesso) e «Er behauptet, nichts gewusst zu haben» (di non aver saputo niente, allora). Attenzione a «dopo aver fatto»: in tedesco è «nachdem» con una frase intera, non un infinito.",
+      "grammar": "L'infinito con «zu» ha anche una forma per il passato: participio + «zu haben» o «zu sein». Serve quando il fatto viene prima di ciò che dice la frase principale: «Ich bin stolz, es geschafft zu haben» (sono fiero di avercela fatta). È l'italiano «di aver fatto», ma in ordine inverso: prima il participio, poi «zu haben», e tutto in fondo. L'ausiliare è quello del Perfekt: «hat geschafft» → «geschafft zu haben», «ist gekommen» → «gekommen zu sein». Con i verbi separabili il participio non cambia: «aufgegeben zu haben». Con aggettivi e verbi come questi il soggetto è lo stesso nelle due parti; se cambia, ci vuole «dass»: «Ich bin froh, dass du es geschafft hast». Confronta: «Er behauptet, nichts zu wissen» (di non sapere niente, adesso) e «Er behauptet, nichts gewusst zu haben» (di non aver saputo niente, allora). Attenzione a «dopo aver fatto»: in tedesco è «nachdem» con una frase intera, non un infinito.",
       "grammarTag": "infinitive-past",
       "intro": {
         "text": "Participio + «zu haben» / «zu sein», in fondo: «di aver fatto», «di essere venuto». Stesso soggetto nelle due parti; se no «dass».",
@@ -2726,7 +2768,7 @@
           "examples": [
             {
               "text": "Er blickt auf ein langes Leben zurück.",
-              "translation": "Ripensa a una lunga vita."
+              "translation": "Ripensa alla sua lunga vita."
             },
             {
               "text": "Sie ging weg, ohne zurückzublicken.",
@@ -3228,8 +3270,12 @@
             "Ich versuchte, die Aufgabe alleine zu bewältigen.",
             "Ich probierte, die Aufgabe allein zu bewältigen.",
             "Ich probierte, die Aufgabe alleine zu bewältigen.",
-            "Ich habe versucht, allein die Aufgabe zu bewältigen.",
-            "Ich habe versucht, alleine die Aufgabe zu bewältigen."
+            "Ich versuchte, die Aufgabe allein zu schaffen.",
+            "Ich versuchte, die Aufgabe allein zu meistern.",
+            "Ich versuchte, die Aufgabe alleine zu schaffen.",
+            "Ich versuchte, die Aufgabe alleine zu meistern.",
+            "Ich habe probiert, die Aufgabe allein zu bewältigen.",
+            "Ich habe probiert, die Aufgabe alleine zu bewältigen."
           ],
           "full": "Ich habe versucht, die Aufgabe allein zu bewältigen.",
           "id": "stolz-es-geschafft-zu-haben-t-bewaeltigen",
@@ -3358,10 +3404,11 @@
           "items": [
             "aufbauen"
           ],
-          "explanation": "Virgola prima del gruppo con «zu». «aufgebaut» è una parola sola, «zu haben» sono due.",
+          "explanation": "Virgola prima del gruppo con «zu». «aufgebaut» è una parola sola, «zu haben» sono due. Si può scrivere anche «wiederaufgebaut», tutto attaccato.",
           "spoken": "Wir sind froh, das Haus wieder aufgebaut zu haben.",
           "answers": [
-            "Wir sind froh, das Haus wieder aufgebaut zu haben."
+            "Wir sind froh, das Haus wieder aufgebaut zu haben.",
+            "Wir sind froh, das Haus wiederaufgebaut zu haben."
           ],
           "id": "stolz-es-geschafft-zu-haben-d-aufbauen",
           "skill": "listening",
@@ -3375,7 +3422,7 @@
             "wendepunkt"
           ],
           "explanation": "«hätte mich … vorbereiten sollen» (avrei dovuto prepararmi) è il rimpianto, «nicht aufgegeben zu haben» l'infinito passato: di non essersi arresa. «Daraufhin» e «Seither» ordinano i fatti: la chiusura, i tre anni in officina, il lavoro di oggi. La storia è al preterito; al presente c'è quello che vale ancora.",
-          "passage": "Mit dreißig hatte Jana Wiegand alles, was ihre Eltern von ihr erwarteten: ein ruhiges Büro, ein gutes Gehalt, nette Kollegen. Glücklich war sie nicht. Am Wochenende reparierte sie alte Fahrräder, und irgendwann kündigte sie. Mit einem Freund eröffnete sie in der Altstadt einen Laden für Fahrräder. Die beiden hatten die Kosten jedoch unterschätzt: Nach zehn Monaten mussten sie schließen, und Jana hatte Schulden. „Ich hätte mich besser vorbereiten sollen“, sagt sie heute. Daraufhin arbeitete sie drei Jahre in der Werkstatt eines alten Meisters. Dort lernte sie nicht nur das Handwerk, sondern auch, wie man einen Betrieb führt. Als der Meister in Rente ging, bot er ihr seine Werkstatt an. Jana zögerte nicht lange. Seither repariert sie dort jeden Tag Fahrräder, inzwischen mit zwei Mitarbeitern. Reich ist sie nicht geworden. Trotzdem ist sie stolz darauf, nicht aufgegeben zu haben. „Rückblickend war der Misserfolg ein Wendepunkt“, meint sie. „Ohne ihn hätte ich nie so viel gelernt.“ Vor einer Woche stand plötzlich ihre frühere Chefin mit einem kaputten Fahrrad in der Werkstatt. Sie fragte, ob Jana das Büro manchmal vermisst. Jana schaute auf ihre schmutzigen Hände und lachte.",
+          "passage": "Mit dreißig hatte Jana Wiegand alles, was ihre Eltern von ihr erwarteten: ein ruhiges Büro, ein gutes Gehalt, nette Kollegen. Glücklich war sie nicht. Am Wochenende reparierte sie alte Fahrräder, und irgendwann kündigte sie. Mit einem Freund eröffnete sie in der Altstadt einen Laden für Fahrräder. Die beiden hatten die Kosten jedoch unterschätzt. „Ich hätte mich besser vorbereiten sollen“, sagt Jana heute. Nach zehn Monaten mussten sie den Laden schließen, und Jana hatte Schulden. Daraufhin arbeitete sie drei Jahre in der Werkstatt eines alten Meisters. Dort lernte sie nicht nur das Handwerk, sondern auch, wie man einen Betrieb führt. Als der Meister in Rente ging, bot er ihr seine Werkstatt an. Jana zögerte nicht lange. Seither repariert sie dort jeden Tag Fahrräder, inzwischen mit zwei Mitarbeitern. Reich ist sie nicht geworden. Trotzdem ist sie stolz darauf, nicht aufgegeben zu haben. „Rückblickend war der Misserfolg ein Wendepunkt“, meint sie. „Ohne ihn hätte ich nie so viel gelernt.“ Vor einer Woche stand plötzlich ihre frühere Chefin mit einem kaputten Fahrrad in der Werkstatt. Sie fragte, ob Jana das Büro manchmal vermisst. Jana schaute auf ihre schmutzigen Hände und lachte.",
           "questions": [
             {
               "prompt": "Perché Jana e il suo amico hanno dovuto chiudere il negozio?",
