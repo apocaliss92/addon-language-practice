@@ -5,6 +5,7 @@
 ### Content
 
 - Preparation for German B2, no new lesson yet: a unit may take 110,000 bytes (it was 90,000), and the content check knows the Konjunktiv I of reported speech, the Konjunktiv II that takes its place and declined participles, each from the lesson that teaches it. It also knows a fixed phrase whose verb is conjugated («er trifft eine Entscheidung» for «eine Entscheidung treffen») (planning#1396).
+- German B2, unit 42 «Strade e deviazioni»: five lessons on the place of «nicht», «ich hätte … sollen», the adverbs that order a story, «es» before a clause and «geschafft zu haben», with 12 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
 
 ## [0.7.1] - 2026-12-26
 

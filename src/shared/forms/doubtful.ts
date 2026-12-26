@@ -43,6 +43,9 @@ export const EITHER_AUXILIARY: ReadonlySet<string> = new Set([
   ...['schwimmen', 'tauchen', 'klettern', 'joggen', 'stehen', 'liegen', 'sitzen', 'hängen', 'fahren', 'fliegen', 'frieren', 'laufen'],
   // `Das Eis ist geschmolzen` and `die Sonne hat das Eis geschmolzen`, `das Haus ist verbrannt` and `er hat den Brief verbrannt`, `hat` or `ist gesurft`.
   ...['schmelzen', 'verbrennen', 'surfen'],
+  // `Das Gespräch ist gut verlaufen` and `wir haben uns verlaufen`, `hat die Stelle angetreten` and `ist zum Wettkampf angetreten`,
+  // `ein Feuer ist ausgebrochen` and `er hat einen Stein aus der Mauer ausgebrochen`.
+  ...['verlaufen', 'antreten', 'ausbrechen'],
 ])
 
 /**
@@ -59,6 +62,7 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Teilnahme', 'Suche', 'Dauer', 'Service', 'Verständnis', 'Einigung'],
   ...['Kunst', 'Literatur', 'Applaus', 'Ehrgeiz'],
   ...['Bevölkerung', 'Einwanderung', 'Politik', 'Integration', 'Gleichberechtigung', 'Gerechtigkeit', 'Toleranz', 'Gewalt', 'Würde', 'Frieden'],
+  ...['Genugtuung'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])

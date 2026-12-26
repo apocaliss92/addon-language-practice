@@ -1529,6 +1529,47 @@
         "time-manner-place",
         "pronoun-order"
       ]
+    },
+    {
+      "tag": "negation-position",
+      "label": "nicht: dove si mette",
+      "dependsOn": [
+        "negation-extended",
+        "verb-second"
+      ]
+    },
+    {
+      "tag": "konjunktiv-past-modal",
+      "label": "hätte ... tun sollen",
+      "dependsOn": [
+        "konjunktiv-past",
+        "modal-preterite"
+      ]
+    },
+    {
+      "tag": "temporal-adverbs-sequence",
+      "label": "zuvor, daraufhin, seither",
+      "dependsOn": [
+        "pluperfect",
+        "conjunction-nachdem",
+        "inversion-after-time"
+      ]
+    },
+    {
+      "tag": "es-placeholder",
+      "label": "Es freut mich, dass ...",
+      "dependsOn": [
+        "impersonal-es",
+        "subordinate-dass"
+      ]
+    },
+    {
+      "tag": "infinitive-past",
+      "label": "... geschafft zu haben",
+      "dependsOn": [
+        "infinitive-zu-verbs",
+        "perfect-haben-or-sein"
+      ]
     }
   ]
 }
