@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-26
+
+### For the learner
+
+- **German B2 goes on with units 44 and 45**, «Il lavoro che cambia» and «Scienza e scoperte»: ten new lessons for Italian speakers, each unit with idioms and a reading.
+
 ### Content
 
 - German B2, unit 44 «Il lavoro che cambia»: five lessons on fixed pairs of noun and verb («eine Entscheidung treffen»), a preposition and a noun in place of a clause («nach der Entlassung», «aufgrund der Lage»), «ohne dass» and «anstatt dass», and «Das ist zu erledigen», with 12 idioms and a reading (planning#1396).
