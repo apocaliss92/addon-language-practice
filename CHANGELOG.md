@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Content
+
+- German B2, unit 44 «Il lavoro che cambia»: five lessons on fixed pairs of noun and verb («eine Entscheidung treffen»), a preposition and a noun in place of a clause («nach der Entlassung», «aufgrund der Lage»), «ohne dass» and «anstatt dass», and «Das ist zu erledigen», with 12 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
+
 ## [0.8.0] - 2026-12-26
 
 ### For the learner

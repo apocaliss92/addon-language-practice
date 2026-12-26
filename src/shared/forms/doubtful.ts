@@ -65,6 +65,7 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Kunst', 'Literatur', 'Applaus', 'Ehrgeiz'],
   ...['Bevölkerung', 'Einwanderung', 'Politik', 'Integration', 'Gleichberechtigung', 'Gerechtigkeit', 'Toleranz', 'Gewalt', 'Würde', 'Frieden'],
   ...['Genugtuung'],
+  ...['Einarbeitung', 'Beförderung', 'Wandel', 'Fachkräftemangel', 'Kurzarbeit', 'Homeoffice', 'Eigeninitiative', 'Gleitzeit', 'Aufwand'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])

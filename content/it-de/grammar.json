@@ -1608,6 +1608,46 @@
       "dependsOn": [
         "negation-extended"
       ]
+    },
+    {
+      "tag": "light-verb-basic",
+      "label": "eine Entscheidung treffen",
+      "dependsOn": [
+        "accusative-masculine"
+      ]
+    },
+    {
+      "tag": "nominalisation-temporal",
+      "label": "bei, nach, vor + nome",
+      "dependsOn": [
+        "nouns-from-verbs",
+        "conjunction-nachdem",
+        "genitive-prepositions"
+      ]
+    },
+    {
+      "tag": "nominalisation-cause-contrast",
+      "label": "aufgrund, infolge, trotz + nome",
+      "dependsOn": [
+        "genitive-prepositions",
+        "nominalisation-temporal"
+      ]
+    },
+    {
+      "tag": "ohne-dass-anstatt-dass",
+      "label": "ohne dass, anstatt dass",
+      "dependsOn": [
+        "infinitive-ohne-statt-zu",
+        "subordinate-dass"
+      ]
+    },
+    {
+      "tag": "haben-sein-zu",
+      "label": "Das ist zu erledigen",
+      "dependsOn": [
+        "infinitive-zu",
+        "passive-modal"
+      ]
     }
   ]
 }
