@@ -5,12 +5,12 @@ import type { Exercise } from '../../content/exercise.js'
 
 const read = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../../../content/it-de/${path}`, import.meta.url), 'utf8'))
 
-export function courseLevel(level: 'a1' | 'a2' | 'b1'): LevelContent {
+export function courseLevel(level: 'a1' | 'a2' | 'b1' | 'b2'): LevelContent {
   const index = LevelSourceSchema.parse(read(`${level}/index.json`))
   return { id: level, from: 'it', to: 'de', level: index.level, title: index.title, version: index.version, units: index.units.map((u) => UnitFileSchema.parse(read(`${level}/${u.id}.json`))) }
 }
 
-export const wholeCourse = (): readonly LevelContent[] => [courseLevel('a1'), courseLevel('a2'), courseLevel('b1')]
+export const wholeCourse = (): readonly LevelContent[] => [courseLevel('a1'), courseLevel('a2'), courseLevel('b1'), courseLevel('b2')]
 
 export const verb = (id: string, term: string, preposition: string | undefined, governed: 'accusative' | 'dative', examples: readonly Example[], extra: { readonly reflexive?: boolean; readonly participle?: string } = {}): LessonItem => ({
   id,

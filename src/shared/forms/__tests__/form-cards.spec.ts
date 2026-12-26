@@ -135,8 +135,8 @@ describe('the published course', () => {
     expect(singular.map(termOf)).toEqual([])
   })
 
-  it('does not ask the past of a verb with two (`sendete`, `sandte`; `wendete`, `wandte`; `wendete an`, `wandte an`)', () => {
-    for (const term of ['senden', 'wenden', 'anwenden']) {
+  it('does not ask the past of a verb with two (`sendete`, `sandte`; `wendete`, `wandte`; `wendete an`, `wandte an`; `wendete ein`, `wandte ein`)', () => {
+    for (const term of ['senden', 'wenden', 'anwenden', 'einwenden']) {
       expect(asked('perfect').has(term), term).toBe(false)
       expect(asked('preterite').has(term), term).toBe(false)
     }

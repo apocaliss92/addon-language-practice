@@ -7,11 +7,11 @@ import type { FormKind } from './form-cards.js'
 
 export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = {
   // backst / bäckst; ich handle / handele, and the like.
-  present: new Set(['backen', 'handeln', 'zweifeln', 'lagern', 'erweitern']),
+  present: new Set(['backen', 'handeln', 'zweifeln', 'bezweifeln', 'lagern', 'erweitern']),
   // The perfect of a modal verb is normally made with its infinitive (hat kommen können), not with the stored participle; gesendet / gesandt, angewendet / angewandt.
-  perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen', 'senden', 'wenden', 'anwenden']),
+  perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen', 'senden', 'wenden', 'anwenden', 'einwenden']),
   // backte / buk, sendete / sandte.
-  preterite: new Set(['backen', 'senden', 'wenden', 'anwenden']),
+  preterite: new Set(['backen', 'senden', 'wenden', 'anwenden', 'einwenden']),
   plural: new Set([
     // Pizzas / Pizzen, Konten / Kontos, Balkone / Balkons.
     ...['Pizza', 'Konto', 'Balkon', 'Karton', 'Parfüm', 'Zahnpasta', 'Denkmal', 'Geschmack', 'Park', 'Schal', 'Stau', 'Thema', 'Risiko', 'Visum', 'Wort', 'Taxi', 'Onkel'],
@@ -40,7 +40,7 @@ export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = 
  * `hat die Maschine geflogen`, `ich habe gefroren` and `der See ist gefroren`, `ist gelaufen` and `hat sich eine Blase gelaufen`.
  */
 export const EITHER_AUXILIARY: ReadonlySet<string> = new Set([
-  ...['schwimmen', 'tauchen', 'klettern', 'joggen', 'stehen', 'liegen', 'sitzen', 'hängen', 'fahren', 'fliegen', 'frieren', 'laufen'],
+  ...['schwimmen', 'tauchen', 'klettern', 'joggen', 'stehen', 'gegenüberstehen', 'liegen', 'sitzen', 'hängen', 'fahren', 'fliegen', 'frieren', 'laufen'],
   // `Das Eis ist geschmolzen` and `die Sonne hat das Eis geschmolzen`, `das Haus ist verbrannt` and `er hat den Brief verbrannt`, `hat` or `ist gesurft`.
   ...['schmelzen', 'verbrennen', 'surfen'],
   // `Das Gespräch ist gut verlaufen` and `wir haben uns verlaufen`, `hat die Stelle angetreten` and `ist zum Wettkampf angetreten`,

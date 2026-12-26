@@ -1570,6 +1570,44 @@
         "infinitive-zu-verbs",
         "perfect-haben-or-sein"
       ]
+    },
+    {
+      "tag": "connector-enumerate",
+      "label": "zum einen ..., zum anderen ...",
+      "dependsOn": [
+        "connector-adverbs"
+      ]
+    },
+    {
+      "tag": "connector-concessive-adverbs",
+      "label": "dennoch, immerhin",
+      "dependsOn": [
+        "connector-trotzdem",
+        "connector-entweder-zwar"
+      ]
+    },
+    {
+      "tag": "concessive-auch-wenn",
+      "label": "auch wenn, selbst wenn",
+      "dependsOn": [
+        "conjunction-obwohl",
+        "conditional-unreal"
+      ]
+    },
+    {
+      "tag": "connector-adversative",
+      "label": "während, wohingegen, hingegen",
+      "dependsOn": [
+        "conjunction-bevor-waehrend",
+        "conjunction-sondern"
+      ]
+    },
+    {
+      "tag": "focus-particles",
+      "label": "sogar, nicht einmal, erst",
+      "dependsOn": [
+        "negation-extended"
+      ]
     }
   ]
 }

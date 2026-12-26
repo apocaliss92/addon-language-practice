@@ -19,8 +19,8 @@ const sentenceOf = (exercise: ReturnType<typeof of>[number]): string => {
 }
 
 describe('the Italian to German placement test', () => {
-  it('asks eight questions of every level of the course, in the order of the levels', () => {
-    expect(LEVELS_READ.map((level) => of(level).length)).toEqual([8, 8, 8])
+  it('asks eight questions of every level but the last, which is never asked, in the order of the levels', () => {
+    expect(LEVELS_READ.map((level) => of(level).length)).toEqual([8, 8, 8, 0])
     expect(test.items.map((item) => item.level)).toEqual(LEVELS_READ.flatMap((level) => of(level).map(() => level)))
   })
 
@@ -38,9 +38,9 @@ describe('the Italian to German placement test', () => {
     expect(placed({ A1: 8, A2: 6 })).toBe('B1')
   })
 
-  it('keeps the B1 questions for the day a level follows B1: not asked now, asked then', () => {
+  it('asks the B1 questions now that B2 follows, and none where B1 is the last level', () => {
     const passed = (['A1', 'A2'] as const).flatMap((level) => of(level).map(() => ({ level, correct: true })))
-    expect(nextPlacementLevel(['A1', 'A2'], passed, LEVELS_READ)).toBeNull()
-    expect(nextPlacementLevel(['A1', 'A2'], passed, [...LEVELS_READ, 'B2'])).toBe('B1')
+    expect(nextPlacementLevel(['A1', 'A2'], passed, LEVELS_READ)).toBe('B1')
+    expect(nextPlacementLevel(['A1', 'A2'], passed, ['A1', 'A2', 'B1'])).toBeNull()
   })
 })
