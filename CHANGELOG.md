@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-26
+
 ### For the learner
 
 - **The extra lesson with AI is hidden for now.** Settings no longer shows it, and no language model is asked for anything. It was never saved in your progress, so there is nothing to lose: your words, mistakes and streak are as they were. Listening, speaking and the dictionary work as before.
