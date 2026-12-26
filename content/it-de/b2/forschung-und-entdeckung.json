@@ -4,6 +4,12 @@
   "level": "B2",
   "id": "forschung-und-entdeckung",
   "title": "Scienza e scoperte",
+  "review": {
+    "date": "2026-12-26",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; the moving stones of the reading with the paper in PLOS ONE that describes them (thin ice broken by the morning sun, light wind, 2014); with the DWDS: «Schwerkraft», «Raumfahrt», the comparatives of «winzig», «exakt», «rätselhaft», «unerklärlich» and «gezielt», the entries for «im Dunkeln tappen», «Herz und Nieren», «das Rad neu erfinden», «in den Sternen stehen», «Versuch macht klug» and «böhmische Dörfer»; with the Duden: «scheitern», «Streich», «Herz und Nieren», «der springende Punkt», «das Ei des Kolumbus», «böhmische Dörfer»; with Treccani: «nocciolo della questione», «setacciare», «arabo», «tentar non nuoce»; not found in the DWDS or on the Duden page of «Dunkel»: «Licht ins Dunkel bringen», which rests on the German Wiktionary named by the author; the participle endings and the verbs whose past participle stands before a noun, «indem» and «dadurch, dass», the comparatives without a DWDS form, the accepted answers, the wrong options and the other usages judged by the reader, no grammar page opened for them; not checked by a native speaker",
+    "fixed": 6,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "das-laesst-sich-messen",
@@ -541,7 +547,8 @@
           "explanation": "«far fare» = «lassen» + infinito. Se è lo strumento il soggetto, «sich» cambia il senso: «Das Messgerät lässt sich reparieren», si può riparare.",
           "prompt": "Il laboratorio fa riparare lo strumento di misura.",
           "answers": [
-            "Das Labor lässt das Messgerät reparieren."
+            "Das Labor lässt das Messgerät reparieren.",
+            "Das Labor lässt das Messinstrument reparieren."
           ],
           "full": "Das Labor lässt das Messgerät reparieren.",
           "id": "das-laesst-sich-messen-t-messgeraet",
@@ -609,6 +616,28 @@
               "für",
               "beide",
               "Geräte"
+            ],
+            [
+              "Die",
+              "Kosten",
+              "liegen",
+              "für",
+              "beide",
+              "Geräte",
+              "in",
+              "derselben",
+              "Größenordnung"
+            ],
+            [
+              "für",
+              "beide",
+              "Geräte",
+              "liegen",
+              "Die",
+              "Kosten",
+              "in",
+              "derselben",
+              "Größenordnung"
             ]
           ],
           "id": "das-laesst-sich-messen-r-groessenordnung",
@@ -707,7 +736,7 @@
       "title": "Confrontando",
       "canDo": "So spiegare con quale metodo si arriva a un risultato.",
       "topic": "education",
-      "grammar": "Alla domanda «in che modo?» l'italiano risponde spesso con il gerundio: «Si impara parlando». Il tedesco usa «indem» e una frase intera, con il verbo in fondo: «Man lernt, indem man spricht». Il soggetto c'è sempre, anche quando è lo stesso della principale. Se la frase con «indem» viene per prima, la principale comincia con il verbo: «Indem man vergleicht, findet man Fehler». Lo stesso senso ha «dadurch, dass» (per il fatto che), che va bene anche quando i soggetti sono diversi: «Der Versuch scheiterte dadurch, dass ein Gerät nicht funktionierte». «dadurch» da solo riprende la frase precedente: «Wir haben alles verglichen. Dadurch haben wir den Fehler gefunden». Non confondere il mezzo con lo scopo, che si dice con «um … zu». E attenzione: non ogni gerundio è un mezzo. «Mangiando guardo la TV» parla solo di due azioni contemporanee: «Während ich esse, sehe ich fern».",
+      "grammar": "Alla domanda «in che modo?» l'italiano risponde spesso con il gerundio: «Si impara parlando». Il tedesco usa «indem» e una frase intera, con il verbo in fondo: «Man lernt, indem man spricht». Il soggetto c'è sempre, anche quando è lo stesso della principale. Se la frase con «indem» viene per prima, la principale comincia con il verbo: «Indem man vergleicht, findet man Fehler». Lo stesso senso ha «dadurch, dass» (per il fatto che), che va bene anche quando i soggetti sono diversi: «Der Fehler entstand dadurch, dass ein Gerät nicht funktionierte». «dadurch» da solo riprende la frase precedente: «Wir haben alles verglichen. Dadurch haben wir den Fehler gefunden». Non confondere il mezzo con lo scopo, che si dice con «um … zu». E attenzione: non ogni gerundio è un mezzo. «Mangiando guardo la TV» parla solo di due azioni contemporanee: «Während ich esse, sehe ich fern».",
       "grammarTag": "connector-indem",
       "intro": {
         "text": "«indem» + soggetto + verbo in fondo: il mezzo, spesso un gerundio in italiano. «dadurch, dass»: per il fatto che. «dadurch»: in questo modo. Lo scopo invece è «um … zu».",
@@ -721,8 +750,8 @@
             "translation": "Confrontando i dati si trovano gli errori."
           },
           {
-            "text": "Der Versuch scheiterte dadurch, dass ein Gerät nicht funktionierte.",
-            "translation": "L'esperimento fallì perché un apparecchio non funzionava."
+            "text": "Der Fehler entstand dadurch, dass ein Gerät nicht funktionierte.",
+            "translation": "L'errore nacque dal fatto che un apparecchio non funzionava."
           },
           {
             "text": "Wir haben alles geprüft. Dadurch haben wir viel gelernt.",
@@ -1067,7 +1096,8 @@
           "answers": [
             "Dadurch",
             "So",
-            "Damit"
+            "Damit",
+            "Auf diese Weise"
           ],
           "full": "Wir haben die Daten von zwei Jahren verglichen. Dadurch haben wir den Fehler gefunden.",
           "id": "indem-man-vergleicht-f-dadurch",
@@ -1093,7 +1123,12 @@
             "Indem sie viele Fragen gestellt hat, hat sie das Problem gelöst.",
             "Indem sie viele Fragen stellte, hat sie das Problem gelöst.",
             "Sie hat das Problem dadurch gelöst, dass sie viele Fragen gestellt hat.",
-            "Sie hat das Problem dadurch gelöst, dass sie viele Fragen stellte."
+            "Sie hat das Problem dadurch gelöst, dass sie viele Fragen stellte.",
+            "Indem sie viele Fragen stellte, löste sie das Problem.",
+            "Dadurch, dass sie viele Fragen gestellt hat, hat sie das Problem gelöst.",
+            "Dadurch, dass sie viele Fragen stellte, hat sie das Problem gelöst.",
+            "Dadurch, dass sie viele Fragen stellte, löste sie das Problem.",
+            "Sie löste das Problem dadurch, dass sie viele Fragen stellte."
           ],
           "full": "Sie hat das Problem gelöst, indem sie viele Fragen gestellt hat.",
           "id": "indem-man-vergleicht-t-indem",
@@ -1201,7 +1236,12 @@
           "answers": [
             "Wir haben darauf geachtet, dass alle Versuchspersonen gesund waren.",
             "Wir haben darauf geachtet, dass alle Versuchspersonen gesund sind.",
-            "Wir achteten darauf, dass alle Versuchspersonen gesund waren."
+            "Wir achteten darauf, dass alle Versuchspersonen gesund waren.",
+            "Wir haben darauf geachtet, dass alle Probanden gesund waren.",
+            "Wir haben darauf geachtet, dass alle Probanden gesund sind.",
+            "Wir achteten darauf, dass alle Probanden gesund waren.",
+            "Wir haben darauf geachtet, dass alle Teilnehmer des Experiments gesund waren.",
+            "Wir haben darauf geachtet, dass alle Teilnehmer am Experiment gesund waren."
           ],
           "full": "Wir haben darauf geachtet, dass alle Versuchspersonen gesund waren.",
           "id": "indem-man-vergleicht-t-versuchsperson",
@@ -1306,7 +1346,10 @@
             "Die Forscher haben die Daten gezielt analysiert.",
             "Die Forscher haben gezielt die Daten ausgewertet.",
             "Die Forscher haben gezielt die Daten analysiert.",
-            "Die Forscher werteten die Daten gezielt aus."
+            "Die Forscher werteten die Daten gezielt aus.",
+            "Die Forscher analysierten die Daten gezielt.",
+            "Die Wissenschaftler haben die Daten gezielt ausgewertet.",
+            "Die Wissenschaftler haben die Daten gezielt analysiert."
           ],
           "full": "Die Forscher haben die Daten gezielt ausgewertet.",
           "id": "indem-man-vergleicht-t-gezielt",
@@ -1759,7 +1802,9 @@
             "Kennt ihr den in diesem Institut arbeitenden Forscher?",
             "Kennt ihr den in diesem Institut tätigen Forscher?",
             "Kennt ihr den an diesem Institut arbeitenden Forscher?",
-            "Kennt ihr den an diesem Institut tätigen Forscher?"
+            "Kennt ihr den an diesem Institut tätigen Forscher?",
+            "Kennst du den in diesem Institut arbeitenden Wissenschaftler?",
+            "Kennst du den an diesem Institut arbeitenden Wissenschaftler?"
           ],
           "full": "Kennst du den in diesem Institut arbeitenden Forscher?",
           "id": "die-im-labor-arbeitende-forscherin-t-institut",
@@ -1871,7 +1916,9 @@
             "Es ist eine Forscherin, die sich mit dem Klima befasst.",
             "Es ist eine Forscherin, die sich mit dem Klima beschäftigt.",
             "Sie ist eine Wissenschaftlerin, die sich mit dem Klima befasst.",
-            "Sie ist eine Wissenschaftlerin, die sich mit dem Klima beschäftigt."
+            "Sie ist eine Wissenschaftlerin, die sich mit dem Klima beschäftigt.",
+            "Das ist eine Wissenschaftlerin, die sich mit dem Klima befasst.",
+            "Das ist eine Wissenschaftlerin, die sich mit dem Klima beschäftigt."
           ],
           "full": "Sie ist eine Forscherin, die sich mit dem Klima befasst.",
           "id": "die-im-labor-arbeitende-forscherin-t-befassen",
@@ -1998,7 +2045,8 @@
             "Das ist eine wegweisende Idee gewesen.",
             "Das ist eine bahnbrechende Idee gewesen.",
             "Es ist eine wegweisende Idee gewesen.",
-            "Es ist eine bahnbrechende Idee gewesen."
+            "Es ist eine bahnbrechende Idee gewesen.",
+            "Das war eine richtungsweisende Idee."
           ],
           "full": "Das war eine wegweisende Idee.",
           "id": "die-im-labor-arbeitende-forscherin-t-wegweisend",
@@ -2046,7 +2094,7 @@
       "title": "Il rapporto tanto atteso",
       "canDo": "So riassumere un articolo e dire se le fonti sono credibili.",
       "topic": "education",
-      "grammar": "Anche il participio passato può portare con sé altre parole davanti al nome: «der Bericht, der gestern veröffentlicht wurde» → «der gestern veröffentlichte Bericht». L'ordine è lo stesso della lezione precedente: articolo, parole in più, participio con la desinenza, nome. Il senso però cambia. Con un verbo che ha un oggetto è passivo: la cosa è già stata fatta, e chi l'ha fatta può stare dentro con «von»: «der von allen erwartete Bericht». Con molti verbi di movimento o di cambiamento che hanno «sein» è attivo e passato: «der gestern angekommene Gast» (l'ospite arrivato ieri). Confronta: «die forschende Frau» fa ricerca, «das erforschte Tier» è stato studiato. Un verbo come «arbeiten», con «haben» e senza oggetto, qui non si usa: si dice «die Frau, die gearbeitet hat». L'italiano fa qualcosa di simile, ma dopo il nome: «il rapporto pubblicato ieri».",
+      "grammar": "Anche il participio passato può portare con sé altre parole davanti al nome: «der Bericht, der gestern veröffentlicht wurde» → «der gestern veröffentlichte Bericht». L'ordine è lo stesso della lezione precedente: articolo, parole in più, participio con la desinenza, nome. Il senso però cambia. Con un verbo che ha un oggetto è passivo, e di solito la cosa è già stata fatta; chi la fa può stare dentro con «von»: «der von allen erwartete Bericht». Con molti verbi di movimento o di cambiamento che hanno «sein» è attivo e passato: «der gestern angekommene Gast» (l'ospite arrivato ieri). Confronta: «die forschende Frau» fa ricerca, «das erforschte Tier» è stato studiato. Un verbo come «arbeiten», con «haben» e senza oggetto, qui non si usa: si dice «die Frau, die gearbeitet hat». L'italiano fa qualcosa di simile, ma dopo il nome: «il rapporto pubblicato ieri».",
       "grammarTag": "participle-extended-past",
       "intro": {
         "text": "Articolo + parole in più + participio passato con la desinenza + nome: «der gestern veröffentlichte Bericht» = «der Bericht, der gestern veröffentlicht wurde».",
@@ -2892,8 +2940,8 @@
           "plural": "Umlaufbahnen",
           "examples": [
             {
-              "text": "Der Mond hat eine Umlaufbahn um die Erde.",
-              "translation": "La Luna ha un'orbita intorno alla Terra."
+              "text": "Der Mond bewegt sich auf einer Umlaufbahn um die Erde.",
+              "translation": "La Luna si muove su un'orbita intorno alla Terra."
             },
             {
               "text": "Die Umlaufbahnen lassen sich genau berechnen.",
@@ -3227,7 +3275,11 @@
             "Niemand konnte am Anfang den Zusammenhang erklären.",
             "Niemand konnte zuerst den Zusammenhang erklären.",
             "Niemand konnte zunächst den Zusammenhang erklären.",
-            "Niemand konnte den Zusammenhang am Anfang erklären."
+            "Niemand konnte den Zusammenhang am Anfang erklären.",
+            "Anfangs konnte keiner den Zusammenhang erklären.",
+            "Anfangs konnte niemand diesen Zusammenhang erklären.",
+            "Niemand konnte anfangs den Zusammenhang erklären.",
+            "Am Anfang gelang es niemandem, den Zusammenhang zu erklären."
           ],
           "full": "Am Anfang konnte niemand den Zusammenhang erklären.",
           "id": "konnte-nicht-geklaert-werden-t-zusammenhang",
@@ -3349,8 +3401,8 @@
           "options": [
             "La gravità vale solo per la mela.",
             "Non si sa ancora perché la mela cade.",
-            "La stessa forza spiega la mela e la luna.",
-            "La luna un giorno cadrà come una mela."
+            "La stessa forza spiega la mela e la Luna.",
+            "La Luna un giorno cadrà come una mela."
           ],
           "answer": 2,
           "id": "konnte-nicht-geklaert-werden-h-schwerkraft",
@@ -3380,8 +3432,8 @@
             "fachartikel",
             "indem"
           ],
-          "explanation": "Il luogo e le persone sono inventati, la spiegazione no: in un lago asciutto i ricercatori hanno osservato davvero pietre spinte dal ghiaccio sottile. «der Stein» = la pietra, «das Eisstück» = il pezzo di ghiaccio. Nel testo trovi «ließ sich nachweisen», «konnte nicht gelöst werden», «indem sie … maßen» e «die auf dem Wasser schwimmenden Eisstücke». L'ultima risposta si ricava dalle parole di Marbach: aspettavano una tempesta.",
-          "passage": "Der See im Falmertal ist fast das ganze Jahr trocken. Auf dem Boden liegen schwere Steine, und hinter jedem Stein sieht man eine lange Spur. Die Steine wandern also, aber niemand hat es je gesehen. Manche glaubten an Stürme, andere an Tiere, wieder andere an einen Witz von Studenten. Nichts davon ließ sich nachweisen, und das Rätsel konnte lange nicht gelöst werden. Dann kam die Forscherin Ilse Marbach mit einem kleinen Team. Sie untersuchten das Phänomen, indem sie zwei Winter lang das Wetter maßen und jede Stunde ein Foto machten. An einem Morgen im Januar hatten sie Glück. Nach langem Regen stand etwas Wasser im See, und in der Nacht war es gefroren. Als die Sonne kam, brach das Eis in viele Stücke. Ein leichter Wind bewegte die auf dem Wasser schwimmenden Eisstücke. Mit ihnen wanderten auch die Steine ganz langsam über den nassen Boden. „Wir hatten auf einen Sturm gewartet“, erzählt Marbach. „An diesem Morgen habe ich den Wind kaum bemerkt.“ Der lange erwartete Fachartikel erschien ein Jahr später. Fertig ist die Arbeit aber noch nicht. Auch in anderen trockenen Seen findet man solche Spuren, und dort muss die Erklärung erst geprüft werden.",
+          "explanation": "Il luogo e le persone sono inventati, la spiegazione no: in un lago asciutto i ricercatori hanno osservato davvero pietre spinte dal ghiaccio sottile. «der Stein» = la pietra, «das Eisstück» = il pezzo di ghiaccio, «der Streich» = lo scherzo fatto a qualcuno. Nel testo trovi «ließ sich nachweisen», «konnte nicht gelöst werden», «indem sie … maßen» e «die auf dem Wasser schwimmenden Eisstücke». L'ultima risposta si ricava dalle parole di Marbach: aspettavano una tempesta.",
+          "passage": "Der See im Falmertal ist fast das ganze Jahr trocken. Auf dem Boden liegen schwere Steine, und hinter jedem Stein sieht man eine lange Spur. Die Steine wandern also, aber niemand hat es je gesehen. Manche glaubten an Stürme, andere an Tiere, wieder andere an einen Streich von Studenten. Nichts davon ließ sich nachweisen, und das Rätsel konnte lange nicht gelöst werden. Dann kam die Forscherin Ilse Marbach mit einem kleinen Team. Sie untersuchten das Phänomen, indem sie zwei Winter lang Wind und Temperatur maßen und jede Stunde ein Foto machten. An einem Morgen im Januar hatten sie Glück. Nach langem Regen stand etwas Wasser im See, und in der Nacht war es gefroren. Als die Sonne kam, brach das Eis in viele Stücke. Ein leichter Wind bewegte die auf dem Wasser schwimmenden Eisstücke. Mit ihnen wanderten auch die Steine ganz langsam über den nassen Boden. „Wir hatten auf einen Sturm gewartet“, erzählt Marbach. „An diesem Morgen habe ich den Wind kaum bemerkt.“ Der lange erwartete Fachartikel erschien ein Jahr später. Fertig ist die Arbeit aber noch nicht. Auch in anderen trockenen Seen findet man solche Spuren, und dort muss die Erklärung erst geprüft werden.",
           "questions": [
             {
               "prompt": "Perché il mistero restò a lungo senza soluzione?",
@@ -3395,7 +3447,7 @@
             {
               "prompt": "Come ha lavorato il gruppo di Ilse Marbach?",
               "options": [
-                "Ha misurato il tempo atmosferico e fatto una foto ogni ora.",
+                "Ha misurato vento e temperatura e fatto una foto ogni ora.",
                 "Ha spostato le pietre e misurato le tracce.",
                 "Ha intervistato gli abitanti della valle."
               ],
