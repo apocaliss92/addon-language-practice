@@ -1,0 +1,3399 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B2",
+  "id": "wirtschaft-verstehen",
+  "title": "Capire l'economia",
+  "lessons": [
+    {
+      "id": "um-zehn-prozent-gestiegen",
+      "title": "Aumentato del dieci per cento",
+      "canDo": "So descrivere un grafico.",
+      "topic": "work",
+      "grammar": "Per descrivere un cambiamento il tedesco usa tre preposizioni, ognuna con un compito. «um» dice la differenza: «Die Miete ist um 50 Euro gestiegen», è aumentata di 50 euro. «auf» dice il risultato: «auf 550 Euro», a 550 euro. «von» dice il punto di partenza: «von 500 Euro», da 500 euro. Tutte insieme: «Die Miete ist um 50 Euro gestiegen, von 500 auf 550 Euro». Attenzione all'italiano «di»: con un verbo come «steigen» è «um», non «von». Con un nome si trovano tutti e due: «ein Anstieg um 10 Prozent» e «ein Anstieg von 10 Prozent». Un totale, senza cambiamento, si dice con «sich belaufen auf» + accusativo: «Die Kosten belaufen sich auf 300 Euro». I verbi che indicano un cambiamento formano il Perfekt con «sein»: «ist gestiegen, ist zurückgegangen»; «sich verdoppeln» invece è riflessivo e vuole «haben».",
+      "grammarTag": "numbers-trends",
+      "intro": {
+        "text": "«um» = differenza (di 50 euro), «auf» = risultato (a 550), «von» = partenza (da 500). Un totale: «sich belaufen auf».",
+        "examples": [
+          {
+            "text": "Die Miete ist um 50 Euro gestiegen.",
+            "translation": "L'affitto è aumentato di 50 euro."
+          },
+          {
+            "text": "Die Zahl der Kunden stieg auf 800.",
+            "translation": "Il numero dei clienti salì a 800."
+          },
+          {
+            "text": "Der Preis fiel von 40 auf 30 Euro.",
+            "translation": "Il prezzo scese da 40 a 30 euro."
+          },
+          {
+            "text": "Die Kosten belaufen sich auf 300 Euro.",
+            "translation": "I costi ammontano a 300 euro."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anstieg",
+          "term": "Anstieg",
+          "meaning": "aumento (di prezzi, temperature …)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Anstiege",
+          "examples": [
+            {
+              "text": "Der Anstieg der Preise macht vielen Angst.",
+              "translation": "L'aumento dei prezzi fa paura a molti."
+            },
+            {
+              "text": "Im Mai gab es einen starken Anstieg.",
+              "translation": "A maggio ci fu un forte aumento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umfang",
+          "term": "Umfang",
+          "meaning": "entità, volume (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Umfänge",
+          "examples": [
+            {
+              "text": "Wir kennen den Umfang der Schäden noch nicht.",
+              "translation": "Non conosciamo ancora l'entità dei danni."
+            },
+            {
+              "text": "Der Bericht hat einen Umfang von 40 Seiten.",
+              "translation": "Il rapporto ha un'estensione di 40 pagine."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schwankung",
+          "term": "Schwankung",
+          "meaning": "oscillazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Schwankungen",
+          "examples": [
+            {
+              "text": "Die Preise zeigen starke Schwankungen.",
+              "translation": "I prezzi mostrano forti oscillazioni."
+            },
+            {
+              "text": "Diese Schwankung ist normal.",
+              "translation": "Questa oscillazione è normale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "diagramm",
+          "term": "Diagramm",
+          "meaning": "diagramma, grafico",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Diagramme",
+          "examples": [
+            {
+              "text": "Das Diagramm zeigt den Umsatz.",
+              "translation": "Il diagramma mostra il fatturato."
+            },
+            {
+              "text": "Im Bericht gibt es drei Diagramme.",
+              "translation": "Nel rapporto ci sono tre grafici."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tabelle",
+          "term": "Tabelle",
+          "meaning": "tabella",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Tabellen",
+          "examples": [
+            {
+              "text": "Die Zahlen stehen in der Tabelle.",
+              "translation": "I numeri sono nella tabella."
+            },
+            {
+              "text": "Ich habe eine Tabelle mit allen Ausgaben gemacht.",
+              "translation": "Ho fatto una tabella con tutte le spese."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kurve",
+          "term": "Kurve",
+          "meaning": "curva",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Kurven",
+          "examples": [
+            {
+              "text": "Die Kurve steigt seit Januar.",
+              "translation": "La curva sale da gennaio."
+            },
+            {
+              "text": "Nach der Kurve kommt ein Dorf.",
+              "translation": "Dopo la curva c'è un paese."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "quartal",
+          "term": "Quartal",
+          "meaning": "trimestre (di un anno)",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Quartale",
+          "examples": [
+            {
+              "text": "Das erste Quartal war gut.",
+              "translation": "Il primo trimestre è stato buono."
+            },
+            {
+              "text": "Ein Jahr hat vier Quartale.",
+              "translation": "Un anno ha quattro trimestri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ansteigen",
+          "term": "ansteigen",
+          "meaning": "aumentare, salire",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "angestiegen",
+          "preterite": "stieg an",
+          "examples": [
+            {
+              "text": "Die Temperatur steigt langsam an.",
+              "translation": "La temperatura sale lentamente."
+            },
+            {
+              "text": "Die Mieten sind stark angestiegen.",
+              "translation": "Gli affitti sono molto aumentati."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zurueckgehen",
+          "term": "zurückgehen",
+          "meaning": "diminuire; con «auf» + accusativo: risalire a",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "zurückgegangen",
+          "preterite": "ging zurück",
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Der Umsatz geht seit Monaten zurück.",
+              "translation": "Il fatturato diminuisce da mesi."
+            },
+            {
+              "text": "Diese Tradition geht auf einen alten König zurück.",
+              "translation": "Questa tradizione risale a un antico re."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schrumpfen",
+          "term": "schrumpfen",
+          "meaning": "ridursi, restringersi",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "geschrumpft",
+          "preterite": "schrumpfte",
+          "examples": [
+            {
+              "text": "Das Dorf schrumpft jedes Jahr.",
+              "translation": "Il paese si riduce ogni anno."
+            },
+            {
+              "text": "Der Gewinn ist stark geschrumpft.",
+              "translation": "Il guadagno si è molto ridotto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "belaufen",
+          "term": "belaufen",
+          "meaning": "sich belaufen: ammontare (auf + accusativo: a)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "belaufen",
+          "preterite": "belief",
+          "present": {
+            "du": "beläufst",
+            "er": "beläuft"
+          },
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Der Schaden beläuft sich auf tausend Euro.",
+              "translation": "Il danno ammonta a mille euro."
+            },
+            {
+              "text": "Die Ausgaben beliefen sich auf zwei Millionen.",
+              "translation": "Le spese ammontavano a due milioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verdoppeln",
+          "term": "verdoppeln",
+          "meaning": "raddoppiare (qualcosa); sich verdoppeln: raddoppiare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verdoppelt",
+          "preterite": "verdoppelte",
+          "examples": [
+            {
+              "text": "Der Preis hat sich verdoppelt.",
+              "translation": "Il prezzo è raddoppiato."
+            },
+            {
+              "text": "Die Firma hat ihren Gewinn verdoppelt.",
+              "translation": "La ditta ha raddoppiato il suo guadagno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "stagnieren",
+          "term": "stagnieren",
+          "meaning": "ristagnare, non crescere",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "stagniert",
+          "preterite": "stagnierte",
+          "examples": [
+            {
+              "text": "Die Löhne stagnieren seit Jahren.",
+              "translation": "Gli stipendi ristagnano da anni."
+            },
+            {
+              "text": "Der Verkauf hat im Winter stagniert.",
+              "translation": "In inverno le vendite sono rimaste ferme."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "rasant",
+          "term": "rasant",
+          "meaning": "rapidissimo",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Stadt wächst rasant.",
+              "translation": "La città cresce rapidissimamente."
+            },
+            {
+              "text": "Das war ein rasanter Anstieg.",
+              "translation": "È stato un aumento rapidissimo."
+            }
+          ],
+          "comparative": "rasanter",
+          "superlative": "am rasantesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "geringfuegig",
+          "term": "geringfügig",
+          "meaning": "lieve, minimo",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Es gibt nur geringfügige Schwankungen.",
+              "translation": "Ci sono solo lievi oscillazioni."
+            },
+            {
+              "text": "Die Preise sind geringfügig gefallen.",
+              "translation": "I prezzi sono scesi di poco."
+            }
+          ],
+          "comparative": "geringfügiger",
+          "superlative": "am geringfügigsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "diagramm"
+          ],
+          "explanation": "«von» dice da dove si parte, «auf» dove si arriva. La differenza sarebbe «um 10»: «um 10 auf 50».",
+          "prompt": "Prima i clienti erano 40, ora sono 50. Quale frase descrive bene il diagramma?",
+          "optionsIn": "learned",
+          "options": [
+            "Im Diagramm stieg die Zahl der Kunden um 40 auf 50.",
+            "Im Diagramm stieg die Zahl der Kunden von 40 um 50.",
+            "Im Diagramm stieg die Zahl der Kunden von 40 auf 50.",
+            "Im Diagramm stieg die Zahl der Kunden auf 40 von 50."
+          ],
+          "answer": 2,
+          "id": "um-zehn-prozent-gestiegen-c-diagramm",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ansteigen"
+          ],
+          "explanation": "La differenza vuole «um». «auf 5 Prozent» direbbe invece che si è arrivati al 5 per cento.",
+          "prompt": "Die Mieten sind in einem Jahr ___ 5 Prozent angestiegen. (di: la differenza)",
+          "answers": [
+            "um"
+          ],
+          "full": "Die Mieten sind in einem Jahr um 5 Prozent angestiegen.",
+          "id": "um-zehn-prozent-gestiegen-f-ansteigen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "auf",
+            "von",
+            "bis"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "zurueckgehen"
+          ],
+          "explanation": "«del 10 per cento» = «um 10 Prozent». «zurückgehen» forma il Perfekt con «sein»: «ist zurückgegangen».",
+          "prompt": "Il fatturato è diminuito del 10 per cento.",
+          "answers": [
+            "Der Umsatz ist um 10 Prozent zurückgegangen.",
+            "Der Umsatz ist um 10 Prozent gesunken.",
+            "Der Umsatz ist um 10 Prozent gefallen.",
+            "Der Umsatz ist um zehn Prozent zurückgegangen.",
+            "Der Umsatz ist um zehn Prozent gesunken.",
+            "Der Umsatz ist um zehn Prozent gefallen.",
+            "Der Umsatz sank um 10 Prozent.",
+            "Der Umsatz sank um zehn Prozent.",
+            "Der Umsatz fiel um 10 Prozent.",
+            "Der Umsatz fiel um zehn Prozent.",
+            "Der Umsatz ging um 10 Prozent zurück.",
+            "Der Umsatz ging um zehn Prozent zurück.",
+            "Der Umsatz hat um 10 Prozent abgenommen.",
+            "Der Umsatz hat um zehn Prozent abgenommen.",
+            "Der Umsatz nahm um 10 Prozent ab.",
+            "Der Umsatz nahm um zehn Prozent ab."
+          ],
+          "full": "Der Umsatz ist um 10 Prozent zurückgegangen.",
+          "id": "um-zehn-prozent-gestiegen-t-zurueckgehen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "tabelle"
+          ],
+          "explanation": "«die Hälfte» + genitivo: «der Mitarbeiter». «die Hälfte» è femminile singolare, perciò «arbeitet»; si sente anche il plurale.",
+          "prompt": "«Secondo la tabella metà dei dipendenti lavora a casa.» Che cosa manca? «Laut der Tabelle arbeitet ___ zu Hause.»",
+          "optionsIn": "learned",
+          "options": [
+            "die Hälfte der Mitarbeiter",
+            "der Hälfte der Mitarbeiter",
+            "die Hälfte den Mitarbeitern",
+            "das Halbe der Mitarbeiter"
+          ],
+          "answer": 0,
+          "id": "um-zehn-prozent-gestiegen-c-tabelle",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "numbers-fractions-percent"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "belaufen"
+          ],
+          "explanation": "«sich belaufen auf» + accusativo dà un totale. Qui niente aumenta: «auf» fa parte del verbo.",
+          "prompt": "Le spese ammontano a due milioni di euro.",
+          "words": [
+            "sich",
+            "Millionen",
+            "Die",
+            "Ausgaben",
+            "zwei",
+            "belaufen",
+            "auf",
+            "Euro"
+          ],
+          "answer": [
+            "Die",
+            "Ausgaben",
+            "belaufen",
+            "sich",
+            "auf",
+            "zwei",
+            "Millionen",
+            "Euro"
+          ],
+          "orders": [
+            [
+              "auf",
+              "zwei",
+              "Millionen",
+              "Euro",
+              "belaufen",
+              "sich",
+              "Die",
+              "Ausgaben"
+            ]
+          ],
+          "id": "um-zehn-prozent-gestiegen-r-belaufen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kurve"
+          ],
+          "explanation": "Verbo forte: «fallen, fiel, ist gefallen». Anche «steigen, stieg» cambia vocale.",
+          "prompt": "Zuerst stieg die Kurve, dann ___ sie wieder. (fallen: preterito)",
+          "answers": [
+            "fiel"
+          ],
+          "full": "Zuerst stieg die Kurve, dann fiel sie wieder.",
+          "id": "um-zehn-prozent-gestiegen-f-kurve",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "fallte",
+            "fällt",
+            "gefallen"
+          ],
+          "grammarTag": "preterite-strong-groups"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "quartal"
+          ],
+          "explanation": "«ein Drittel» + genitivo: «der Kunden». Il verbo può stare al singolare, con «Drittel», o al plurale, con «Kunden».",
+          "prompt": "Nel primo trimestre un terzo dei clienti è venuto dall'estero.",
+          "answers": [
+            "Im ersten Quartal kam ein Drittel der Kunden aus dem Ausland.",
+            "Im ersten Quartal kamen ein Drittel der Kunden aus dem Ausland.",
+            "Im ersten Quartal ist ein Drittel der Kunden aus dem Ausland gekommen.",
+            "Im ersten Quartal sind ein Drittel der Kunden aus dem Ausland gekommen.",
+            "Ein Drittel der Kunden kam im ersten Quartal aus dem Ausland.",
+            "Ein Drittel der Kunden kamen im ersten Quartal aus dem Ausland.",
+            "Ein Drittel der Kunden ist im ersten Quartal aus dem Ausland gekommen.",
+            "Ein Drittel der Kunden sind im ersten Quartal aus dem Ausland gekommen."
+          ],
+          "full": "Im ersten Quartal kam ein Drittel der Kunden aus dem Ausland.",
+          "id": "um-zehn-prozent-gestiegen-t-quartal",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "numbers-fractions-percent"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "stagnieren"
+          ],
+          "explanation": "«stagnieren» = restare fermo, senza crescere. «ein Quartal» sono tre mesi, quindi tre trimestri fanno nove mesi.",
+          "prompt": "«Der Umsatz stagniert seit drei Quartalen.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Da nove mesi il fatturato cala sempre di più.",
+            "Da tre anni il fatturato cresce poco.",
+            "Tra tre mesi il fatturato crescerà di nuovo.",
+            "Da nove mesi il fatturato non cresce."
+          ],
+          "answer": 3,
+          "id": "um-zehn-prozent-gestiegen-c-stagnieren",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "verdoppeln"
+          ],
+          "explanation": "«sich verdoppeln» vuole «haben» e porta con sé «sich»: «hat sich … verdoppelt». Senza «sich» si raddoppia qualcosa: «Er verdoppelt den Preis».",
+          "prompt": "In cinque anni il numero dei clienti è raddoppiato.",
+          "words": [
+            "Jahren",
+            "Zahl",
+            "In",
+            "fünf",
+            "die",
+            "sich",
+            "hat",
+            "verdoppelt",
+            "Kunden",
+            "der"
+          ],
+          "answer": [
+            "In",
+            "fünf",
+            "Jahren",
+            "hat",
+            "sich",
+            "die",
+            "Zahl",
+            "der",
+            "Kunden",
+            "verdoppelt"
+          ],
+          "orders": [
+            [
+              "die",
+              "Zahl",
+              "der",
+              "Kunden",
+              "hat",
+              "sich",
+              "In",
+              "fünf",
+              "Jahren",
+              "verdoppelt"
+            ],
+            [
+              "In",
+              "fünf",
+              "Jahren",
+              "hat",
+              "die",
+              "Zahl",
+              "der",
+              "Kunden",
+              "sich",
+              "verdoppelt"
+            ]
+          ],
+          "id": "um-zehn-prozent-gestiegen-r-verdoppeln",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "anstieg"
+          ],
+          "explanation": "Verbo forte: «sinken, sank, ist gesunken», come «trinken, trank». Plurale: «sanken».",
+          "prompt": "Nach einem kurzen Anstieg ___ die Preise wieder. (sinken: preterito)",
+          "answers": [
+            "sanken"
+          ],
+          "full": "Nach einem kurzen Anstieg sanken die Preise wieder.",
+          "id": "um-zehn-prozent-gestiegen-f-anstieg",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "sinkten",
+            "sank",
+            "sinken"
+          ],
+          "grammarTag": "preterite-strong-groups"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "schrumpfen"
+          ],
+          "explanation": "Partenza e risultato: «von 40 auf 20». La differenza sarebbe «um 20». Verbo di cambiamento, quindi «ist geschrumpft».",
+          "prompt": "La ditta si è ridotta da 40 a 20 dipendenti.",
+          "answers": [
+            "Die Firma ist von 40 auf 20 Mitarbeiter geschrumpft.",
+            "Die Firma ist von 40 auf 20 Angestellte geschrumpft.",
+            "Die Firma ist von 40 auf 20 Beschäftigte geschrumpft.",
+            "Die Firma ist von 40 auf zwanzig Mitarbeiter geschrumpft.",
+            "Die Firma ist von 40 auf zwanzig Angestellte geschrumpft.",
+            "Die Firma ist von 40 auf zwanzig Beschäftigte geschrumpft.",
+            "Die Firma ist von vierzig auf 20 Mitarbeiter geschrumpft.",
+            "Die Firma ist von vierzig auf 20 Angestellte geschrumpft.",
+            "Die Firma ist von vierzig auf 20 Beschäftigte geschrumpft.",
+            "Die Firma ist von vierzig auf zwanzig Mitarbeiter geschrumpft.",
+            "Die Firma ist von vierzig auf zwanzig Angestellte geschrumpft.",
+            "Die Firma ist von vierzig auf zwanzig Beschäftigte geschrumpft.",
+            "Die Firma schrumpfte von 40 auf 20 Mitarbeiter.",
+            "Die Firma schrumpfte von 40 auf 20 Angestellte.",
+            "Die Firma schrumpfte von 40 auf 20 Beschäftigte.",
+            "Die Firma schrumpfte von 40 auf zwanzig Mitarbeiter.",
+            "Die Firma schrumpfte von 40 auf zwanzig Angestellte.",
+            "Die Firma schrumpfte von 40 auf zwanzig Beschäftigte.",
+            "Die Firma schrumpfte von vierzig auf 20 Mitarbeiter.",
+            "Die Firma schrumpfte von vierzig auf 20 Angestellte.",
+            "Die Firma schrumpfte von vierzig auf 20 Beschäftigte.",
+            "Die Firma schrumpfte von vierzig auf zwanzig Mitarbeiter.",
+            "Die Firma schrumpfte von vierzig auf zwanzig Angestellte.",
+            "Die Firma schrumpfte von vierzig auf zwanzig Beschäftigte."
+          ],
+          "full": "Die Firma ist von 40 auf 20 Mitarbeiter geschrumpft.",
+          "id": "um-zehn-prozent-gestiegen-t-schrumpfen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "rasant",
+            "geringfuegig"
+          ],
+          "explanation": "«rasant» = velocissimo e molto, «geringfügig» = appena un poco. «dagegen» mette a confronto le due cose.",
+          "spoken": "Die Preise für Strom sind rasant gestiegen. Die Löhne sind dagegen nur geringfügig gewachsen.",
+          "options": [
+            "Gli stipendi sono cresciuti più in fretta della corrente.",
+            "Gli stipendi sono cresciuti molto meno della corrente.",
+            "Gli stipendi e la corrente sono cresciuti allo stesso modo.",
+            "Gli stipendi sono diminuiti, la corrente è rimasta uguale."
+          ],
+          "answer": 1,
+          "id": "um-zehn-prozent-gestiegen-h-rasant",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "umfang",
+            "schwankung"
+          ],
+          "explanation": "«der Umfang» è maschile: «den Umfang» all'accusativo. Poi il genitivo plurale: «der Schwankungen».",
+          "spoken": "Niemand kannte den Umfang der Schwankungen.",
+          "answers": [
+            "Niemand kannte den Umfang der Schwankungen."
+          ],
+          "id": "um-zehn-prozent-gestiegen-d-umfang",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "doppelt-so-viel-wie",
+      "title": "Il doppio di",
+      "canDo": "So confrontare quantità e redditi con precisione.",
+      "topic": "work",
+      "grammar": "«Il doppio di» in tedesco è un confronto con «so … wie» e davanti il numero: «doppelt so viel wie», «dreimal so hoch wie», «halb so teuer wie». Dopo «wie» c'è il caso del primo termine: «Sie verdient doppelt so viel wie ich», non «mich». Per dire quanto è grande una differenza si mette una parola davanti al comparativo: «etwas höher» (un po'), «viel höher» (molto), «deutlich höher» (nettamente), «weitaus höher» (di gran lunga). «sehr» non va con il comparativo. «Sempre più» è «immer» + comparativo, una volta sola: «immer teurer», sempre più caro. «Il più … possibile» è «möglichst» + forma base: «möglichst schnell», cioè «so schnell wie möglich». «mehr als» si aggiunge davanti: «mehr als doppelt so viel».",
+      "grammarTag": "comparison-degree",
+      "intro": {
+        "text": "«doppelt so viel wie ich» = il doppio di me. «weitaus höher» = di gran lunga più alto. «immer teurer» = sempre più caro. «möglichst schnell» = il più in fretta possibile.",
+        "examples": [
+          {
+            "text": "Das Haus kostet doppelt so viel wie die Wohnung.",
+            "translation": "La casa costa il doppio dell'appartamento."
+          },
+          {
+            "text": "In der Stadt sind die Mieten weitaus höher.",
+            "translation": "In città gli affitti sono di gran lunga più alti."
+          },
+          {
+            "text": "Das Leben wird immer teurer.",
+            "translation": "La vita diventa sempre più cara."
+          },
+          {
+            "text": "Sie will möglichst wenig ausgeben.",
+            "translation": "Vuole spendere il meno possibile."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wohlstand",
+          "term": "Wohlstand",
+          "meaning": "benessere economico (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Wohlstände",
+          "examples": [
+            {
+              "text": "Der Wohlstand der Stadt kommt vom Hafen.",
+              "translation": "Il benessere della città viene dal porto."
+            },
+            {
+              "text": "Nicht alle leben im Wohlstand.",
+              "translation": "Non tutti vivono nel benessere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kaufkraft",
+          "term": "Kaufkraft",
+          "meaning": "potere d'acquisto (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Kaufkräfte",
+          "examples": [
+            {
+              "text": "Die Inflation schadet der Kaufkraft.",
+              "translation": "L'inflazione danneggia il potere d'acquisto."
+            },
+            {
+              "text": "Hier ist die Kaufkraft hoch.",
+              "translation": "Qui il potere d'acquisto è alto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "reichtum",
+          "term": "Reichtum",
+          "meaning": "ricchezza",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Reichtümer",
+          "examples": [
+            {
+              "text": "Sein Reichtum macht ihn nicht glücklich.",
+              "translation": "La sua ricchezza non lo rende felice."
+            },
+            {
+              "text": "Der König sammelte große Reichtümer.",
+              "translation": "Il re accumulò grandi ricchezze."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gefaelle",
+          "term": "Gefälle",
+          "meaning": "divario; pendenza (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Gefälle",
+          "examples": [
+            {
+              "text": "Das Gefälle zwischen Stadt und Land ist groß.",
+              "translation": "Il divario tra città e campagna è grande."
+            },
+            {
+              "text": "Die Straße hat ein starkes Gefälle.",
+              "translation": "La strada ha una forte pendenza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ungleichheit",
+          "term": "Ungleichheit",
+          "meaning": "disuguaglianza",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Ungleichheiten",
+          "examples": [
+            {
+              "text": "Die Partei kämpft gegen die Ungleichheit.",
+              "translation": "Il partito lotta contro la disuguaglianza."
+            },
+            {
+              "text": "Es gibt noch viele Ungleichheiten.",
+              "translation": "Ci sono ancora molte disuguaglianze."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lebensstandard",
+          "term": "Lebensstandard",
+          "meaning": "tenore di vita",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Lebensstandards",
+          "examples": [
+            {
+              "text": "Der Lebensstandard ist gestiegen.",
+              "translation": "Il tenore di vita è aumentato."
+            },
+            {
+              "text": "Sie möchte ihren Lebensstandard halten.",
+              "translation": "Vuole mantenere il suo tenore di vita."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kluft",
+          "term": "Kluft",
+          "meaning": "spaccatura, abisso (tra due gruppi)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Klüfte",
+          "examples": [
+            {
+              "text": "Die Kluft zwischen Arm und Reich wächst.",
+              "translation": "L'abisso tra ricchi e poveri cresce."
+            },
+            {
+              "text": "Zwischen den Parteien liegt eine tiefe Kluft.",
+              "translation": "Tra i partiti c'è una profonda spaccatura."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "uebersteigen",
+          "term": "übersteigen",
+          "meaning": "superare, eccedere",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "überstiegen",
+          "preterite": "überstieg",
+          "examples": [
+            {
+              "text": "Der Preis übersteigt meine Möglichkeiten.",
+              "translation": "Il prezzo supera le mie possibilità."
+            },
+            {
+              "text": "Die Kosten haben alle Erwartungen überstiegen.",
+              "translation": "I costi hanno superato ogni aspettativa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ausgleichen",
+          "term": "ausgleichen",
+          "meaning": "compensare, pareggiare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgeglichen",
+          "preterite": "glich aus",
+          "examples": [
+            {
+              "text": "Der Gewinn gleicht die Verluste aus.",
+              "translation": "Il guadagno compensa le perdite."
+            },
+            {
+              "text": "Wir haben die höheren Kosten ausgeglichen.",
+              "translation": "Abbiamo compensato i costi più alti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "leisten",
+          "term": "leisten",
+          "meaning": "sich leisten: permettersi (una spesa)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geleistet",
+          "preterite": "leistete",
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Ich kann mir kein Auto leisten.",
+              "translation": "Non posso permettermi un'auto."
+            },
+            {
+              "text": "Wir haben uns eine Reise geleistet.",
+              "translation": "Ci siamo concessi un viaggio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "vielfach",
+          "term": "vielfach",
+          "meaning": "molteplice; come avverbio: spesso, in molti casi",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er dankte für die vielfache Hilfe.",
+              "translation": "Ringraziò per i molti aiuti."
+            },
+            {
+              "text": "Diese Arbeit wird vielfach schlecht bezahlt.",
+              "translation": "Questo lavoro spesso è pagato male."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "wohlhabend",
+          "term": "wohlhabend",
+          "meaning": "benestante",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sie kommt aus einer wohlhabenden Familie.",
+              "translation": "Viene da una famiglia benestante."
+            },
+            {
+              "text": "Ihre Nachbarn sind sehr wohlhabend.",
+              "translation": "I suoi vicini sono molto benestanti."
+            }
+          ],
+          "comparative": "wohlhabender",
+          "superlative": "am wohlhabendsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "betraechtlich",
+          "term": "beträchtlich",
+          "meaning": "considerevole",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das ist ein beträchtlicher Verlust.",
+              "translation": "È una perdita considerevole."
+            },
+            {
+              "text": "Die Kosten sind beträchtlich gestiegen.",
+              "translation": "I costi sono aumentati in modo considerevole."
+            }
+          ],
+          "comparative": "beträchtlicher",
+          "superlative": "am beträchtlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "weitaus",
+          "term": "weitaus",
+          "meaning": "di gran lunga",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Dieses Hotel ist weitaus besser.",
+              "translation": "Questo albergo è di gran lunga migliore."
+            },
+            {
+              "text": "Der Zug ist weitaus schneller als der Bus.",
+              "translation": "Il treno è di gran lunga più veloce dell'autobus."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "annaehernd",
+          "term": "annähernd",
+          "meaning": "all'incirca, quasi",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Es kamen annähernd tausend Menschen.",
+              "translation": "Vennero all'incirca mille persone."
+            },
+            {
+              "text": "Beide sind annähernd gleich groß.",
+              "translation": "Sono grandi quasi uguale."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "kaufkraft"
+          ],
+          "explanation": "«doppelt so» + aggettivo + «wie». Con altri numeri: «dreimal so hoch wie». Servono sia «so» sia «wie».",
+          "prompt": "«Qui il potere d'acquisto è il doppio che là.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Die Kaufkraft ist hier doppelt so hoch dort.",
+            "Die Kaufkraft ist hier doppelt so hoch wie dort.",
+            "Die Kaufkraft ist hier doppelt hoch wie dort.",
+            "Die Kaufkraft ist hier zwei so hoch wie dort."
+          ],
+          "answer": 1,
+          "id": "doppelt-so-viel-wie-c-kaufkraft",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "weitaus"
+          ],
+          "explanation": "Dopo «weitaus» c'è il comparativo. «hoch» perde la «c»: «höher».",
+          "prompt": "In dieser Firma sind die Löhne weitaus ___. (hoch: comparativo)",
+          "answers": [
+            "höher"
+          ],
+          "full": "In dieser Firma sind die Löhne weitaus höher.",
+          "id": "doppelt-so-viel-wie-f-weitaus",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hoch",
+            "hocher",
+            "höchst"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "leisten"
+          ],
+          "explanation": "«sempre meno» = «immer weniger». «sich» qui è dativo: «ich … mir». Il comparativo compare una volta sola.",
+          "prompt": "Posso permettermi sempre meno. (io)",
+          "answers": [
+            "Ich kann mir immer weniger leisten.",
+            "Immer weniger kann ich mir leisten."
+          ],
+          "full": "Ich kann mir immer weniger leisten.",
+          "id": "doppelt-so-viel-wie-t-leisten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "lebensstandard"
+          ],
+          "explanation": "Con «so» o «nicht so» il confronto si fa con «wie». «als» segue il comparativo: «höher als eurer».",
+          "prompt": "Quale parola manca? «Unser Lebensstandard ist nicht so hoch ___ eurer.»",
+          "optionsIn": "learned",
+          "options": [
+            "als",
+            "dass",
+            "von",
+            "wie"
+          ],
+          "answer": 3,
+          "id": "doppelt-so-viel-wie-c-lebensstandard",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "comparison-so-wie"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gefaelle"
+          ],
+          "explanation": "«immer größer» = sempre più grande. «Arm und Reich» è una coppia fissa, con le maiuscole e senza articolo.",
+          "prompt": "Il divario tra poveri e ricchi diventa sempre più grande.",
+          "words": [
+            "Arm",
+            "wird",
+            "und",
+            "Das",
+            "größer",
+            "Gefälle",
+            "zwischen",
+            "Reich",
+            "immer"
+          ],
+          "answer": [
+            "Das",
+            "Gefälle",
+            "zwischen",
+            "Arm",
+            "und",
+            "Reich",
+            "wird",
+            "immer",
+            "größer"
+          ],
+          "orders": [
+            [
+              "immer",
+              "größer",
+              "wird",
+              "Das",
+              "Gefälle",
+              "zwischen",
+              "Arm",
+              "und",
+              "Reich"
+            ]
+          ],
+          "id": "doppelt-so-viel-wie-r-gefaelle",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ungleichheit"
+          ],
+          "explanation": "Un aggettivo breve con «o» prende spesso la dieresi: «groß, größer, am größten». Dopo il comparativo: «als».",
+          "prompt": "Bei uns ist die Ungleichheit ___ als bei euch. (groß: comparativo)",
+          "answers": [
+            "größer"
+          ],
+          "full": "Bei uns ist die Ungleichheit größer als bei euch.",
+          "id": "doppelt-so-viel-wie-f-ungleichheit",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "großer",
+            "groß",
+            "größte"
+          ],
+          "grammarTag": "comparative-irregular"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "wohlhabend"
+          ],
+          "explanation": "«nicht so … wie» + forma base dell'aggettivo. Dopo «wie» resta il nominativo: «deine».",
+          "prompt": "I miei genitori non sono benestanti come i tuoi.",
+          "answers": [
+            "Meine Eltern sind nicht so wohlhabend wie deine.",
+            "Meine Eltern sind nicht so reich wie deine.",
+            "Meine Eltern sind nicht so wohlhabend wie deine Eltern.",
+            "Meine Eltern sind nicht so reich wie deine Eltern.",
+            "Meine Eltern sind nicht so wohlhabend wie die deinen.",
+            "Meine Eltern sind nicht so reich wie die deinen."
+          ],
+          "full": "Meine Eltern sind nicht so wohlhabend wie deine.",
+          "id": "doppelt-so-viel-wie-t-wohlhabend",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "comparison-so-wie"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "annaehernd"
+          ],
+          "explanation": "«annähernd» = quasi, all'incirca. Con i numeri vale come «ungefähr»: «annähernd hundert».",
+          "prompt": "«Die beiden Häuser sind annähernd gleich teuer.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Il prezzo è quasi lo stesso.",
+            "Il prezzo è esattamente lo stesso.",
+            "Una casa costa il doppio dell'altra.",
+            "Le case costano sempre di più."
+          ],
+          "answer": 0,
+          "id": "doppelt-so-viel-wie-c-annaehernd",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "uebersteigen"
+          ],
+          "explanation": "«immer mehr» = sempre di più. «übersteigen» non si divide e vuole «haben», anche se contiene «steigen»: «hat überstiegen».",
+          "prompt": "Le spese superano sempre di più le entrate.",
+          "words": [
+            "Einnahmen",
+            "immer",
+            "die",
+            "Ausgaben",
+            "mehr",
+            "Die",
+            "übersteigen"
+          ],
+          "answer": [
+            "Die",
+            "Ausgaben",
+            "übersteigen",
+            "die",
+            "Einnahmen",
+            "immer",
+            "mehr"
+          ],
+          "id": "doppelt-so-viel-wie-r-uebersteigen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "reichtum"
+          ],
+          "explanation": "«gut, besser, am besten». Qui «nicht immer» vuol dire «non sempre»: «immer» sta con «nicht», non con il comparativo.",
+          "prompt": "Reichtum macht das Leben nicht immer ___. (gut: comparativo)",
+          "answers": [
+            "besser"
+          ],
+          "full": "Reichtum macht das Leben nicht immer besser.",
+          "id": "doppelt-so-viel-wie-f-reichtum",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "guter",
+            "bessere",
+            "am besten"
+          ],
+          "grammarTag": "comparative-irregular"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ausgleichen"
+          ],
+          "explanation": "«möglichst» + forma base: «möglichst schnell». Vuol dire lo stesso «so schnell wie möglich».",
+          "prompt": "Dobbiamo compensare le perdite il più presto possibile.",
+          "answers": [
+            "Wir müssen die Verluste möglichst schnell ausgleichen.",
+            "Wir müssen die Verluste möglichst bald ausgleichen.",
+            "Wir müssen die Verluste so schnell wie möglich ausgleichen.",
+            "Wir müssen die Verluste so bald wie möglich ausgleichen.",
+            "Wir müssen möglichst schnell die Verluste ausgleichen.",
+            "Wir müssen möglichst bald die Verluste ausgleichen.",
+            "Wir müssen so schnell wie möglich die Verluste ausgleichen.",
+            "Wir müssen so bald wie möglich die Verluste ausgleichen."
+          ],
+          "full": "Wir müssen die Verluste möglichst schnell ausgleichen.",
+          "id": "doppelt-so-viel-wie-t-ausgleichen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "kluft",
+            "betraechtlich",
+            "wohlstand"
+          ],
+          "explanation": "«mehr als doppelt so viel wie» = più del doppio di. «beträchtlich» = considerevole: la differenza è grande.",
+          "spoken": "Trotz des Wohlstands ist die Kluft zwischen den Löhnen beträchtlich. Der Chef verdient hier mehr als doppelt so viel wie eine Verkäuferin.",
+          "options": [
+            "Il capo guadagna quasi come una commessa.",
+            "Tutti guadagnano bene, perché la zona è ricca.",
+            "Il capo guadagna più del doppio di una commessa.",
+            "Una commessa guadagna più di prima."
+          ],
+          "answer": 2,
+          "id": "doppelt-so-viel-wie-h-kluft",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "vielfach"
+          ],
+          "explanation": "Qui «vielfach» è un avverbio: spesso, in molti casi. «doppelt so hoch wie früher» = il doppio di prima.",
+          "spoken": "Die Mieten sind vielfach doppelt so hoch wie früher.",
+          "answers": [
+            "Die Mieten sind vielfach doppelt so hoch wie früher."
+          ],
+          "id": "doppelt-so-viel-wie-d-vielfach",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "steigern-oder-steigen",
+      "title": "Aumentare qualcosa o aumentare",
+      "canDo": "So distinguere chi causa un cambiamento da ciò che cambia.",
+      "topic": "work",
+      "grammar": "In italiano «aumentare» va bene per «L'azienda aumenta la produzione» e per «La produzione aumenta». Il tedesco ha due verbi. Chi causa il cambiamento usa un verbo debole con un oggetto all'accusativo e «haben»: «Die Firma steigert den Umsatz», «hat gesteigert». Quello che cambia da solo sta con un verbo forte, senza oggetto e con «sein»: «Der Umsatz steigt», «ist gestiegen». Le coppie più utili: «senken» (abbassare) e «sinken» (calare); «steigern» e «steigen»; «fällen» (abbattere) e «fallen» (cadere); «versenken» (affondare qualcosa) e «versinken» (sprofondare). È lo stesso gioco di «legen» e «liegen», «stellen» e «stehen», solo che lì tutti e due i Perfekt hanno di solito «haben». «erschrecken» esiste due volte: debole con un oggetto, «Der Hund hat mich erschreckt» (mi ha spaventato), e forte senza, «Ich bin erschrocken» (mi sono spaventato).",
+      "grammarTag": "verb-transitive-pairs",
+      "intro": {
+        "text": "Con un oggetto: «senken, steigern, fällen», deboli, con «haben». Senza oggetto: «sinken, steigen, fallen», forti, con «sein».",
+        "examples": [
+          {
+            "text": "Die Firma hat den Umsatz gesteigert.",
+            "translation": "La ditta ha aumentato il fatturato."
+          },
+          {
+            "text": "Der Umsatz ist gestiegen.",
+            "translation": "Il fatturato è aumentato."
+          },
+          {
+            "text": "Die Bank senkt die Zinsen.",
+            "translation": "La banca abbassa i tassi."
+          },
+          {
+            "text": "Die Zinsen sinken.",
+            "translation": "I tassi calano."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "steigern",
+          "term": "steigern",
+          "meaning": "aumentare (qualcosa)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gesteigert",
+          "preterite": "steigerte",
+          "examples": [
+            {
+              "text": "Wir wollen die Produktion steigern.",
+              "translation": "Vogliamo aumentare la produzione."
+            },
+            {
+              "text": "Sie hat ihre Leistung gesteigert.",
+              "translation": "Ha migliorato il suo rendimento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "faellen",
+          "term": "fällen",
+          "meaning": "abbattere (un albero); emettere (una sentenza)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gefällt",
+          "preterite": "fällte",
+          "examples": [
+            {
+              "text": "Man darf diesen Baum nicht fällen.",
+              "translation": "Non si può abbattere questo albero."
+            },
+            {
+              "text": "Das Gericht hat ein Urteil gefällt.",
+              "translation": "Il tribunale ha emesso una sentenza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "versinken",
+          "term": "versinken",
+          "meaning": "sprofondare, affondare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "versunken",
+          "preterite": "versank",
+          "examples": [
+            {
+              "text": "Der Wagen versinkt im Schnee.",
+              "translation": "La macchina sprofonda nella neve."
+            },
+            {
+              "text": "Der Schlüssel ist im See versunken.",
+              "translation": "La chiave è finita in fondo al lago."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erschrecken",
+          "term": "erschrecken",
+          "meaning": "spaventarsi (vor + dativo: per, di); con un oggetto: spaventare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "erschrocken",
+          "preterite": "erschrak",
+          "present": {
+            "du": "erschrickst",
+            "er": "erschrickt"
+          },
+          "governs": {
+            "case": "dative",
+            "preposition": "vor"
+          },
+          "examples": [
+            {
+              "text": "Ich bin vor dem Hund erschrocken.",
+              "translation": "Mi sono spaventato per il cane."
+            },
+            {
+              "text": "Er erschrickt vor jeder Katze.",
+              "translation": "Si spaventa per ogni gatto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verschaerfen",
+          "term": "verschärfen",
+          "meaning": "inasprire, rendere più grave",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verschärft",
+          "preterite": "verschärfte",
+          "examples": [
+            {
+              "text": "Der Streik verschärft die Krise.",
+              "translation": "Lo sciopero aggrava la crisi."
+            },
+            {
+              "text": "Das Parlament hat das Gesetz verschärft.",
+              "translation": "Il parlamento ha inasprito la legge."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "platzen",
+          "term": "platzen",
+          "meaning": "scoppiare; saltare (un accordo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "geplatzt",
+          "preterite": "platzte",
+          "examples": [
+            {
+              "text": "Die Flasche ist im Eis geplatzt.",
+              "translation": "La bottiglia è scoppiata nel ghiaccio."
+            },
+            {
+              "text": "Kurz vor dem Ende platzte der Vertrag.",
+              "translation": "Poco prima della fine l'accordo saltò."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schwaechen",
+          "term": "schwächen",
+          "meaning": "indebolire",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschwächt",
+          "preterite": "schwächte",
+          "examples": [
+            {
+              "text": "Die Krankheit hat ihn geschwächt.",
+              "translation": "La malattia lo ha indebolito."
+            },
+            {
+              "text": "Hohe Preise schwächen den Verkauf.",
+              "translation": "I prezzi alti indeboliscono le vendite."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "staerken",
+          "term": "stärken",
+          "meaning": "rafforzare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gestärkt",
+          "preterite": "stärkte",
+          "examples": [
+            {
+              "text": "Sport stärkt das Herz.",
+              "translation": "Lo sport rafforza il cuore."
+            },
+            {
+              "text": "Der Erfolg hat die Partei gestärkt.",
+              "translation": "Il successo ha rafforzato il partito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rezession",
+          "term": "Rezession",
+          "meaning": "recessione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Rezessionen",
+          "examples": [
+            {
+              "text": "Das Land steckt in einer Rezession.",
+              "translation": "Il paese è in recessione."
+            },
+            {
+              "text": "Nach der Rezession kamen bessere Jahre.",
+              "translation": "Dopo la recessione vennero anni migliori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "aufschwung",
+          "term": "Aufschwung",
+          "meaning": "ripresa, slancio",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Aufschwünge",
+          "examples": [
+            {
+              "text": "Alle hoffen auf einen Aufschwung.",
+              "translation": "Tutti sperano in una ripresa."
+            },
+            {
+              "text": "Der Aufschwung brachte neue Arbeitsplätze.",
+              "translation": "La ripresa portò nuovi posti di lavoro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "konjunktur",
+          "term": "Konjunktur",
+          "meaning": "congiuntura (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Konjunkturen",
+          "examples": [
+            {
+              "text": "Die Konjunktur ist im Moment schwach.",
+              "translation": "La congiuntura al momento è debole."
+            },
+            {
+              "text": "Eine gute Konjunktur hilft allen.",
+              "translation": "Una buona congiuntura aiuta tutti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "arbeitsmarkt",
+          "term": "Arbeitsmarkt",
+          "meaning": "mercato del lavoro",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Arbeitsmärkte",
+          "examples": [
+            {
+              "text": "Der Arbeitsmarkt braucht junge Leute.",
+              "translation": "Il mercato del lavoro ha bisogno di giovani."
+            },
+            {
+              "text": "Sie hat gute Chancen auf dem Arbeitsmarkt.",
+              "translation": "Ha buone possibilità sul mercato del lavoro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "defizit",
+          "term": "Defizit",
+          "meaning": "deficit",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Defizite",
+          "examples": [
+            {
+              "text": "Das Defizit der Stadt ist groß.",
+              "translation": "Il deficit della città è grande."
+            },
+            {
+              "text": "Die Firma konnte ihr Defizit ausgleichen.",
+              "translation": "La ditta è riuscita a pareggiare il suo deficit."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "stabil",
+          "term": "stabil",
+          "meaning": "stabile, solido",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Preise bleiben stabil.",
+              "translation": "I prezzi restano stabili."
+            },
+            {
+              "text": "Der Stuhl ist nicht stabil.",
+              "translation": "La sedia non è solida."
+            }
+          ],
+          "comparative": "stabiler",
+          "superlative": "am stabilsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ruecklaeufig",
+          "term": "rückläufig",
+          "meaning": "in calo",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Zahl der Unfälle ist rückläufig.",
+              "translation": "Il numero degli incidenti è in calo."
+            },
+            {
+              "text": "Wir sehen eine rückläufige Nachfrage.",
+              "translation": "Vediamo una domanda in calo."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "steigern"
+          ],
+          "explanation": "C'è un oggetto, «die Produktion»: serve il verbo debole «steigern», con «haben». Senza oggetto: «Die Produktion ist gestiegen».",
+          "prompt": "«La ditta ha aumentato la produzione.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Die Firma hat die Produktion gestiegen.",
+            "Die Firma ist die Produktion gestiegen.",
+            "Die Firma ist die Produktion gesteigert.",
+            "Die Firma hat die Produktion gesteigert."
+          ],
+          "answer": 3,
+          "id": "steigern-oder-steigen-c-steigern",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "faellen"
+          ],
+          "explanation": "Il vicino lo abbatte: «fällen», debole, «hat gefällt». L'albero che cade da solo «ist gefallen». «gefällt» è anche una forma di «gefallen» (piacere).",
+          "prompt": "Gestern hat der Nachbar den alten Baum ___. (abbattere: participio)",
+          "answers": [
+            "gefällt"
+          ],
+          "full": "Gestern hat der Nachbar den alten Baum gefällt.",
+          "id": "steigern-oder-steigen-f-faellen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "gefallen",
+            "gefallt",
+            "fällt"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "erschrecken"
+          ],
+          "explanation": "C'è un oggetto, «mich»: forma debole, «hat erschreckt». Senza oggetto: «Ich bin erschrocken», mi sono spaventato.",
+          "prompt": "Il cane mi ha spaventato.",
+          "answers": [
+            "Der Hund hat mich erschreckt.",
+            "Der Hund erschreckte mich.",
+            "Der Hund hat mir Angst gemacht."
+          ],
+          "full": "Der Hund hat mich erschreckt.",
+          "id": "steigern-oder-steigen-t-erschrecken",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "stabil"
+          ],
+          "explanation": "C'è un oggetto e un movimento verso il tavolo: «stellen» + accusativo. La lampada poi «steht auf dem Tisch».",
+          "prompt": "Quale parola manca? «Sie ___ die Lampe auf den stabilen Tisch.»",
+          "optionsIn": "learned",
+          "options": [
+            "steht",
+            "stellt",
+            "liegt",
+            "sitzt"
+          ],
+          "answer": 1,
+          "id": "steigern-oder-steigen-c-stabil",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "position-verbs"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "versinken"
+          ],
+          "explanation": "Nessun oggetto: verbo forte, «versinken, versank, ist versunken». Chi affonda una nave, invece, «hat sie versenkt».",
+          "prompt": "La nave è affondata nel mare.",
+          "words": [
+            "ist",
+            "versunken",
+            "Schiff",
+            "im",
+            "Das",
+            "Meer"
+          ],
+          "answer": [
+            "Das",
+            "Schiff",
+            "ist",
+            "im",
+            "Meer",
+            "versunken"
+          ],
+          "orders": [
+            [
+              "im",
+              "Meer",
+              "ist",
+              "Das",
+              "Schiff",
+              "versunken"
+            ]
+          ],
+          "id": "steigern-oder-steigen-r-versinken",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "platzen"
+          ],
+          "explanation": "«platzen» indica un cambiamento e non ha oggetto: Perfekt con «sein». Di un contratto o di un appuntamento: è saltato.",
+          "prompt": "Der Vertrag ___ gestern geplatzt. (Perfekt: ausiliare)",
+          "answers": [
+            "ist"
+          ],
+          "full": "Der Vertrag ist gestern geplatzt.",
+          "id": "steigern-oder-steigen-f-platzen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hat",
+            "wird",
+            "sind"
+          ],
+          "grammarTag": "perfect-haben-or-sein"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "aufschwung"
+          ],
+          "explanation": "Nessuno lo sta mettendo giù: «liegen» + dativo, «auf dem Tisch». «legen» vorrebbe un oggetto e l'accusativo: «Ich lege ihn auf den Tisch».",
+          "prompt": "Il rapporto sulla ripresa è sul tavolo.",
+          "answers": [
+            "Der Bericht über den Aufschwung liegt auf dem Tisch.",
+            "Der Bericht über den Aufschwung ist auf dem Tisch.",
+            "Der Bericht zum Aufschwung liegt auf dem Tisch.",
+            "Der Bericht zum Aufschwung ist auf dem Tisch.",
+            "Auf dem Tisch liegt der Bericht über den Aufschwung.",
+            "Auf dem Tisch liegt der Bericht zum Aufschwung."
+          ],
+          "full": "Der Bericht über den Aufschwung liegt auf dem Tisch.",
+          "id": "steigern-oder-steigen-t-aufschwung",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "position-verbs"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "rezession",
+            "ruecklaeufig"
+          ],
+          "explanation": "«rückläufig» = in calo: descrive quello che cambia, come «sinken». Non dice chi ne è la causa.",
+          "prompt": "«In der Rezession war der Umsatz rückläufig.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Durante la recessione il fatturato è rimasto stabile.",
+            "Dopo la recessione il fatturato è tornato a crescere.",
+            "Durante la recessione il fatturato calava.",
+            "La recessione è finita grazie al fatturato."
+          ],
+          "answer": 2,
+          "id": "steigern-oder-steigen-c-rezession",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "staerken"
+          ],
+          "explanation": "«stärken» ha un oggetto, «die Nachfrage»: verbo debole con «haben». Viene da «stark», come «schwächen» da «schwach».",
+          "prompt": "I tassi bassi hanno rafforzato la domanda.",
+          "words": [
+            "gestärkt",
+            "Niedrige",
+            "Zinsen",
+            "haben",
+            "Nachfrage",
+            "die"
+          ],
+          "answer": [
+            "Niedrige",
+            "Zinsen",
+            "haben",
+            "die",
+            "Nachfrage",
+            "gestärkt"
+          ],
+          "id": "steigern-oder-steigen-r-staerken",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "arbeitsmarkt"
+          ],
+          "explanation": "«werden» indica un cambiamento: «ist geworden». Il soggetto è «die Lage», singolare.",
+          "prompt": "Auf dem Arbeitsmarkt ___ die Lage besser geworden. (Perfekt: ausiliare)",
+          "answers": [
+            "ist"
+          ],
+          "full": "Auf dem Arbeitsmarkt ist die Lage besser geworden.",
+          "id": "steigern-oder-steigen-f-arbeitsmarkt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hat",
+            "sind",
+            "wird"
+          ],
+          "grammarTag": "perfect-haben-or-sein"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verschaerfen"
+          ],
+          "explanation": "Gli scioperi causano, la crisi subisce: verbo debole con l'accusativo e «haben».",
+          "prompt": "Gli scioperi hanno aggravato la crisi.",
+          "answers": [
+            "Die Streiks haben die Krise verschärft.",
+            "Die Streiks haben die Krise verschlimmert.",
+            "Die Streike haben die Krise verschärft.",
+            "Die Streike haben die Krise verschlimmert.",
+            "Die Streiks verschärften die Krise.",
+            "Die Streiks verschlimmerten die Krise.",
+            "Die Streike verschärften die Krise.",
+            "Die Streike verschlimmerten die Krise."
+          ],
+          "full": "Die Streiks haben die Krise verschärft.",
+          "id": "steigern-oder-steigen-t-verschaerfen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "defizit",
+            "schwaechen"
+          ],
+          "explanation": "«hat … gesenkt»: la città agisce (qui non lo ha fatto). «ist gestiegen»: il deficit cambia. Ascolta bene «senken» e «sinken».",
+          "spoken": "Die Stadt hat ihre Ausgaben nicht gesenkt. Deshalb ist das Defizit weiter gestiegen, und das schwächt die Wirtschaft.",
+          "options": [
+            "La città non ha speso meno e il deficit è cresciuto.",
+            "La città ha speso meno e il deficit è calato.",
+            "La città ha speso meno, ma il deficit è cresciuto.",
+            "La città non ha speso meno, ma il deficit è calato."
+          ],
+          "answer": 0,
+          "id": "steigern-oder-steigen-h-defizit",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "konjunktur"
+          ],
+          "explanation": "«senkt», con la «e»: la banca abbassa qualcosa. «sinkt» non avrebbe un oggetto.",
+          "spoken": "Die Konjunktur ist schwach, obwohl die Bank die Zinsen senkt.",
+          "answers": [
+            "Die Konjunktur ist schwach, obwohl die Bank die Zinsen senkt."
+          ],
+          "id": "steigern-oder-steigen-d-konjunktur",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "die-senkung-der-zinsen",
+      "title": "Il taglio dei tassi",
+      "canDo": "So capire un titolo della pagina economica.",
+      "topic": "work",
+      "grammar": "I testi economici preferiscono i nomi ai verbi. Da «Die Zentralbank senkt die Zinsen» nasce «die Senkung der Zinsen durch die Zentralbank». Tre passi. Il verbo diventa un nome, spesso in «-ung»: «senken» → «die Senkung». L'oggetto diventa un genitivo: «die Zinsen» → «der Zinsen». Chi agisce si aggiunge con «durch» + accusativo: «durch die Zentralbank». Attenzione: nella frase passiva chi agisce sta di solito con «von», «Die Zinsen werden von der Zentralbank gesenkt»; dopo un nome come «Senkung» ci vuole «durch». Il genitivo ha bisogno di un articolo o di un aggettivo: «die Senkung der Steuern», «die Senkung hoher Steuern». Un nome da solo prende «von»: «die Senkung von Steuern». Se il verbo non ha un oggetto, il genitivo è il soggetto: «der Anstieg der Preise». I titoli tolgono anche gli articoli e gli ausiliari: „Abbau von 300 Stellen geplant“.",
+      "grammarTag": "nominalisation-genitive-agent",
+      "intro": {
+        "text": "Verbo → nome, oggetto → genitivo, chi agisce → «durch» + accusativo: «die Senkung der Zinsen durch die Zentralbank».",
+        "examples": [
+          {
+            "text": "Die Senkung der Zinsen durch die Zentralbank hilft den Firmen.",
+            "translation": "Il taglio dei tassi da parte della banca centrale aiuta le aziende."
+          },
+          {
+            "text": "Viele sind gegen die Erhöhung der Steuern.",
+            "translation": "Molti sono contrari all'aumento delle tasse."
+          },
+          {
+            "text": "Die Abschaffung von Gebühren kostet viel Geld.",
+            "translation": "L'abolizione di tariffe costa molto denaro."
+          },
+          {
+            "text": "Der Anstieg der Preise macht Sorgen.",
+            "translation": "L'aumento dei prezzi preoccupa."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "senkung",
+          "term": "Senkung",
+          "meaning": "riduzione, taglio (di tasse, prezzi …)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Senkungen",
+          "examples": [
+            {
+              "text": "Die Senkung der Preise war richtig.",
+              "translation": "La riduzione dei prezzi è stata giusta."
+            },
+            {
+              "text": "Wir hoffen auf eine Senkung der Miete.",
+              "translation": "Speriamo in una riduzione dell'affitto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erhoehung",
+          "term": "Erhöhung",
+          "meaning": "aumento (deciso da qualcuno)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Erhöhungen",
+          "examples": [
+            {
+              "text": "Sie fordern eine Erhöhung der Löhne.",
+              "translation": "Chiedono un aumento degli stipendi."
+            },
+            {
+              "text": "Die Erhöhung gilt ab Mai.",
+              "translation": "L'aumento vale da maggio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "steigerung",
+          "term": "Steigerung",
+          "meaning": "incremento",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Steigerungen",
+          "examples": [
+            {
+              "text": "Das ist eine Steigerung um 20 Prozent.",
+              "translation": "È un incremento del 20 per cento."
+            },
+            {
+              "text": "Eine Steigerung der Produktion ist möglich.",
+              "translation": "Un incremento della produzione è possibile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "foerderung",
+          "term": "Förderung",
+          "meaning": "promozione, sostegno (anche in denaro) (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Förderungen",
+          "examples": [
+            {
+              "text": "Die Förderung junger Künstler ist wichtig.",
+              "translation": "Il sostegno ai giovani artisti è importante."
+            },
+            {
+              "text": "Das Projekt bekommt eine Förderung.",
+              "translation": "Il progetto riceve una sovvenzione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abschaffung",
+          "term": "Abschaffung",
+          "meaning": "abolizione (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Abschaffungen",
+          "examples": [
+            {
+              "text": "Viele fordern die Abschaffung dieser Regel.",
+              "translation": "Molti chiedono l'abolizione di questa regola."
+            },
+            {
+              "text": "Die Abschaffung der Gebühr freut alle.",
+              "translation": "L'abolizione della tariffa fa piacere a tutti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einfuehrung",
+          "term": "Einführung",
+          "meaning": "introduzione (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Einführungen",
+          "examples": [
+            {
+              "text": "Die Einführung der neuen Regel war schwierig.",
+              "translation": "L'introduzione della nuova regola fu difficile."
+            },
+            {
+              "text": "Der Kurs beginnt mit einer kurzen Einführung.",
+              "translation": "Il corso comincia con una breve introduzione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abbau",
+          "term": "Abbau",
+          "meaning": "riduzione, smantellamento (in questo senso senza plurale)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Abbau von Stellen macht Angst.",
+              "translation": "Il taglio di posti di lavoro fa paura."
+            },
+            {
+              "text": "Sport hilft beim Abbau von Stress.",
+              "translation": "Lo sport aiuta a ridurre lo stress."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "haushaltsplan",
+          "term": "Haushaltsplan",
+          "meaning": "bilancio di previsione",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Haushaltspläne",
+          "examples": [
+            {
+              "text": "Der Haushaltsplan der Stadt ist fertig.",
+              "translation": "Il bilancio di previsione della città è pronto."
+            },
+            {
+              "text": "Das Parlament diskutiert über den Haushaltsplan.",
+              "translation": "Il parlamento discute del bilancio di previsione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "subvention",
+          "term": "Subvention",
+          "meaning": "sovvenzione (statale)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Subventionen",
+          "examples": [
+            {
+              "text": "Die Bauern bekommen Subventionen.",
+              "translation": "I contadini ricevono sovvenzioni."
+            },
+            {
+              "text": "Ohne diese Subvention muss das Theater schließen.",
+              "translation": "Senza questa sovvenzione il teatro deve chiudere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zentralbank",
+          "term": "Zentralbank",
+          "meaning": "banca centrale",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Zentralbanken",
+          "examples": [
+            {
+              "text": "Die Zentralbank kämpft gegen die Inflation.",
+              "translation": "La banca centrale lotta contro l'inflazione."
+            },
+            {
+              "text": "Die Zentralbanken haben schnell reagiert.",
+              "translation": "Le banche centrali hanno reagito in fretta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "leitzins",
+          "term": "Leitzins",
+          "meaning": "tasso di riferimento",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Leitzinsen",
+          "examples": [
+            {
+              "text": "Der Leitzins bleibt gleich.",
+              "translation": "Il tasso di riferimento resta uguale."
+            },
+            {
+              "text": "Die Zentralbank hat den Leitzins erhöht.",
+              "translation": "La banca centrale ha alzato il tasso di riferimento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "subventionieren",
+          "term": "subventionieren",
+          "meaning": "sovvenzionare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "subventioniert",
+          "preterite": "subventionierte",
+          "examples": [
+            {
+              "text": "Der Staat subventioniert die Züge.",
+              "translation": "Lo Stato sovvenziona i treni."
+            },
+            {
+              "text": "Früher hat man hier Milch subventioniert.",
+              "translation": "Un tempo qui si sovvenzionava il latte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "kuerzen",
+          "term": "kürzen",
+          "meaning": "tagliare, accorciare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gekürzt",
+          "preterite": "kürzte",
+          "examples": [
+            {
+              "text": "Die Regierung kürzt die Ausgaben.",
+              "translation": "Il governo taglia le spese."
+            },
+            {
+              "text": "Ich habe den Text gekürzt.",
+              "translation": "Ho accorciato il testo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "staatlich",
+          "term": "staatlich",
+          "meaning": "statale",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das ist eine staatliche Schule.",
+              "translation": "È una scuola statale."
+            },
+            {
+              "text": "Er bekommt staatliche Hilfe.",
+              "translation": "Riceve aiuti statali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "wirtschaftlich",
+          "term": "wirtschaftlich",
+          "meaning": "economico (che riguarda l'economia; che consuma poco)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die wirtschaftliche Lage ist gut.",
+              "translation": "La situazione economica è buona."
+            },
+            {
+              "text": "Dieses Auto ist sehr wirtschaftlich.",
+              "translation": "Quest'auto consuma poco."
+            }
+          ],
+          "comparative": "wirtschaftlicher",
+          "superlative": "am wirtschaftlichsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "senkung",
+            "zentralbank"
+          ],
+          "explanation": "L'oggetto diventa genitivo: «der Zinsen». Chi agisce prende «durch» + accusativo: «durch die Zentralbank».",
+          "prompt": "«Die Zentralbank senkt die Zinsen.» Quale titolo dice la stessa cosa?",
+          "optionsIn": "learned",
+          "options": [
+            "Senkung der Zentralbank durch die Zinsen",
+            "Senkung die Zinsen durch die Zentralbank",
+            "Senkung der Zinsen durch die Zentralbank",
+            "Senkung der Zinsen durch der Zentralbank"
+          ],
+          "answer": 2,
+          "id": "die-senkung-der-zinsen-c-senkung",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "abschaffung"
+          ],
+          "explanation": "Il nome che segue è al genitivo; femminile: «der Steuer». Viene da «Man schafft die Steuer ab».",
+          "prompt": "Die Abschaffung ___ Steuer freut viele Bürger. (die Steuer: articolo)",
+          "answers": [
+            "der"
+          ],
+          "full": "Die Abschaffung der Steuer freut viele Bürger.",
+          "id": "die-senkung-der-zinsen-f-abschaffung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "die",
+            "des",
+            "den"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "erhoehung"
+          ],
+          "explanation": "«da parte del governo» dopo un nome d'azione = «durch die Regierung». Le tasse, oggetto del verbo, stanno al genitivo plurale: «der Steuern».",
+          "prompt": "L'aumento delle tasse da parte del governo è un errore.",
+          "answers": [
+            "Die Erhöhung der Steuern durch die Regierung ist ein Fehler.",
+            "Die Steuererhöhung durch die Regierung ist ein Fehler."
+          ],
+          "full": "Die Erhöhung der Steuern durch die Regierung ist ein Fehler.",
+          "id": "die-senkung-der-zinsen-t-erhoehung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "haushaltsplan"
+          ],
+          "explanation": "Genitivo maschile: articolo «des» e nome con «-s» o «-es». Il femminile e il plurale hanno «der» e il nome non prende niente.",
+          "prompt": "Quale forma manca? «Viele kritisieren die Zahlen ___.» (der Haushaltsplan)",
+          "optionsIn": "learned",
+          "options": [
+            "des Haushaltsplans",
+            "dem Haushaltsplan",
+            "des Haushaltsplan",
+            "der Haushaltsplans"
+          ],
+          "answer": 0,
+          "id": "die-senkung-der-zinsen-c-haushaltsplan",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "genitive-articles"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "einfuehrung"
+          ],
+          "explanation": "Prima il genitivo, attaccato al nome: «des neuen Gesetzes». Poi «durch» + accusativo. Il verbo viene solo dopo tutto il gruppo.",
+          "prompt": "L'introduzione della nuova legge da parte del parlamento richiede tempo.",
+          "words": [
+            "braucht",
+            "Zeit",
+            "das",
+            "des",
+            "Die",
+            "neuen",
+            "Einführung",
+            "durch",
+            "Gesetzes",
+            "Parlament"
+          ],
+          "answer": [
+            "Die",
+            "Einführung",
+            "des",
+            "neuen",
+            "Gesetzes",
+            "durch",
+            "das",
+            "Parlament",
+            "braucht",
+            "Zeit"
+          ],
+          "orders": [
+            [
+              "Zeit",
+              "braucht",
+              "Die",
+              "Einführung",
+              "des",
+              "neuen",
+              "Gesetzes",
+              "durch",
+              "das",
+              "Parlament"
+            ]
+          ],
+          "id": "die-senkung-der-zinsen-r-einfuehrung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "subventionieren"
+          ],
+          "explanation": "Qui c'è un verbo al passivo: chi agisce sta con «von» + dativo, «vom Staat». Dopo un nome sarebbe «durch den Staat».",
+          "prompt": "Das Theater wird ___ Staat subventioniert. (da + articolo)",
+          "answers": [
+            "vom",
+            "von dem"
+          ],
+          "full": "Das Theater wird vom Staat subventioniert.",
+          "id": "die-senkung-der-zinsen-f-subventionieren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "durch dem",
+            "von",
+            "beim"
+          ],
+          "grammarTag": "passive-agent"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "foerderung"
+          ],
+          "explanation": "Genitivo femminile: «der Förderung». In tedesco l'articolo del genitivo femminile è uguale a quello del dativo.",
+          "prompt": "Lo scopo della sovvenzione non è chiaro.",
+          "answers": [
+            "Das Ziel der Förderung ist nicht klar.",
+            "Das Ziel der Förderung ist unklar.",
+            "Das Ziel der Subvention ist nicht klar.",
+            "Das Ziel der Subvention ist unklar.",
+            "Der Zweck der Förderung ist nicht klar.",
+            "Der Zweck der Förderung ist unklar.",
+            "Der Zweck der Subvention ist nicht klar.",
+            "Der Zweck der Subvention ist unklar.",
+            "Der Sinn der Förderung ist nicht klar.",
+            "Der Sinn der Förderung ist unklar.",
+            "Der Sinn der Subvention ist nicht klar.",
+            "Der Sinn der Subvention ist unklar."
+          ],
+          "full": "Das Ziel der Förderung ist nicht klar.",
+          "id": "die-senkung-der-zinsen-t-foerderung",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "genitive-articles"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "abbau"
+          ],
+          "explanation": "«Abbau von Stellen» = taglio di posti. Nel titolo mancano gli articoli. Senza articolo il numero sta con «von», non al genitivo.",
+          "prompt": "Un titolo: „Firma plant Abbau von 300 Stellen“. Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "L'azienda vuole creare 300 posti nuovi.",
+            "L'azienda ha già licenziato 300 persone.",
+            "L'azienda ha assunto 300 persone.",
+            "L'azienda vuole tagliare 300 posti."
+          ],
+          "answer": 3,
+          "id": "die-senkung-der-zinsen-c-abbau",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "leitzins"
+          ],
+          "explanation": "Genitivo maschile: «des Leitzinses», con «-es» dopo la «s». Il soggetto è «die Erhöhung», singolare: «hat».",
+          "prompt": "L'aumento del tasso di riferimento ha sorpreso tutti.",
+          "words": [
+            "Erhöhung",
+            "überrascht",
+            "Die",
+            "alle",
+            "des",
+            "hat",
+            "Leitzinses"
+          ],
+          "answer": [
+            "Die",
+            "Erhöhung",
+            "des",
+            "Leitzinses",
+            "hat",
+            "alle",
+            "überrascht"
+          ],
+          "orders": [
+            [
+              "alle",
+              "hat",
+              "Die",
+              "Erhöhung",
+              "des",
+              "Leitzinses",
+              "überrascht"
+            ]
+          ],
+          "id": "die-senkung-der-zinsen-r-leitzins",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kuerzen"
+          ],
+          "explanation": "Passivo: chi agisce sta con «von» + dativo, «von der neuen Chefin». Come nome: «die Kürzung der Löhne durch die neue Chefin».",
+          "prompt": "Die Löhne wurden ___ der neuen Chefin gekürzt. (da)",
+          "answers": [
+            "von"
+          ],
+          "full": "Die Löhne wurden von der neuen Chefin gekürzt.",
+          "id": "die-senkung-der-zinsen-f-kuerzen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "durch",
+            "aus",
+            "bei"
+          ],
+          "grammarTag": "passive-agent"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "steigerung"
+          ],
+          "explanation": "Da «die Produktion steigern» nasce «die Steigerung der Produktion»: l'oggetto passa al genitivo.",
+          "prompt": "L'incremento della produzione è importante per la ditta.",
+          "answers": [
+            "Die Steigerung der Produktion ist für die Firma wichtig.",
+            "Die Steigerung der Produktion ist wichtig für die Firma.",
+            "Die Steigerung der Produktion ist für das Unternehmen wichtig.",
+            "Die Steigerung der Produktion ist wichtig für das Unternehmen.",
+            "Die Steigerung der Produktion ist fürs Unternehmen wichtig.",
+            "Die Steigerung der Produktion ist wichtig fürs Unternehmen.",
+            "Eine Steigerung der Produktion ist für die Firma wichtig.",
+            "Eine Steigerung der Produktion ist wichtig für die Firma.",
+            "Eine Steigerung der Produktion ist für das Unternehmen wichtig.",
+            "Eine Steigerung der Produktion ist wichtig für das Unternehmen.",
+            "Eine Steigerung der Produktion ist fürs Unternehmen wichtig.",
+            "Eine Steigerung der Produktion ist wichtig fürs Unternehmen.",
+            "Für die Firma ist die Steigerung der Produktion wichtig.",
+            "Für die Firma ist eine Steigerung der Produktion wichtig.",
+            "Für das Unternehmen ist die Steigerung der Produktion wichtig.",
+            "Für das Unternehmen ist eine Steigerung der Produktion wichtig.",
+            "Fürs Unternehmen ist die Steigerung der Produktion wichtig.",
+            "Fürs Unternehmen ist eine Steigerung der Produktion wichtig."
+          ],
+          "full": "Die Steigerung der Produktion ist für die Firma wichtig.",
+          "id": "die-senkung-der-zinsen-t-steigerung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "subvention",
+            "wirtschaftlich"
+          ],
+          "explanation": "Rifai la frase con il verbo: «Die Regierung senkt die Subventionen». «durch» indica chi taglia, il genitivo che cosa.",
+          "spoken": "Seit der Senkung der Subventionen durch die Regierung haben viele Bauern wirtschaftliche Probleme.",
+          "options": [
+            "I contadini danno meno soldi al governo.",
+            "Il governo dà meno soldi ai contadini.",
+            "Il governo dà più soldi ai contadini.",
+            "I contadini non vogliono più soldi dal governo."
+          ],
+          "answer": 1,
+          "id": "die-senkung-der-zinsen-h-subvention",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "staatlich"
+          ],
+          "explanation": "Genitivo plurale senza articolo: l'aggettivo prende «-er», «staatlicher Museen». Il soggetto è «die Förderung»: «wurde».",
+          "spoken": "Die Förderung staatlicher Museen wurde gekürzt.",
+          "answers": [
+            "Die Förderung staatlicher Museen wurde gekürzt."
+          ],
+          "id": "die-senkung-der-zinsen-d-staatlich",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "folglich-und-somit",
+      "title": "Di conseguenza",
+      "canDo": "So collegare una causa e i suoi effetti in un testo.",
+      "topic": "work",
+      "grammar": "Per dire una conseguenza conosci già «also», «deshalb» e «sodass». I testi scritti hanno altre quattro parole. «folglich» (di conseguenza) e «infolgedessen» (in conseguenza di ciò) collegano un fatto al suo effetto: «Es fehlten Teile, folglich stand die Produktion still». «somit» (così, pertanto) tira una conclusione: «Alle sind da, somit können wir beginnen». «demnach» (dunque, stando a ciò) dice che cosa si ricava da un'informazione: «Das Licht ist aus, demnach ist niemand zu Hause». Sono avverbi: se aprono la frase, il verbo viene subito dopo, come con «deshalb». Possono stare anche dopo il verbo: «Wir können somit beginnen». «sodass» invece introduce una secondaria, con il verbo in fondo. Nel parlato si usano «also» e «deshalb»; «folglich» in una chiacchierata suona rigido. Prima della conseguenza può esserci un punto o una virgola.",
+      "grammarTag": "consecutive-connectors",
+      "intro": {
+        "text": "«folglich, infolgedessen, somit, demnach» + verbo + soggetto. «sodass» + soggetto … verbo in fondo.",
+        "examples": [
+          {
+            "text": "Der Umsatz sank, folglich musste die Firma sparen.",
+            "translation": "Il fatturato calò, di conseguenza la ditta dovette risparmiare."
+          },
+          {
+            "text": "Es gab einen Streik. Infolgedessen fuhren keine Züge.",
+            "translation": "Ci fu uno sciopero. Di conseguenza non circolarono treni."
+          },
+          {
+            "text": "Alle sind da, somit können wir beginnen.",
+            "translation": "Ci siamo tutti, quindi possiamo cominciare."
+          },
+          {
+            "text": "Das Licht ist aus, demnach ist niemand zu Hause.",
+            "translation": "La luce è spenta, dunque non c'è nessuno in casa."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "folglich",
+          "term": "folglich",
+          "meaning": "di conseguenza",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er hat nicht gelernt, folglich hat er die Prüfung nicht bestanden.",
+              "translation": "Non ha studiato, di conseguenza non ha superato l'esame."
+            },
+            {
+              "text": "Die Nachfrage steigt, folglich steigen auch die Preise.",
+              "translation": "La domanda cresce, di conseguenza crescono anche i prezzi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "infolgedessen",
+          "term": "infolgedessen",
+          "meaning": "in conseguenza di ciò",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Es hat lange nicht geregnet. Infolgedessen fehlt Wasser.",
+              "translation": "Non piove da molto. Di conseguenza manca l'acqua."
+            },
+            {
+              "text": "Die Straße war gesperrt, infolgedessen kamen wir zu spät.",
+              "translation": "La strada era chiusa, perciò arrivammo in ritardo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "somit",
+          "term": "somit",
+          "meaning": "così, pertanto",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er ist gesund und kann somit wieder arbeiten.",
+              "translation": "È guarito e può così tornare a lavorare."
+            },
+            {
+              "text": "Die Rechnung ist bezahlt, somit können wir gehen.",
+              "translation": "Il conto è pagato, quindi possiamo andare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "demnach",
+          "term": "demnach",
+          "meaning": "dunque, stando a ciò",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sein Auto ist weg, demnach ist er schon gefahren.",
+              "translation": "La sua auto non c'è, dunque è già partito."
+            },
+            {
+              "text": "Der Zug fährt um acht. Wir haben demnach noch Zeit.",
+              "translation": "Il treno parte alle otto. Abbiamo dunque ancora tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verbraucherschutz",
+          "term": "Verbraucherschutz",
+          "meaning": "tutela dei consumatori (senza plurale)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Verbraucherschutz warnt vor diesem Produkt.",
+              "translation": "L'ente per la tutela dei consumatori mette in guardia da questo prodotto."
+            },
+            {
+              "text": "Sie arbeitet im Verbraucherschutz.",
+              "translation": "Lavora nella tutela dei consumatori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wettbewerb",
+          "term": "Wettbewerb",
+          "meaning": "concorrenza; gara, concorso",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Wettbewerbe",
+          "examples": [
+            {
+              "text": "Der Wettbewerb zwischen den Firmen ist groß.",
+              "translation": "La concorrenza tra le aziende è grande."
+            },
+            {
+              "text": "Sie hat den Wettbewerb gewonnen.",
+              "translation": "Ha vinto il concorso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hersteller",
+          "term": "Hersteller",
+          "meaning": "produttore, fabbricante",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Hersteller",
+          "examples": [
+            {
+              "text": "Der Hersteller gibt zwei Jahre Garantie.",
+              "translation": "Il produttore dà due anni di garanzia."
+            },
+            {
+              "text": "Viele Hersteller haben die Preise erhöht.",
+              "translation": "Molti produttori hanno alzato i prezzi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lieferkette",
+          "term": "Lieferkette",
+          "meaning": "catena di fornitura",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Lieferketten",
+          "examples": [
+            {
+              "text": "Die Lieferkette ist lang und teuer.",
+              "translation": "La catena di fornitura è lunga e costosa."
+            },
+            {
+              "text": "Wir kontrollieren unsere Lieferketten.",
+              "translation": "Controlliamo le nostre catene di fornitura."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "engpass",
+          "term": "Engpass",
+          "meaning": "strozzatura, carenza temporanea",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Engpässe",
+          "examples": [
+            {
+              "text": "Bei diesem Medikament gibt es einen Engpass.",
+              "translation": "Di questo medicinale c'è carenza."
+            },
+            {
+              "text": "Im Winter gab es Engpässe beim Gas.",
+              "translation": "In inverno ci furono carenze di gas."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "standort",
+          "term": "Standort",
+          "meaning": "sede, ubicazione",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Standorte",
+          "examples": [
+            {
+              "text": "Die Firma sucht einen neuen Standort.",
+              "translation": "La ditta cerca una nuova sede."
+            },
+            {
+              "text": "Wir haben Standorte in drei Ländern.",
+              "translation": "Abbiamo sedi in tre paesi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "expandieren",
+          "term": "expandieren",
+          "meaning": "espandersi",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "expandiert",
+          "preterite": "expandierte",
+          "examples": [
+            {
+              "text": "Die Firma expandiert ins Ausland.",
+              "translation": "La ditta si espande all'estero."
+            },
+            {
+              "text": "Das Unternehmen hat schnell expandiert.",
+              "translation": "L'azienda si è espansa in fretta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beliefern",
+          "term": "beliefern",
+          "meaning": "rifornire (mit + dativo: di)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beliefert",
+          "preterite": "belieferte",
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          },
+          "examples": [
+            {
+              "text": "Der Bauer beliefert zwei Schulen mit Gemüse.",
+              "translation": "Il contadino rifornisce due scuole di verdura."
+            },
+            {
+              "text": "Wir werden jeden Morgen beliefert.",
+              "translation": "Veniamo riforniti ogni mattina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "auswirken",
+          "term": "auswirken",
+          "meaning": "sich auswirken: ripercuotersi (auf + accusativo: su)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgewirkt",
+          "preterite": "wirkte aus",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Die Krise wirkt sich auf alle aus.",
+              "translation": "La crisi si ripercuote su tutti."
+            },
+            {
+              "text": "Das Wetter hat sich auf die Ernte ausgewirkt.",
+              "translation": "Il tempo ha influito sul raccolto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "wettbewerbsfaehig",
+          "term": "wettbewerbsfähig",
+          "meaning": "competitivo (sul mercato)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Unsere Preise sind wettbewerbsfähig.",
+              "translation": "I nostri prezzi sono competitivi."
+            },
+            {
+              "text": "Nur eine wettbewerbsfähige Firma überlebt.",
+              "translation": "Solo un'azienda competitiva sopravvive."
+            }
+          ],
+          "comparative": "wettbewerbsfähiger",
+          "superlative": "am wettbewerbsfähigsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "rentabel",
+          "term": "rentabel",
+          "meaning": "redditizio",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Geschäft ist endlich rentabel.",
+              "translation": "L'attività è finalmente redditizia."
+            },
+            {
+              "text": "Das war keine rentable Idee.",
+              "translation": "Non è stata un'idea redditizia."
+            }
+          ],
+          "comparative": "rentabler",
+          "superlative": "am rentabelsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "folglich",
+            "engpass"
+          ],
+          "explanation": "«folglich» è un avverbio e occupa il primo posto: subito dopo viene il verbo, poi il soggetto. Come con «deshalb».",
+          "prompt": "«C'è stata una carenza, di conseguenza i prezzi sono saliti.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Es gab einen Engpass, folglich die Preise stiegen.",
+            "Es gab einen Engpass, folglich stiegen die Preise.",
+            "Es gab einen Engpass, folglich dass die Preise stiegen.",
+            "Es gab einen Engpass, die Preise folglich stiegen."
+          ],
+          "answer": 1,
+          "id": "folglich-und-somit-c-folglich",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "infolgedessen"
+          ],
+          "explanation": "Il verbo sta subito dopo «infolgedessen», al singolare come «der Zug»: «kam».",
+          "prompt": "Es hat stark geschneit, infolgedessen ___ der Zug zu spät. (kommen: preterito)",
+          "answers": [
+            "kam"
+          ],
+          "full": "Es hat stark geschneit, infolgedessen kam der Zug zu spät.",
+          "id": "folglich-und-somit-f-infolgedessen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "kamen",
+            "kommte",
+            "gekommen"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "hersteller"
+          ],
+          "explanation": "Dopo «folglich» il verbo: «verkaufen wir». Il produttore alza qualcosa: «hat erhöht», con un oggetto.",
+          "prompt": "Il produttore ha alzato i prezzi, di conseguenza vendiamo meno. (folglich)",
+          "answers": [
+            "Der Hersteller hat die Preise erhöht, folglich verkaufen wir weniger.",
+            "Der Hersteller hat die Preise erhöht, wir verkaufen folglich weniger.",
+            "Der Hersteller hat die Preise erhöht, infolgedessen verkaufen wir weniger.",
+            "Der Hersteller hat die Preise erhöht, deshalb verkaufen wir weniger.",
+            "Der Hersteller hat die Preise erhöht, deswegen verkaufen wir weniger.",
+            "Der Hersteller hat die Preise erhöht, daher verkaufen wir weniger.",
+            "Der Hersteller hat die Preise erhöht, somit verkaufen wir weniger.",
+            "Der Hersteller hat seine Preise erhöht. Folglich verkaufen wir weniger.",
+            "Der Hersteller hat seine Preise erhöht. Infolgedessen verkaufen wir weniger.",
+            "Der Hersteller hat die Preise erhöht. Folglich verkaufen wir weniger.",
+            "Der Hersteller hat die Preise erhöht. Infolgedessen verkaufen wir weniger."
+          ],
+          "full": "Der Hersteller hat die Preise erhöht, folglich verkaufen wir weniger.",
+          "id": "folglich-und-somit-t-hersteller",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "lieferkette"
+          ],
+          "explanation": "Il verbo «ankam» è in fondo: serve una congiunzione, «sodass» (o «so dass»). Con «folglich» sarebbe «folglich kam nichts mehr an».",
+          "prompt": "Quale parola manca? «Die Lieferkette war unterbrochen, ___ nichts mehr ankam.»",
+          "optionsIn": "learned",
+          "options": [
+            "deshalb",
+            "folglich",
+            "trotzdem",
+            "sodass"
+          ],
+          "answer": 3,
+          "id": "folglich-und-somit-c-lieferkette",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "consecutive-sodass"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "auswirken"
+          ],
+          "explanation": "«Folglich» + verbo. «sich auswirken» è riflessivo, separabile e vuole «auf» + accusativo: «auf alle Länder».",
+          "prompt": "Di conseguenza la crisi si ripercuote su tutti i paesi.",
+          "words": [
+            "auf",
+            "sich",
+            "Länder",
+            "wirkt",
+            "aus",
+            "Krise",
+            "die",
+            "alle",
+            "Folglich"
+          ],
+          "answer": [
+            "Folglich",
+            "wirkt",
+            "sich",
+            "die",
+            "Krise",
+            "auf",
+            "alle",
+            "Länder",
+            "aus"
+          ],
+          "orders": [
+            [
+              "die",
+              "Krise",
+              "wirkt",
+              "sich",
+              "Folglich",
+              "auf",
+              "alle",
+              "Länder",
+              "aus"
+            ],
+            [
+              "Folglich",
+              "wirkt",
+              "die",
+              "Krise",
+              "sich",
+              "auf",
+              "alle",
+              "Länder",
+              "aus"
+            ]
+          ],
+          "id": "folglich-und-somit-r-auswirken",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verbraucherschutz"
+          ],
+          "explanation": "Il verbo «gibt» viene subito dopo: serve un avverbio. In un testo scritto vanno bene anche «folglich» e «somit». Con «weil» il verbo andrebbe in fondo.",
+          "prompt": "Der Verbraucherschutz ist wichtig, ___ gibt es strenge Regeln. (per questo)",
+          "answers": [
+            "deshalb",
+            "deswegen",
+            "daher",
+            "darum"
+          ],
+          "full": "Der Verbraucherschutz ist wichtig, deshalb gibt es strenge Regeln.",
+          "id": "folglich-und-somit-f-verbraucherschutz",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "weil",
+            "denn",
+            "sodass",
+            "obwohl"
+          ],
+          "grammarTag": "connector-deshalb"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "expandieren"
+          ],
+          "explanation": "«sodass» apre una secondaria: il verbo «sucht» va in fondo. Con «folglich» si direbbe «folglich sucht sie neue Mitarbeiter».",
+          "prompt": "La ditta si espande, cosicché cerca nuovi dipendenti. (sodass)",
+          "answers": [
+            "Die Firma expandiert, sodass sie neue Mitarbeiter sucht.",
+            "Die Firma expandiert, sodass sie neue Angestellte sucht.",
+            "Die Firma expandiert, sodass sie neue Leute sucht.",
+            "Die Firma expandiert, sodass es neue Mitarbeiter sucht.",
+            "Die Firma expandiert, sodass es neue Angestellte sucht.",
+            "Die Firma expandiert, sodass es neue Leute sucht.",
+            "Die Firma expandiert, so dass sie neue Mitarbeiter sucht.",
+            "Die Firma expandiert, so dass sie neue Angestellte sucht.",
+            "Die Firma expandiert, so dass sie neue Leute sucht.",
+            "Die Firma expandiert, so dass es neue Mitarbeiter sucht.",
+            "Die Firma expandiert, so dass es neue Angestellte sucht.",
+            "Die Firma expandiert, so dass es neue Leute sucht.",
+            "Die Firma wächst, sodass sie neue Mitarbeiter sucht.",
+            "Die Firma wächst, sodass sie neue Angestellte sucht.",
+            "Die Firma wächst, sodass sie neue Leute sucht.",
+            "Die Firma wächst, sodass es neue Mitarbeiter sucht.",
+            "Die Firma wächst, sodass es neue Angestellte sucht.",
+            "Die Firma wächst, sodass es neue Leute sucht.",
+            "Die Firma wächst, so dass sie neue Mitarbeiter sucht.",
+            "Die Firma wächst, so dass sie neue Angestellte sucht.",
+            "Die Firma wächst, so dass sie neue Leute sucht.",
+            "Die Firma wächst, so dass es neue Mitarbeiter sucht.",
+            "Die Firma wächst, so dass es neue Angestellte sucht.",
+            "Die Firma wächst, so dass es neue Leute sucht.",
+            "Das Unternehmen expandiert, sodass sie neue Mitarbeiter sucht.",
+            "Das Unternehmen expandiert, sodass sie neue Angestellte sucht.",
+            "Das Unternehmen expandiert, sodass sie neue Leute sucht.",
+            "Das Unternehmen expandiert, sodass es neue Mitarbeiter sucht.",
+            "Das Unternehmen expandiert, sodass es neue Angestellte sucht.",
+            "Das Unternehmen expandiert, sodass es neue Leute sucht.",
+            "Das Unternehmen expandiert, so dass sie neue Mitarbeiter sucht.",
+            "Das Unternehmen expandiert, so dass sie neue Angestellte sucht.",
+            "Das Unternehmen expandiert, so dass sie neue Leute sucht.",
+            "Das Unternehmen expandiert, so dass es neue Mitarbeiter sucht.",
+            "Das Unternehmen expandiert, so dass es neue Angestellte sucht.",
+            "Das Unternehmen expandiert, so dass es neue Leute sucht.",
+            "Das Unternehmen wächst, sodass sie neue Mitarbeiter sucht.",
+            "Das Unternehmen wächst, sodass sie neue Angestellte sucht.",
+            "Das Unternehmen wächst, sodass sie neue Leute sucht.",
+            "Das Unternehmen wächst, sodass es neue Mitarbeiter sucht.",
+            "Das Unternehmen wächst, sodass es neue Angestellte sucht.",
+            "Das Unternehmen wächst, sodass es neue Leute sucht.",
+            "Das Unternehmen wächst, so dass sie neue Mitarbeiter sucht.",
+            "Das Unternehmen wächst, so dass sie neue Angestellte sucht.",
+            "Das Unternehmen wächst, so dass sie neue Leute sucht.",
+            "Das Unternehmen wächst, so dass es neue Mitarbeiter sucht.",
+            "Das Unternehmen wächst, so dass es neue Angestellte sucht.",
+            "Das Unternehmen wächst, so dass es neue Leute sucht."
+          ],
+          "full": "Die Firma expandiert, sodass sie neue Mitarbeiter sucht.",
+          "id": "folglich-und-somit-t-expandieren",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "consecutive-sodass"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "demnach"
+          ],
+          "explanation": "«demnach» = stando a questo, dunque. L'ufficio vuoto è l'indizio, non la causa: non si finisce di lavorare perché l'ufficio è vuoto.",
+          "prompt": "«Das Büro ist leer, demnach haben alle schon Feierabend.» Che cosa fa chi parla?",
+          "optionsIn": "known",
+          "options": [
+            "Tira una conclusione da quello che vede.",
+            "Racconta che cosa succederà dopo.",
+            "Spiega perché l'ufficio gli piace.",
+            "Chiede se i colleghi sono andati via."
+          ],
+          "answer": 0,
+          "id": "folglich-und-somit-c-demnach",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "standort",
+            "somit"
+          ],
+          "explanation": "«Der Standort ist zu teuer, somit zieht die Firma um.» Dopo «somit» il verbo «zieht», in fondo il prefisso «um».",
+          "prompt": "La sede è troppo cara, pertanto la ditta si trasferisce.",
+          "words": [
+            "um",
+            "Firma",
+            "zu",
+            "ist",
+            "Der",
+            "zieht",
+            "Standort",
+            "teuer",
+            "somit",
+            "die"
+          ],
+          "answer": [
+            "Der",
+            "Standort",
+            "ist",
+            "zu",
+            "teuer",
+            "somit",
+            "zieht",
+            "die",
+            "Firma",
+            "um"
+          ],
+          "orders": [
+            [
+              "Der",
+              "Standort",
+              "ist",
+              "zu",
+              "teuer",
+              "die",
+              "Firma",
+              "zieht",
+              "somit",
+              "um"
+            ]
+          ],
+          "id": "folglich-und-somit-r-standort",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "rentabel"
+          ],
+          "explanation": "«deshalb» sta al primo posto, il verbo al secondo, il soggetto dopo: «deshalb kürzt der Chef …».",
+          "prompt": "Das Geschäft ist nicht mehr rentabel, deshalb ___ der Chef Stellen. (kürzen: presente)",
+          "answers": [
+            "kürzt"
+          ],
+          "full": "Das Geschäft ist nicht mehr rentabel, deshalb kürzt der Chef Stellen.",
+          "id": "folglich-und-somit-f-rentabel",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "kürzen",
+            "gekürzt",
+            "kürzte"
+          ],
+          "grammarTag": "connector-deshalb"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "beliefern"
+          ],
+          "explanation": "«beliefern» ha la persona all'accusativo: «uns». La merce prenderebbe «mit» + dativo. Dopo «somit» subito il verbo.",
+          "prompt": "La ditta non ci rifornisce più, pertanto cerchiamo una soluzione. (somit)",
+          "answers": [
+            "Die Firma beliefert uns nicht mehr, somit suchen wir eine Lösung.",
+            "Das Unternehmen beliefert uns nicht mehr, somit suchen wir eine Lösung.",
+            "Die Firma beliefert uns nicht mehr, wir suchen somit eine Lösung.",
+            "Das Unternehmen beliefert uns nicht mehr, wir suchen somit eine Lösung.",
+            "Die Firma beliefert uns nicht mehr, folglich suchen wir eine Lösung.",
+            "Die Firma beliefert uns nicht mehr, infolgedessen suchen wir eine Lösung.",
+            "Die Firma beliefert uns nicht mehr, deshalb suchen wir eine Lösung.",
+            "Die Firma beliefert uns nicht mehr, deswegen suchen wir eine Lösung.",
+            "Die Firma beliefert uns nicht mehr, daher suchen wir eine Lösung.",
+            "Das Unternehmen beliefert uns nicht mehr, folglich suchen wir eine Lösung.",
+            "Das Unternehmen beliefert uns nicht mehr, infolgedessen suchen wir eine Lösung.",
+            "Das Unternehmen beliefert uns nicht mehr, deshalb suchen wir eine Lösung.",
+            "Das Unternehmen beliefert uns nicht mehr, deswegen suchen wir eine Lösung.",
+            "Das Unternehmen beliefert uns nicht mehr, daher suchen wir eine Lösung."
+          ],
+          "full": "Die Firma beliefert uns nicht mehr, somit suchen wir eine Lösung.",
+          "id": "folglich-und-somit-t-beliefern",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "wettbewerb",
+            "wettbewerbsfaehig"
+          ],
+          "explanation": "«folglich» lega causa ed effetto: macchine lente, quindi macchine nuove. «der Wettbewerb» qui è la concorrenza, non una gara.",
+          "spoken": "Der Wettbewerb ist stark, und die alten Maschinen waren zu langsam. Folglich hat die Firma neue gekauft. Jetzt ist sie wieder wettbewerbsfähig.",
+          "options": [
+            "La ditta ha venduto le macchine perché non aveva più clienti.",
+            "La ditta ha vinto un concorso con le vecchie macchine.",
+            "La ditta ha comprato macchine nuove per tenere il passo.",
+            "La ditta vorrebbe comprare macchine, ma sono troppo care."
+          ],
+          "answer": 2,
+          "id": "folglich-und-somit-h-wettbewerb",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "engpass"
+          ],
+          "explanation": "Dopo «somit» il verbo: «sinken». I prezzi calano da soli, senza oggetto: «sinken», non «senken».",
+          "spoken": "Der Engpass ist vorbei, somit sinken die Preise wieder.",
+          "answers": [
+            "Der Engpass ist vorbei, somit sinken die Preise wieder."
+          ],
+          "id": "folglich-und-somit-d-engpass",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "folglich",
+            "infolgedessen",
+            "somit",
+            "demnach",
+            "erhoehung"
+          ],
+          "explanation": "La panetteria e le cifre sono inventate. «ausmachen» qui = incidere per. I conti tornano: 10 + 30 + 40 + 10 = 90 centesimi. «um 90 Cent» è la differenza, «von … auf» sono partenza e arrivo. «Die Einnahmen seien … gestiegen» è Konjunktiv I: lo dice la titolare. Alla fine la frase con il nome: «eine Senkung der Preise durch die Bäckerei».",
+          "passage": "In der Bäckerei Auer kostete ein großes Brot vor zwei Jahren 3,60 Euro. Heute sind es 4,50 Euro. Der Preis ist also um 90 Cent gestiegen, das sind 25 Prozent. Viele Kunden denken zuerst an das Feld. Dort war es im Sommer zu trocken, und die Ernte ging zurück; folglich wurde das Getreide teurer. In einem Brot steckt aber nur wenig davon: Die Erhöhung macht hier 10 Cent aus. Wichtiger ist die Energie. Der Ofen läuft jede Nacht. Infolgedessen trifft der Anstieg der Preise für Strom die Bäckerei besonders stark: Er macht 30 Cent aus. Noch mehr, 40 Cent, kosten die höheren Löhne. Die Chefin wollte ihre drei Verkäuferinnen nicht verlieren, somit musste sie mehr bezahlen. Die letzten 10 Cent kommen von der Miete des Ladens. Verdient die Bäckerei demnach mehr als früher? Nein, sagt die Chefin. Die Einnahmen seien zwar von 20.000 auf 22.000 Euro im Monat gestiegen, die Ausgaben aber genauso stark. Manche Kunden kaufen ihr Brot jetzt im Supermarkt, wo es nur halb so viel kostet. Eine Senkung der Preise durch die Bäckerei ist trotzdem nicht geplant. „Billiger können wir nicht“, sagt die Chefin, „aber besser schon.“",
+          "questions": [
+            {
+              "prompt": "Di quanto è aumentato il pane?",
+              "options": [
+                "Di 90 centesimi.",
+                "Di 3 euro e 60 centesimi.",
+                "Di 4 euro e 50 centesimi."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa pesa di più sull'aumento del prezzo?",
+              "options": [
+                "Il raccolto scarso di cereali.",
+                "Gli stipendi più alti.",
+                "L'affitto del negozio."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Perché la titolare paga di più le commesse?",
+              "options": [
+                "Perché ora lavorano anche di notte.",
+                "Perché lo ha deciso il governo.",
+                "Perché non voleva perderle."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa si dice dei guadagni della panetteria?",
+              "options": [
+                "Non sono cresciuti, perché sono aumentate anche le spese.",
+                "Sono raddoppiati, perché il pane costa molto più di prima.",
+                "Sono spariti, perché tutti i clienti vanno al supermercato."
+              ],
+              "answer": 0
+            }
+          ],
+          "id": "folglich-und-somit-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

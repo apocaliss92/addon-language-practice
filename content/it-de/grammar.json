@@ -1728,6 +1728,46 @@
         "konjunktiv-1-forms",
         "dative-prepositions"
       ]
+    },
+    {
+      "tag": "numbers-trends",
+      "label": "um 10 Prozent auf 50",
+      "dependsOn": [
+        "numbers-fractions-percent"
+      ]
+    },
+    {
+      "tag": "comparison-degree",
+      "label": "doppelt so viel wie, weitaus höher",
+      "dependsOn": [
+        "comparison-so-wie",
+        "comparative-irregular"
+      ]
+    },
+    {
+      "tag": "verb-transitive-pairs",
+      "label": "steigern o steigen?",
+      "dependsOn": [
+        "position-verbs",
+        "perfect-haben-or-sein"
+      ]
+    },
+    {
+      "tag": "nominalisation-genitive-agent",
+      "label": "die Senkung der Zinsen durch ...",
+      "dependsOn": [
+        "genitive-articles",
+        "passive-agent",
+        "nouns-from-verbs"
+      ]
+    },
+    {
+      "tag": "consecutive-connectors",
+      "label": "folglich, somit, demnach",
+      "dependsOn": [
+        "consecutive-sodass",
+        "connector-deshalb"
+      ]
     }
   ]
 }

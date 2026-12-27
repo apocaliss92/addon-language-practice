@@ -5,6 +5,7 @@
 ### Content
 
 - German B2, unit 46 «Tra notizia e opinione»: five lessons on reported speech, «er sei, er habe», «sie hätten» where the form would look like the indicative, «er habe gesagt», reported questions and orders («ob das stimme», «er solle warten»), and the prepositions that name a source («laut», «zufolge», «nach Angaben»), with 11 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
+- German B2, unit 47 «Capire l'economia»: five lessons on «um», «auf» and «von» with numbers, «doppelt so viel wie» and «weitaus höher», the pairs «senken / sinken» and «steigern / steigen», «die Senkung der Zinsen durch die Zentralbank», and «folglich, somit, demnach», with 11 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
 
 ## [0.9.0] - 2026-12-26
 

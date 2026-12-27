@@ -6,19 +6,19 @@
 import type { FormKind } from './form-cards.js'
 
 export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = {
-  // backst / bäckst; ich handle / handele, and the like.
-  present: new Set(['backen', 'handeln', 'zweifeln', 'bezweifeln', 'lagern', 'erweitern']),
+  // backst / bäckst; ich handle / handele, and the like. `erschrecken` is two verbs: ich bin erschrocken, er hat mich erschreckt.
+  present: new Set(['backen', 'handeln', 'zweifeln', 'bezweifeln', 'lagern', 'erweitern', 'erschrecken']),
   // The perfect of a modal verb is normally made with its infinitive (hat kommen können), not with the stored participle; gesendet / gesandt, angewendet / angewandt.
-  perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen', 'senden', 'wenden', 'anwenden', 'einwenden']),
+  perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen', 'senden', 'wenden', 'anwenden', 'einwenden', 'erschrecken']),
   // backte / buk, sendete / sandte.
-  preterite: new Set(['backen', 'senden', 'wenden', 'anwenden', 'einwenden']),
+  preterite: new Set(['backen', 'senden', 'wenden', 'anwenden', 'einwenden', 'erschrecken']),
   plural: new Set([
     // Pizzas / Pizzen, Konten / Kontos, Balkone / Balkons.
     ...['Pizza', 'Konto', 'Balkon', 'Karton', 'Parfüm', 'Zahnpasta', 'Denkmal', 'Geschmack', 'Park', 'Schal', 'Stau', 'Thema', 'Risiko', 'Visum', 'Wort', 'Taxi', 'Onkel'],
     // A second plural the dictionaries list beside the stored one: Motoren / Motore, Lager / Läger, Picknicks / Picknicke, Briefkästen / Briefkasten, Läden / Laden,
-    // Streiks / Streike, Schwäger / Schwager, Passwörter / Passworte, Labore / Labors, Abonnements / Abonnemente.
+    // Streiks / Streike, Schwäger / Schwager, Passwörter / Passworte, Labore / Labors, Abonnements / Abonnemente, Leitzinsen / Leitzinse.
     // `Mund` is asked: its other plurals are marked rare or poetic, and a second form counts only when a dictionary lists it unmarked.
-    ...['Motor', 'Lager', 'Picknick', 'Briefkasten', 'Laden', 'Streik', 'Schwager', 'Passwort', 'Labor', 'Abonnement'],
+    ...['Motor', 'Lager', 'Picknick', 'Briefkasten', 'Laden', 'Streik', 'Schwager', 'Passwort', 'Labor', 'Abonnement', 'Leitzins'],
     // A second plural by region or in everyday speech: Jungen / Jungs, Dinge / Dinger, Cremes / Cremen, Wagen / Wägen, Waggons / Waggone.
     ...['Junge', 'Ding', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon'],
     // After a number the word stays as it is: `drei Euro`, `zwei Stück`, `zehn Grad`, `drei Paar Schuhe`, `zwei Bier`, `zwei Kaffee`, `zehn Prozent`.
@@ -48,6 +48,8 @@ export const EITHER_AUXILIARY: ReadonlySet<string> = new Set([
   ...['verlaufen', 'antreten', 'ausbrechen'],
   // `Die Firma hat eingelenkt` and `das Auto ist in die Straße eingelenkt`.
   ...['einlenken'],
+  // `hat expandiert` and `ist expandiert`, `ist geschrumpft` and `hat geschrumpft`: the DWDS lists both.
+  ...['expandieren', 'schrumpfen'],
 ])
 
 /**
@@ -68,6 +70,7 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Einarbeitung', 'Beförderung', 'Wandel', 'Fachkräftemangel', 'Kurzarbeit', 'Homeoffice', 'Eigeninitiative', 'Gleitzeit', 'Aufwand'],
   ...['Zusammenarbeit', 'Schwerkraft', 'Raumfahrt'],
   ...['Glaubwürdigkeit', 'Öffentlichkeit', 'Berichterstattung'],
+  ...['Umfang', 'Wohlstand', 'Kaufkraft', 'Gefälle', 'Konjunktur', 'Förderung', 'Einführung', 'Abschaffung'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])
