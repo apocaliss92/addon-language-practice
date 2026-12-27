@@ -4,6 +4,12 @@
   "level": "B2",
   "id": "zwischen-nachricht-und-meinung",
   "title": "Tra notizia e opinione",
+  "review": {
+    "date": "2026-12-27",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; with the DWDS: «laut» with genitive and dative, the plurals of «Glaubwürdigkeit», «Öffentlichkeit» and «Berichterstattung», «kein Sterbenswörtchen» (colloquial), «wo Rauch ist, da ist auch Feuer», «wer einmal lügt, dem glaubt man nicht», «durch die Blume»; with the Duden: the origins given for «Sand in die Augen» and «durch die Blume»; with Treccani: «gettare la polvere negli occhi», «fare d'una mosca un elefante», «filo del rasoio», «segreto di Pulcinella», «il bugiardo conosciuto»; «Non c'è fumo senza arrosto» only in the Italian proverbs of Wikiquote; reported speech, the Konjunktiv forms, the accepted answers, the wrong options and the other usages judged by the reader, no grammar page opened for them; not checked by a native speaker",
+    "fixed": 5,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "er-sei-nicht-informiert",
@@ -294,8 +300,8 @@
           "level": "B2",
           "examples": [
             {
-              "text": "Das ist keine wörtliche Antwort.",
-              "translation": "Non è una risposta letterale."
+              "text": "Man darf diesen Satz nicht wörtlich übersetzen.",
+              "translation": "Non si può tradurre questa frase alla lettera."
             },
             {
               "text": "Das hat sie wörtlich gesagt.",
@@ -337,7 +343,7 @@
             },
             {
               "text": "Er hat sinngemäß gesagt, der Plan sei zu teuer.",
-              "translation": "Ha detto, nel senso, che il piano è troppo caro."
+              "translation": "Ha detto, più o meno, che il piano è troppo caro."
             }
           ]
         }
@@ -396,7 +402,9 @@
             "Der Minister sagt, dass das Gerücht falsch sei.",
             "Der Minister sagt, dass das Gerücht nicht wahr sei.",
             "Das Gerücht sei falsch, sagt der Minister.",
-            "Das Gerücht sei nicht wahr, sagt der Minister."
+            "Das Gerücht sei nicht wahr, sagt der Minister.",
+            "Der Minister sagt, das Gerücht stimme nicht.",
+            "Der Minister sagt, dass das Gerücht nicht stimme."
           ],
           "full": "Der Minister sagt, das Gerücht sei falsch.",
           "id": "er-sei-nicht-informiert-t-geruecht",
@@ -662,7 +670,10 @@
             "Die Direktorin antwortet, dass sie keine Zeit habe.",
             "Sie habe keine Zeit, entgegnet die Chefin.",
             "Sie habe keine Zeit, erwidert die Chefin.",
-            "Sie habe keine Zeit, antwortet die Chefin."
+            "Sie habe keine Zeit, antwortet die Chefin.",
+            "Sie habe keine Zeit, entgegnet die Direktorin.",
+            "Sie habe keine Zeit, erwidert die Direktorin.",
+            "Sie habe keine Zeit, antwortet die Direktorin."
           ],
           "full": "Die Chefin entgegnet, sie habe keine Zeit.",
           "id": "er-sei-nicht-informiert-t-entgegnen",
@@ -1342,6 +1353,26 @@
               "sagt",
               "Die",
               "Journalistin"
+            ],
+            [
+              "Die",
+              "Journalistin",
+              "sagt",
+              "noch",
+              "könne",
+              "sie",
+              "nichts",
+              "enthüllen"
+            ],
+            [
+              "noch",
+              "könne",
+              "sie",
+              "nichts",
+              "enthüllen",
+              "sagt",
+              "Die",
+              "Journalistin"
             ]
           ],
           "id": "sie-haetten-keine-beweise-r-enthuellen",
@@ -1413,7 +1444,7 @@
             "recherche",
             "brisant"
           ],
-          "explanation": "«seien»: anche al plurale «sein» ha una forma propria, qui non serve «wären». «Recherche» si pronuncia con la «sch» in mezzo e in fondo.",
+          "explanation": "«seien»: anche al plurale «sein» ha una forma propria, qui non serve «wären». In «Recherche» i due «ch» si leggono «sch».",
           "spoken": "Die Reporter sagen, ihre Recherchen seien brisant.",
           "answers": [
             "Die Reporter sagen, ihre Recherchen seien brisant."
@@ -1918,6 +1949,17 @@
               "es",
               "nicht",
               "erkannt"
+            ],
+            [
+              "den",
+              "Täter",
+              "habe",
+              "es",
+              "nicht",
+              "erkannt",
+              "sagt",
+              "Das",
+              "Opfer"
             ]
           ],
           "id": "er-habe-nichts-gewusst-r-opfer",
@@ -2067,7 +2109,10 @@
             "Die Zeugen sagten aus, dass sie niemanden gesehen hätten.",
             "Die Zeugen haben ausgesagt, niemanden gesehen zu haben.",
             "Die Zeugen haben ausgesagt, sie haben niemanden gesehen.",
-            "Die Zeugen haben ausgesagt, dass sie niemanden gesehen haben."
+            "Die Zeugen haben ausgesagt, dass sie niemanden gesehen haben.",
+            "Die Zeugen sagten aus, sie hätten keinen gesehen.",
+            "Die Zeugen sagten aus, dass sie keinen gesehen hätten.",
+            "Die Zeugen sagten aus, niemanden gesehen zu haben."
           ],
           "full": "Die Zeugen haben ausgesagt, sie hätten niemanden gesehen.",
           "id": "er-habe-nichts-gewusst-t-aussagen",
@@ -2741,7 +2786,9 @@
             "Sie bat uns eindringlich, wir mögen warten.",
             "Sie hat uns eindringlich gebeten, wir möchten warten.",
             "Sie hat uns eindringlich gebeten, wir sollten warten.",
-            "Sie hat uns eindringlich gebeten, wir mögen warten."
+            "Sie hat uns eindringlich gebeten, wir mögen warten.",
+            "Sie hat uns inständig gebeten zu warten.",
+            "Sie bat uns inständig zu warten."
           ],
           "full": "Sie hat uns eindringlich gebeten zu warten.",
           "id": "ob-das-stimme-t-eindringlich",
@@ -2788,7 +2835,7 @@
       "title": "Secondo un sondaggio",
       "canDo": "So indicare da dove viene una notizia.",
       "topic": "public",
-      "grammar": "La fonte di una notizia si può dire anche con un nome solo. «laut» sta prima del nome, di solito con il dativo: «laut dem Bericht»; è corretto anche il genitivo, «laut des Berichts». Spesso l'articolo manca: «laut Polizei». «zufolge» sta dopo il nome e vuole il dativo: «dem Bericht zufolge», «einer Umfrage zufolge». «nach Angaben» è seguito dal genitivo, «nach Angaben der Polizei», o da «von» quando non c'è l'articolo: «nach Angaben von Augenzeugen». Con queste parole il verbo resta all'indicativo: «Laut Polizei ist der Täter geflohen». La fonte è già detta, il Konjunktiv non serve più. Se il gruppo apre la frase, il verbo viene subito dopo. «seitens» + genitivo vuol dire «da parte di» e indica chi fa qualcosa: «Kritik seitens der Leser». È una parola da uffici e giornali; parlando si dice «von den Lesern». Una persona o un giornale, poi, «beruft sich auf» la sua fonte.",
+      "grammar": "La fonte di una notizia si può dire anche con un nome solo. «laut» sta prima del nome, di solito con il dativo: «laut dem Bericht»; è corretto anche il genitivo, «laut des Berichts». Spesso l'articolo manca: «laut Polizei». «zufolge» sta dopo il nome e vuole il dativo: «dem Bericht zufolge», «einer Umfrage zufolge». «nach Angaben» è seguito dal genitivo, «nach Angaben der Polizei», o da «von» quando non c'è l'articolo: «nach Angaben von Augenzeugen». Con queste parole il verbo resta di norma all'indicativo: «Laut Polizei ist der Täter geflohen». La fonte è già detta, il Konjunktiv non serve più. Se il gruppo apre la frase, il verbo viene subito dopo. «seitens» + genitivo vuol dire «da parte di» e indica chi fa qualcosa: «Kritik seitens der Leser». È una parola da uffici e giornali; parlando si dice «von den Lesern». Una persona o un giornale, poi, «beruft sich auf» la sua fonte.",
       "grammarTag": "source-prepositions",
       "intro": {
         "text": "«laut» + nome, nome al dativo + «zufolge», «nach Angaben» + genitivo: verbo all'indicativo. «seitens» + genitivo: da parte di.",
@@ -3175,7 +3222,8 @@
             "Den Angaben der Polizei zufolge gibt es keine Opfer.",
             "Es gibt nach Angaben der Polizei keine Opfer.",
             "Es gibt laut Polizei keine Opfer.",
-            "Es gibt laut der Polizei keine Opfer."
+            "Es gibt laut der Polizei keine Opfer.",
+            "Nach Polizeiangaben gibt es keine Opfer."
           ],
           "full": "Nach Angaben der Polizei gibt es keine Opfer.",
           "id": "einer-umfrage-zufolge-t-nach-angaben",
@@ -3395,7 +3443,9 @@
             "Laut einer Studie verfälschen viele Schlagzeilen die Wahrheit.",
             "Nach einer Studie verfälschen viele Schlagzeilen die Wahrheit.",
             "Viele Schlagzeilen verfälschen einer Studie zufolge die Wahrheit.",
-            "Viele Schlagzeilen verfälschen laut einer Studie die Wahrheit."
+            "Viele Schlagzeilen verfälschen laut einer Studie die Wahrheit.",
+            "Einer Studie zufolge verfälschen viele Überschriften die Wahrheit.",
+            "Laut einer Studie verfälschen viele Überschriften die Wahrheit."
           ],
           "full": "Einer Studie zufolge verfälschen viele Schlagzeilen die Wahrheit.",
           "id": "einer-umfrage-zufolge-t-verfaelschen",
