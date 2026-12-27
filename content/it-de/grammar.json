@@ -1886,6 +1886,39 @@
         "infinitive-zu-verbs",
         "brauchen-zu"
       ]
+    },
+    {
+      "tag": "relative-wer-der",
+      "label": "Wer sucht, der findet",
+      "dependsOn": [
+        "relative-was-wo",
+        "relative-nominative"
+      ]
+    },
+    {
+      "tag": "relative-continuing",
+      "label": "..., was mich ärgert",
+      "dependsOn": [
+        "relative-was-wo",
+        "wo-compounds"
+      ]
+    },
+    {
+      "tag": "passive-konjunktiv",
+      "label": "könnte gebaut werden",
+      "dependsOn": [
+        "passive-modal",
+        "passive-perfect",
+        "konjunktiv-past"
+      ]
+    },
+    {
+      "tag": "compound-linking",
+      "label": "Arbeit-s-weg, Straße-n-lampe",
+      "dependsOn": [
+        "compound-nouns",
+        "word-formation-nouns"
+      ]
     }
   ]
 }

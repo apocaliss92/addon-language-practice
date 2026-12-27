@@ -7,7 +7,7 @@ import type { FormKind } from './form-cards.js'
 
 export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = {
   // backst / bäckst; ich handle / handele, and the like. `erschrecken` is two verbs: ich bin erschrocken, er hat mich erschreckt.
-  present: new Set(['backen', 'handeln', 'zweifeln', 'bezweifeln', 'lagern', 'erweitern', 'erschrecken', 'hinauszögern', 'verschlüsseln']),
+  present: new Set(['backen', 'handeln', 'zweifeln', 'bezweifeln', 'lagern', 'erweitern', 'erschrecken', 'hinauszögern', 'verschlüsseln', 'ansiedeln']),
   // The perfect of a modal verb is normally made with its infinitive (hat kommen können), not with the stored participle; gesendet / gesandt, angewendet / angewandt.
   perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen', 'senden', 'wenden', 'anwenden', 'einwenden', 'erschrecken']),
   // backte / buk, sendete / sandte.
@@ -19,8 +19,8 @@ export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = 
     // Streiks / Streike, Schwäger / Schwager, Passwörter / Passworte, Labore / Labors, Abonnements / Abonnemente, Leitzinsen / Leitzinse.
     // `Mund` is asked: its other plurals are marked rare or poetic, and a second form counts only when a dictionary lists it unmarked.
     ...['Motor', 'Lager', 'Picknick', 'Briefkasten', 'Laden', 'Streik', 'Schwager', 'Passwort', 'Labor', 'Abonnement', 'Leitzins'],
-    // A second plural by region or in everyday speech: Jungen / Jungs, Dinge / Dinger, Cremes / Cremen, Wagen / Wägen, Waggons / Waggone.
-    ...['Junge', 'Ding', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon'],
+    // A second plural by region or in everyday speech: Jungen / Jungs, Dinge / Dinger, Cremes / Cremen, Wagen / Wägen (so Kinderwagen), Waggons / Waggone.
+    ...['Junge', 'Ding', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Kinderwagen', 'Waggon'],
     // After a number the word stays as it is: `drei Euro`, `zwei Stück`, `zehn Grad`, `drei Paar Schuhe`, `zwei Bier`, `zwei Kaffee`, `zehn Prozent`.
     // `Glas` is asked: the card writes the article (`die ___`), and with it only `Gläser` is right.
     ...['Euro', 'Cent', 'Gramm', 'Kilo', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee', 'Prozent'],
@@ -52,6 +52,8 @@ export const EITHER_AUXILIARY: ReadonlySet<string> = new Set([
   ...['expandieren', 'schrumpfen'],
   // `Die Wunde ist geheilt` and `der Arzt hat ihn geheilt`.
   ...['heilen'],
+  // `Er ist ausgezogen` (moved out) and `er hat den Mantel ausgezogen`; `hat` or, in the south, `ist leergestanden`, like `stehen`.
+  ...['ausziehen', 'leerstehen'],
 ])
 
 /**
@@ -76,12 +78,13 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Nervosität', 'Schwindel', 'Müdigkeit', 'Ohnmacht', 'Erholung', 'Ausgleich', 'Achtsamkeit', 'Vorsorge'],
   ...['Einverständnis', 'Bundestag'],
   ...['Handhabung', 'Infrastruktur', 'Zubehör', 'Schadsoftware'],
+  ...['Wohnraum', 'Stadtplanung', 'Nutzung', 'Stadtrand', 'Lebensqualität', 'Zuzug', 'Eigenbedarf'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])
 
 /** Adjectives whose comparative is written in the content and hardly ever said: the dictionary marks it rare (`bereiter`, `erleichterter`, `machbarer`, `freiwilliger`). */
-export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig', 'machbar', 'freiwillig', 'unerklärlich', 'wörtlich', 'geheim', 'unschuldig', 'pflegebedürftig', 'barrierefrei', 'denkbar'])
+export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig', 'machbar', 'freiwillig', 'unerklärlich', 'wörtlich', 'geheim', 'unschuldig', 'pflegebedürftig', 'barrierefrei', 'denkbar', 'bezahlbar', 'ländlich', 'städtisch'])
 
 /**
  * Adjectives with two superlatives as right as each other (`am genauesten`, `am genausten`; `am unerwartetsten`, `am unerwartetesten`). The superlative is never asked, only written

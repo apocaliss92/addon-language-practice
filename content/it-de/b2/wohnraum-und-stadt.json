@@ -1,0 +1,3422 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B2",
+  "id": "wohnraum-und-stadt",
+  "title": "Casa e città",
+  "lessons": [
+    {
+      "id": "wer-mieten-will-muss-warten",
+      "title": "Chi vuole affittare deve aspettare",
+      "canDo": "So parlare della ricerca di un appartamento.",
+      "topic": "public",
+      "grammar": "«wer» non serve solo per le domande: all'inizio di una secondaria vuol dire «chi, chiunque». «Wer mieten will, muss warten» = chi vuole affittare deve aspettare. Il verbo della secondaria va in fondo, poi la principale comincia. Il caso di «wer» dipende dalla sua frase: «wen» se è accusativo, «wem» se è dativo: «Wem das zu teuer ist, …». La principale può riprendere la persona con «der, den, dem»: «Wer zuerst kommt, dem zeige ich die Wohnung». Se i due casi sono uguali, «der» si può omettere: «Wer Geduld hat, (der) findet etwas». Se sono diversi, di solito serve. Per le cose si usa «was»: «Was nichts kostet, ist oft nichts wert».",
+      "grammarTag": "relative-wer-der",
+      "intro": {
+        "text": "«Wer …, (der) …»: verbo in fondo, poi la principale. «Wen …, der …», «Wem …, der …»: con casi diversi «der» serve.",
+        "examples": [
+          {
+            "text": "Wer Geduld hat, findet etwas.",
+            "translation": "Chi ha pazienza trova qualcosa."
+          },
+          {
+            "text": "Wer zuerst kommt, dem zeige ich die Wohnung.",
+            "translation": "A chi arriva per primo mostro l'appartamento."
+          },
+          {
+            "text": "Wen der Vermieter anruft, der hat Glück.",
+            "translation": "Chi viene chiamato dal padrone di casa è fortunato."
+          },
+          {
+            "text": "Wem das zu teuer ist, der sucht weiter.",
+            "translation": "Chi lo trova troppo caro continua a cercare."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wohnraum",
+          "term": "Wohnraum",
+          "meaning": "alloggi, spazio abitativo (in questo senso quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Wohnräume",
+          "examples": [
+            {
+              "text": "In der Stadt gibt es zu wenig Wohnraum.",
+              "translation": "In città ci sono troppo pochi alloggi."
+            },
+            {
+              "text": "Die Stadt will neuen Wohnraum schaffen.",
+              "translation": "La città vuole creare nuovi alloggi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kaution",
+          "term": "Kaution",
+          "meaning": "cauzione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Kautionen",
+          "examples": [
+            {
+              "text": "Die Kaution bekommen Sie nach dem Umzug zurück.",
+              "translation": "La cauzione Le viene restituita dopo il trasloco."
+            },
+            {
+              "text": "Wir haben zwei Mieten als Kaution bezahlt.",
+              "translation": "Abbiamo pagato due mensilità di cauzione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nebenkosten",
+          "term": "Nebenkosten",
+          "meaning": "spese accessorie (acqua, riscaldamento …)",
+          "level": "B2",
+          "pluralOnly": true,
+          "examples": [
+            {
+              "text": "Die Nebenkosten sind im Winter höher.",
+              "translation": "Le spese accessorie d'inverno sono più alte."
+            },
+            {
+              "text": "Gehört der Aufzug zu den Nebenkosten?",
+              "translation": "L'ascensore fa parte delle spese accessorie?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "makler",
+          "term": "Makler",
+          "meaning": "agente immobiliare",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Makler",
+          "examples": [
+            {
+              "text": "Wir suchen ohne Makler.",
+              "translation": "Cerchiamo senza agente immobiliare."
+            },
+            {
+              "text": "Der Makler hat drei neue Angebote.",
+              "translation": "L'agente immobiliare ha tre nuove offerte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "besichtigung",
+          "term": "Besichtigung",
+          "meaning": "visita (di un luogo)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Besichtigungen",
+          "examples": [
+            {
+              "text": "Die Besichtigung ist am Samstag um zehn.",
+              "translation": "La visita è sabato alle dieci."
+            },
+            {
+              "text": "Nach der Besichtigung hatten wir keine Lust mehr.",
+              "translation": "Dopo la visita non avevamo più voglia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mietvertrag",
+          "term": "Mietvertrag",
+          "meaning": "contratto d'affitto",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Mietverträge",
+          "examples": [
+            {
+              "text": "Lesen Sie den Mietvertrag, bevor Sie ihn unterschreiben.",
+              "translation": "Legga il contratto d'affitto prima di firmarlo."
+            },
+            {
+              "text": "Unser Mietvertrag gilt für drei Jahre.",
+              "translation": "Il nostro contratto d'affitto vale tre anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vormieter",
+          "term": "Vormieter",
+          "meaning": "inquilino precedente",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Vormieter",
+          "examples": [
+            {
+              "text": "Der Vormieter hat uns seine Küche verkauft.",
+              "translation": "L'inquilino precedente ci ha venduto la sua cucina."
+            },
+            {
+              "text": "Für die Vormieter kommt noch immer Post.",
+              "translation": "Arriva ancora posta per gli inquilini precedenti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "altbau",
+          "term": "Altbau",
+          "meaning": "edificio d'epoca, vecchia costruzione",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Altbauten",
+          "examples": [
+            {
+              "text": "Im Altbau sind die Zimmer hoch.",
+              "translation": "Nell'edificio d'epoca le stanze sono alte."
+            },
+            {
+              "text": "In dieser Straße stehen viele schöne Altbauten.",
+              "translation": "In questa strada ci sono molti begli edifici d'epoca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vermieten",
+          "term": "vermieten",
+          "meaning": "dare in affitto (an + accusativo: a)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vermietet",
+          "preterite": "vermietete",
+          "examples": [
+            {
+              "text": "Sie vermietet zwei Zimmer an Studenten.",
+              "translation": "Affitta due stanze a studenti."
+            },
+            {
+              "text": "Die Wohnung ist schon vermietet.",
+              "translation": "L'appartamento è già affittato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vorweisen",
+          "term": "vorweisen",
+          "meaning": "esibire; poter vantare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "vorgewiesen",
+          "preterite": "wies vor",
+          "examples": [
+            {
+              "text": "Er wies seinen Ausweis vor.",
+              "translation": "Esibì il suo documento."
+            },
+            {
+              "text": "Sie kann viel Erfahrung vorweisen.",
+              "translation": "Può vantare molta esperienza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ausziehen",
+          "term": "ausziehen",
+          "meaning": "andare via di casa; con «haben»: togliersi (un vestito)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "ausgezogen",
+          "preterite": "zog aus",
+          "examples": [
+            {
+              "text": "Unser Sohn ist mit zwanzig ausgezogen.",
+              "translation": "Nostro figlio è andato via di casa a vent'anni."
+            },
+            {
+              "text": "Im Juni ziehen die Nachbarn aus.",
+              "translation": "A giugno i vicini lasciano la casa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gedulden",
+          "term": "gedulden",
+          "meaning": "sich gedulden: pazientare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geduldet",
+          "preterite": "geduldete",
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Bitte gedulden Sie sich einen Moment.",
+              "translation": "Abbia pazienza un momento, per favore."
+            },
+            {
+              "text": "Wir haben uns lange geduldet.",
+              "translation": "Abbiamo pazientato a lungo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "bezahlbar",
+          "term": "bezahlbar",
+          "meaning": "dal prezzo accessibile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Essen dort ist gut und bezahlbar.",
+              "translation": "Lì il cibo è buono e a un prezzo accessibile."
+            },
+            {
+              "text": "Bezahlbare Wohnungen sind selten.",
+              "translation": "Gli appartamenti a un prezzo accessibile sono rari."
+            }
+          ],
+          "comparative": "bezahlbarer",
+          "superlative": "am bezahlbarsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "moebliert",
+          "term": "möbliert",
+          "meaning": "ammobiliato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sie wohnt in einem möblierten Zimmer.",
+              "translation": "Abita in una stanza ammobiliata."
+            },
+            {
+              "text": "Ist die Wohnung möbliert oder leer?",
+              "translation": "L'appartamento è ammobiliato o vuoto?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "bezugsfertig",
+          "term": "bezugsfertig",
+          "meaning": "pronto per essere abitato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Haus ist erst im Frühling bezugsfertig.",
+              "translation": "La casa sarà pronta per essere abitata solo in primavera."
+            },
+            {
+              "text": "Alle Zimmer sind sauber und bezugsfertig.",
+              "translation": "Tutte le stanze sono pulite e pronte per essere abitate."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "ausziehen"
+          ],
+          "explanation": "«wer» è il soggetto e il verbo va in fondo: «will». La principale comincia con «muss» oppure con «der muss», non con «er muss».",
+          "prompt": "«Chi vuole andare via di casa deve dare la disdetta in tempo.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Wer will ausziehen, muss rechtzeitig kündigen.",
+            "Wen ausziehen will, muss rechtzeitig kündigen.",
+            "Wer ausziehen will, muss rechtzeitig kündigen.",
+            "Wer ausziehen will, er muss rechtzeitig kündigen."
+          ],
+          "answer": 2,
+          "id": "wer-mieten-will-muss-warten-c-ausziehen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kaution",
+            "mietvertrag"
+          ],
+          "explanation": "«chi» come soggetto = «wer», con il verbo in fondo: «bezahlt».",
+          "prompt": "___ die Kaution nicht bezahlt, bekommt keinen Mietvertrag. (chi)",
+          "answers": [
+            "Wer"
+          ],
+          "full": "Wer die Kaution nicht bezahlt, bekommt keinen Mietvertrag.",
+          "id": "wer-mieten-will-muss-warten-f-kaution",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Wen",
+            "Wem",
+            "Was"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bezahlbar"
+          ],
+          "explanation": "«Wer …, braucht …» oppure «Wer …, der braucht …»: i due casi sono uguali, quindi «der» si può omettere.",
+          "prompt": "Chi cerca un appartamento dal prezzo accessibile ha bisogno di pazienza.",
+          "answers": [
+            "Wer eine bezahlbare Wohnung sucht, braucht Geduld.",
+            "Wer eine bezahlbare Wohnung sucht, der braucht Geduld.",
+            "Wer eine bezahlbare Wohnung sucht, muss Geduld haben.",
+            "Wer eine bezahlbare Wohnung sucht, der muss Geduld haben.",
+            "Wer nach einer bezahlbaren Wohnung sucht, braucht Geduld.",
+            "Wer nach einer bezahlbaren Wohnung sucht, der braucht Geduld.",
+            "Wer nach einer bezahlbaren Wohnung sucht, muss Geduld haben.",
+            "Wer nach einer bezahlbaren Wohnung sucht, der muss Geduld haben.",
+            "Wer eine günstige Wohnung sucht, braucht Geduld.",
+            "Wer eine günstige Wohnung sucht, der braucht Geduld.",
+            "Wer eine günstige Wohnung sucht, muss Geduld haben.",
+            "Wer eine günstige Wohnung sucht, der muss Geduld haben."
+          ],
+          "full": "Wer eine bezahlbare Wohnung sucht, braucht Geduld.",
+          "id": "wer-mieten-will-muss-warten-t-bezahlbar",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "makler"
+          ],
+          "explanation": "Qui c'è un nome prima, «der Makler»: si usa il relativo «der», non «wer». È il soggetto della secondaria.",
+          "prompt": "«Il nostro agente, che ci ha spiegato tutto, era gentile.» Quale parola manca? «Unser Makler, ___ uns alles erklärt hat, war nett.»",
+          "optionsIn": "learned",
+          "options": [
+            "der",
+            "wer",
+            "den",
+            "dem"
+          ],
+          "answer": 0,
+          "id": "wer-mieten-will-muss-warten-c-makler",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "relative-nominative"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "wohnraum"
+          ],
+          "explanation": "«Dort, wo ich wohne, fehlt Wohnraum.» Per un luogo il relativo è «wo», con il verbo in fondo. Poi viene subito «fehlt».",
+          "prompt": "Lì dove abito io mancano alloggi.",
+          "words": [
+            "Wohnraum",
+            "Dort",
+            "wo",
+            "ich",
+            "fehlt",
+            "wohne"
+          ],
+          "answer": [
+            "Dort",
+            "wo",
+            "ich",
+            "wohne",
+            "fehlt",
+            "Wohnraum"
+          ],
+          "orders": [
+            [
+              "Wohnraum",
+              "fehlt",
+              "Dort",
+              "wo",
+              "ich",
+              "wohne"
+            ]
+          ],
+          "id": "wer-mieten-will-muss-warten-r-wohnraum",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "relative-was-wo"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "nebenkosten"
+          ],
+          "explanation": "«wem» è dativo, ma chi cerca è il soggetto: «der muss … suchen». I due casi sono diversi, quindi «der» serve.",
+          "prompt": "Wem die Nebenkosten zu hoch sind, ___ muss etwas anderes suchen. (riprende la persona: soggetto)",
+          "answers": [
+            "der"
+          ],
+          "full": "Wem die Nebenkosten zu hoch sind, der muss etwas anderes suchen.",
+          "id": "wer-mieten-will-muss-warten-f-nebenkosten",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "dem",
+            "wer",
+            "den"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gedulden"
+          ],
+          "explanation": "«Wer spät kommt, muss sich gedulden»: il soggetto è una persona qualsiasi, quindi il riflessivo è «sich».",
+          "prompt": "Chi arriva tardi deve pazientare. (sich gedulden)",
+          "answers": [
+            "Wer spät kommt, muss sich gedulden.",
+            "Wer spät kommt, der muss sich gedulden.",
+            "Wer spät ankommt, muss sich gedulden.",
+            "Wer spät ankommt, der muss sich gedulden.",
+            "Wer zu spät kommt, muss sich gedulden.",
+            "Wer zu spät kommt, der muss sich gedulden.",
+            "Wer zu spät ankommt, muss sich gedulden.",
+            "Wer zu spät ankommt, der muss sich gedulden.",
+            "Wer sich verspätet, muss sich gedulden.",
+            "Wer sich verspätet, der muss sich gedulden.",
+            "Wer zu spät dran ist, muss sich gedulden.",
+            "Wer zu spät dran ist, der muss sich gedulden."
+          ],
+          "full": "Wer spät kommt, muss sich gedulden.",
+          "id": "wer-mieten-will-muss-warten-t-gedulden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "vormieter"
+          ],
+          "explanation": "Dopo «alles, nichts, etwas» il relativo è di solito «was».",
+          "prompt": "Alles, ___ der Vormieter mir gesagt hat, war falsch. (pronome relativo)",
+          "answers": [
+            "was"
+          ],
+          "full": "Alles, was der Vormieter mir gesagt hat, war falsch.",
+          "id": "wer-mieten-will-muss-warten-f-vormieter",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wer",
+            "dass",
+            "wo"
+          ],
+          "grammarTag": "relative-was-wo"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "altbau"
+          ],
+          "explanation": "«gefallen» vuole il dativo: «wem» = a chi piace. Nella principale la persona è il soggetto: «der».",
+          "prompt": "«Wem der Altbau gefällt, der muss sich schnell entscheiden.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Chi possiede l'edificio d'epoca deve decidersi in fretta.",
+            "Chi trova bello l'edificio d'epoca ha molto tempo per decidere.",
+            "L'edificio d'epoca piace a chi decide in fretta.",
+            "Chi trova bello l'edificio d'epoca deve decidersi in fretta."
+          ],
+          "answer": 3,
+          "id": "wer-mieten-will-muss-warten-c-altbau",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "vorweisen"
+          ],
+          "explanation": "«Wer ein gutes Einkommen vorweisen kann, bekommt die Wohnung.» Nella secondaria il modale sta in fondo, dopo l'infinito.",
+          "prompt": "Chi può vantare un buon reddito ottiene l'appartamento.",
+          "words": [
+            "kann",
+            "gutes",
+            "die",
+            "ein",
+            "Wohnung",
+            "vorweisen",
+            "Einkommen",
+            "bekommt",
+            "Wer"
+          ],
+          "answer": [
+            "Wer",
+            "ein",
+            "gutes",
+            "Einkommen",
+            "vorweisen",
+            "kann",
+            "bekommt",
+            "die",
+            "Wohnung"
+          ],
+          "orders": [
+            [
+              "die",
+              "Wohnung",
+              "bekommt",
+              "Wer",
+              "ein",
+              "gutes",
+              "Einkommen",
+              "vorweisen",
+              "kann"
+            ]
+          ],
+          "id": "wer-mieten-will-muss-warten-r-vorweisen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bezugsfertig"
+          ],
+          "explanation": "«die Wohnung» è femminile: «die … ist». In tedesco basta l'indicativo.",
+          "prompt": "Cerco un appartamento che sia pronto per essere abitato.",
+          "answers": [
+            "Ich suche eine Wohnung, die bezugsfertig ist.",
+            "Ich suche eine Wohnung, die schon bezugsfertig ist.",
+            "Ich suche eine Wohnung, welche bezugsfertig ist.",
+            "Ich suche eine Wohnung, welche schon bezugsfertig ist.",
+            "Ich suche eine bezugsfertige Wohnung."
+          ],
+          "full": "Ich suche eine Wohnung, die bezugsfertig ist.",
+          "id": "wer-mieten-will-muss-warten-t-bezugsfertig",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "relative-nominative"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "vermieten",
+            "moebliert",
+            "nebenkosten"
+          ],
+          "explanation": "«nicht im Preis enthalten» = non compreso nel prezzo. «vermieten» = dare in affitto, «mieten» = prendere in affitto.",
+          "spoken": "Meine Kollegin vermietet ihre Wohnung. Sie ist möbliert und kostet achthundert Euro im Monat. Die Nebenkosten sind aber nicht im Preis enthalten.",
+          "options": [
+            "Nel prezzo è compreso tutto.",
+            "Nel prezzo ci sono i mobili, ma non le spese accessorie.",
+            "Le spese accessorie sono comprese, ma i mobili no.",
+            "La collega cerca un appartamento ammobiliato."
+          ],
+          "answer": 1,
+          "id": "wer-mieten-will-muss-warten-h-moebliert",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "besichtigung"
+          ],
+          "explanation": "«Wer … kommen will» = chi vuole venire. La virgola separa le due frasi e subito dopo viene «muss».",
+          "spoken": "Wer zur Besichtigung kommen will, muss sich anmelden.",
+          "answers": [
+            "Wer zur Besichtigung kommen will, muss sich anmelden."
+          ],
+          "id": "wer-mieten-will-muss-warten-d-besichtigung",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "was-viele-aergert",
+      "title": "Cosa che irrita molti",
+      "canDo": "So lamentarmi di un problema in casa e commentarlo.",
+      "topic": "public",
+      "grammar": "Una secondaria può commentare tutta la frase che precede, non una sola parola. In italiano si dice «cosa che, il che». In tedesco si usa «was»: «Der Aufzug ist kaputt, was mich ärgert» = cosa che mi irrita. «das» qui non va bene, perché non c'è un nome neutro a cui rimanda. Con una preposizione «was» diventa «wo(r)-»: «wodurch» = per cui, «worüber» = cosa di cui, «wobei» = e nel farlo, «woraufhin» = al che, dopo di che. «weshalb» e «weswegen» = motivo per cui. Queste secondarie stanno sempre dopo la frase che commentano, e il verbo va in fondo. «wobei» può anche limitare quello che si è detto: «Die Wohnung ist schön, wobei sie etwas dunkel ist» = anche se è un po' buia.",
+      "grammarTag": "relative-continuing",
+      "intro": {
+        "text": "Frase + «, was / weshalb / wodurch / wobei / woraufhin» + … + verbo in fondo. Si riferisce a tutta la frase prima.",
+        "examples": [
+          {
+            "text": "Mein Nachbar übt nachts Klavier, was mich stört.",
+            "translation": "Il mio vicino si esercita al pianoforte di notte, cosa che mi disturba."
+          },
+          {
+            "text": "Sie hat mir geholfen, worüber ich mich sehr freue.",
+            "translation": "Mi ha aiutato, cosa di cui sono molto contento."
+          },
+          {
+            "text": "Es regnete, weshalb wir zu Hause blieben.",
+            "translation": "Pioveva, motivo per cui restammo a casa."
+          },
+          {
+            "text": "Er kochte, wobei er laut sang.",
+            "translation": "Cucinava, e intanto cantava a voce alta."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "wodurch",
+          "term": "wodurch",
+          "meaning": "per cui, cosa per cui (causa, mezzo)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der Bus kam zu spät, wodurch ich den Zug verpasste.",
+              "translation": "L'autobus arrivò in ritardo, per cui persi il treno."
+            },
+            {
+              "text": "Er macht viel Sport, wodurch er gesund bleibt.",
+              "translation": "Fa molto sport, e così resta sano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "wobei",
+          "term": "wobei",
+          "meaning": "e nel farlo; anche se",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sie fiel vom Rad, wobei sie ihre Brille verlor.",
+              "translation": "Cadde dalla bicicletta, e nella caduta perse gli occhiali."
+            },
+            {
+              "text": "Das Zimmer ist schön, wobei es im Sommer sehr heiß ist.",
+              "translation": "La stanza è bella, anche se d'estate è molto calda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "weshalb",
+          "term": "weshalb",
+          "meaning": "motivo per cui; nelle domande: perché",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Licht war aus, weshalb ich nicht klingelte.",
+              "translation": "La luce era spenta, motivo per cui non suonai."
+            },
+            {
+              "text": "Weshalb haben Sie nicht angerufen?",
+              "translation": "Perché non ha telefonato?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "woraufhin",
+          "term": "woraufhin",
+          "meaning": "al che, dopo di che",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Baby weinte, woraufhin alle leise wurden.",
+              "translation": "Il bambino si mise a piangere, al che tutti fecero silenzio."
+            },
+            {
+              "text": "Ich beschwerte mich, woraufhin der Chef selbst kam.",
+              "translation": "Mi lamentai, dopo di che venne il capo in persona."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "laermschutz",
+          "term": "Lärmschutz",
+          "meaning": "protezione dal rumore (senza plurale)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Für den Lärmschutz bekommt das Haus neue Fenster.",
+              "translation": "Per la protezione dal rumore la casa avrà finestre nuove."
+            },
+            {
+              "text": "Neben der Autobahn ist Lärmschutz wichtig.",
+              "translation": "Vicino all'autostrada la protezione dal rumore è importante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nachbarschaft",
+          "term": "Nachbarschaft",
+          "meaning": "vicinato",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Nachbarschaften",
+          "examples": [
+            {
+              "text": "In unserer Nachbarschaft hilft man sich.",
+              "translation": "Nel nostro vicinato ci si aiuta."
+            },
+            {
+              "text": "Die ganze Nachbarschaft war beim Fest.",
+              "translation": "Alla festa c'era tutto il vicinato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hausordnung",
+          "term": "Hausordnung",
+          "meaning": "regolamento del condominio",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Hausordnungen",
+          "examples": [
+            {
+              "text": "Die Hausordnung hängt im Eingang.",
+              "translation": "Il regolamento del condominio è appeso nell'ingresso."
+            },
+            {
+              "text": "Laut Hausordnung ist ab zehn Uhr Ruhe.",
+              "translation": "Secondo il regolamento del condominio, dalle dieci si fa silenzio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hinterhof",
+          "term": "Hinterhof",
+          "meaning": "cortile interno",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Hinterhöfe",
+          "examples": [
+            {
+              "text": "Die Kinder spielen im Hinterhof.",
+              "translation": "I bambini giocano nel cortile interno."
+            },
+            {
+              "text": "Unser Hinterhof ist grün und ruhig.",
+              "translation": "Il nostro cortile interno è verde e tranquillo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "daemmung",
+          "term": "Dämmung",
+          "meaning": "isolamento (di un edificio)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Dämmungen",
+          "examples": [
+            {
+              "text": "Eine gute Dämmung spart Energie.",
+              "translation": "Un buon isolamento fa risparmiare energia."
+            },
+            {
+              "text": "Die Dämmung der Wände war teuer.",
+              "translation": "L'isolamento delle pareti è costato caro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schimmel",
+          "term": "Schimmel",
+          "meaning": "muffa (in questo senso quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Im Bad ist Schimmel an der Wand.",
+              "translation": "In bagno c'è della muffa sulla parete."
+            },
+            {
+              "text": "Schimmel kann krank machen.",
+              "translation": "La muffa può far ammalare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zumutung",
+          "term": "Zumutung",
+          "meaning": "cosa inaccettabile, pretesa assurda",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Zumutungen",
+          "examples": [
+            {
+              "text": "Dieser Lärm ist eine Zumutung!",
+              "translation": "Questo rumore è inaccettabile!"
+            },
+            {
+              "text": "Solche Preise sind eine Zumutung für alle.",
+              "translation": "Prezzi del genere sono inaccettabili per tutti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beanstanden",
+          "term": "beanstanden",
+          "meaning": "contestare, criticare come difetto",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beanstandet",
+          "preterite": "beanstandete",
+          "examples": [
+            {
+              "text": "Die Mieter beanstanden die hohen Nebenkosten.",
+              "translation": "Gli inquilini contestano le spese accessorie elevate."
+            },
+            {
+              "text": "Seine Arbeit wurde noch nie beanstandet.",
+              "translation": "Il suo lavoro non è mai stato criticato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "sanieren",
+          "term": "sanieren",
+          "meaning": "risanare, ristrutturare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "saniert",
+          "preterite": "sanierte",
+          "examples": [
+            {
+              "text": "Die Stadt saniert drei alte Schulen.",
+              "translation": "La città ristruttura tre vecchie scuole."
+            },
+            {
+              "text": "Das Bad wurde erst im Frühling saniert.",
+              "translation": "Il bagno è stato ristrutturato solo in primavera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "unzumutbar",
+          "term": "unzumutbar",
+          "meaning": "inaccettabile, insopportabile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Zustände im Keller sind unzumutbar.",
+              "translation": "Le condizioni in cantina sono inaccettabili."
+            },
+            {
+              "text": "Das ist für alte Menschen unzumutbar.",
+              "translation": "Per le persone anziane è inaccettabile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "hellhoerig",
+          "term": "hellhörig",
+          "meaning": "che lascia passare i rumori; di una persona: attento, sospettoso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Diese Wände sind hellhörig.",
+              "translation": "Queste pareti lasciano passare i rumori."
+            },
+            {
+              "text": "Bei diesem Satz wurde sie hellhörig.",
+              "translation": "A questa frase drizzò le orecchie."
+            }
+          ],
+          "comparative": "hellhöriger",
+          "superlative": "am hellhörigsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "hellhoerig"
+          ],
+          "explanation": "«was» si riferisce a tutta la frase prima, e il verbo va in fondo: «ärgert».",
+          "prompt": "«La casa lascia passare i rumori, cosa che irrita molti.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Das Haus ist hellhörig, das viele ärgert.",
+            "Das Haus ist hellhörig, was viele ärgert.",
+            "Das Haus ist hellhörig, was ärgert viele.",
+            "Das Haus ist hellhörig, dass viele ärgert."
+          ],
+          "answer": 1,
+          "id": "was-viele-aergert-c-hellhoerig",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "daemmung",
+            "weshalb"
+          ],
+          "explanation": "«weshalb» o «weswegen» = motivo per cui: la frase prima dà la causa. Il verbo va in fondo: «bezahlen».",
+          "prompt": "Die Dämmung ist schlecht, ___ wir viel für die Heizung bezahlen. (motivo per cui: «we…»)",
+          "answers": [
+            "weshalb",
+            "weswegen"
+          ],
+          "full": "Die Dämmung ist schlecht, weshalb wir viel für die Heizung bezahlen.",
+          "id": "was-viele-aergert-f-daemmung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "weil",
+            "wegen",
+            "wenn"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "unzumutbar",
+            "zumutung"
+          ],
+          "explanation": "«…, was … ist»: «was» rimanda a tutto quello che si è detto prima. Il verbo «ist» sta in fondo.",
+          "prompt": "L'ascensore è rotto da settimane, cosa inaccettabile.",
+          "answers": [
+            "Der Aufzug ist seit Wochen kaputt, was unzumutbar ist.",
+            "Der Aufzug ist seit Wochen kaputt, was eine Zumutung ist.",
+            "Der Aufzug ist seit Wochen kaputt, was inakzeptabel ist.",
+            "Der Aufzug ist seit Wochen defekt, was unzumutbar ist.",
+            "Der Aufzug ist seit Wochen defekt, was eine Zumutung ist.",
+            "Der Aufzug ist seit Wochen defekt, was inakzeptabel ist.",
+            "Der Fahrstuhl ist seit Wochen kaputt, was unzumutbar ist.",
+            "Der Fahrstuhl ist seit Wochen kaputt, was eine Zumutung ist.",
+            "Der Fahrstuhl ist seit Wochen kaputt, was inakzeptabel ist.",
+            "Der Fahrstuhl ist seit Wochen defekt, was unzumutbar ist.",
+            "Der Fahrstuhl ist seit Wochen defekt, was eine Zumutung ist.",
+            "Der Fahrstuhl ist seit Wochen defekt, was inakzeptabel ist.",
+            "Der Lift ist seit Wochen kaputt, was unzumutbar ist.",
+            "Der Lift ist seit Wochen kaputt, was eine Zumutung ist.",
+            "Der Lift ist seit Wochen kaputt, was inakzeptabel ist.",
+            "Der Lift ist seit Wochen defekt, was unzumutbar ist.",
+            "Der Lift ist seit Wochen defekt, was eine Zumutung ist.",
+            "Der Lift ist seit Wochen defekt, was inakzeptabel ist.",
+            "Seit Wochen ist der Aufzug kaputt, was unzumutbar ist.",
+            "Seit Wochen ist der Aufzug kaputt, was eine Zumutung ist.",
+            "Seit Wochen ist der Aufzug kaputt, was inakzeptabel ist.",
+            "Seit Wochen ist der Aufzug defekt, was unzumutbar ist.",
+            "Seit Wochen ist der Aufzug defekt, was eine Zumutung ist.",
+            "Seit Wochen ist der Aufzug defekt, was inakzeptabel ist.",
+            "Seit Wochen ist der Fahrstuhl kaputt, was unzumutbar ist.",
+            "Seit Wochen ist der Fahrstuhl kaputt, was eine Zumutung ist.",
+            "Seit Wochen ist der Fahrstuhl kaputt, was inakzeptabel ist.",
+            "Seit Wochen ist der Fahrstuhl defekt, was unzumutbar ist.",
+            "Seit Wochen ist der Fahrstuhl defekt, was eine Zumutung ist.",
+            "Seit Wochen ist der Fahrstuhl defekt, was inakzeptabel ist.",
+            "Seit Wochen ist der Lift kaputt, was unzumutbar ist.",
+            "Seit Wochen ist der Lift kaputt, was eine Zumutung ist.",
+            "Seit Wochen ist der Lift kaputt, was inakzeptabel ist.",
+            "Seit Wochen ist der Lift defekt, was unzumutbar ist.",
+            "Seit Wochen ist der Lift defekt, was eine Zumutung ist.",
+            "Seit Wochen ist der Lift defekt, was inakzeptabel ist."
+          ],
+          "full": "Der Aufzug ist seit Wochen kaputt, was unzumutbar ist.",
+          "id": "was-viele-aergert-t-unzumutbar",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "hausordnung"
+          ],
+          "explanation": "Dopo «nichts, etwas, alles» il relativo è di solito «was». «dass» è una congiunzione e non può essere il soggetto.",
+          "prompt": "«Nel regolamento del condominio non c'è niente che mi disturbi.» Quale parola manca? «In der Hausordnung steht nichts, ___ mich stört.»",
+          "optionsIn": "learned",
+          "options": [
+            "wer",
+            "dass",
+            "wo",
+            "was"
+          ],
+          "answer": 3,
+          "id": "was-viele-aergert-c-hausordnung",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "relative-was-wo"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schimmel",
+            "wodurch"
+          ],
+          "explanation": "«wo-» + «durch» = «wodurch»: dice con quale effetto. Il verbo va in fondo: «entstand».",
+          "prompt": "Das Dach war kaputt, ___ in allen Zimmern Schimmel entstand. (per cui: «wo…», da «durch»)",
+          "answers": [
+            "wodurch"
+          ],
+          "full": "Das Dach war kaputt, wodurch in allen Zimmern Schimmel entstand.",
+          "id": "was-viele-aergert-f-schimmel",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "durch",
+            "dadurch",
+            "wofür"
+          ]
+        },
+        {
+          "type": "choice",
+          "items": [
+            "beanstanden",
+            "schimmel",
+            "woraufhin",
+            "sanieren"
+          ],
+          "explanation": "«woraufhin» = al che: il secondo fatto è la conseguenza del primo. «sanieren ließ» = fece risanare.",
+          "prompt": "«Die Mieter beanstandeten den Schimmel, woraufhin der Vermieter das Bad sanieren ließ.» Che cosa è successo?",
+          "optionsIn": "known",
+          "options": [
+            "Dopo la protesta degli inquilini il bagno è stato risanato.",
+            "Il bagno è stato risanato, ma la muffa è tornata.",
+            "Gli inquilini hanno risanato il bagno da soli.",
+            "Il padrone di casa ha contestato i lavori nel bagno."
+          ],
+          "answer": 0,
+          "id": "was-viele-aergert-c-beanstanden",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "nachbarschaft"
+          ],
+          "explanation": "«Ich weiß nicht, worüber sich die Nachbarschaft ärgert.» «sich ärgern über» + cosa: «worüber». È una domanda indiretta, verbo in fondo.",
+          "prompt": "Non so per che cosa si arrabbi il vicinato.",
+          "words": [
+            "Ich",
+            "nicht",
+            "worüber",
+            "ärgert",
+            "Nachbarschaft",
+            "die",
+            "sich",
+            "weiß"
+          ],
+          "answer": [
+            "Ich",
+            "weiß",
+            "nicht",
+            "worüber",
+            "sich",
+            "die",
+            "Nachbarschaft",
+            "ärgert"
+          ],
+          "orders": [
+            [
+              "Ich",
+              "weiß",
+              "nicht",
+              "worüber",
+              "die",
+              "Nachbarschaft",
+              "sich",
+              "ärgert"
+            ],
+            [
+              "worüber",
+              "sich",
+              "die",
+              "Nachbarschaft",
+              "ärgert",
+              "weiß",
+              "Ich",
+              "nicht"
+            ],
+            [
+              "worüber",
+              "die",
+              "Nachbarschaft",
+              "sich",
+              "ärgert",
+              "weiß",
+              "Ich",
+              "nicht"
+            ]
+          ],
+          "id": "was-viele-aergert-r-nachbarschaft",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "wo-compounds"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "beanstanden"
+          ],
+          "explanation": "Dopo «etwas» il relativo è di solito «was». «vorrebbe» = «möchten», che va in fondo.",
+          "prompt": "C'è qualcosa che vorrebbe contestare? (Lei; beanstanden)",
+          "answers": [
+            "Gibt es etwas, was Sie beanstanden möchten?",
+            "Gibt es etwas, was Sie beanstanden wollen?",
+            "Gibt es etwas, was Sie gern beanstanden würden?",
+            "Gibt es etwas, was Sie gerne beanstanden würden?",
+            "Gibt es etwas, das Sie beanstanden möchten?",
+            "Gibt es etwas, das Sie beanstanden wollen?",
+            "Gibt es etwas, das Sie gern beanstanden würden?",
+            "Gibt es etwas, das Sie gerne beanstanden würden?",
+            "Gibt es irgendetwas, was Sie beanstanden möchten?",
+            "Gibt es irgendetwas, was Sie beanstanden wollen?",
+            "Gibt es irgendetwas, was Sie gern beanstanden würden?",
+            "Gibt es irgendetwas, was Sie gerne beanstanden würden?",
+            "Gibt es irgendetwas, das Sie beanstanden möchten?",
+            "Gibt es irgendetwas, das Sie beanstanden wollen?",
+            "Gibt es irgendetwas, das Sie gern beanstanden würden?",
+            "Gibt es irgendetwas, das Sie gerne beanstanden würden?"
+          ],
+          "full": "Gibt es etwas, was Sie beanstanden möchten?",
+          "id": "was-viele-aergert-t-etwas",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "relative-was-wo"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "laermschutz"
+          ],
+          "explanation": "«warten auf» + cosa: nella domanda «worauf». Per una persona si direbbe «auf wen».",
+          "prompt": "___ warten die Mieter? Auf besseren Lärmschutz. (warten auf)",
+          "answers": [
+            "Worauf"
+          ],
+          "full": "Worauf warten die Mieter? Auf besseren Lärmschutz.",
+          "id": "was-viele-aergert-f-laermschutz",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Auf wen",
+            "Wofür",
+            "Womit"
+          ],
+          "grammarTag": "wo-compounds"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "wobei"
+          ],
+          "explanation": "«Paul stürzte auf der Treppe, wobei er sich am Fuß verletzte.» «wobei» = e nel farlo: le due cose succedono insieme.",
+          "prompt": "Paul cadde sulle scale e si ferì al piede.",
+          "words": [
+            "wobei",
+            "am",
+            "auf",
+            "der",
+            "verletzte",
+            "er",
+            "Paul",
+            "Treppe",
+            "sich",
+            "stürzte",
+            "Fuß"
+          ],
+          "answer": [
+            "Paul",
+            "stürzte",
+            "auf",
+            "der",
+            "Treppe",
+            "wobei",
+            "er",
+            "sich",
+            "am",
+            "Fuß",
+            "verletzte"
+          ],
+          "orders": [
+            [
+              "auf",
+              "der",
+              "Treppe",
+              "stürzte",
+              "Paul",
+              "wobei",
+              "er",
+              "sich",
+              "am",
+              "Fuß",
+              "verletzte"
+            ]
+          ],
+          "id": "was-viele-aergert-r-wobei",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "hinterhof"
+          ],
+          "explanation": "«weshalb» comincia una secondaria: «ich schlecht schlafe», con il verbo in fondo. «deshalb» vorrebbe invece il verbo subito dopo.",
+          "prompt": "Nel cortile interno si festeggia spesso, motivo per cui dormo male.",
+          "answers": [
+            "Im Hinterhof wird oft gefeiert, weshalb ich schlecht schlafe.",
+            "Im Hinterhof wird oft gefeiert, weswegen ich schlecht schlafe.",
+            "Im Hinterhof wird häufig gefeiert, weshalb ich schlecht schlafe.",
+            "Im Hinterhof wird häufig gefeiert, weswegen ich schlecht schlafe.",
+            "Im Hinterhof feiert man oft, weshalb ich schlecht schlafe.",
+            "Im Hinterhof feiert man oft, weswegen ich schlecht schlafe.",
+            "Im Hinterhof feiert man häufig, weshalb ich schlecht schlafe.",
+            "Im Hinterhof feiert man häufig, weswegen ich schlecht schlafe.",
+            "Es wird oft im Hinterhof gefeiert, weshalb ich schlecht schlafe.",
+            "Es wird oft im Hinterhof gefeiert, weswegen ich schlecht schlafe.",
+            "Man feiert oft im Hinterhof, weshalb ich schlecht schlafe.",
+            "Man feiert oft im Hinterhof, weswegen ich schlecht schlafe.",
+            "Man feiert im Hinterhof oft, weshalb ich schlecht schlafe.",
+            "Man feiert im Hinterhof oft, weswegen ich schlecht schlafe."
+          ],
+          "full": "Im Hinterhof wird oft gefeiert, weshalb ich schlecht schlafe.",
+          "id": "was-viele-aergert-t-hinterhof",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "sanieren",
+            "daemmung",
+            "hellhoerig"
+          ],
+          "explanation": "«wurde … saniert»: i lavori sono finiti. «Trotzdem» annuncia il contrasto: la casa è ancora «hellhörig».",
+          "spoken": "Unser Haus wurde im Herbst saniert und hat jetzt eine gute Dämmung. Trotzdem ist es noch hellhörig: Ich höre jedes Wort meiner Nachbarn.",
+          "options": [
+            "Dopo i lavori la casa è diventata silenziosa.",
+            "La casa sarà ristrutturata in autunno.",
+            "La casa è stata ristrutturata, ma i rumori passano ancora.",
+            "I vicini si lamentano del rumore dei lavori."
+          ],
+          "answer": 2,
+          "id": "was-viele-aergert-h-sanieren",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "zumutung",
+            "weshalb"
+          ],
+          "explanation": "«weshalb» = motivo per cui. Dopo la virgola: «weshalb» + soggetto + … + verbo.",
+          "spoken": "Der Lärm ist eine Zumutung, weshalb wir uns beschweren.",
+          "answers": [
+            "Der Lärm ist eine Zumutung, weshalb wir uns beschweren."
+          ],
+          "id": "was-viele-aergert-d-zumutung",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "es-koennte-gebaut-werden",
+      "title": "Si potrebbe costruire",
+      "canDo": "So discutere di che cosa si potrebbe fare di un'area.",
+      "topic": "public",
+      "grammar": "Per una proposta o una possibilità al passivo si combinano tre cose: il modale al Konjunktiv II, il participio e «werden» in fondo. «Hier könnte ein Park gebaut werden» = qui si potrebbe costruire un parco. «müsste» = bisognerebbe, «sollte» = si dovrebbe. Per qualcosa che non è successo si usa «wäre» + participio + «worden»: «Mit mehr Geld wäre die Schule renoviert worden» = sarebbe stata ristrutturata. Con un modale e un fatto passato la frase diventa lunga: «hätte» + participio + «werden» + modale all'infinito: «Die Brücke hätte früher gesperrt werden müssen» = si sarebbe dovuta chiudere prima. Questa forma basta riconoscerla. Con «man» si può spesso evitare il passivo: «Man könnte hier einen Park bauen».",
+      "grammarTag": "passive-konjunktiv",
+      "intro": {
+        "text": "Possibile: «könnte … gebaut werden». Non successo: «wäre … gebaut worden». Da riconoscere: «hätte … gebaut werden können».",
+        "examples": [
+          {
+            "text": "Hier könnte ein Park gebaut werden.",
+            "translation": "Qui si potrebbe costruire un parco."
+          },
+          {
+            "text": "Das Dach müsste repariert werden.",
+            "translation": "Bisognerebbe riparare il tetto."
+          },
+          {
+            "text": "Mit mehr Geld wäre die Schule renoviert worden.",
+            "translation": "Con più soldi la scuola sarebbe stata ristrutturata."
+          },
+          {
+            "text": "Die Brücke hätte früher gesperrt werden müssen.",
+            "translation": "Il ponte si sarebbe dovuto chiudere prima."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bauvorhaben",
+          "term": "Bauvorhaben",
+          "meaning": "progetto edilizio",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Bauvorhaben",
+          "examples": [
+            {
+              "text": "Das Bauvorhaben kostet zwei Millionen Euro.",
+              "translation": "Il progetto edilizio costa due milioni di euro."
+            },
+            {
+              "text": "Die Stadt informiert über neue Bauvorhaben.",
+              "translation": "La città informa sui nuovi progetti edilizi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bauherr",
+          "term": "Bauherr",
+          "meaning": "committente dei lavori",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Bauherren",
+          "examples": [
+            {
+              "text": "Der Bauherr bezahlt den Architekten.",
+              "translation": "Il committente paga l'architetto."
+            },
+            {
+              "text": "Bauherren brauchen viel Geduld.",
+              "translation": "Chi fa costruire ha bisogno di molta pazienza."
+            }
+          ],
+          "genitive": "Bauherrn"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "baugenehmigung",
+          "term": "Baugenehmigung",
+          "meaning": "permesso di costruire",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Baugenehmigungen",
+          "examples": [
+            {
+              "text": "Wir warten seit Monaten auf die Baugenehmigung.",
+              "translation": "Aspettiamo da mesi il permesso di costruire."
+            },
+            {
+              "text": "Die Behörde erteilt jedes Jahr hundert Baugenehmigungen.",
+              "translation": "L'ufficio rilascia ogni anno cento permessi di costruire."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gruenflaeche",
+          "term": "Grünfläche",
+          "meaning": "area verde",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Grünflächen",
+          "examples": [
+            {
+              "text": "Auf der Grünfläche darf man spielen.",
+              "translation": "Sull'area verde si può giocare."
+            },
+            {
+              "text": "In der Innenstadt fehlen Grünflächen.",
+              "translation": "In centro mancano aree verdi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gewerbegebiet",
+          "term": "Gewerbegebiet",
+          "meaning": "zona artigianale e commerciale",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Gewerbegebiete",
+          "examples": [
+            {
+              "text": "Der große Supermarkt liegt im Gewerbegebiet.",
+              "translation": "Il grande supermercato è nella zona commerciale."
+            },
+            {
+              "text": "Zwischen den beiden Dörfern entsteht ein Gewerbegebiet.",
+              "translation": "Tra i due paesi nasce una zona artigianale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stadtplanung",
+          "term": "Stadtplanung",
+          "meaning": "urbanistica (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Stadtplanungen",
+          "examples": [
+            {
+              "text": "Gute Stadtplanung denkt auch an Kinder.",
+              "translation": "Una buona urbanistica pensa anche ai bambini."
+            },
+            {
+              "text": "Sie arbeitet in der Stadtplanung.",
+              "translation": "Lavora nell'urbanistica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nutzung",
+          "term": "Nutzung",
+          "meaning": "uso, utilizzo (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Nutzungen",
+          "examples": [
+            {
+              "text": "Die Nutzung der Parkplätze ist kostenlos.",
+              "translation": "L'uso dei parcheggi è gratuito."
+            },
+            {
+              "text": "Die private Nutzung des Autos ist erlaubt.",
+              "translation": "L'uso privato dell'auto è permesso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "buergerversammlung",
+          "term": "Bürgerversammlung",
+          "meaning": "assemblea dei cittadini",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Bürgerversammlungen",
+          "examples": [
+            {
+              "text": "Auf der Bürgerversammlung wurde viel gestritten.",
+              "translation": "All'assemblea dei cittadini si è litigato molto."
+            },
+            {
+              "text": "Die nächste Bürgerversammlung ist im Mai.",
+              "translation": "La prossima assemblea dei cittadini è a maggio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "errichten",
+          "term": "errichten",
+          "meaning": "costruire, erigere",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "errichtet",
+          "preterite": "errichtete",
+          "examples": [
+            {
+              "text": "Hier wird ein neues Krankenhaus errichtet.",
+              "translation": "Qui si costruisce un nuovo ospedale."
+            },
+            {
+              "text": "Die Kirche wurde in zehn Jahren errichtet.",
+              "translation": "La chiesa fu costruita in dieci anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "begruenen",
+          "term": "begrünen",
+          "meaning": "rinverdire, coprire di verde",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "begrünt",
+          "preterite": "begrünte",
+          "examples": [
+            {
+              "text": "Wir haben unser Dach begrünt.",
+              "translation": "Abbiamo coperto di verde il nostro tetto."
+            },
+            {
+              "text": "Die Schule begrünt ihren Hof.",
+              "translation": "La scuola rinverdisce il suo cortile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bebauen",
+          "term": "bebauen",
+          "meaning": "costruire su, edificare (un terreno)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bebaut",
+          "preterite": "bebaute",
+          "examples": [
+            {
+              "text": "Der Strand darf nicht bebaut werden.",
+              "translation": "Sulla spiaggia non si può costruire."
+            },
+            {
+              "text": "Die Firma bebaut das Grundstück im Herbst.",
+              "translation": "In autunno l'azienda costruisce sul terreno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entlasten",
+          "term": "entlasten",
+          "meaning": "alleggerire, sgravare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "entlastet",
+          "preterite": "entlastete",
+          "examples": [
+            {
+              "text": "Die neue Straße entlastet das Dorf.",
+              "translation": "La nuova strada alleggerisce il traffico del paese."
+            },
+            {
+              "text": "Ein Praktikant könnte uns entlasten.",
+              "translation": "Un tirocinante potrebbe alleggerirci il lavoro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ansiedeln",
+          "term": "ansiedeln",
+          "meaning": "insediare; sich ansiedeln: insediarsi",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angesiedelt",
+          "preterite": "siedelte an",
+          "examples": [
+            {
+              "text": "Die Stadt siedelt junge Firmen an.",
+              "translation": "La città fa insediare aziende giovani."
+            },
+            {
+              "text": "Am Fluss haben sich viele Künstler angesiedelt.",
+              "translation": "Lungo il fiume si sono insediati molti artisti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "baufaellig",
+          "term": "baufällig",
+          "meaning": "pericolante",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die alte Fabrik ist baufällig.",
+              "translation": "La vecchia fabbrica è pericolante."
+            },
+            {
+              "text": "Das baufällige Haus wurde gesperrt.",
+              "translation": "La casa pericolante è stata chiusa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "unbebaut",
+          "term": "unbebaut",
+          "meaning": "non edificato, libero da costruzioni",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Hinter dem Haus liegt ein unbebautes Grundstück.",
+              "translation": "Dietro la casa c'è un terreno non edificato."
+            },
+            {
+              "text": "Das Ufer soll unbebaut bleiben.",
+              "translation": "La riva deve restare libera da costruzioni."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "begruenen"
+          ],
+          "explanation": "Modale al Konjunktiv II, participio, poi «werden» all'ultimo posto: «könnte … begrünt werden».",
+          "prompt": "«La piazza potrebbe essere rinverdita.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Der Platz könnte werden begrünt.",
+            "Der Platz könnte begrünen werden.",
+            "Der Platz würde begrünt können.",
+            "Der Platz könnte begrünt werden."
+          ],
+          "answer": 3,
+          "id": "es-koennte-gebaut-werden-c-begruenen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "baufaellig"
+          ],
+          "explanation": "«müsste» con la «ü» = bisognerebbe. «musste» senza puntini è il passato.",
+          "prompt": "Das Haus ist baufällig, es ___ dringend saniert werden. (bisognerebbe: müssen, Konjunktiv II)",
+          "answers": [
+            "müsste"
+          ],
+          "full": "Das Haus ist baufällig, es müsste dringend saniert werden.",
+          "id": "es-koennte-gebaut-werden-f-baufaellig",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "musste",
+            "muss",
+            "müssten"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bauvorhaben"
+          ],
+          "explanation": "«scheitern» fa il Perfekt con «sein», quindi «wäre … gescheitert». Qui non c'è passivo e non serve «worden».",
+          "prompt": "Senza i cittadini il progetto edilizio non sarebbe fallito.",
+          "answers": [
+            "Ohne die Bürger wäre das Bauvorhaben nicht gescheitert.",
+            "Ohne die Bürger wäre das Bauprojekt nicht gescheitert.",
+            "Das Bauvorhaben wäre ohne die Bürger nicht gescheitert.",
+            "Das Bauprojekt wäre ohne die Bürger nicht gescheitert."
+          ],
+          "full": "Ohne die Bürger wäre das Bauvorhaben nicht gescheitert.",
+          "id": "es-koennte-gebaut-werden-t-bauvorhaben",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "konjunktiv-past"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "errichten"
+          ],
+          "explanation": "«wäre» + participio + «worden» = sarebbe stato costruito. «geworden» vuol dire «diventato».",
+          "prompt": "Ohne den Protest wäre hier ein Hochhaus errichtet ___. (passivo, non è successo)",
+          "answers": [
+            "worden"
+          ],
+          "full": "Ohne den Protest wäre hier ein Hochhaus errichtet worden.",
+          "id": "es-koennte-gebaut-werden-f-errichten",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "geworden",
+            "werden",
+            "wurde"
+          ]
+        },
+        {
+          "type": "choice",
+          "items": [
+            "stadtplanung"
+          ],
+          "explanation": "«haben» forma il passato con «haben»: «hätten … gehabt» = avremmo avuto.",
+          "prompt": "«Con una migliore urbanistica avremmo avuto meno code.» Quale parola manca? «Mit einer besseren Stadtplanung ___ wir weniger Stau gehabt.»",
+          "optionsIn": "learned",
+          "options": [
+            "wären",
+            "hätten",
+            "haben",
+            "würden"
+          ],
+          "answer": 1,
+          "id": "es-koennte-gebaut-werden-c-stadtplanung",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "konjunktiv-past"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "baugenehmigung"
+          ],
+          "explanation": "Passivo con un modale al presente: «darf nichts gebaut werden». «nichts» è il soggetto, singolare.",
+          "prompt": "Ohne Baugenehmigung ___ hier nichts gebaut werden. (non è permesso: dürfen, presente)",
+          "answers": [
+            "darf"
+          ],
+          "full": "Ohne Baugenehmigung darf hier nichts gebaut werden.",
+          "id": "es-koennte-gebaut-werden-f-baugenehmigung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "dürfen",
+            "dürfte",
+            "durfte"
+          ],
+          "grammarTag": "passive-modal"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gewerbegebiet",
+            "ansiedeln"
+          ],
+          "explanation": "Passivo con modale: «müssen … angesiedelt werden». Il soggetto è «neue Firmen», plurale.",
+          "prompt": "Nella zona commerciale si devono insediare nuove aziende.",
+          "words": [
+            "werden",
+            "müssen",
+            "neue",
+            "Gewerbegebiet",
+            "angesiedelt",
+            "Firmen",
+            "Im"
+          ],
+          "answer": [
+            "Im",
+            "Gewerbegebiet",
+            "müssen",
+            "neue",
+            "Firmen",
+            "angesiedelt",
+            "werden"
+          ],
+          "orders": [
+            [
+              "neue",
+              "Firmen",
+              "müssen",
+              "Im",
+              "Gewerbegebiet",
+              "angesiedelt",
+              "werden"
+            ]
+          ],
+          "id": "es-koennte-gebaut-werden-r-gewerbegebiet",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "passive-modal"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "bebauen"
+          ],
+          "explanation": "«hätte … werden können»: era possibile, ma non è stato fatto. Per il futuro si direbbe «könnte bebaut werden».",
+          "prompt": "«Der Park hätte bebaut werden können.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Nel parco si è potuto costruire.",
+            "Nel parco si potrà presto costruire.",
+            "Si sarebbe potuto costruire nel parco, ma non è successo.",
+            "Nel parco non si sarebbe dovuto costruire."
+          ],
+          "answer": 2,
+          "id": "es-koennte-gebaut-werden-c-bebauen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "entlasten"
+          ],
+          "explanation": "Al passivo: «könnte … entlastet werden». Con «man» il verbo resta attivo: «könnte … entlasten».",
+          "prompt": "Si potrebbe alleggerire il centro dal traffico. (entlasten)",
+          "answers": [
+            "Die Innenstadt könnte vom Verkehr entlastet werden.",
+            "Das Zentrum könnte vom Verkehr entlastet werden.",
+            "Das Stadtzentrum könnte vom Verkehr entlastet werden.",
+            "Man könnte die Innenstadt vom Verkehr entlasten.",
+            "Man könnte das Zentrum vom Verkehr entlasten.",
+            "Man könnte das Stadtzentrum vom Verkehr entlasten."
+          ],
+          "full": "Die Innenstadt könnte vom Verkehr entlastet werden.",
+          "id": "es-koennte-gebaut-werden-t-entlasten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "buergerversammlung"
+          ],
+          "explanation": "«verschieben auf» + accusativo = rinviare a. In fondo stanno participio e «werden».",
+          "prompt": "L'assemblea dei cittadini potrebbe essere rinviata a lunedì.",
+          "words": [
+            "Bürgerversammlung",
+            "auf",
+            "könnte",
+            "werden",
+            "Montag",
+            "Die",
+            "verschoben"
+          ],
+          "answer": [
+            "Die",
+            "Bürgerversammlung",
+            "könnte",
+            "auf",
+            "Montag",
+            "verschoben",
+            "werden"
+          ],
+          "orders": [
+            [
+              "auf",
+              "Montag",
+              "könnte",
+              "Die",
+              "Bürgerversammlung",
+              "verschoben",
+              "werden"
+            ]
+          ],
+          "id": "es-koennte-gebaut-werden-r-buergerversammlung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gruenflaeche"
+          ],
+          "explanation": "«sollte» = dovrebbe, è un consiglio; «müsste» è più forte. Poi participio + «werden».",
+          "prompt": "L'area verde dovrebbe essere protetta.",
+          "answers": [
+            "Die Grünfläche sollte geschützt werden.",
+            "Die Grünfläche müsste geschützt werden.",
+            "Man sollte die Grünfläche schützen.",
+            "Man müsste die Grünfläche schützen."
+          ],
+          "full": "Die Grünfläche sollte geschützt werden.",
+          "id": "es-koennte-gebaut-werden-t-gruenflaeche",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "unbebaut",
+            "bauherr",
+            "nutzung"
+          ],
+          "explanation": "«unbebaut» = senza costruzioni. «für diese Nutzung» = per questo uso, cioè per le abitazioni.",
+          "spoken": "Das Grundstück neben dem Bahnhof ist noch unbebaut. Der Bauherr möchte dort Wohnungen bauen, aber für diese Nutzung fehlt ihm die Genehmigung.",
+          "options": [
+            "Il terreno è ancora libero perché manca il permesso per le case.",
+            "La costruzione degli appartamenti è già cominciata.",
+            "Il committente vuole costruire un'altra stazione.",
+            "Il terreno non è più in vendita."
+          ],
+          "answer": 0,
+          "id": "es-koennte-gebaut-werden-h-unbebaut",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "errichten",
+            "gewerbegebiet"
+          ],
+          "explanation": "Si potrebbe costruire: «könnte … errichtet werden». Il luogo sta al primo posto, poi subito il verbo.",
+          "spoken": "Neben dem Gewerbegebiet könnte eine Schule errichtet werden.",
+          "answers": [
+            "Neben dem Gewerbegebiet könnte eine Schule errichtet werden."
+          ],
+          "id": "es-koennte-gebaut-werden-d-errichten",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "stadtrand-und-wohnungsnot",
+      "title": "Periferia ed emergenza casa",
+      "canDo": "So descrivere un quartiere e i suoi collegamenti.",
+      "topic": "public",
+      "grammar": "Una parola composta si legge dalla fine: l'ultima parte dice che cosa è e dà l'articolo. «die Arbeit» + «der Weg» = «der Arbeitsweg», un tragitto. Tra le parti c'è spesso una lettera di collegamento. «-s-» si trova quasi sempre dopo i nomi in «-ung, -heit, -keit, -schaft, -tät, -tion»: «Wohnungsnot», «Lebensqualität» (con «-s-» dopo «Leben»). «-n-» viene spesso dopo un nome in «-e»: «Straßenbeleuchtung». «-er-» somiglia al plurale: «Kinderwagen». Molte parole non hanno niente: «Stadtrand», «Haustür». Una regola sicura non c'è: l'articolo si ricava, la lettera si impara con la parola. In una parola lunga la prima parte può essere già composta: «Straßenbeleuchtungskosten» = «Straßenbeleuchtung» + «Kosten».",
+      "grammarTag": "compound-linking",
+      "intro": {
+        "text": "Si legge dalla fine, che dà l'articolo. In mezzo: «-s-» (dopo «-ung, -heit, -keit, -schaft, -tät, -tion»), «-n-», «-er-» o niente.",
+        "examples": [
+          {
+            "text": "Der Wohnungsschlüssel liegt auf dem Tisch.",
+            "translation": "La chiave dell'appartamento è sul tavolo."
+          },
+          {
+            "text": "Die Straßenbahn ist voll.",
+            "translation": "Il tram è pieno."
+          },
+          {
+            "text": "Das Kinderzimmer ist hell.",
+            "translation": "La camera dei bambini è luminosa."
+          },
+          {
+            "text": "Die Haustür ist offen.",
+            "translation": "Il portone è aperto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stadtrand",
+          "term": "Stadtrand",
+          "meaning": "periferia, margine della città (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Stadtränder",
+          "examples": [
+            {
+              "text": "Wir wohnen am Stadtrand.",
+              "translation": "Abitiamo in periferia."
+            },
+            {
+              "text": "Der Bus fährt bis zum Stadtrand.",
+              "translation": "L'autobus arriva fino alla periferia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wohnungsnot",
+          "term": "Wohnungsnot",
+          "meaning": "emergenza abitativa",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Wohnungsnöte",
+          "examples": [
+            {
+              "text": "Nach dem Krieg war die Wohnungsnot groß.",
+              "translation": "Dopo la guerra l'emergenza abitativa era grande."
+            },
+            {
+              "text": "Die Politiker reden viel über die Wohnungsnot.",
+              "translation": "I politici parlano molto dell'emergenza abitativa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "arbeitsweg",
+          "term": "Arbeitsweg",
+          "meaning": "tragitto casa-lavoro",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Arbeitswege",
+          "examples": [
+            {
+              "text": "Auf dem Arbeitsweg höre ich Musik.",
+              "translation": "Nel tragitto verso il lavoro ascolto musica."
+            },
+            {
+              "text": "Lange Arbeitswege machen müde.",
+              "translation": "I lunghi tragitti casa-lavoro stancano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einfamilienhaus",
+          "term": "Einfamilienhaus",
+          "meaning": "casa unifamiliare",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Einfamilienhäuser",
+          "examples": [
+            {
+              "text": "Sie träumen von einem Einfamilienhaus.",
+              "translation": "Sognano una casa unifamiliare."
+            },
+            {
+              "text": "Hier stehen nur Einfamilienhäuser.",
+              "translation": "Qui ci sono solo case unifamiliari."
+            }
+          ],
+          "genitive": "Einfamilienhauses"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stadtviertel",
+          "term": "Stadtviertel",
+          "meaning": "quartiere",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Stadtviertel",
+          "examples": [
+            {
+              "text": "In welchem Stadtviertel wohnst du?",
+              "translation": "In quale quartiere abiti?"
+            },
+            {
+              "text": "Jedes Stadtviertel hat seinen Markt.",
+              "translation": "Ogni quartiere ha il suo mercato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verkehrsanbindung",
+          "term": "Verkehrsanbindung",
+          "meaning": "collegamento con i trasporti",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Verkehrsanbindungen",
+          "examples": [
+            {
+              "text": "Die Verkehrsanbindung ist sehr gut, der Bahnhof ist ganz nah.",
+              "translation": "I collegamenti sono molto buoni, la stazione è vicinissima."
+            },
+            {
+              "text": "Das Dorf wünscht sich eine bessere Verkehrsanbindung.",
+              "translation": "Il paese desidera collegamenti migliori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tagesablauf",
+          "term": "Tagesablauf",
+          "meaning": "andamento della giornata, giornata tipo",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Tagesabläufe",
+          "examples": [
+            {
+              "text": "Wie sieht dein Tagesablauf aus?",
+              "translation": "Com'è la tua giornata tipo?"
+            },
+            {
+              "text": "Kinder brauchen einen festen Tagesablauf.",
+              "translation": "I bambini hanno bisogno di giornate regolari."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lebensqualitaet",
+          "term": "Lebensqualität",
+          "meaning": "qualità della vita (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Lebensqualitäten",
+          "examples": [
+            {
+              "text": "Mehr Bäume bringen mehr Lebensqualität.",
+              "translation": "Più alberi portano una migliore qualità della vita."
+            },
+            {
+              "text": "Für sie ist Ruhe ein Stück Lebensqualität.",
+              "translation": "Per lei la tranquillità è un pezzo di qualità della vita."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kinderwagen",
+          "term": "Kinderwagen",
+          "meaning": "carrozzina, passeggino",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Kinderwagen",
+          "examples": [
+            {
+              "text": "Mit dem Kinderwagen komme ich nicht in den Bus.",
+              "translation": "Con la carrozzina non riesco a salire sull'autobus."
+            },
+            {
+              "text": "Vor dem Café stehen drei Kinderwagen.",
+              "translation": "Davanti al caffè ci sono tre carrozzine."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "strassenbeleuchtung",
+          "term": "Straßenbeleuchtung",
+          "meaning": "illuminazione stradale",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Straßenbeleuchtungen",
+          "examples": [
+            {
+              "text": "Um zwei Uhr geht die Straßenbeleuchtung aus.",
+              "translation": "Alle due l'illuminazione stradale si spegne."
+            },
+            {
+              "text": "Die Straßenbeleuchtung ist hier zu schwach.",
+              "translation": "Qui l'illuminazione stradale è troppo debole."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zusammensetzen",
+          "term": "zusammensetzen",
+          "meaning": "montare, mettere insieme; sich zusammensetzen aus: essere composto da",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "zusammengesetzt",
+          "preterite": "setzte zusammen",
+          "examples": [
+            {
+              "text": "Die Gruppe setzt sich aus zehn Personen zusammen.",
+              "translation": "Il gruppo è composto da dieci persone."
+            },
+            {
+              "text": "Er hat den Schrank wieder zusammengesetzt.",
+              "translation": "Ha rimontato l'armadio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "laendlich",
+          "term": "ländlich",
+          "meaning": "rurale, di campagna",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er kommt aus einer ländlichen Gegend.",
+              "translation": "Viene da una zona rurale."
+            },
+            {
+              "text": "Hier ist alles sehr ländlich.",
+              "translation": "Qui è tutto molto rurale."
+            }
+          ],
+          "comparative": "ländlicher",
+          "superlative": "am ländlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "staedtisch",
+          "term": "städtisch",
+          "meaning": "comunale; cittadino",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das städtische Museum ist montags geschlossen.",
+              "translation": "Il museo comunale è chiuso il lunedì."
+            },
+            {
+              "text": "Das städtische Leben gefällt ihr.",
+              "translation": "La vita cittadina le piace."
+            }
+          ],
+          "comparative": "städtischer",
+          "superlative": "am städtischsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "abgelegen",
+          "term": "abgelegen",
+          "meaning": "fuori mano, isolato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Hotel ist ruhig, aber abgelegen.",
+              "translation": "L'hotel è tranquillo, ma fuori mano."
+            },
+            {
+              "text": "Sie leben auf einem abgelegenen Bauernhof.",
+              "translation": "Vivono in una fattoria isolata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "dicht",
+          "term": "dicht",
+          "meaning": "fitto, denso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der Verkehr ist heute sehr dicht.",
+              "translation": "Il traffico oggi è molto intenso."
+            },
+            {
+              "text": "Hinter dem Dorf beginnt ein dichter Wald.",
+              "translation": "Dietro il paese comincia un fitto bosco."
+            }
+          ],
+          "comparative": "dichter",
+          "superlative": "am dichtesten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "arbeitsweg"
+          ],
+          "explanation": "Dopo «Arbeit» i composti hanno di solito «-s-»: «Arbeitsweg», come «Arbeitsplatz» (ma «Arbeitgeber»). L'articolo viene da «der Weg».",
+          "prompt": "Anna impiega un'ora per andare al lavoro. Quale parola manca? «Ihr ___ dauert eine Stunde.»",
+          "optionsIn": "learned",
+          "options": [
+            "Arbeitweg",
+            "Arbeitenweg",
+            "Arbeitsweg",
+            "Arbeiterweg"
+          ],
+          "answer": 2,
+          "id": "stadtrand-und-wohnungsnot-c-arbeitsweg",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "strassenbeleuchtung"
+          ],
+          "explanation": "«Straße» finisce in «-e»: nei composti prende «-n-», come «Straßenbahn».",
+          "prompt": "Heute Nacht war es ganz dunkel, denn die ___ war kaputt. (Straße + Beleuchtung)",
+          "answers": [
+            "Straßenbeleuchtung"
+          ],
+          "full": "Heute Nacht war es ganz dunkel, denn die Straßenbeleuchtung war kaputt.",
+          "id": "stadtrand-und-wohnungsnot-f-strassenbeleuchtung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Beleuchtung",
+            "Straßen",
+            "Straße"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "lebensqualitaet",
+            "stadtviertel"
+          ],
+          "explanation": "«das Leben» + «-s-» + «die Qualität» = «die Lebensqualität». Si dice «hoch» = alta.",
+          "prompt": "Nel nostro quartiere la qualità della vita è alta.",
+          "answers": [
+            "In unserem Stadtviertel ist die Lebensqualität hoch.",
+            "In unserem Stadtviertel ist die Lebensqualität gut.",
+            "In unserem Viertel ist die Lebensqualität hoch.",
+            "In unserem Viertel ist die Lebensqualität gut.",
+            "In unserem Stadtteil ist die Lebensqualität hoch.",
+            "In unserem Stadtteil ist die Lebensqualität gut.",
+            "Die Lebensqualität in unserem Stadtviertel ist hoch.",
+            "Die Lebensqualität in unserem Stadtviertel ist gut.",
+            "Die Lebensqualität in unserem Viertel ist hoch.",
+            "Die Lebensqualität in unserem Viertel ist gut.",
+            "Die Lebensqualität in unserem Stadtteil ist hoch.",
+            "Die Lebensqualität in unserem Stadtteil ist gut.",
+            "Die Lebensqualität ist in unserem Stadtviertel hoch.",
+            "Die Lebensqualität ist in unserem Stadtviertel gut.",
+            "Die Lebensqualität ist in unserem Viertel hoch.",
+            "Die Lebensqualität ist in unserem Viertel gut.",
+            "Die Lebensqualität ist in unserem Stadtteil hoch.",
+            "Die Lebensqualität ist in unserem Stadtteil gut."
+          ],
+          "full": "In unserem Stadtviertel ist die Lebensqualität hoch.",
+          "id": "stadtrand-und-wohnungsnot-t-lebensqualitaet",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "laendlich"
+          ],
+          "explanation": "«einsam» + «-keit» = «die Einsamkeit», la solitudine. Dopo «-sam» il nome si fa con «-keit».",
+          "prompt": "In ländlichen Gegenden leiden viele alte Menschen unter ___. (nome da «einsam»)",
+          "answers": [
+            "Einsamkeit"
+          ],
+          "full": "In ländlichen Gegenden leiden viele alte Menschen unter Einsamkeit.",
+          "id": "stadtrand-und-wohnungsnot-f-laendlich",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "einsam",
+            "Einsame",
+            "Einsamen"
+          ],
+          "grammarTag": "word-formation-nouns"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "abgelegen"
+          ],
+          "explanation": "Dopo «-lich» il nome si fa con «-keit»: «freundlich» → «die Freundlichkeit». I nomi in «-keit» sono femminili.",
+          "prompt": "«Il villaggio è isolato, ma la gentilezza della gente è grande.» Quale parola manca? «Das Dorf ist abgelegen, aber die ___ der Leute ist groß.»",
+          "optionsIn": "learned",
+          "options": [
+            "Freundlichkeit",
+            "Freundlichheit",
+            "Freundlichung",
+            "Freundlichschaft"
+          ],
+          "answer": 0,
+          "id": "stadtrand-und-wohnungsnot-c-abgelegen",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "word-formation-nouns"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "kinderwagen"
+          ],
+          "explanation": "L'ultima parte dà l'articolo: «der Wagen» → «der Kinderwagen». Qui è il soggetto.",
+          "prompt": "Wem gehört ___ Kinderwagen im Flur? (articolo determinativo)",
+          "answers": [
+            "der"
+          ],
+          "full": "Wem gehört der Kinderwagen im Flur?",
+          "id": "stadtrand-und-wohnungsnot-f-kinderwagen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "die",
+            "das",
+            "den"
+          ],
+          "grammarTag": "compound-nouns"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "kinderwagen"
+          ],
+          "explanation": "Due composti: «der Kinderwagen» con «-er-», «die Haustür» senza niente in mezzo.",
+          "prompt": "La carrozzina è troppo larga per la porta di casa.",
+          "answers": [
+            "Der Kinderwagen ist zu breit für die Haustür.",
+            "Der Kinderwagen ist zu breit für die Wohnungstür.",
+            "Der Kinderwagen ist zu breit für die Tür.",
+            "Der Kinderwagen ist für die Haustür zu breit.",
+            "Der Kinderwagen ist für die Wohnungstür zu breit.",
+            "Für die Haustür ist der Kinderwagen zu breit.",
+            "Für die Wohnungstür ist der Kinderwagen zu breit."
+          ],
+          "full": "Der Kinderwagen ist zu breit für die Haustür.",
+          "id": "stadtrand-und-wohnungsnot-t-haustuer",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "compound-nouns"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "strassenbeleuchtung"
+          ],
+          "explanation": "Si legge dalla fine: «die Kosten», e quali? Quelli della «Straßenbeleuchtung». Dopo «-ung» c'è «-s-».",
+          "prompt": "«Die Straßenbeleuchtung ist alt, und die Straßenbeleuchtungskosten steigen.» Che cosa aumenta?",
+          "optionsIn": "known",
+          "options": [
+            "Il numero delle strade illuminate.",
+            "L'illuminazione delle strade care.",
+            "I costi per riparare le strade.",
+            "I costi dell'illuminazione stradale."
+          ],
+          "answer": 3,
+          "id": "stadtrand-und-wohnungsnot-c-kosten",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "stadtviertel",
+            "zusammensetzen"
+          ],
+          "explanation": "«sich zusammensetzen aus» + dativo: «aus drei alten Dörfern». Il prefisso «zusammen» sta in fondo.",
+          "prompt": "Il quartiere è composto da tre vecchi villaggi.",
+          "words": [
+            "sich",
+            "Das",
+            "setzt",
+            "Dörfern",
+            "Stadtviertel",
+            "alten",
+            "drei",
+            "zusammen",
+            "aus"
+          ],
+          "answer": [
+            "Das",
+            "Stadtviertel",
+            "setzt",
+            "sich",
+            "aus",
+            "drei",
+            "alten",
+            "Dörfern",
+            "zusammen"
+          ],
+          "orders": [
+            [
+              "aus",
+              "drei",
+              "alten",
+              "Dörfern",
+              "setzt",
+              "sich",
+              "Das",
+              "Stadtviertel",
+              "zusammen"
+            ]
+          ],
+          "id": "stadtrand-und-wohnungsnot-r-stadtviertel",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "verkehrsanbindung"
+          ],
+          "explanation": "«der Verkehr» + «-s-» + «die Anbindung». Il gruppo con «ohne» sta al primo posto, poi viene il verbo.",
+          "prompt": "Senza buoni collegamenti qui non vuole abitare nessuno.",
+          "words": [
+            "wohnen",
+            "hier",
+            "niemand",
+            "Verkehrsanbindung",
+            "will",
+            "Ohne",
+            "gute"
+          ],
+          "answer": [
+            "Ohne",
+            "gute",
+            "Verkehrsanbindung",
+            "will",
+            "hier",
+            "niemand",
+            "wohnen"
+          ],
+          "orders": [
+            [
+              "hier",
+              "will",
+              "Ohne",
+              "gute",
+              "Verkehrsanbindung",
+              "niemand",
+              "wohnen"
+            ],
+            [
+              "hier",
+              "will",
+              "niemand",
+              "Ohne",
+              "gute",
+              "Verkehrsanbindung",
+              "wohnen"
+            ],
+            [
+              "niemand",
+              "will",
+              "hier",
+              "Ohne",
+              "gute",
+              "Verkehrsanbindung",
+              "wohnen"
+            ],
+            [
+              "niemand",
+              "will",
+              "Ohne",
+              "gute",
+              "Verkehrsanbindung",
+              "hier",
+              "wohnen"
+            ]
+          ],
+          "id": "stadtrand-und-wohnungsnot-r-verkehrsanbindung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "wohnungsnot"
+          ],
+          "explanation": "«Wohnung» finisce in «-ung», quindi «-s-»: «die Wohnungsnot». «Großstadt» non ha lettere in mezzo.",
+          "prompt": "L'emergenza abitativa cresce soprattutto nelle grandi città.",
+          "answers": [
+            "Die Wohnungsnot wächst vor allem in Großstädten.",
+            "Die Wohnungsnot wächst vor allem in den Großstädten.",
+            "Die Wohnungsnot wächst vor allem in großen Städten.",
+            "Die Wohnungsnot wächst vor allem in den großen Städten.",
+            "Die Wohnungsnot steigt vor allem in Großstädten.",
+            "Die Wohnungsnot steigt vor allem in den Großstädten.",
+            "Die Wohnungsnot steigt vor allem in großen Städten.",
+            "Die Wohnungsnot steigt vor allem in den großen Städten.",
+            "Die Wohnungsnot nimmt vor allem in Großstädten zu.",
+            "Die Wohnungsnot nimmt vor allem in den Großstädten zu.",
+            "Die Wohnungsnot nimmt vor allem in großen Städten zu.",
+            "Die Wohnungsnot nimmt vor allem in den großen Städten zu.",
+            "Vor allem in Großstädten wächst die Wohnungsnot.",
+            "Vor allem in Großstädten steigt die Wohnungsnot.",
+            "Vor allem in Großstädten nimmt die Wohnungsnot zu.",
+            "Vor allem in den Großstädten wächst die Wohnungsnot.",
+            "Vor allem in den Großstädten steigt die Wohnungsnot.",
+            "Vor allem in den Großstädten nimmt die Wohnungsnot zu.",
+            "Vor allem in großen Städten wächst die Wohnungsnot.",
+            "Vor allem in großen Städten steigt die Wohnungsnot.",
+            "Vor allem in großen Städten nimmt die Wohnungsnot zu.",
+            "Vor allem in den großen Städten wächst die Wohnungsnot.",
+            "Vor allem in den großen Städten steigt die Wohnungsnot.",
+            "Vor allem in den großen Städten nimmt die Wohnungsnot zu.",
+            "Die Wohnungsnot wächst besonders in Großstädten.",
+            "Die Wohnungsnot wächst besonders in den Großstädten.",
+            "Die Wohnungsnot steigt besonders in Großstädten.",
+            "Die Wohnungsnot steigt besonders in den Großstädten."
+          ],
+          "full": "Die Wohnungsnot wächst vor allem in Großstädten.",
+          "id": "stadtrand-und-wohnungsnot-t-wohnungsnot",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "stadtrand",
+            "einfamilienhaus",
+            "staedtisch",
+            "tagesablauf"
+          ],
+          "explanation": "«gleich um die Ecke» = proprio qui vicino. «der städtische Kindergarten» = l'asilo comunale.",
+          "spoken": "Seit Mai haben wir ein Einfamilienhaus am Stadtrand. Der städtische Kindergarten ist gleich um die Ecke, und das macht unseren Tagesablauf einfacher.",
+          "options": [
+            "Abitano in centro, vicino all'asilo.",
+            "Vivono in una casa in periferia, vicino all'asilo.",
+            "Cercano una casa con giardino in periferia.",
+            "L'asilo è lontano e complica la giornata."
+          ],
+          "answer": 1,
+          "id": "stadtrand-und-wohnungsnot-h-tagesablauf",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "stadtrand",
+            "dicht"
+          ],
+          "explanation": "«dicht bebaut» = con molte costruzioni vicine. «am Stadtrand» = in periferia.",
+          "spoken": "Am Stadtrand ist die Gegend nicht so dicht bebaut.",
+          "answers": [
+            "Am Stadtrand ist die Gegend nicht so dicht bebaut."
+          ],
+          "id": "stadtrand-und-wohnungsnot-d-dicht",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "trotz-steigender-mieten",
+      "title": "Nonostante gli affitti in aumento",
+      "canDo": "So spiegare perché un quartiere cambia e chi si oppone.",
+      "topic": "public",
+      "grammar": "Una secondaria con «weil» o «obwohl» si può accorciare con una preposizione e un nome: «weil die Mieten steigen» → «wegen steigender Mieten»; «obwohl es regnet» → «trotz des Regens». Causa: «wegen», «aufgrund», più formale «angesichts» (= di fronte a). Contrasto: «trotz», formale «ungeachtet». Queste preposizioni vogliono di solito il genitivo; «trotz» e «wegen» nella lingua parlata prendono spesso il dativo. Senza articolo è l'aggettivo a mostrare il genitivo: «-er» al femminile e al plurale («trotz hoher Preise»), «-en» al maschile e al neutro («wegen starken Regens»). Con l'articolo l'aggettivo ha sempre «-en»: «trotz der hohen Preise». Il participio presente fa da aggettivo: «steigende Mieten» = affitti in aumento.",
+      "grammarTag": "nominalisation-cause-contrast",
+      "intro": {
+        "text": "«weil / obwohl» + frase → «wegen / trotz» + genitivo. Senza articolo: «trotz hoher Preise». Con l'articolo: «trotz der hohen Preise».",
+        "examples": [
+          {
+            "text": "Trotz schlechten Wetters kamen viele Leute.",
+            "translation": "Nonostante il brutto tempo vennero molte persone."
+          },
+          {
+            "text": "Wegen starker Schmerzen ging sie zum Arzt.",
+            "translation": "A causa di forti dolori andò dal medico."
+          },
+          {
+            "text": "Trotz der langen Reise war er nicht müde.",
+            "translation": "Nonostante il lungo viaggio non era stanco."
+          },
+          {
+            "text": "Angesichts der vielen Probleme wurde das Projekt verschoben.",
+            "translation": "Di fronte ai molti problemi il progetto fu rinviato."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mieterhoehung",
+          "term": "Mieterhöhung",
+          "meaning": "aumento dell'affitto",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Mieterhöhungen",
+          "examples": [
+            {
+              "text": "Wir haben schon wieder eine Mieterhöhung bekommen.",
+              "translation": "Abbiamo ricevuto di nuovo un aumento dell'affitto."
+            },
+            {
+              "text": "Viele haben Angst vor Mieterhöhungen.",
+              "translation": "Molti hanno paura degli aumenti dell'affitto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "leerstand",
+          "term": "Leerstand",
+          "meaning": "alloggi sfitti, edifici vuoti",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Leerstände",
+          "examples": [
+            {
+              "text": "In der Altstadt gibt es viel Leerstand.",
+              "translation": "Nel centro storico ci sono molti edifici vuoti."
+            },
+            {
+              "text": "Der Leerstand kostet die Stadt viel Geld.",
+              "translation": "Gli edifici vuoti costano molto alla città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zuzug",
+          "term": "Zuzug",
+          "meaning": "arrivo di nuovi abitanti (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Zuzüge",
+          "examples": [
+            {
+              "text": "Durch den Zuzug junger Familien braucht das Dorf eine Schule.",
+              "translation": "Con l'arrivo di giovani famiglie il paese ha bisogno di una scuola."
+            },
+            {
+              "text": "Der Zuzug in die Städte geht weiter.",
+              "translation": "L'arrivo di nuovi abitanti nelle città continua."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "genossenschaft",
+          "term": "Genossenschaft",
+          "meaning": "cooperativa",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Genossenschaften",
+          "examples": [
+            {
+              "text": "Unsere Wohnung gehört einer Genossenschaft.",
+              "translation": "Il nostro appartamento appartiene a una cooperativa."
+            },
+            {
+              "text": "Die Bauern gründeten eine Genossenschaft.",
+              "translation": "I contadini fondarono una cooperativa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "eigenbedarf",
+          "term": "Eigenbedarf",
+          "meaning": "uso proprio (di un alloggio; quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Eigenbedarfe",
+          "examples": [
+            {
+              "text": "Der Vermieter hat wegen Eigenbedarf gekündigt.",
+              "translation": "Il padrone di casa ha dato la disdetta per uso proprio."
+            },
+            {
+              "text": "Den Eigenbedarf muss man beweisen.",
+              "translation": "L'uso proprio va dimostrato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "buergerbegehren",
+          "term": "Bürgerbegehren",
+          "meaning": "iniziativa popolare (a livello locale)",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Bürgerbegehren",
+          "examples": [
+            {
+              "text": "Für ein Bürgerbegehren braucht man viele Unterschriften.",
+              "translation": "Per un'iniziativa popolare servono molte firme."
+            },
+            {
+              "text": "Das Bürgerbegehren hatte Erfolg.",
+              "translation": "L'iniziativa popolare ha avuto successo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verdraengen",
+          "term": "verdrängen",
+          "meaning": "scacciare, soppiantare; rimuovere (un ricordo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verdrängt",
+          "preterite": "verdrängte",
+          "examples": [
+            {
+              "text": "Große Ketten verdrängen die kleinen Läden.",
+              "translation": "Le grandi catene soppiantano i piccoli negozi."
+            },
+            {
+              "text": "Sie hat den Unfall verdrängt.",
+              "translation": "Ha rimosso l'incidente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "leerstehen",
+          "term": "leerstehen",
+          "meaning": "essere vuoto, sfitto",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "leergestanden",
+          "preterite": "stand leer",
+          "examples": [
+            {
+              "text": "Der Laden steht schon lange leer.",
+              "translation": "Il negozio è vuoto da molto tempo."
+            },
+            {
+              "text": "Die Fabrik hat zehn Jahre leergestanden.",
+              "translation": "La fabbrica è rimasta vuota dieci anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "wehren",
+          "term": "wehren",
+          "meaning": "sich wehren: difendersi, opporsi (gegen + accusativo: a)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gewehrt",
+          "preterite": "wehrte",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "gegen"
+          },
+          "examples": [
+            {
+              "text": "Die Mieter wehren sich gemeinsam.",
+              "translation": "Gli inquilini si oppongono insieme."
+            },
+            {
+              "text": "Er hat sich gegen den Vorwurf gewehrt.",
+              "translation": "Si è difeso dall'accusa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "eingreifen",
+          "term": "eingreifen",
+          "meaning": "intervenire (in + accusativo)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingegriffen",
+          "preterite": "griff ein",
+          "governs": {
+            "case": "accusative",
+            "preposition": "in"
+          },
+          "examples": [
+            {
+              "text": "Die Polizei musste eingreifen.",
+              "translation": "La polizia dovette intervenire."
+            },
+            {
+              "text": "Er griff in den Streit ein.",
+              "translation": "Intervenne nella lite."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aufwerten",
+          "term": "aufwerten",
+          "meaning": "riqualificare, valorizzare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "aufgewertet",
+          "preterite": "wertete auf",
+          "examples": [
+            {
+              "text": "Der neue Park wertet die Gegend auf.",
+              "translation": "Il nuovo parco riqualifica la zona."
+            },
+            {
+              "text": "Bäume haben den Platz aufgewertet.",
+              "translation": "Gli alberi hanno riqualificato la piazza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "eindaemmen",
+          "term": "eindämmen",
+          "meaning": "arginare, contenere",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingedämmt",
+          "preterite": "dämmte ein",
+          "examples": [
+            {
+              "text": "Man konnte das Feuer schnell eindämmen.",
+              "translation": "Si riuscì a contenere in fretta l'incendio."
+            },
+            {
+              "text": "Die Bank dämmt die Inflation ein.",
+              "translation": "La banca contiene l'inflazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "einkommensschwach",
+          "term": "einkommensschwach",
+          "meaning": "a basso reddito",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Einkommensschwache Haushalte bekommen Hilfe.",
+              "translation": "Le famiglie a basso reddito ricevono un aiuto."
+            },
+            {
+              "text": "Die Wohnungen sind für einkommensschwache Mieter.",
+              "translation": "Gli appartamenti sono per inquilini a basso reddito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "begehrt",
+          "term": "begehrt",
+          "meaning": "ambito, richiesto",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ein Platz an dieser Schule ist begehrt.",
+              "translation": "Un posto in questa scuola è ambito."
+            },
+            {
+              "text": "Er bekam einen begehrten Preis.",
+              "translation": "Ricevette un premio ambito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "verwahrlost",
+          "term": "verwahrlost",
+          "meaning": "degradato, trascurato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der Garten wirkt verwahrlost.",
+              "translation": "Il giardino sembra trascurato."
+            },
+            {
+              "text": "Hinter dem Bahnhof liegt ein verwahrloster Park.",
+              "translation": "Dietro la stazione c'è un parco degradato."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "begehrt"
+          ],
+          "explanation": "Genitivo plurale senza articolo: «steigender Mieten». Il gruppo occupa il primo posto, poi viene il verbo: «bleibt».",
+          "prompt": "«Nonostante gli affitti in aumento il quartiere resta ambito.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Trotz steigende Mieten bleibt das Viertel begehrt.",
+            "Trotz steigender Mieten bleibt das Viertel begehrt.",
+            "Trotz steigen Mieten bleibt das Viertel begehrt.",
+            "Trotz steigender Mieten das Viertel bleibt begehrt."
+          ],
+          "answer": 1,
+          "id": "trotz-steigender-mieten-c-begehrt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "mieterhoehung"
+          ],
+          "explanation": "Con l'articolo al genitivo l'aggettivo ha «-en»: «der starken Mieterhöhung».",
+          "prompt": "Trotz der ___ Mieterhöhung bleibt sie in ihrer Wohnung. (stark)",
+          "answers": [
+            "starken"
+          ],
+          "full": "Trotz der starken Mieterhöhung bleibt sie in ihrer Wohnung.",
+          "id": "trotz-steigender-mieten-f-mieterhoehung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "starke",
+            "starker",
+            "starkes"
+          ],
+          "grammarTag": "adjective-endings-genitive"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "genossenschaft"
+          ],
+          "explanation": "Infinito + «-d» = participio presente: «wachsend». Davanti al nome prende la desinenza: «eine wachsende Genossenschaft».",
+          "prompt": "Una cooperativa in crescita ha bisogno di nuovi membri. (wachsen)",
+          "answers": [
+            "Eine wachsende Genossenschaft braucht neue Mitglieder.",
+            "Eine Genossenschaft, die wächst, braucht neue Mitglieder.",
+            "Eine Genossenschaft, welche wächst, braucht neue Mitglieder."
+          ],
+          "full": "Eine wachsende Genossenschaft braucht neue Mitglieder.",
+          "id": "trotz-steigender-mieten-t-genossenschaft",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "participle-present-adjective"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verwahrlost",
+            "wehren"
+          ],
+          "explanation": "Genitivo neutro con l'articolo: «des verwahrlosten Hauses». L'aggettivo ha «-en».",
+          "prompt": "Die Nachbarn des ___ Hauses wehren sich gegen den Lärm. (verwahrlost)",
+          "answers": [
+            "verwahrlosten"
+          ],
+          "full": "Die Nachbarn des verwahrlosten Hauses wehren sich gegen den Lärm.",
+          "id": "trotz-steigender-mieten-f-verwahrlost",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "verwahrlostes",
+            "verwahrlost",
+            "verwahrloster"
+          ],
+          "grammarTag": "adjective-endings-genitive"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "buergerbegehren"
+          ],
+          "explanation": "«aufgrund» + genitivo dà la causa: «weil es ein Bürgerbegehren gab».",
+          "prompt": "«Aufgrund eines Bürgerbegehrens wurde der Park nicht bebaut.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Nel parco si è costruito nonostante un'iniziativa popolare.",
+            "Con un'iniziativa popolare i cittadini hanno chiesto case nel parco.",
+            "L'iniziativa popolare per il parco è fallita.",
+            "Nel parco non si è costruito grazie a un'iniziativa popolare."
+          ],
+          "answer": 3,
+          "id": "trotz-steigender-mieten-c-buergerbegehren",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "zuzug"
+          ],
+          "explanation": "«des» mostra già il genitivo: il participio usato come aggettivo ha «-en», «des wachsenden Zuzugs».",
+          "prompt": "«A causa del crescente arrivo di abitanti mancano appartamenti.» Quale parola manca? «Wegen des ___ Zuzugs fehlen Wohnungen.»",
+          "optionsIn": "learned",
+          "options": [
+            "wachsenden",
+            "wachsender",
+            "wachsendes",
+            "wachsend"
+          ],
+          "answer": 0,
+          "id": "trotz-steigender-mieten-c-zuzug",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "participle-present-adjective"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "leerstand"
+          ],
+          "explanation": "«trotz» + genitivo dice un contrasto: ci sono molti alloggi vuoti, eppure gli affitti sono alti.",
+          "prompt": "___ des großen Leerstands sind die Mieten hoch. (nonostante: «Tr…»)",
+          "answers": [
+            "Trotz"
+          ],
+          "full": "Trotz des großen Leerstands sind die Mieten hoch.",
+          "id": "trotz-steigender-mieten-f-leerstand",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Trotzdem",
+            "Wegen",
+            "Obwohl"
+          ]
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "eindaemmen",
+            "leerstand"
+          ],
+          "explanation": "Con «muss» l'infinito sta in fondo e resta unito: «eindämmen» = arginare, contenere.",
+          "prompt": "La città deve finalmente ridurre il numero degli alloggi vuoti.",
+          "words": [
+            "Stadt",
+            "Die",
+            "muss",
+            "endlich",
+            "eindämmen",
+            "Leerstand",
+            "den"
+          ],
+          "answer": [
+            "Die",
+            "Stadt",
+            "muss",
+            "den",
+            "Leerstand",
+            "endlich",
+            "eindämmen"
+          ],
+          "orders": [
+            [
+              "Die",
+              "Stadt",
+              "muss",
+              "endlich",
+              "den",
+              "Leerstand",
+              "eindämmen"
+            ],
+            [
+              "den",
+              "Leerstand",
+              "muss",
+              "Die",
+              "Stadt",
+              "endlich",
+              "eindämmen"
+            ],
+            [
+              "endlich",
+              "muss",
+              "Die",
+              "Stadt",
+              "den",
+              "Leerstand",
+              "eindämmen"
+            ]
+          ],
+          "id": "trotz-steigender-mieten-r-eindaemmen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "einkommensschwach",
+            "verdraengen"
+          ],
+          "explanation": "Genitivo plurale senza articolo: «hoher Mieten». Poi il passivo: «werden … verdrängt».",
+          "prompt": "A causa degli affitti alti le famiglie a basso reddito vengono scacciate.",
+          "words": [
+            "verdrängt",
+            "hoher",
+            "Wegen",
+            "Familien",
+            "einkommensschwache",
+            "Mieten",
+            "werden"
+          ],
+          "answer": [
+            "Wegen",
+            "hoher",
+            "Mieten",
+            "werden",
+            "einkommensschwache",
+            "Familien",
+            "verdrängt"
+          ],
+          "orders": [
+            [
+              "einkommensschwache",
+              "Familien",
+              "werden",
+              "Wegen",
+              "hoher",
+              "Mieten",
+              "verdrängt"
+            ]
+          ],
+          "id": "trotz-steigender-mieten-r-verdraengen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "leerstehen"
+          ],
+          "explanation": "Un'azione che dura ancora: «seit» + dativo e il presente. «leer» si separa e sta in fondo.",
+          "prompt": "La casa è vuota da due anni. (leerstehen)",
+          "answers": [
+            "Das Haus steht seit zwei Jahren leer.",
+            "Die Wohnung steht seit zwei Jahren leer.",
+            "Seit zwei Jahren steht das Haus leer.",
+            "Seit zwei Jahren steht die Wohnung leer.",
+            "Das Haus steht schon seit zwei Jahren leer.",
+            "Das Haus steht bereits seit zwei Jahren leer.",
+            "Die Wohnung steht schon seit zwei Jahren leer.",
+            "Die Wohnung steht bereits seit zwei Jahren leer."
+          ],
+          "full": "Das Haus steht seit zwei Jahren leer.",
+          "id": "trotz-steigender-mieten-t-leerstehen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "eingreifen"
+          ],
+          "explanation": "«trotz» + genitivo: «trotz der Proteste». Nella lingua parlata si sente anche il dativo, «trotz den Protesten».",
+          "prompt": "Nonostante le proteste lo Stato non è intervenuto.",
+          "answers": [
+            "Trotz der Proteste hat der Staat nicht eingegriffen.",
+            "Trotz der Proteste griff der Staat nicht ein.",
+            "Trotz den Protesten hat der Staat nicht eingegriffen.",
+            "Trotz den Protesten griff der Staat nicht ein.",
+            "Der Staat hat trotz der Proteste nicht eingegriffen.",
+            "Der Staat griff trotz der Proteste nicht ein.",
+            "Der Staat hat trotz den Protesten nicht eingegriffen.",
+            "Der Staat griff trotz den Protesten nicht ein."
+          ],
+          "full": "Trotz der Proteste hat der Staat nicht eingegriffen.",
+          "id": "trotz-steigender-mieten-t-eingreifen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "aufwerten",
+            "eigenbedarf",
+            "wehren"
+          ],
+          "explanation": "«wegen Eigenbedarf»: il proprietario vuole abitarci lui stesso o un suo familiare. «sich wehren» = opporsi.",
+          "spoken": "Unser Viertel wurde aufgewertet, und die Mieten sind gestiegen. Jetzt hat uns der Vermieter gekündigt, und zwar wegen Eigenbedarf. Wir wehren uns.",
+          "options": [
+            "Gli inquilini hanno dato la disdetta perché l'affitto è troppo alto.",
+            "Il padrone di casa vuole vendere l'appartamento agli inquilini.",
+            "Il padrone di casa vuole l'appartamento per sé, ma gli inquilini si oppongono.",
+            "Il quartiere è peggiorato e gli inquilini vogliono andarsene."
+          ],
+          "answer": 2,
+          "id": "trotz-steigender-mieten-h-eigenbedarf",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "begehrt"
+          ],
+          "explanation": "«wegen» + genitivo: «der guten Lage», con «-en» dopo l'articolo. Poi subito il verbo.",
+          "spoken": "Wegen der guten Lage sind die Wohnungen sehr begehrt.",
+          "answers": [
+            "Wegen der guten Lage sind die Wohnungen sehr begehrt."
+          ],
+          "id": "trotz-steigender-mieten-d-begehrt",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "leerstehen",
+            "baufaellig",
+            "buergerversammlung",
+            "bezahlbar",
+            "wohnraum",
+            "wodurch"
+          ],
+          "explanation": "Il testo è inventato. «der Schlachthof» = il macello. «was viele Anwohner ärgert» e «wodurch die Straße noch lauter würde» commentano tutta la frase prima. «könnten … gebaut werden» = si potrebbero costruire. «Wer hier Kinder hat, der braucht …» = chi qui ha figli ha bisogno di ….",
+          "passage": "Der alte Schlachthof in unserem Viertel steht seit zwölf Jahren leer. Das Dach ist baufällig, und nachts treffen sich dort Jugendliche, was viele Anwohner ärgert. Am Dienstag lud die Bürgermeisterin deshalb zu einer Bürgerversammlung ein. Trotz des schlechten Wetters kamen zweihundert Leute. Ein Architekt zeigte zwei Pläne. Nach dem ersten Plan könnten hier hundert bezahlbare Wohnungen gebaut werden. Der andere Plan sieht so aus: Das alte Gebäude könnte saniert und für Konzerte genutzt werden. Dann begann die Diskussion, und sie dauerte fast drei Stunden. Ein junger Vater sagte: Wer hier Kinder hat, der braucht Wohnraum und keine Konzerte. Eine Nachbarin hatte dagegen Angst vor mehr Verkehr, wodurch die Straße noch lauter würde. Eine junge Frau wünschte sich seit langem einen Ort, wo man abends Musik hören und Freunde treffen kann. Ein Rentner wollte nur Bäume und Ruhe. Am Ende fand die Bürgermeisterin einen Kompromiss. Ein Teil des Gebäudes könnte für Konzerte saniert werden, und neben dem Gebäude könnten dreißig Wohnungen entstehen. Das gefiel den meisten. Im Herbst soll abgestimmt werden, vorausgesetzt, dass bis dahin klar ist, wer das alles bezahlt. Der junge Vater will auf jeden Fall abstimmen. Er hat schon gefragt, wann er sich für eine Wohnung anmelden kann.",
+          "questions": [
+            {
+              "prompt": "Perché la sindaca invita i cittadini?",
+              "options": [
+                "Per protestare contro i ragazzi del quartiere.",
+                "Per parlare del futuro di un edificio vuoto.",
+                "Per presentare un nuovo gruppo musicale."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Che cosa teme la vicina?",
+              "options": [
+                "Affitti più alti.",
+                "Un tetto pericolante.",
+                "Una strada più rumorosa."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Qual è il compromesso?",
+              "options": [
+                "Una parte per i concerti e trenta appartamenti.",
+                "Cento appartamenti e nessun concerto.",
+                "Soltanto alberi e panchine."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa deve essere chiaro prima del voto?",
+              "options": [
+                "Quante persone cercano casa.",
+                "Chi paga il progetto.",
+                "Quando finiranno i lavori."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "trotz-steigender-mieten-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
