@@ -4,6 +4,12 @@
   "level": "B2",
   "id": "koerper-und-seele",
   "title": "Corpo e mente",
+  "review": {
+    "date": "2026-12-27",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; with the DWDS: the plurals of «Nervosität», «Müdigkeit», «Ohnmacht», «Erholung», «Ausgleich» and «Achtsamkeit», «guttun», «in guten Händen» (listed); with the Duden: «guttun», «Vorsorge» (rare plural; the DWDS gives none), «in guten Händen sein», «aus der Haut fahren» (colloquial); with Treccani: «fuori fase», «il riso fa buon sangue»; «Meglio prevenire che curare» only in the Italian Wikiquote; the impersonal passive with the dative, «als ob» and «als» with the Konjunktiv, «zu … um zu» and «genug», «einen» and «einem» for «man», the passive infinitive, the accepted answers, the wrong options and the other usages judged by the reader, no grammar page opened for them; not checked by a native speaker",
+    "fixed": 1,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "mir-wurde-geholfen",
@@ -1147,11 +1153,11 @@
             "stoehnen"
           ],
           "explanation": "«Senza le compresse avrebbe gemuto»: una cosa che non è successa, Konjunktiv II del passato.",
-          "prompt": "Ohne die Tabletten ___ sie vor Schmerzen gestöhnt. (haben: Konjunktiv II)",
+          "prompt": "Ohne die Tabletten ___ er vor Schmerzen gestöhnt. (haben: Konjunktiv II)",
           "answers": [
             "hätte"
           ],
-          "full": "Ohne die Tabletten hätte sie vor Schmerzen gestöhnt.",
+          "full": "Ohne die Tabletten hätte er vor Schmerzen gestöhnt.",
           "id": "als-ob-nichts-waere-f-stoehnen",
           "skill": "writing",
           "activity": "writing",
@@ -1748,7 +1754,12 @@
             "Ich bin nicht ausgeschlafen genug zum Arbeiten.",
             "Ich bin nicht ausgeruht genug zum Arbeiten.",
             "Ich bin zum Arbeiten nicht ausgeschlafen genug.",
-            "Ich bin zum Arbeiten nicht ausgeruht genug."
+            "Ich bin zum Arbeiten nicht ausgeruht genug.",
+            "Ich habe nicht genug geschlafen, um zu arbeiten.",
+            "Ich bin nicht genug ausgeschlafen zum Arbeiten.",
+            "Ich bin zum Arbeiten nicht genug ausgeschlafen.",
+            "Ich bin nicht genug ausgeruht zum Arbeiten.",
+            "Ich bin zum Arbeiten nicht genug ausgeruht."
           ],
           "full": "Ich bin nicht ausgeschlafen genug, um zu arbeiten.",
           "id": "zu-muede-um-zu-schlafen-t-ausgeschlafen",
@@ -2010,7 +2021,9 @@
             "Nach der schlaflosen Nacht war ich zu müde zum Arbeiten.",
             "Nach der schlaflosen Nacht war ich zum Arbeiten zu müde.",
             "Ich war nach der schlaflosen Nacht zu müde zum Arbeiten.",
-            "Ich war nach der schlaflosen Nacht zum Arbeiten zu müde."
+            "Ich war nach der schlaflosen Nacht zum Arbeiten zu müde.",
+            "Nach der schlaflosen Nacht war ich zu müde, um arbeiten zu können.",
+            "Ich war nach der schlaflosen Nacht zu müde, um arbeiten zu können."
           ],
           "full": "Nach der schlaflosen Nacht war ich zu müde, um zu arbeiten.",
           "id": "zu-muede-um-zu-schlafen-t-schlaflos",
