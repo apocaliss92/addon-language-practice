@@ -6,7 +6,8 @@
 
 - German B2, unit 48 «Corpo e mente»: five lessons on «mir wurde geholfen», «als ob nichts wäre» and «als wäre nichts», «zu müde, um zu schlafen» and «alt genug, um …», «man» with «einen» and «einem», and «ernst genommen (zu) werden», with 12 idioms and a reading (planning#1396).
 - German B2, unit 48: second read recorded; one exercise that had two right answers corrected, more right answers accepted (planning#1396).
-- German B2, unit 49 «Stato e diritto»: five lessons on «sofern», «es sei denn» and «andernfalls», «Sollten Sie Fragen haben, …», the prepositions of official texts («gemäß», «anhand», «hinsichtlich»), «derjenige, der …», and «Hier wird nicht geraucht», with 11 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
+- German B2, unit 49 «Stato e diritto»: five lessons on «sofern», «es sei denn» and «andernfalls», «Sollten Sie Fragen haben, …», the prepositions of official texts («gemäß», «anhand», «hinsichtlich»), «derjenige, der …», and «Hier wird nicht geraucht», with 11 idioms and a reading (planning#1396).
+- German B2, unit 49: second read recorded; the explanation of «sofern», one hint and one example corrected, more right answers accepted (planning#1396).
 
 ## [0.10.0] - 2026-12-27
 

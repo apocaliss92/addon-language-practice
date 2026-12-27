@@ -4,13 +4,19 @@
   "level": "B2",
   "id": "staat-und-recht",
   "title": "Stato e diritto",
+  "review": {
+    "date": "2026-12-27",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; with the DWDS: «sofern», «es sei denn», «klagen» with «gegen» and «über», «gemäß» and «anhand», the plurals of «Einverständnis» and «Bundestag», «sich an die eigene Nase fassen» (marked «salopp»); with the Duden: «sofern», «es sei denn», «Unwissenheit schützt nicht vor Strafe», «sich an die eigene Nase fassen» and «reinen Tisch machen» (colloquial), «gleiches Recht für alle»; with Treccani: «chiudere un occhio», «mettere in chiaro»; the conditional sentences without «wenn», «derjenige, der», the impersonal passive, the accepted answers, the wrong options and the other usages judged by the reader, no grammar page opened for them; not checked by a native speaker",
+    "fixed": 3,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "sofern-nichts-dagegen-spricht",
       "title": "Sempre che nulla lo impedisca",
       "canDo": "So capire a quali condizioni una cosa è permessa.",
       "topic": "public",
-      "grammar": "Per dire a quale condizione vale una cosa, il tedesco scritto ha più parole di «wenn». «sofern» = sempre che, purché: è come «falls», ma più formale, e manda il verbo in fondo: «Sofern Sie Zeit haben, beginnen wir». Lo stesso vale per «unter der Bedingung, dass» e «vorausgesetzt, dass». «es sei denn» = a meno che dice l'eccezione. Dopo la virgola viene di solito una frase normale, con il verbo al secondo posto e senza «non»: «Ich komme, es sei denn, ich bin krank». Si può dire anche «es sei denn, dass ich krank bin». «andernfalls» = altrimenti è un avverbio: occupa il primo posto e il verbo viene subito dopo: «Zahlen Sie heute, andernfalls wird es teurer». Nella lingua di tutti i giorni si dice «sonst».",
+      "grammar": "Per dire a quale condizione vale una cosa, il tedesco scritto ha più parole di «wenn». «sofern» = sempre che, purché: pone una condizione. È vicino a «wenn» e «falls», ma più formale, e manda il verbo in fondo: «Sofern Sie Zeit haben, beginnen wir». Lo stesso vale per «unter der Bedingung, dass» e «vorausgesetzt, dass». «es sei denn» = a meno che dice l'eccezione. Dopo la virgola viene di solito una frase normale, con il verbo al secondo posto e senza «non»: «Ich komme, es sei denn, ich bin krank». Si può dire anche «es sei denn, dass ich krank bin». «andernfalls» = altrimenti è un avverbio: occupa il primo posto e il verbo viene subito dopo: «Zahlen Sie heute, andernfalls wird es teurer». Nella lingua di tutti i giorni si dice «sonst».",
       "grammarTag": "conditional-connectors",
       "intro": {
         "text": "«sofern», «vorausgesetzt, dass»: verbo in fondo. «es sei denn,» + frase normale. «andernfalls» + verbo + soggetto.",
@@ -335,8 +341,8 @@
               "translation": "Questo metodo non è ammesso."
             },
             {
-              "text": "Sind Hunde im Park zulässig?",
-              "translation": "I cani sono ammessi nel parco?"
+              "text": "Ist diese Frage zulässig?",
+              "translation": "È ammessa questa domanda?"
             }
           ]
         }
@@ -367,7 +373,7 @@
             "sofern"
           ],
           "explanation": "«sofern» manda il verbo in fondo: «spricht». Poi la frase principale comincia con il verbo: «unterschreiben wir».",
-          "prompt": "___ nichts dagegen spricht, unterschreiben wir morgen. (sempre che, formale: «so…»)",
+          "prompt": "___ nichts dagegen spricht, unterschreiben wir morgen. (sempre che, formale: «sof…»)",
           "answers": [
             "Sofern"
           ],
@@ -522,7 +528,15 @@
             "Die Anwohner schrieben dem Bürgermeister, statt sich zu beschweren.",
             "Die Anwohner schrieben dem Bürgermeister, anstatt sich zu beschweren.",
             "Die Anwohner schrieben an den Bürgermeister, statt sich zu beschweren.",
-            "Die Anwohner schrieben an den Bürgermeister, anstatt sich zu beschweren."
+            "Die Anwohner schrieben an den Bürgermeister, anstatt sich zu beschweren.",
+            "Statt sich zu beklagen, haben die Anwohner dem Bürgermeister geschrieben.",
+            "Statt sich zu beklagen, haben die Anwohner an den Bürgermeister geschrieben.",
+            "Anstatt sich zu beklagen, haben die Anwohner dem Bürgermeister geschrieben.",
+            "Anstatt sich zu beklagen, haben die Anwohner an den Bürgermeister geschrieben.",
+            "Die Anwohner haben dem Bürgermeister geschrieben, statt sich zu beklagen.",
+            "Die Anwohner haben dem Bürgermeister geschrieben, anstatt sich zu beklagen.",
+            "Die Anwohner haben an den Bürgermeister geschrieben, statt sich zu beklagen.",
+            "Die Anwohner haben an den Bürgermeister geschrieben, anstatt sich zu beklagen."
           ],
           "full": "Statt sich zu beschweren, haben die Anwohner dem Bürgermeister geschrieben.",
           "id": "sofern-nichts-dagegen-spricht-t-anwohner",
@@ -1169,7 +1183,11 @@
             "Sollte der Bescheid falsch sein, so können Sie Einspruch erheben.",
             "Sollte der Bescheid falsch sein, so können Sie Einspruch einlegen.",
             "Sollte der Bescheid falsch sein, dann können Sie Einspruch erheben.",
-            "Sollte der Bescheid falsch sein, dann können Sie Einspruch einlegen."
+            "Sollte der Bescheid falsch sein, dann können Sie Einspruch einlegen.",
+            "Ist der Bescheid falsch, können Sie Widerspruch einlegen.",
+            "Ist der Bescheid falsch, können Sie Widerspruch erheben.",
+            "Sollte der Bescheid falsch sein, können Sie Widerspruch einlegen.",
+            "Sollte der Bescheid falsch sein, können Sie Widerspruch erheben."
           ],
           "full": "Ist der Bescheid falsch, können Sie Einspruch erheben.",
           "id": "sollten-sie-fragen-haben-t-einspruch",
@@ -1445,7 +1463,11 @@
             "Wir fahren mit dem Zug, wenn der Parkplatz gebührenpflichtig sein sollte.",
             "Wir fahren mit dem Zug, falls der Parkplatz gebührenpflichtig sein sollte.",
             "Wir fahren mit der Bahn, wenn der Parkplatz gebührenpflichtig sein sollte.",
-            "Wir fahren mit der Bahn, falls der Parkplatz gebührenpflichtig sein sollte."
+            "Wir fahren mit der Bahn, falls der Parkplatz gebührenpflichtig sein sollte.",
+            "Sollte der Parkplatz kostenpflichtig sein, nehmen wir den Zug.",
+            "Sollte der Parkplatz kostenpflichtig sein, nehmen wir die Bahn.",
+            "Sollte der Parkplatz kostenpflichtig sein, fahren wir mit dem Zug.",
+            "Sollte der Parkplatz kostenpflichtig sein, fahren wir mit der Bahn."
           ],
           "full": "Sollte der Parkplatz gebührenpflichtig sein, nehmen wir den Zug.",
           "id": "sollten-sie-fragen-haben-t-gebuehrenpflichtig",
@@ -2103,7 +2125,11 @@
             "Mit Hilfe eines Anwalts habe ich die Sache geregelt.",
             "Mit Hilfe eines Anwalts habe ich das geregelt.",
             "Mit der Hilfe eines Anwalts habe ich die Sache geregelt.",
-            "Mit der Hilfe eines Anwalts habe ich das geregelt."
+            "Mit der Hilfe eines Anwalts habe ich das geregelt.",
+            "Ich habe mithilfe eines Anwalts die Sache geregelt.",
+            "Ich habe die Sache mithilfe eines Rechtsanwalts geregelt.",
+            "Ich habe mit Hilfe eines Anwalts die Sache geregelt.",
+            "Ich habe die Sache mit Hilfe eines Rechtsanwalts geregelt."
           ],
           "full": "Ich habe die Sache mithilfe eines Anwalts geregelt.",
           "id": "gemaess-der-verordnung-t-regeln",
