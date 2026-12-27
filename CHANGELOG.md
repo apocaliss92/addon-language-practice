@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-27
+
+### For the learner
+
+- **German B2 goes on with units 48 and 49**, «Corpo e mente» and «Stato e diritto»: ten new lessons for Italian speakers, each unit with idioms and a reading.
+
 ### Content
 
 - German B2, unit 48 «Corpo e mente»: five lessons on «mir wurde geholfen», «als ob nichts wäre» and «als wäre nichts», «zu müde, um zu schlafen» and «alt genug, um …», «man» with «einen» and «einem», and «ernst genommen (zu) werden», with 12 idioms and a reading (planning#1396).
