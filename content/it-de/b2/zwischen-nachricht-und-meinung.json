@@ -1,0 +1,3493 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B2",
+  "id": "zwischen-nachricht-und-meinung",
+  "title": "Tra notizia e opinione",
+  "lessons": [
+    {
+      "id": "er-sei-nicht-informiert",
+      "title": "Dice di non essere informato",
+      "canDo": "So capire una dichiarazione riportata in un notiziario.",
+      "topic": "public",
+      "grammar": "Quando un giornalista riferisce le parole di un altro, il tedesco scritto usa una forma apposta, il Konjunktiv I: «Der Sprecher sagt, er sei nicht informiert». Chi scrive fa capire: lo dice lui, non io. L'italiano ha «dice di non essere informato» oppure, nelle notizie, il condizionale: «sarebbe». La forma si costruisce dall'infinito: radice + «-e» alla terza persona singolare. «kommen» → «er komme», «haben» → «er habe», «können» → «er könne», «wissen» → «er wisse». Niente «-t», e la vocale non cambia: «er nimmt», ma «er nehme». Solo «sein» ha forme tutte sue: «ich sei, er sei, wir seien, sie seien». Senza «dass» il verbo resta al secondo posto, con «dass» va in fondo: «…, dass er nicht informiert sei». Il tempo non dipende dal verbo principale: «Er sagte, er sei krank» = disse che era malato. Nel parlato si sente spesso l'indicativo («Er sagt, er ist krank»): non è un errore, ma in un notiziario ci si aspetta il Konjunktiv.",
+      "grammarTag": "konjunktiv-1-forms",
+      "intro": {
+        "text": "Parole di altri, senza garanzia: radice dell'infinito + «-e». «er habe, er komme, er könne»; «sein» fa «er sei, sie seien».",
+        "examples": [
+          {
+            "text": "Der Sprecher sagt, er sei nicht informiert.",
+            "translation": "Il portavoce dice di non essere informato."
+          },
+          {
+            "text": "Die Ministerin erklärt, sie habe keine Zeit.",
+            "translation": "La ministra dichiara di non avere tempo."
+          },
+          {
+            "text": "Er sagt, dass er morgen komme.",
+            "translation": "Dice che verrà domani."
+          },
+          {
+            "text": "Die Zeugen sagten, sie seien müde.",
+            "translation": "I testimoni dissero che erano stanchi."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sprecher",
+          "term": "Sprecher",
+          "meaning": "portavoce",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Sprecher",
+          "examples": [
+            {
+              "text": "Der Sprecher der Firma beantwortet alle Fragen.",
+              "translation": "Il portavoce dell'azienda risponde a tutte le domande."
+            },
+            {
+              "text": "Die Sprecherin sagt, es gebe keine Verletzten.",
+              "translation": "La portavoce dice che non ci sono feriti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stellungnahme",
+          "term": "Stellungnahme",
+          "meaning": "presa di posizione, comunicato",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Stellungnahmen",
+          "examples": [
+            {
+              "text": "Die Firma hat noch keine Stellungnahme abgegeben.",
+              "translation": "L'azienda non ha ancora rilasciato un comunicato."
+            },
+            {
+              "text": "Wir warten auf eine schriftliche Stellungnahme.",
+              "translation": "Aspettiamo una presa di posizione scritta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "pressekonferenz",
+          "term": "Pressekonferenz",
+          "meaning": "conferenza stampa",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Pressekonferenzen",
+          "examples": [
+            {
+              "text": "Die Pressekonferenz beginnt um zehn Uhr.",
+              "translation": "La conferenza stampa comincia alle dieci."
+            },
+            {
+              "text": "Auf der Pressekonferenz wurden viele Fragen gestellt.",
+              "translation": "Alla conferenza stampa sono state fatte molte domande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "behauptung",
+          "term": "Behauptung",
+          "meaning": "affermazione (non provata)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Behauptungen",
+          "examples": [
+            {
+              "text": "Für diese Behauptung gibt es keinen Beweis.",
+              "translation": "Per questa affermazione non ci sono prove."
+            },
+            {
+              "text": "Das ist nur eine Behauptung.",
+              "translation": "È solo un'affermazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geruecht",
+          "term": "Gerücht",
+          "meaning": "diceria, voce",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Gerüchte",
+          "examples": [
+            {
+              "text": "Das Gerücht ist falsch.",
+              "translation": "La voce è falsa."
+            },
+            {
+              "text": "Im Büro gibt es Gerüchte über einen neuen Chef.",
+              "translation": "In ufficio girano voci su un nuovo capo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "auffassung",
+          "term": "Auffassung",
+          "meaning": "modo di vedere (più formale di «Meinung»)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Auffassungen",
+          "examples": [
+            {
+              "text": "Nach meiner Auffassung ist der Plan gut.",
+              "translation": "A mio modo di vedere il piano è buono."
+            },
+            {
+              "text": "Ich teile deine Auffassung nicht.",
+              "translation": "Non condivido il tuo modo di vedere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "korrespondent",
+          "term": "Korrespondent",
+          "meaning": "corrispondente (giornalista)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Korrespondenten",
+          "examples": [
+            {
+              "text": "Unser Korrespondent berichtet aus dem Ausland.",
+              "translation": "Il nostro corrispondente riferisce dall'estero."
+            },
+            {
+              "text": "Sie spricht mit dem Korrespondenten der Zeitung.",
+              "translation": "Parla con il corrispondente del giornale."
+            }
+          ],
+          "genitive": "Korrespondenten"
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erwidern",
+          "term": "erwidern",
+          "meaning": "replicare, rispondere",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erwidert",
+          "preterite": "erwiderte",
+          "examples": [
+            {
+              "text": "Darauf erwiderte sie nichts.",
+              "translation": "A questo non replicò nulla."
+            },
+            {
+              "text": "Er hat erwidert, das sei nicht seine Aufgabe.",
+              "translation": "Ha replicato che non è compito suo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "dementieren",
+          "term": "dementieren",
+          "meaning": "smentire (ufficialmente)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "dementiert",
+          "preterite": "dementierte",
+          "examples": [
+            {
+              "text": "Der Minister dementiert das Gerücht.",
+              "translation": "Il ministro smentisce la voce."
+            },
+            {
+              "text": "Die Firma hat den Bericht sofort dementiert.",
+              "translation": "L'azienda ha smentito subito l'articolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verkuenden",
+          "term": "verkünden",
+          "meaning": "annunciare, proclamare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verkündet",
+          "preterite": "verkündete",
+          "examples": [
+            {
+              "text": "Der Richter verkündet das Urteil.",
+              "translation": "Il giudice pronuncia la sentenza."
+            },
+            {
+              "text": "Sie verkündete stolz das Ergebnis.",
+              "translation": "Annunciò con orgoglio il risultato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entgegnen",
+          "term": "entgegnen",
+          "meaning": "ribattere",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "entgegnet",
+          "preterite": "entgegnete",
+          "examples": [
+            {
+              "text": "Die Chefin entgegnete, dafür habe sie kein Geld.",
+              "translation": "La direttrice ribatté che per questo non aveva soldi."
+            },
+            {
+              "text": "Was hast du ihm entgegnet?",
+              "translation": "Che cosa gli hai ribattuto?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abstreiten",
+          "term": "abstreiten",
+          "meaning": "negare (un'accusa)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgestritten",
+          "preterite": "stritt ab",
+          "examples": [
+            {
+              "text": "Er streitet alles ab.",
+              "translation": "Nega tutto."
+            },
+            {
+              "text": "Sie hat den Fehler nicht abgestritten.",
+              "translation": "Non ha negato l'errore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "woertlich",
+          "term": "wörtlich",
+          "meaning": "letterale; come avverbio: parola per parola",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das ist keine wörtliche Antwort.",
+              "translation": "Non è una risposta letterale."
+            },
+            {
+              "text": "Das hat sie wörtlich gesagt.",
+              "translation": "L'ha detto parola per parola."
+            }
+          ],
+          "comparative": "wörtlicher",
+          "superlative": "am wörtlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "angeblich",
+          "term": "angeblich",
+          "meaning": "sedicente; come avverbio: a quanto si dice",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er ist angeblich krank.",
+              "translation": "A quanto si dice è malato."
+            },
+            {
+              "text": "Ihr angeblicher Bruder war ein Betrüger.",
+              "translation": "Il suo sedicente fratello era un truffatore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "sinngemaess",
+          "term": "sinngemäß",
+          "meaning": "a senso, non alla lettera",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ich kann es dir nur sinngemäß sagen.",
+              "translation": "Te lo posso dire solo a senso."
+            },
+            {
+              "text": "Er hat sinngemäß gesagt, der Plan sei zu teuer.",
+              "translation": "Ha detto, nel senso, che il piano è troppo caro."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "sprecher"
+          ],
+          "explanation": "«sein» → «er sei». Senza «dass» il verbo sta al secondo posto, con «dass» in fondo: «…, dass er nicht informiert sei».",
+          "prompt": "«Il portavoce dice di non essere informato.» Quale frase usa bene il Konjunktiv I?",
+          "optionsIn": "learned",
+          "options": [
+            "Der Sprecher sagt, er sein nicht informiert.",
+            "Der Sprecher sagt, er nicht informiert sei.",
+            "Der Sprecher sagt, er sei nicht informiert.",
+            "Der Sprecher sagt, dass er sei nicht informiert."
+          ],
+          "answer": 2,
+          "id": "er-sei-nicht-informiert-c-sprecher",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "korrespondent"
+          ],
+          "explanation": "«sein» al Konjunktiv I: «er, sie, es sei», al plurale «sie seien». «die Lage» è singolare.",
+          "prompt": "Der Korrespondent berichtet, die Lage ___ ruhig. (sein: Konjunktiv I)",
+          "answers": [
+            "sei"
+          ],
+          "full": "Der Korrespondent berichtet, die Lage sei ruhig.",
+          "id": "er-sei-nicht-informiert-f-korrespondent",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ist",
+            "wäre",
+            "seien",
+            "seid"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "geruecht"
+          ],
+          "explanation": "Con «dass» o senza: «sei» sta in fondo o al secondo posto. Una «voce» che gira è «das Gerücht», non «die Stimme».",
+          "prompt": "Il ministro dice che la voce è falsa. (Konjunktiv I)",
+          "answers": [
+            "Der Minister sagt, das Gerücht sei falsch.",
+            "Der Minister sagt, das Gerücht sei nicht wahr.",
+            "Der Minister sagt, dass das Gerücht falsch sei.",
+            "Der Minister sagt, dass das Gerücht nicht wahr sei.",
+            "Das Gerücht sei falsch, sagt der Minister.",
+            "Das Gerücht sei nicht wahr, sagt der Minister."
+          ],
+          "full": "Der Minister sagt, das Gerücht sei falsch.",
+          "id": "er-sei-nicht-informiert-t-geruecht",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "dementieren"
+          ],
+          "explanation": "Radice dell'infinito + «-e»: «verlasse». La dieresi di «er verlässt» è dell'indicativo, il Konjunktiv I non cambia vocale.",
+          "prompt": "Quale parola manca? «Der Sprecher dementiert, dass der Chef die Firma ___.» (verlassen: Konjunktiv I)",
+          "optionsIn": "learned",
+          "options": [
+            "verlasse",
+            "verlässt",
+            "verließ",
+            "verlassen"
+          ],
+          "answer": 0,
+          "id": "er-sei-nicht-informiert-c-dementieren",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "pressekonferenz"
+          ],
+          "explanation": "«Der Sprecher teilt mit, die Pressekonferenz beginne um zehn Uhr.» Senza «dass» ci sono due frasi con il verbo al secondo posto. «beginne»: parole del portavoce.",
+          "prompt": "Il portavoce comunica che la conferenza stampa comincia alle dieci.",
+          "words": [
+            "beginne",
+            "die",
+            "Der",
+            "Uhr",
+            "Sprecher",
+            "mit",
+            "teilt",
+            "zehn",
+            "um",
+            "Pressekonferenz"
+          ],
+          "answer": [
+            "Der",
+            "Sprecher",
+            "teilt",
+            "mit",
+            "die",
+            "Pressekonferenz",
+            "beginne",
+            "um",
+            "zehn",
+            "Uhr"
+          ],
+          "orders": [
+            [
+              "Der",
+              "Sprecher",
+              "teilt",
+              "mit",
+              "um",
+              "zehn",
+              "Uhr",
+              "beginne",
+              "die",
+              "Pressekonferenz"
+            ],
+            [
+              "die",
+              "Pressekonferenz",
+              "beginne",
+              "um",
+              "zehn",
+              "Uhr",
+              "teilt",
+              "Der",
+              "Sprecher",
+              "mit"
+            ],
+            [
+              "um",
+              "zehn",
+              "Uhr",
+              "beginne",
+              "die",
+              "Pressekonferenz",
+              "teilt",
+              "Der",
+              "Sprecher",
+              "mit"
+            ]
+          ],
+          "id": "er-sei-nicht-informiert-r-pressekonferenz",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "behauptung"
+          ],
+          "explanation": "Dopo «glauben» la frase secondaria comincia con «dass», con due «s»: il verbo va in fondo. «das» è articolo o pronome.",
+          "prompt": "Ich glaube nicht, ___ diese Behauptung stimmt. (che)",
+          "answers": [
+            "dass"
+          ],
+          "full": "Ich glaube nicht, dass diese Behauptung stimmt.",
+          "id": "er-sei-nicht-informiert-f-behauptung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "das",
+            "ob",
+            "wenn"
+          ],
+          "grammarTag": "subordinate-dass"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "abstreiten"
+          ],
+          "explanation": "«abstreiten» è separabile: «streitet ab» sta tutto prima della virgola. Poi «dass» con il verbo in fondo, oppure «zu» + infinito.",
+          "prompt": "Lei nega di conoscere quest'uomo.",
+          "answers": [
+            "Sie streitet ab, dass sie diesen Mann kennt.",
+            "Sie streitet ab, dass sie diesen Mann kenne.",
+            "Sie leugnet, dass sie diesen Mann kennt.",
+            "Sie leugnet, dass sie diesen Mann kenne.",
+            "Sie bestreitet, dass sie diesen Mann kennt.",
+            "Sie bestreitet, dass sie diesen Mann kenne.",
+            "Sie streitet ab, diesen Mann zu kennen.",
+            "Sie leugnet, diesen Mann zu kennen.",
+            "Sie bestreitet, diesen Mann zu kennen."
+          ],
+          "full": "Sie streitet ab, dass sie diesen Mann kennt.",
+          "id": "er-sei-nicht-informiert-t-abstreiten",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "subordinate-dass"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "angeblich"
+          ],
+          "explanation": "«angeblich»: qualcuno lo dice, chi parla non lo garantisce. È lo stesso segnale del Konjunktiv I, in una parola sola.",
+          "prompt": "«Angeblich hat die Firma große Probleme.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "È ormai certo che l'azienda ha grossi problemi.",
+            "Purtroppo l'azienda ha grossi problemi.",
+            "L'azienda ammette di avere grossi problemi.",
+            "Si dice che l'azienda abbia grossi problemi, ma non è sicuro."
+          ],
+          "answer": 3,
+          "id": "er-sei-nicht-informiert-c-angeblich",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "stellungnahme"
+          ],
+          "explanation": "«Wenn ich Zeit hätte, würde ich die Stellungnahme lesen.» «hätte» è Konjunktiv II: qui non riferisce parole altrui, immagina una situazione che non c'è.",
+          "prompt": "Se avessi tempo, leggerei la presa di posizione.",
+          "words": [
+            "lesen",
+            "Wenn",
+            "Stellungnahme",
+            "würde",
+            "die",
+            "ich",
+            "Zeit",
+            "hätte",
+            "ich"
+          ],
+          "answer": [
+            "Wenn",
+            "ich",
+            "Zeit",
+            "hätte",
+            "würde",
+            "ich",
+            "die",
+            "Stellungnahme",
+            "lesen"
+          ],
+          "orders": [
+            [
+              "ich",
+              "würde",
+              "die",
+              "Stellungnahme",
+              "lesen",
+              "Wenn",
+              "ich",
+              "Zeit",
+              "hätte"
+            ],
+            [
+              "die",
+              "Stellungnahme",
+              "würde",
+              "ich",
+              "lesen",
+              "Wenn",
+              "ich",
+              "Zeit",
+              "hätte"
+            ]
+          ],
+          "id": "er-sei-nicht-informiert-r-stellungnahme",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "konjunktiv-haette"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "auffassung"
+          ],
+          "explanation": "Condizione non reale: Konjunktiv II, dal preterito con la dieresi, «hatte» → «hätte». Il Konjunktiv I viene invece dall'infinito: «er habe».",
+          "prompt": "Wenn du Beweise ___, würde ich deine Auffassung teilen. (haben: Konjunktiv II)",
+          "answers": [
+            "hättest"
+          ],
+          "full": "Wenn du Beweise hättest, würde ich deine Auffassung teilen.",
+          "id": "er-sei-nicht-informiert-f-auffassung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hattest",
+            "hast",
+            "habest",
+            "hätte"
+          ],
+          "grammarTag": "konjunktiv-haette"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "entgegnen",
+            "erwidern"
+          ],
+          "explanation": "Radice «hab-» + «-e»: «sie habe». «entgegnen» e «erwidern» introducono una risposta; il primo è di solito più polemico.",
+          "prompt": "La direttrice ribatte di non avere tempo. (Konjunktiv I)",
+          "answers": [
+            "Die Chefin entgegnet, sie habe keine Zeit.",
+            "Die Chefin entgegnet, dass sie keine Zeit habe.",
+            "Die Chefin erwidert, sie habe keine Zeit.",
+            "Die Chefin erwidert, dass sie keine Zeit habe.",
+            "Die Chefin antwortet, sie habe keine Zeit.",
+            "Die Chefin antwortet, dass sie keine Zeit habe.",
+            "Die Direktorin entgegnet, sie habe keine Zeit.",
+            "Die Direktorin entgegnet, dass sie keine Zeit habe.",
+            "Die Direktorin erwidert, sie habe keine Zeit.",
+            "Die Direktorin erwidert, dass sie keine Zeit habe.",
+            "Die Direktorin antwortet, sie habe keine Zeit.",
+            "Die Direktorin antwortet, dass sie keine Zeit habe.",
+            "Sie habe keine Zeit, entgegnet die Chefin.",
+            "Sie habe keine Zeit, erwidert die Chefin.",
+            "Sie habe keine Zeit, antwortet die Chefin."
+          ],
+          "full": "Die Chefin entgegnet, sie habe keine Zeit.",
+          "id": "er-sei-nicht-informiert-t-entgegnen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "sinngemaess",
+            "woertlich"
+          ],
+          "explanation": "«wörtlich» = parola per parola, «sinngemäß» = solo il senso. «man müsse» viene da «müssen»: la dieresi resta, il «-t» non c'è.",
+          "spoken": "Wörtlich hat der Minister das nicht gesagt. Er meinte sinngemäß, man müsse noch etwas warten.",
+          "options": [
+            "Il ministro non vuole più aspettare.",
+            "Non sono le parole esatte del ministro.",
+            "Il ministro ha letto un testo parola per parola.",
+            "Il ministro non ha detto niente."
+          ],
+          "answer": 1,
+          "id": "er-sei-nicht-informiert-h-sinngemaess",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "verkuenden"
+          ],
+          "explanation": "Il verbo principale è al passato, «seien» no: il Konjunktiv I non segue il tempo di «verkündete». Plurale: «seien», con «-en».",
+          "spoken": "Der Sprecher verkündete, alle Mitarbeiter seien gesund.",
+          "answers": [
+            "Der Sprecher verkündete, alle Mitarbeiter seien gesund."
+          ],
+          "id": "er-sei-nicht-informiert-d-verkuenden",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "sie-haetten-keine-beweise",
+      "title": "Dicono di non avere prove",
+      "canDo": "So riferire le parole di più persone senza ambiguità.",
+      "topic": "public",
+      "grammar": "Alla terza persona singolare il Konjunktiv I si riconosce: «er habe». Al plurale quasi sempre no: «Sie sagen, sie haben keine Beweise» è uguale all'indicativo, e non si vede più che sono parole di altri. Allora si prende il Konjunktiv II: «Sie sagen, sie hätten keine Beweise». Qui «hätten» non parla di un'ipotesi: sostituisce solo «haben». Lo stesso vale per «ich»: «Er sagt, ich hätte recht». Con i verbi forti si ha «sie kämen, sie gäben». Se anche il Konjunktiv II è uguale al preterito («sie sagten», «sie gingen») o suona antico, si usa «würden» + infinito: «Sie sagen, sie würden nichts verkaufen». Non serve sostituire «sein», che ha «sie seien», e nemmeno «ich könne, ich müsse, ich wisse». Nel parlato «hätte» e «wäre» si sentono anche dove il Konjunktiv I sarebbe chiaro: «Er sagt, er hätte keine Zeit». In un testo curato si preferisce «er habe».",
+      "grammarTag": "konjunktiv-1-substitute",
+      "intro": {
+        "text": "Konjunktiv I uguale all'indicativo? Allora Konjunktiv II: «sie hätten, sie kämen». Uguale anche quello? «würden» + infinito. «sie seien» resta.",
+        "examples": [
+          {
+            "text": "Die Reporter sagen, sie hätten keine Beweise.",
+            "translation": "I reporter dicono di non avere prove."
+          },
+          {
+            "text": "Die Minister erklären, sie kämen morgen.",
+            "translation": "I ministri dichiarano che verranno domani."
+          },
+          {
+            "text": "Die Nachbarn behaupten, sie würden ihn nicht kennen.",
+            "translation": "I vicini sostengono di non conoscerlo."
+          },
+          {
+            "text": "Er sagt, er habe Zeit. Sie sagen, sie hätten keine.",
+            "translation": "Lui dice di avere tempo. Loro dicono di non averne."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "skandal",
+          "term": "Skandal",
+          "meaning": "scandalo",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Skandale",
+          "examples": [
+            {
+              "text": "Der Skandal kostete ihn sein Amt.",
+              "translation": "Lo scandalo gli costò la carica."
+            },
+            {
+              "text": "Die Zeitungen berichten täglich über den Skandal.",
+              "translation": "I giornali parlano ogni giorno dello scandalo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "affaere",
+          "term": "Affäre",
+          "meaning": "faccenda imbarazzante, scandalo; relazione segreta",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Affären",
+          "examples": [
+            {
+              "text": "Die Affäre ist noch nicht zu Ende.",
+              "translation": "La faccenda non è ancora finita."
+            },
+            {
+              "text": "Er hatte eine Affäre mit einer Kollegin.",
+              "translation": "Aveva una relazione con una collega."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "enthuellung",
+          "term": "Enthüllung",
+          "meaning": "rivelazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Enthüllungen",
+          "examples": [
+            {
+              "text": "Die Enthüllungen der Reporterin überraschten alle.",
+              "translation": "Le rivelazioni della reporter sorpresero tutti."
+            },
+            {
+              "text": "Nach dieser Enthüllung schwieg der Minister.",
+              "translation": "Dopo questa rivelazione il ministro tacque."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "informant",
+          "term": "Informant",
+          "meaning": "informatore",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Informanten",
+          "examples": [
+            {
+              "text": "Der Informant bleibt anonym.",
+              "translation": "L'informatore resta anonimo."
+            },
+            {
+              "text": "Sie traf ihren Informanten in einem Café.",
+              "translation": "Incontrò il suo informatore in un bar."
+            }
+          ],
+          "genitive": "Informanten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "glaubwuerdigkeit",
+          "term": "Glaubwürdigkeit",
+          "meaning": "credibilità (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Glaubwürdigkeiten",
+          "examples": [
+            {
+              "text": "Der Politiker hat seine Glaubwürdigkeit verloren.",
+              "translation": "Il politico ha perso la sua credibilità."
+            },
+            {
+              "text": "Es gibt Zweifel an der Glaubwürdigkeit des Zeugen.",
+              "translation": "Ci sono dubbi sulla credibilità del testimone."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ruecktritt",
+          "term": "Rücktritt",
+          "meaning": "dimissioni (da una carica)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Rücktritte",
+          "examples": [
+            {
+              "text": "Viele fordern den Rücktritt des Ministers.",
+              "translation": "Molti chiedono le dimissioni del ministro."
+            },
+            {
+              "text": "Nach seinem Rücktritt schrieb er ein Buch.",
+              "translation": "Dopo le dimissioni scrisse un libro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "oeffentlichkeit",
+          "term": "Öffentlichkeit",
+          "meaning": "opinione pubblica, pubblico (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Öffentlichkeiten",
+          "examples": [
+            {
+              "text": "Die Öffentlichkeit hat ein Recht auf Information.",
+              "translation": "L'opinione pubblica ha diritto all'informazione."
+            },
+            {
+              "text": "In der Öffentlichkeit spricht er nie über seine Familie.",
+              "translation": "In pubblico non parla mai della sua famiglia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "recherche",
+          "term": "Recherche",
+          "meaning": "inchiesta, ricerca (di un giornalista; spesso al plurale)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Recherchen",
+          "examples": [
+            {
+              "text": "Die Recherche dauerte zwei Jahre.",
+              "translation": "L'inchiesta durò due anni."
+            },
+            {
+              "text": "Nach langen Recherchen erschien der Artikel.",
+              "translation": "Dopo lunghe ricerche uscì l'articolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "recherchieren",
+          "term": "recherchieren",
+          "meaning": "fare ricerche, indagare (di un giornalista)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "recherchiert",
+          "preterite": "recherchierte",
+          "examples": [
+            {
+              "text": "Die Journalistin recherchiert seit Monaten.",
+              "translation": "La giornalista fa ricerche da mesi."
+            },
+            {
+              "text": "Er hat das Thema gut recherchiert.",
+              "translation": "Ha fatto buone ricerche sull'argomento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "enthuellen",
+          "term": "enthüllen",
+          "meaning": "svelare, rivelare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "enthüllt",
+          "preterite": "enthüllte",
+          "examples": [
+            {
+              "text": "Die Zeitung enthüllte den Skandal.",
+              "translation": "Il giornale svelò lo scandalo."
+            },
+            {
+              "text": "Der Bericht enthüllt, wer das Geld bekommen hat.",
+              "translation": "Il rapporto rivela chi ha ricevuto i soldi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beschuldigen",
+          "term": "beschuldigen",
+          "meaning": "accusare (la persona all'accusativo, la colpa al genitivo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beschuldigt",
+          "preterite": "beschuldigte",
+          "examples": [
+            {
+              "text": "Man beschuldigt ihn des Betrugs.",
+              "translation": "Lo si accusa di truffa."
+            },
+            {
+              "text": "Sie beschuldigte ihren Chef, Geld gestohlen zu haben.",
+              "translation": "Accusò il suo capo di aver rubato dei soldi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zurueckweisen",
+          "term": "zurückweisen",
+          "meaning": "respingere (un'accusa, una critica)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "zurückgewiesen",
+          "preterite": "wies zurück",
+          "examples": [
+            {
+              "text": "Er weist alle Vorwürfe zurück.",
+              "translation": "Respinge tutte le accuse."
+            },
+            {
+              "text": "Die Firma hat die Kritik zurückgewiesen.",
+              "translation": "L'azienda ha respinto le critiche."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zuruecktreten",
+          "term": "zurücktreten",
+          "meaning": "dimettersi",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "zurückgetreten",
+          "preterite": "trat zurück",
+          "present": {
+            "du": "trittst zurück",
+            "er": "tritt zurück"
+          },
+          "examples": [
+            {
+              "text": "Der Minister tritt morgen zurück.",
+              "translation": "Il ministro si dimette domani."
+            },
+            {
+              "text": "Nach dem Skandal ist sie zurückgetreten.",
+              "translation": "Dopo lo scandalo si è dimessa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "brisant",
+          "term": "brisant",
+          "meaning": "scottante, esplosivo (un tema, una notizia)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das ist ein brisantes Thema.",
+              "translation": "È un tema scottante."
+            },
+            {
+              "text": "Diese Daten sind sehr brisant.",
+              "translation": "Questi dati sono molto scottanti."
+            }
+          ],
+          "comparative": "brisanter",
+          "superlative": "am brisantesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "geheim",
+          "term": "geheim",
+          "meaning": "segreto",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der Plan bleibt geheim.",
+              "translation": "Il piano resta segreto."
+            },
+            {
+              "text": "Sie hat geheime Dokumente veröffentlicht.",
+              "translation": "Ha pubblicato documenti segreti."
+            }
+          ],
+          "comparative": "geheimer",
+          "superlative": "am geheimsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "informant"
+          ],
+          "explanation": "«sie haben» sarebbe uguale all'indicativo: per questo si usa «sie hätten». Senza dieresi, «hatten», la frase parla del passato.",
+          "prompt": "«Gli informatori dicono di non avere prove.» In quale frase si vede chiaramente che sono parole riferite, al presente?",
+          "optionsIn": "learned",
+          "options": [
+            "Die Informanten sagen, sie hatten keine Beweise.",
+            "Die Informanten sagen, sie hätten keine Beweise.",
+            "Die Informanten sagen, dass sie hätten keine Beweise.",
+            "Die Informanten sagen, sie hättet keine Beweise."
+          ],
+          "answer": 1,
+          "id": "sie-haetten-keine-beweise-c-informant",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "enthuellung"
+          ],
+          "explanation": "Il Konjunktiv I «sie kommen» è uguale all'indicativo. Allora Konjunktiv II: preterito «kamen» + dieresi = «kämen».",
+          "prompt": "Die Reporter sagen, ohne diese Enthüllung ___ sie nicht weiter. (kommen: Konjunktiv II)",
+          "answers": [
+            "kämen"
+          ],
+          "full": "Die Reporter sagen, ohne diese Enthüllung kämen sie nicht weiter.",
+          "id": "sie-haetten-keine-beweise-f-enthuellung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "kamen",
+            "kommen",
+            "käme"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "skandal"
+          ],
+          "explanation": "«sie wissen» non mostra che sono parole altrui: si prende «sie wüssten». Si capisce anche «sie würden … wissen», ma la forma breve è più comune.",
+          "prompt": "Le due colleghe dicono di non sapere niente dello scandalo. (Konjunktiv II)",
+          "answers": [
+            "Die beiden Kolleginnen sagen, sie wüssten nichts von dem Skandal.",
+            "Die beiden Kolleginnen sagen, sie wüssten nichts vom Skandal.",
+            "Die beiden Kolleginnen sagen, sie wüssten nichts über den Skandal.",
+            "Die zwei Kolleginnen sagen, sie wüssten nichts von dem Skandal.",
+            "Die zwei Kolleginnen sagen, sie wüssten nichts vom Skandal.",
+            "Die zwei Kolleginnen sagen, sie wüssten nichts über den Skandal.",
+            "Die beiden Kolleginnen sagen, dass sie nichts von dem Skandal wüssten.",
+            "Die beiden Kolleginnen sagen, dass sie nichts vom Skandal wüssten.",
+            "Die beiden Kolleginnen sagen, dass sie nichts über den Skandal wüssten.",
+            "Die zwei Kolleginnen sagen, dass sie nichts von dem Skandal wüssten.",
+            "Die zwei Kolleginnen sagen, dass sie nichts vom Skandal wüssten.",
+            "Die zwei Kolleginnen sagen, dass sie nichts über den Skandal wüssten.",
+            "Die beiden Kolleginnen sagen, sie würden nichts von dem Skandal wissen.",
+            "Die beiden Kolleginnen sagen, sie würden nichts vom Skandal wissen.",
+            "Die beiden Kolleginnen sagen, sie würden nichts über den Skandal wissen.",
+            "Die zwei Kolleginnen sagen, sie würden nichts von dem Skandal wissen.",
+            "Die zwei Kolleginnen sagen, sie würden nichts vom Skandal wissen.",
+            "Die zwei Kolleginnen sagen, sie würden nichts über den Skandal wissen.",
+            "Die beiden Kolleginnen sagen, dass sie nichts von dem Skandal wissen würden.",
+            "Die beiden Kolleginnen sagen, dass sie nichts vom Skandal wissen würden.",
+            "Die beiden Kolleginnen sagen, dass sie nichts über den Skandal wissen würden.",
+            "Die zwei Kolleginnen sagen, dass sie nichts von dem Skandal wissen würden.",
+            "Die zwei Kolleginnen sagen, dass sie nichts vom Skandal wissen würden.",
+            "Die zwei Kolleginnen sagen, dass sie nichts über den Skandal wissen würden.",
+            "Sie wüssten nichts von dem Skandal, sagen die beiden Kolleginnen.",
+            "Sie wüssten nichts vom Skandal, sagen die beiden Kolleginnen.",
+            "Sie wüssten nichts über den Skandal, sagen die beiden Kolleginnen."
+          ],
+          "full": "Die beiden Kolleginnen sagen, sie wüssten nichts von dem Skandal.",
+          "id": "sie-haetten-keine-beweise-t-skandal",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ruecktritt"
+          ],
+          "explanation": "«der Rücktritt» è singolare: «sei». Qui non serve sostituire niente, perché «sei» è diverso da «ist». In italiano «dimissioni» è plurale, in tedesco no.",
+          "prompt": "Quale parola manca? «Die Zeitung schreibt, der Rücktritt ___ nur eine Frage der Zeit.» (sein: Konjunktiv I)",
+          "optionsIn": "learned",
+          "options": [
+            "wäre",
+            "seien",
+            "ist",
+            "sei"
+          ],
+          "answer": 3,
+          "id": "sie-haetten-keine-beweise-c-ruecktritt",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "konjunktiv-1-forms"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "zurueckweisen"
+          ],
+          "explanation": "«Die beiden Politiker sagen, sie würden jeden Vorwurf zurückweisen.» «sie wiesen … zurück» sarebbe uguale al preterito: si preferisce «würden» + infinito in fondo.",
+          "prompt": "I due politici dicono di respingere ogni accusa.",
+          "words": [
+            "zurückweisen",
+            "Die",
+            "Vorwurf",
+            "sie",
+            "jeden",
+            "würden",
+            "Politiker",
+            "sagen",
+            "beiden"
+          ],
+          "answer": [
+            "Die",
+            "beiden",
+            "Politiker",
+            "sagen",
+            "sie",
+            "würden",
+            "jeden",
+            "Vorwurf",
+            "zurückweisen"
+          ],
+          "orders": [
+            [
+              "sie",
+              "würden",
+              "jeden",
+              "Vorwurf",
+              "zurückweisen",
+              "sagen",
+              "Die",
+              "beiden",
+              "Politiker"
+            ],
+            [
+              "Die",
+              "beiden",
+              "Politiker",
+              "sagen",
+              "jeden",
+              "Vorwurf",
+              "würden",
+              "sie",
+              "zurückweisen"
+            ],
+            [
+              "jeden",
+              "Vorwurf",
+              "würden",
+              "sie",
+              "zurückweisen",
+              "sagen",
+              "Die",
+              "beiden",
+              "Politiker"
+            ]
+          ],
+          "id": "sie-haetten-keine-beweise-r-zurueckweisen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "recherchieren"
+          ],
+          "explanation": "Un consiglio: «an deiner Stelle würde ich …» + infinito in fondo. È lo stesso «würde» che nel discorso riferito sostituisce una forma poco chiara.",
+          "prompt": "An deiner Stelle ___ ich noch länger recherchieren. (werden: Konjunktiv II)",
+          "answers": [
+            "würde"
+          ],
+          "full": "An deiner Stelle würde ich noch länger recherchieren.",
+          "id": "sie-haetten-keine-beweise-f-recherchieren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "werde",
+            "wurde",
+            "würden"
+          ],
+          "grammarTag": "konjunktiv-wuerde"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "oeffentlichkeit"
+          ],
+          "explanation": "«in pubblico» = «in der Öffentlichkeit», con l'articolo e il dativo, oppure «öffentlich». Il condizionale italiano è «würde» + infinito.",
+          "prompt": "Al tuo posto non parlerei mai in pubblico.",
+          "answers": [
+            "An deiner Stelle würde ich nie in der Öffentlichkeit sprechen.",
+            "An deiner Stelle würde ich nie in der Öffentlichkeit reden.",
+            "An deiner Stelle würde ich nie öffentlich sprechen.",
+            "An deiner Stelle würde ich nie öffentlich reden.",
+            "An deiner Stelle würde ich niemals in der Öffentlichkeit sprechen.",
+            "An deiner Stelle würde ich niemals in der Öffentlichkeit reden.",
+            "An deiner Stelle würde ich niemals öffentlich sprechen.",
+            "An deiner Stelle würde ich niemals öffentlich reden.",
+            "Ich würde nie in der Öffentlichkeit sprechen, wenn ich du wäre.",
+            "Ich würde nie in der Öffentlichkeit reden, wenn ich du wäre.",
+            "Ich würde nie öffentlich sprechen, wenn ich du wäre.",
+            "Ich würde nie öffentlich reden, wenn ich du wäre.",
+            "Ich würde niemals in der Öffentlichkeit sprechen, wenn ich du wäre.",
+            "Ich würde niemals in der Öffentlichkeit reden, wenn ich du wäre.",
+            "Ich würde niemals öffentlich sprechen, wenn ich du wäre.",
+            "Ich würde niemals öffentlich reden, wenn ich du wäre.",
+            "Ich würde an deiner Stelle nie in der Öffentlichkeit sprechen.",
+            "Ich würde an deiner Stelle nie in der Öffentlichkeit reden.",
+            "Ich würde an deiner Stelle nie öffentlich sprechen.",
+            "Ich würde an deiner Stelle nie öffentlich reden.",
+            "Ich würde an deiner Stelle niemals in der Öffentlichkeit sprechen.",
+            "Ich würde an deiner Stelle niemals in der Öffentlichkeit reden.",
+            "Ich würde an deiner Stelle niemals öffentlich sprechen.",
+            "Ich würde an deiner Stelle niemals öffentlich reden.",
+            "Wenn ich du wäre, würde ich nie in der Öffentlichkeit sprechen.",
+            "Wenn ich du wäre, würde ich nie in der Öffentlichkeit reden.",
+            "Wenn ich du wäre, würde ich nie öffentlich sprechen.",
+            "Wenn ich du wäre, würde ich nie öffentlich reden.",
+            "Wenn ich du wäre, würde ich niemals in der Öffentlichkeit sprechen.",
+            "Wenn ich du wäre, würde ich niemals in der Öffentlichkeit reden.",
+            "Wenn ich du wäre, würde ich niemals öffentlich sprechen.",
+            "Wenn ich du wäre, würde ich niemals öffentlich reden."
+          ],
+          "full": "An deiner Stelle würde ich nie in der Öffentlichkeit sprechen.",
+          "id": "sie-haetten-keine-beweise-t-oeffentlichkeit",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "konjunktiv-wuerde"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "geheim"
+          ],
+          "explanation": "«seien» riferisce soltanto quello che dicono i dipendenti. Non esprime un desiderio e chi scrive non dice se è vero.",
+          "prompt": "«Die Mitarbeiter behaupten, die Dokumente seien geheim.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Secondo i dipendenti i documenti sono segreti.",
+            "I dipendenti vorrebbero che i documenti restassero segreti.",
+            "I dipendenti tengono segreta la loro opinione.",
+            "I dipendenti hanno pubblicato i documenti segreti."
+          ],
+          "answer": 0,
+          "id": "sie-haetten-keine-beweise-c-geheim",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "enthuellen"
+          ],
+          "explanation": "«Die Journalistin sagt, sie könne noch nichts enthüllen.» Singolare: il Konjunktiv I «könne» si distingue già da «kann». Al plurale servirebbe «sie könnten».",
+          "prompt": "La giornalista dice di non poter ancora rivelare niente.",
+          "words": [
+            "Journalistin",
+            "Die",
+            "sagt",
+            "noch",
+            "sie",
+            "könne",
+            "nichts",
+            "enthüllen"
+          ],
+          "answer": [
+            "Die",
+            "Journalistin",
+            "sagt",
+            "sie",
+            "könne",
+            "noch",
+            "nichts",
+            "enthüllen"
+          ],
+          "orders": [
+            [
+              "sie",
+              "könne",
+              "noch",
+              "nichts",
+              "enthüllen",
+              "sagt",
+              "Die",
+              "Journalistin"
+            ]
+          ],
+          "id": "sie-haetten-keine-beweise-r-enthuellen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "konjunktiv-1-forms"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "beschuldigen"
+          ],
+          "explanation": "«beschuldigen»: la persona all'accusativo, la colpa al genitivo: «des Betrugs». Al nome si aggiunge «-s».",
+          "prompt": "Die Zeitungen beschuldigen den Geschäftsführer ___ Betrugs. (der Betrug: articolo)",
+          "answers": [
+            "des"
+          ],
+          "full": "Die Zeitungen beschuldigen den Geschäftsführer des Betrugs.",
+          "id": "sie-haetten-keine-beweise-f-beschuldigen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "dem",
+            "den",
+            "der"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "zuruecktreten"
+          ],
+          "explanation": "«sie treten nicht zurück» sarebbe uguale all'indicativo; «sie träten» esiste, ma suona antico. Perciò «sie würden nicht zurücktreten».",
+          "prompt": "I ministri dicono che non si dimettono. (parole riferite, con «würden»)",
+          "answers": [
+            "Die Minister sagen, sie würden nicht zurücktreten.",
+            "Die Minister sagen, dass sie nicht zurücktreten würden.",
+            "Sie würden nicht zurücktreten, sagen die Minister.",
+            "Die Minister sagen, sie träten nicht zurück.",
+            "Die Minister sagen, dass sie nicht zurückträten."
+          ],
+          "full": "Die Minister sagen, sie würden nicht zurücktreten.",
+          "id": "sie-haetten-keine-beweise-t-zuruecktreten",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "affaere",
+            "glaubwuerdigkeit"
+          ],
+          "explanation": "«sie könnten»: parole riferite al plurale. «sie können» sarebbe uguale all'indicativo, perciò si usa il Konjunktiv II.",
+          "spoken": "Die Affäre schadet der Partei. Viele Wähler sagen, sie könnten ihr nicht mehr glauben. Jetzt kämpft die Partei um ihre Glaubwürdigkeit.",
+          "options": [
+            "Gli elettori hanno già dimenticato lo scandalo.",
+            "Il partito non vuole più i vecchi elettori.",
+            "Molti elettori non credono più al partito.",
+            "Il partito è diventato più credibile."
+          ],
+          "answer": 2,
+          "id": "sie-haetten-keine-beweise-h-affaere",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "recherche",
+            "brisant"
+          ],
+          "explanation": "«seien»: anche al plurale «sein» ha una forma propria, qui non serve «wären». «Recherche» si pronuncia con la «sch» in mezzo e in fondo.",
+          "spoken": "Die Reporter sagen, ihre Recherchen seien brisant.",
+          "answers": [
+            "Die Reporter sagen, ihre Recherchen seien brisant."
+          ],
+          "id": "sie-haetten-keine-beweise-d-recherche",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "er-habe-nichts-gewusst",
+      "title": "Sostiene di non averne saputo nulla",
+      "canDo": "So riferire una testimonianza su fatti passati.",
+      "topic": "public",
+      "grammar": "Per i fatti passati il discorso riferito ha una forma sola: Konjunktiv I di «haben» o «sein» + participio. Non importa se le parole vere erano al Perfekt, al preterito o al piuccheperfetto: „Ich wusste nichts“, „Ich habe nichts gewusst“ diventano tutte e due «Er sagt, er habe nichts gewusst». In italiano corrisponde all'infinito passato: «dice di non aver saputo niente». L'ausiliare è lo stesso del Perfekt: «sie habe gelesen», ma «sie sei gegangen». Con «dass» l'ausiliare va in fondo: «…, dass er zu Hause gewesen sei». Al plurale vale la regola della lezione scorsa: «sie haben gesehen» è uguale all'indicativo, quindi «sie hätten niemanden gesehen»; «sie seien gegangen» invece resta. Confronta i due tempi: «Er sagt, er habe Angst» (adesso) e «Er sagt, er habe Angst gehabt» (prima). Il verbo principale non conta: anche dopo «sagte» si dice «er habe gehabt».",
+      "grammarTag": "konjunktiv-1-past",
+      "intro": {
+        "text": "Un solo passato: «er habe» o «er sei» + participio. Plurale: «sie hätten gesehen», ma «sie seien gegangen».",
+        "examples": [
+          {
+            "text": "Der Nachbar sagt, er habe nichts gewusst.",
+            "translation": "Il vicino dice di non aver saputo niente."
+          },
+          {
+            "text": "Die Zeugin sagte, der Mann sei schnell weggelaufen.",
+            "translation": "La testimone disse che l'uomo era scappato in fretta."
+          },
+          {
+            "text": "Die Zeugen erklären, sie hätten niemanden gesehen.",
+            "translation": "I testimoni dichiarano di non aver visto nessuno."
+          },
+          {
+            "text": "Er behauptet, dass er zu Hause gewesen sei.",
+            "translation": "Sostiene di essere stato a casa."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "augenzeuge",
+          "term": "Augenzeuge",
+          "meaning": "testimone oculare",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Augenzeugen",
+          "examples": [
+            {
+              "text": "Ein Augenzeuge hat die Polizei gerufen.",
+              "translation": "Un testimone oculare ha chiamato la polizia."
+            },
+            {
+              "text": "Die Reporterin sprach mit einem Augenzeugen.",
+              "translation": "La reporter parlò con un testimone oculare."
+            }
+          ],
+          "genitive": "Augenzeugen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "aussage",
+          "term": "Aussage",
+          "meaning": "dichiarazione, deposizione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Aussagen",
+          "examples": [
+            {
+              "text": "Seine Aussage ist sehr wichtig.",
+              "translation": "La sua deposizione è molto importante."
+            },
+            {
+              "text": "Die Aussagen der beiden Zeugen sind sehr verschieden.",
+              "translation": "Le dichiarazioni dei due testimoni sono molto diverse."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tatort",
+          "term": "Tatort",
+          "meaning": "luogo del reato",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Tatorte",
+          "examples": [
+            {
+              "text": "Die Polizei untersucht den Tatort.",
+              "translation": "La polizia esamina il luogo del reato."
+            },
+            {
+              "text": "Am Tatort fand man eine Mütze.",
+              "translation": "Sul luogo del reato si trovò un berretto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ermittlung",
+          "term": "Ermittlung",
+          "meaning": "indagine (della polizia; spesso al plurale)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Ermittlungen",
+          "examples": [
+            {
+              "text": "Die Ermittlungen dauern schon ein Jahr.",
+              "translation": "Le indagini durano già da un anno."
+            },
+            {
+              "text": "Die Ermittlung ist noch nicht abgeschlossen.",
+              "translation": "L'indagine non è ancora conclusa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "opfer",
+          "term": "Opfer",
+          "meaning": "vittima; sacrificio",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Opfer",
+          "examples": [
+            {
+              "text": "Das Opfer liegt im Krankenhaus.",
+              "translation": "La vittima è in ospedale."
+            },
+            {
+              "text": "Die Opfer bekommen Hilfe.",
+              "translation": "Le vittime ricevono aiuto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ueberfall",
+          "term": "Überfall",
+          "meaning": "rapina, aggressione",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Überfälle",
+          "examples": [
+            {
+              "text": "Der Überfall geschah am Abend.",
+              "translation": "La rapina avvenne di sera."
+            },
+            {
+              "text": "Nach dem Überfall auf die Bank floh der Täter.",
+              "translation": "Dopo la rapina in banca il colpevole fuggì."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verhoer",
+          "term": "Verhör",
+          "meaning": "interrogatorio",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Verhöre",
+          "examples": [
+            {
+              "text": "Das Verhör dauerte fünf Stunden.",
+              "translation": "L'interrogatorio durò cinque ore."
+            },
+            {
+              "text": "Im Verhör schwieg er.",
+              "translation": "Durante l'interrogatorio tacque."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ermitteln",
+          "term": "ermitteln",
+          "meaning": "indagare; accertare, individuare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "ermittelt",
+          "preterite": "ermittelte",
+          "examples": [
+            {
+              "text": "Die Polizei ermittelt gegen zwei Männer.",
+              "translation": "La polizia indaga su due uomini."
+            },
+            {
+              "text": "Man hat den Täter schnell ermittelt.",
+              "translation": "Il colpevole è stato individuato in fretta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aussagen",
+          "term": "aussagen",
+          "meaning": "deporre, testimoniare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgesagt",
+          "preterite": "sagte aus",
+          "examples": [
+            {
+              "text": "Sie sagt morgen vor Gericht aus.",
+              "translation": "Domani depone in tribunale."
+            },
+            {
+              "text": "Der Nachbar hat gegen ihn ausgesagt.",
+              "translation": "Il vicino ha testimoniato contro di lui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gestehen",
+          "term": "gestehen",
+          "meaning": "confessare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gestanden",
+          "preterite": "gestand",
+          "examples": [
+            {
+              "text": "Der Täter hat alles gestanden.",
+              "translation": "Il colpevole ha confessato tutto."
+            },
+            {
+              "text": "Ich muss dir etwas gestehen.",
+              "translation": "Ti devo confessare una cosa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "leugnen",
+          "term": "leugnen",
+          "meaning": "negare (una colpa, un fatto)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geleugnet",
+          "preterite": "leugnete",
+          "examples": [
+            {
+              "text": "Er leugnet seine Schuld.",
+              "translation": "Nega la sua colpa."
+            },
+            {
+              "text": "Sie hat es nie geleugnet.",
+              "translation": "Non l'ha mai negato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entkommen",
+          "term": "entkommen",
+          "meaning": "sfuggire (+ dativo), scappare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "entkommen",
+          "preterite": "entkam",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Der Dieb ist der Polizei entkommen.",
+              "translation": "Il ladro è sfuggito alla polizia."
+            },
+            {
+              "text": "Niemand entkommt seiner Vergangenheit.",
+              "translation": "Nessuno sfugge al proprio passato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schildern",
+          "term": "schildern",
+          "meaning": "descrivere, raccontare nei particolari",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschildert",
+          "preterite": "schilderte",
+          "examples": [
+            {
+              "text": "Der Zeuge schildert den Unfall.",
+              "translation": "Il testimone descrive l'incidente."
+            },
+            {
+              "text": "Sie schilderte, was sie gesehen hatte.",
+              "translation": "Raccontò nei particolari quello che aveva visto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "mutmasslich",
+          "term": "mutmaßlich",
+          "meaning": "presunto (di chi è sospettato di un reato)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der mutmaßliche Täter wurde verhaftet.",
+              "translation": "Il presunto colpevole è stato arrestato."
+            },
+            {
+              "text": "Die mutmaßlichen Diebe schweigen.",
+              "translation": "I presunti ladri tacciono."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "unschuldig",
+          "term": "unschuldig",
+          "meaning": "innocente",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Gericht hat entschieden: Sie ist unschuldig.",
+              "translation": "Il tribunale ha deciso: è innocente."
+            },
+            {
+              "text": "Ein unschuldiger Mann war zwei Jahre im Gefängnis.",
+              "translation": "Un uomo innocente è stato due anni in prigione."
+            }
+          ],
+          "comparative": "unschuldiger",
+          "superlative": "am unschuldigsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "augenzeuge"
+          ],
+          "explanation": "Passato: «habe» + participio in fondo. «hören» fa il Perfekt con «haben», quindi «er habe gehört».",
+          "prompt": "«Il testimone oculare dice di non aver sentito niente.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Der Augenzeuge sagt, er sei nichts gehört.",
+            "Der Augenzeuge sagt, er habe nichts hören.",
+            "Der Augenzeuge sagt, er habe gehört nichts.",
+            "Der Augenzeuge sagt, er habe nichts gehört."
+          ],
+          "answer": 3,
+          "id": "er-habe-nichts-gewusst-c-augenzeuge",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ueberfall"
+          ],
+          "explanation": "«weglaufen» forma il Perfekt con «sein»: «ist weggelaufen» → «sei weggelaufen».",
+          "prompt": "Die Zeugin sagt, der Mann ___ nach dem Überfall weggelaufen. (ausiliare: Konjunktiv I)",
+          "answers": [
+            "sei"
+          ],
+          "full": "Die Zeugin sagt, der Mann sei nach dem Überfall weggelaufen.",
+          "id": "er-habe-nichts-gewusst-f-ueberfall",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "habe",
+            "ist",
+            "seien",
+            "wäre"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "tatort"
+          ],
+          "explanation": "«sein» forma il passato con sé stesso: «ist gewesen» → «sei gewesen». È giusto anche l'infinito: «…, nie am Tatort gewesen zu sein».",
+          "prompt": "Lui sostiene di non essere mai stato sul luogo del reato. (Konjunktiv I)",
+          "answers": [
+            "Er behauptet, er sei nie am Tatort gewesen.",
+            "Er behauptet, er sei nie an dem Tatort gewesen.",
+            "Er behauptet, er sei niemals am Tatort gewesen.",
+            "Er behauptet, er sei niemals an dem Tatort gewesen.",
+            "Er behauptet, er sei noch nie am Tatort gewesen.",
+            "Er behauptet, er sei noch nie an dem Tatort gewesen.",
+            "Er behauptet, er sei noch niemals am Tatort gewesen.",
+            "Er behauptet, er sei noch niemals an dem Tatort gewesen.",
+            "Er behauptet, dass er nie am Tatort gewesen sei.",
+            "Er behauptet, dass er nie an dem Tatort gewesen sei.",
+            "Er behauptet, dass er niemals am Tatort gewesen sei.",
+            "Er behauptet, dass er niemals an dem Tatort gewesen sei.",
+            "Er behauptet, dass er noch nie am Tatort gewesen sei.",
+            "Er behauptet, dass er noch nie an dem Tatort gewesen sei.",
+            "Er behauptet, dass er noch niemals am Tatort gewesen sei.",
+            "Er behauptet, dass er noch niemals an dem Tatort gewesen sei.",
+            "Er behauptet, nie am Tatort gewesen zu sein.",
+            "Er behauptet, nie an dem Tatort gewesen zu sein.",
+            "Er behauptet, niemals am Tatort gewesen zu sein.",
+            "Er behauptet, niemals an dem Tatort gewesen zu sein.",
+            "Er behauptet, noch nie am Tatort gewesen zu sein.",
+            "Er behauptet, noch nie an dem Tatort gewesen zu sein.",
+            "Er behauptet, noch niemals am Tatort gewesen zu sein.",
+            "Er behauptet, noch niemals an dem Tatort gewesen zu sein."
+          ],
+          "full": "Er behauptet, er sei nie am Tatort gewesen.",
+          "id": "er-habe-nichts-gewusst-t-tatort",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "verhoer"
+          ],
+          "explanation": "Qui nessuno riferisce parole altrui: Perfekt normale. «gehen» è un movimento verso una meta e vuole «sein».",
+          "prompt": "Quale parola manca? «Nach dem Verhör ___ der Zeuge sofort nach Hause gegangen.»",
+          "optionsIn": "learned",
+          "options": [
+            "hat",
+            "ist",
+            "wird",
+            "habe"
+          ],
+          "answer": 1,
+          "id": "er-habe-nichts-gewusst-c-verhoer",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "perfect-haben-or-sein"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "opfer"
+          ],
+          "explanation": "«Das Opfer sagt, es habe den Täter nicht erkannt.» «das Opfer» è neutro anche per un uomo o una donna: il pronome è «es».",
+          "prompt": "La vittima dice di non aver riconosciuto il colpevole.",
+          "words": [
+            "den",
+            "erkannt",
+            "es",
+            "habe",
+            "Das",
+            "sagt",
+            "Täter",
+            "nicht",
+            "Opfer"
+          ],
+          "answer": [
+            "Das",
+            "Opfer",
+            "sagt",
+            "es",
+            "habe",
+            "den",
+            "Täter",
+            "nicht",
+            "erkannt"
+          ],
+          "orders": [
+            [
+              "es",
+              "habe",
+              "den",
+              "Täter",
+              "nicht",
+              "erkannt",
+              "sagt",
+              "Das",
+              "Opfer"
+            ],
+            [
+              "Das",
+              "Opfer",
+              "sagt",
+              "den",
+              "Täter",
+              "habe",
+              "es",
+              "nicht",
+              "erkannt"
+            ]
+          ],
+          "id": "er-habe-nichts-gewusst-r-opfer",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "entkommen"
+          ],
+          "explanation": "«entkommen» è un movimento con un risultato, come «kommen»: «ist entkommen». La persona a cui si sfugge sta al dativo.",
+          "prompt": "Der Einbrecher ___ der Polizei entkommen. (Perfekt: ausiliare)",
+          "answers": [
+            "ist"
+          ],
+          "full": "Der Einbrecher ist der Polizei entkommen.",
+          "id": "er-habe-nichts-gewusst-f-entkommen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "hat",
+            "wird",
+            "habe"
+          ],
+          "grammarTag": "perfect-haben-or-sein"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "mutmasslich",
+            "unschuldig"
+          ],
+          "explanation": "Adesso, non prima: «er sei», senza participio. «mutmaßlich» è la parola dei giornali per chi non è ancora stato condannato.",
+          "prompt": "Il presunto colpevole dice di essere innocente. (Konjunktiv I)",
+          "answers": [
+            "Der mutmaßliche Täter sagt, er sei unschuldig.",
+            "Der mutmaßliche Täter sagt, dass er unschuldig sei.",
+            "Er sei unschuldig, sagt der mutmaßliche Täter.",
+            "Der vermutliche Täter sagt, er sei unschuldig.",
+            "Der vermutliche Täter sagt, dass er unschuldig sei.",
+            "Der angebliche Täter sagt, er sei unschuldig.",
+            "Der angebliche Täter sagt, dass er unschuldig sei."
+          ],
+          "full": "Der mutmaßliche Täter sagt, er sei unschuldig.",
+          "id": "er-habe-nichts-gewusst-t-mutmasslich",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "konjunktiv-1-forms"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "leugnen"
+          ],
+          "explanation": "La seconda frase non ha «sie sagt», ma «habe … gesehen» basta a dire che sono ancora parole della donna.",
+          "prompt": "«Die Frau leugnet alles. Sie habe den Mann vorher nie gesehen.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "La donna ammette di conoscere bene quell'uomo.",
+            "La donna nega, ma il giornalista sa che conosce quell'uomo.",
+            "La donna nega tutto e dice di non aver mai visto prima quell'uomo.",
+            "La donna non vuole vedere mai più quell'uomo."
+          ],
+          "answer": 2,
+          "id": "er-habe-nichts-gewusst-c-leugnen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ermittlung"
+          ],
+          "explanation": "«Die Polizei teilt mit, die Ermittlung sei schwierig.» Presente: solo «sei». Per il passato: «sei schwierig gewesen».",
+          "prompt": "La polizia comunica che l'indagine è difficile.",
+          "words": [
+            "Polizei",
+            "Die",
+            "teilt",
+            "Ermittlung",
+            "mit",
+            "die",
+            "sei",
+            "schwierig"
+          ],
+          "answer": [
+            "Die",
+            "Polizei",
+            "teilt",
+            "mit",
+            "die",
+            "Ermittlung",
+            "sei",
+            "schwierig"
+          ],
+          "orders": [
+            [
+              "die",
+              "Ermittlung",
+              "sei",
+              "schwierig",
+              "teilt",
+              "Die",
+              "Polizei",
+              "mit"
+            ]
+          ],
+          "id": "er-habe-nichts-gewusst-r-ermittlung",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "konjunktiv-1-forms"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gestehen"
+          ],
+          "explanation": "«nehmen» → «hat genommen» → «habe genommen». Il preterito «gestand» non cambia la forma. Nel parlato si sente anche «hätte».",
+          "prompt": "Sie gestand, sie ___ das Geld genommen. (ausiliare: Konjunktiv I)",
+          "answers": [
+            "habe"
+          ],
+          "full": "Sie gestand, sie habe das Geld genommen.",
+          "id": "er-habe-nichts-gewusst-f-gestehen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "sei",
+            "hat",
+            "hatte"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "aussagen"
+          ],
+          "explanation": "Plurale: «sie haben gesehen» è uguale all'indicativo, quindi «sie hätten gesehen». «niemanden» è l'accusativo di «niemand».",
+          "prompt": "I testimoni hanno deposto di non aver visto nessuno. (parole riferite)",
+          "answers": [
+            "Die Zeugen haben ausgesagt, sie hätten niemanden gesehen.",
+            "Die Zeugen haben ausgesagt, sie hätten keinen gesehen.",
+            "Die Zeugen haben ausgesagt, dass sie niemanden gesehen hätten.",
+            "Die Zeugen haben ausgesagt, dass sie keinen gesehen hätten.",
+            "Die Zeugen sagten aus, sie hätten niemanden gesehen.",
+            "Die Zeugen sagten aus, dass sie niemanden gesehen hätten.",
+            "Die Zeugen haben ausgesagt, niemanden gesehen zu haben.",
+            "Die Zeugen haben ausgesagt, sie haben niemanden gesehen.",
+            "Die Zeugen haben ausgesagt, dass sie niemanden gesehen haben."
+          ],
+          "full": "Die Zeugen haben ausgesagt, sie hätten niemanden gesehen.",
+          "id": "er-habe-nichts-gewusst-t-aussagen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "ermitteln",
+            "schildern"
+          ],
+          "explanation": "«gekommen sei» e «habe … gesehen»: tutto quello che racconta il vicino. La polizia, invece, «ermittelt»: indicativo, è un fatto.",
+          "spoken": "Die Polizei ermittelt weiter. Ein Nachbar schilderte, wie ein Mann mit einer großen Tasche aus dem Haus gekommen sei. Sein Gesicht habe er nicht gesehen.",
+          "options": [
+            "Il vicino ha visto un uomo, ma non in viso.",
+            "Il vicino ha riconosciuto subito l'uomo.",
+            "Il vicino ha visto l'uomo entrare in casa.",
+            "La polizia ha già trovato l'uomo."
+          ],
+          "answer": 0,
+          "id": "er-habe-nichts-gewusst-h-ermitteln",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "aussage"
+          ],
+          "explanation": "«sei … gewesen»: passato del discorso riferito. Due volte «sie»: la prima dopo il verbo, la seconda all'inizio della frase riferita.",
+          "spoken": "In ihrer Aussage erklärte sie, sie sei allein gewesen.",
+          "answers": [
+            "In ihrer Aussage erklärte sie, sie sei allein gewesen."
+          ],
+          "id": "er-habe-nichts-gewusst-d-aussage",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "ob-das-stimme",
+      "title": "Se sia vero",
+      "canDo": "So riferire domande, inviti e ordini di altri.",
+      "topic": "public",
+      "grammar": "Anche domande e ordini si possono riferire. Domanda con sì o no: «ob» e il verbo in fondo, „Stimmt das?“ → «Sie fragt, ob das stimme». Domanda con una parola interrogativa: resta quella, „Wann kommt er?“ → «Sie fragt, wann er komme». Il Konjunktiv è dello scritto curato; parlando si dice «ob das stimmt». Ordine: „Warten Sie!“ → «Er sagt, sie solle warten», con «sollen» al Konjunktiv I; al plurale «sie sollten warten». Un invito gentile può avere «mögen»: «Sie bat ihn, er möge kurz warten». È formale: parlando si usa l'infinito con «zu», «Sie bat ihn, kurz zu warten», che va bene anche dopo «auffordern» e «befehlen». Riferendo, cambia il punto di vista: „Ich bringe meinen Gast mit“ → «Er sagt, er bringe seinen Gast mit». Se racconti più tardi o da un altro posto, cambiano anche tempo e luogo: «heute» → «an diesem Tag», «morgen» → «am nächsten Tag», «hier» → «dort».",
+      "grammarTag": "indirect-speech-questions-commands",
+      "intro": {
+        "text": "Domanda: «ob» o la parola interrogativa, verbo in fondo. Ordine: «er solle …». Cambiano le persone e, se serve, anche tempo e luogo.",
+        "examples": [
+          {
+            "text": "Die Reporterin fragt, ob das stimme.",
+            "translation": "La reporter chiede se sia vero."
+          },
+          {
+            "text": "Er wollte wissen, wann die Sendung beginne.",
+            "translation": "Voleva sapere quando cominciasse la trasmissione."
+          },
+          {
+            "text": "Der Arzt sagt, sie solle mehr schlafen.",
+            "translation": "Il medico le dice di dormire di più."
+          },
+          {
+            "text": "Sie bat ihn, er möge kurz warten.",
+            "translation": "Lo pregò di aspettare un momento."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vergewissern",
+          "term": "vergewissern",
+          "meaning": "sich vergewissern: accertarsi (+ genitivo, oppure «dass», «ob»)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vergewissert",
+          "preterite": "vergewisserte",
+          "reflexive": true,
+          "governs": {
+            "case": "genitive"
+          },
+          "examples": [
+            {
+              "text": "Ich vergewissere mich, dass die Tür geschlossen ist.",
+              "translation": "Mi accerto che la porta sia chiusa."
+            },
+            {
+              "text": "Hast du dich vergewissert, ob alle da sind?",
+              "translation": "Ti sei accertato che ci siano tutti?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "auffordern",
+          "term": "auffordern",
+          "meaning": "invitare, esortare (zu + dativo: a)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "aufgefordert",
+          "preterite": "forderte auf",
+          "governs": {
+            "case": "dative",
+            "preposition": "zu"
+          },
+          "examples": [
+            {
+              "text": "Die Polizei forderte alle auf, das Haus zu verlassen.",
+              "translation": "La polizia esortò tutti a lasciare la casa."
+            },
+            {
+              "text": "Der Chef fordert uns zu mehr Ruhe auf.",
+              "translation": "Il capo ci invita a una maggiore calma."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "mahnen",
+          "term": "mahnen",
+          "meaning": "ammonire, esortare con serietà",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gemahnt",
+          "preterite": "mahnte",
+          "examples": [
+            {
+              "text": "Die Lehrerin mahnt zur Ruhe.",
+              "translation": "L'insegnante richiama al silenzio."
+            },
+            {
+              "text": "Der Arzt mahnte mich, weniger zu arbeiten.",
+              "translation": "Il medico mi ammonì a lavorare di meno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "befehlen",
+          "term": "befehlen",
+          "meaning": "ordinare, comandare (+ dativo: a)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "befohlen",
+          "preterite": "befahl",
+          "present": {
+            "du": "befiehlst",
+            "er": "befiehlt"
+          },
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Er befahl dem Hund, ruhig zu sitzen.",
+              "translation": "Ordinò al cane di stare seduto tranquillo."
+            },
+            {
+              "text": "Du hast mir nichts zu befehlen.",
+              "translation": "Tu non mi comandi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "appellieren",
+          "term": "appellieren",
+          "meaning": "fare appello (an + accusativo: a)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "appelliert",
+          "preterite": "appellierte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "an"
+          },
+          "examples": [
+            {
+              "text": "Der Präsident appelliert an alle Bürger.",
+              "translation": "Il presidente fa appello a tutti i cittadini."
+            },
+            {
+              "text": "Sie appellierte an unser Mitleid.",
+              "translation": "Fece appello alla nostra compassione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "nachhaken",
+          "term": "nachhaken",
+          "meaning": "insistere con un'altra domanda",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "nachgehakt",
+          "preterite": "hakte nach",
+          "examples": [
+            {
+              "text": "Wenn er nicht antwortet, hake ich nach.",
+              "translation": "Se non risponde, insisto."
+            },
+            {
+              "text": "Der Reporter hat mehr als einmal nachgehakt.",
+              "translation": "Il reporter ha insistito più di una volta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "appell",
+          "term": "Appell",
+          "meaning": "appello, esortazione",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Appelle",
+          "examples": [
+            {
+              "text": "Sein Appell hatte keinen Erfolg.",
+              "translation": "Il suo appello non ebbe successo."
+            },
+            {
+              "text": "Das ist ein Appell an alle Eltern.",
+              "translation": "È un appello a tutti i genitori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anweisung",
+          "term": "Anweisung",
+          "meaning": "istruzione, ordine",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Anweisungen",
+          "examples": [
+            {
+              "text": "Ich folge den Anweisungen der Ärztin.",
+              "translation": "Seguo le istruzioni della dottoressa."
+            },
+            {
+              "text": "Er gab klare Anweisungen.",
+              "translation": "Diede istruzioni chiare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "moderator",
+          "term": "Moderator",
+          "meaning": "conduttore, moderatore",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Moderatoren",
+          "examples": [
+            {
+              "text": "Der Moderator begrüßt die Gäste.",
+              "translation": "Il conduttore saluta gli ospiti."
+            },
+            {
+              "text": "Eine junge Moderatorin leitet die Diskussion.",
+              "translation": "Una giovane conduttrice guida la discussione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "talkshow",
+          "term": "Talkshow",
+          "meaning": "talk show",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Talkshows",
+          "examples": [
+            {
+              "text": "In der Talkshow sitzen fünf Gäste.",
+              "translation": "Al talk show ci sono cinque ospiti."
+            },
+            {
+              "text": "Ich sehe selten Talkshows.",
+              "translation": "Guardo raramente i talk show."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mikrofon",
+          "term": "Mikrofon",
+          "meaning": "microfono",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Mikrofone",
+          "examples": [
+            {
+              "text": "Das Mikrofon ist kaputt.",
+              "translation": "Il microfono è rotto."
+            },
+            {
+              "text": "Bitte sprechen Sie laut ins Mikrofon.",
+              "translation": "Per favore, parli forte nel microfono."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zwischenruf",
+          "term": "Zwischenruf",
+          "meaning": "interruzione gridata (dal pubblico)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Zwischenrufe",
+          "examples": [
+            {
+              "text": "Ein lauter Zwischenruf störte den Vortrag.",
+              "translation": "Un grido dal pubblico disturbò la conferenza."
+            },
+            {
+              "text": "Sie reagierte ruhig auf die Zwischenrufe.",
+              "translation": "Reagì con calma alle interruzioni del pubblico."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gespraechspartner",
+          "term": "Gesprächspartner",
+          "meaning": "interlocutore",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Gesprächspartner",
+          "examples": [
+            {
+              "text": "Sie hört ihrem Gesprächspartner gut zu.",
+              "translation": "Ascolta bene il suo interlocutore."
+            },
+            {
+              "text": "Er sucht Gesprächspartner für ein Interview.",
+              "translation": "Cerca interlocutori per un'intervista."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "eindringlich",
+          "term": "eindringlich",
+          "meaning": "accorato, insistente",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das war eine eindringliche Warnung.",
+              "translation": "È stato un avvertimento accorato."
+            },
+            {
+              "text": "Sie warnte uns eindringlich vor der Gefahr.",
+              "translation": "Ci avvertì con insistenza del pericolo."
+            }
+          ],
+          "comparative": "eindringlicher",
+          "superlative": "am eindringlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ausweichend",
+          "term": "ausweichend",
+          "meaning": "evasivo",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er gab nur eine ausweichende Antwort.",
+              "translation": "Diede solo una risposta evasiva."
+            },
+            {
+              "text": "Auf diese Frage antwortete sie ausweichend.",
+              "translation": "A questa domanda rispose in modo evasivo."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "talkshow"
+          ],
+          "explanation": "Una domanda con sì o no comincia con «ob», mai con «wenn», e il verbo va in fondo: «ob das stimme».",
+          "prompt": "«Nel talk show qualcuno chiede se sia vero.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "In der Talkshow fragt jemand, ob stimme das.",
+            "In der Talkshow fragt jemand, wenn das stimme.",
+            "In der Talkshow fragt jemand, ob das stimme.",
+            "In der Talkshow fragt jemand, dass das stimme."
+          ],
+          "answer": 2,
+          "id": "ob-das-stimme-c-talkshow",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "befehlen"
+          ],
+          "explanation": "Un ordine riferito: «sollen» al Konjunktiv I, «er solle», poi l'infinito in fondo. Oppure: «…, vor der Tür zu warten».",
+          "prompt": "Der König befahl dem Soldaten, er ___ vor der Tür warten. (sollen: Konjunktiv I)",
+          "answers": [
+            "solle"
+          ],
+          "full": "Der König befahl dem Soldaten, er solle vor der Tür warten.",
+          "id": "ob-das-stimme-f-befehlen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "soll",
+            "sollen",
+            "sollt"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gespraechspartner"
+          ],
+          "explanation": "„Wo wohnen Sie?“ → «wo er wohne»: la persona cambia, il verbo va in fondo. «fragen» vuole l'accusativo: «seinen Gesprächspartner».",
+          "prompt": "Il conduttore chiede al suo interlocutore dove abiti. (Konjunktiv I)",
+          "answers": [
+            "Der Moderator fragt seinen Gesprächspartner, wo er wohne.",
+            "Der Moderator fragt seinen Gesprächspartner, wo er lebe.",
+            "Der Moderator fragt seinen Gesprächspartner, wo dieser wohne.",
+            "Der Moderator fragt seinen Gesprächspartner, wo dieser lebe.",
+            "Wo er wohne, fragt der Moderator seinen Gesprächspartner."
+          ],
+          "full": "Der Moderator fragt seinen Gesprächspartner, wo er wohne.",
+          "id": "ob-das-stimme-t-gespraechspartner",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "appell",
+            "appellieren"
+          ],
+          "explanation": "Non so se sì o no: «ob». «wenn» e «falls» introducono una condizione, non una domanda. Qui parlo io: basta l'indicativo.",
+          "prompt": "Quale parola manca? «Er appelliert an alle, aber ich weiß nicht, ___ der Appell hilft.»",
+          "optionsIn": "learned",
+          "options": [
+            "ob",
+            "wenn",
+            "falls",
+            "als"
+          ],
+          "answer": 0,
+          "id": "ob-das-stimme-c-appell",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "indirect-question-ob"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "auffordern"
+          ],
+          "explanation": "«Die Polizei forderte alle auf, den Platz zu verlassen.» Con «auffordern» l'ordine si riferisce di solito con «zu» + infinito. «auf» chiude la prima frase.",
+          "prompt": "La polizia esortò tutti a lasciare la piazza.",
+          "words": [
+            "forderte",
+            "Platz",
+            "Die",
+            "Polizei",
+            "den",
+            "auf",
+            "alle",
+            "verlassen",
+            "zu"
+          ],
+          "answer": [
+            "Die",
+            "Polizei",
+            "forderte",
+            "alle",
+            "auf",
+            "den",
+            "Platz",
+            "zu",
+            "verlassen"
+          ],
+          "orders": [
+            [
+              "alle",
+              "forderte",
+              "Die",
+              "Polizei",
+              "auf",
+              "den",
+              "Platz",
+              "zu",
+              "verlassen"
+            ]
+          ],
+          "id": "ob-das-stimme-r-auffordern",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "anweisung"
+          ],
+          "explanation": "Che cosa vogliono gli altri da me? «Was soll ich tun?», senza desinenza alla prima persona. Riferito diventa: «Er fragte, was er tun solle».",
+          "prompt": "Ich habe keine Anweisung bekommen. Was ___ ich jetzt tun? (sollen: presente)",
+          "answers": [
+            "soll"
+          ],
+          "full": "Ich habe keine Anweisung bekommen. Was soll ich jetzt tun?",
+          "id": "ob-das-stimme-f-anweisung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "sollen",
+            "solle",
+            "sollst"
+          ],
+          "grammarTag": "modal-sollen"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "mikrofon"
+          ],
+          "explanation": "È il tecnico che lo vuole: «sollen». Tra amici va benissimo l'indicativo «du sollst». «in» + accusativo: verso il microfono.",
+          "prompt": "Il tecnico dice che devi parlare nel microfono. (sollen)",
+          "answers": [
+            "Der Techniker sagt, du sollst ins Mikrofon sprechen.",
+            "Der Techniker sagt, du sollst ins Mikrofon reden.",
+            "Der Techniker sagt, du sollst in das Mikrofon sprechen.",
+            "Der Techniker sagt, du sollst in das Mikrofon reden.",
+            "Der Techniker sagt, dass du ins Mikrofon sprechen sollst.",
+            "Der Techniker sagt, dass du ins Mikrofon reden sollst.",
+            "Der Techniker sagt, dass du in das Mikrofon sprechen sollst.",
+            "Der Techniker sagt, dass du in das Mikrofon reden sollst.",
+            "Der Techniker sagt, du sollest ins Mikrofon sprechen.",
+            "Der Techniker sagt, du sollest ins Mikrofon reden.",
+            "Der Techniker sagt, du sollest in das Mikrofon sprechen.",
+            "Der Techniker sagt, du sollest in das Mikrofon reden.",
+            "Der Techniker sagt, du solltest ins Mikrofon sprechen.",
+            "Der Techniker sagt, du solltest ins Mikrofon reden.",
+            "Der Techniker sagt, du solltest in das Mikrofon sprechen.",
+            "Der Techniker sagt, du solltest in das Mikrofon reden.",
+            "Der Techniker sagt, dass du ins Mikrofon sprechen sollest.",
+            "Der Techniker sagt, dass du ins Mikrofon sprechen solltest.",
+            "Der Techniker sagt, dass du ins Mikrofon reden sollest.",
+            "Der Techniker sagt, dass du ins Mikrofon reden solltest.",
+            "Der Techniker sagt, dass du in das Mikrofon sprechen sollest.",
+            "Der Techniker sagt, dass du in das Mikrofon sprechen solltest.",
+            "Der Techniker sagt, dass du in das Mikrofon reden sollest.",
+            "Der Techniker sagt, dass du in das Mikrofon reden solltest."
+          ],
+          "full": "Der Techniker sagt, du sollst ins Mikrofon sprechen.",
+          "id": "ob-das-stimme-t-mikrofon",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "modal-sollen"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "moderator"
+          ],
+          "explanation": "Cambiano le persone: «ich» → «er», «mein» → «sein». E «domani», detto una settimana fa, oggi diventa «am nächsten Tag».",
+          "prompt": "Una settimana fa il conduttore ha detto che il giorno dopo avrebbe portato suo fratello. Quale frase lo riferisce bene oggi?",
+          "optionsIn": "learned",
+          "options": [
+            "Der Moderator sagte, er bringe am nächsten Tag meinen Bruder mit.",
+            "Der Moderator sagte, ich bringe morgen seinen Bruder mit.",
+            "Der Moderator sagte, er bringe am Tag zuvor seinen Bruder mit.",
+            "Der Moderator sagte, er bringe am nächsten Tag seinen Bruder mit."
+          ],
+          "answer": 3,
+          "id": "ob-das-stimme-c-moderator",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "nachhaken"
+          ],
+          "explanation": "«Sie hakte nach, wann der Prozess beginne.» La parola interrogativa resta, il verbo va in fondo. «hakte … nach» è separabile.",
+          "prompt": "Lei ha insistito per sapere quando comincia il processo.",
+          "words": [
+            "hakte",
+            "Prozess",
+            "nach",
+            "beginne",
+            "wann",
+            "Sie",
+            "der"
+          ],
+          "answer": [
+            "Sie",
+            "hakte",
+            "nach",
+            "wann",
+            "der",
+            "Prozess",
+            "beginne"
+          ],
+          "id": "ob-das-stimme-r-nachhaken",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "vergewissern"
+          ],
+          "explanation": "«se» in una domanda indiretta è «ob». Con «dass» si dice invece «accertarsi che».",
+          "prompt": "Ich rufe sie an und vergewissere mich, ___ sie wirklich kommt. (se)",
+          "answers": [
+            "ob"
+          ],
+          "full": "Ich rufe sie an und vergewissere mich, ob sie wirklich kommt.",
+          "id": "ob-das-stimme-f-vergewissern",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wenn",
+            "falls",
+            "wann"
+          ],
+          "grammarTag": "indirect-question-ob"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "eindringlich"
+          ],
+          "explanation": "«jemanden bitten» + «zu» + infinito: la persona sta all'accusativo, «uns». «eindringlich» non prende desinenza: è un avverbio.",
+          "prompt": "Ci ha pregato con insistenza di aspettare. (lei)",
+          "answers": [
+            "Sie hat uns eindringlich gebeten zu warten.",
+            "Sie hat uns dringend gebeten zu warten.",
+            "Sie hat uns eindringlich darum gebeten zu warten.",
+            "Sie bat uns eindringlich zu warten.",
+            "Sie bat uns dringend zu warten.",
+            "Sie bat uns eindringlich, wir möchten warten.",
+            "Sie bat uns eindringlich, wir sollten warten.",
+            "Sie bat uns eindringlich, wir mögen warten.",
+            "Sie hat uns eindringlich gebeten, wir möchten warten.",
+            "Sie hat uns eindringlich gebeten, wir sollten warten.",
+            "Sie hat uns eindringlich gebeten, wir mögen warten."
+          ],
+          "full": "Sie hat uns eindringlich gebeten zu warten.",
+          "id": "ob-das-stimme-t-eindringlich",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "zwischenruf",
+            "ausweichend"
+          ],
+          "explanation": "«ob er zurücktrete»: domanda riferita. Dopo i due punti «er denke»: ancora parole del ministro. «ausweichend» = senza dire né sì né no.",
+          "spoken": "Nach einem Zwischenruf fragte die Moderatorin den Minister, ob er zurücktrete. Er antwortete ausweichend: Er denke erst einmal an seine Arbeit.",
+          "options": [
+            "Il ministro ha annunciato le dimissioni.",
+            "Il ministro non dà una risposta chiara.",
+            "Il ministro ha gridato contro il pubblico.",
+            "La conduttrice non ha fatto domande."
+          ],
+          "answer": 1,
+          "id": "ob-das-stimme-h-zwischenruf",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "mahnen"
+          ],
+          "explanation": "«er solle»: un'esortazione riferita. Il verbo principale è al passato, «solle» resta com'è.",
+          "spoken": "Sie mahnte ihn, er solle langsamer fahren.",
+          "answers": [
+            "Sie mahnte ihn, er solle langsamer fahren."
+          ],
+          "id": "ob-das-stimme-d-mahnen",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "einer-umfrage-zufolge",
+      "title": "Secondo un sondaggio",
+      "canDo": "So indicare da dove viene una notizia.",
+      "topic": "public",
+      "grammar": "La fonte di una notizia si può dire anche con un nome solo. «laut» sta prima del nome, di solito con il dativo: «laut dem Bericht»; è corretto anche il genitivo, «laut des Berichts». Spesso l'articolo manca: «laut Polizei». «zufolge» sta dopo il nome e vuole il dativo: «dem Bericht zufolge», «einer Umfrage zufolge». «nach Angaben» è seguito dal genitivo, «nach Angaben der Polizei», o da «von» quando non c'è l'articolo: «nach Angaben von Augenzeugen». Con queste parole il verbo resta all'indicativo: «Laut Polizei ist der Täter geflohen». La fonte è già detta, il Konjunktiv non serve più. Se il gruppo apre la frase, il verbo viene subito dopo. «seitens» + genitivo vuol dire «da parte di» e indica chi fa qualcosa: «Kritik seitens der Leser». È una parola da uffici e giornali; parlando si dice «von den Lesern». Una persona o un giornale, poi, «beruft sich auf» la sua fonte.",
+      "grammarTag": "source-prepositions",
+      "intro": {
+        "text": "«laut» + nome, nome al dativo + «zufolge», «nach Angaben» + genitivo: verbo all'indicativo. «seitens» + genitivo: da parte di.",
+        "examples": [
+          {
+            "text": "Laut dem Bericht gab es zwei Verletzte.",
+            "translation": "Secondo il rapporto ci furono due feriti."
+          },
+          {
+            "text": "Einer Umfrage zufolge lesen weniger Menschen Zeitung.",
+            "translation": "Secondo un sondaggio meno persone leggono il giornale."
+          },
+          {
+            "text": "Nach Angaben der Polizei wurde niemand verletzt.",
+            "translation": "Secondo la polizia nessuno è rimasto ferito."
+          },
+          {
+            "text": "Seitens der Leser gab es viel Kritik.",
+            "translation": "Da parte dei lettori ci furono molte critiche."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "zufolge",
+          "term": "zufolge",
+          "meaning": "secondo (+ dativo, dopo il nome)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Dem Arzt zufolge ist sie bald wieder gesund.",
+              "translation": "Secondo il medico guarirà presto."
+            },
+            {
+              "text": "Einer Studie zufolge schlafen wir zu wenig.",
+              "translation": "Secondo uno studio dormiamo troppo poco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "seitens",
+          "term": "seitens",
+          "meaning": "da parte di (+ genitivo; formale)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Seitens der Firma gibt es noch keine Antwort.",
+              "translation": "Da parte dell'azienda non c'è ancora una risposta."
+            },
+            {
+              "text": "Es gab Kritik seitens der Eltern.",
+              "translation": "Ci furono critiche da parte dei genitori."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "nach-angaben",
+          "term": "nach Angaben",
+          "meaning": "secondo le dichiarazioni (+ genitivo o «von»: di)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Nach Angaben des Sprechers ist die Lage ruhig.",
+              "translation": "Secondo le dichiarazioni del portavoce la situazione è tranquilla."
+            },
+            {
+              "text": "Nach Angaben von Augenzeugen war der Fahrer sehr jung.",
+              "translation": "Secondo le dichiarazioni di testimoni oculari l'autista era molto giovane."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "angabe",
+          "term": "Angabe",
+          "meaning": "dato, indicazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Angaben",
+          "examples": [
+            {
+              "text": "Diese Angabe ist falsch.",
+              "translation": "Questo dato è sbagliato."
+            },
+            {
+              "text": "Er machte keine Angaben zu seiner Person.",
+              "translation": "Non fornì i propri dati personali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nachrichtenagentur",
+          "term": "Nachrichtenagentur",
+          "meaning": "agenzia di stampa",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Nachrichtenagenturen",
+          "examples": [
+            {
+              "text": "Die Nachrichtenagentur meldete den Vorfall zuerst.",
+              "translation": "L'agenzia di stampa riportò per prima l'episodio."
+            },
+            {
+              "text": "Viele Meldungen kommen von Nachrichtenagenturen.",
+              "translation": "Molte notizie vengono da agenzie di stampa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "leitartikel",
+          "term": "Leitartikel",
+          "meaning": "editoriale, articolo di fondo",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Leitartikel",
+          "examples": [
+            {
+              "text": "Der Leitartikel kritisiert die Regierung.",
+              "translation": "L'editoriale critica il governo."
+            },
+            {
+              "text": "Sie schreibt jede Woche einen Leitartikel.",
+              "translation": "Scrive un editoriale ogni settimana."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "berichterstattung",
+          "term": "Berichterstattung",
+          "meaning": "copertura giornalistica (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Berichterstattungen",
+          "examples": [
+            {
+              "text": "Die Berichterstattung über den Prozess war einseitig.",
+              "translation": "La copertura giornalistica del processo è stata parziale."
+            },
+            {
+              "text": "Viele kritisieren die Berichterstattung im Fernsehen.",
+              "translation": "Molti criticano il modo in cui la televisione dà le notizie."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "auflage",
+          "term": "Auflage",
+          "meaning": "tiratura; edizione (di un libro)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Auflagen",
+          "examples": [
+            {
+              "text": "Die Auflage der Zeitung sinkt.",
+              "translation": "La tiratura del giornale cala."
+            },
+            {
+              "text": "Das Buch erscheint in der dritten Auflage.",
+              "translation": "Il libro esce nella terza edizione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "leserbrief",
+          "term": "Leserbrief",
+          "meaning": "lettera al giornale",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Leserbriefe",
+          "examples": [
+            {
+              "text": "Sie hat einen Leserbrief geschrieben.",
+              "translation": "Ha scritto una lettera al giornale."
+            },
+            {
+              "text": "Die Redaktion bekommt täglich viele Leserbriefe.",
+              "translation": "La redazione riceve ogni giorno molte lettere dei lettori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abonnement",
+          "term": "Abonnement",
+          "meaning": "abbonamento",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Abonnements",
+          "examples": [
+            {
+              "text": "Mein Abonnement endet im Mai.",
+              "translation": "Il mio abbonamento scade a maggio."
+            },
+            {
+              "text": "Er hat ein Abonnement für das Theater.",
+              "translation": "Ha un abbonamento a teatro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abonnieren",
+          "term": "abonnieren",
+          "meaning": "abbonarsi a (+ accusativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "abonniert",
+          "preterite": "abonnierte",
+          "examples": [
+            {
+              "text": "Wir haben zwei Zeitungen abonniert.",
+              "translation": "Siamo abbonati a due giornali."
+            },
+            {
+              "text": "Meine Tochter abonniert eine Zeitschrift über Tiere.",
+              "translation": "Mia figlia si abbona a una rivista sugli animali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "berufen",
+          "term": "berufen",
+          "meaning": "sich berufen: richiamarsi (auf + accusativo: a)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "berufen",
+          "preterite": "berief",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Die Zeitung beruft sich auf zwei Zeugen.",
+              "translation": "Il giornale si richiama a due testimoni."
+            },
+            {
+              "text": "Er hat sich auf sein Recht berufen.",
+              "translation": "Si è richiamato al suo diritto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verfaelschen",
+          "term": "verfälschen",
+          "meaning": "alterare, falsare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verfälscht",
+          "preterite": "verfälschte",
+          "examples": [
+            {
+              "text": "Das Foto verfälscht die Wirklichkeit.",
+              "translation": "La foto altera la realtà."
+            },
+            {
+              "text": "Man hat ihre Aussage verfälscht.",
+              "translation": "La sua dichiarazione è stata falsata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "serioes",
+          "term": "seriös",
+          "meaning": "affidabile, serio (una fonte, una ditta)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das ist eine seriöse Quelle.",
+              "translation": "È una fonte affidabile."
+            },
+            {
+              "text": "Der Händler wirkt seriös.",
+              "translation": "Il commerciante sembra affidabile."
+            }
+          ],
+          "comparative": "seriöser",
+          "superlative": "am seriösesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "reisserisch",
+          "term": "reißerisch",
+          "meaning": "sensazionalistico",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Schlagzeile ist reißerisch.",
+              "translation": "Il titolo è sensazionalistico."
+            },
+            {
+              "text": "Ich lese keine reißerischen Artikel.",
+              "translation": "Non leggo articoli sensazionalistici."
+            }
+          ],
+          "comparative": "reißerischer",
+          "superlative": "am reißerischsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "zufolge"
+          ],
+          "explanation": "«zufolge» sta dopo il nome, che va al dativo: «einer Umfrage». Il gruppo occupa il primo posto, quindi segue subito il verbo. «laut» invece sta davanti.",
+          "prompt": "«Secondo un sondaggio la maggioranza è contraria.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Eine Umfrage zufolge ist die Mehrheit dagegen.",
+            "Einer Umfrage zufolge ist die Mehrheit dagegen.",
+            "Einer Umfrage zufolge die Mehrheit ist dagegen.",
+            "Einer Umfrage laut ist die Mehrheit dagegen."
+          ],
+          "answer": 1,
+          "id": "einer-umfrage-zufolge-c-zufolge",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "leitartikel"
+          ],
+          "explanation": "«laut» + dativo: «laut dem Leitartikel». Con il genitivo cambierebbe anche il nome: «laut des Leitartikels».",
+          "prompt": "Laut ___ Leitartikel ist die Reform gescheitert. (der Leitartikel: articolo al dativo)",
+          "answers": [
+            "dem"
+          ],
+          "full": "Laut dem Leitartikel ist die Reform gescheitert.",
+          "id": "einer-umfrage-zufolge-f-leitartikel",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "der",
+            "den",
+            "des"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "nach-angaben"
+          ],
+          "explanation": "«nach Angaben» + genitivo: «der Polizei». Il verbo resta all'indicativo, «gibt»: la fonte è già indicata.",
+          "prompt": "Secondo le dichiarazioni della polizia non ci sono vittime.",
+          "answers": [
+            "Nach Angaben der Polizei gibt es keine Opfer.",
+            "Laut Polizei gibt es keine Opfer.",
+            "Laut der Polizei gibt es keine Opfer.",
+            "Laut Angaben der Polizei gibt es keine Opfer.",
+            "Nach den Angaben der Polizei gibt es keine Opfer.",
+            "Der Polizei zufolge gibt es keine Opfer.",
+            "Angaben der Polizei zufolge gibt es keine Opfer.",
+            "Den Angaben der Polizei zufolge gibt es keine Opfer.",
+            "Es gibt nach Angaben der Polizei keine Opfer.",
+            "Es gibt laut Polizei keine Opfer.",
+            "Es gibt laut der Polizei keine Opfer."
+          ],
+          "full": "Nach Angaben der Polizei gibt es keine Opfer.",
+          "id": "einer-umfrage-zufolge-t-nach-angaben",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "abonnement"
+          ],
+          "explanation": "«mit» + dativo; «das Abonnement» è neutro: «mit einem Abonnement». Anche «zufolge» vuole il dativo.",
+          "prompt": "Quale parola manca? «Mit ___ Abonnement spart man Geld.»",
+          "optionsIn": "learned",
+          "options": [
+            "ein",
+            "einen",
+            "eines",
+            "einem"
+          ],
+          "answer": 3,
+          "id": "einer-umfrage-zufolge-c-abonnement",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "dative-prepositions"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "seitens"
+          ],
+          "explanation": "«seitens» + genitivo plurale: «der Leser». Il gruppo sta al primo posto, il verbo subito dopo. Parlando si direbbe «von den Lesern».",
+          "prompt": "Da parte dei lettori ci furono molte lamentele.",
+          "words": [
+            "es",
+            "viele",
+            "Seitens",
+            "Beschwerden",
+            "gab",
+            "Leser",
+            "der"
+          ],
+          "answer": [
+            "Seitens",
+            "der",
+            "Leser",
+            "gab",
+            "es",
+            "viele",
+            "Beschwerden"
+          ],
+          "orders": [
+            [
+              "es",
+              "gab",
+              "Seitens",
+              "der",
+              "Leser",
+              "viele",
+              "Beschwerden"
+            ],
+            [
+              "viele",
+              "Beschwerden",
+              "gab",
+              "es",
+              "Seitens",
+              "der",
+              "Leser"
+            ],
+            [
+              "es",
+              "gab",
+              "viele",
+              "Beschwerden",
+              "Seitens",
+              "der",
+              "Leser"
+            ]
+          ],
+          "id": "einer-umfrage-zufolge-r-seitens",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "leserbrief"
+          ],
+          "explanation": "Qui la fonte è una frase, «schreibt eine Frau», e le sue parole vanno al Konjunktiv I. Con «laut einem Leserbrief» si direbbe «ist».",
+          "prompt": "In einem Leserbrief schreibt eine Frau, der Artikel ___ einseitig. (sein: Konjunktiv I)",
+          "answers": [
+            "sei"
+          ],
+          "full": "In einem Leserbrief schreibt eine Frau, der Artikel sei einseitig.",
+          "id": "einer-umfrage-zufolge-f-leserbrief",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ist",
+            "wäre",
+            "seien"
+          ],
+          "grammarTag": "konjunktiv-1-forms"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "berichterstattung",
+            "reisserisch"
+          ],
+          "explanation": "C'è il verbo «sagt»: le parole riferite hanno «sei». «reißerisch» non prende desinenza dopo «sein».",
+          "prompt": "Il portavoce dice che la copertura giornalistica è sensazionalistica. (Konjunktiv I)",
+          "answers": [
+            "Der Sprecher sagt, die Berichterstattung sei reißerisch.",
+            "Der Sprecher sagt, dass die Berichterstattung reißerisch sei.",
+            "Die Berichterstattung sei reißerisch, sagt der Sprecher."
+          ],
+          "full": "Der Sprecher sagt, die Berichterstattung sei reißerisch.",
+          "id": "einer-umfrage-zufolge-t-berichterstattung",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "konjunktiv-1-forms"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "berufen"
+          ],
+          "explanation": "«sich berufen auf» + accusativo: indicare qualcuno o qualcosa come fonte o come appoggio. Non c'entra con «anrufen» (telefonare).",
+          "prompt": "«Die Zeitung beruft sich auf einen Informanten.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Il giornale dice di avere la notizia da un informatore.",
+            "Il giornale cerca da tempo un nuovo informatore per la notizia.",
+            "Il giornale accusa un informatore.",
+            "Il giornale chiama al telefono un informatore."
+          ],
+          "answer": 0,
+          "id": "einer-umfrage-zufolge-c-berufen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "angabe"
+          ],
+          "explanation": "«Den Angaben» è dativo plurale, «zufolge» lo segue. Poi il verbo, all'indicativo: «ist».",
+          "prompt": "Secondo le indicazioni ricevute la foto è un falso.",
+          "words": [
+            "eine",
+            "Fälschung",
+            "zufolge",
+            "das",
+            "Den",
+            "ist",
+            "Angaben",
+            "Foto"
+          ],
+          "answer": [
+            "Den",
+            "Angaben",
+            "zufolge",
+            "ist",
+            "das",
+            "Foto",
+            "eine",
+            "Fälschung"
+          ],
+          "orders": [
+            [
+              "das",
+              "Foto",
+              "ist",
+              "Den",
+              "Angaben",
+              "zufolge",
+              "eine",
+              "Fälschung"
+            ]
+          ],
+          "id": "einer-umfrage-zufolge-r-angabe",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "serioes"
+          ],
+          "explanation": "«aus» + dativo; «die Quelle» è femminile: «aus einer seriösen Quelle». L'aggettivo prende «-en».",
+          "prompt": "Diese Nachricht kommt aus ___ seriösen Quelle. (articolo indeterminativo)",
+          "answers": [
+            "einer"
+          ],
+          "full": "Diese Nachricht kommt aus einer seriösen Quelle.",
+          "id": "einer-umfrage-zufolge-f-serioes",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "eine",
+            "einem",
+            "einen"
+          ],
+          "grammarTag": "dative-prepositions"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verfaelschen"
+          ],
+          "explanation": "«einer Studie zufolge» o «laut einer Studie»: in tutti e due i casi dativo e poi il verbo. «die Schlagzeile» è il titolo di un giornale.",
+          "prompt": "Secondo uno studio molti titoli di giornale alterano la verità.",
+          "answers": [
+            "Einer Studie zufolge verfälschen viele Schlagzeilen die Wahrheit.",
+            "Laut einer Studie verfälschen viele Schlagzeilen die Wahrheit.",
+            "Nach einer Studie verfälschen viele Schlagzeilen die Wahrheit.",
+            "Viele Schlagzeilen verfälschen einer Studie zufolge die Wahrheit.",
+            "Viele Schlagzeilen verfälschen laut einer Studie die Wahrheit."
+          ],
+          "full": "Einer Studie zufolge verfälschen viele Schlagzeilen die Wahrheit.",
+          "id": "einer-umfrage-zufolge-t-verfaelschen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "auflage",
+            "abonnieren"
+          ],
+          "explanation": "«laut dem Verlag»: lo dice la casa editrice, e il verbo resta all'indicativo, «sinkt». «die Auflage» = quante copie si stampano.",
+          "spoken": "Laut dem Verlag sinkt die Auflage der Zeitung seit Jahren, weil immer weniger Leute sie abonnieren. Online hat sie aber viele Leser.",
+          "options": [
+            "Il giornale ha sempre più abbonati.",
+            "Il giornale non esce più.",
+            "Il giornale vende meno copie, ma online è letto.",
+            "La casa editrice cerca nuovi giornalisti."
+          ],
+          "answer": 2,
+          "id": "einer-umfrage-zufolge-h-auflage",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "nachrichtenagentur"
+          ],
+          "explanation": "«Der Nachrichtenagentur» non è un soggetto maschile: è il dativo femminile voluto da «zufolge», che viene dopo.",
+          "spoken": "Der Nachrichtenagentur zufolge ist niemand verletzt worden.",
+          "answers": [
+            "Der Nachrichtenagentur zufolge ist niemand verletzt worden."
+          ],
+          "id": "einer-umfrage-zufolge-d-nachrichtenagentur",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "zufolge",
+            "nach-angaben",
+            "aussage",
+            "dementieren"
+          ],
+          "explanation": "Luogo e persone sono inventati. «der Pokal» = il trofeo, la coppa; «der Spieler» = il giocatore; «sich irren» = sbagliarsi; «heimlich» = di nascosto. Segui il verbo: «habe … abgeschlossen», «sei … gewesen» sono parole dei testimoni; «ist verschwunden», «fehlt» sono fatti. Con «nach Angaben», «zufolge» e «laut» il verbo resta all'indicativo. L'ultima risposta si ricava dall'appello: chi ha il trofeo potrebbe averlo preso per pulirlo.",
+          "passage": "Im Haus des Sportvereins von Quellental ist am Samstag ein Pokal verschwunden. Nach Angaben der Polizei war die Tür nicht beschädigt, und auch sonst fehlt nichts. Der Pokal ist nicht aus Gold, aber vierzig Jahre alt. Drei Aussagen liegen inzwischen vor, doch sie passen nicht zusammen. Der Hausmeister Emil Brandauer erklärt, er habe das Haus um zehn Uhr abends abgeschlossen. Zu dieser Zeit habe der Pokal noch im Schrank gestanden. Die Trainerin Nora Feldkamp erwidert, das könne nicht stimmen. Sie habe schon um neun Uhr in den Schrank gesehen, und er sei leer gewesen. Zwei junge Spieler behaupten, das Haus sei schon um halb zehn dunkel und geschlossen gewesen. Auf die Frage, was sie so spät dort gesucht hätten, antworten sie ausweichend. Einem Gerücht zufolge hat der Verein den Pokal heimlich verkauft. Die Sprecherin des Vereins dementiert das. Sie appelliert an alle Mitglieder, sie sollten zu Hause noch einmal genau suchen. Vielleicht habe jemand den Pokal zum Putzen mit nach Hause genommen und es dann vergessen. Wer ihn zurückgebe, müsse keine Strafe befürchten. Laut Polizei gibt es noch keinen Verdacht. Eines ist aber sicher: Mindestens einer der Zeugen irrt sich, oder er sagt nicht die Wahrheit.",
+          "questions": [
+            {
+              "prompt": "Che cosa si sa dalla polizia?",
+              "options": [
+                "La porta non era danneggiata.",
+                "Mancano anche dei soldi e dei documenti.",
+                "Il trofeo era d'oro."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Perché l'allenatrice non è d'accordo con il custode?",
+              "options": [
+                "Secondo lei il custode quella sera non c'era.",
+                "Secondo lei l'armadio era già vuoto alle nove.",
+                "Secondo lei il trofeo è ancora nell'armadio."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Come reagisce la portavoce alla voce sulla vendita?",
+              "options": [
+                "Dice che è vera.",
+                "Risponde in modo evasivo.",
+                "La smentisce."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa ritiene possibile la portavoce?",
+              "options": [
+                "Che il trofeo sia a casa di un membro della società.",
+                "Che il ladro sia venuto da un'altra città.",
+                "Che i due giocatori abbiano rotto il trofeo."
+              ],
+              "answer": 0
+            }
+          ],
+          "id": "einer-umfrage-zufolge-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

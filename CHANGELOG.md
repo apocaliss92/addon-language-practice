@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Content
+
+- German B2, unit 46 «Tra notizia e opinione»: five lessons on reported speech, «er sei, er habe», «sie hätten» where the form would look like the indicative, «er habe gesagt», reported questions and orders («ob das stimme», «er solle warten»), and the prepositions that name a source («laut», «zufolge», «nach Angaben»), with 11 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
+
 ## [0.9.0] - 2026-12-26
 
 ### For the learner

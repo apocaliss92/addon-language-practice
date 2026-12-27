@@ -1687,6 +1687,47 @@
         "passive-modal",
         "modal-preterite"
       ]
+    },
+    {
+      "tag": "konjunktiv-1-forms",
+      "label": "er sei, er habe, er komme",
+      "dependsOn": [
+        "subordinate-dass"
+      ]
+    },
+    {
+      "tag": "konjunktiv-1-substitute",
+      "label": "sie hätten, sie kämen",
+      "dependsOn": [
+        "konjunktiv-1-forms",
+        "konjunktiv-strong-forms",
+        "konjunktiv-wuerde"
+      ]
+    },
+    {
+      "tag": "konjunktiv-1-past",
+      "label": "er habe gesagt, er sei gegangen",
+      "dependsOn": [
+        "konjunktiv-1-forms",
+        "perfect-haben-or-sein"
+      ]
+    },
+    {
+      "tag": "indirect-speech-questions-commands",
+      "label": "ob er komme; er solle warten",
+      "dependsOn": [
+        "konjunktiv-1-forms",
+        "indirect-question-ob",
+        "modal-sollen"
+      ]
+    },
+    {
+      "tag": "source-prepositions",
+      "label": "laut, zufolge, nach",
+      "dependsOn": [
+        "konjunktiv-1-forms",
+        "dative-prepositions"
+      ]
     }
   ]
 }

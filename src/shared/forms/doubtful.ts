@@ -16,9 +16,9 @@ export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = 
     // Pizzas / Pizzen, Konten / Kontos, Balkone / Balkons.
     ...['Pizza', 'Konto', 'Balkon', 'Karton', 'Parfüm', 'Zahnpasta', 'Denkmal', 'Geschmack', 'Park', 'Schal', 'Stau', 'Thema', 'Risiko', 'Visum', 'Wort', 'Taxi', 'Onkel'],
     // A second plural the dictionaries list beside the stored one: Motoren / Motore, Lager / Läger, Picknicks / Picknicke, Briefkästen / Briefkasten, Läden / Laden,
-    // Streiks / Streike, Schwäger / Schwager, Passwörter / Passworte, Labore / Labors.
+    // Streiks / Streike, Schwäger / Schwager, Passwörter / Passworte, Labore / Labors, Abonnements / Abonnemente.
     // `Mund` is asked: its other plurals are marked rare or poetic, and a second form counts only when a dictionary lists it unmarked.
-    ...['Motor', 'Lager', 'Picknick', 'Briefkasten', 'Laden', 'Streik', 'Schwager', 'Passwort', 'Labor'],
+    ...['Motor', 'Lager', 'Picknick', 'Briefkasten', 'Laden', 'Streik', 'Schwager', 'Passwort', 'Labor', 'Abonnement'],
     // A second plural by region or in everyday speech: Jungen / Jungs, Dinge / Dinger, Cremes / Cremen, Wagen / Wägen, Waggons / Waggone.
     ...['Junge', 'Ding', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon'],
     // After a number the word stays as it is: `drei Euro`, `zwei Stück`, `zehn Grad`, `drei Paar Schuhe`, `zwei Bier`, `zwei Kaffee`, `zehn Prozent`.
@@ -67,12 +67,13 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Genugtuung'],
   ...['Einarbeitung', 'Beförderung', 'Wandel', 'Fachkräftemangel', 'Kurzarbeit', 'Homeoffice', 'Eigeninitiative', 'Gleitzeit', 'Aufwand'],
   ...['Zusammenarbeit', 'Schwerkraft', 'Raumfahrt'],
+  ...['Glaubwürdigkeit', 'Öffentlichkeit', 'Berichterstattung'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])
 
 /** Adjectives whose comparative is written in the content and hardly ever said: the dictionary marks it rare (`bereiter`, `erleichterter`, `machbarer`, `freiwilliger`). */
-export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig', 'machbar', 'freiwillig', 'unerklärlich'])
+export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig', 'machbar', 'freiwillig', 'unerklärlich', 'wörtlich', 'geheim', 'unschuldig'])
 
 /**
  * Adjectives with two superlatives as right as each other (`am genauesten`, `am genausten`; `am unerwartetsten`, `am unerwartetesten`). The superlative is never asked, only written
