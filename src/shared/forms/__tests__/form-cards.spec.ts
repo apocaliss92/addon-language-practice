@@ -98,7 +98,7 @@ describe('the published course', () => {
   const asked = (kind: FormCard['kind']): ReadonlySet<string> => new Set(all.filter((c) => c.kind === kind).map(termOf))
 
   it('asks only the participle of a verb whose auxiliary turns on its meaning or its object (`ist gefahren`, `hat den Bus gefahren`)', () => {
-    for (const term of ['fahren', 'fliegen', 'frieren', 'laufen', 'schmelzen', 'verbrennen', 'surfen', 'einlenken']) {
+    for (const term of ['fahren', 'fliegen', 'frieren', 'laufen', 'schmelzen', 'verbrennen', 'surfen', 'einlenken', 'heilen']) {
       const perfect = all.filter((c) => c.kind === 'perfect' && termOf(c) === term)
       expect(perfect, term).toHaveLength(1)
       expect(perfect[0]?.answer.split(' '), term).toHaveLength(1)
@@ -107,7 +107,7 @@ describe('the published course', () => {
 
   it('does not ask a plural German writes in two ways, one unchanged after a number, or one hardly ever said', () => {
     const plurals = asked('plural')
-    for (const term of ['Junge', 'Ding', 'Laden', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon', 'Lager', 'Motor', 'Picknick', 'Briefkasten', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee', 'Mittwoch', 'Montag', 'Sonntag', 'Streik', 'Passwort', 'Herkunft', 'Verbrauch', 'Frühstück', 'Verdacht', 'Flucht', 'Inflation', 'Nachfrage', 'Gedächtnis', 'Abitur', 'Teilnahme', 'Suche', 'Dauer', 'Service', 'Verständnis', 'Einigung', 'Prozent', 'Bevölkerung', 'Einwanderung', 'Politik', 'Integration', 'Gleichberechtigung', 'Gerechtigkeit', 'Toleranz', 'Gewalt', 'Würde', 'Frieden', 'Kunst', 'Literatur', 'Applaus', 'Ehrgeiz', 'Genugtuung', 'Einarbeitung', 'Beförderung', 'Fachkräftemangel', 'Kurzarbeit', 'Homeoffice', 'Gleitzeit', 'Aufwand', 'Labor', 'Zusammenarbeit', 'Schwerkraft', 'Raumfahrt', 'Glaubwürdigkeit', 'Öffentlichkeit', 'Berichterstattung', 'Abonnement', 'Umfang', 'Wohlstand', 'Kaufkraft', 'Gefälle', 'Konjunktur', 'Förderung', 'Einführung', 'Abschaffung', 'Leitzins']) expect(plurals.has(term), term).toBe(false)
+    for (const term of ['Junge', 'Ding', 'Laden', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Waggon', 'Lager', 'Motor', 'Picknick', 'Briefkasten', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee', 'Mittwoch', 'Montag', 'Sonntag', 'Streik', 'Passwort', 'Herkunft', 'Verbrauch', 'Frühstück', 'Verdacht', 'Flucht', 'Inflation', 'Nachfrage', 'Gedächtnis', 'Abitur', 'Teilnahme', 'Suche', 'Dauer', 'Service', 'Verständnis', 'Einigung', 'Prozent', 'Bevölkerung', 'Einwanderung', 'Politik', 'Integration', 'Gleichberechtigung', 'Gerechtigkeit', 'Toleranz', 'Gewalt', 'Würde', 'Frieden', 'Kunst', 'Literatur', 'Applaus', 'Ehrgeiz', 'Genugtuung', 'Einarbeitung', 'Beförderung', 'Fachkräftemangel', 'Kurzarbeit', 'Homeoffice', 'Gleitzeit', 'Aufwand', 'Labor', 'Zusammenarbeit', 'Schwerkraft', 'Raumfahrt', 'Glaubwürdigkeit', 'Öffentlichkeit', 'Berichterstattung', 'Abonnement', 'Umfang', 'Wohlstand', 'Kaufkraft', 'Gefälle', 'Konjunktur', 'Förderung', 'Einführung', 'Abschaffung', 'Leitzins', 'Nervosität', 'Schwindel', 'Müdigkeit', 'Ohnmacht', 'Erholung', 'Ausgleich', 'Achtsamkeit', 'Vorsorge']) expect(plurals.has(term), term).toBe(false)
     // A second plural the dictionaries mark rare or poetic (`Munde`) does not count, nor does the form after a number when the article is written (`die Gläser`).
     for (const term of ['Hund', 'Mund', 'Glas']) expect(plurals.has(term), term).toBe(true)
   })

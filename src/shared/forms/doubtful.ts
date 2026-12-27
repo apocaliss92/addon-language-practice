@@ -26,8 +26,8 @@ export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = 
     ...['Euro', 'Cent', 'Gramm', 'Kilo', 'Stück', 'Grad', 'Paar', 'Bier', 'Kaffee', 'Tee', 'Prozent'],
   ]),
   comparative: new Set([
-    // nasser / nässer, gesünder / gesunder.
-    ...['nass', 'glatt', 'schmal', 'gesund', 'ungesund'],
+    // nasser / nässer, gesünder / gesunder, blasser / blässer.
+    ...['nass', 'glatt', 'schmal', 'gesund', 'ungesund', 'blass'],
     // The `e` of the ending may go where a dictionary lists both: sauberer / saubrer, leckerer / leckrer, sicherer / sichrer, bitterer / bittrer.
     // `trocken` is asked like `offen` and `selten`: no dictionary lists `trockner`. So is `wenig`: `minder` is a word of its own.
     ...['sauber', 'lecker', 'sicher', 'bitter'],
@@ -50,6 +50,8 @@ export const EITHER_AUXILIARY: ReadonlySet<string> = new Set([
   ...['einlenken'],
   // `hat expandiert` and `ist expandiert`, `ist geschrumpft` and `hat geschrumpft`: the DWDS lists both.
   ...['expandieren', 'schrumpfen'],
+  // `Die Wunde ist geheilt` and `der Arzt hat ihn geheilt`.
+  ...['heilen'],
 ])
 
 /**
@@ -71,15 +73,16 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Zusammenarbeit', 'Schwerkraft', 'Raumfahrt'],
   ...['Glaubwürdigkeit', 'Öffentlichkeit', 'Berichterstattung'],
   ...['Umfang', 'Wohlstand', 'Kaufkraft', 'Gefälle', 'Konjunktur', 'Förderung', 'Einführung', 'Abschaffung'],
+  ...['Nervosität', 'Schwindel', 'Müdigkeit', 'Ohnmacht', 'Erholung', 'Ausgleich', 'Achtsamkeit', 'Vorsorge'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])
 
 /** Adjectives whose comparative is written in the content and hardly ever said: the dictionary marks it rare (`bereiter`, `erleichterter`, `machbarer`, `freiwilliger`). */
-export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig', 'machbar', 'freiwillig', 'unerklärlich', 'wörtlich', 'geheim', 'unschuldig'])
+export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig', 'machbar', 'freiwillig', 'unerklärlich', 'wörtlich', 'geheim', 'unschuldig', 'pflegebedürftig', 'barrierefrei'])
 
 /**
  * Adjectives with two superlatives as right as each other (`am genauesten`, `am genausten`; `am unerwartetsten`, `am unerwartetesten`). The superlative is never asked, only written
  * under the comparative; for these it is left out, as the perfect of `senden` is under its preterite.
  */
-export const TWO_RIGHT_SUPERLATIVES: ReadonlySet<string> = new Set(['genau', 'ungenau', 'unerwartet', 'gezielt'])
+export const TWO_RIGHT_SUPERLATIVES: ReadonlySet<string> = new Set(['genau', 'ungenau', 'unerwartet', 'gezielt', 'barrierefrei'])

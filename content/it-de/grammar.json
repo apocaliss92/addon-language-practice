@@ -1768,6 +1768,46 @@
         "consecutive-sodass",
         "connector-deshalb"
       ]
+    },
+    {
+      "tag": "passive-dative-verbs",
+      "label": "Mir wurde geholfen",
+      "dependsOn": [
+        "passive-preterite",
+        "verbs-dative-more"
+      ]
+    },
+    {
+      "tag": "comparison-unreal-als-ob",
+      "label": "als ob nichts wäre",
+      "dependsOn": [
+        "conditional-unreal",
+        "konjunktiv-past"
+      ]
+    },
+    {
+      "tag": "consecutive-zu-um-zu",
+      "label": "zu müde, um zu schlafen",
+      "dependsOn": [
+        "final-um-zu"
+      ]
+    },
+    {
+      "tag": "pronoun-man-einen-einem",
+      "label": "man, einen, einem",
+      "dependsOn": [
+        "pronoun-man",
+        "accusative-pronouns",
+        "dative-pronouns"
+      ]
+    },
+    {
+      "tag": "infinitive-passive",
+      "label": "gefragt werden, ernst genommen zu werden",
+      "dependsOn": [
+        "passive-modal",
+        "infinitive-zu-verbs"
+      ]
     }
   ]
 }

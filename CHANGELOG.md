@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Content
+
+- German B2, unit 48 «Corpo e mente»: five lessons on «mir wurde geholfen», «als ob nichts wäre» and «als wäre nichts», «zu müde, um zu schlafen» and «alt genug, um …», «man» with «einen» and «einem», and «ernst genommen (zu) werden», with 12 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
+
 ## [0.10.0] - 2026-12-27
 
 ### For the learner
