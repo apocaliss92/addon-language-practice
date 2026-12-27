@@ -1846,6 +1846,46 @@
         "passive-present",
         "pronoun-man"
       ]
+    },
+    {
+      "tag": "modal-subjective-certainty",
+      "label": "muss, dürfte, könnte: quanto è sicuro?",
+      "dependsOn": [
+        "konjunktiv-koennte",
+        "future-prediction"
+      ]
+    },
+    {
+      "tag": "future-perfect",
+      "label": "wird angekommen sein",
+      "dependsOn": [
+        "future-werden",
+        "future-prediction",
+        "perfect-haben-or-sein"
+      ]
+    },
+    {
+      "tag": "word-formation-adjectives-more",
+      "label": "-arm, -frei, -reich, -wert, -sam, -haft",
+      "dependsOn": [
+        "word-formation-adjectives"
+      ]
+    },
+    {
+      "tag": "light-verb-prepositional",
+      "label": "zur Verfügung stehen",
+      "dependsOn": [
+        "light-verb-basic",
+        "passive-present"
+      ]
+    },
+    {
+      "tag": "infinitive-scheinen-drohen",
+      "label": "scheint zu funktionieren",
+      "dependsOn": [
+        "infinitive-zu-verbs",
+        "brauchen-zu"
+      ]
     }
   ]
 }

@@ -1,0 +1,3388 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B2",
+  "id": "technik-von-morgen",
+  "title": "La tecnica di domani",
+  "lessons": [
+    {
+      "id": "das-duerfte-stimmen",
+      "title": "Dovrebbe essere giusto",
+      "canDo": "So dire quanto è probabile una previsione.",
+      "topic": "public",
+      "grammar": "Con un verbo modale il tedesco dice anche quanto è sicuro chi parla. «muss» = sono quasi certo: «Er muss krank sein» (non viene da giorni). «dürfte» = è probabile: «Das dürfte stimmen» = dovrebbe essere giusto. In questo senso si usa «dürfte», non «darf», che indica un permesso. «könnte» = è solo possibile: «Das könnte teuer werden». «kann nicht» = lo escludo: «Das kann nicht stimmen». Attenzione a «muss nicht»: «Das muss nicht stimmen» non vuol dire che è falso, ma che non è detto che sia giusto. In italiano spesso basta il futuro: «Sarà malato» = «Er dürfte krank sein» oppure «Er wird wohl krank sein».",
+      "grammarTag": "modal-subjective-certainty",
+      "intro": {
+        "text": "Dal più sicuro al meno sicuro: «muss» → «dürfte» → «könnte». Lo escludo: «kann nicht». Non è detto: «muss nicht».",
+        "examples": [
+          {
+            "text": "Er ist seit Tagen nicht da. Er muss krank sein.",
+            "translation": "Non c'è da giorni. Dev'essere malato."
+          },
+          {
+            "text": "Das dürfte stimmen.",
+            "translation": "Dovrebbe essere giusto."
+          },
+          {
+            "text": "Die Reise könnte teuer werden.",
+            "translation": "Il viaggio potrebbe diventare caro."
+          },
+          {
+            "text": "Das kann nicht dein Ernst sein!",
+            "translation": "Non puoi dire sul serio!"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "prognose",
+          "term": "Prognose",
+          "meaning": "previsione, prognosi",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Prognosen",
+          "examples": [
+            {
+              "text": "Die Prognose für morgen ist gut.",
+              "translation": "La previsione per domani è buona."
+            },
+            {
+              "text": "Solche Prognosen sind selten genau.",
+              "translation": "Previsioni del genere sono raramente precise."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wahrscheinlichkeit",
+          "term": "Wahrscheinlichkeit",
+          "meaning": "probabilità",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Wahrscheinlichkeiten",
+          "examples": [
+            {
+              "text": "Die Wahrscheinlichkeit ist sehr klein.",
+              "translation": "La probabilità è molto piccola."
+            },
+            {
+              "text": "Wie hoch ist die Wahrscheinlichkeit, dass es regnet?",
+              "translation": "Quanto è alta la probabilità che piova?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einschaetzung",
+          "term": "Einschätzung",
+          "meaning": "valutazione, stima",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Einschätzungen",
+          "examples": [
+            {
+              "text": "Was ist Ihre Einschätzung?",
+              "translation": "Qual è la Sua valutazione?"
+            },
+            {
+              "text": "Nach Einschätzung der Ärztin wird er bald gesund.",
+              "translation": "Secondo la valutazione della dottoressa guarirà presto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "automatisierung",
+          "term": "Automatisierung",
+          "meaning": "automazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Automatisierungen",
+          "examples": [
+            {
+              "text": "Durch die Automatisierung geht die Arbeit schneller.",
+              "translation": "Con l'automazione il lavoro va più in fretta."
+            },
+            {
+              "text": "Viele haben Angst vor der Automatisierung.",
+              "translation": "Molti hanno paura dell'automazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "roboter",
+          "term": "Roboter",
+          "meaning": "robot",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Roboter",
+          "examples": [
+            {
+              "text": "Der Roboter putzt jeden Tag die Küche.",
+              "translation": "Il robot pulisce ogni giorno la cucina."
+            },
+            {
+              "text": "In dieser Fabrik arbeiten hundert Roboter.",
+              "translation": "In questa fabbrica lavorano cento robot."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "algorithmus",
+          "term": "Algorithmus",
+          "meaning": "algoritmo",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Algorithmen",
+          "examples": [
+            {
+              "text": "Ein Algorithmus wählt die Nachrichten aus.",
+              "translation": "Un algoritmo sceglie le notizie."
+            },
+            {
+              "text": "Niemand versteht diese Algorithmen ganz.",
+              "translation": "Nessuno capisce fino in fondo questi algoritmi."
+            }
+          ],
+          "genitive": "Algorithmus"
+        },
+        {
+          "kind": "phrase",
+          "id": "kuenstliche-intelligenz",
+          "term": "künstliche Intelligenz",
+          "meaning": "intelligenza artificiale",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Künstliche Intelligenz kann Bilder erkennen.",
+              "translation": "L'intelligenza artificiale sa riconoscere le immagini."
+            },
+            {
+              "text": "Sie schreibt ein Buch über künstliche Intelligenz.",
+              "translation": "Sta scrivendo un libro sull'intelligenza artificiale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einschaetzen",
+          "term": "einschätzen",
+          "meaning": "valutare, stimare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingeschätzt",
+          "preterite": "schätzte ein",
+          "examples": [
+            {
+              "text": "Wie schätzen Sie die Lage ein?",
+              "translation": "Come valuta la situazione?"
+            },
+            {
+              "text": "Ich habe ihn ganz falsch eingeschätzt.",
+              "translation": "L'ho valutato in modo del tutto sbagliato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "voraussagen",
+          "term": "voraussagen",
+          "meaning": "predire, prevedere",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "vorausgesagt",
+          "preterite": "sagte voraus",
+          "examples": [
+            {
+              "text": "Sie sagte das Ergebnis genau voraus.",
+              "translation": "Predisse il risultato con precisione."
+            },
+            {
+              "text": "Das hat niemand vorausgesagt.",
+              "translation": "Questo non l'ha previsto nessuno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "durchsetzen",
+          "term": "durchsetzen",
+          "meaning": "sich durchsetzen: imporsi, affermarsi",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "durchgesetzt",
+          "preterite": "setzte durch",
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Diese Idee hat sich schnell durchgesetzt.",
+              "translation": "Questa idea si è affermata in fretta."
+            },
+            {
+              "text": "Sie setzt sich im Büro gut durch.",
+              "translation": "In ufficio sa farsi valere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abloesen",
+          "term": "ablösen",
+          "meaning": "sostituire, dare il cambio a",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgelöst",
+          "preterite": "löste ab",
+          "examples": [
+            {
+              "text": "Um acht Uhr löst mich ein Kollege ab.",
+              "translation": "Alle otto un collega mi dà il cambio."
+            },
+            {
+              "text": "Das Handy hat viele andere Geräte abgelöst.",
+              "translation": "Il cellulare ha sostituito molti altri apparecchi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "denkbar",
+          "term": "denkbar",
+          "meaning": "immaginabile, possibile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das ist gut denkbar.",
+              "translation": "È possibilissimo."
+            },
+            {
+              "text": "Es gibt drei denkbare Lösungen.",
+              "translation": "Ci sono tre soluzioni possibili."
+            }
+          ],
+          "comparative": "denkbarer",
+          "superlative": "am denkbarsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "fraglich",
+          "term": "fraglich",
+          "meaning": "dubbio, incerto",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ob er kommt, ist noch fraglich.",
+              "translation": "È ancora incerto se verrà."
+            },
+            {
+              "text": "Der Erfolg bleibt fraglich.",
+              "translation": "Il successo resta dubbio."
+            }
+          ],
+          "comparative": "fraglicher",
+          "superlative": "am fraglichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "zwangslaeufig",
+          "term": "zwangsläufig",
+          "meaning": "inevitabile; come avverbio: inevitabilmente, per forza",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das ist die zwangsläufige Folge.",
+              "translation": "È la conseguenza inevitabile."
+            },
+            {
+              "text": "Wer zu wenig schläft, macht zwangsläufig Fehler.",
+              "translation": "Chi dorme troppo poco fa per forza errori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "selbstfahrend",
+          "term": "selbstfahrend",
+          "meaning": "a guida autonoma",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ein selbstfahrendes Auto braucht viele Kameras.",
+              "translation": "Un'auto a guida autonoma ha bisogno di molte telecamere."
+            },
+            {
+              "text": "Sein neues Auto ist selbstfahrend.",
+              "translation": "La sua nuova auto è a guida autonoma."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "roboter"
+          ],
+          "explanation": "«muss» dice che chi parla è quasi certo. «könnte» = è solo possibile. «muss nicht» = non è detto che sia rotto.",
+          "prompt": "Il robot non si muove più da ieri. Sei quasi sicuro che sia rotto. Che cosa dici?",
+          "optionsIn": "learned",
+          "options": [
+            "Der Roboter könnte kaputt sein.",
+            "Der Roboter muss nicht kaputt sein.",
+            "Der Roboter muss kaputt sein.",
+            "Der Roboter darf kaputt sein."
+          ],
+          "answer": 2,
+          "id": "das-duerfte-stimmen-c-roboter",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "prognose"
+          ],
+          "explanation": "Per una cosa probabile si usa «dürfte». «darf» indica un permesso, «durfte» è il passato.",
+          "prompt": "Die Prognose ___ stimmen. (è probabile: dürfen)",
+          "answers": [
+            "dürfte"
+          ],
+          "full": "Die Prognose dürfte stimmen.",
+          "id": "das-duerfte-stimmen-f-prognose",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "darf",
+            "durfte",
+            "dürfen"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "einschaetzung"
+          ],
+          "explanation": "«könnte» = potrebbe: è solo possibile. L'infinito «sein» sta in fondo.",
+          "prompt": "Questa valutazione potrebbe essere sbagliata.",
+          "answers": [
+            "Diese Einschätzung könnte falsch sein.",
+            "Diese Einschätzung könnte nicht richtig sein.",
+            "Diese Bewertung könnte falsch sein.",
+            "Diese Bewertung könnte nicht richtig sein.",
+            "Diese Beurteilung könnte falsch sein.",
+            "Diese Beurteilung könnte nicht richtig sein.",
+            "Es könnte sein, dass diese Einschätzung falsch ist.",
+            "Es könnte sein, dass diese Einschätzung nicht richtig ist.",
+            "Es könnte sein, dass diese Bewertung falsch ist.",
+            "Es könnte sein, dass diese Bewertung nicht richtig ist.",
+            "Es könnte sein, dass diese Beurteilung falsch ist.",
+            "Es könnte sein, dass diese Beurteilung nicht richtig ist."
+          ],
+          "full": "Diese Einschätzung könnte falsch sein.",
+          "id": "das-duerfte-stimmen-t-einschaetzung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "selbstfahrend"
+          ],
+          "explanation": "Una previsione con «werden» + infinito. «wohl» aggiunge «immagino». Il soggetto «Autos» è plurale: «werden».",
+          "prompt": "«Immagino che presto le auto a guida autonoma saranno normali.» Quale parola manca? «Selbstfahrende Autos ___ wohl bald normal sein.»",
+          "optionsIn": "learned",
+          "options": [
+            "werden",
+            "wird",
+            "wurden",
+            "worden"
+          ],
+          "answer": 0,
+          "id": "das-duerfte-stimmen-c-selbstfahrend",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "future-prediction"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "algorithmus",
+            "durchsetzen"
+          ],
+          "explanation": "«könnte» sta al secondo posto, l'infinito in fondo. «durchsetzen» resta unito.",
+          "prompt": "Un nuovo algoritmo potrebbe imporsi.",
+          "words": [
+            "durchsetzen",
+            "neuer",
+            "Ein",
+            "sich",
+            "Algorithmus",
+            "könnte"
+          ],
+          "answer": [
+            "Ein",
+            "neuer",
+            "Algorithmus",
+            "könnte",
+            "sich",
+            "durchsetzen"
+          ],
+          "orders": [
+            [
+              "durchsetzen",
+              "könnte",
+              "sich",
+              "Ein",
+              "neuer",
+              "Algorithmus"
+            ],
+            [
+              "sich",
+              "durchsetzen",
+              "könnte",
+              "Ein",
+              "neuer",
+              "Algorithmus"
+            ]
+          ],
+          "id": "das-duerfte-stimmen-r-algorithmus",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "konjunktiv-koennte"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "abloesen",
+            "roboter"
+          ],
+          "explanation": "«potrebbero» = «könnten», con la «ö». «konnten» senza puntini è il passato: potevano.",
+          "prompt": "Roboter ___ bald den Kellner ablösen. (potrebbero: können)",
+          "answers": [
+            "könnten"
+          ],
+          "full": "Roboter könnten bald den Kellner ablösen.",
+          "id": "das-duerfte-stimmen-f-abloesen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "konnten",
+            "können",
+            "könnte"
+          ],
+          "grammarTag": "konjunktiv-koennte"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "fraglich",
+            "roboter"
+          ],
+          "explanation": "«ob» = se, nelle domande indirette. Il verbo va in fondo: «funktioniert».",
+          "prompt": "È dubbio se il robot funzioni.",
+          "answers": [
+            "Es ist fraglich, ob der Roboter funktioniert.",
+            "Es ist zweifelhaft, ob der Roboter funktioniert.",
+            "Es ist unsicher, ob der Roboter funktioniert.",
+            "Es ist unklar, ob der Roboter funktioniert.",
+            "Ob der Roboter funktioniert, ist fraglich.",
+            "Ob der Roboter funktioniert, ist zweifelhaft.",
+            "Ob der Roboter funktioniert, ist unsicher.",
+            "Ob der Roboter funktioniert, ist unklar."
+          ],
+          "full": "Es ist fraglich, ob der Roboter funktioniert.",
+          "id": "das-duerfte-stimmen-t-fraglich",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "prognose"
+          ],
+          "explanation": "«muss nicht» = non è detto, non per forza. Per escludere una cosa si usa «kann nicht»: «Die Prognose kann nicht stimmen».",
+          "prompt": "«Die Prognose muss nicht stimmen.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "La previsione è sicuramente sbagliata.",
+            "È quasi certo che la previsione sia giusta.",
+            "La previsione non può essere giusta.",
+            "Non è detto che la previsione sia giusta."
+          ],
+          "answer": 3,
+          "id": "das-duerfte-stimmen-c-muss-nicht",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "automatisierung",
+            "zwangslaeufig"
+          ],
+          "explanation": "«nicht» sta davanti a «zwangsläufig»: non per forza. «führen zu» + dativo = portare a.",
+          "prompt": "L'automazione non porta per forza alla disoccupazione.",
+          "words": [
+            "zwangsläufig",
+            "Die",
+            "Automatisierung",
+            "Arbeitslosigkeit",
+            "zu",
+            "nicht",
+            "führt"
+          ],
+          "answer": [
+            "Die",
+            "Automatisierung",
+            "führt",
+            "nicht",
+            "zwangsläufig",
+            "zu",
+            "Arbeitslosigkeit"
+          ],
+          "orders": [
+            [
+              "zu",
+              "Arbeitslosigkeit",
+              "führt",
+              "Die",
+              "Automatisierung",
+              "nicht",
+              "zwangsläufig"
+            ]
+          ],
+          "id": "das-duerfte-stimmen-r-automatisierung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "voraussagen"
+          ],
+          "explanation": "Dopo «kann» viene l'infinito: «voraussagen» resta unito. Per il tempo si dice spesso anche «vorhersagen».",
+          "prompt": "Niemand kann das Wetter für drei Monate genau ___. (predire, da «sagen»)",
+          "answers": [
+            "voraussagen",
+            "vorhersagen"
+          ],
+          "full": "Niemand kann das Wetter für drei Monate genau voraussagen.",
+          "id": "das-duerfte-stimmen-f-voraussagen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "vorausgesagt",
+            "sagen",
+            "sagt voraus"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "kuenstliche-intelligenz"
+          ],
+          "explanation": "«wird» + infinito, con «wahrscheinlich» nel mezzo. Con «dürfte» l'avverbio non serve: «dürfte viele Berufe verändern».",
+          "prompt": "L'intelligenza artificiale cambierà probabilmente molte professioni.",
+          "answers": [
+            "Künstliche Intelligenz wird wahrscheinlich viele Berufe verändern.",
+            "Künstliche Intelligenz wird wohl viele Berufe verändern.",
+            "Künstliche Intelligenz wird vermutlich viele Berufe verändern.",
+            "Künstliche Intelligenz dürfte viele Berufe verändern.",
+            "Die künstliche Intelligenz wird wahrscheinlich viele Berufe verändern.",
+            "Die künstliche Intelligenz wird wohl viele Berufe verändern.",
+            "Die künstliche Intelligenz wird vermutlich viele Berufe verändern.",
+            "Die künstliche Intelligenz dürfte viele Berufe verändern.",
+            "Künstliche Intelligenz verändert wahrscheinlich viele Berufe.",
+            "Künstliche Intelligenz verändert wohl viele Berufe.",
+            "Künstliche Intelligenz verändert vermutlich viele Berufe.",
+            "Die künstliche Intelligenz verändert wahrscheinlich viele Berufe.",
+            "Die künstliche Intelligenz verändert wohl viele Berufe.",
+            "Die künstliche Intelligenz verändert vermutlich viele Berufe.",
+            "Wahrscheinlich wird künstliche Intelligenz viele Berufe verändern.",
+            "Wahrscheinlich wird die künstliche Intelligenz viele Berufe verändern.",
+            "Vermutlich wird künstliche Intelligenz viele Berufe verändern.",
+            "Vermutlich wird die künstliche Intelligenz viele Berufe verändern.",
+            "Wahrscheinlich verändert künstliche Intelligenz viele Berufe.",
+            "Wahrscheinlich verändert die künstliche Intelligenz viele Berufe.",
+            "Vermutlich verändert künstliche Intelligenz viele Berufe.",
+            "Vermutlich verändert die künstliche Intelligenz viele Berufe."
+          ],
+          "full": "Künstliche Intelligenz wird wahrscheinlich viele Berufe verändern.",
+          "id": "das-duerfte-stimmen-t-kuenstliche-intelligenz",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "future-prediction"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "denkbar",
+            "wahrscheinlichkeit",
+            "selbstfahrend"
+          ],
+          "explanation": "«gut denkbar» = possibilissimo. «Die Wahrscheinlichkeit … ist sehr klein»: è poco probabile.",
+          "spoken": "Selbstfahrende Busse sind in unserer Stadt gut denkbar. Die Wahrscheinlichkeit, dass sie schon nächstes Jahr fahren, ist aber sehr klein.",
+          "options": [
+            "Arriveranno quasi certamente l'anno prossimo.",
+            "Sono possibili, ma quasi certamente non l'anno prossimo.",
+            "In questa città non sono immaginabili.",
+            "Circolano già, ma solo in poche strade."
+          ],
+          "answer": 1,
+          "id": "das-duerfte-stimmen-h-denkbar",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "einschaetzen"
+          ],
+          "explanation": "«es dürfte viel größer sein» = probabilmente è molto più grande. Participio: «ein-ge-schätzt».",
+          "spoken": "Wir haben das Risiko falsch eingeschätzt, es dürfte viel größer sein.",
+          "answers": [
+            "Wir haben das Risiko falsch eingeschätzt, es dürfte viel größer sein."
+          ],
+          "id": "das-duerfte-stimmen-d-einschaetzen",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "bis-dahin-wird-es-fertig-sein",
+      "title": "Per allora sarà pronto",
+      "canDo": "So parlare di piani e scadenze di un progetto.",
+      "topic": "work",
+      "grammar": "Il Futur II corrisponde al nostro futuro anteriore: «avrò scritto», «sarà arrivato». Si fa con «werden» + participio + «haben» o «sein»: «Bis Freitag werde ich den Bericht geschrieben haben». «haben» o «sein» si scelgono come nel Perfekt, ma stanno in fondo, all'infinito. Spesso c'è un termine con «bis»: «bis dahin» = per allora. Nella lingua di tutti i giorni si dice più spesso il Perfekt: «Bis Freitag habe ich den Bericht geschrieben». Il Futur II serve anche per una supposizione sul passato, di solito con «wohl»: «Er wird wohl den Bus verpasst haben» = avrà perso l'autobus.",
+      "grammarTag": "future-perfect",
+      "intro": {
+        "text": "«werden» + participio + «haben / sein»: «Bis dahin wird er angekommen sein». Con «wohl» è una supposizione su un fatto passato.",
+        "examples": [
+          {
+            "text": "Bis Freitag werde ich den Bericht geschrieben haben.",
+            "translation": "Entro venerdì avrò scritto la relazione."
+          },
+          {
+            "text": "Bis dahin wird der Schnee geschmolzen sein.",
+            "translation": "Per allora la neve si sarà sciolta."
+          },
+          {
+            "text": "Er wird wohl den Bus verpasst haben.",
+            "translation": "Avrà perso l'autobus."
+          },
+          {
+            "text": "Bis Montag habe ich alles erledigt.",
+            "translation": "Entro lunedì avrò sbrigato tutto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "bis-dahin",
+          "term": "bis dahin",
+          "meaning": "per allora, fino ad allora",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der Film beginnt um acht. Bis dahin essen wir etwas.",
+              "translation": "Il film comincia alle otto. Fino ad allora mangiamo qualcosa."
+            },
+            {
+              "text": "Im Mai ziehen wir um. Bis dahin ist noch viel zu tun.",
+              "translation": "A maggio traslochiamo. Entro allora c'è ancora molto da fare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "meilenstein",
+          "term": "Meilenstein",
+          "meaning": "pietra miliare, tappa importante",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Meilensteine",
+          "examples": [
+            {
+              "text": "Dieser Erfolg war ein Meilenstein für die Firma.",
+              "translation": "Questo successo fu una pietra miliare per l'azienda."
+            },
+            {
+              "text": "Das Projekt hat fünf Meilensteine.",
+              "translation": "Il progetto ha cinque tappe importanti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zeitplan",
+          "term": "Zeitplan",
+          "meaning": "tabella di marcia, programma",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Zeitpläne",
+          "examples": [
+            {
+              "text": "Der Zeitplan ist sehr eng.",
+              "translation": "La tabella di marcia è molto stretta."
+            },
+            {
+              "text": "Wir liegen genau im Zeitplan.",
+              "translation": "Siamo perfettamente nei tempi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fertigstellung",
+          "term": "Fertigstellung",
+          "meaning": "ultimazione, completamento",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Fertigstellungen",
+          "examples": [
+            {
+              "text": "Die Fertigstellung der Brücke ist für Mai geplant.",
+              "translation": "L'ultimazione del ponte è prevista per maggio."
+            },
+            {
+              "text": "Nach der Fertigstellung ziehen hier zwei Familien ein.",
+              "translation": "Dopo l'ultimazione verranno ad abitare qui due famiglie."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "prototyp",
+          "term": "Prototyp",
+          "meaning": "prototipo",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Prototypen",
+          "examples": [
+            {
+              "text": "Der Prototyp steht noch im Labor.",
+              "translation": "Il prototipo è ancora in laboratorio."
+            },
+            {
+              "text": "Die ersten Prototypen waren viel zu schwer.",
+              "translation": "I primi prototipi erano troppo pesanti."
+            }
+          ],
+          "genitive": "Prototyps"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umsetzung",
+          "term": "Umsetzung",
+          "meaning": "realizzazione, attuazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Umsetzungen",
+          "examples": [
+            {
+              "text": "Die Idee ist gut, aber die Umsetzung ist schwierig.",
+              "translation": "L'idea è buona, ma la realizzazione è difficile."
+            },
+            {
+              "text": "Bei der Umsetzung hilft uns ein Experte.",
+              "translation": "Nella realizzazione ci aiuta un esperto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "testphase",
+          "term": "Testphase",
+          "meaning": "fase di prova",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Testphasen",
+          "examples": [
+            {
+              "text": "Die Testphase dauert drei Monate.",
+              "translation": "La fase di prova dura tre mesi."
+            },
+            {
+              "text": "In der Testphase ist die App kostenlos.",
+              "translation": "Nella fase di prova l'app è gratuita."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "fertigstellen",
+          "term": "fertigstellen",
+          "meaning": "ultimare, completare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "fertiggestellt",
+          "preterite": "stellte fertig",
+          "examples": [
+            {
+              "text": "Sie stellt den Plan heute noch fertig.",
+              "translation": "Completa il piano oggi stesso."
+            },
+            {
+              "text": "Das Museum wurde erst im Herbst fertiggestellt.",
+              "translation": "Il museo fu ultimato solo in autunno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einplanen",
+          "term": "einplanen",
+          "meaning": "mettere in conto, prevedere",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingeplant",
+          "preterite": "plante ein",
+          "examples": [
+            {
+              "text": "Planen Sie eine Stunde für die Fahrt ein.",
+              "translation": "Metta in conto un'ora per il viaggio."
+            },
+            {
+              "text": "Diese Ausgabe hatten wir nicht eingeplant.",
+              "translation": "Questa spesa non l'avevamo prevista."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "hinauszoegern",
+          "term": "hinauszögern",
+          "meaning": "sich hinauszögern: slittare, protrarsi",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "hinausgezögert",
+          "preterite": "zögerte hinaus",
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Die Abfahrt zögert sich noch etwas hinaus.",
+              "translation": "La partenza slitta ancora un po'."
+            },
+            {
+              "text": "Der Beginn der Arbeiten zögerte sich hinaus.",
+              "translation": "L'inizio dei lavori slittò."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vollenden",
+          "term": "vollenden",
+          "meaning": "completare, portare a termine",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vollendet",
+          "preterite": "vollendete",
+          "examples": [
+            {
+              "text": "Er konnte seinen Roman nicht mehr vollenden.",
+              "translation": "Non poté più completare il suo romanzo."
+            },
+            {
+              "text": "Sie vollendete das Bild in einer Nacht.",
+              "translation": "Completò il quadro in una notte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "nachruesten",
+          "term": "nachrüsten",
+          "meaning": "dotare in un secondo momento, aggiungere dopo",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "nachgerüstet",
+          "preterite": "rüstete nach",
+          "examples": [
+            {
+              "text": "Wir haben das alte Haus mit einem Aufzug nachgerüstet.",
+              "translation": "Abbiamo dotato in seguito la vecchia casa di un ascensore."
+            },
+            {
+              "text": "Kann man eine Heizung nachrüsten?",
+              "translation": "Si può aggiungere dopo un riscaldamento?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "marktreif",
+          "term": "marktreif",
+          "meaning": "pronto per il mercato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Gerät ist noch nicht marktreif.",
+              "translation": "L'apparecchio non è ancora pronto per il mercato."
+            },
+            {
+              "text": "Aus der Idee wurde ein marktreifes Produkt.",
+              "translation": "Dall'idea nacque un prodotto pronto per il mercato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ausgereift",
+          "term": "ausgereift",
+          "meaning": "maturo, messo a punto",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Diese Technik ist ausgereift.",
+              "translation": "Questa tecnica è matura."
+            },
+            {
+              "text": "Der Plan ist noch nicht ausgereift.",
+              "translation": "Il piano non è ancora ben messo a punto."
+            }
+          ],
+          "comparative": "ausgereifter",
+          "superlative": "am ausgereiftesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "serienmaessig",
+          "term": "serienmäßig",
+          "meaning": "di serie",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Bei diesem Modell ist das Radio serienmäßig.",
+              "translation": "In questo modello la radio è di serie."
+            },
+            {
+              "text": "Alle unsere Autos haben serienmäßig drei Kameras.",
+              "translation": "Tutte le nostre auto hanno di serie tre telecamere."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "prototyp"
+          ],
+          "explanation": "«werden» al secondo posto; in fondo il participio e poi «haben»: «gebaut haben».",
+          "prompt": "«Entro maggio avremo costruito il prototipo.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Bis Mai werden wir den Prototyp haben gebaut.",
+            "Bis Mai werden wir den Prototyp gebaut haben.",
+            "Bis Mai werden wir den Prototyp gebaut sein.",
+            "Bis Mai haben wir den Prototyp gebaut werden."
+          ],
+          "answer": 1,
+          "id": "bis-dahin-wird-es-fertig-sein-c-prototyp",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "bis-dahin",
+            "testphase"
+          ],
+          "explanation": "Nel Perfekt si dice «hat gedauert», quindi nel Futur II «gedauert haben».",
+          "prompt": "Bis dahin wird die Testphase schon vier Wochen gedauert ___. (Futur II: l'ausiliare)",
+          "answers": [
+            "haben"
+          ],
+          "full": "Bis dahin wird die Testphase schon vier Wochen gedauert haben.",
+          "id": "bis-dahin-wird-es-fertig-sein-f-testphase",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "sein",
+            "hat",
+            "werden"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bis-dahin"
+          ],
+          "explanation": "«ankommen» fa il Perfekt con «sein»: «wird … angekommen sein». Nella lingua di tutti i giorni basta «ist angekommen».",
+          "prompt": "Per allora il treno sarà arrivato.",
+          "answers": [
+            "Bis dahin wird der Zug angekommen sein.",
+            "Bis dahin wird der Zug eingetroffen sein.",
+            "Bis dahin wird die Bahn angekommen sein.",
+            "Bis dahin wird die Bahn eingetroffen sein.",
+            "Der Zug wird bis dahin angekommen sein.",
+            "Der Zug wird bis dahin eingetroffen sein.",
+            "Bis dahin ist der Zug angekommen.",
+            "Bis dahin ist der Zug eingetroffen.",
+            "Der Zug ist bis dahin angekommen.",
+            "Der Zug ist bis dahin eingetroffen."
+          ],
+          "full": "Bis dahin wird der Zug angekommen sein.",
+          "id": "bis-dahin-wird-es-fertig-sein-t-bis-dahin",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zeitplan"
+          ],
+          "explanation": "Una supposizione sul passato: qualcuno avrà fatto un errore. «wird wohl … gemacht haben».",
+          "prompt": "Der Zeitplan passt nicht mehr. Jemand ___ wohl einen Fehler gemacht haben. (werden)",
+          "answers": [
+            "wird"
+          ],
+          "full": "Der Zeitplan passt nicht mehr. Jemand wird wohl einen Fehler gemacht haben.",
+          "id": "bis-dahin-wird-es-fertig-sein-f-zeitplan",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "werden",
+            "hat",
+            "würden"
+          ]
+        },
+        {
+          "type": "choice",
+          "items": [
+            "einplanen"
+          ],
+          "explanation": "Futur II con «wohl»: chi parla suppone qualcosa su un fatto passato. In italiano: «non avrà messo in conto i costi».",
+          "prompt": "«Er wird die Kosten wohl nicht eingeplant haben.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Domani metterà in conto i costi.",
+            "Non vuole mettere in conto i costi.",
+            "Dice di non avere messo in conto i costi.",
+            "Probabilmente non ha messo in conto i costi."
+          ],
+          "answer": 3,
+          "id": "bis-dahin-wird-es-fertig-sein-c-einplanen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "umsetzung"
+          ],
+          "explanation": "Futuro semplice: «werden» + infinito. «die Umsetzung» è singolare: «wird … kosten».",
+          "prompt": "«La realizzazione richiederà molto tempo.» Quale parola manca? «Die Umsetzung ___ viel Zeit kosten.»",
+          "optionsIn": "learned",
+          "options": [
+            "wird",
+            "werden",
+            "wurde",
+            "hat"
+          ],
+          "answer": 0,
+          "id": "bis-dahin-wird-es-fertig-sein-c-umsetzung",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "future-werden"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "fertigstellen"
+          ],
+          "explanation": "Futuro semplice: «wird» al secondo posto, l'infinito in fondo. «fertigstellen» resta unito.",
+          "prompt": "La ditta ultimerà la casa entro l'estate.",
+          "words": [
+            "fertigstellen",
+            "Die",
+            "Sommer",
+            "Haus",
+            "zum",
+            "bis",
+            "wird",
+            "das",
+            "Firma"
+          ],
+          "answer": [
+            "Die",
+            "Firma",
+            "wird",
+            "das",
+            "Haus",
+            "bis",
+            "zum",
+            "Sommer",
+            "fertigstellen"
+          ],
+          "orders": [
+            [
+              "bis",
+              "zum",
+              "Sommer",
+              "wird",
+              "Die",
+              "Firma",
+              "das",
+              "Haus",
+              "fertigstellen"
+            ],
+            [
+              "das",
+              "Haus",
+              "wird",
+              "Die",
+              "Firma",
+              "bis",
+              "zum",
+              "Sommer",
+              "fertigstellen"
+            ],
+            [
+              "Die",
+              "Firma",
+              "wird",
+              "bis",
+              "zum",
+              "Sommer",
+              "das",
+              "Haus",
+              "fertigstellen"
+            ]
+          ],
+          "id": "bis-dahin-wird-es-fertig-sein-r-fertigstellen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "future-werden"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "fertigstellung",
+            "hinauszoegern"
+          ],
+          "explanation": "I verbi riflessivi fanno il Perfekt con «haben»: «hat sich … hinausgezögert». Di quanto: «um» + accusativo.",
+          "prompt": "L'ultimazione è slittata di un mese.",
+          "words": [
+            "Die",
+            "hat",
+            "sich",
+            "hinausgezögert",
+            "Monat",
+            "einen",
+            "um",
+            "Fertigstellung"
+          ],
+          "answer": [
+            "Die",
+            "Fertigstellung",
+            "hat",
+            "sich",
+            "um",
+            "einen",
+            "Monat",
+            "hinausgezögert"
+          ],
+          "orders": [
+            [
+              "um",
+              "einen",
+              "Monat",
+              "hat",
+              "sich",
+              "Die",
+              "Fertigstellung",
+              "hinausgezögert"
+            ]
+          ],
+          "id": "bis-dahin-wird-es-fertig-sein-r-hinauszoegern",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "perfect-haben-or-sein"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "meilenstein"
+          ],
+          "explanation": "«erreichen» ha un accusativo, «den ersten Meilenstein», quindi il Perfekt si fa con «haben».",
+          "prompt": "Das Team ___ gestern den ersten Meilenstein erreicht. (Perfekt: haben o sein?)",
+          "answers": [
+            "hat"
+          ],
+          "full": "Das Team hat gestern den ersten Meilenstein erreicht.",
+          "id": "bis-dahin-wird-es-fertig-sein-f-meilenstein",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ist",
+            "wird",
+            "haben"
+          ],
+          "grammarTag": "perfect-haben-or-sein"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "marktreif"
+          ],
+          "explanation": "Con un aggettivo basta il futuro semplice, come nel titolo della lezione: «wird fertig sein», «wird marktreif sein». Si può usare anche il presente.",
+          "prompt": "Tra due anni il prodotto sarà pronto per il mercato.",
+          "answers": [
+            "In zwei Jahren wird das Produkt marktreif sein.",
+            "In zwei Jahren ist das Produkt marktreif.",
+            "In zwei Jahren wird das Produkt marktreif.",
+            "Das Produkt wird in zwei Jahren marktreif sein.",
+            "Das Produkt ist in zwei Jahren marktreif.",
+            "Das Produkt wird in zwei Jahren marktreif.",
+            "In zwei Jahren wird das Produkt fertig für den Markt sein.",
+            "In zwei Jahren wird das Produkt fertig für den Markt.",
+            "In zwei Jahren wird das Produkt bereit für den Markt sein.",
+            "In zwei Jahren wird das Produkt bereit für den Markt.",
+            "In zwei Jahren wird das Produkt reif für den Markt sein.",
+            "In zwei Jahren wird das Produkt reif für den Markt.",
+            "In zwei Jahren ist das Produkt fertig für den Markt sein.",
+            "In zwei Jahren ist das Produkt fertig für den Markt.",
+            "In zwei Jahren ist das Produkt bereit für den Markt sein.",
+            "In zwei Jahren ist das Produkt bereit für den Markt.",
+            "In zwei Jahren ist das Produkt reif für den Markt sein.",
+            "In zwei Jahren ist das Produkt reif für den Markt."
+          ],
+          "full": "In zwei Jahren wird das Produkt marktreif sein.",
+          "id": "bis-dahin-wird-es-fertig-sein-t-marktreif",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "vollenden"
+          ],
+          "explanation": "Participio di «vollenden»: «vollendet», senza «ge-». In fondo sta «haben»: «vollendet haben».",
+          "prompt": "Entro lunedì l'artista avrà completato l'opera. (vollenden)",
+          "answers": [
+            "Bis Montag wird der Künstler das Werk vollendet haben.",
+            "Bis Montag wird die Künstlerin das Werk vollendet haben.",
+            "Bis Montag hat der Künstler das Werk vollendet.",
+            "Bis Montag hat die Künstlerin das Werk vollendet.",
+            "Der Künstler wird das Werk bis Montag vollendet haben.",
+            "Der Künstler wird bis Montag das Werk vollendet haben.",
+            "Der Künstler hat das Werk bis Montag vollendet.",
+            "Der Künstler hat bis Montag das Werk vollendet.",
+            "Die Künstlerin wird das Werk bis Montag vollendet haben.",
+            "Die Künstlerin wird bis Montag das Werk vollendet haben.",
+            "Die Künstlerin hat das Werk bis Montag vollendet.",
+            "Die Künstlerin hat bis Montag das Werk vollendet."
+          ],
+          "full": "Bis Montag wird der Künstler das Werk vollendet haben.",
+          "id": "bis-dahin-wird-es-fertig-sein-t-vollenden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "nachruesten",
+            "serienmaessig"
+          ],
+          "explanation": "«nicht serienmäßig»: non è di serie. «später nachrüsten»: si può montare in un secondo momento.",
+          "spoken": "Die Kamera ist bei diesem Auto nicht serienmäßig. Man kann sie aber später nachrüsten, das dauert nur zwei Stunden.",
+          "options": [
+            "La telecamera è già montata in tutte le auto.",
+            "La telecamera si può avere solo al momento dell'acquisto.",
+            "La telecamera non è compresa, ma si può aggiungere dopo.",
+            "Per aggiungere la telecamera servono diversi giorni."
+          ],
+          "answer": 2,
+          "id": "bis-dahin-wird-es-fertig-sein-h-nachruesten",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "ausgereift"
+          ],
+          "explanation": "Futur II: «wird … geprüft haben» = avrà controllato. Dopo «aber» «bis Mai» occupa il primo posto, poi viene il verbo.",
+          "spoken": "Die App ist noch nicht ausgereift, aber bis Mai wird das Team alles geprüft haben.",
+          "answers": [
+            "Die App ist noch nicht ausgereift, aber bis Mai wird das Team alles geprüft haben."
+          ],
+          "id": "bis-dahin-wird-es-fertig-sein-d-ausgereift",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "schadstoffarm-und-fehlerfrei",
+      "title": "Poco inquinante e senza errori",
+      "canDo": "So descrivere le qualità di un prodotto.",
+      "topic": "public",
+      "grammar": "Da un nome o da un verbo il tedesco ricava molti aggettivi con una finale. «-arm» = con poco: «schadstoffarm». «-reich» e «-voll» = con molto: «lehrreich», «wertvoll». «-frei» = senza qualcosa che non si vuole: «fehlerfrei». Anche «-los» vuol dire «senza», ma spesso è una mancanza: «arbeitslos», «hilflos». Non sempre, però: «kostenlos» e «geräuschlos» sono qualità. «-wert» = che merita: «lesenswert» merita di essere letto. «-freundlich» = adatto a, amico di: «kinderfreundlich». «-haft» e «-sam» si aggiungono a molti nomi e verbi: «traumhaft» = da sogno, «wirksam» = efficace. Attenzione: «fehlerhaft» = con errori, il contrario di «fehlerfrei».",
+      "grammarTag": "word-formation-adjectives-more",
+      "intro": {
+        "text": "«-arm» poco, «-reich / -voll» molto, «-frei» senza (è un vantaggio), «-wert» che merita. «fehlerhaft» ≠ «fehlerfrei».",
+        "examples": [
+          {
+            "text": "Diese Milch ist fettarm.",
+            "translation": "Questo latte è povero di grassi."
+          },
+          {
+            "text": "Die Straße ist heute autofrei.",
+            "translation": "Oggi la strada è chiusa alle auto."
+          },
+          {
+            "text": "Das ist eine sinnvolle Idee.",
+            "translation": "È un'idea sensata."
+          },
+          {
+            "text": "Das war ein erfolgreiches Jahr.",
+            "translation": "È stato un anno di successo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "schadstoffarm",
+          "term": "schadstoffarm",
+          "meaning": "a basse emissioni, povero di sostanze nocive",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Schadstoffarme Autos zahlen hier weniger.",
+              "translation": "Le auto a basse emissioni qui pagano meno."
+            },
+            {
+              "text": "Unsere neue Heizung ist schadstoffarm.",
+              "translation": "Il nostro nuovo riscaldamento è a basse emissioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "fehlerfrei",
+          "term": "fehlerfrei",
+          "meaning": "senza errori",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sie spricht fehlerfrei Deutsch.",
+              "translation": "Parla tedesco senza errori."
+            },
+            {
+              "text": "Der Brief muss fehlerfrei sein.",
+              "translation": "La lettera dev'essere senza errori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "kinderfreundlich",
+          "term": "kinderfreundlich",
+          "meaning": "a misura di bambino",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Wir suchen ein kinderfreundliches Restaurant.",
+              "translation": "Cerchiamo un ristorante a misura di bambino."
+            },
+            {
+              "text": "Diese Stadt ist nicht sehr kinderfreundlich.",
+              "translation": "Questa città non è molto a misura di bambino."
+            }
+          ],
+          "comparative": "kinderfreundlicher",
+          "superlative": "am kinderfreundlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "lehrreich",
+          "term": "lehrreich",
+          "meaning": "istruttivo",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der Besuch im Museum war lehrreich.",
+              "translation": "La visita al museo è stata istruttiva."
+            },
+            {
+              "text": "Das war eine lehrreiche Erfahrung.",
+              "translation": "È stata un'esperienza istruttiva."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "wertvoll",
+          "term": "wertvoll",
+          "meaning": "prezioso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Danke für deinen wertvollen Rat!",
+              "translation": "Grazie del tuo prezioso consiglio!"
+            },
+            {
+              "text": "Die alte Uhr ist sehr wertvoll.",
+              "translation": "Il vecchio orologio è molto prezioso."
+            }
+          ],
+          "comparative": "wertvoller",
+          "superlative": "am wertvollsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "lesenswert",
+          "term": "lesenswert",
+          "meaning": "che merita di essere letto",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Dieser Artikel ist wirklich lesenswert.",
+              "translation": "Questo articolo merita davvero di essere letto."
+            },
+            {
+              "text": "Sie hat einen lesenswerten Roman geschrieben.",
+              "translation": "Ha scritto un romanzo che merita di essere letto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "traumhaft",
+          "term": "traumhaft",
+          "meaning": "da sogno, meraviglioso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Hotel hat einen traumhaften Strand.",
+              "translation": "L'hotel ha una spiaggia da sogno."
+            },
+            {
+              "text": "Das Wetter war traumhaft.",
+              "translation": "Il tempo era meraviglioso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "wirksam",
+          "term": "wirksam",
+          "meaning": "efficace",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Medikament ist sehr wirksam.",
+              "translation": "Il farmaco è molto efficace."
+            },
+            {
+              "text": "Wir suchen eine wirksame Lösung.",
+              "translation": "Cerchiamo una soluzione efficace."
+            }
+          ],
+          "comparative": "wirksamer",
+          "superlative": "am wirksamsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "muehsam",
+          "term": "mühsam",
+          "meaning": "faticoso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der Weg auf den Berg ist mühsam.",
+              "translation": "La strada per salire sul monte è faticosa."
+            },
+            {
+              "text": "Mühsam lernte er wieder laufen.",
+              "translation": "Con fatica imparò di nuovo a camminare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "fehlerhaft",
+          "term": "fehlerhaft",
+          "meaning": "difettoso, con errori",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Fehlerhafte Geräte nehmen wir zurück.",
+              "translation": "Ritiriamo gli apparecchi difettosi."
+            },
+            {
+              "text": "Die Rechnung war leider fehlerhaft.",
+              "translation": "Purtroppo la fattura conteneva errori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "geraeuschlos",
+          "term": "geräuschlos",
+          "meaning": "senza rumore, silenzioso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Tür schließt geräuschlos.",
+              "translation": "La porta si chiude senza rumore."
+            },
+            {
+              "text": "Der Aufzug ist fast geräuschlos.",
+              "translation": "L'ascensore è quasi silenzioso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schadstoff",
+          "term": "Schadstoff",
+          "meaning": "sostanza nociva",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Schadstoffe",
+          "examples": [
+            {
+              "text": "Im Wasser wurde ein Schadstoff gefunden.",
+              "translation": "Nell'acqua è stata trovata una sostanza nociva."
+            },
+            {
+              "text": "Autos produzieren viele Schadstoffe.",
+              "translation": "Le auto producono molte sostanze nocive."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "handhabung",
+          "term": "Handhabung",
+          "meaning": "uso, maneggio (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Handhabungen",
+          "examples": [
+            {
+              "text": "Die Handhabung der Kamera ist leicht.",
+              "translation": "L'uso della macchina fotografica è facile."
+            },
+            {
+              "text": "Er erklärt uns die Handhabung des Geräts.",
+              "translation": "Ci spiega come si usa l'apparecchio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausstattung",
+          "term": "Ausstattung",
+          "meaning": "dotazione, equipaggiamento",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Ausstattungen",
+          "examples": [
+            {
+              "text": "Die Küche hat eine moderne Ausstattung.",
+              "translation": "La cucina ha una dotazione moderna."
+            },
+            {
+              "text": "Zur Ausstattung gehören zwei Betten und ein Tisch.",
+              "translation": "Della dotazione fanno parte due letti e un tavolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bewaehren",
+          "term": "bewähren",
+          "meaning": "sich bewähren: dare buona prova di sé",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bewährt",
+          "preterite": "bewährte",
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Der neue Mitarbeiter hat sich bewährt.",
+              "translation": "Il nuovo collaboratore ha dato buona prova di sé."
+            },
+            {
+              "text": "Dieses System bewährt sich seit Jahren.",
+              "translation": "Questo sistema dà buoni risultati da anni."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "schadstoffarm",
+            "schadstoff"
+          ],
+          "explanation": "«-arm» = con poco: «der Schadstoff» → «schadstoffarm». «-frei» = del tutto senza, «-reich» = con molto.",
+          "prompt": "In questa vernice ci sono poche sostanze nocive. Che cosa scrive il produttore?",
+          "optionsIn": "learned",
+          "options": [
+            "Diese Farbe ist schadstofffrei.",
+            "Diese Farbe ist schadstoffreich.",
+            "Diese Farbe ist schadstoffvoll.",
+            "Diese Farbe ist schadstoffarm."
+          ],
+          "answer": 3,
+          "id": "schadstoffarm-und-fehlerfrei-c-schadstoffarm",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "fehlerfrei"
+          ],
+          "explanation": "«Fehler» + «-frei» = senza errori. «fehlerhaft» è il contrario: con errori.",
+          "prompt": "In deinem Text ist kein einziger Fehler, er ist ___. («Fehler» + una finale che vuol dire «senza»: «-fr…»)",
+          "answers": [
+            "fehlerfrei"
+          ],
+          "full": "In deinem Text ist kein einziger Fehler, er ist fehlerfrei.",
+          "id": "schadstoffarm-und-fehlerfrei-f-fehlerfrei",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "fehlerhaft",
+            "fehlerreich",
+            "frei"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "lesenswert",
+            "lehrreich"
+          ],
+          "explanation": "«lesen» + «-wert» = che merita di essere letto; «lehren» + «-reich» = che insegna molto.",
+          "prompt": "Il libro merita di essere letto ed è istruttivo. (due aggettivi)",
+          "answers": [
+            "Das Buch ist lesenswert und lehrreich.",
+            "Das Buch ist lehrreich und lesenswert.",
+            "Das Buch ist lesenswert und auch lehrreich.",
+            "Das Buch ist lesenswert und es ist lehrreich."
+          ],
+          "full": "Das Buch ist lesenswert und lehrreich.",
+          "id": "schadstoffarm-und-fehlerfrei-t-lesenswert",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "fehlerhaft"
+          ],
+          "explanation": "«fehlerhaft» = con errori o difetti. Senza errori è «fehlerfrei».",
+          "prompt": "«Die Lieferung war fehlerhaft.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "La consegna era senza errori.",
+            "Nella consegna c'era qualcosa di sbagliato.",
+            "La consegna è arrivata in ritardo.",
+            "La consegna non è mai arrivata."
+          ],
+          "answer": 1,
+          "id": "schadstoffarm-und-fehlerfrei-c-fehlerhaft",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "schadstoff"
+          ],
+          "explanation": "«-bar» = che si può: «sichtbar» = che si può vedere. «sehenswert» = che merita di essere visto.",
+          "prompt": "«Senza un apparecchio non si vedono.» Quale parola manca? «Ohne Gerät sind diese Schadstoffe nicht ___.»",
+          "optionsIn": "learned",
+          "options": [
+            "sehenswert",
+            "sehbar",
+            "sichtbar",
+            "sichtlich"
+          ],
+          "answer": 2,
+          "id": "schadstoffarm-und-fehlerfrei-c-sichtbar",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "word-formation-adjectives"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "handhabung"
+          ],
+          "explanation": "«un-» davanti all'aggettivo dà il contrario: «möglich» → «unmöglich».",
+          "prompt": "Ohne Anleitung ist die Handhabung fast ___. (contrario di «möglich»)",
+          "answers": [
+            "unmöglich"
+          ],
+          "full": "Ohne Anleitung ist die Handhabung fast unmöglich.",
+          "id": "schadstoffarm-und-fehlerfrei-f-handhabung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "möglich",
+            "unmögliche",
+            "möglichst"
+          ],
+          "grammarTag": "word-formation-adjectives"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "geraeuschlos"
+          ],
+          "explanation": "«die Kaffeemaschine»: l'ultima parte, «die Maschine», dà l'articolo. «Geräusch» + «-los» = senza rumore.",
+          "prompt": "Questa macchina da caffè lavora quasi senza rumore.",
+          "words": [
+            "Kaffeemaschine",
+            "Diese",
+            "fast",
+            "geräuschlos",
+            "arbeitet"
+          ],
+          "answer": [
+            "Diese",
+            "Kaffeemaschine",
+            "arbeitet",
+            "fast",
+            "geräuschlos"
+          ],
+          "orders": [
+            [
+              "fast",
+              "geräuschlos",
+              "arbeitet",
+              "Diese",
+              "Kaffeemaschine"
+            ]
+          ],
+          "id": "schadstoffarm-und-fehlerfrei-r-geraeuschlos",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "compound-nouns"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schadstoff"
+          ],
+          "explanation": "L'articolo viene dall'ultima parte: «der Schadstoff» + «die Messung» = «die Schadstoffmessung».",
+          "prompt": "Im Wasser gibt es Schadstoffe. ___ Schadstoffmessung dauert fünf Minuten. (articolo determinativo)",
+          "answers": [
+            "Die"
+          ],
+          "full": "Im Wasser gibt es Schadstoffe. Die Schadstoffmessung dauert fünf Minuten.",
+          "id": "schadstoffarm-und-fehlerfrei-f-schadstoff",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Der",
+            "Das",
+            "Den"
+          ],
+          "grammarTag": "compound-nouns"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "bewaehren",
+            "wirksam"
+          ],
+          "explanation": "«sich bewähren» = dare buona prova. Il participio «bewährt» non ha «ge-» e sta in fondo.",
+          "prompt": "Questo metodo efficace ha già dato spesso buoni risultati.",
+          "words": [
+            "Methode",
+            "wirksame",
+            "schon",
+            "bewährt",
+            "sich",
+            "oft",
+            "hat",
+            "Diese"
+          ],
+          "answer": [
+            "Diese",
+            "wirksame",
+            "Methode",
+            "hat",
+            "sich",
+            "schon",
+            "oft",
+            "bewährt"
+          ],
+          "orders": [
+            [
+              "schon",
+              "oft",
+              "hat",
+              "sich",
+              "Diese",
+              "wirksame",
+              "Methode",
+              "bewährt"
+            ],
+            [
+              "bewährt",
+              "hat",
+              "sich",
+              "Diese",
+              "wirksame",
+              "Methode",
+              "schon",
+              "oft"
+            ]
+          ],
+          "id": "schadstoffarm-und-fehlerfrei-r-bewaehren",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ausstattung",
+            "kinderfreundlich"
+          ],
+          "explanation": "«Kinder» + «-freundlich» = adatto ai bambini. L'hotel sta al genitivo: «des Hotels».",
+          "prompt": "La dotazione dell'hotel è a misura di bambino.",
+          "answers": [
+            "Die Ausstattung des Hotels ist kinderfreundlich.",
+            "Die Ausstattung des Hotels ist kindgerecht.",
+            "Die Ausstattung vom Hotel ist kinderfreundlich.",
+            "Die Ausstattung vom Hotel ist kindgerecht.",
+            "Die Ausstattung von dem Hotel ist kinderfreundlich.",
+            "Die Ausstattung von dem Hotel ist kindgerecht.",
+            "Die Ausstattung im Hotel ist kinderfreundlich.",
+            "Die Ausstattung im Hotel ist kindgerecht."
+          ],
+          "full": "Die Ausstattung des Hotels ist kinderfreundlich.",
+          "id": "schadstoffarm-und-fehlerfrei-t-ausstattung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "traumhaft"
+          ],
+          "explanation": "«Traum» + «-haft» = da sogno. «Urlaub» è maschile, accusativo: «einen traumhaften Urlaub».",
+          "prompt": "Abbiamo fatto una vacanza da sogno. (aggettivo con «-haft»)",
+          "answers": [
+            "Wir hatten einen traumhaften Urlaub.",
+            "Wir hatten traumhafte Ferien.",
+            "Wir machten einen traumhaften Urlaub.",
+            "Wir machten traumhafte Ferien.",
+            "Wir verbrachten einen traumhaften Urlaub.",
+            "Wir verbrachten traumhafte Ferien.",
+            "Wir haben einen traumhaften Urlaub gemacht.",
+            "Wir haben einen traumhaften Urlaub verbracht.",
+            "Wir haben einen traumhaften Urlaub gehabt.",
+            "Wir haben traumhafte Ferien gemacht.",
+            "Wir haben traumhafte Ferien verbracht.",
+            "Wir haben traumhafte Ferien gehabt."
+          ],
+          "full": "Wir hatten einen traumhaften Urlaub.",
+          "id": "schadstoffarm-und-fehlerfrei-t-traumhaft",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "muehsam",
+            "wertvoll"
+          ],
+          "explanation": "«mühsam» = faticoso. «Aber die Erfahrung war wertvoll»: l'esperienza è stata preziosa.",
+          "spoken": "Das Buch zu übersetzen war mühsam, denn es hat achthundert Seiten. Aber die Erfahrung war wertvoll: Ich habe viel über Sprache gelernt.",
+          "options": [
+            "Tradurre è stato faticoso, ma ne è valsa la pena.",
+            "Tradurre è stato facile, ma noioso.",
+            "Il libro era breve, ma molto difficile.",
+            "Ha smesso di tradurre dopo poche pagine."
+          ],
+          "answer": 0,
+          "id": "schadstoffarm-und-fehlerfrei-h-muehsam",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "handhabung",
+            "fehlerfrei"
+          ],
+          "explanation": "«fehlerfrei» è qui un avverbio: funziona senza errori. Un apparecchio che funziona «läuft».",
+          "spoken": "Die Handhabung ist einfach, und das Gerät läuft fehlerfrei.",
+          "answers": [
+            "Die Handhabung ist einfach, und das Gerät läuft fehlerfrei.",
+            "Die Handhabung ist einfach und das Gerät läuft fehlerfrei."
+          ],
+          "id": "schadstoffarm-und-fehlerfrei-d-fehlerfrei",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "zur-verfuegung-stehen",
+      "title": "Essere a disposizione",
+      "canDo": "So spiegare quando e come si impiega una nuova tecnica.",
+      "topic": "work",
+      "grammar": "Nel tedesco del lavoro e degli uffici molte azioni si dicono con una preposizione, un nome e un verbo dal senso debole. Conta il verbo. «stehen, kommen, treten» descrivono uno stato o qualcosa che succede: «Das Auto steht zur Verfügung» = è a disposizione; «Das Gesetz tritt in Kraft» = entra in vigore. Spesso hanno un senso passivo: «zum Einsatz kommen» = «eingesetzt werden». «stellen, bringen, nehmen» dicono invece che qualcuno fa qualcosa, e vogliono un accusativo: «Wir stellen ein Auto zur Verfügung» = lo mettiamo a disposizione. La preposizione e l'articolo sono fissi: «zur Verfügung», «in Kraft». «nicht» sta davanti a tutto il gruppo: «Das kommt nicht in Frage». Si scrive «in Frage» o «infrage».",
+      "grammarTag": "light-verb-prepositional",
+      "intro": {
+        "text": "«stehen / kommen / treten»: succede. «stellen / bringen / nehmen» + accusativo: qualcuno lo fa. «nicht» sta davanti al gruppo.",
+        "examples": [
+          {
+            "text": "Das Auto steht Ihnen ab morgen zur Verfügung.",
+            "translation": "L'auto è a Sua disposizione da domani."
+          },
+          {
+            "text": "Die Firma stellt uns ein Auto zur Verfügung.",
+            "translation": "La ditta ci mette a disposizione un'auto."
+          },
+          {
+            "text": "Das kommt nicht in Frage!",
+            "translation": "Non se ne parla!"
+          },
+          {
+            "text": "Bei der Suche kam ein Hund zum Einsatz.",
+            "translation": "Nella ricerca fu impiegato un cane."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "zur-verfuegung-stehen",
+          "term": "zur Verfügung stehen",
+          "meaning": "essere a disposizione (di qualcuno: dativo)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Für das Projekt steht viel Geld zur Verfügung.",
+              "translation": "Per il progetto sono a disposizione molti soldi."
+            },
+            {
+              "text": "Die Wohnung wird uns bis Sonntag zur Verfügung stehen.",
+              "translation": "L'appartamento sarà a nostra disposizione fino a domenica."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "zum-einsatz-kommen",
+          "term": "zum Einsatz kommen",
+          "meaning": "essere impiegato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die neue Kamera wird bald zum Einsatz kommen.",
+              "translation": "La nuova telecamera sarà presto impiegata."
+            },
+            {
+              "text": "Hier kann moderne Technik zum Einsatz kommen.",
+              "translation": "Qui si può impiegare una tecnica moderna."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "in-betrieb-nehmen",
+          "term": "in Betrieb nehmen",
+          "meaning": "mettere in funzione",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Im Mai wollen sie die Fabrik in Betrieb nehmen.",
+              "translation": "A maggio vogliono mettere in funzione la fabbrica."
+            },
+            {
+              "text": "Lesen Sie die Anleitung, bevor Sie das Gerät in Betrieb nehmen.",
+              "translation": "Legga le istruzioni prima di mettere in funzione l'apparecchio."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "in-frage-kommen",
+          "term": "in Frage kommen",
+          "meaning": "entrare in considerazione, essere possibile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Welcher Termin würde für Sie in Frage kommen?",
+              "translation": "Quale appuntamento sarebbe possibile per Lei?"
+            },
+            {
+              "text": "Ein Hund wird für uns nie in Frage kommen.",
+              "translation": "Un cane per noi sarà sempre fuori questione."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "zur-sprache-bringen",
+          "term": "zur Sprache bringen",
+          "meaning": "sollevare un argomento",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ich will das Problem heute zur Sprache bringen.",
+              "translation": "Oggi voglio sollevare il problema."
+            },
+            {
+              "text": "Wer möchte dieses Thema zur Sprache bringen?",
+              "translation": "Chi vuole sollevare questo tema?"
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "unter-beweis-stellen",
+          "term": "unter Beweis stellen",
+          "meaning": "dare prova di, dimostrare",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er muss sein Talent erst unter Beweis stellen.",
+              "translation": "Deve ancora dare prova del suo talento."
+            },
+            {
+              "text": "Bei uns können Sie Ihre Erfahrung unter Beweis stellen.",
+              "translation": "Da noi può dimostrare la Sua esperienza."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "in-kraft-treten",
+          "term": "in Kraft treten",
+          "meaning": "entrare in vigore",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Gesetz soll im Januar in Kraft treten.",
+              "translation": "La legge dovrebbe entrare in vigore a gennaio."
+            },
+            {
+              "text": "Wann werden die neuen Regeln in Kraft treten?",
+              "translation": "Quando entreranno in vigore le nuove regole?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einsatz",
+          "term": "Einsatz",
+          "meaning": "impiego; impegno",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Einsätze",
+          "examples": [
+            {
+              "text": "Der Einsatz dieser Maschine spart Zeit.",
+              "translation": "L'impiego di questa macchina fa risparmiare tempo."
+            },
+            {
+              "text": "Vielen Dank für Ihren großen Einsatz!",
+              "translation": "Grazie mille per il Suo grande impegno!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verfuegung",
+          "term": "Verfügung",
+          "meaning": "disposizione (di un ufficio)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Verfügungen",
+          "examples": [
+            {
+              "text": "Die Verfügung gilt bis Ende März.",
+              "translation": "La disposizione vale fino a fine marzo."
+            },
+            {
+              "text": "Die Verfügung des Gerichts kam mit der Post.",
+              "translation": "La disposizione del tribunale è arrivata per posta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "infrastruktur",
+          "term": "Infrastruktur",
+          "meaning": "infrastruttura (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Infrastrukturen",
+          "examples": [
+            {
+              "text": "Das Land hat eine gute Infrastruktur.",
+              "translation": "Il paese ha una buona infrastruttura."
+            },
+            {
+              "text": "Straßen und Brücken gehören zur Infrastruktur.",
+              "translation": "Strade e ponti fanno parte dell'infrastruttura."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausbau",
+          "term": "Ausbau",
+          "meaning": "ampliamento, potenziamento (in questo senso quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Ausbau des Flughafens dauert fünf Jahre.",
+              "translation": "L'ampliamento dell'aeroporto dura cinque anni."
+            },
+            {
+              "text": "Viele sind gegen den Ausbau der Autobahn.",
+              "translation": "Molti sono contro l'ampliamento dell'autostrada."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ueberwachung",
+          "term": "Überwachung",
+          "meaning": "sorveglianza",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Überwachungen",
+          "examples": [
+            {
+              "text": "Die Überwachung des Parkplatzes ist teuer.",
+              "translation": "La sorveglianza del parcheggio è cara."
+            },
+            {
+              "text": "Viele Bürger sind gegen mehr Überwachung.",
+              "translation": "Molti cittadini sono contro una maggiore sorveglianza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schnittstelle",
+          "term": "Schnittstelle",
+          "meaning": "interfaccia, punto di contatto",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Schnittstellen",
+          "examples": [
+            {
+              "text": "Das Gerät hat eine Schnittstelle zum Computer.",
+              "translation": "L'apparecchio ha un'interfaccia con il computer."
+            },
+            {
+              "text": "Sie arbeitet an der Schnittstelle von Kunst und Technik.",
+              "translation": "Lavora nel punto di contatto tra arte e tecnica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verfuegen",
+          "term": "verfügen",
+          "meaning": "disporre (über + accusativo: di)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verfügt",
+          "preterite": "verfügte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "über"
+          },
+          "examples": [
+            {
+              "text": "Sie verfügt über viel Erfahrung.",
+              "translation": "Dispone di molta esperienza."
+            },
+            {
+              "text": "Das Hotel verfügte über einen eigenen Strand.",
+              "translation": "L'hotel disponeva di una spiaggia propria."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bereitstellen",
+          "term": "bereitstellen",
+          "meaning": "mettere a disposizione, fornire",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "bereitgestellt",
+          "preterite": "stellte bereit",
+          "examples": [
+            {
+              "text": "Der Staat stellt zwei Millionen Euro bereit.",
+              "translation": "Lo Stato mette a disposizione due milioni di euro."
+            },
+            {
+              "text": "Das Hotel hat uns zwei Fahrräder bereitgestellt.",
+              "translation": "L'hotel ci ha messo a disposizione due biciclette."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "zur-verfuegung-stehen"
+          ],
+          "explanation": "Il gruppo fisso è «zur Verfügung stehen», la persona sta al dativo: «Ihnen». «zur Verfügung stellen» vuole un accusativo: mettere qualcosa a disposizione.",
+          "prompt": "«I nostri esperti possono essere a Sua disposizione da lunedì.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Unsere Experten können Ihnen ab Montag in Verfügung stehen.",
+            "Unsere Experten können Sie ab Montag zur Verfügung stehen.",
+            "Unsere Experten können Ihnen ab Montag zur Verfügung stehen.",
+            "Unsere Experten können Ihnen ab Montag zur Verfügung stellen."
+          ],
+          "answer": 2,
+          "id": "zur-verfuegung-stehen-c-zur-verfuegung-stehen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verfuegung",
+            "in-kraft-treten"
+          ],
+          "explanation": "«in Kraft treten» = entrare in vigore. Präteritum di «treten»: «trat».",
+          "prompt": "Die neue Verfügung ___ gestern in Kraft. (treten, Präteritum)",
+          "answers": [
+            "trat"
+          ],
+          "full": "Die neue Verfügung trat gestern in Kraft.",
+          "id": "zur-verfuegung-stehen-f-verfuegung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "tritt",
+            "getreten",
+            "treten"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "in-frage-kommen"
+          ],
+          "explanation": "Il gruppo «in Frage kommen» sta in fondo e non ha articolo. Il Duden raccomanda la forma «infrage».",
+          "prompt": "Per noi solo due candidati possono entrare in considerazione.",
+          "answers": [
+            "Für uns können nur zwei Kandidaten in Frage kommen.",
+            "Für uns können nur zwei Kandidaten infrage kommen.",
+            "Für uns können nur zwei Kandidaten in Betracht kommen.",
+            "Für uns können nur zwei Bewerber in Frage kommen.",
+            "Für uns können nur zwei Bewerber infrage kommen.",
+            "Für uns können nur zwei Bewerber in Betracht kommen.",
+            "Für uns können bloß zwei Kandidaten in Frage kommen.",
+            "Für uns können bloß zwei Kandidaten infrage kommen.",
+            "Für uns können bloß zwei Kandidaten in Betracht kommen.",
+            "Für uns können bloß zwei Bewerber in Frage kommen.",
+            "Für uns können bloß zwei Bewerber infrage kommen.",
+            "Für uns können bloß zwei Bewerber in Betracht kommen.",
+            "Nur zwei Kandidaten können für uns in Frage kommen.",
+            "Nur zwei Kandidaten können für uns infrage kommen.",
+            "Nur zwei Kandidaten können für uns in Betracht kommen.",
+            "Nur zwei Bewerber können für uns in Frage kommen.",
+            "Nur zwei Bewerber können für uns infrage kommen.",
+            "Nur zwei Bewerber können für uns in Betracht kommen.",
+            "Es können für uns nur zwei Kandidaten in Frage kommen.",
+            "Es können für uns nur zwei Kandidaten infrage kommen.",
+            "Es können für uns nur zwei Bewerber in Frage kommen.",
+            "Es können für uns nur zwei Bewerber infrage kommen.",
+            "Für uns kommen nur zwei Kandidaten in Frage.",
+            "Für uns kommen nur zwei Kandidaten infrage.",
+            "Für uns kommen nur zwei Kandidaten in Betracht.",
+            "Für uns kommen nur zwei Bewerber in Frage.",
+            "Für uns kommen nur zwei Bewerber infrage.",
+            "Für uns kommen nur zwei Bewerber in Betracht."
+          ],
+          "full": "Für uns können nur zwei Kandidaten in Frage kommen.",
+          "id": "zur-verfuegung-stehen-t-in-frage-kommen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "zur-sprache-bringen"
+          ],
+          "explanation": "«zur Sprache bringen» = portare in una discussione, sollevare. Con «kommen» il senso è passivo: «Das Thema kam zur Sprache» = se ne parlò.",
+          "prompt": "«Niemand wollte das Thema zur Sprache bringen.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Nessuno voleva sollevare il tema.",
+            "Nessuno voleva tradurre il tema.",
+            "Nessuno sapeva parlare la lingua.",
+            "Tutti volevano parlare del tema."
+          ],
+          "answer": 0,
+          "id": "zur-verfuegung-stehen-c-zur-sprache-bringen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "einsatz"
+          ],
+          "explanation": "Si dice «eine Entscheidung treffen», anche se in italiano la decisione si prende.",
+          "prompt": "«Dobbiamo prendere una decisione sull'impiego dei robot.» Quale parola manca? «Wir müssen über den Einsatz der Roboter eine Entscheidung ___.»",
+          "optionsIn": "learned",
+          "options": [
+            "machen",
+            "nehmen",
+            "bringen",
+            "treffen"
+          ],
+          "answer": 3,
+          "id": "zur-verfuegung-stehen-c-einsatz",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "light-verb-basic"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "infrastruktur"
+          ],
+          "explanation": "Si dice «Maßnahmen ergreifen» = adottare misure.",
+          "prompt": "Die Infrastruktur ist alt. Die Stadt muss endlich Maßnahmen ___. (adottare, da «greifen»)",
+          "answers": [
+            "ergreifen"
+          ],
+          "full": "Die Infrastruktur ist alt. Die Stadt muss endlich Maßnahmen ergreifen.",
+          "id": "zur-verfuegung-stehen-f-infrastruktur",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "greifen",
+            "ergriffen",
+            "ergreift"
+          ],
+          "grammarTag": "light-verb-basic"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zum-einsatz-kommen"
+          ],
+          "explanation": "«zum Einsatz kommen» ha un senso passivo: «eingesetzt werden» = essere impiegato.",
+          "prompt": "Im Lager kommen Roboter zum Einsatz. Das heißt: Roboter ___ dort eingesetzt. (passivo, presente)",
+          "answers": [
+            "werden"
+          ],
+          "full": "Im Lager kommen Roboter zum Einsatz. Das heißt: Roboter werden dort eingesetzt.",
+          "id": "zur-verfuegung-stehen-f-zum-einsatz-kommen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wird",
+            "worden",
+            "sind"
+          ],
+          "grammarTag": "passive-present"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "in-betrieb-nehmen"
+          ],
+          "explanation": "Passivo di «in Betrieb nehmen»: «wird … in Betrieb genommen». Il gruppo resta vicino al participio.",
+          "prompt": "La nuova linea viene messa in funzione oggi.",
+          "words": [
+            "neue",
+            "heute",
+            "Betrieb",
+            "genommen",
+            "wird",
+            "in",
+            "Die",
+            "Linie"
+          ],
+          "answer": [
+            "Die",
+            "neue",
+            "Linie",
+            "wird",
+            "heute",
+            "in",
+            "Betrieb",
+            "genommen"
+          ],
+          "orders": [
+            [
+              "heute",
+              "wird",
+              "Die",
+              "neue",
+              "Linie",
+              "in",
+              "Betrieb",
+              "genommen"
+            ]
+          ],
+          "id": "zur-verfuegung-stehen-r-in-betrieb-nehmen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "passive-present"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "unter-beweis-stellen"
+          ],
+          "explanation": "«unter Beweis stellen» + accusativo: «deinen Mut». Il gruppo sta in fondo con l'infinito.",
+          "prompt": "Qui puoi dare prova del tuo coraggio.",
+          "words": [
+            "Mut",
+            "Hier",
+            "kannst",
+            "stellen",
+            "Beweis",
+            "unter",
+            "deinen",
+            "du"
+          ],
+          "answer": [
+            "Hier",
+            "kannst",
+            "du",
+            "deinen",
+            "Mut",
+            "unter",
+            "Beweis",
+            "stellen"
+          ],
+          "orders": [
+            [
+              "du",
+              "kannst",
+              "Hier",
+              "deinen",
+              "Mut",
+              "unter",
+              "Beweis",
+              "stellen"
+            ],
+            [
+              "du",
+              "kannst",
+              "deinen",
+              "Mut",
+              "Hier",
+              "unter",
+              "Beweis",
+              "stellen"
+            ],
+            [
+              "deinen",
+              "Mut",
+              "kannst",
+              "du",
+              "Hier",
+              "unter",
+              "Beweis",
+              "stellen"
+            ]
+          ],
+          "id": "zur-verfuegung-stehen-r-unter-beweis-stellen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verfuegen"
+          ],
+          "explanation": "«verfügen über» + accusativo = disporre di: «über zwanzig Parkplätze».",
+          "prompt": "Il nuovo edificio dispone di venti posti auto.",
+          "answers": [
+            "Das neue Gebäude verfügt über zwanzig Parkplätze.",
+            "Das neue Gebäude verfügt über zwanzig Stellplätze.",
+            "Das neue Gebäude verfügt über 20 Parkplätze.",
+            "Das neue Gebäude verfügt über 20 Stellplätze.",
+            "Das neue Haus verfügt über zwanzig Parkplätze.",
+            "Das neue Haus verfügt über zwanzig Stellplätze.",
+            "Das neue Haus verfügt über 20 Parkplätze.",
+            "Das neue Haus verfügt über 20 Stellplätze.",
+            "Dem neuen Gebäude stehen zwanzig Parkplätze zur Verfügung.",
+            "Dem neuen Gebäude stehen zwanzig Stellplätze zur Verfügung.",
+            "Dem neuen Gebäude stehen 20 Parkplätze zur Verfügung.",
+            "Dem neuen Gebäude stehen 20 Stellplätze zur Verfügung.",
+            "Dem neuen Haus stehen zwanzig Parkplätze zur Verfügung.",
+            "Dem neuen Haus stehen zwanzig Stellplätze zur Verfügung.",
+            "Dem neuen Haus stehen 20 Parkplätze zur Verfügung.",
+            "Dem neuen Haus stehen 20 Stellplätze zur Verfügung."
+          ],
+          "full": "Das neue Gebäude verfügt über zwanzig Parkplätze.",
+          "id": "zur-verfuegung-stehen-t-verfuegen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bereitstellen"
+          ],
+          "explanation": "«stellen» vuole un accusativo, «die Daten». «bereitstellen» e «zur Verfügung stellen» qui vogliono dire lo stesso.",
+          "prompt": "La città mette a disposizione i dati gratuitamente.",
+          "answers": [
+            "Die Stadt stellt die Daten kostenlos bereit.",
+            "Die Stadt stellt die Daten kostenlos zur Verfügung.",
+            "Die Stadt stellt die Daten gratis bereit.",
+            "Die Stadt stellt die Daten gratis zur Verfügung.",
+            "Die Stadt stellt die Daten umsonst bereit.",
+            "Die Stadt stellt die Daten umsonst zur Verfügung.",
+            "Die Stadt stellt die Daten kostenfrei bereit.",
+            "Die Stadt stellt die Daten kostenfrei zur Verfügung.",
+            "Die Stadt stellt kostenlos die Daten bereit.",
+            "Die Stadt stellt kostenlos die Daten zur Verfügung.",
+            "Die Stadt stellt gratis die Daten bereit.",
+            "Die Stadt stellt gratis die Daten zur Verfügung.",
+            "Die Stadt stellt kostenfrei die Daten bereit.",
+            "Die Stadt stellt kostenfrei die Daten zur Verfügung."
+          ],
+          "full": "Die Stadt stellt die Daten kostenlos bereit.",
+          "id": "zur-verfuegung-stehen-t-bereitstellen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "ausbau",
+            "infrastruktur"
+          ],
+          "explanation": "«erst in drei Jahren» = solo tra tre anni. «deshalb» rimanda alla frase prima: ci sono pochi soldi.",
+          "spoken": "Der Ausbau der Infrastruktur kostet viel, und im Moment ist wenig Geld da. Die neue Straße wird deshalb erst in drei Jahren gebaut.",
+          "options": [
+            "La strada è già finita ed è costata poco.",
+            "I lavori sono rimandati perché mancano i soldi.",
+            "I soldi ci sono, ma mancano gli operai.",
+            "La nuova strada non si farà mai."
+          ],
+          "answer": 1,
+          "id": "zur-verfuegung-stehen-h-ausbau",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "ueberwachung",
+            "schnittstelle"
+          ],
+          "explanation": "Qui «läuft über» = passa per, funziona tramite. «die Schnittstelle» = l'interfaccia.",
+          "spoken": "Die Überwachung der Anlage läuft über eine digitale Schnittstelle.",
+          "answers": [
+            "Die Überwachung der Anlage läuft über eine digitale Schnittstelle."
+          ],
+          "id": "zur-verfuegung-stehen-d-ueberwachung",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "es-scheint-zu-funktionieren",
+      "title": "Sembra funzionare",
+      "canDo": "So parlare di guasti e rischi informatici.",
+      "topic": "public",
+      "grammar": "Alcuni verbi con «zu» + infinito si comportano quasi come dei modali e dicono come chi parla vede una cosa. «scheinen» = sembrare: «Der Drucker scheint kaputt zu sein». «drohen» = rischiare di, stare per (qualcosa di brutto): «Die Firma droht ihre Kunden zu verlieren». Il soggetto è spesso una cosa, che non minaccia nessuno. Con una persona al dativo «drohen» resta «minacciare»: «Er droht mir». «wissen» + «zu» = sapere fare: «Sie weiß sich zu helfen». In queste frasi non c'è la virgola prima dell'infinito. Per un fatto già successo si usa l'infinito passato: «Er scheint das Passwort vergessen zu haben». Si può dire anche «Es scheint, dass …», con il verbo in fondo.",
+      "grammarTag": "infinitive-scheinen-drohen",
+      "intro": {
+        "text": "«scheinen / drohen» + … + «zu» + infinito, senza virgola: «Es scheint zu funktionieren». Passato: «… vergessen zu haben».",
+        "examples": [
+          {
+            "text": "Der Drucker scheint kaputt zu sein.",
+            "translation": "La stampante sembra rotta."
+          },
+          {
+            "text": "Die Firma droht ihre Kunden zu verlieren.",
+            "translation": "L'azienda rischia di perdere i suoi clienti."
+          },
+          {
+            "text": "Er scheint das Passwort vergessen zu haben.",
+            "translation": "Sembra avere dimenticato la password."
+          },
+          {
+            "text": "Sie weiß sich zu helfen.",
+            "translation": "Sa cavarsela da sola."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "drohen",
+          "term": "drohen",
+          "meaning": "minacciare (+ dativo); con «zu»: rischiare di, stare per",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gedroht",
+          "preterite": "drohte",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Der Chef droht ihm mit der Kündigung.",
+              "translation": "Il capo lo minaccia di licenziamento."
+            },
+            {
+              "text": "Der Baum drohte auf das Haus zu fallen.",
+              "translation": "L'albero rischiava di cadere sulla casa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "neigen",
+          "term": "neigen",
+          "meaning": "tendere, essere portato (zu + dativo: a)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geneigt",
+          "preterite": "neigte",
+          "governs": {
+            "case": "dative",
+            "preposition": "zu"
+          },
+          "examples": [
+            {
+              "text": "Er neigt zu schnellen Urteilen.",
+              "translation": "Tende a dare giudizi affrettati."
+            },
+            {
+              "text": "Meine Haut neigt zur Trockenheit.",
+              "translation": "La mia pelle tende alla secchezza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "versagen",
+          "term": "versagen",
+          "meaning": "non funzionare più, cedere; fallire",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "versagt",
+          "preterite": "versagte",
+          "examples": [
+            {
+              "text": "Auf dem Berg versagte plötzlich der Motor.",
+              "translation": "In montagna il motore smise di colpo di funzionare."
+            },
+            {
+              "text": "In der Prüfung hat sie leider versagt.",
+              "translation": "All'esame purtroppo ha fallito."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "streiken",
+          "term": "streiken",
+          "meaning": "scioperare; di un apparecchio, colloquiale: fare i capricci",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gestreikt",
+          "preterite": "streikte",
+          "examples": [
+            {
+              "text": "Die Ärzte streiken heute.",
+              "translation": "Oggi i medici scioperano."
+            },
+            {
+              "text": "Bei dieser Hitze hat mein Laptop gestreikt.",
+              "translation": "Con questo caldo il mio portatile ha fatto i capricci."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "austricksen",
+          "term": "austricksen",
+          "meaning": "ingannare con un trucco, aggirare con l'astuzia",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgetrickst",
+          "preterite": "trickste aus",
+          "examples": [
+            {
+              "text": "Der Dieb trickste die Kamera aus.",
+              "translation": "Il ladro aggirò la telecamera con un trucco."
+            },
+            {
+              "text": "Beim Spiel hat sie uns alle ausgetrickst.",
+              "translation": "Nel gioco ci ha ingannati tutti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "hacken",
+          "term": "hacken",
+          "meaning": "violare (un sistema); anche: tritare, spaccare (la legna)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gehackt",
+          "preterite": "hackte",
+          "examples": [
+            {
+              "text": "Er hat den Computer eines Freundes gehackt.",
+              "translation": "Ha violato il computer di un amico."
+            },
+            {
+              "text": "Jemand hackte das Netz der Bank.",
+              "translation": "Qualcuno violò la rete della banca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verschluesseln",
+          "term": "verschlüsseln",
+          "meaning": "cifrare, criptare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verschlüsselt",
+          "preterite": "verschlüsselte",
+          "examples": [
+            {
+              "text": "Die App verschlüsselt alle Nachrichten.",
+              "translation": "L'app cifra tutti i messaggi."
+            },
+            {
+              "text": "Diese E-Mail war nicht verschlüsselt.",
+              "translation": "Questa e-mail non era cifrata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sicherheitsluecke",
+          "term": "Sicherheitslücke",
+          "meaning": "falla di sicurezza",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Sicherheitslücken",
+          "examples": [
+            {
+              "text": "Die Firma hat die Sicherheitslücke schnell geschlossen.",
+              "translation": "L'azienda ha chiuso in fretta la falla di sicurezza."
+            },
+            {
+              "text": "Alte Programme haben oft Sicherheitslücken.",
+              "translation": "I vecchi programmi hanno spesso falle di sicurezza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "absturz",
+          "term": "Absturz",
+          "meaning": "caduta (di un aereo, in montagna); blocco improvviso (di un computer)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Abstürze",
+          "examples": [
+            {
+              "text": "Beim Absturz des Computers ging der Text verloren.",
+              "translation": "Nel blocco del computer il testo è andato perso."
+            },
+            {
+              "text": "Beim Absturz des Flugzeugs starb niemand.",
+              "translation": "Nella caduta dell'aereo non morì nessuno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zubehoer",
+          "term": "Zubehör",
+          "meaning": "accessori (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Zubehöre",
+          "examples": [
+            {
+              "text": "Wo finde ich Zubehör für mein Handy?",
+              "translation": "Dove trovo accessori per il mio cellulare?"
+            },
+            {
+              "text": "Die Kamera kostet mit Zubehör achthundert Euro.",
+              "translation": "La macchina fotografica con gli accessori costa ottocento euro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "angriff",
+          "term": "Angriff",
+          "meaning": "attacco",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Angriffe",
+          "examples": [
+            {
+              "text": "Der Angriff kam aus dem Internet.",
+              "translation": "L'attacco è arrivato da internet."
+            },
+            {
+              "text": "Die Stadt meldete drei Angriffe in einem Monat.",
+              "translation": "La città segnalò tre attacchi in un mese."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schadsoftware",
+          "term": "Schadsoftware",
+          "meaning": "software dannoso, malware (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Schadsoftwares",
+          "examples": [
+            {
+              "text": "In der Datei steckte Schadsoftware.",
+              "translation": "Nel file c'era un software dannoso."
+            },
+            {
+              "text": "Dieses Programm schützt vor Schadsoftware.",
+              "translation": "Questo programma protegge dal software dannoso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "anfaellig",
+          "term": "anfällig",
+          "meaning": "soggetto, vulnerabile (für + accusativo: a)",
+          "level": "B2",
+          "governs": {
+            "case": "accusative",
+            "preposition": "für"
+          },
+          "examples": [
+            {
+              "text": "Im Winter ist er anfällig für Erkältungen.",
+              "translation": "D'inverno va soggetto ai raffreddori."
+            },
+            {
+              "text": "Das System ist noch zu anfällig.",
+              "translation": "Il sistema è ancora troppo vulnerabile."
+            }
+          ],
+          "comparative": "anfälliger",
+          "superlative": "am anfälligsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "tueckisch",
+          "term": "tückisch",
+          "meaning": "insidioso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Eis auf dem See ist tückisch.",
+              "translation": "Il ghiaccio sul lago è insidioso."
+            },
+            {
+              "text": "Es ist eine tückische Krankheit.",
+              "translation": "È una malattia insidiosa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ueberfluessig",
+          "term": "überflüssig",
+          "meaning": "superfluo",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Dieser Satz ist überflüssig.",
+              "translation": "Questa frase è superflua."
+            },
+            {
+              "text": "Wir wollen überflüssige Kosten vermeiden.",
+              "translation": "Vogliamo evitare costi superflui."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "schadsoftware"
+          ],
+          "explanation": "«scheinen» vuole «zu» + infinito in fondo: «zu kommen». Con «dass» ci vuole «es»: «Es scheint, dass …».",
+          "prompt": "«Il software dannoso sembra venire da internet.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Die Schadsoftware scheint aus dem Internet kommen.",
+            "Die Schadsoftware scheint aus dem Internet zu kommen.",
+            "Die Schadsoftware scheint aus dem Internet zu kommt.",
+            "Die Schadsoftware scheint dass sie aus dem Internet kommt."
+          ],
+          "answer": 1,
+          "id": "es-scheint-zu-funktionieren-c-schadsoftware",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zubehoer"
+          ],
+          "explanation": "«scheinen» + «zu» + infinito: «enthalten zu sein» = essere compreso.",
+          "prompt": "Das Zubehör scheint im Preis enthalten ___ sein. (che parola serve dopo «scheinen»?)",
+          "answers": [
+            "zu"
+          ],
+          "full": "Das Zubehör scheint im Preis enthalten zu sein.",
+          "id": "es-scheint-zu-funktionieren-f-zubehoer",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "um",
+            "dass",
+            "es"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "drohen",
+            "versagen"
+          ],
+          "explanation": "«drohen» + «zu» + infinito = rischiare di. Non c'è virgola e l'infinito sta in fondo.",
+          "prompt": "Il motore rischia di cedere. (drohen, versagen)",
+          "answers": [
+            "Der Motor droht zu versagen."
+          ],
+          "full": "Der Motor droht zu versagen.",
+          "id": "es-scheint-zu-funktionieren-t-versagen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zubehoer",
+            "ueberfluessig"
+          ],
+          "explanation": "«nicht brauchen» + «zu» + infinito = non avere bisogno di, non dovere.",
+          "prompt": "Das Zubehör ist überflüssig, du ___ es nicht zu kaufen. (non hai bisogno di: brauchen)",
+          "answers": [
+            "brauchst"
+          ],
+          "full": "Das Zubehör ist überflüssig, du brauchst es nicht zu kaufen.",
+          "id": "es-scheint-zu-funktionieren-f-ueberfluessig",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "brauchen",
+            "brauch",
+            "musst"
+          ],
+          "grammarTag": "brauchen-zu"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "drohen"
+          ],
+          "explanation": "Il soggetto è una cosa, «der Streit»: «droht … zu» = rischia di. Non è ancora successo.",
+          "prompt": "«Der Streit droht das ganze Projekt zu zerstören.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Qualcuno minaccia i colleghi di distruggere il progetto.",
+            "Il litigio ha già distrutto tutto il progetto.",
+            "Il progetto rischia di causare un litigio.",
+            "Il litigio rischia di distruggere tutto il progetto."
+          ],
+          "answer": 3,
+          "id": "es-scheint-zu-funktionieren-c-drohen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "austricksen"
+          ],
+          "explanation": "«versuchen» vuole «zu» + infinito. Nei verbi separabili «zu» sta in mezzo: «aus-zu-tricksen».",
+          "prompt": "«Hanno cercato di aggirare il sistema con un trucco.» Quale parola manca? «Sie haben versucht, das System ___.»",
+          "optionsIn": "learned",
+          "options": [
+            "auszutricksen",
+            "zu austricksen",
+            "austricksen",
+            "ausgetrickst"
+          ],
+          "answer": 0,
+          "id": "es-scheint-zu-funktionieren-c-austricksen",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "infinitive-zu-verbs"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "neigen"
+          ],
+          "explanation": "«Viele Menschen neigen dazu, ihre Passwörter zu vergessen.» «neigen» vuole «zu» + dativo: davanti a un infinito c'è «dazu».",
+          "prompt": "Molte persone tendono a dimenticare le loro password.",
+          "words": [
+            "zu",
+            "vergessen",
+            "neigen",
+            "ihre",
+            "Viele",
+            "dazu",
+            "Menschen",
+            "Passwörter"
+          ],
+          "answer": [
+            "Viele",
+            "Menschen",
+            "neigen",
+            "dazu",
+            "ihre",
+            "Passwörter",
+            "zu",
+            "vergessen"
+          ],
+          "id": "es-scheint-zu-funktionieren-r-neigen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "infinitive-zu-verbs"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "verschluesseln"
+          ],
+          "explanation": "«nicht brauchen» + «zu» + infinito. «verschlüsseln» non si separa: «zu» sta davanti.",
+          "prompt": "Non hai bisogno di cifrare questo file.",
+          "words": [
+            "verschlüsseln",
+            "diese",
+            "Datei",
+            "zu",
+            "nicht",
+            "Du",
+            "brauchst"
+          ],
+          "answer": [
+            "Du",
+            "brauchst",
+            "diese",
+            "Datei",
+            "nicht",
+            "zu",
+            "verschlüsseln"
+          ],
+          "orders": [
+            [
+              "diese",
+              "Datei",
+              "brauchst",
+              "Du",
+              "nicht",
+              "zu",
+              "verschlüsseln"
+            ],
+            [
+              "Du",
+              "brauchst",
+              "nicht",
+              "diese",
+              "Datei",
+              "zu",
+              "verschlüsseln"
+            ]
+          ],
+          "id": "es-scheint-zu-funktionieren-r-verschluesseln",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "brauchen-zu"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "hacken"
+          ],
+          "explanation": "«jemand» è singolare: «scheint». Il fatto è già successo: «gehackt zu haben».",
+          "prompt": "Jemand ___ mein Konto gehackt zu haben. (sembra: scheinen)",
+          "answers": [
+            "scheint"
+          ],
+          "full": "Jemand scheint mein Konto gehackt zu haben.",
+          "id": "es-scheint-zu-funktionieren-f-hacken",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "scheinen",
+            "schien",
+            "scheinst"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "anfaellig",
+            "angriff"
+          ],
+          "explanation": "«scheinen … zu sein», e «anfällig» vuole «für» + accusativo: «für Angriffe».",
+          "prompt": "I vecchi apparecchi sembrano vulnerabili agli attacchi.",
+          "answers": [
+            "Alte Geräte scheinen anfällig für Angriffe zu sein.",
+            "Alte Geräte scheinen anfällig für Angriffe.",
+            "Alte Geräte scheinen für Angriffe anfällig zu sein.",
+            "Alte Geräte scheinen für Angriffe anfällig.",
+            "Die alten Geräte scheinen anfällig für Angriffe zu sein.",
+            "Die alten Geräte scheinen anfällig für Angriffe.",
+            "Die alten Geräte scheinen für Angriffe anfällig zu sein.",
+            "Die alten Geräte scheinen für Angriffe anfällig.",
+            "Es scheint, dass alte Geräte anfällig für Angriffe sind.",
+            "Es scheint, dass alte Geräte für Angriffe anfällig sind.",
+            "Es scheint, dass die alten Geräte anfällig für Angriffe sind.",
+            "Es scheint, dass die alten Geräte für Angriffe anfällig sind."
+          ],
+          "full": "Alte Geräte scheinen anfällig für Angriffe zu sein.",
+          "id": "es-scheint-zu-funktionieren-t-anfaellig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "streiken"
+          ],
+          "explanation": "«streiken» detto di un apparecchio è colloquiale. «heute» al primo posto, poi subito il verbo.",
+          "prompt": "Oggi la mia stampante fa di nuovo i capricci. (streiken)",
+          "answers": [
+            "Heute streikt mein Drucker wieder.",
+            "Heute streikt mein Drucker schon wieder.",
+            "Heute streikt mein Drucker wieder einmal.",
+            "Heute streikt mein Drucker wieder mal.",
+            "Heute streikt wieder mein Drucker.",
+            "Mein Drucker streikt heute wieder.",
+            "Mein Drucker streikt heute schon wieder.",
+            "Mein Drucker streikt heute wieder einmal.",
+            "Mein Drucker streikt heute wieder mal.",
+            "Mein Drucker streikt wieder heute.",
+            "Mein Drucker streikt schon wieder heute."
+          ],
+          "full": "Heute streikt mein Drucker wieder.",
+          "id": "es-scheint-zu-funktionieren-t-streiken",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "absturz",
+            "sicherheitsluecke",
+            "versagen"
+          ],
+          "explanation": "Per un computer «der Absturz» è il blocco improvviso. «der Akku hat versagt» = la batteria ha smesso di funzionare.",
+          "spoken": "Nach dem Absturz funktionierte mein Laptop nicht mehr. Der Techniker hat keine Sicherheitslücke gefunden: Nur der Akku hat versagt.",
+          "options": [
+            "Un virus ha bloccato il computer.",
+            "Il tecnico non ha capito qual è il problema.",
+            "Il problema era solo la batteria.",
+            "Il tecnico ha trovato una falla di sicurezza."
+          ],
+          "answer": 2,
+          "id": "es-scheint-zu-funktionieren-h-absturz",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "tueckisch"
+          ],
+          "explanation": "Dopo «denn» «zuerst» occupa il primo posto, poi viene il verbo: «scheint». L'infinito con «zu» sta in fondo.",
+          "spoken": "Der Fehler ist tückisch, denn zuerst scheint alles zu funktionieren.",
+          "answers": [
+            "Der Fehler ist tückisch, denn zuerst scheint alles zu funktionieren."
+          ],
+          "id": "es-scheint-zu-funktionieren-d-tueckisch",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "drohen",
+            "streiken",
+            "nachruesten",
+            "geraeuschlos",
+            "testphase",
+            "fraglich"
+          ],
+          "explanation": "Il testo è inventato. «wird … gebracht haben» è il Futur II con «wohl»: avrà probabilmente portato. «drohte zu scheitern» = rischiava di fallire. «Das dürfte noch einige Jahre dauern»: è probabile, ma non sicuro. «Wer …, fährt weiter mit ihm» = chi vuole arrivare in fretta continua ad andare con lui.",
+          "passage": "Seit April fährt in unserer Stadt ein kleiner Bus ohne Fahrer. Er verbindet den Bahnhof mit dem Krankenhaus, hat zwölf Plätze und fährt nur zwanzig Kilometer in der Stunde. Die Testphase endet im September. Bis dahin wird der Bus wohl mehr als zehntausend Fahrgäste zum Krankenhaus gebracht haben. Meistens scheint die Technik gut zu funktionieren. Der Bus hält an jeder roten Ampel, fährt fast geräuschlos und hat noch keinen Unfall gehabt. Nur bei starkem Regen gibt es Probleme: Dann bleibt er manchmal ohne Grund stehen. Im Mai drohte der Versuch sogar zu scheitern. Drei Tage lang streikte der Bus, weil eine Kamera defekt war. Danach rüstete die Firma noch eine Kamera nach. Ganz allein ist der Bus aber nicht. Eine Mitarbeiterin fährt immer mit und passt auf. Am Anfang hatten viele Fahrgäste Angst, erzählt sie. Heute lesen sie Zeitung oder schauen aus dem Fenster. Und wie geht es weiter? Sofern die Stadt genug Geld hat, könnte es im nächsten Frühling noch eine Linie geben. Wann der Bus ganz ohne Mitarbeiter fahren darf, ist dagegen fraglich. Das dürfte noch einige Jahre dauern, sagt die Bürgermeisterin. Ein Taxifahrer am Bahnhof sieht das gelassen: Wer schnell ans Ziel kommen will, fährt weiter mit ihm.",
+          "questions": [
+            {
+              "prompt": "Che cosa sarà probabilmente successo entro settembre?",
+              "options": [
+                "Una seconda linea sarà già in funzione.",
+                "L'autobus avrà portato più di diecimila passeggeri.",
+                "L'autobus viaggerà già senza accompagnatrice."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Perché a maggio l'autobus è rimasto fermo tre giorni?",
+              "options": [
+                "Per una telecamera rotta.",
+                "Per la pioggia forte.",
+                "Per un incidente."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa fa l'impiegata a bordo?",
+              "options": [
+                "Vende i biglietti.",
+                "Guida quando piove.",
+                "Fa attenzione che tutto vada bene."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa pensa la sindaca dell'autobus senza accompagnatori?",
+              "options": [
+                "Arriverà la prossima primavera.",
+                "Ci vorranno probabilmente ancora alcuni anni.",
+                "Costa troppo per la città."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "es-scheint-zu-funktionieren-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

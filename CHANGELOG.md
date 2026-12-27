@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Content
+
+- German B2, unit 50 «La tecnica di domani»: five lessons on «das dürfte stimmen» (how sure the speaker is: «muss», «dürfte», «könnte»), «wird angekommen sein», adjectives in «-arm», «-frei», «-reich», «-wert» and «-haft», «zur Verfügung stehen» and «in Betrieb nehmen», and «es scheint zu funktionieren», with 11 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
+
 ## [0.11.0] - 2026-12-27
 
 ### For the learner

@@ -7,7 +7,7 @@ import type { FormKind } from './form-cards.js'
 
 export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = {
   // backst / bäckst; ich handle / handele, and the like. `erschrecken` is two verbs: ich bin erschrocken, er hat mich erschreckt.
-  present: new Set(['backen', 'handeln', 'zweifeln', 'bezweifeln', 'lagern', 'erweitern', 'erschrecken']),
+  present: new Set(['backen', 'handeln', 'zweifeln', 'bezweifeln', 'lagern', 'erweitern', 'erschrecken', 'hinauszögern', 'verschlüsseln']),
   // The perfect of a modal verb is normally made with its infinitive (hat kommen können), not with the stored participle; gesendet / gesandt, angewendet / angewandt.
   perfect: new Set(['können', 'müssen', 'dürfen', 'sollen', 'wollen', 'senden', 'wenden', 'anwenden', 'einwenden', 'erschrecken']),
   // backte / buk, sendete / sandte.
@@ -75,12 +75,13 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Umfang', 'Wohlstand', 'Kaufkraft', 'Gefälle', 'Konjunktur', 'Förderung', 'Einführung', 'Abschaffung'],
   ...['Nervosität', 'Schwindel', 'Müdigkeit', 'Ohnmacht', 'Erholung', 'Ausgleich', 'Achtsamkeit', 'Vorsorge'],
   ...['Einverständnis', 'Bundestag'],
+  ...['Handhabung', 'Infrastruktur', 'Zubehör', 'Schadsoftware'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])
 
 /** Adjectives whose comparative is written in the content and hardly ever said: the dictionary marks it rare (`bereiter`, `erleichterter`, `machbarer`, `freiwilliger`). */
-export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig', 'machbar', 'freiwillig', 'unerklärlich', 'wörtlich', 'geheim', 'unschuldig', 'pflegebedürftig', 'barrierefrei'])
+export const RARE_COMPARATIVES: ReadonlySet<string> = new Set(['bereit', 'erleichtert', 'verantwortlich', 'anonym', 'süchtig', 'machbar', 'freiwillig', 'unerklärlich', 'wörtlich', 'geheim', 'unschuldig', 'pflegebedürftig', 'barrierefrei', 'denkbar'])
 
 /**
  * Adjectives with two superlatives as right as each other (`am genauesten`, `am genausten`; `am unerwartetsten`, `am unerwartetesten`). The superlative is never asked, only written
