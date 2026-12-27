@@ -4,13 +4,19 @@
   "level": "B2",
   "id": "wirtschaft-verstehen",
   "title": "Capire l'economia",
+  "review": {
+    "date": "2026-12-27",
+    "checker": "Second read by another language model (independent of the author); preterites compared by the checker with cached German Wiktionary pages; every sum and percentage of the unit reckoned again; with the DWDS: «schrumpfen» and «expandieren» (sein and haben), the plurals of «Umfang», «Wohlstand», «Kaufkraft», «Gefälle», «Konjunktur», «Förderung», «Einführung», «Abschaffung», «Leitzins» and «Streik», the entries for «Fass ohne Boden», «über die Runden kommen», «auf Pump», «unter die Arme greifen» and «auf dem Trockenen sitzen»; with the Duden: «schrumpfen» (sein), «expandieren» (haben), «Leitzins», «Runde», «Fass», «Hälfte» with a singular verb; with Treccani: «sbarcare il lunario», «essere al verde», «tirare le somme», «valere tanto oro quanto pesa», «non è tutto oro quello che luce»; with De Mauro: «pozzo senza fondo»; the plural verb after «ein Drittel» and «die Hälfte», «um», «auf» and «von», the verb pairs, the nouns with their genitive, the connectors, the accepted answers, the wrong options and the other usages judged by the reader, no grammar page opened for them; not checked by a native speaker",
+    "fixed": 12,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "um-zehn-prozent-gestiegen",
       "title": "Aumentato del dieci per cento",
       "canDo": "So descrivere un grafico.",
       "topic": "work",
-      "grammar": "Per descrivere un cambiamento il tedesco usa tre preposizioni, ognuna con un compito. «um» dice la differenza: «Die Miete ist um 50 Euro gestiegen», è aumentata di 50 euro. «auf» dice il risultato: «auf 550 Euro», a 550 euro. «von» dice il punto di partenza: «von 500 Euro», da 500 euro. Tutte insieme: «Die Miete ist um 50 Euro gestiegen, von 500 auf 550 Euro». Attenzione all'italiano «di»: con un verbo come «steigen» è «um», non «von». Con un nome si trovano tutti e due: «ein Anstieg um 10 Prozent» e «ein Anstieg von 10 Prozent». Un totale, senza cambiamento, si dice con «sich belaufen auf» + accusativo: «Die Kosten belaufen sich auf 300 Euro». I verbi che indicano un cambiamento formano il Perfekt con «sein»: «ist gestiegen, ist zurückgegangen»; «sich verdoppeln» invece è riflessivo e vuole «haben».",
+      "grammar": "Per descrivere un cambiamento il tedesco usa tre preposizioni, ognuna con un compito. «um» dice la differenza: «Die Miete ist um 50 Euro gestiegen», è aumentata di 50 euro. «auf» dice il risultato: «auf 550 Euro», a 550 euro. «von» dice il punto di partenza: «von 500 Euro», da 500 euro. Tutte insieme: «Die Miete ist um 50 Euro gestiegen, von 500 auf 550 Euro». Attenzione all'italiano «di»: con un verbo come «steigen» è «um», non «von». Con un nome si trovano tutti e due: «ein Anstieg um 10 Prozent» e «ein Anstieg von 10 Prozent». Un totale, senza cambiamento, si dice con «sich belaufen auf» + accusativo: «Die Kosten belaufen sich auf 300 Euro». Molti verbi che indicano un cambiamento formano il Perfekt con «sein»: «ist gestiegen, ist zurückgegangen». Vogliono invece «haben» «zunehmen», «abnehmen» e «sich verdoppeln», che è riflessivo.",
       "grammarTag": "numbers-trends",
       "intro": {
         "text": "«um» = differenza (di 50 euro), «auf» = risultato (a 550), «von» = partenza (da 500). Un totale: «sich belaufen auf».",
@@ -329,7 +335,7 @@
           "examples": [
             {
               "text": "Die Stadt wächst rasant.",
-              "translation": "La città cresce rapidissimamente."
+              "translation": "La città cresce a un ritmo rapidissimo."
             },
             {
               "text": "Das war ein rasanter Anstieg.",
@@ -643,7 +649,7 @@
           "items": [
             "schrumpfen"
           ],
-          "explanation": "Partenza e risultato: «von 40 auf 20». La differenza sarebbe «um 20». Verbo di cambiamento, quindi «ist geschrumpft».",
+          "explanation": "Partenza e risultato: «von 40 auf 20». La differenza sarebbe «um 20». Verbo di cambiamento, quindi «ist geschrumpft»; il DWDS dà anche «hat», il Duden no.",
           "prompt": "La ditta si è ridotta da 40 a 20 dipendenti.",
           "answers": [
             "Die Firma ist von 40 auf 20 Mitarbeiter geschrumpft.",
@@ -669,7 +675,10 @@
             "Die Firma schrumpfte von vierzig auf 20 Beschäftigte.",
             "Die Firma schrumpfte von vierzig auf zwanzig Mitarbeiter.",
             "Die Firma schrumpfte von vierzig auf zwanzig Angestellte.",
-            "Die Firma schrumpfte von vierzig auf zwanzig Beschäftigte."
+            "Die Firma schrumpfte von vierzig auf zwanzig Beschäftigte.",
+            "Die Firma hat von 40 auf 20 Mitarbeiter geschrumpft.",
+            "Die Firma hat von 40 auf 20 Angestellte geschrumpft.",
+            "Die Firma hat von 40 auf 20 Beschäftigte geschrumpft."
           ],
           "full": "Die Firma ist von 40 auf 20 Mitarbeiter geschrumpft.",
           "id": "um-zehn-prozent-gestiegen-t-schrumpfen",
@@ -957,8 +966,8 @@
           "level": "B2",
           "examples": [
             {
-              "text": "Er dankte für die vielfache Hilfe.",
-              "translation": "Ringraziò per i molti aiuti."
+              "text": "Auf vielfachen Wunsch singt sie noch einmal.",
+              "translation": "A grande richiesta canta ancora una volta."
             },
             {
               "text": "Diese Arbeit wird vielfach schlecht bezahlt.",
@@ -1038,7 +1047,7 @@
             },
             {
               "text": "Beide sind annähernd gleich groß.",
-              "translation": "Sono grandi quasi uguale."
+              "translation": "Hanno quasi la stessa grandezza."
             }
           ]
         }
@@ -1159,6 +1168,28 @@
               "Arm",
               "und",
               "Reich"
+            ],
+            [
+              "Das",
+              "Gefälle",
+              "zwischen",
+              "Reich",
+              "und",
+              "Arm",
+              "wird",
+              "immer",
+              "größer"
+            ],
+            [
+              "immer",
+              "größer",
+              "wird",
+              "Das",
+              "Gefälle",
+              "zwischen",
+              "Reich",
+              "und",
+              "Arm"
             ]
           ],
           "id": "doppelt-so-viel-wie-r-gefaelle",
@@ -1253,7 +1284,18 @@
           ],
           "id": "doppelt-so-viel-wie-r-uebersteigen",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "immer",
+              "mehr",
+              "übersteigen",
+              "Die",
+              "Ausgaben",
+              "die",
+              "Einnahmen"
+            ]
+          ]
         },
         {
           "type": "fill",
@@ -1291,7 +1333,9 @@
             "Wir müssen möglichst schnell die Verluste ausgleichen.",
             "Wir müssen möglichst bald die Verluste ausgleichen.",
             "Wir müssen so schnell wie möglich die Verluste ausgleichen.",
-            "Wir müssen so bald wie möglich die Verluste ausgleichen."
+            "Wir müssen so bald wie möglich die Verluste ausgleichen.",
+            "Wir müssen die Verluste schnellstmöglich ausgleichen.",
+            "Wir müssen die Verluste so früh wie möglich ausgleichen."
           ],
           "full": "Wir müssen die Verluste möglichst schnell ausgleichen.",
           "id": "doppelt-so-viel-wie-t-ausgleichen",
@@ -1887,7 +1931,17 @@
           ],
           "id": "steigern-oder-steigen-r-staerken",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "die",
+              "Nachfrage",
+              "haben",
+              "Niedrige",
+              "Zinsen",
+              "gestärkt"
+            ]
+          ]
         },
         {
           "type": "fill",
@@ -1990,8 +2044,8 @@
             "translation": "L'abolizione di tariffe costa molto denaro."
           },
           {
-            "text": "Der Anstieg der Preise macht Sorgen.",
-            "translation": "L'aumento dei prezzi preoccupa."
+            "text": "Der Anstieg der Preise macht uns Sorgen.",
+            "translation": "L'aumento dei prezzi ci preoccupa."
           }
         ]
       },
@@ -2349,7 +2403,10 @@
           "prompt": "L'aumento delle tasse da parte del governo è un errore.",
           "answers": [
             "Die Erhöhung der Steuern durch die Regierung ist ein Fehler.",
-            "Die Steuererhöhung durch die Regierung ist ein Fehler."
+            "Die Steuererhöhung durch die Regierung ist ein Fehler.",
+            "Die Erhöhung der Steuern seitens der Regierung ist ein Fehler.",
+            "Die Steuererhöhung der Regierung ist ein Fehler.",
+            "Die Anhebung der Steuern durch die Regierung ist ein Fehler."
           ],
           "full": "Die Erhöhung der Steuern durch die Regierung ist ein Fehler.",
           "id": "die-senkung-der-zinsen-t-erhoehung",
@@ -2579,7 +2636,19 @@
             "Für das Unternehmen ist die Steigerung der Produktion wichtig.",
             "Für das Unternehmen ist eine Steigerung der Produktion wichtig.",
             "Fürs Unternehmen ist die Steigerung der Produktion wichtig.",
-            "Fürs Unternehmen ist eine Steigerung der Produktion wichtig."
+            "Fürs Unternehmen ist eine Steigerung der Produktion wichtig.",
+            "Die Produktionssteigerung ist für die Firma wichtig.",
+            "Die Produktionssteigerung ist wichtig für die Firma.",
+            "Die Produktionssteigerung ist für das Unternehmen wichtig.",
+            "Die Produktionssteigerung ist wichtig für das Unternehmen.",
+            "Die Produktionssteigerung ist fürs Unternehmen wichtig.",
+            "Die Produktionssteigerung ist wichtig fürs Unternehmen.",
+            "Die Erhöhung der Produktion ist für die Firma wichtig.",
+            "Die Erhöhung der Produktion ist wichtig für die Firma.",
+            "Die Erhöhung der Produktion ist für das Unternehmen wichtig.",
+            "Die Erhöhung der Produktion ist wichtig für das Unternehmen.",
+            "Die Erhöhung der Produktion ist fürs Unternehmen wichtig.",
+            "Die Erhöhung der Produktion ist wichtig fürs Unternehmen."
           ],
           "full": "Die Steigerung der Produktion ist für die Firma wichtig.",
           "id": "die-senkung-der-zinsen-t-steigerung",
@@ -3014,10 +3083,12 @@
             "Der Hersteller hat die Preise erhöht, deswegen verkaufen wir weniger.",
             "Der Hersteller hat die Preise erhöht, daher verkaufen wir weniger.",
             "Der Hersteller hat die Preise erhöht, somit verkaufen wir weniger.",
-            "Der Hersteller hat seine Preise erhöht. Folglich verkaufen wir weniger.",
-            "Der Hersteller hat seine Preise erhöht. Infolgedessen verkaufen wir weniger.",
+            "Der Hersteller hat seine Preise erhöht, folglich verkaufen wir weniger.",
+            "Der Hersteller hat seine Preise erhöht, infolgedessen verkaufen wir weniger.",
             "Der Hersteller hat die Preise erhöht. Folglich verkaufen wir weniger.",
-            "Der Hersteller hat die Preise erhöht. Infolgedessen verkaufen wir weniger."
+            "Der Hersteller hat die Preise erhöht. Infolgedessen verkaufen wir weniger.",
+            "Der Hersteller hat die Preise angehoben, folglich verkaufen wir weniger.",
+            "Der Hersteller erhöhte die Preise, folglich verkaufen wir weniger."
           ],
           "full": "Der Hersteller hat die Preise erhöht, folglich verkaufen wir weniger.",
           "id": "folglich-und-somit-t-hersteller",
@@ -3095,6 +3166,28 @@
               "alle",
               "Länder",
               "aus"
+            ],
+            [
+              "auf",
+              "alle",
+              "Länder",
+              "wirkt",
+              "sich",
+              "die",
+              "Krise",
+              "Folglich",
+              "aus"
+            ],
+            [
+              "auf",
+              "alle",
+              "Länder",
+              "wirkt",
+              "sich",
+              "Folglich",
+              "die",
+              "Krise",
+              "aus"
             ]
           ],
           "id": "folglich-und-somit-r-auswirken",
@@ -3106,13 +3199,16 @@
           "items": [
             "verbraucherschutz"
           ],
-          "explanation": "Il verbo «gibt» viene subito dopo: serve un avverbio. In un testo scritto vanno bene anche «folglich» e «somit». Con «weil» il verbo andrebbe in fondo.",
+          "explanation": "Il verbo «gibt» viene subito dopo: serve un avverbio. «folglich», «somit» e «infolgedessen» vanno bene, ma sono più da testo scritto. Con «weil» il verbo andrebbe in fondo.",
           "prompt": "Der Verbraucherschutz ist wichtig, ___ gibt es strenge Regeln. (per questo)",
           "answers": [
             "deshalb",
             "deswegen",
             "daher",
-            "darum"
+            "darum",
+            "folglich",
+            "somit",
+            "infolgedessen"
           ],
           "full": "Der Verbraucherschutz ist wichtig, deshalb gibt es strenge Regeln.",
           "id": "folglich-und-somit-f-verbraucherschutz",
@@ -3137,48 +3233,24 @@
             "Die Firma expandiert, sodass sie neue Mitarbeiter sucht.",
             "Die Firma expandiert, sodass sie neue Angestellte sucht.",
             "Die Firma expandiert, sodass sie neue Leute sucht.",
-            "Die Firma expandiert, sodass es neue Mitarbeiter sucht.",
-            "Die Firma expandiert, sodass es neue Angestellte sucht.",
-            "Die Firma expandiert, sodass es neue Leute sucht.",
             "Die Firma expandiert, so dass sie neue Mitarbeiter sucht.",
             "Die Firma expandiert, so dass sie neue Angestellte sucht.",
             "Die Firma expandiert, so dass sie neue Leute sucht.",
-            "Die Firma expandiert, so dass es neue Mitarbeiter sucht.",
-            "Die Firma expandiert, so dass es neue Angestellte sucht.",
-            "Die Firma expandiert, so dass es neue Leute sucht.",
             "Die Firma wächst, sodass sie neue Mitarbeiter sucht.",
             "Die Firma wächst, sodass sie neue Angestellte sucht.",
             "Die Firma wächst, sodass sie neue Leute sucht.",
-            "Die Firma wächst, sodass es neue Mitarbeiter sucht.",
-            "Die Firma wächst, sodass es neue Angestellte sucht.",
-            "Die Firma wächst, sodass es neue Leute sucht.",
             "Die Firma wächst, so dass sie neue Mitarbeiter sucht.",
             "Die Firma wächst, so dass sie neue Angestellte sucht.",
             "Die Firma wächst, so dass sie neue Leute sucht.",
-            "Die Firma wächst, so dass es neue Mitarbeiter sucht.",
-            "Die Firma wächst, so dass es neue Angestellte sucht.",
-            "Die Firma wächst, so dass es neue Leute sucht.",
-            "Das Unternehmen expandiert, sodass sie neue Mitarbeiter sucht.",
-            "Das Unternehmen expandiert, sodass sie neue Angestellte sucht.",
-            "Das Unternehmen expandiert, sodass sie neue Leute sucht.",
             "Das Unternehmen expandiert, sodass es neue Mitarbeiter sucht.",
             "Das Unternehmen expandiert, sodass es neue Angestellte sucht.",
             "Das Unternehmen expandiert, sodass es neue Leute sucht.",
-            "Das Unternehmen expandiert, so dass sie neue Mitarbeiter sucht.",
-            "Das Unternehmen expandiert, so dass sie neue Angestellte sucht.",
-            "Das Unternehmen expandiert, so dass sie neue Leute sucht.",
             "Das Unternehmen expandiert, so dass es neue Mitarbeiter sucht.",
             "Das Unternehmen expandiert, so dass es neue Angestellte sucht.",
             "Das Unternehmen expandiert, so dass es neue Leute sucht.",
-            "Das Unternehmen wächst, sodass sie neue Mitarbeiter sucht.",
-            "Das Unternehmen wächst, sodass sie neue Angestellte sucht.",
-            "Das Unternehmen wächst, sodass sie neue Leute sucht.",
             "Das Unternehmen wächst, sodass es neue Mitarbeiter sucht.",
             "Das Unternehmen wächst, sodass es neue Angestellte sucht.",
             "Das Unternehmen wächst, sodass es neue Leute sucht.",
-            "Das Unternehmen wächst, so dass sie neue Mitarbeiter sucht.",
-            "Das Unternehmen wächst, so dass sie neue Angestellte sucht.",
-            "Das Unternehmen wächst, so dass sie neue Leute sucht.",
             "Das Unternehmen wächst, so dass es neue Mitarbeiter sucht.",
             "Das Unternehmen wächst, so dass es neue Angestellte sucht.",
             "Das Unternehmen wächst, so dass es neue Leute sucht."
