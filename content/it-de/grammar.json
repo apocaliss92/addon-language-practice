@@ -1808,6 +1808,44 @@
         "passive-modal",
         "infinitive-zu-verbs"
       ]
+    },
+    {
+      "tag": "conditional-connectors",
+      "label": "sofern, es sei denn, andernfalls",
+      "dependsOn": [
+        "conjunction-falls"
+      ]
+    },
+    {
+      "tag": "conditional-without-wenn",
+      "label": "Sollten Sie Fragen haben, ...",
+      "dependsOn": [
+        "conditional-unreal",
+        "subordinate-first"
+      ]
+    },
+    {
+      "tag": "prepositions-formal",
+      "label": "gemäß, anhand, hinsichtlich",
+      "dependsOn": [
+        "genitive-prepositions"
+      ]
+    },
+    {
+      "tag": "demonstrative-derjenige",
+      "label": "derjenige, der ...",
+      "dependsOn": [
+        "relative-nominative",
+        "demonstrative-derselbe"
+      ]
+    },
+    {
+      "tag": "passive-impersonal",
+      "label": "Hier wird nicht geraucht",
+      "dependsOn": [
+        "passive-present",
+        "pronoun-man"
+      ]
     }
   ]
 }

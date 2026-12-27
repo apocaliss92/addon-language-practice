@@ -1,0 +1,3524 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B2",
+  "id": "staat-und-recht",
+  "title": "Stato e diritto",
+  "lessons": [
+    {
+      "id": "sofern-nichts-dagegen-spricht",
+      "title": "Sempre che nulla lo impedisca",
+      "canDo": "So capire a quali condizioni una cosa è permessa.",
+      "topic": "public",
+      "grammar": "Per dire a quale condizione vale una cosa, il tedesco scritto ha più parole di «wenn». «sofern» = sempre che, purché: è come «falls», ma più formale, e manda il verbo in fondo: «Sofern Sie Zeit haben, beginnen wir». Lo stesso vale per «unter der Bedingung, dass» e «vorausgesetzt, dass». «es sei denn» = a meno che dice l'eccezione. Dopo la virgola viene di solito una frase normale, con il verbo al secondo posto e senza «non»: «Ich komme, es sei denn, ich bin krank». Si può dire anche «es sei denn, dass ich krank bin». «andernfalls» = altrimenti è un avverbio: occupa il primo posto e il verbo viene subito dopo: «Zahlen Sie heute, andernfalls wird es teurer». Nella lingua di tutti i giorni si dice «sonst».",
+      "grammarTag": "conditional-connectors",
+      "intro": {
+        "text": "«sofern», «vorausgesetzt, dass»: verbo in fondo. «es sei denn,» + frase normale. «andernfalls» + verbo + soggetto.",
+        "examples": [
+          {
+            "text": "Sofern nichts dagegen spricht, beginnen wir am Montag.",
+            "translation": "Sempre che nulla lo impedisca, cominciamo lunedì."
+          },
+          {
+            "text": "Ich komme, es sei denn, ich bin krank.",
+            "translation": "Vengo, a meno che non sia malato."
+          },
+          {
+            "text": "Du darfst fahren, vorausgesetzt, dass du vorsichtig bist.",
+            "translation": "Puoi guidare, purché tu sia prudente."
+          },
+          {
+            "text": "Zahlen Sie bis Freitag, andernfalls wird es teurer.",
+            "translation": "Paghi entro venerdì, in caso contrario costerà di più."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "sofern",
+          "term": "sofern",
+          "meaning": "purché, sempre che (più formale di «falls»)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sofern niemand dagegen ist, beginnen wir.",
+              "translation": "Sempre che nessuno sia contrario, cominciamo."
+            },
+            {
+              "text": "Wir feiern im Garten, sofern das Wetter gut bleibt.",
+              "translation": "Festeggiamo in giardino, sempre che il tempo resti bello."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "es-sei-denn",
+          "term": "es sei denn",
+          "meaning": "a meno che (+ frase normale, o «es sei denn, dass»)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Wir essen draußen, es sei denn, es regnet.",
+              "translation": "Mangiamo fuori, a meno che non piova."
+            },
+            {
+              "text": "Er kommt immer, es sei denn, dass er arbeiten muss.",
+              "translation": "Viene sempre, a meno che non debba lavorare."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "unter-der-bedingung-dass",
+          "term": "unter der Bedingung, dass",
+          "meaning": "a condizione che",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ich helfe dir unter der Bedingung, dass du pünktlich bist.",
+              "translation": "Ti aiuto a condizione che tu sia puntuale."
+            },
+            {
+              "text": "Sie kam unter der Bedingung, dass niemand raucht.",
+              "translation": "Venne a condizione che nessuno fumasse."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "vorausgesetzt-dass",
+          "term": "vorausgesetzt, dass",
+          "meaning": "premesso che, purché",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Wir fahren morgen, vorausgesetzt, dass alle gesund sind.",
+              "translation": "Partiamo domani, purché stiano tutti bene."
+            },
+            {
+              "text": "Vorausgesetzt, dass du Zeit hast, gehen wir ins Kino.",
+              "translation": "Purché tu abbia tempo, andiamo al cinema."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "andernfalls",
+          "term": "andernfalls",
+          "meaning": "in caso contrario, altrimenti (formale)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Wir müssen jetzt gehen, andernfalls verpassen wir den Zug.",
+              "translation": "Dobbiamo andare adesso, altrimenti perdiamo il treno."
+            },
+            {
+              "text": "Antworten Sie bitte bis Montag. Andernfalls ist der Platz weg.",
+              "translation": "Risponda entro lunedì, per favore. In caso contrario perde il posto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vorschrift",
+          "term": "Vorschrift",
+          "meaning": "norma, prescrizione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Vorschriften",
+          "examples": [
+            {
+              "text": "Diese Vorschrift gilt für alle.",
+              "translation": "Questa norma vale per tutti."
+            },
+            {
+              "text": "Die Vorschriften sind sehr streng.",
+              "translation": "Le norme sono molto severe."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausnahme",
+          "term": "Ausnahme",
+          "meaning": "eccezione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Ausnahmen",
+          "examples": [
+            {
+              "text": "Für Kinder gibt es eine Ausnahme.",
+              "translation": "Per i bambini c'è un'eccezione."
+            },
+            {
+              "text": "Keine Regel ohne Ausnahme.",
+              "translation": "Nessuna regola senza eccezione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "genehmigung",
+          "term": "Genehmigung",
+          "meaning": "autorizzazione, permesso",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Genehmigungen",
+          "examples": [
+            {
+              "text": "Wer hier filmen will, braucht eine Genehmigung.",
+              "translation": "Chi vuole filmare qui ha bisogno di un'autorizzazione."
+            },
+            {
+              "text": "Die Genehmigung kam nach zwei Wochen.",
+              "translation": "L'autorizzazione arrivò dopo due settimane."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "anwohner",
+          "term": "Anwohner",
+          "meaning": "residente della zona",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Anwohner",
+          "examples": [
+            {
+              "text": "Nur Anwohner dürfen hier parken.",
+              "translation": "Solo i residenti possono parcheggiare qui."
+            },
+            {
+              "text": "Der Lärm stört die Anwohner.",
+              "translation": "Il rumore disturba i residenti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einverstaendnis",
+          "term": "Einverständnis",
+          "meaning": "consenso (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Einverständnisse",
+          "examples": [
+            {
+              "text": "Wir brauchen das Einverständnis der Nachbarn.",
+              "translation": "Abbiamo bisogno del consenso dei vicini."
+            },
+            {
+              "text": "Die Eltern haben ihr Einverständnis gegeben.",
+              "translation": "I genitori hanno dato il loro consenso."
+            }
+          ],
+          "genitive": "Einverständnisses"
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gestatten",
+          "term": "gestatten",
+          "meaning": "consentire, permettere (formale; a qualcuno: dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gestattet",
+          "preterite": "gestattete",
+          "examples": [
+            {
+              "text": "Gestatten Sie mir eine Frage?",
+              "translation": "Mi permette una domanda?"
+            },
+            {
+              "text": "Das Fotografieren ist hier nicht gestattet.",
+              "translation": "Qui non è consentito fotografare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "untersagen",
+          "term": "untersagen",
+          "meaning": "vietare (formale; a qualcuno: dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "untersagt",
+          "preterite": "untersagte",
+          "examples": [
+            {
+              "text": "Das Rauchen ist im ganzen Haus untersagt.",
+              "translation": "È vietato fumare in tutta la casa."
+            },
+            {
+              "text": "Der Arzt untersagte ihm jeden Sport.",
+              "translation": "Il medico gli vietò ogni sport."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verstossen",
+          "term": "verstoßen",
+          "meaning": "violare una regola (gegen + accusativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verstoßen",
+          "preterite": "verstieß",
+          "present": {
+            "du": "verstößt",
+            "er": "verstößt"
+          },
+          "governs": {
+            "case": "accusative",
+            "preposition": "gegen"
+          },
+          "examples": [
+            {
+              "text": "Das verstößt gegen das Gesetz.",
+              "translation": "Questo viola la legge."
+            },
+            {
+              "text": "Er hat gegen die Regeln verstoßen.",
+              "translation": "Ha violato le regole."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einwilligen",
+          "term": "einwilligen",
+          "meaning": "acconsentire (in + accusativo)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingewilligt",
+          "preterite": "willigte ein",
+          "governs": {
+            "case": "accusative",
+            "preposition": "in"
+          },
+          "examples": [
+            {
+              "text": "Sie willigte in die Operation ein.",
+              "translation": "Acconsentì all'operazione."
+            },
+            {
+              "text": "Er hat in unseren Vorschlag eingewilligt.",
+              "translation": "Ha accettato la nostra proposta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "zulaessig",
+          "term": "zulässig",
+          "meaning": "ammesso, lecito",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Diese Methode ist nicht zulässig.",
+              "translation": "Questo metodo non è ammesso."
+            },
+            {
+              "text": "Sind Hunde im Park zulässig?",
+              "translation": "I cani sono ammessi nel parco?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "es-sei-denn"
+          ],
+          "explanation": "Dopo «es sei denn,» viene una frase normale: soggetto, poi verbo. Il «non» italiano di «a meno che non» in tedesco non c'è.",
+          "prompt": "«Festeggiamo in giardino, a meno che non piova.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Wir feiern im Garten, es sei denn, regnet es.",
+            "Wir feiern im Garten, es sei denn, es regnet nicht.",
+            "Wir feiern im Garten, es sei denn, es regnet.",
+            "Wir feiern im Garten, es ist denn, es regnet."
+          ],
+          "answer": 2,
+          "id": "sofern-nichts-dagegen-spricht-c-es-sei-denn",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "sofern"
+          ],
+          "explanation": "«sofern» manda il verbo in fondo: «spricht». Poi la frase principale comincia con il verbo: «unterschreiben wir».",
+          "prompt": "___ nichts dagegen spricht, unterschreiben wir morgen. (sempre che, formale: «so…»)",
+          "answers": [
+            "Sofern"
+          ],
+          "full": "Sofern nichts dagegen spricht, unterschreiben wir morgen.",
+          "id": "sofern-nichts-dagegen-spricht-f-sofern",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Andernfalls",
+            "Sonst",
+            "Trotzdem"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ausnahme",
+            "unter-der-bedingung-dass"
+          ],
+          "explanation": "Dopo «dass» il verbo va in fondo: «sind». In tedesco basta il presente, il congiuntivo non serve.",
+          "prompt": "Facciamo un'eccezione, a condizione che Lei sia puntuale.",
+          "answers": [
+            "Wir machen eine Ausnahme, unter der Bedingung, dass Sie pünktlich sind.",
+            "Wir machen eine Ausnahme, unter der Bedingung, dass Sie pünktlich kommen.",
+            "Wir machen eine Ausnahme, unter der Voraussetzung, dass Sie pünktlich sind.",
+            "Wir machen eine Ausnahme, unter der Voraussetzung, dass Sie pünktlich kommen.",
+            "Wir machen eine Ausnahme, vorausgesetzt, dass Sie pünktlich sind.",
+            "Wir machen eine Ausnahme, vorausgesetzt, dass Sie pünktlich kommen.",
+            "Wir machen eine Ausnahme, sofern Sie pünktlich sind.",
+            "Wir machen eine Ausnahme, sofern Sie pünktlich kommen.",
+            "Wir machen eine Ausnahme, vorausgesetzt, Sie sind pünktlich.",
+            "Wir machen eine Ausnahme, vorausgesetzt, Sie kommen pünktlich.",
+            "Unter der Bedingung, dass Sie pünktlich sind, machen wir eine Ausnahme.",
+            "Unter der Bedingung, dass Sie pünktlich kommen, machen wir eine Ausnahme.",
+            "Unter der Voraussetzung, dass Sie pünktlich sind, machen wir eine Ausnahme.",
+            "Unter der Voraussetzung, dass Sie pünktlich kommen, machen wir eine Ausnahme.",
+            "Vorausgesetzt, dass Sie pünktlich sind, machen wir eine Ausnahme.",
+            "Vorausgesetzt, dass Sie pünktlich kommen, machen wir eine Ausnahme.",
+            "Sofern Sie pünktlich sind, machen wir eine Ausnahme.",
+            "Sofern Sie pünktlich kommen, machen wir eine Ausnahme."
+          ],
+          "full": "Wir machen eine Ausnahme, unter der Bedingung, dass Sie pünktlich sind.",
+          "id": "sofern-nichts-dagegen-spricht-t-ausnahme",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "genehmigung"
+          ],
+          "explanation": "«falls» = nel caso che, con il verbo in fondo: «brauchen». «andernfalls» vuol dire «altrimenti».",
+          "prompt": "Quale parola manca? «___ Sie eine Genehmigung brauchen, rufen Sie das Amt an.» (nel caso che)",
+          "optionsIn": "learned",
+          "options": [
+            "Falls",
+            "Ob",
+            "Dass",
+            "Andernfalls"
+          ],
+          "answer": 0,
+          "id": "sofern-nichts-dagegen-spricht-c-genehmigung",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "conjunction-falls"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "einwilligen",
+            "andernfalls"
+          ],
+          "explanation": "«Der Chef muss einwilligen, andernfalls geht das nicht.» «andernfalls» occupa il primo posto, poi viene subito il verbo.",
+          "prompt": "Il capo deve acconsentire, in caso contrario non si può fare.",
+          "words": [
+            "einwilligen",
+            "Chef",
+            "Der",
+            "das",
+            "andernfalls",
+            "geht",
+            "muss",
+            "nicht"
+          ],
+          "answer": [
+            "Der",
+            "Chef",
+            "muss",
+            "einwilligen",
+            "andernfalls",
+            "geht",
+            "das",
+            "nicht"
+          ],
+          "orders": [
+            [
+              "Der",
+              "Chef",
+              "muss",
+              "einwilligen",
+              "das",
+              "geht",
+              "andernfalls",
+              "nicht"
+            ]
+          ],
+          "id": "sofern-nichts-dagegen-spricht-r-einwilligen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verstossen",
+            "vorschrift"
+          ],
+          "explanation": "«verstoßen» cambia la vocale: «er verstößt». La norma sta con «gegen» + accusativo.",
+          "prompt": "Wer gegen die Vorschriften ___, zahlt eine Strafe. (verstoßen)",
+          "answers": [
+            "verstößt"
+          ],
+          "full": "Wer gegen die Vorschriften verstößt, zahlt eine Strafe.",
+          "id": "sofern-nichts-dagegen-spricht-f-verstossen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "verstoßt",
+            "verstoßen",
+            "verstoß"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "anwohner"
+          ],
+          "explanation": "«statt … zu» + infinito: «sich zu beschweren». La frase principale che segue comincia con il verbo.",
+          "prompt": "Invece di lamentarsi, i residenti hanno scritto al sindaco. (statt)",
+          "answers": [
+            "Statt sich zu beschweren, haben die Anwohner dem Bürgermeister geschrieben.",
+            "Statt sich zu beschweren, haben die Anwohner an den Bürgermeister geschrieben.",
+            "Statt sich zu beschweren, schrieben die Anwohner dem Bürgermeister.",
+            "Statt sich zu beschweren, schrieben die Anwohner an den Bürgermeister.",
+            "Anstatt sich zu beschweren, haben die Anwohner dem Bürgermeister geschrieben.",
+            "Anstatt sich zu beschweren, haben die Anwohner an den Bürgermeister geschrieben.",
+            "Anstatt sich zu beschweren, schrieben die Anwohner dem Bürgermeister.",
+            "Anstatt sich zu beschweren, schrieben die Anwohner an den Bürgermeister.",
+            "Die Anwohner haben dem Bürgermeister geschrieben, statt sich zu beschweren.",
+            "Die Anwohner haben dem Bürgermeister geschrieben, anstatt sich zu beschweren.",
+            "Die Anwohner haben an den Bürgermeister geschrieben, statt sich zu beschweren.",
+            "Die Anwohner haben an den Bürgermeister geschrieben, anstatt sich zu beschweren.",
+            "Die Anwohner schrieben dem Bürgermeister, statt sich zu beschweren.",
+            "Die Anwohner schrieben dem Bürgermeister, anstatt sich zu beschweren.",
+            "Die Anwohner schrieben an den Bürgermeister, statt sich zu beschweren.",
+            "Die Anwohner schrieben an den Bürgermeister, anstatt sich zu beschweren."
+          ],
+          "full": "Statt sich zu beschweren, haben die Anwohner dem Bürgermeister geschrieben.",
+          "id": "sofern-nichts-dagegen-spricht-t-anwohner",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "infinitive-ohne-statt-zu"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "gestatten",
+            "es-sei-denn"
+          ],
+          "explanation": "«es sei denn» dice l'unico caso in cui la regola non vale: tutti sono d'accordo.",
+          "prompt": "«Das Fotografieren ist nicht gestattet, es sei denn, alle sind einverstanden.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Si può fotografare anche se qualcuno è contrario.",
+            "Non si può fotografare in nessun caso.",
+            "Sono tutti d'accordo che fotografare è vietato.",
+            "Si può fotografare solo se sono tutti d'accordo."
+          ],
+          "answer": 3,
+          "id": "sofern-nichts-dagegen-spricht-c-gestatten",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "zulaessig",
+            "vorausgesetzt-dass"
+          ],
+          "explanation": "«Musik ist im Park zulässig, vorausgesetzt, dass sie niemanden stört.» Dopo «dass» il verbo sta in fondo. «Musik» è femminile: «sie».",
+          "prompt": "Nel parco la musica è ammessa, purché non disturbi nessuno.",
+          "words": [
+            "vorausgesetzt",
+            "im",
+            "sie",
+            "ist",
+            "niemanden",
+            "zulässig",
+            "Park",
+            "dass",
+            "Musik",
+            "stört"
+          ],
+          "answer": [
+            "Musik",
+            "ist",
+            "im",
+            "Park",
+            "zulässig",
+            "vorausgesetzt",
+            "dass",
+            "sie",
+            "niemanden",
+            "stört"
+          ],
+          "orders": [
+            [
+              "im",
+              "Park",
+              "ist",
+              "Musik",
+              "zulässig",
+              "vorausgesetzt",
+              "dass",
+              "sie",
+              "niemanden",
+              "stört"
+            ],
+            [
+              "vorausgesetzt",
+              "dass",
+              "sie",
+              "niemanden",
+              "stört",
+              "ist",
+              "Musik",
+              "im",
+              "Park",
+              "zulässig"
+            ],
+            [
+              "vorausgesetzt",
+              "dass",
+              "sie",
+              "niemanden",
+              "stört",
+              "ist",
+              "im",
+              "Park",
+              "Musik",
+              "zulässig"
+            ],
+            [
+              "zulässig",
+              "ist",
+              "Musik",
+              "im",
+              "Park",
+              "vorausgesetzt",
+              "dass",
+              "sie",
+              "niemanden",
+              "stört"
+            ]
+          ],
+          "id": "sofern-nichts-dagegen-spricht-r-zulaessig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "genehmigung"
+          ],
+          "explanation": "«ohne … zu» + infinito = senza + infinito: il soggetto è lo stesso, «sie».",
+          "prompt": "Sie parkt hier, ___ eine Genehmigung zu haben. (senza)",
+          "answers": [
+            "ohne"
+          ],
+          "full": "Sie parkt hier, ohne eine Genehmigung zu haben.",
+          "id": "sofern-nichts-dagegen-spricht-f-ohne-genehmigung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "statt",
+            "um",
+            "sofern"
+          ],
+          "grammarTag": "infinitive-ohne-statt-zu"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "untersagen"
+          ],
+          "explanation": "Dopo «falls» il verbo va in fondo. «untersagen» non si separa: «er untersagt».",
+          "prompt": "Nel caso che il capo lo vieti, restiamo qui. (untersagen)",
+          "answers": [
+            "Falls der Chef es untersagt, bleiben wir hier.",
+            "Falls der Chef es untersagt, bleiben wir da.",
+            "Falls der Chef das untersagt, bleiben wir hier.",
+            "Falls der Chef das untersagt, bleiben wir da.",
+            "Falls es der Chef untersagt, bleiben wir hier.",
+            "Falls es der Chef untersagt, bleiben wir da.",
+            "Wenn der Chef es untersagt, bleiben wir hier.",
+            "Wenn der Chef es untersagt, bleiben wir da.",
+            "Wenn der Chef das untersagt, bleiben wir hier.",
+            "Wenn der Chef das untersagt, bleiben wir da.",
+            "Wenn es der Chef untersagt, bleiben wir hier.",
+            "Wenn es der Chef untersagt, bleiben wir da.",
+            "Falls der Chef es untersagen sollte, bleiben wir hier.",
+            "Falls der Chef es untersagen sollte, bleiben wir da.",
+            "Falls der Chef das untersagen sollte, bleiben wir hier.",
+            "Falls der Chef das untersagen sollte, bleiben wir da.",
+            "Falls es der Chef untersagen sollte, bleiben wir hier.",
+            "Falls es der Chef untersagen sollte, bleiben wir da.",
+            "Wenn der Chef es untersagen sollte, bleiben wir hier.",
+            "Wenn der Chef es untersagen sollte, bleiben wir da.",
+            "Wenn der Chef das untersagen sollte, bleiben wir hier.",
+            "Wenn der Chef das untersagen sollte, bleiben wir da.",
+            "Wenn es der Chef untersagen sollte, bleiben wir hier.",
+            "Wenn es der Chef untersagen sollte, bleiben wir da.",
+            "Sollte der Chef es untersagen, bleiben wir hier.",
+            "Sollte der Chef es untersagen, bleiben wir da.",
+            "Sollte der Chef das untersagen, bleiben wir hier.",
+            "Sollte der Chef das untersagen, bleiben wir da.",
+            "Sollte es der Chef untersagen, bleiben wir hier.",
+            "Sollte es der Chef untersagen, bleiben wir da.",
+            "Wir bleiben hier, falls der Chef es untersagt.",
+            "Wir bleiben hier, falls der Chef es untersagen sollte.",
+            "Wir bleiben hier, falls der Chef das untersagt.",
+            "Wir bleiben hier, falls der Chef das untersagen sollte.",
+            "Wir bleiben hier, falls es der Chef untersagt.",
+            "Wir bleiben hier, falls es der Chef untersagen sollte.",
+            "Wir bleiben hier, wenn der Chef es untersagt.",
+            "Wir bleiben hier, wenn der Chef es untersagen sollte.",
+            "Wir bleiben hier, wenn der Chef das untersagt.",
+            "Wir bleiben hier, wenn der Chef das untersagen sollte.",
+            "Wir bleiben hier, wenn es der Chef untersagt.",
+            "Wir bleiben hier, wenn es der Chef untersagen sollte.",
+            "Wir bleiben da, falls der Chef es untersagt.",
+            "Wir bleiben da, falls der Chef es untersagen sollte.",
+            "Wir bleiben da, falls der Chef das untersagt.",
+            "Wir bleiben da, falls der Chef das untersagen sollte.",
+            "Wir bleiben da, falls es der Chef untersagt.",
+            "Wir bleiben da, falls es der Chef untersagen sollte.",
+            "Wir bleiben da, wenn der Chef es untersagt.",
+            "Wir bleiben da, wenn der Chef es untersagen sollte.",
+            "Wir bleiben da, wenn der Chef das untersagt.",
+            "Wir bleiben da, wenn der Chef das untersagen sollte.",
+            "Wir bleiben da, wenn es der Chef untersagt.",
+            "Wir bleiben da, wenn es der Chef untersagen sollte."
+          ],
+          "full": "Falls der Chef es untersagt, bleiben wir hier.",
+          "id": "sofern-nichts-dagegen-spricht-t-untersagen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "conjunction-falls"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "einverstaendnis",
+            "unter-der-bedingung-dass"
+          ],
+          "explanation": "«unter der Bedingung, dass» = a condizione che. «Ihr Einverständnis habe ich sogar schriftlich»: il consenso c'è già, per iscritto.",
+          "spoken": "Unsere Nachbarin hat nichts gegen das Fest, aber nur unter der Bedingung, dass wir um elf Uhr die Musik leiser machen. Ihr Einverständnis habe ich sogar schriftlich.",
+          "options": [
+            "La vicina vieta la festa perché teme il rumore.",
+            "La vicina accetta la festa, ma alle undici bisogna abbassare la musica.",
+            "La vicina viene alla festa, ma solo fino alle undici.",
+            "La vicina deve ancora dare il suo consenso scritto."
+          ],
+          "answer": 1,
+          "id": "sofern-nichts-dagegen-spricht-h-einverstaendnis",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "vorschrift",
+            "es-sei-denn"
+          ],
+          "explanation": "Dopo «es sei denn,» soggetto e verbo stanno come in una frase normale: «das Amt macht».",
+          "spoken": "Die Vorschrift gilt für alle, es sei denn, das Amt macht eine Ausnahme.",
+          "answers": [
+            "Die Vorschrift gilt für alle, es sei denn, das Amt macht eine Ausnahme."
+          ],
+          "id": "sofern-nichts-dagegen-spricht-d-vorschrift",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "sollten-sie-fragen-haben",
+      "title": "Se dovesse avere domande",
+      "canDo": "So capire e scrivere una lettera a un ufficio.",
+      "topic": "public",
+      "grammar": "Nelle lettere ufficiali il «se» spesso non si scrive. Si toglie «wenn» e il verbo coniugato, che stava in fondo, passa al primo posto: «Wenn Sie Fragen haben» diventa «Haben Sie Fragen». Con «sollte» la cosa sembra meno probabile, come in italiano «se dovesse»: «Sollten Sie Fragen haben, rufen Sie uns an». La frase principale viene quasi sempre dopo e comincia con il verbo; prima del verbo può stare solo «so» o «dann»: «Ist der Brief falsch, so rufen Sie uns an». Funziona anche con le ipotesi non reali: «Hätte ich Zeit, käme ich gern» = «Wenn ich Zeit hätte, käme ich gern». Attenzione: all'inizio sembra una domanda, ma dopo la virgola arriva la conseguenza.",
+      "grammarTag": "conditional-without-wenn",
+      "intro": {
+        "text": "Verbo + soggetto + …, verbo + soggetto + …: «Sollten Sie Fragen haben, rufen Sie uns an». Senza «wenn».",
+        "examples": [
+          {
+            "text": "Sollten Sie Fragen haben, rufen Sie uns bitte an.",
+            "translation": "Se dovesse avere domande, ci chiami, per favore."
+          },
+          {
+            "text": "Ist die Rechnung falsch, schreiben Sie uns.",
+            "translation": "Se la fattura è sbagliata, ci scriva."
+          },
+          {
+            "text": "Sollte es regnen, bleiben wir zu Hause.",
+            "translation": "Se dovesse piovere, restiamo a casa."
+          },
+          {
+            "text": "Hätte ich mehr Zeit, würde ich dir helfen.",
+            "translation": "Se avessi più tempo, ti aiuterei."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bescheid",
+          "term": "Bescheid",
+          "meaning": "notifica, decisione ufficiale",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Bescheide",
+          "examples": [
+            {
+              "text": "Der Bescheid kam gestern mit der Post.",
+              "translation": "La notifica è arrivata ieri per posta."
+            },
+            {
+              "text": "Ich verstehe diesen Bescheid nicht.",
+              "translation": "Non capisco questa notifica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einspruch",
+          "term": "Einspruch",
+          "meaning": "ricorso, opposizione",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Einsprüche",
+          "examples": [
+            {
+              "text": "Der Einspruch muss schriftlich sein.",
+              "translation": "Il ricorso deve essere scritto."
+            },
+            {
+              "text": "Ihr Einspruch hatte Erfolg.",
+              "translation": "Il suo ricorso ebbe successo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bussgeld",
+          "term": "Bußgeld",
+          "meaning": "multa, sanzione",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Bußgelder",
+          "examples": [
+            {
+              "text": "Das Bußgeld war ziemlich hoch.",
+              "translation": "La multa era piuttosto alta."
+            },
+            {
+              "text": "Wer hier parkt, muss ein Bußgeld zahlen.",
+              "translation": "Chi parcheggia qui deve pagare una multa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sachbearbeiter",
+          "term": "Sachbearbeiter",
+          "meaning": "impiegato che segue la pratica",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Sachbearbeiter",
+          "examples": [
+            {
+              "text": "Der Sachbearbeiter ist heute nicht da.",
+              "translation": "L'impiegato che segue la pratica oggi non c'è."
+            },
+            {
+              "text": "Fragen Sie bitte unseren Sachbearbeiter.",
+              "translation": "Chieda al nostro impiegato, per favore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "aktenzeichen",
+          "term": "Aktenzeichen",
+          "meaning": "numero di protocollo, numero di pratica",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Aktenzeichen",
+          "examples": [
+            {
+              "text": "Das Aktenzeichen steht oben rechts.",
+              "translation": "Il numero di protocollo è in alto a destra."
+            },
+            {
+              "text": "Nennen Sie bitte immer das Aktenzeichen.",
+              "translation": "Indichi sempre il numero di protocollo, per favore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "akte",
+          "term": "Akte",
+          "meaning": "fascicolo, pratica",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Akten",
+          "examples": [
+            {
+              "text": "Die Akte liegt auf dem Tisch.",
+              "translation": "Il fascicolo è sul tavolo."
+            },
+            {
+              "text": "Er sucht seit Stunden eine Akte.",
+              "translation": "Cerca un fascicolo da ore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rueckerstattung",
+          "term": "Rückerstattung",
+          "meaning": "rimborso",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Rückerstattungen",
+          "examples": [
+            {
+              "text": "Die Rückerstattung dauert zwei Wochen.",
+              "translation": "Il rimborso richiede due settimane."
+            },
+            {
+              "text": "Ich warte noch auf die Rückerstattung.",
+              "translation": "Aspetto ancora il rimborso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erheben",
+          "term": "erheben",
+          "meaning": "sollevare (Einspruch erheben: fare ricorso); riscuotere (Steuern erheben)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erhoben",
+          "preterite": "erhob",
+          "examples": [
+            {
+              "text": "Sie erhob Einspruch gegen den Bescheid.",
+              "translation": "Fece ricorso contro la notifica."
+            },
+            {
+              "text": "Die Stadt erhebt eine neue Steuer.",
+              "translation": "Il comune riscuote una nuova tassa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "richten",
+          "term": "richten",
+          "meaning": "sich richten: rivolgersi (an + accusativo); dipendere (nach + dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gerichtet",
+          "preterite": "richtete",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "an"
+          },
+          "examples": [
+            {
+              "text": "Der Brief richtet sich an alle Kunden.",
+              "translation": "La lettera si rivolge a tutti i clienti."
+            },
+            {
+              "text": "Der Preis richtet sich nach der Größe.",
+              "translation": "Il prezzo dipende dalla grandezza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "eingehen",
+          "term": "eingehen",
+          "meaning": "pervenire, arrivare; affrontare, prendere in considerazione (auf + accusativo)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "eingegangen",
+          "preterite": "ging ein",
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Ihr Brief ist gestern bei uns eingegangen.",
+              "translation": "La Sua lettera ci è pervenuta ieri."
+            },
+            {
+              "text": "Sie ging auf meine Frage nicht ein.",
+              "translation": "Non prese in considerazione la mia domanda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vorlegen",
+          "term": "vorlegen",
+          "meaning": "presentare, esibire (a qualcuno: dativo)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "vorgelegt",
+          "preterite": "legte vor",
+          "examples": [
+            {
+              "text": "Sie müssen Ihren Ausweis vorlegen.",
+              "translation": "Deve esibire il Suo documento."
+            },
+            {
+              "text": "Er legte dem Chef den Plan vor.",
+              "translation": "Presentò il piano al capo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "begleichen",
+          "term": "begleichen",
+          "meaning": "saldare, pagare (formale)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beglichen",
+          "preterite": "beglich",
+          "examples": [
+            {
+              "text": "Bitte begleichen Sie die Rechnung bis Freitag.",
+              "translation": "Saldi la fattura entro venerdì, per favore."
+            },
+            {
+              "text": "Er hat alle Schulden beglichen.",
+              "translation": "Ha saldato tutti i debiti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erteilen",
+          "term": "erteilen",
+          "meaning": "rilasciare, dare in modo ufficiale",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erteilt",
+          "preterite": "erteilte",
+          "examples": [
+            {
+              "text": "Das Amt hat die Genehmigung erteilt.",
+              "translation": "L'ufficio ha rilasciato l'autorizzazione."
+            },
+            {
+              "text": "Darüber erteilen wir keine Auskunft.",
+              "translation": "Su questo non diamo informazioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gebuehrenpflichtig",
+          "term": "gebührenpflichtig",
+          "meaning": "a pagamento, soggetto a tariffa",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Dieser Parkplatz ist gebührenpflichtig.",
+              "translation": "Questo parcheggio è a pagamento."
+            },
+            {
+              "text": "Das ist eine gebührenpflichtige Nummer.",
+              "translation": "È un numero a pagamento."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ordnungsgemaess",
+          "term": "ordnungsgemäß",
+          "meaning": "regolare, a norma",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Auto war ordnungsgemäß geparkt.",
+              "translation": "L'auto era parcheggiata regolarmente."
+            },
+            {
+              "text": "Wir brauchen eine ordnungsgemäße Rechnung.",
+              "translation": "Abbiamo bisogno di una fattura regolare."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "aktenzeichen"
+          ],
+          "explanation": "Il verbo al primo posto sostituisce «wenn»: mai tutti e due. Dopo la virgola la frase principale comincia con il verbo: «nennen Sie».",
+          "prompt": "«Se dovesse scriverci, indichi il numero di protocollo.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Wenn sollten Sie uns schreiben, nennen Sie bitte das Aktenzeichen.",
+            "Sollten Sie uns schreiben, nennen Sie bitte das Aktenzeichen.",
+            "Sollten Sie uns zu schreiben, nennen Sie bitte das Aktenzeichen.",
+            "Sollten Sie uns schreiben, Sie nennen bitte das Aktenzeichen."
+          ],
+          "answer": 1,
+          "id": "sollten-sie-fragen-haben-c-aktenzeichen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "eingehen"
+          ],
+          "explanation": "Senza «wenn» il verbo coniugato sta al primo posto: «Sollte Ihr Brief …». Il soggetto è singolare: «sollte».",
+          "prompt": "___ Ihr Brief nicht bis Montag eingehen, rufen wir Sie an. (sollen: «se dovesse»)",
+          "answers": [
+            "Sollte"
+          ],
+          "full": "Sollte Ihr Brief nicht bis Montag eingehen, rufen wir Sie an.",
+          "id": "sollten-sie-fragen-haben-f-eingehen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Wenn",
+            "Sollten",
+            "Sollen"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bescheid",
+            "einspruch"
+          ],
+          "explanation": "«Wenn der Bescheid falsch ist» → «Ist der Bescheid falsch». Si dice «Einspruch erheben» o «Einspruch einlegen».",
+          "prompt": "Se la notifica è sbagliata, Lei può fare ricorso. (senza «wenn»)",
+          "answers": [
+            "Ist der Bescheid falsch, können Sie Einspruch erheben.",
+            "Ist der Bescheid falsch, können Sie Einspruch einlegen.",
+            "Ist der Bescheid falsch, so können Sie Einspruch erheben.",
+            "Ist der Bescheid falsch, so können Sie Einspruch einlegen.",
+            "Ist der Bescheid falsch, dann können Sie Einspruch erheben.",
+            "Ist der Bescheid falsch, dann können Sie Einspruch einlegen.",
+            "Sollte der Bescheid falsch sein, können Sie Einspruch erheben.",
+            "Sollte der Bescheid falsch sein, können Sie Einspruch einlegen.",
+            "Sollte der Bescheid falsch sein, so können Sie Einspruch erheben.",
+            "Sollte der Bescheid falsch sein, so können Sie Einspruch einlegen.",
+            "Sollte der Bescheid falsch sein, dann können Sie Einspruch erheben.",
+            "Sollte der Bescheid falsch sein, dann können Sie Einspruch einlegen."
+          ],
+          "full": "Ist der Bescheid falsch, können Sie Einspruch erheben.",
+          "id": "sollten-sie-fragen-haben-t-einspruch",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "akte"
+          ],
+          "explanation": "Ipotesi non reale: il fascicolo non c'è. Konjunktiv II in tutte e due le parti: «hätte», «könnte».",
+          "prompt": "Quale forma manca? «Wenn ich die Akte hier hätte, ___ ich Ihnen sofort antworten.»",
+          "optionsIn": "learned",
+          "options": [
+            "konnte",
+            "kann",
+            "können",
+            "könnte"
+          ],
+          "answer": 3,
+          "id": "sollten-sie-fragen-haben-c-akte",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "conditional-unreal"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "bussgeld",
+            "begleichen"
+          ],
+          "explanation": "«Wird das Bußgeld nicht beglichen, kommt die Sache vor Gericht.» Senza «wenn»: il verbo coniugato è la prima parola di tutte e due le parti.",
+          "prompt": "Se la multa non viene saldata, la cosa finisce in tribunale.",
+          "words": [
+            "Bußgeld",
+            "die",
+            "Wird",
+            "das",
+            "kommt",
+            "beglichen",
+            "nicht",
+            "Gericht",
+            "vor",
+            "Sache"
+          ],
+          "answer": [
+            "Wird",
+            "das",
+            "Bußgeld",
+            "nicht",
+            "beglichen",
+            "kommt",
+            "die",
+            "Sache",
+            "vor",
+            "Gericht"
+          ],
+          "orders": [
+            [
+              "die",
+              "Sache",
+              "kommt",
+              "vor",
+              "Gericht",
+              "Wird",
+              "das",
+              "Bußgeld",
+              "nicht",
+              "beglichen"
+            ]
+          ],
+          "id": "sollten-sie-fragen-haben-r-begleichen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "vorlegen"
+          ],
+          "explanation": "Prima viene la frase con «wenn», poi il verbo della principale e solo dopo il soggetto: «bekommen Sie».",
+          "prompt": "Wenn Sie Ihren Ausweis vorlegen, ___ das Paket. (ottiene: due parole, bekommen)",
+          "answers": [
+            "bekommen Sie"
+          ],
+          "full": "Wenn Sie Ihren Ausweis vorlegen, bekommen Sie das Paket.",
+          "id": "sollten-sie-fragen-haben-f-vorlegen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Sie bekommen",
+            "bekommt Sie",
+            "Sie bekommt"
+          ],
+          "grammarTag": "subordinate-first"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "rueckerstattung"
+          ],
+          "explanation": "Ipotesi non reale: «wäre» e «würden … bekommen». Giusto anche senza «wenn»: «Wäre die Rechnung falsch, …».",
+          "prompt": "Se la fattura fosse sbagliata, riceveremmo un rimborso.",
+          "answers": [
+            "Wenn die Rechnung falsch wäre, würden wir eine Rückerstattung bekommen.",
+            "Wenn die Rechnung falsch wäre, würden wir eine Rückerstattung erhalten.",
+            "Wenn die Rechnung falsch wäre, bekämen wir eine Rückerstattung.",
+            "Wenn die Rechnung falsch wäre, erhielten wir eine Rückerstattung.",
+            "Wenn die Rechnung falsch wäre, dann würden wir eine Rückerstattung bekommen.",
+            "Wenn die Rechnung falsch wäre, dann würden wir eine Rückerstattung erhalten.",
+            "Wenn die Rechnung falsch wäre, dann bekämen wir eine Rückerstattung.",
+            "Wenn die Rechnung falsch wäre, dann erhielten wir eine Rückerstattung.",
+            "Falls die Rechnung falsch wäre, würden wir eine Rückerstattung bekommen.",
+            "Falls die Rechnung falsch wäre, würden wir eine Rückerstattung erhalten.",
+            "Falls die Rechnung falsch wäre, bekämen wir eine Rückerstattung.",
+            "Falls die Rechnung falsch wäre, erhielten wir eine Rückerstattung.",
+            "Falls die Rechnung falsch wäre, dann würden wir eine Rückerstattung bekommen.",
+            "Falls die Rechnung falsch wäre, dann würden wir eine Rückerstattung erhalten.",
+            "Falls die Rechnung falsch wäre, dann bekämen wir eine Rückerstattung.",
+            "Falls die Rechnung falsch wäre, dann erhielten wir eine Rückerstattung.",
+            "Wäre die Rechnung falsch, würden wir eine Rückerstattung bekommen.",
+            "Wäre die Rechnung falsch, würden wir eine Rückerstattung erhalten.",
+            "Wäre die Rechnung falsch, bekämen wir eine Rückerstattung.",
+            "Wäre die Rechnung falsch, erhielten wir eine Rückerstattung.",
+            "Wäre die Rechnung falsch, dann würden wir eine Rückerstattung bekommen.",
+            "Wäre die Rechnung falsch, dann würden wir eine Rückerstattung erhalten.",
+            "Wäre die Rechnung falsch, dann bekämen wir eine Rückerstattung.",
+            "Wäre die Rechnung falsch, dann erhielten wir eine Rückerstattung.",
+            "Wäre die Rechnung falsch, so würden wir eine Rückerstattung bekommen.",
+            "Wäre die Rechnung falsch, so würden wir eine Rückerstattung erhalten.",
+            "Wäre die Rechnung falsch, so bekämen wir eine Rückerstattung.",
+            "Wäre die Rechnung falsch, so erhielten wir eine Rückerstattung.",
+            "Wir würden eine Rückerstattung bekommen, wenn die Rechnung falsch wäre.",
+            "Wir würden eine Rückerstattung bekommen, falls die Rechnung falsch wäre.",
+            "Wir würden eine Rückerstattung erhalten, wenn die Rechnung falsch wäre.",
+            "Wir würden eine Rückerstattung erhalten, falls die Rechnung falsch wäre.",
+            "Wir bekämen eine Rückerstattung, wenn die Rechnung falsch wäre.",
+            "Wir bekämen eine Rückerstattung, falls die Rechnung falsch wäre.",
+            "Wir erhielten eine Rückerstattung, wenn die Rechnung falsch wäre.",
+            "Wir erhielten eine Rückerstattung, falls die Rechnung falsch wäre."
+          ],
+          "full": "Wenn die Rechnung falsch wäre, würden wir eine Rückerstattung bekommen.",
+          "id": "sollten-sie-fragen-haben-t-rueckerstattung",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "conditional-unreal"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "richten"
+          ],
+          "explanation": "«sich richten nach» + dativo = dipendere da. «sich richten an» + accusativo = rivolgersi a.",
+          "prompt": "«Das Bußgeld richtet sich nach der Geschwindigkeit.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "L'importo della multa dipende dalla velocità.",
+            "La multa va pagata il più in fretta possibile.",
+            "La multa è indirizzata a chi va troppo veloce.",
+            "La velocità non conta per la multa."
+          ],
+          "answer": 0,
+          "id": "sollten-sie-fragen-haben-c-richten",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ordnungsgemaess",
+            "erteilen"
+          ],
+          "explanation": "«Wenn alles ordnungsgemäß ist, erteilen wir die Genehmigung.» La secondaria occupa il primo posto, quindi segue subito il verbo.",
+          "prompt": "Se tutto è a norma, rilasciamo l'autorizzazione.",
+          "words": [
+            "erteilen",
+            "alles",
+            "Wenn",
+            "Genehmigung",
+            "ordnungsgemäß",
+            "die",
+            "ist",
+            "wir"
+          ],
+          "answer": [
+            "Wenn",
+            "alles",
+            "ordnungsgemäß",
+            "ist",
+            "erteilen",
+            "wir",
+            "die",
+            "Genehmigung"
+          ],
+          "orders": [
+            [
+              "wir",
+              "erteilen",
+              "die",
+              "Genehmigung",
+              "Wenn",
+              "alles",
+              "ordnungsgemäß",
+              "ist"
+            ]
+          ],
+          "id": "sollten-sie-fragen-haben-r-ordnungsgemaess",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "subordinate-first"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "sachbearbeiter"
+          ],
+          "explanation": "«Wenn Sie noch Fragen haben» → «Haben Sie noch Fragen». Dopo la virgola non c'è una domanda, ma la conseguenza.",
+          "prompt": "___ Sie noch Fragen, hilft Ihnen der Sachbearbeiter gern. (avere)",
+          "answers": [
+            "Haben"
+          ],
+          "full": "Haben Sie noch Fragen, hilft Ihnen der Sachbearbeiter gern.",
+          "id": "sollten-sie-fragen-haben-f-sachbearbeiter",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Hat",
+            "Wenn",
+            "Habt"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gebuehrenpflichtig"
+          ],
+          "explanation": "«Sollte» al primo posto = se dovesse. L'infinito «sein» chiude la prima parte, poi la principale comincia con il verbo.",
+          "prompt": "Se il parcheggio dovesse essere a pagamento, prendiamo il treno. (sollte)",
+          "answers": [
+            "Sollte der Parkplatz gebührenpflichtig sein, nehmen wir den Zug.",
+            "Sollte der Parkplatz gebührenpflichtig sein, nehmen wir die Bahn.",
+            "Sollte der Parkplatz gebührenpflichtig sein, fahren wir mit dem Zug.",
+            "Sollte der Parkplatz gebührenpflichtig sein, fahren wir mit der Bahn.",
+            "Sollte der Parkplatz gebührenpflichtig sein, dann nehmen wir den Zug.",
+            "Sollte der Parkplatz gebührenpflichtig sein, dann nehmen wir die Bahn.",
+            "Sollte der Parkplatz gebührenpflichtig sein, dann fahren wir mit dem Zug.",
+            "Sollte der Parkplatz gebührenpflichtig sein, dann fahren wir mit der Bahn.",
+            "Sollte der Parkplatz gebührenpflichtig sein, so nehmen wir den Zug.",
+            "Sollte der Parkplatz gebührenpflichtig sein, so nehmen wir die Bahn.",
+            "Sollte der Parkplatz gebührenpflichtig sein, so fahren wir mit dem Zug.",
+            "Sollte der Parkplatz gebührenpflichtig sein, so fahren wir mit der Bahn.",
+            "Wenn der Parkplatz gebührenpflichtig sein sollte, nehmen wir den Zug.",
+            "Wenn der Parkplatz gebührenpflichtig sein sollte, nehmen wir die Bahn.",
+            "Wenn der Parkplatz gebührenpflichtig sein sollte, fahren wir mit dem Zug.",
+            "Wenn der Parkplatz gebührenpflichtig sein sollte, fahren wir mit der Bahn.",
+            "Wenn der Parkplatz gebührenpflichtig sein sollte, dann nehmen wir den Zug.",
+            "Wenn der Parkplatz gebührenpflichtig sein sollte, dann nehmen wir die Bahn.",
+            "Wenn der Parkplatz gebührenpflichtig sein sollte, dann fahren wir mit dem Zug.",
+            "Wenn der Parkplatz gebührenpflichtig sein sollte, dann fahren wir mit der Bahn.",
+            "Falls der Parkplatz gebührenpflichtig sein sollte, nehmen wir den Zug.",
+            "Falls der Parkplatz gebührenpflichtig sein sollte, nehmen wir die Bahn.",
+            "Falls der Parkplatz gebührenpflichtig sein sollte, fahren wir mit dem Zug.",
+            "Falls der Parkplatz gebührenpflichtig sein sollte, fahren wir mit der Bahn.",
+            "Falls der Parkplatz gebührenpflichtig sein sollte, dann nehmen wir den Zug.",
+            "Falls der Parkplatz gebührenpflichtig sein sollte, dann nehmen wir die Bahn.",
+            "Falls der Parkplatz gebührenpflichtig sein sollte, dann fahren wir mit dem Zug.",
+            "Falls der Parkplatz gebührenpflichtig sein sollte, dann fahren wir mit der Bahn.",
+            "Wir nehmen den Zug, wenn der Parkplatz gebührenpflichtig sein sollte.",
+            "Wir nehmen den Zug, falls der Parkplatz gebührenpflichtig sein sollte.",
+            "Wir nehmen die Bahn, wenn der Parkplatz gebührenpflichtig sein sollte.",
+            "Wir nehmen die Bahn, falls der Parkplatz gebührenpflichtig sein sollte.",
+            "Wir fahren mit dem Zug, wenn der Parkplatz gebührenpflichtig sein sollte.",
+            "Wir fahren mit dem Zug, falls der Parkplatz gebührenpflichtig sein sollte.",
+            "Wir fahren mit der Bahn, wenn der Parkplatz gebührenpflichtig sein sollte.",
+            "Wir fahren mit der Bahn, falls der Parkplatz gebührenpflichtig sein sollte."
+          ],
+          "full": "Sollte der Parkplatz gebührenpflichtig sein, nehmen wir den Zug.",
+          "id": "sollten-sie-fragen-haben-t-gebuehrenpflichtig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "erheben",
+            "sachbearbeiter"
+          ],
+          "explanation": "«Sollten Sie … wollen» = se dovesse volere. Le due settimane valgono per il ricorso, che va mandato per lettera.",
+          "spoken": "Sollten Sie gegen das Bußgeld Einspruch erheben wollen, haben Sie zwei Wochen Zeit. Schicken Sie den Brief bitte direkt an den Sachbearbeiter.",
+          "options": [
+            "La multa va pagata entro due settimane.",
+            "Il ricorso si fa per telefono con l'impiegato.",
+            "Per fare ricorso ci sono due settimane di tempo.",
+            "Contro questa multa non si può fare ricorso."
+          ],
+          "answer": 2,
+          "id": "sollten-sie-fragen-haben-h-erheben",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "akte"
+          ],
+          "explanation": "«Sollten Sie … brauchen» = se dovesse avere bisogno. Poi l'imperativo di cortesia: «rufen Sie … an».",
+          "spoken": "Sollten Sie die Akte brauchen, rufen Sie uns bitte an.",
+          "answers": [
+            "Sollten Sie die Akte brauchen, rufen Sie uns bitte an."
+          ],
+          "id": "sollten-sie-fragen-haben-d-akte",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "gemaess-der-verordnung",
+      "title": "Conformemente al regolamento",
+      "canDo": "So orientarmi in un testo ufficiale.",
+      "topic": "public",
+      "grammar": "I testi ufficiali usano preposizioni che nella lingua parlata si sentono poco. Quattro vogliono il genitivo: «anhand» = in base a, per mezzo di; «mithilfe» = con l'aiuto di; «hinsichtlich» = riguardo a; «bezüglich» = in merito a. «gemäß» = conformemente a vuole invece il dativo: «gemäß der Verordnung», «gemäß dem Vertrag». «gemäß» può stare anche dopo il nome: «dem Vertrag gemäß». Il nome dopo «anhand» indica ciò che si usa per capire o per provare qualcosa: «anhand der Fotos». Quando il gruppo con la preposizione apre la frase, il verbo viene subito dopo: «Gemäß der Verordnung ist das verboten». Nel parlato al posto di «hinsichtlich» e «bezüglich» si dice di solito «was … betrifft» o semplicemente «zu»: «eine Frage zum Preis».",
+      "grammarTag": "prepositions-formal",
+      "intro": {
+        "text": "«anhand, mithilfe, hinsichtlich, bezüglich» + genitivo: «hinsichtlich des Preises». «gemäß» + dativo: «gemäß dem Vertrag».",
+        "examples": [
+          {
+            "text": "Gemäß der Verordnung ist das verboten.",
+            "translation": "Secondo il regolamento ciò è vietato."
+          },
+          {
+            "text": "Anhand der Fotos fand man den Täter.",
+            "translation": "In base alle foto si trovò il colpevole."
+          },
+          {
+            "text": "Mithilfe eines Anwalts gewann sie den Prozess.",
+            "translation": "Con l'aiuto di un avvocato vinse il processo."
+          },
+          {
+            "text": "Hinsichtlich des Preises sind wir uns einig.",
+            "translation": "Riguardo al prezzo siamo d'accordo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "gemaess",
+          "term": "gemäß",
+          "meaning": "conformemente a, secondo (+ dativo; anche dopo il nome)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Gemäß dem Vertrag zahlen wir am Ende des Monats.",
+              "translation": "Secondo il contratto paghiamo alla fine del mese."
+            },
+            {
+              "text": "Sie haben den Regeln gemäß gehandelt.",
+              "translation": "Hanno agito conformemente alle regole."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "anhand",
+          "term": "anhand",
+          "meaning": "in base a, per mezzo di (+ genitivo)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sie erklärt das anhand eines Beispiels.",
+              "translation": "Lo spiega per mezzo di un esempio."
+            },
+            {
+              "text": "Anhand der Karte haben wir den Weg gefunden.",
+              "translation": "In base alla cartina abbiamo trovato la strada."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "mithilfe",
+          "term": "mithilfe",
+          "meaning": "con l'aiuto di (+ genitivo; anche «mit Hilfe»)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Mithilfe der Kollegen wurde er schnell fertig.",
+              "translation": "Con l'aiuto dei colleghi finì presto."
+            },
+            {
+              "text": "Sie übersetzt den Text mithilfe eines Wörterbuchs.",
+              "translation": "Traduce il testo con l'aiuto di un dizionario."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "hinsichtlich",
+          "term": "hinsichtlich",
+          "meaning": "riguardo a, per quanto riguarda (+ genitivo)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Es gibt noch Fragen hinsichtlich der Kosten.",
+              "translation": "Ci sono ancora domande riguardo ai costi."
+            },
+            {
+              "text": "Hinsichtlich der Größe gibt es keinen Unterschied.",
+              "translation": "Per quanto riguarda la grandezza non c'è differenza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "preposition",
+          "id": "bezueglich",
+          "term": "bezüglich",
+          "meaning": "in merito a (+ genitivo)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Bezüglich Ihrer Frage habe ich gute Nachrichten.",
+              "translation": "In merito alla Sua domanda ho buone notizie."
+            },
+            {
+              "text": "Bezüglich des Termins rufe ich Sie morgen an.",
+              "translation": "In merito all'appuntamento La chiamo domani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verordnung",
+          "term": "Verordnung",
+          "meaning": "ordinanza, regolamento",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Verordnungen",
+          "examples": [
+            {
+              "text": "Die neue Verordnung gilt ab Montag.",
+              "translation": "La nuova ordinanza vale da lunedì."
+            },
+            {
+              "text": "Es gibt eine Verordnung gegen Lärm.",
+              "translation": "C'è un'ordinanza contro il rumore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "paragraf",
+          "term": "Paragraf",
+          "meaning": "paragrafo, articolo di legge",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Paragrafen",
+          "examples": [
+            {
+              "text": "Lesen Sie bitte Paragraf drei.",
+              "translation": "Legga il paragrafo tre, per favore."
+            },
+            {
+              "text": "Dieser Paragraf ist schwer zu verstehen.",
+              "translation": "Questo articolo è difficile da capire."
+            }
+          ],
+          "genitive": "Paragrafen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verfassung",
+          "term": "Verfassung",
+          "meaning": "costituzione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Verfassungen",
+          "examples": [
+            {
+              "text": "Die Verfassung schützt die Freiheit.",
+              "translation": "La costituzione protegge la libertà."
+            },
+            {
+              "text": "Das steht in der Verfassung.",
+              "translation": "Questo sta scritto nella costituzione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausschuss",
+          "term": "Ausschuss",
+          "meaning": "commissione, comitato",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Ausschüsse",
+          "examples": [
+            {
+              "text": "Der Ausschuss trifft sich heute.",
+              "translation": "La commissione si riunisce oggi."
+            },
+            {
+              "text": "Sie arbeitet in zwei Ausschüssen mit.",
+              "translation": "Lavora in due commissioni."
+            }
+          ],
+          "genitive": "Ausschusses"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sachverhalt",
+          "term": "Sachverhalt",
+          "meaning": "stato dei fatti",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Sachverhalte",
+          "examples": [
+            {
+              "text": "Der Sachverhalt ist noch nicht klar.",
+              "translation": "I fatti non sono ancora chiari."
+            },
+            {
+              "text": "Können Sie mir den Sachverhalt erklären?",
+              "translation": "Può spiegarmi come stanno i fatti?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erlassen",
+          "term": "erlassen",
+          "meaning": "emanare; condonare (a qualcuno: dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erlassen",
+          "preterite": "erließ",
+          "present": {
+            "du": "erlässt",
+            "er": "erlässt"
+          },
+          "examples": [
+            {
+              "text": "Die Regierung erließ ein neues Gesetz.",
+              "translation": "Il governo emanò una nuova legge."
+            },
+            {
+              "text": "Man hat ihm die Strafe erlassen.",
+              "translation": "Gli hanno condonato la pena."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "regeln",
+          "term": "regeln",
+          "meaning": "regolare; sistemare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geregelt",
+          "preterite": "regelte",
+          "examples": [
+            {
+              "text": "Das Gesetz regelt die Arbeitszeit.",
+              "translation": "La legge regola l'orario di lavoro."
+            },
+            {
+              "text": "Das habe ich schon geregelt.",
+              "translation": "L'ho già sistemato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "festlegen",
+          "term": "festlegen",
+          "meaning": "stabilire, fissare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "festgelegt",
+          "preterite": "legte fest",
+          "examples": [
+            {
+              "text": "Wir müssen noch einen Termin festlegen.",
+              "translation": "Dobbiamo ancora fissare un appuntamento."
+            },
+            {
+              "text": "Der Preis wurde gestern festgelegt.",
+              "translation": "Il prezzo è stato stabilito ieri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "rechtlich",
+          "term": "rechtlich",
+          "meaning": "giuridico, legale",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Rechtlich ist das kein Problem.",
+              "translation": "Dal punto di vista legale non è un problema."
+            },
+            {
+              "text": "Sie braucht rechtliche Hilfe.",
+              "translation": "Ha bisogno di assistenza legale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "amtlich",
+          "term": "amtlich",
+          "meaning": "ufficiale",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das amtliche Ergebnis kommt morgen.",
+              "translation": "Il risultato ufficiale arriva domani."
+            },
+            {
+              "text": "Jetzt ist es amtlich: Die Schule wird gebaut.",
+              "translation": "Ora è ufficiale: la scuola si costruisce."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "gemaess",
+            "verordnung"
+          ],
+          "explanation": "«gemäß» + dativo: «der Verordnung». Il gruppo occupa il primo posto, poi viene il verbo: «darf man».",
+          "prompt": "«Secondo l'ordinanza, qui non si può parcheggiare.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Gemäß die Verordnung darf man hier nicht parken.",
+            "Gemäß der Verordnung man darf hier nicht parken.",
+            "Gemäß von der Verordnung darf man hier nicht parken.",
+            "Gemäß der Verordnung darf man hier nicht parken."
+          ],
+          "answer": 3,
+          "id": "gemaess-der-verordnung-c-gemaess",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "anhand"
+          ],
+          "explanation": "«anhand» + genitivo: «eines Fotos». Dice con quale mezzo si è riconosciuto il colpevole.",
+          "prompt": "Die Polizei hat den Täter ___ eines Fotos gefunden. (in base a: «an…»)",
+          "answers": [
+            "anhand"
+          ],
+          "full": "Die Polizei hat den Täter anhand eines Fotos gefunden.",
+          "id": "gemaess-der-verordnung-f-anhand",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "gemäß",
+            "bezüglich",
+            "statt"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "hinsichtlich"
+          ],
+          "explanation": "«hinsichtlich» + genitivo: «der Kosten», plurale. «noch keine» = non ancora una.",
+          "prompt": "Riguardo ai costi non c'è ancora una decisione. (hinsichtlich)",
+          "answers": [
+            "Hinsichtlich der Kosten gibt es noch keine Entscheidung.",
+            "Es gibt hinsichtlich der Kosten noch keine Entscheidung.",
+            "Es gibt noch keine Entscheidung hinsichtlich der Kosten.",
+            "Noch gibt es keine Entscheidung hinsichtlich der Kosten."
+          ],
+          "full": "Hinsichtlich der Kosten gibt es noch keine Entscheidung.",
+          "id": "gemaess-der-verordnung-t-hinsichtlich",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ausschuss"
+          ],
+          "explanation": "«innerhalb» + genitivo: «des Ausschusses», con «-es» dopo «ss».",
+          "prompt": "Quale forma manca? «Innerhalb ___ gab es Streit.» (der Ausschuss)",
+          "optionsIn": "learned",
+          "options": [
+            "dem Ausschuss",
+            "des Ausschusses",
+            "den Ausschuss",
+            "der Ausschuss"
+          ],
+          "answer": 1,
+          "id": "gemaess-der-verordnung-c-ausschuss",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "genitive-prepositions"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gemaess",
+            "paragraf"
+          ],
+          "explanation": "«gemäß» + dativo: «diesem». «Paragraf» prende «-en» in tutti i casi tranne il nominativo singolare.",
+          "prompt": "Secondo questo articolo di legge ciò non è ammesso.",
+          "words": [
+            "diesem",
+            "zulässig",
+            "Gemäß",
+            "nicht",
+            "Paragrafen",
+            "das",
+            "ist"
+          ],
+          "answer": [
+            "Gemäß",
+            "diesem",
+            "Paragrafen",
+            "ist",
+            "das",
+            "nicht",
+            "zulässig"
+          ],
+          "orders": [
+            [
+              "das",
+              "ist",
+              "Gemäß",
+              "diesem",
+              "Paragrafen",
+              "nicht",
+              "zulässig"
+            ],
+            [
+              "diesem",
+              "Paragrafen",
+              "Gemäß",
+              "ist",
+              "das",
+              "nicht",
+              "zulässig"
+            ],
+            [
+              "das",
+              "ist",
+              "diesem",
+              "Paragrafen",
+              "Gemäß",
+              "nicht",
+              "zulässig"
+            ]
+          ],
+          "id": "gemaess-der-verordnung-r-paragraf",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "bezueglich"
+          ],
+          "explanation": "«bezüglich» + genitivo: «Ihres Briefes». La «-es» di «Briefes» mostra il caso.",
+          "prompt": "Bezüglich ___ Briefes habe ich noch eine Frage. (Ihr)",
+          "answers": [
+            "Ihres"
+          ],
+          "full": "Bezüglich Ihres Briefes habe ich noch eine Frage.",
+          "id": "gemaess-der-verordnung-f-bezueglich",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Ihrem",
+            "Ihr",
+            "Ihren"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verfassung"
+          ],
+          "explanation": "«aufgrund» + genitivo: «der Verfassung». Più formale di «wegen».",
+          "prompt": "A causa della costituzione questa legge non è possibile.",
+          "answers": [
+            "Aufgrund der Verfassung ist dieses Gesetz nicht möglich.",
+            "Aufgrund der Verfassung ist das Gesetz nicht möglich.",
+            "Auf Grund der Verfassung ist dieses Gesetz nicht möglich.",
+            "Auf Grund der Verfassung ist das Gesetz nicht möglich.",
+            "Wegen der Verfassung ist dieses Gesetz nicht möglich.",
+            "Wegen der Verfassung ist das Gesetz nicht möglich.",
+            "Dieses Gesetz ist aufgrund der Verfassung nicht möglich.",
+            "Dieses Gesetz ist auf Grund der Verfassung nicht möglich.",
+            "Dieses Gesetz ist wegen der Verfassung nicht möglich.",
+            "Das Gesetz ist aufgrund der Verfassung nicht möglich.",
+            "Das Gesetz ist auf Grund der Verfassung nicht möglich.",
+            "Das Gesetz ist wegen der Verfassung nicht möglich."
+          ],
+          "full": "Aufgrund der Verfassung ist dieses Gesetz nicht möglich.",
+          "id": "gemaess-der-verordnung-t-verfassung",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "nominalisation-cause-contrast"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "sachverhalt",
+            "anhand"
+          ],
+          "explanation": "«anhand der Akten» = per mezzo dei fascicoli. Quello che si esamina è «den Sachverhalt», l'accusativo.",
+          "prompt": "«Der Ausschuss prüft den Sachverhalt anhand der Akten.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "La commissione controlla se i fascicoli sono in ordine.",
+            "La commissione esamina i fatti senza leggere i fascicoli.",
+            "La commissione esamina i fatti servendosi dei fascicoli.",
+            "La commissione consegna i fascicoli e poi decide."
+          ],
+          "answer": 2,
+          "id": "gemaess-der-verordnung-c-sachverhalt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "festlegen"
+          ],
+          "explanation": "«während» + genitivo: «der Besprechung». Il soggetto è «zwei Termine», plurale: «wurden».",
+          "prompt": "Durante la riunione sono stati fissati due appuntamenti.",
+          "words": [
+            "der",
+            "Termine",
+            "Besprechung",
+            "festgelegt",
+            "wurden",
+            "Während",
+            "zwei"
+          ],
+          "answer": [
+            "Während",
+            "der",
+            "Besprechung",
+            "wurden",
+            "zwei",
+            "Termine",
+            "festgelegt"
+          ],
+          "orders": [
+            [
+              "zwei",
+              "Termine",
+              "wurden",
+              "Während",
+              "der",
+              "Besprechung",
+              "festgelegt"
+            ]
+          ],
+          "id": "gemaess-der-verordnung-r-festlegen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "genitive-prepositions"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "amtlich"
+          ],
+          "explanation": "«trotz» e, più formale, «ungeachtet» + genitivo: «der amtlichen Warnung». Contrasto: sono andati lo stesso.",
+          "prompt": "___ der amtlichen Warnung gingen viele Leute ans Meer. (nonostante)",
+          "answers": [
+            "Trotz",
+            "Ungeachtet"
+          ],
+          "full": "Trotz der amtlichen Warnung gingen viele Leute ans Meer.",
+          "id": "gemaess-der-verordnung-f-amtlich",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Wegen",
+            "Obwohl",
+            "Aufgrund"
+          ],
+          "grammarTag": "nominalisation-cause-contrast"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "mithilfe",
+            "regeln"
+          ],
+          "explanation": "«mithilfe» + genitivo: «eines Anwalts». Si scrive anche in due parole: «mit Hilfe».",
+          "prompt": "Ho sistemato la cosa con l'aiuto di un avvocato. (regeln)",
+          "answers": [
+            "Ich habe die Sache mithilfe eines Anwalts geregelt.",
+            "Ich habe die Sache mit Hilfe eines Anwalts geregelt.",
+            "Ich habe die Sache mit der Hilfe eines Anwalts geregelt.",
+            "Ich habe das mithilfe eines Anwalts geregelt.",
+            "Ich habe das mit Hilfe eines Anwalts geregelt.",
+            "Ich habe das mit der Hilfe eines Anwalts geregelt.",
+            "Mithilfe eines Anwalts habe ich die Sache geregelt.",
+            "Mithilfe eines Anwalts habe ich das geregelt.",
+            "Mit Hilfe eines Anwalts habe ich die Sache geregelt.",
+            "Mit Hilfe eines Anwalts habe ich das geregelt.",
+            "Mit der Hilfe eines Anwalts habe ich die Sache geregelt.",
+            "Mit der Hilfe eines Anwalts habe ich das geregelt."
+          ],
+          "full": "Ich habe die Sache mithilfe eines Anwalts geregelt.",
+          "id": "gemaess-der-verordnung-t-regeln",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "erlassen",
+            "verordnung"
+          ],
+          "explanation": "«nur noch Anwohner» = ormai solo i residenti. «erst ab Januar» = solo a partire da gennaio, quindi non ancora.",
+          "spoken": "Die Stadt hat eine neue Verordnung erlassen. Gemäß Paragraf zwei dürfen dort nur noch Anwohner parken. Das gilt aber erst ab Januar.",
+          "options": [
+            "Da gennaio lì potranno parcheggiare solo i residenti.",
+            "Da gennaio lì potranno parcheggiare tutti.",
+            "I residenti non possono più parcheggiare lì.",
+            "L'ordinanza vale già adesso per i residenti."
+          ],
+          "answer": 0,
+          "id": "gemaess-der-verordnung-h-erlassen",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "rechtlich",
+            "bezueglich"
+          ],
+          "explanation": "«bezüglich» + genitivo plurale: «der rechtlichen Fragen». Poi il verbo al primo posto dopo il gruppo: «wenden Sie sich».",
+          "spoken": "Bezüglich der rechtlichen Fragen wenden Sie sich bitte an unseren Anwalt.",
+          "answers": [
+            "Bezüglich der rechtlichen Fragen wenden Sie sich bitte an unseren Anwalt."
+          ],
+          "id": "gemaess-der-verordnung-d-rechtlich",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "diejenigen-die-betroffen-sind",
+      "title": "Coloro che sono coinvolti",
+      "canDo": "So raccontare chi fa causa a chi e perché.",
+      "topic": "public",
+      "grammar": "«derjenige, der …» = colui che, quello che. È più formale e più preciso del semplice «der, der …»: annuncia che subito dopo si dirà di chi si parla. Per questo lo segue di solito una relativa: «derjenige, der klagt». È una parola sola, ma si declinano le due parti, come in «derselbe»: la prima come l'articolo («der, die, das, dem, den»), la seconda come un aggettivo («-jenige» o «-jenigen»). Il plurale è «diejenigen». Il caso di «derjenige» dipende dalla frase principale, quello del pronome relativo dalla relativa: «Wir helfen denjenigen, die betroffen sind». Con «wer» si dice quasi lo stesso in modo più breve: «Wer klagt, braucht Geduld».",
+      "grammarTag": "demonstrative-derjenige",
+      "intro": {
+        "text": "«derjenige, der» · «diejenige, die» · «dasjenige, das» · plurale «diejenigen, die» · dativo «demjenigen», plurale «denjenigen».",
+        "examples": [
+          {
+            "text": "Derjenige, der das gemacht hat, soll es sagen.",
+            "translation": "Chi l'ha fatto lo dica."
+          },
+          {
+            "text": "Diejenigen, die zu spät kommen, müssen warten.",
+            "translation": "Quelli che arrivano tardi devono aspettare."
+          },
+          {
+            "text": "Wir helfen denjenigen, die Hilfe brauchen.",
+            "translation": "Aiutiamo coloro che hanno bisogno di aiuto."
+          },
+          {
+            "text": "Sie ist diejenige, die alles bezahlt hat.",
+            "translation": "È lei quella che ha pagato tutto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "derjenige",
+          "term": "derjenige",
+          "meaning": "colui (che), quello (che) (derjenige, diejenige, dasjenige; plurale: diejenigen)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Derjenige, der zuletzt geht, macht das Licht aus.",
+              "translation": "Chi esce per ultimo spegne la luce."
+            },
+            {
+              "text": "Ich danke denjenigen, die mir geholfen haben.",
+              "translation": "Ringrazio coloro che mi hanno aiutato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "betreffen",
+          "term": "betreffen",
+          "meaning": "riguardare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "betroffen",
+          "preterite": "betraf",
+          "present": {
+            "du": "betriffst",
+            "er": "betrifft"
+          },
+          "examples": [
+            {
+              "text": "Das Problem betrifft uns alle.",
+              "translation": "Il problema riguarda tutti noi."
+            },
+            {
+              "text": "Die neue Regel betraf nur wenige.",
+              "translation": "La nuova regola riguardava solo pochi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verklagen",
+          "term": "verklagen",
+          "meaning": "citare in giudizio, fare causa a",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verklagt",
+          "preterite": "verklagte",
+          "examples": [
+            {
+              "text": "Sie will die Firma verklagen.",
+              "translation": "Vuole fare causa alla ditta."
+            },
+            {
+              "text": "Er hat seinen Nachbarn verklagt.",
+              "translation": "Ha citato in giudizio il suo vicino."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "klagen",
+          "term": "klagen",
+          "meaning": "fare causa (gegen + accusativo); lamentarsi (über + accusativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geklagt",
+          "preterite": "klagte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "gegen"
+          },
+          "examples": [
+            {
+              "text": "Sie klagt gegen ihren alten Chef.",
+              "translation": "Fa causa al suo ex capo."
+            },
+            {
+              "text": "Er klagte oft über Schmerzen im Knie.",
+              "translation": "Si lamentava spesso di dolori al ginocchio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "freisprechen",
+          "term": "freisprechen",
+          "meaning": "assolvere",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "freigesprochen",
+          "preterite": "sprach frei",
+          "present": {
+            "du": "sprichst frei",
+            "er": "spricht frei"
+          },
+          "examples": [
+            {
+              "text": "Das Gericht sprach sie frei.",
+              "translation": "Il tribunale la assolse."
+            },
+            {
+              "text": "Er wurde gestern freigesprochen.",
+              "translation": "È stato assolto ieri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "klaeger",
+          "term": "Kläger",
+          "meaning": "chi fa causa, attore",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Kläger",
+          "examples": [
+            {
+              "text": "Der Kläger verlangt tausend Euro.",
+              "translation": "Chi ha fatto causa chiede mille euro."
+            },
+            {
+              "text": "Das Gericht gab dem Kläger recht.",
+              "translation": "Il tribunale diede ragione a chi aveva fatto causa."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "angeklagte",
+          "term": "Angeklagte",
+          "meaning": "imputato (come un aggettivo: ein Angeklagter)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Angeklagten",
+          "examples": [
+            {
+              "text": "Der Angeklagte sagte kein Wort.",
+              "translation": "L'imputato non disse una parola."
+            },
+            {
+              "text": "Die Angeklagten sitzen links.",
+              "translation": "Gli imputati sono seduti a sinistra."
+            }
+          ],
+          "genitive": "Angeklagten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "klage",
+          "term": "Klage",
+          "meaning": "causa (in tribunale); lamentela",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Klagen",
+          "examples": [
+            {
+              "text": "Die Klage hatte keinen Erfolg.",
+              "translation": "La causa non ebbe successo."
+            },
+            {
+              "text": "Es gab viele Klagen über das Essen.",
+              "translation": "Ci furono molte lamentele sul cibo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "staatsanwalt",
+          "term": "Staatsanwalt",
+          "meaning": "pubblico ministero",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Staatsanwälte",
+          "examples": [
+            {
+              "text": "Der Staatsanwalt stellt die erste Frage.",
+              "translation": "Il pubblico ministero fa la prima domanda."
+            },
+            {
+              "text": "Zwei Staatsanwälte arbeiten an dem Fall.",
+              "translation": "Due pubblici ministeri lavorano al caso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verteidiger",
+          "term": "Verteidiger",
+          "meaning": "difensore",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Verteidiger",
+          "examples": [
+            {
+              "text": "Der Verteidiger spricht am Ende.",
+              "translation": "Il difensore parla alla fine."
+            },
+            {
+              "text": "Sie hat einen guten Verteidiger.",
+              "translation": "Ha un buon difensore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geldstrafe",
+          "term": "Geldstrafe",
+          "meaning": "pena pecuniaria",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Geldstrafen",
+          "examples": [
+            {
+              "text": "Er bekam eine hohe Geldstrafe.",
+              "translation": "Ricevette una pena pecuniaria alta."
+            },
+            {
+              "text": "Statt einer Geldstrafe gab es Gefängnis.",
+              "translation": "Al posto di una pena pecuniaria ci fu il carcere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "grundrecht",
+          "term": "Grundrecht",
+          "meaning": "diritto fondamentale",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Grundrechte",
+          "examples": [
+            {
+              "text": "Freiheit ist ein Grundrecht.",
+              "translation": "La libertà è un diritto fondamentale."
+            },
+            {
+              "text": "Die Grundrechte stehen in der Verfassung.",
+              "translation": "I diritti fondamentali sono nella costituzione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gerichtsverhandlung",
+          "term": "Gerichtsverhandlung",
+          "meaning": "udienza",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Gerichtsverhandlungen",
+          "examples": [
+            {
+              "text": "Die Gerichtsverhandlung beginnt um neun.",
+              "translation": "L'udienza comincia alle nove."
+            },
+            {
+              "text": "Er kam zu spät zur Gerichtsverhandlung.",
+              "translation": "Arrivò tardi all'udienza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gesetzlich",
+          "term": "gesetzlich",
+          "meaning": "legale, previsto dalla legge",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das ist gesetzlich geregelt.",
+              "translation": "È regolato dalla legge."
+            },
+            {
+              "text": "Morgen ist ein gesetzlicher Feiertag.",
+              "translation": "Domani è un giorno festivo previsto dalla legge."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "betroffen",
+          "term": "betroffen",
+          "meaning": "coinvolto, colpito (von + dativo); turbato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die betroffenen Familien bekommen Hilfe.",
+              "translation": "Le famiglie coinvolte ricevono aiuto."
+            },
+            {
+              "text": "Sie schwieg betroffen.",
+              "translation": "Tacque, turbata."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "derjenige"
+          ],
+          "explanation": "«derjenige» e poi il pronome relativo «der», mai «wer». In tedesco il relativo non si può togliere.",
+          "prompt": "«Colui che ha rubato la bici deve pagare.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Derjenige, wer das Rad gestohlen hat, muss zahlen.",
+            "Derjenige, das Rad gestohlen hat, muss zahlen.",
+            "Derjenige, der das Rad gestohlen hat, muss zahlen.",
+            "Derjeniger, der das Rad gestohlen hat, muss zahlen."
+          ],
+          "answer": 2,
+          "id": "diejenigen-die-betroffen-sind-c-derjenige",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "derjenige",
+            "betroffen"
+          ],
+          "explanation": "«helfen» vuole il dativo, plurale: «denjenigen». Il relativo «die» è nominativo, perché è il soggetto di «betroffen sind».",
+          "prompt": "Wir helfen ___, die von dem Sturm betroffen sind. (derjenige: plurale)",
+          "answers": [
+            "denjenigen"
+          ],
+          "full": "Wir helfen denjenigen, die von dem Sturm betroffen sind.",
+          "id": "diejenigen-die-betroffen-sind-f-betroffen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "diejenigen",
+            "derjenigen",
+            "demjenigen"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verklagen"
+          ],
+          "explanation": "«der» è il soggetto della relativa. «verklagen» vuole l'accusativo: «seinen Nachbarn».",
+          "prompt": "L'uomo che ha fatto causa al suo vicino è un avvocato. (verklagen)",
+          "answers": [
+            "Der Mann, der seinen Nachbarn verklagt hat, ist Anwalt.",
+            "Der Mann, der seinen Nachbarn verklagt hat, ist ein Anwalt.",
+            "Der Mann, der seinen Nachbarn verklagt hat, ist Rechtsanwalt.",
+            "Der Mann, der seinen Nachbarn verklagt hat, ist ein Rechtsanwalt.",
+            "Der Mann, welcher seinen Nachbarn verklagt hat, ist Anwalt.",
+            "Der Mann, welcher seinen Nachbarn verklagt hat, ist ein Anwalt.",
+            "Der Mann, welcher seinen Nachbarn verklagt hat, ist Rechtsanwalt.",
+            "Der Mann, welcher seinen Nachbarn verklagt hat, ist ein Rechtsanwalt.",
+            "Der Mann, der seinen Nachbarn verklagte, ist Anwalt.",
+            "Der Mann, der seinen Nachbarn verklagte, ist ein Anwalt.",
+            "Der Mann, der seinen Nachbarn verklagte, ist Rechtsanwalt.",
+            "Der Mann, der seinen Nachbarn verklagte, ist ein Rechtsanwalt.",
+            "Der Mann, welcher seinen Nachbarn verklagte, ist Anwalt.",
+            "Der Mann, welcher seinen Nachbarn verklagte, ist ein Anwalt.",
+            "Der Mann, welcher seinen Nachbarn verklagte, ist Rechtsanwalt.",
+            "Der Mann, welcher seinen Nachbarn verklagte, ist ein Rechtsanwalt."
+          ],
+          "full": "Der Mann, der seinen Nachbarn verklagt hat, ist Anwalt.",
+          "id": "diejenigen-die-betroffen-sind-t-verklagen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "relative-nominative"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "klaeger"
+          ],
+          "explanation": "«in» + dativo, neutro: «demselben». Si declinano le due parti, come in «demjenigen».",
+          "prompt": "Quale forma manca? «Der Kläger und der Zeuge wohnen in ___ Haus.» (lo stesso)",
+          "optionsIn": "learned",
+          "options": [
+            "demselben",
+            "derselbe",
+            "denselben",
+            "dasselbe"
+          ],
+          "answer": 0,
+          "id": "diejenigen-die-betroffen-sind-c-klaeger",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "demonstrative-derselbe"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "freisprechen"
+          ],
+          "explanation": "«Nur diejenigen, die unschuldig sind, werden freigesprochen.» La relativa sta in mezzo, poi la principale continua con «werden».",
+          "prompt": "Vengono assolti solo quelli che sono innocenti.",
+          "words": [
+            "unschuldig",
+            "Nur",
+            "werden",
+            "sind",
+            "diejenigen",
+            "freigesprochen",
+            "die"
+          ],
+          "answer": [
+            "Nur",
+            "diejenigen",
+            "die",
+            "unschuldig",
+            "sind",
+            "werden",
+            "freigesprochen"
+          ],
+          "orders": [
+            [
+              "freigesprochen",
+              "werden",
+              "Nur",
+              "diejenigen",
+              "die",
+              "unschuldig",
+              "sind"
+            ]
+          ],
+          "id": "diejenigen-die-betroffen-sind-r-freisprechen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "klage"
+          ],
+          "explanation": "Dopo «derjenige» viene il relativo «der», qui soggetto di «verliert». «wer» sta solo senza «derjenige»: «Wer die Klage verliert, …».",
+          "prompt": "Derjenige, ___ die Klage verliert, zahlt meistens alles. (pronome relativo)",
+          "answers": [
+            "der",
+            "welcher"
+          ],
+          "full": "Derjenige, der die Klage verliert, zahlt meistens alles.",
+          "id": "diejenigen-die-betroffen-sind-f-klage",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wer",
+            "den",
+            "er"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "betreffen"
+          ],
+          "explanation": "«betreffen» vuole l'accusativo: «diejenigen». Il presente cambia vocale: «betrifft».",
+          "prompt": "Questa legge riguarda solo coloro che hanno figli. (derjenige)",
+          "answers": [
+            "Dieses Gesetz betrifft nur diejenigen, die Kinder haben.",
+            "Dieses Gesetz betrifft nur diejenigen, welche Kinder haben.",
+            "Dieses Gesetz betrifft bloß diejenigen, die Kinder haben.",
+            "Dieses Gesetz betrifft bloß diejenigen, welche Kinder haben.",
+            "Nur diejenigen, die Kinder haben, betrifft dieses Gesetz.",
+            "Nur diejenigen, welche Kinder haben, betrifft dieses Gesetz.",
+            "Bloß diejenigen, die Kinder haben, betrifft dieses Gesetz.",
+            "Bloß diejenigen, welche Kinder haben, betrifft dieses Gesetz."
+          ],
+          "full": "Dieses Gesetz betrifft nur diejenigen, die Kinder haben.",
+          "id": "diejenigen-die-betroffen-sind-t-betreffen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "klagen",
+            "gesetzlich"
+          ],
+          "explanation": "«diejenigen, die klagen wollen» = coloro che vogliono fare causa. «gesetzlich» qui è un avverbio: per legge.",
+          "prompt": "«Diejenigen, die klagen wollen, haben gesetzlich nur vier Wochen Zeit.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Chi si lamenta aspetta la risposta quattro settimane.",
+            "Per legge la causa dura al massimo quattro settimane.",
+            "Dopo quattro settimane chiunque può fare causa.",
+            "Per legge, chi vuole fare causa ha solo quattro settimane."
+          ],
+          "answer": 3,
+          "id": "diejenigen-die-betroffen-sind-c-gesetzlich",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gerichtsverhandlung"
+          ],
+          "explanation": "«Das ist eine Gerichtsverhandlung, die sehr lange dauert.» Il relativo «die» è femminile come «Gerichtsverhandlung», il verbo va in fondo.",
+          "prompt": "Questa è un'udienza che dura molto a lungo.",
+          "words": [
+            "ist",
+            "die",
+            "Gerichtsverhandlung",
+            "lange",
+            "Das",
+            "sehr",
+            "dauert",
+            "eine"
+          ],
+          "answer": [
+            "Das",
+            "ist",
+            "eine",
+            "Gerichtsverhandlung",
+            "die",
+            "sehr",
+            "lange",
+            "dauert"
+          ],
+          "id": "diejenigen-die-betroffen-sind-r-gerichtsverhandlung",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "relative-nominative"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "staatsanwalt"
+          ],
+          "explanation": "«eine Frage stellen» ha l'accusativo: «dieselbe Frage». In una parola sola.",
+          "prompt": "Der Staatsanwalt stellte wieder ___ Frage. (la stessa: derselbe)",
+          "answers": [
+            "dieselbe"
+          ],
+          "full": "Der Staatsanwalt stellte wieder dieselbe Frage.",
+          "id": "diejenigen-die-betroffen-sind-f-staatsanwalt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "derselben",
+            "dasselbe",
+            "denselben"
+          ],
+          "grammarTag": "demonstrative-derselbe"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "angeklagte",
+            "derjenige"
+          ],
+          "explanation": "«derjenige» è nominativo, come «der Angeklagte». Il relativo è «der», il verbo va in fondo.",
+          "prompt": "L'imputato è quello che è seduto a sinistra. (derjenige)",
+          "answers": [
+            "Der Angeklagte ist derjenige, der links sitzt.",
+            "Der Angeklagte ist derjenige, welcher links sitzt.",
+            "Derjenige, der links sitzt, ist der Angeklagte.",
+            "Derjenige, welcher links sitzt, ist der Angeklagte."
+          ],
+          "full": "Der Angeklagte ist derjenige, der links sitzt.",
+          "id": "diejenigen-die-betroffen-sind-t-angeklagte",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "geldstrafe",
+            "verteidiger"
+          ],
+          "explanation": "«nur eine Geldstrafe» = solo una pena pecuniaria. Il carcere lo voleva il pubblico ministero.",
+          "spoken": "Der Staatsanwalt hatte drei Monate Gefängnis verlangt. Am Ende bekam die Angeklagte nur eine Geldstrafe, und ihr Verteidiger war zufrieden.",
+          "options": [
+            "L'imputata va in carcere per tre mesi.",
+            "L'imputata deve solo pagare una somma.",
+            "L'imputata è stata assolta.",
+            "Il difensore non è contento della decisione."
+          ],
+          "answer": 1,
+          "id": "diejenigen-die-betroffen-sind-h-geldstrafe",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "grundrecht"
+          ],
+          "explanation": "«schützen» vuole l'accusativo: «diejenigen». Poi il relativo «die» con il verbo in fondo.",
+          "spoken": "Dieses Grundrecht schützt auch diejenigen, die anders denken.",
+          "answers": [
+            "Dieses Grundrecht schützt auch diejenigen, die anders denken."
+          ],
+          "id": "diejenigen-die-betroffen-sind-d-grundrecht",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "hier-wird-abgestimmt",
+      "title": "Qui si vota",
+      "canDo": "So descrivere come lavora un parlamento.",
+      "topic": "public",
+      "grammar": "In tedesco si può fare il passivo anche con un verbo senza accusativo: «arbeiten, lachen, rauchen, abstimmen». La frase dice solo che qualcuno lo fa, non chi: «Hier wird nicht geraucht» = qui non si fuma. Un soggetto non c'è, quindi il verbo è sempre alla terza persona singolare: «wird», «wurde», «ist … worden». Al primo posto sta spesso un luogo o un tempo: «Im Parlament wird abgestimmt». Se non c'è altro, si mette «es»: «Es wird abgestimmt». Appena un'altra parola va al primo posto, questo «es» sparisce: «Heute wird abgestimmt». Si usa quando a fare la cosa sono delle persone: di un treno che arriva non si dice «Es wird angekommen». «Hier wird nicht geraucht» può essere anche un ordine deciso. Il senso è vicino a «man»: «Man stimmt ab».",
+      "grammarTag": "passive-impersonal",
+      "intro": {
+        "text": "Luogo o tempo + «wird» + participio: «Hier wird abgestimmt». Senza altro al primo posto: «Es wird abgestimmt».",
+        "examples": [
+          {
+            "text": "Hier wird nicht geraucht.",
+            "translation": "Qui non si fuma."
+          },
+          {
+            "text": "Heute wird im Parlament abgestimmt.",
+            "translation": "Oggi in parlamento si vota."
+          },
+          {
+            "text": "Es wurde bis in die Nacht diskutiert.",
+            "translation": "Si discusse fino a notte."
+          },
+          {
+            "text": "In diesem Büro wird viel gelacht.",
+            "translation": "In questo ufficio si ride molto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bundestag",
+          "term": "Bundestag",
+          "meaning": "parlamento federale tedesco (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Bundestage",
+          "examples": [
+            {
+              "text": "Der Bundestag stimmt heute ab.",
+              "translation": "Il Bundestag vota oggi."
+            },
+            {
+              "text": "Sie arbeitet seit Jahren im Bundestag.",
+              "translation": "Lavora da anni al Bundestag."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abgeordnete",
+          "term": "Abgeordnete",
+          "meaning": "deputato (come un aggettivo: ein Abgeordneter)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Abgeordneten",
+          "examples": [
+            {
+              "text": "Der Abgeordnete spricht zehn Minuten.",
+              "translation": "Il deputato parla dieci minuti."
+            },
+            {
+              "text": "Viele Abgeordnete waren nicht da.",
+              "translation": "Molti deputati non c'erano."
+            }
+          ],
+          "genitive": "Abgeordneten"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abstimmung",
+          "term": "Abstimmung",
+          "meaning": "votazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Abstimmungen",
+          "examples": [
+            {
+              "text": "Die Abstimmung dauerte fünf Minuten.",
+              "translation": "La votazione durò cinque minuti."
+            },
+            {
+              "text": "Nach der Abstimmung gab es Applaus.",
+              "translation": "Dopo la votazione ci furono applausi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sitzung",
+          "term": "Sitzung",
+          "meaning": "seduta, riunione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Sitzungen",
+          "examples": [
+            {
+              "text": "Die Sitzung beginnt um neun Uhr.",
+              "translation": "La seduta comincia alle nove."
+            },
+            {
+              "text": "Sie hat heute drei Sitzungen.",
+              "translation": "Oggi ha tre riunioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "opposition",
+          "term": "Opposition",
+          "meaning": "opposizione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Oppositionen",
+          "examples": [
+            {
+              "text": "Die Opposition ist gegen den Plan.",
+              "translation": "L'opposizione è contro il piano."
+            },
+            {
+              "text": "Seit der Wahl ist die Partei in der Opposition.",
+              "translation": "Dalle elezioni il partito è all'opposizione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "koalition",
+          "term": "Koalition",
+          "meaning": "coalizione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Koalitionen",
+          "examples": [
+            {
+              "text": "Die Koalition hat eine kleine Mehrheit.",
+              "translation": "La coalizione ha una piccola maggioranza."
+            },
+            {
+              "text": "Zwei Parteien bilden eine Koalition.",
+              "translation": "Due partiti formano una coalizione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fraktion",
+          "term": "Fraktion",
+          "meaning": "gruppo parlamentare",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Fraktionen",
+          "examples": [
+            {
+              "text": "Die Fraktion trifft sich am Dienstag.",
+              "translation": "Il gruppo parlamentare si riunisce martedì."
+            },
+            {
+              "text": "Jede Fraktion darf zehn Minuten sprechen.",
+              "translation": "Ogni gruppo parlamentare può parlare dieci minuti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gesetzentwurf",
+          "term": "Gesetzentwurf",
+          "meaning": "disegno di legge",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Gesetzentwürfe",
+          "examples": [
+            {
+              "text": "Der Gesetzentwurf hat zwanzig Seiten.",
+              "translation": "Il disegno di legge ha venti pagine."
+            },
+            {
+              "text": "Die Regierung legte einen Gesetzentwurf vor.",
+              "translation": "Il governo presentò un disegno di legge."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "buendnis",
+          "term": "Bündnis",
+          "meaning": "alleanza",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Bündnisse",
+          "examples": [
+            {
+              "text": "Die drei Länder schlossen ein Bündnis.",
+              "translation": "I tre paesi strinsero un'alleanza."
+            },
+            {
+              "text": "Das Bündnis hält schon lange.",
+              "translation": "L'alleanza dura già da tempo."
+            }
+          ],
+          "genitive": "Bündnisses"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verwaltung",
+          "term": "Verwaltung",
+          "meaning": "amministrazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Verwaltungen",
+          "examples": [
+            {
+              "text": "Die Verwaltung ist heute geschlossen.",
+              "translation": "L'amministrazione oggi è chiusa."
+            },
+            {
+              "text": "Er arbeitet in der Verwaltung der Universität.",
+              "translation": "Lavora nell'amministrazione dell'università."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "debattieren",
+          "term": "debattieren",
+          "meaning": "dibattere (über + accusativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "debattiert",
+          "preterite": "debattierte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "über"
+          },
+          "examples": [
+            {
+              "text": "Sie debattierten bis in die Nacht.",
+              "translation": "Dibatterono fino a notte."
+            },
+            {
+              "text": "Über dieses Thema wird viel debattiert.",
+              "translation": "Su questo tema si dibatte molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "tagen",
+          "term": "tagen",
+          "meaning": "riunirsi in seduta",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "getagt",
+          "preterite": "tagte",
+          "examples": [
+            {
+              "text": "Der Ausschuss tagt jeden Montag.",
+              "translation": "La commissione si riunisce ogni lunedì."
+            },
+            {
+              "text": "Gestern hat das Parlament lange getagt.",
+              "translation": "Ieri il parlamento è rimasto a lungo in seduta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einberufen",
+          "term": "einberufen",
+          "meaning": "convocare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "einberufen",
+          "preterite": "berief ein",
+          "examples": [
+            {
+              "text": "Der Präsident beruft eine Sitzung ein.",
+              "translation": "Il presidente convoca una seduta."
+            },
+            {
+              "text": "Der Chef hat ein Treffen einberufen.",
+              "translation": "Il capo ha convocato un incontro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "kandidieren",
+          "term": "kandidieren",
+          "meaning": "candidarsi (für + accusativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "kandidiert",
+          "preterite": "kandidierte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "für"
+          },
+          "examples": [
+            {
+              "text": "Sie kandidiert für das Parlament.",
+              "translation": "Si candida al parlamento."
+            },
+            {
+              "text": "Er hat schon oft kandidiert.",
+              "translation": "Si è già candidato molte volte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vertagen",
+          "term": "vertagen",
+          "meaning": "rinviare (auf + accusativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vertagt",
+          "preterite": "vertagte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Wir vertagen die Entscheidung auf Montag.",
+              "translation": "Rinviamo la decisione a lunedì."
+            },
+            {
+              "text": "Die Sitzung wurde vertagt.",
+              "translation": "La seduta è stata rinviata."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "sitzung"
+          ],
+          "explanation": "Un soggetto non c'è: «wird», singolare. «es» sta solo al primo posto: «Es wird nicht gegessen».",
+          "prompt": "«Durante la seduta non si mangia.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "In der Sitzung werden nicht gegessen.",
+            "In der Sitzung wird nicht gegessen.",
+            "In der Sitzung es wird nicht gegessen.",
+            "In der Sitzung wird nicht essen."
+          ],
+          "answer": 1,
+          "id": "hier-wird-abgestimmt-c-sitzung",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "debattieren"
+          ],
+          "explanation": "Passivo senza soggetto: il verbo è sempre singolare, «wurde», anche se a dibattere sono in tanti.",
+          "prompt": "Im Parlament ___ bis in die Nacht debattiert. (werden: preterito)",
+          "answers": [
+            "wurde"
+          ],
+          "full": "Im Parlament wurde bis in die Nacht debattiert.",
+          "id": "hier-wird-abgestimmt-f-debattieren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wurden",
+            "worden",
+            "geworden"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bundestag"
+          ],
+          "explanation": "«abstimmen» non ha un accusativo, ma il passivo si fa lo stesso: «wird abgestimmt». Con «heute» al primo posto «es» non serve.",
+          "prompt": "Oggi nel parlamento federale si vota. (abstimmen, passivo)",
+          "answers": [
+            "Heute wird im Bundestag abgestimmt.",
+            "Im Bundestag wird heute abgestimmt.",
+            "Es wird heute im Bundestag abgestimmt."
+          ],
+          "full": "Heute wird im Bundestag abgestimmt.",
+          "id": "hier-wird-abgestimmt-t-bundestag",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "kandidieren"
+          ],
+          "explanation": "Manca il soggetto di «kann»: «man». «einen» è l'accusativo, «einem» il dativo, «sich» il riflessivo.",
+          "prompt": "Quale forma manca? «Ohne Unterschriften kann ___ hier nicht kandidieren.» (si)",
+          "optionsIn": "learned",
+          "options": [
+            "einen",
+            "einem",
+            "sich",
+            "man"
+          ],
+          "answer": 3,
+          "id": "hier-wird-abgestimmt-c-kandidieren",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "pronoun-man"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "einberufen"
+          ],
+          "explanation": "Qui un soggetto c'è: «die Sitzung». Chi lo fa sta con «von» + dativo: «vom Präsidenten».",
+          "prompt": "La seduta viene convocata dal presidente.",
+          "words": [
+            "wird",
+            "Die",
+            "Sitzung",
+            "einberufen",
+            "Präsidenten",
+            "vom"
+          ],
+          "answer": [
+            "Die",
+            "Sitzung",
+            "wird",
+            "vom",
+            "Präsidenten",
+            "einberufen"
+          ],
+          "orders": [
+            [
+              "vom",
+              "Präsidenten",
+              "wird",
+              "Die",
+              "Sitzung",
+              "einberufen"
+            ]
+          ],
+          "id": "hier-wird-abgestimmt-r-einberufen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "passive-present"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gesetzentwurf"
+          ],
+          "explanation": "«prüfen» ha l'accusativo, quindi nel passivo c'è un soggetto: «die Gesetzentwürfe», plurale, «werden».",
+          "prompt": "Die Gesetzentwürfe ___ heute im Ausschuss geprüft. (passivo, presente)",
+          "answers": [
+            "werden"
+          ],
+          "full": "Die Gesetzentwürfe werden heute im Ausschuss geprüft.",
+          "id": "hier-wird-abgestimmt-f-gesetzentwurf",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wird",
+            "worden",
+            "sind"
+          ],
+          "grammarTag": "passive-present"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "koalition"
+          ],
+          "explanation": "«man» vuole il verbo al singolare: «muss», anche se in italiano c'è «si devono».",
+          "prompt": "In una coalizione si devono fare compromessi. (man)",
+          "answers": [
+            "In einer Koalition muss man Kompromisse machen.",
+            "In einer Koalition muss man Kompromisse schließen.",
+            "In einer Koalition muss man Kompromisse eingehen.",
+            "Man muss in einer Koalition Kompromisse machen.",
+            "Man muss in einer Koalition Kompromisse schließen.",
+            "Man muss in einer Koalition Kompromisse eingehen."
+          ],
+          "full": "In einer Koalition muss man Kompromisse machen.",
+          "id": "hier-wird-abgestimmt-t-koalition",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "pronoun-man"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "abstimmung",
+            "vertagen"
+          ],
+          "explanation": "«Es wurde … geredet» non ha soggetto: si è parlato. «die Abstimmung wurde vertagt» invece ha un soggetto, «die Abstimmung».",
+          "prompt": "«Es wurde viel geredet, aber die Abstimmung wurde vertagt.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Si è parlato molto, ma il voto è stato rinviato.",
+            "Si è parlato molto e poi si è votato.",
+            "Si è parlato poco, perché il voto era urgente.",
+            "Nessuno ha parlato, e il voto è stato rinviato."
+          ],
+          "answer": 0,
+          "id": "hier-wird-abgestimmt-c-vertagen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "fraktion"
+          ],
+          "explanation": "«streiten» senza accusativo: passivo senza soggetto, «wird … gestritten». Al primo posto sta il luogo, quindi niente «es».",
+          "prompt": "Nel nostro gruppo parlamentare si litiga molto.",
+          "words": [
+            "gestritten",
+            "In",
+            "unserer",
+            "Fraktion",
+            "viel",
+            "wird"
+          ],
+          "answer": [
+            "In",
+            "unserer",
+            "Fraktion",
+            "wird",
+            "viel",
+            "gestritten"
+          ],
+          "orders": [
+            [
+              "viel",
+              "wird",
+              "In",
+              "unserer",
+              "Fraktion",
+              "gestritten"
+            ],
+            [
+              "gestritten",
+              "wird",
+              "In",
+              "unserer",
+              "Fraktion",
+              "viel"
+            ],
+            [
+              "gestritten",
+              "wird",
+              "viel",
+              "In",
+              "unserer",
+              "Fraktion"
+            ]
+          ],
+          "id": "hier-wird-abgestimmt-r-fraktion",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "verwaltung"
+          ],
+          "explanation": "«Am Samstag» occupa il primo posto: poi viene subito «wird», senza «es».",
+          "prompt": "Am Samstag ___ in der Verwaltung nicht gearbeitet. (werden: presente)",
+          "answers": [
+            "wird"
+          ],
+          "full": "Am Samstag wird in der Verwaltung nicht gearbeitet.",
+          "id": "hier-wird-abgestimmt-f-verwaltung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "werden",
+            "es wird",
+            "wird es"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "sitzung"
+          ],
+          "explanation": "«lachen» non ha un accusativo: passivo senza soggetto, «wurde gelacht». Nel Perfekt: «ist gelacht worden».",
+          "prompt": "Ieri durante la seduta si è riso molto. (lachen, passivo)",
+          "answers": [
+            "Gestern wurde in der Sitzung viel gelacht.",
+            "Gestern wurde während der Sitzung viel gelacht.",
+            "Gestern wurde bei der Sitzung viel gelacht.",
+            "Gestern ist in der Sitzung viel gelacht worden.",
+            "Gestern ist während der Sitzung viel gelacht worden.",
+            "Gestern ist bei der Sitzung viel gelacht worden.",
+            "In der Sitzung wurde gestern viel gelacht.",
+            "In der Sitzung ist gestern viel gelacht worden.",
+            "Während der Sitzung wurde gestern viel gelacht.",
+            "Während der Sitzung ist gestern viel gelacht worden.",
+            "Bei der Sitzung wurde gestern viel gelacht.",
+            "Bei der Sitzung ist gestern viel gelacht worden.",
+            "Es wurde gestern in der Sitzung viel gelacht.",
+            "Es wurde gestern während der Sitzung viel gelacht.",
+            "Es wurde gestern bei der Sitzung viel gelacht.",
+            "Es ist gestern in der Sitzung viel gelacht worden.",
+            "Es ist gestern während der Sitzung viel gelacht worden.",
+            "Es ist gestern bei der Sitzung viel gelacht worden."
+          ],
+          "full": "Gestern wurde in der Sitzung viel gelacht.",
+          "id": "hier-wird-abgestimmt-t-gelacht",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "opposition",
+            "buendnis",
+            "tagen"
+          ],
+          "explanation": "«es wurde nur gestritten» = si è solo litigato. «wollte»: era un'intenzione, non un fatto.",
+          "spoken": "Gestern hat das Parlament bis in die Nacht getagt. Die Opposition wollte ein Bündnis mit zwei kleinen Parteien schließen, aber es wurde nur gestritten.",
+          "options": [
+            "L'opposizione ha stretto un'alleanza con due partiti.",
+            "Due piccoli partiti hanno lasciato la seduta.",
+            "Si è solo litigato e l'alleanza non è nata.",
+            "La seduta è finita presto e senza liti."
+          ],
+          "answer": 2,
+          "id": "hier-wird-abgestimmt-h-opposition",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "abgeordnete"
+          ],
+          "explanation": "Passivo senza soggetto, qui come una regola: non si telefona. Dopo la secondaria il verbo viene subito: «wird».",
+          "spoken": "Wenn die Abgeordneten reden, wird nicht telefoniert.",
+          "answers": [
+            "Wenn die Abgeordneten reden, wird nicht telefoniert."
+          ],
+          "id": "hier-wird-abgestimmt-d-abgeordnete",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "sofern",
+            "gemaess",
+            "derjenige",
+            "bussgeld",
+            "einspruch",
+            "aktenzeichen",
+            "bescheid"
+          ],
+          "explanation": "Le due lettere sono inventate. «diejenigen parken, die eine Genehmigung haben»: solo coloro che hanno un'autorizzazione. «Sollten Sie Fragen haben» e «Sollte sie nicht reichen» sono frasi con «se» senza «wenn»; «sie» è «die Kopie». «Sofern Sie nicht einverstanden sind» = nel caso che non sia d'accordo.",
+          "passage": "Sehr geehrte Frau Winkler, am Montag, dem 3. März, stand Ihr Auto von neun bis elf Uhr auf einem Parkplatz für Anwohner. Gemäß Paragraf vier der Verordnung dürfen dort nur diejenigen parken, die eine Genehmigung haben. Wir erheben deshalb ein Bußgeld von 35 Euro. Sofern Sie nicht einverstanden sind, können Sie innerhalb von zwei Wochen schriftlich Einspruch erheben. Sollten Sie Fragen haben, nennen Sie bitte immer das Aktenzeichen. Mit freundlichen Grüßen Karl Neumann, Sachbearbeiter. Sehr geehrter Herr Neumann, gegen Ihren Bescheid erhebe ich Einspruch. Ich wohne selbst in dieser Straße, und meine Genehmigung gilt bis Dezember. Sie lag auch an diesem Tag im Auto, aber leider auf dem Boden. Das habe ich erst am Abend bemerkt. Derjenige, der mein Auto kontrolliert hat, konnte sie also nicht sehen. Eine Kopie schicke ich Ihnen mit diesem Brief. Sollte sie nicht reichen, lege ich Ihnen die Genehmigung gern persönlich vor. Mir ist klar, dass Vorschriften für alle gelten. Trotzdem bitte ich Sie, eine Ausnahme zu machen. Ich habe an diesem Morgen niemandem den Platz genommen, denn die halbe Straße war frei. Auf Ihre Antwort warte ich gern bis nächste Woche. Mit freundlichen Grüßen Ines Winkler",
+          "questions": [
+            {
+              "prompt": "Perché la signora Winkler deve pagare una multa?",
+              "options": [
+                "Perché la sua autorizzazione è scaduta.",
+                "Perché, secondo l'ufficio, ha parcheggiato senza autorizzazione.",
+                "Perché non ha risposto a una lettera."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Che cosa può fare chi non è d'accordo?",
+              "options": [
+                "Scrivere entro due settimane.",
+                "Telefonare al signor Neumann.",
+                "Andare in ufficio il lunedì."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Perché l'autorizzazione non si vedeva?",
+              "options": [
+                "Era rimasta a casa.",
+                "Era valida solo da dicembre.",
+                "Era sul pavimento dell'auto."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa chiede la signora alla fine?",
+              "options": [
+                "Di poter pagare più tardi.",
+                "Di fare un'eccezione per lei.",
+                "Di cambiare il regolamento."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "hier-wird-abgestimmt-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

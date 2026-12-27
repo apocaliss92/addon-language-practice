@@ -138,7 +138,7 @@ describe('the it-de spine in the repository', () => {
 
   it('has the 59 points of the A1 syllabus and then the 10 of A2 batch 1, the 9 of batch 2 and the 10 of batch 3 and the 10 of batch 4 and the 10 of batch 5 and the 9 of batch 6 and the 9 of batch 7, then the 5 of B1 batch 1, each once, each after what it depends on', () => {
     const spine = GrammarSpineSchema.parse(raw)
-    expect(spine.points).toHaveLength(228)
+    expect(spine.points).toHaveLength(233)
     expect(spine.points.slice(59).map((p) => p.tag)).toEqual([
       'perfect-strong-participles', 'perfect-separable', 'perfect-without-ge', 'perfect-haben-or-sein', 'perfect-questions-negation',
       'subordinate-weil', 'subordinate-dass', 'subordinate-verb-cluster', 'subordinate-wenn', 'subordinate-first',
@@ -174,6 +174,7 @@ describe('the it-de spine in the repository', () => {
       'konjunktiv-1-forms', 'konjunktiv-1-substitute', 'konjunktiv-1-past', 'indirect-speech-questions-commands', 'source-prepositions',
       'numbers-trends', 'comparison-degree', 'verb-transitive-pairs', 'nominalisation-genitive-agent', 'consecutive-connectors',
       'passive-dative-verbs', 'comparison-unreal-als-ob', 'consecutive-zu-um-zu', 'pronoun-man-einen-einem', 'infinitive-passive',
+      'conditional-connectors', 'conditional-without-wenn', 'prepositions-formal', 'demonstrative-derjenige', 'passive-impersonal',
     ])
     const seen = new Set<string>()
     for (const p of spine.points) {
