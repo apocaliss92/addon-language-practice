@@ -4,7 +4,8 @@
 
 ### Content
 
-- German B2, unit 50 «La tecnica di domani»: five lessons on «das dürfte stimmen» (how sure the speaker is: «muss», «dürfte», «könnte»), «wird angekommen sein», adjectives in «-arm», «-frei», «-reich», «-wert» and «-haft», «zur Verfügung stehen» and «in Betrieb nehmen», and «es scheint zu funktionieren», with 11 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
+- German B2, unit 50 «La tecnica di domani»: five lessons on «das dürfte stimmen» (how sure the speaker is: «muss», «dürfte», «könnte»), «wird angekommen sein», adjectives in «-arm», «-frei», «-reich», «-wert» and «-haft», «zur Verfügung stehen» and «in Betrieb nehmen», and «es scheint zu funktionieren», with 11 idioms and a reading (planning#1396).
+- German B2, unit 50: second read recorded; wrong accepted answers removed from two exercises, more right answers accepted (planning#1396).
 - German B2, unit 51 «Casa e città»: five lessons on «wer …, der …», «was viele ärgert» (a clause that comments on the whole sentence), «könnte gebaut werden» and «wäre gebaut worden», the letters that join the parts of a compound («Arbeitsweg», «Straßenbeleuchtung»), and «trotz steigender Mieten», with 11 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
 
 ## [0.11.0] - 2026-12-27

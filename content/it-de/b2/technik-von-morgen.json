@@ -4,6 +4,12 @@
   "level": "B2",
   "id": "technik-von-morgen",
   "title": "La tecnica di domani",
+  "review": {
+    "date": "2026-12-27",
+    "checker": "Second read by another language model (independent of the author); with the DWDS: «nach hinten losgehen», «in den Startlöchern stehen», «Zukunftsmusik», «den Anschluss verpassen», «Quantensprung», «Sand im Getriebe» and «einen Zahn zulegen» (all colloquial); with the Duden: «den Anschluss verpassen», «mit der Zeit gehen»; with Treccani: «a getto continuo», «a pieno regime», «di là da venire», «darsi una mossa», «salto di qualità», «effetto boomerang»; with the De Mauro: «a getto continuo», «essere ai blocchi di partenza» (listed as figurative), «funzionare a pieno regime», «salto di qualità»; the modal verbs of probability, the Futur II, the adjective endings, the light verbs, «scheinen» and «drohen» with «zu», the accepted answers, the wrong options and the other usages judged by the reader, no grammar page opened for them; not checked by a native speaker",
+    "fixed": 2,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "das-duerfte-stimmen",
@@ -509,7 +515,9 @@
             "Ob der Roboter funktioniert, ist fraglich.",
             "Ob der Roboter funktioniert, ist zweifelhaft.",
             "Ob der Roboter funktioniert, ist unsicher.",
-            "Ob der Roboter funktioniert, ist unklar."
+            "Ob der Roboter funktioniert, ist unklar.",
+            "Es ist ungewiss, ob der Roboter funktioniert.",
+            "Ob der Roboter funktioniert, ist ungewiss."
           ],
           "full": "Es ist fraglich, ob der Roboter funktioniert.",
           "id": "das-duerfte-stimmen-t-fraglich",
@@ -1281,15 +1289,17 @@
             "In zwei Jahren wird das Produkt fertig für den Markt sein.",
             "In zwei Jahren wird das Produkt fertig für den Markt.",
             "In zwei Jahren wird das Produkt bereit für den Markt sein.",
-            "In zwei Jahren wird das Produkt bereit für den Markt.",
             "In zwei Jahren wird das Produkt reif für den Markt sein.",
             "In zwei Jahren wird das Produkt reif für den Markt.",
-            "In zwei Jahren ist das Produkt fertig für den Markt sein.",
             "In zwei Jahren ist das Produkt fertig für den Markt.",
-            "In zwei Jahren ist das Produkt bereit für den Markt sein.",
             "In zwei Jahren ist das Produkt bereit für den Markt.",
-            "In zwei Jahren ist das Produkt reif für den Markt sein.",
-            "In zwei Jahren ist das Produkt reif für den Markt."
+            "In zwei Jahren ist das Produkt reif für den Markt.",
+            "Das Produkt wird in zwei Jahren fertig für den Markt sein.",
+            "Das Produkt wird in zwei Jahren bereit für den Markt sein.",
+            "Das Produkt wird in zwei Jahren reif für den Markt sein.",
+            "Das Produkt ist in zwei Jahren fertig für den Markt.",
+            "Das Produkt ist in zwei Jahren bereit für den Markt.",
+            "Das Produkt ist in zwei Jahren reif für den Markt."
           ],
           "full": "In zwei Jahren wird das Produkt marktreif sein.",
           "id": "bis-dahin-wird-es-fertig-sein-t-marktreif",
@@ -1898,6 +1908,16 @@
               "Methode",
               "schon",
               "oft"
+            ],
+            [
+              "Diese",
+              "wirksame",
+              "Methode",
+              "hat",
+              "sich",
+              "oft",
+              "schon",
+              "bewährt"
             ]
           ],
           "id": "schadstoffarm-und-fehlerfrei-r-bewaehren",
@@ -3285,9 +3305,7 @@
             "Mein Drucker streikt heute wieder.",
             "Mein Drucker streikt heute schon wieder.",
             "Mein Drucker streikt heute wieder einmal.",
-            "Mein Drucker streikt heute wieder mal.",
-            "Mein Drucker streikt wieder heute.",
-            "Mein Drucker streikt schon wieder heute."
+            "Mein Drucker streikt heute wieder mal."
           ],
           "full": "Heute streikt mein Drucker wieder.",
           "id": "es-scheint-zu-funktionieren-t-streiken",
