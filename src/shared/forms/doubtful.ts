@@ -52,8 +52,8 @@ export const EITHER_AUXILIARY: ReadonlySet<string> = new Set([
   ...['expandieren', 'schrumpfen'],
   // `Die Wunde ist geheilt` and `der Arzt hat ihn geheilt`.
   ...['heilen'],
-  // `Er ist ausgezogen` (moved out) and `er hat den Mantel ausgezogen`; `hat` or, in the south, `ist leergestanden`, like `stehen`.
-  ...['ausziehen', 'leerstehen'],
+  // `Er ist ausgezogen` (moved out) and `er hat den Mantel ausgezogen`; `hat` or, in the south, `ist leer gestanden`, like `stehen`.
+  ...['ausziehen', 'leer stehen'],
 ])
 
 /**

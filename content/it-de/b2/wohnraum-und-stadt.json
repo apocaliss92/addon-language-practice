@@ -4,6 +4,12 @@
   "level": "B2",
   "id": "wohnraum-und-stadt",
   "title": "Casa e città",
+  "review": {
+    "date": "2026-12-27",
+    "checker": "Second read by another language model (independent of the author); with the DWDS: the plurals of «Lebensqualität», «Wohnungsnot», «Stadtplanung», «Eigenbedarf», «Nutzung», «Stadtrand», «Zuzug» and «Wohnraum», «trotz» with the dative, «unter einem Dach leben» (listed, no mark), «aus allen Nähten platzen», «jemanden vor die Tür setzen» and «mit Sack und Pack» (colloquial); with the Duden: «leer stehen» (two words), «trotz» and «wegen» with the dative, «Lebensqualität», «Wohnungsnot», «Stadtplanung», «Eigenbedarf», «Zuzug», «unter einem Dach wohnen, leben», «ein Dach über dem Kopf haben» and «jemandem fällt die Decke auf den Kopf» (colloquial), «vor seiner eigenen Tür kehren», «wie Pilze aus der Erde schießen»; with Treccani: «pieno da scoppiare»; with the De Mauro: «sotto lo stesso tetto»; «avere un tetto sopra la testa» found in neither; «wer …, der …», the clauses with «was» and «wo(r)-», the passive in the Konjunktiv II, the linking letters, the accepted answers, the wrong options and the other usages judged by the reader, no grammar page opened for them; not checked by a native speaker",
+    "fixed": 6,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "wer-mieten-will-muss-warten",
@@ -1062,7 +1068,9 @@
             "Seit Wochen ist der Lift kaputt, was inakzeptabel ist.",
             "Seit Wochen ist der Lift defekt, was unzumutbar ist.",
             "Seit Wochen ist der Lift defekt, was eine Zumutung ist.",
-            "Seit Wochen ist der Lift defekt, was inakzeptabel ist."
+            "Seit Wochen ist der Lift defekt, was inakzeptabel ist.",
+            "Der Aufzug ist seit Wochen kaputt, was nicht akzeptabel ist.",
+            "Seit Wochen ist der Aufzug kaputt, was nicht akzeptabel ist."
           ],
           "full": "Der Aufzug ist seit Wochen kaputt, was unzumutbar ist.",
           "id": "was-viele-aergert-t-unzumutbar",
@@ -1321,7 +1329,9 @@
             "Man feiert oft im Hinterhof, weshalb ich schlecht schlafe.",
             "Man feiert oft im Hinterhof, weswegen ich schlecht schlafe.",
             "Man feiert im Hinterhof oft, weshalb ich schlecht schlafe.",
-            "Man feiert im Hinterhof oft, weswegen ich schlecht schlafe."
+            "Man feiert im Hinterhof oft, weswegen ich schlecht schlafe.",
+            "Im Innenhof wird oft gefeiert, weshalb ich schlecht schlafe.",
+            "Im Innenhof wird oft gefeiert, weswegen ich schlecht schlafe."
           ],
           "full": "Im Hinterhof wird oft gefeiert, weshalb ich schlecht schlafe.",
           "id": "was-viele-aergert-t-hinterhof",
@@ -1896,7 +1906,10 @@
             "Das Stadtzentrum könnte vom Verkehr entlastet werden.",
             "Man könnte die Innenstadt vom Verkehr entlasten.",
             "Man könnte das Zentrum vom Verkehr entlasten.",
-            "Man könnte das Stadtzentrum vom Verkehr entlasten."
+            "Man könnte das Stadtzentrum vom Verkehr entlasten.",
+            "Die Innenstadt könnte man vom Verkehr entlasten.",
+            "Das Zentrum könnte man vom Verkehr entlasten.",
+            "Das Stadtzentrum könnte man vom Verkehr entlasten."
           ],
           "full": "Die Innenstadt könnte vom Verkehr entlastet werden.",
           "id": "es-koennte-gebaut-werden-t-entlasten",
@@ -1954,7 +1967,9 @@
             "Die Grünfläche sollte geschützt werden.",
             "Die Grünfläche müsste geschützt werden.",
             "Man sollte die Grünfläche schützen.",
-            "Man müsste die Grünfläche schützen."
+            "Man müsste die Grünfläche schützen.",
+            "Die Grünfläche sollte man schützen.",
+            "Die Grünfläche müsste man schützen."
           ],
           "full": "Die Grünfläche sollte geschützt werden.",
           "id": "es-koennte-gebaut-werden-t-gruenflaeche",
@@ -2478,7 +2493,9 @@
             "Der Kinderwagen ist für die Haustür zu breit.",
             "Der Kinderwagen ist für die Wohnungstür zu breit.",
             "Für die Haustür ist der Kinderwagen zu breit.",
-            "Für die Wohnungstür ist der Kinderwagen zu breit."
+            "Für die Wohnungstür ist der Kinderwagen zu breit.",
+            "Der Kinderwagen ist für die Tür zu breit.",
+            "Für die Tür ist der Kinderwagen zu breit."
           ],
           "full": "Der Kinderwagen ist zu breit für die Haustür.",
           "id": "stadtrand-und-wohnungsnot-t-haustuer",
@@ -2613,6 +2630,15 @@
               "Verkehrsanbindung",
               "hier",
               "wohnen"
+            ],
+            [
+              "Ohne",
+              "gute",
+              "Verkehrsanbindung",
+              "will",
+              "niemand",
+              "hier",
+              "wohnen"
             ]
           ],
           "id": "stadtrand-und-wohnungsnot-r-verkehrsanbindung",
@@ -2654,7 +2680,11 @@
             "Die Wohnungsnot wächst besonders in Großstädten.",
             "Die Wohnungsnot wächst besonders in den Großstädten.",
             "Die Wohnungsnot steigt besonders in Großstädten.",
-            "Die Wohnungsnot steigt besonders in den Großstädten."
+            "Die Wohnungsnot steigt besonders in den Großstädten.",
+            "Die Wohnungsnot nimmt besonders in Großstädten zu.",
+            "Die Wohnungsnot nimmt besonders in den Großstädten zu.",
+            "Besonders in Großstädten wächst die Wohnungsnot.",
+            "Besonders in den Großstädten wächst die Wohnungsnot."
           ],
           "full": "Die Wohnungsnot wächst vor allem in Großstädten.",
           "id": "stadtrand-und-wohnungsnot-t-wohnungsnot",
@@ -2704,7 +2734,7 @@
       "title": "Nonostante gli affitti in aumento",
       "canDo": "So spiegare perché un quartiere cambia e chi si oppone.",
       "topic": "public",
-      "grammar": "Una secondaria con «weil» o «obwohl» si può accorciare con una preposizione e un nome: «weil die Mieten steigen» → «wegen steigender Mieten»; «obwohl es regnet» → «trotz des Regens». Causa: «wegen», «aufgrund», più formale «angesichts» (= di fronte a). Contrasto: «trotz», formale «ungeachtet». Queste preposizioni vogliono di solito il genitivo; «trotz» e «wegen» nella lingua parlata prendono spesso il dativo. Senza articolo è l'aggettivo a mostrare il genitivo: «-er» al femminile e al plurale («trotz hoher Preise»), «-en» al maschile e al neutro («wegen starken Regens»). Con l'articolo l'aggettivo ha sempre «-en»: «trotz der hohen Preise». Il participio presente fa da aggettivo: «steigende Mieten» = affitti in aumento.",
+      "grammar": "Una secondaria con «weil» o «obwohl» si può accorciare con una preposizione e un nome: «weil die Mieten steigen» → «wegen steigender Mieten»; «obwohl es regnet» → «trotz des Regens». Causa: «wegen», «aufgrund», più formale «angesichts» (= di fronte a). Contrasto: «trotz», formale «ungeachtet». Queste preposizioni vogliono di solito il genitivo; si trova però anche il dativo, con «wegen» nella lingua parlata, con «trotz» soprattutto al sud, in Austria e in Svizzera. Senza articolo è l'aggettivo a mostrare il genitivo: «-er» al femminile e al plurale («trotz hoher Preise»), «-en» al maschile e al neutro («wegen starken Regens»). Con l'articolo l'aggettivo ha sempre «-en»: «trotz der hohen Preise». Il participio presente fa da aggettivo: «steigende Mieten» = affitti in aumento.",
       "grammarTag": "nominalisation-cause-contrast",
       "intro": {
         "text": "«weil / obwohl» + frase → «wegen / trotz» + genitivo. Senza articolo: «trotz hoher Preise». Con l'articolo: «trotz der hohen Preise».",
@@ -2773,7 +2803,7 @@
           "pos": "noun",
           "id": "zuzug",
           "term": "Zuzug",
-          "meaning": "arrivo di nuovi abitanti (quasi sempre al singolare)",
+          "meaning": "arrivo di nuovi abitanti (di solito al singolare)",
           "level": "B2",
           "gender": "masculine",
           "plural": "Zuzüge",
@@ -2873,13 +2903,13 @@
         {
           "kind": "word",
           "pos": "verb",
-          "id": "leerstehen",
-          "term": "leerstehen",
+          "id": "leer-stehen",
+          "term": "leer stehen",
           "meaning": "essere vuoto, sfitto",
           "level": "B2",
-          "separable": true,
+          "separable": false,
           "auxiliary": "hat",
-          "participle": "leergestanden",
+          "participle": "leer gestanden",
           "preterite": "stand leer",
           "examples": [
             {
@@ -2887,7 +2917,7 @@
               "translation": "Il negozio è vuoto da molto tempo."
             },
             {
-              "text": "Die Fabrik hat zehn Jahre leergestanden.",
+              "text": "Die Fabrik hat zehn Jahre leer gestanden.",
               "translation": "La fabbrica è rimasta vuota dieci anni."
             }
           ]
@@ -2984,8 +3014,8 @@
               "translation": "Si riuscì a contenere in fretta l'incendio."
             },
             {
-              "text": "Die Bank dämmt die Inflation ein.",
-              "translation": "La banca contiene l'inflazione."
+              "text": "Die Regierung dämmt die Inflation ein.",
+              "translation": "Il governo contiene l'inflazione."
             }
           ]
         },
@@ -3287,10 +3317,10 @@
         {
           "type": "translate",
           "items": [
-            "leerstehen"
+            "leer-stehen"
           ],
-          "explanation": "Un'azione che dura ancora: «seit» + dativo e il presente. «leer» si separa e sta in fondo.",
-          "prompt": "La casa è vuota da due anni. (leerstehen)",
+          "explanation": "Un'azione che dura ancora: «seit» + dativo e il presente. «leer» sta in fondo.",
+          "prompt": "La casa è vuota da due anni. (leer stehen)",
           "answers": [
             "Das Haus steht seit zwei Jahren leer.",
             "Die Wohnung steht seit zwei Jahren leer.",
@@ -3299,10 +3329,12 @@
             "Das Haus steht schon seit zwei Jahren leer.",
             "Das Haus steht bereits seit zwei Jahren leer.",
             "Die Wohnung steht schon seit zwei Jahren leer.",
-            "Die Wohnung steht bereits seit zwei Jahren leer."
+            "Die Wohnung steht bereits seit zwei Jahren leer.",
+            "Schon seit zwei Jahren steht das Haus leer.",
+            "Schon seit zwei Jahren steht die Wohnung leer."
           ],
           "full": "Das Haus steht seit zwei Jahren leer.",
-          "id": "trotz-steigender-mieten-t-leerstehen",
+          "id": "trotz-steigender-mieten-t-leer-stehen",
           "skill": "writing",
           "activity": "writing"
         },
@@ -3311,7 +3343,7 @@
           "items": [
             "eingreifen"
           ],
-          "explanation": "«trotz» + genitivo: «trotz der Proteste». Nella lingua parlata si sente anche il dativo, «trotz den Protesten».",
+          "explanation": "«trotz» + genitivo: «trotz der Proteste». Soprattutto nel sud della Germania, in Austria e in Svizzera si usa anche il dativo: «trotz den Protesten».",
           "prompt": "Nonostante le proteste lo Stato non è intervenuto.",
           "answers": [
             "Trotz der Proteste hat der Staat nicht eingegriffen.",
@@ -3365,7 +3397,7 @@
         {
           "type": "reading",
           "items": [
-            "leerstehen",
+            "leer-stehen",
             "baufaellig",
             "buergerversammlung",
             "bezahlbar",

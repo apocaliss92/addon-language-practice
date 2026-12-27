@@ -98,11 +98,13 @@ describe('the published course', () => {
   const asked = (kind: FormCard['kind']): ReadonlySet<string> => new Set(all.filter((c) => c.kind === kind).map(termOf))
 
   it('asks only the participle of a verb whose auxiliary turns on its meaning or its object (`ist gefahren`, `hat den Bus gefahren`)', () => {
-    for (const term of ['fahren', 'fliegen', 'frieren', 'laufen', 'schmelzen', 'verbrennen', 'surfen', 'einlenken', 'heilen', 'ausziehen', 'leerstehen']) {
+    for (const term of ['fahren', 'fliegen', 'frieren', 'laufen', 'schmelzen', 'verbrennen', 'surfen', 'einlenken', 'heilen', 'ausziehen']) {
       const perfect = all.filter((c) => c.kind === 'perfect' && termOf(c) === term)
       expect(perfect, term).toHaveLength(1)
       expect(perfect[0]?.answer.split(' '), term).toHaveLength(1)
     }
+    // a participle of two words is still asked without its auxiliary
+    expect(all.filter((c) => c.kind === 'perfect' && termOf(c) === 'leer stehen').map((c) => c.answer)).toEqual(['leer gestanden'])
   })
 
   it('does not ask a plural German writes in two ways, one unchanged after a number, or one hardly ever said', () => {
