@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-27
+
+### For the learner
+
+- **German B2 goes on with units 46 and 47**, «Tra notizia e opinione» and «Capire l'economia»: ten new lessons for Italian speakers, each unit with idioms and a reading.
+
 ### Content
 
 - German B2, unit 46 «Tra notizia e opinione»: five lessons on reported speech, «er sei, er habe», «sie hätten» where the form would look like the indicative, «er habe gesagt», reported questions and orders («ob das stimme», «er solle warten»), and the prepositions that name a source («laut», «zufolge», «nach Angaben»), with 11 idioms and a reading (planning#1396).
