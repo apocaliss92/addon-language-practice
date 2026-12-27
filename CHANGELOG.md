@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-27
+
+### For the learner
+
+- **German B2 goes on with units 50 and 51**, «La tecnica di domani» and «Casa e città»: ten new lessons for Italian speakers, each unit with idioms and a reading.
+
 ### Content
 
 - German B2, unit 50 «La tecnica di domani»: five lessons on «das dürfte stimmen» (how sure the speaker is: «muss», «dürfte», «könnte»), «wird angekommen sein», adjectives in «-arm», «-frei», «-reich», «-wert» and «-haft», «zur Verfügung stehen» and «in Betrieb nehmen», and «es scheint zu funktionieren», with 11 idioms and a reading (planning#1396).
