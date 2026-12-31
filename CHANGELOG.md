@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-31
+
+### For the learner
+
+- **German B2 goes on with units 52 and 53**, «Arte e critica» and «Natura e risorse»: ten new lessons for Italian speakers, each unit with idioms and a reading.
+
 ### Content
 
 - German B2, unit 52 «Arte e critica»: five lessons on «er soll genial gewesen sein» (what people say, what somebody claims), «das Schöne daran», «gefallen hat es mir nicht» (the word that counts comes first), «Frau Berger, die Leiterin», and «ein viel beachtetes Buch», with 12 idioms and a reading (planning#1396).
