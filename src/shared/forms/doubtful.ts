@@ -97,7 +97,7 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   // The plural is rare or means something else (Herrschaften: ladies and gentlemen).
   ...['Erlaubnis', 'Wiedervereinigung', 'Herrschaft'],
   // Hardly ever said in the plural.
-  ...['Überblick', 'Abschied'],
+  ...['Überblick', 'Abschied', 'Gewissen'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])

@@ -6,14 +6,14 @@
   "title": "Storia e memoria",
   "review": {
     "date": "2026-12-31",
-    "checker": "Self-review by the author model (a second pass, NOT an independent reader): every exercise solved without the key; noun genders, plurals, preterites and participles of the new words compared with the German Wiktionary; the register of «der Zahn der Zeit» corrected from it, other idiom registers only partly checked; usage, accepted answers, wrong options and translations judged by the same model; not checked by a native speaker",
-    "fixed": 10,
+    "checker": "Second read by an independent reader (another session of a language model, not the author): every item, note, exercise, accepted answer and reading of the unit and its idioms read; no dictionary page was needed for this unit; the register of «der Zahn der Zeit» was left as the author set it; the other usages, accepted answers, wrong options and translations judged by the reader; not checked by a native speaker",
+    "fixed": 13,
     "dropped": 0
   },
   "lessons": [
     {
       "id": "sie-muss-es-gewusst-haben",
-      "title": "Doveva saperlo",
+      "title": "Deve averlo saputo",
       "canDo": "So fare supposizioni sul passato.",
       "topic": "education",
       "grammar": "Per fare un'ipotesi sul passato si usa un modale al presente con l'infinito passato (participio + «haben» o «sein»): «Er muss es gewusst haben» = deve averlo saputo. La scala è la solita: «muss» quasi certo, «dürfte» probabile, «kann» o «könnte» possibile, «kann nicht» escluso. Attenzione: «Er musste es wissen» parla di allora («doveva saperlo»), non è un'ipotesi di oggi. Con i verbi di movimento o di cambiamento si usa «sein»: «Sie muss früh gegangen sein».",
@@ -23,7 +23,7 @@
         "examples": [
           {
             "text": "Das Grab muss sehr alt gewesen sein.",
-            "translation": "La tomba doveva essere molto antica."
+            "translation": "La tomba dev'essere stata molto antica."
           },
           {
             "text": "Er kann die Münze nicht selbst gemacht haben.",
@@ -494,8 +494,12 @@
             "Bei der Ausgrabung grub man ein Grab aus.",
             "Bei den Ausgrabungen hat man ein Grab ausgegraben.",
             "Bei den Ausgrabungen haben sie ein Grab ausgegraben.",
-            "Während den Ausgrabungen hat man ein Grab ausgegraben.",
-            "Während den Ausgrabungen haben sie ein Grab ausgegraben."
+            "Während der Ausgrabungen hat man ein Grab ausgegraben.",
+            "Während der Ausgrabungen haben sie ein Grab ausgegraben.",
+            "Bei der Ausgrabung haben die Forscher ein Grab ausgegraben.",
+            "Bei den Ausgrabungen wurde ein Grab ausgegraben.",
+            "Während der Ausgrabung wurde ein Grab ausgegraben.",
+            "Während der Ausgrabungen wurde ein Grab ausgegraben."
           ],
           "full": "Bei der Ausgrabung hat man ein Grab ausgegraben.",
           "id": "sie-muss-es-gewusst-haben-t-ausgrabung",
@@ -513,7 +517,9 @@
             "Die Kirche muss im Mittelalter gebaut worden sein.",
             "Die Kirche muss im Mittelalter errichtet worden sein.",
             "Im Mittelalter muss die Kirche gebaut worden sein.",
-            "Im Mittelalter muss die Kirche errichtet worden sein."
+            "Im Mittelalter muss die Kirche errichtet worden sein.",
+            "Die Kirche muss im Mittelalter erbaut worden sein.",
+            "Im Mittelalter muss die Kirche erbaut worden sein."
           ],
           "full": "Die Kirche muss im Mittelalter gebaut worden sein.",
           "id": "sie-muss-es-gewusst-haben-t-mittelalter",
@@ -550,7 +556,7 @@
             "antik"
           ],
           "explanation": "«kann nicht … gewesen sein»: ipotesi esclusa. «vermeintlich» resta invariato davanti all'aggettivo.",
-          "prompt": "Il presunto vaso antico non può essere stato molto vecchio.",
+          "prompt": "Il vaso creduto antico non può essere stato molto vecchio.",
           "words": [
             "Vase",
             "Die",
@@ -661,7 +667,7 @@
       "title": "Glielo regalarono",
       "canDo": "So raccontare la storia di un oggetto di famiglia.",
       "topic": "personal",
-      "grammar": "Con «bekommen» (nel parlato anche «kriegen») + participio il destinatario diventa soggetto: «Man schenkte ihm die Truhe» → «Er bekam die Truhe geschenkt». Si può fare solo con verbi che hanno una persona al dativo (schenken, leihen, vererben, verleihen). Nel passivo normale quella persona resta al dativo: «Die Truhe wurde ihm geschenkt». Il participio va in fondo: «Sie hat den Orden verliehen bekommen».",
+      "grammar": "Con «bekommen» (nel parlato anche «kriegen») + participio il destinatario diventa soggetto: «Man schenkte ihm die Truhe» → «Er bekam die Truhe geschenkt». Di regola si fa con verbi che hanno una persona al dativo (schenken, leihen, vererben, verleihen). Nel passivo normale quella persona resta al dativo: «Die Truhe wurde ihm geschenkt». Il participio va in fondo: «Sie hat den Orden verliehen bekommen».",
       "grammarTag": "passive-bekommen",
       "intro": {
         "text": "bekommen + participio: chi riceve è il soggetto.",
@@ -1109,7 +1115,8 @@
           "explanation": "«überliefern» è inseparabile: participio senza «ge».",
           "prompt": "Diese Sage wurde nur mündlich ___. (tramandare)",
           "answers": [
-            "überliefert"
+            "überliefert",
+            "weitergegeben"
           ],
           "full": "Diese Sage wurde nur mündlich überliefert.",
           "id": "er-bekam-es-geschenkt-f-ueberliefern",
@@ -1341,7 +1348,7 @@
       "title": "Raccontò di essere fuggita",
       "canDo": "So riferire i ricordi di chi ha vissuto la guerra.",
       "topic": "education",
-      "grammar": "Per riferire un racconto del passato si usa il Konjunktiv I passato: «habe» o «sei» + participio. «Ich habe gehungert» → «Sie sagte, sie habe gehungert»; «Wir sind geflohen» → «Er erzählte, sie seien geflohen». C'è una sola forma per tutti i passati del discorso diretto. Se la forma coincide con l'indicativo («sie haben»), si usa il Konjunktiv II: «sie hätten gehungert». La cornice del racconto resta al Präteritum.",
+      "grammar": "Per riferire un racconto del passato si usa il Konjunktiv I passato: «habe» o «sei» + participio. «Ich habe gehungert» → «Sie sagte, sie habe gehungert»; «Wir sind geflohen» → «Er erzählte, sie seien geflohen». C'è una sola forma per tutti i passati del discorso diretto. Se la forma coincide con l'indicativo («sie haben»), si usa il Konjunktiv II: «sie hätten gehungert». Il verbo che introduce il racconto prende il tempo che serve («er sagt», «er erzählte»).",
       "grammarTag": "konjunktiv-1-past",
       "intro": {
         "text": "er habe …, sie sei …: il passato riferito.",
@@ -1865,7 +1872,9 @@
           "answers": [
             "Die Wiedervereinigung beendete die Teilung.",
             "Die Wiedervereinigung hat die Teilung beendet.",
-            "Mit der Wiedervereinigung endete die Teilung."
+            "Mit der Wiedervereinigung endete die Teilung.",
+            "Die Wiedervereinigung machte der Teilung ein Ende.",
+            "Die Wiedervereinigung setzte der Teilung ein Ende."
           ],
           "full": "Die Wiedervereinigung beendete die Teilung.",
           "id": "sie-erzaehlte-sie-sei-geflohen-t-teilung",
@@ -1971,7 +1980,7 @@
             "miterleben",
             "mauerfall"
           ],
-          "explanation": "«habe miterlebt»: separabile con «ge» assente, perché «er-» non si separa.",
+          "explanation": "«miterlebt»: «mit» si separa, ma non c'è «ge», perché «erleben» ha il prefisso inseparabile «er-».",
           "spoken": "Mein Vater sagt, er habe den Mauerfall im Fernsehen miterlebt.",
           "answers": [
             "Mein Vater sagt, er habe den Mauerfall im Fernsehen miterlebt."
@@ -1987,7 +1996,7 @@
       "title": "L'alta porta di Lubecca",
       "canDo": "So descrivere un centro storico e i suoi monumenti.",
       "topic": "public",
-      "grammar": "Alcuni aggettivi cambiano forma quando prendono una desinenza. «hoch» perde la «c»: «ein hoher Turm», «das hohe Tor». Quelli in «-el» e «-er» di solito perdono una «e»: «dunkel → dunkle», «teuer → teure», «edel → edle». I colori presi da altre lingue, come «lila», restano di norma invariati: «ein lila Dach». Gli aggettivi di città in «-er» hanno la maiuscola e non cambiano: «der Berliner Dom», «im Lübecker Rathaus».",
+      "grammar": "Alcuni aggettivi cambiano forma quando prendono una desinenza. «hoch» perde la «c»: «ein hoher Turm», «das hohe Tor». Quelli in «-el» perdono la «e» («dunkel → dunkle», «edel → edle»), e così anche «teuer → teure» e «sauer → saure»; gli altri in «-er» di solito la tengono («das bittere Ende»). I colori presi da altre lingue, come «lila», restano di norma invariati: «ein lila Dach». Gli aggettivi di città in «-er» hanno la maiuscola e non cambiano: «der Berliner Dom», «im Lübecker Rathaus».",
       "grammarTag": "adjective-special-forms",
       "intro": {
         "text": "hoch → hoh-, dunkel → dunkl-; lila e Berliner non cambiano.",
@@ -3091,7 +3100,8 @@
           "explanation": "«die Finsternis»: dopo «vor» (di paura) va il dativo «der».",
           "prompt": "Il lattante ha paura del buio. (Finsternis)",
           "answers": [
-            "Der Säugling hat Angst vor der Finsternis."
+            "Der Säugling hat Angst vor der Finsternis.",
+            "Der Säugling fürchtet sich vor der Finsternis."
           ],
           "full": "Der Säugling hat Angst vor der Finsternis.",
           "id": "geheimnis-wagnis-reichtum-t-saeugling",
@@ -3257,7 +3267,7 @@
             "eigentum"
           ],
           "explanation": "Testo inventato. «seien», «wisse», «habe», «lasse»: parole riferite al Konjunktiv I. «muss … gespart haben», «kann … gewesen sein»: supposizioni.",
-          "passage": "Die Münzen im Keller. Bei der Renovierung eines alten Fachwerkhauses haben Arbeiter eine Truhe gefunden. Darin lagen vierzig Münzen aus Silber und ein Blatt Papier, auf dem fast nichts mehr zu lesen ist. Seit diesem Tag rätselt die ganze Straße über das Geheimnis. Die Besitzerin des Hauses war selbst überrascht, denn niemand in ihrer Familie hatte je von einer Truhe erzählt. Im Museum hat eine Historikerin die Funde untersucht. Die ältesten Münzen, sagt sie, seien ungefähr dreihundert Jahre alt. Mehr wisse man noch nicht sicher. Wer die Truhe versteckt habe, lasse sich vielleicht nie klären. Ihr Besitzer muss etwas Geld gespart haben. Reich kann er aber kaum gewesen sein, denn alle Münzen zusammen waren damals nicht viel wert. Vermutlich wollte er sein Eigentum in einer unsicheren Zeit schützen. Ein Nachbar erzählt, seine Großmutter habe immer von einem Schatz gesprochen. Damals habe man nur gelacht. Die Münzen bekommt das Museum als Leihgabe, denn sie gehören der Familie, der heute das Haus gehört. Die Familie hat erklärt, sie wolle die Funde bald ausstellen lassen, damit auch andere sie sehen können. Auch das Blatt soll noch einmal geprüft werden, vielleicht lässt sich darauf doch ein Name erkennen. Bis dahin liegen sie in einem Schrank, und nur die Historikerin darf sie anfassen.",
+          "passage": "Die Münzen im Keller. Bei der Renovierung eines alten Fachwerkhauses haben Arbeiter eine Truhe gefunden. Darin lagen vierzig Münzen aus Silber und ein Blatt Papier, auf dem fast nichts mehr zu lesen ist. Seit diesem Tag rätselt die ganze Straße über das Geheimnis. Die Besitzerin des Hauses war selbst überrascht, denn niemand in ihrer Familie hatte je von einer Truhe erzählt. Im Museum hat eine Historikerin die Funde untersucht. Die ältesten Münzen, sagt sie, seien ungefähr dreihundert Jahre alt. Mehr wisse man noch nicht sicher. Wer die Truhe versteckt habe, lasse sich vielleicht nie klären. Ihr Besitzer muss etwas Geld gespart haben. Reich kann er aber kaum gewesen sein, denn alle Münzen zusammen waren damals nicht viel wert. Vermutlich wollte er sein Eigentum in einer unsicheren Zeit schützen. Ein Nachbar erzählt, seine Großmutter habe immer von einem Schatz gesprochen. Damals habe man nur gelacht. Die Münzen bekommt das Museum als Leihgabe, denn sie gehören der Familie, der heute das Haus gehört. Die Familie hat erklärt, sie wolle die Funde bald ausstellen lassen, damit auch andere sie sehen können. Auch das Blatt soll noch einmal geprüft werden, vielleicht lässt sich darauf doch ein Name erkennen. Bis dahin liegen die Funde in einem Schrank, und nur die Historikerin darf sie anfassen.",
           "questions": [
             {
               "prompt": "Che cosa hanno trovato gli operai?",

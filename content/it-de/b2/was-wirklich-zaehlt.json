@@ -6,8 +6,8 @@
   "title": "Quello che conta davvero",
   "review": {
     "date": "2026-12-31",
-    "checker": "Self-review by the author model (a second pass, NOT an independent reader): every exercise solved without the key; noun genders, plurals, preterites and participles of the new words compared with the German Wiktionary; the register of «mit Leib und Seele» corrected from it, other idiom registers only partly checked; usage, accepted answers, wrong options and translations judged by the same model; not checked by a native speaker",
-    "fixed": 22,
+    "checker": "Second read by an independent reader (another session of a language model, not the author): every item, note, exercise, accepted answer and reading of the unit and its idioms read; with the Duden: «Gewissen» (plural), «basieren», «mit Leib und Seele» (no register label, nor in the DWDS, so marked neutral again); the other usages, accepted answers, wrong options and translations judged by the reader; not checked by a native speaker",
+    "fixed": 12,
     "dropped": 0
   },
   "lessons": [
@@ -323,7 +323,7 @@
           "meaning": "coscienza (morale)",
           "level": "B2",
           "gender": "neuter",
-          "plural": null,
+          "plural": "Gewissen",
           "examples": [
             {
               "text": "Ich habe ein gutes Gewissen.",
@@ -683,10 +683,10 @@
             "massstab",
             "basieren"
           ],
-          "explanation": "«etwas auf etwas basieren»: la base al dativo.",
-          "spoken": "Wir basieren unser Urteil auf einem neuen Maßstab.",
+          "explanation": "«etwas basiert auf» + dativo: «auf einem neuen Maßstab».",
+          "spoken": "Unser Urteil basiert auf einem neuen Maßstab.",
           "answers": [
-            "Wir basieren unser Urteil auf einem neuen Maßstab."
+            "Unser Urteil basiert auf einem neuen Maßstab."
           ],
           "id": "bestehen-aus-auf-in-d-massstab",
           "skill": "listening",
@@ -1158,7 +1158,8 @@
           "answers": [
             "Ein konkretes Beispiel veranschaulicht den Begriff.",
             "Ein konkretes Beispiel veranschaulicht das Konzept.",
-            "Den Begriff veranschaulicht ein konkretes Beispiel."
+            "Den Begriff veranschaulicht ein konkretes Beispiel.",
+            "Ein konkretes Beispiel illustriert den Begriff."
           ],
           "full": "Ein konkretes Beispiel veranschaulicht den Begriff.",
           "id": "das-heisst-und-zwar-t-veranschaulichen",
@@ -1181,7 +1182,10 @@
             "Die Vernunft hat schließlich gesiegt.",
             "Die Vernunft hat endlich gesiegt.",
             "Endlich hat die Vernunft gesiegt.",
-            "Endlich siegte die Vernunft."
+            "Endlich siegte die Vernunft.",
+            "Am Ende hat die Vernunft gewonnen.",
+            "Schließlich hat die Vernunft gewonnen.",
+            "Die Vernunft hat am Ende gewonnen."
           ],
           "full": "Am Ende hat die Vernunft gesiegt.",
           "id": "das-heisst-und-zwar-t-vernunft",
@@ -1827,7 +1831,8 @@
           "prompt": "Il mio scopo nella vita ha la priorità.",
           "answers": [
             "Mein Lebensziel hat Priorität.",
-            "Mein Lebensziel hat die Priorität."
+            "Mein Lebensziel hat die Priorität.",
+            "Mein Lebensziel hat Vorrang."
           ],
           "full": "Mein Lebensziel hat Priorität.",
           "id": "mehr-gelernt-als-gedacht-t-prioritaet",
@@ -2488,7 +2493,9 @@
             "Über seine Rede waren alle gerührt.",
             "Alle waren gerührt von seiner Rede.",
             "Alle waren gerührt über seine Rede.",
-            "Seine Rede hat alle gerührt."
+            "Seine Rede hat alle gerührt.",
+            "Alle waren von seiner Rede bewegt.",
+            "Seine Rede hat alle bewegt."
           ],
           "full": "Alle waren von seiner Rede gerührt.",
           "id": "die-rede-zum-abschied-t-rede",
@@ -2658,7 +2665,7 @@
             "in-erinnerung-rufen",
             "abschied"
           ],
-          "explanation": "«in Erinnerung» va in fondo, con il nome prima.",
+          "explanation": "Prima la cosa richiamata («unsere schönsten Tage», accusativo), in fondo «in Erinnerung».",
           "spoken": "Zum Abschied rufe ich euch unsere schönsten Tage in Erinnerung.",
           "answers": [
             "Zum Abschied rufe ich euch unsere schönsten Tage in Erinnerung."
@@ -2998,8 +3005,8 @@
               "translation": "La relazione è molto equilibrata."
             },
             {
-              "text": "Er isst eine ausgewogene Kost.",
-              "translation": "Segue un'alimentazione equilibrata."
+              "text": "Er ernährt sich sehr ausgewogen.",
+              "translation": "Segue un'alimentazione molto equilibrata."
             }
           ],
           "comparative": "ausgewogener",
@@ -3191,29 +3198,27 @@
             "eroertern",
             "abschliessend"
           ],
-          "explanation": "La causa in un nome: «aufgrund der Zeit», «aus Zeitgründen».",
+          "explanation": "Per motivi di tempo = «aus Zeitgründen», in una sola parola composta.",
           "prompt": "Per motivi di tempo, in conclusione discutiamo a fondo un solo aspetto.",
           "answers": [
-            "Aufgrund der Zeit erörtern wir abschließend nur einen Aspekt.",
-            "Aufgrund der Zeit erörtern wir abschließend nur einen Gesichtspunkt.",
-            "Wegen der Zeit erörtern wir abschließend nur einen Aspekt.",
-            "Wegen der Zeit erörtern wir abschließend nur einen Gesichtspunkt.",
-            "Abschließend erörtern wir aufgrund der Zeit nur einen Aspekt.",
-            "Abschließend erörtern wir aufgrund der Zeit nur einen Gesichtspunkt.",
-            "Abschließend erörtern wir wegen der Zeit nur einen Aspekt.",
-            "Abschließend erörtern wir wegen der Zeit nur einen Gesichtspunkt.",
             "Aus Zeitgründen erörtern wir abschließend nur einen Aspekt.",
             "Aus Zeitgründen erörtern wir abschließend nur einen Gesichtspunkt.",
-            "Aufgrund der Zeit erörtern wir zum Schluss nur einen Aspekt.",
-            "Aufgrund der Zeit erörtern wir zum Schluss nur einen Gesichtspunkt.",
-            "Wegen der Zeit erörtern wir zum Schluss nur einen Aspekt.",
-            "Wegen der Zeit erörtern wir zum Schluss nur einen Gesichtspunkt.",
             "Zum Schluss erörtern wir aus Zeitgründen nur einen Aspekt.",
             "Zum Schluss erörtern wir aus Zeitgründen nur einen Gesichtspunkt.",
             "Abschließend erörtern wir aus Zeitgründen nur einen Aspekt.",
-            "Abschließend erörtern wir aus Zeitgründen nur einen Gesichtspunkt."
+            "Abschließend erörtern wir aus Zeitgründen nur einen Gesichtspunkt.",
+            "Wegen der Zeit erörtern wir abschließend nur einen Aspekt.",
+            "Wegen der Zeit erörtern wir abschließend nur einen Gesichtspunkt.",
+            "Abschließend erörtern wir wegen der Zeit nur einen Aspekt.",
+            "Abschließend erörtern wir wegen der Zeit nur einen Gesichtspunkt.",
+            "Wegen der Zeit erörtern wir zum Schluss nur einen Aspekt.",
+            "Wegen der Zeit erörtern wir zum Schluss nur einen Gesichtspunkt.",
+            "Aus Zeitgründen erörtern wir zum Schluss nur einen Aspekt.",
+            "Aus Zeitgründen erörtern wir zum Schluss nur einen Gesichtspunkt.",
+            "Wir erörtern aus Zeitgründen abschließend nur einen Aspekt.",
+            "Wir erörtern aus Zeitgründen abschließend nur einen Gesichtspunkt."
           ],
-          "full": "Aufgrund der Zeit erörtern wir abschließend nur einen Aspekt.",
+          "full": "Aus Zeitgründen erörtern wir abschließend nur einen Aspekt.",
           "id": "alles-in-allem-t-eroertern",
           "skill": "writing",
           "activity": "writing",

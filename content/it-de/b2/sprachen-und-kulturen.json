@@ -6,8 +6,8 @@
   "title": "Lingue e culture",
   "review": {
     "date": "2026-12-31",
-    "checker": "Self-review by the author model (a second pass, NOT an independent reader): every exercise solved without the key; noun genders, plurals, preterites and participles of the new words compared with the German Wiktionary; idiom registers only partly checked there; usage, accepted answers, wrong options and translations judged by the same model; not checked by a native speaker",
-    "fixed": 20,
+    "checker": "Second read by an independent reader (another session of a language model, not the author): every item, note, exercise, accepted answer and reading of the unit and its idioms read; no dictionary page was needed for this unit; the other usages, accepted answers, wrong options and translations judged by the reader; not checked by a native speaker",
+    "fixed": 7,
     "dropped": 0
   },
   "lessons": [
@@ -123,7 +123,7 @@
           "pos": "verb",
           "id": "umgehen",
           "term": "umgehen",
-          "meaning": "aggirare (una regola, un ostacolo)",
+          "meaning": "aggirare (una regola, un ostacolo): inseparabile; separabile è un altro verbo, «trattare»",
           "level": "B2",
           "separable": false,
           "auxiliary": "hat",
@@ -1831,7 +1831,15 @@
             "Sie hat sich ein gutes Deutsch allein angeeignet.",
             "Sie hat sich ein gutes Deutsch selbst angeeignet.",
             "Sie hat sich gutes Deutsch allein angeeignet.",
-            "Sie hat sich gutes Deutsch selbst angeeignet."
+            "Sie hat sich gutes Deutsch selbst angeeignet.",
+            "Er hat sich alleine ein gutes Deutsch angeeignet.",
+            "Er hat sich alleine gutes Deutsch angeeignet.",
+            "Sie hat sich alleine ein gutes Deutsch angeeignet.",
+            "Sie hat sich alleine gutes Deutsch angeeignet.",
+            "Er hat sich ein gutes Deutsch alleine angeeignet.",
+            "Er hat sich gutes Deutsch alleine angeeignet.",
+            "Sie hat sich ein gutes Deutsch alleine angeeignet.",
+            "Sie hat sich gutes Deutsch alleine angeeignet."
           ],
           "full": "Er hat sich allein ein gutes Deutsch angeeignet.",
           "id": "klischees-zentren-individuen-t-aneignen",
@@ -1883,7 +1891,17 @@
           ],
           "id": "klischees-zentren-individuen-r-ritual",
           "skill": "writing",
-          "activity": "writing"
+          "activity": "writing",
+          "orders": [
+            [
+              "Eine",
+              "kulturelle",
+              "Bedeutung",
+              "haben",
+              "diese",
+              "Rituale"
+            ]
+          ]
         },
         {
           "type": "reorder",
@@ -1930,6 +1948,32 @@
               "für",
               "jeden",
               "Typ",
+              "sehr",
+              "vielfältig"
+            ],
+            [
+              "Die",
+              "Angebote",
+              "in",
+              "dieser",
+              "Stadt",
+              "sind",
+              "für",
+              "jeden",
+              "Typ",
+              "sehr",
+              "vielfältig"
+            ],
+            [
+              "Für",
+              "jeden",
+              "Typ",
+              "sind",
+              "die",
+              "Angebote",
+              "in",
+              "dieser",
+              "Stadt",
               "sehr",
               "vielfältig"
             ]
@@ -1980,7 +2024,7 @@
       "title": "È così e basta",
       "canDo": "So cogliere e usare il tono giusto in una conversazione.",
       "topic": "personal",
-      "grammar": "Le particelle modali dicono l'atteggiamento di chi parla. «halt» e «eben»: è così, non si può cambiare. «eigentlich»: a dire il vero, addolcisce una domanda. «schon»: rassicura o concede («Das geht schon»). «bloß» e «nur» rafforzano un desiderio o un avvertimento («Sag das bloß nicht!»). «wohl»: probabilmente. Sono di solito senza accento e stanno a metà frase. Accanto a queste, gli avverbi «offenbar», «durchaus» o «gewissermaßen» sono più da scritto.",
+      "grammar": "Le particelle modali dicono l'atteggiamento di chi parla. «halt» e «eben»: è così, non si può cambiare. «eigentlich»: a dire il vero, addolcisce una domanda. «schon»: rassicura o concede («Das geht schon»). «bloß» e «nur» rafforzano un desiderio o un avvertimento («Sag das bloß nicht!»). «wohl»: probabilmente. Sono di solito senza accento e stanno a metà frase. Gli avverbi «offenbar», «durchaus» e «gewissermaßen» non sono particelle: hanno un significato proprio e stanno bene anche nello scritto.",
       "grammarTag": "modal-particles",
       "intro": {
         "text": "halt, eigentlich, schon, bloß, wohl: il tono della frase.",
@@ -3164,7 +3208,10 @@
           "answers": [
             "Kinder sind oft aufgeschlossener als Erwachsene.",
             "Oft sind Kinder aufgeschlossener als Erwachsene.",
-            "Die Kinder sind oft aufgeschlossener als die Erwachsenen."
+            "Die Kinder sind oft aufgeschlossener als die Erwachsenen.",
+            "Kinder sind oft offener als Erwachsene.",
+            "Oft sind Kinder offener als Erwachsene.",
+            "Die Kinder sind oft offener als die Erwachsenen."
           ],
           "full": "Kinder sind oft aufgeschlossener als Erwachsene.",
           "id": "mit-oder-ohne-artikel-t-aufgeschlossen",
@@ -3221,6 +3268,17 @@
               "die",
               "neue",
               "Gruppe",
+              "eingefügt"
+            ],
+            [
+              "In",
+              "die",
+              "neue",
+              "Gruppe",
+              "hat",
+              "sie",
+              "sich",
+              "schnell",
               "eingefügt"
             ]
           ],
