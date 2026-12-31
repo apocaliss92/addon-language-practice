@@ -1,0 +1,3435 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B2",
+  "id": "natur-und-ressourcen",
+  "title": "Natura e risorse",
+  "lessons": [
+    {
+      "id": "wenn-alles-vertrocknet",
+      "title": "Quando tutto si secca",
+      "canDo": "So spiegare che cosa succede a un terreno.",
+      "topic": "public",
+      "grammar": "I prefissi «be-», «ent-», «er-», «ver-» e «zer-» non portano l'accento e non si staccano mai: «Der Boden vertrocknet», non «trocknet … ver». Per questo il participio non ha «ge-»: «vertrocknet», «zerfallen», «entzogen». Il prefisso cambia il significato. «zer-» = a pezzi: «zerreißen», «zerlegen». «ent-» = via da: «entziehen». «be-» porta l'azione su un oggetto all'accusativo: «Bäume pflanzen», ma «den Acker bepflanzen». «er-» indica spesso un risultato: «erwärmen» = rendere caldo, «ermöglichen» = rendere possibile. «ver-» indica spesso un cambiamento, non di rado in peggio: «vertrocknen», «vergiften». Sono tendenze, non regole: ogni verbo va imparato con il suo significato.",
+      "grammarTag": "verb-prefix-inseparable",
+      "intro": {
+        "text": "be-, ent-, er-, ver-, zer-: mai staccati, mai «ge-». «zer-» = a pezzi, «ent-» = via, «be-» + accusativo.",
+        "examples": [
+          {
+            "text": "Der Boden vertrocknet.",
+            "translation": "Il terreno si secca."
+          },
+          {
+            "text": "Sie hat den Brief zerrissen.",
+            "translation": "Ha strappato la lettera."
+          },
+          {
+            "text": "Wir haben den Acker mit Bäumen bepflanzt.",
+            "translation": "Abbiamo piantato alberi nel campo."
+          },
+          {
+            "text": "Die Hitze entzieht dem Boden Wasser.",
+            "translation": "Il caldo sottrae acqua al terreno."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "acker",
+          "term": "Acker",
+          "meaning": "campo coltivato",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Äcker",
+          "examples": [
+            {
+              "text": "Auf dem Acker wachsen Kartoffeln.",
+              "translation": "Nel campo crescono patate."
+            },
+            {
+              "text": "Die Äcker liegen hinter dem Dorf.",
+              "translation": "I campi sono dietro il paese."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wurzel",
+          "term": "Wurzel",
+          "meaning": "radice",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Wurzeln",
+          "examples": [
+            {
+              "text": "Alte Bäume haben tiefe Wurzeln.",
+              "translation": "Gli alberi vecchi hanno radici profonde."
+            },
+            {
+              "text": "Die Wurzeln suchen im Boden nach Wasser.",
+              "translation": "Le radici cercano acqua nel terreno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "duenger",
+          "term": "Dünger",
+          "meaning": "concime",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Dünger",
+          "examples": [
+            {
+              "text": "Zu viel Dünger schadet den Pflanzen.",
+              "translation": "Troppo concime fa male alle piante."
+            },
+            {
+              "text": "Der Dünger kommt im Frühling auf das Feld.",
+              "translation": "Il concime si mette sul campo in primavera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gift",
+          "term": "Gift",
+          "meaning": "veleno",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Gifte",
+          "examples": [
+            {
+              "text": "Dieses Gift ist für Hunde gefährlich.",
+              "translation": "Questo veleno è pericoloso per i cani."
+            },
+            {
+              "text": "Im Keller liegt Gift gegen Mäuse.",
+              "translation": "In cantina c'è del veleno per i topi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zerfallen",
+          "term": "zerfallen",
+          "meaning": "disgregarsi, andare in rovina",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "zerfallen",
+          "preterite": "zerfiel",
+          "present": {
+            "er": "zerfällt"
+          },
+          "examples": [
+            {
+              "text": "Das leere Haus zerfällt langsam.",
+              "translation": "La casa vuota va lentamente in rovina."
+            },
+            {
+              "text": "Das alte Papier zerfiel in seinen Händen.",
+              "translation": "La vecchia carta gli si disfece tra le mani."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zerlegen",
+          "term": "zerlegen",
+          "meaning": "scomporre, smontare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "zerlegt",
+          "preterite": "zerlegte",
+          "examples": [
+            {
+              "text": "Die Kinder haben das alte Radio zerlegt.",
+              "translation": "I bambini hanno smontato la vecchia radio."
+            },
+            {
+              "text": "Der Koch zerlegte den Fisch in wenigen Sekunden.",
+              "translation": "Il cuoco tagliò il pesce in pochi secondi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zerreissen",
+          "term": "zerreißen",
+          "meaning": "strappare, fare a pezzi",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "zerrissen",
+          "preterite": "zerriss",
+          "examples": [
+            {
+              "text": "Sie zerriss das Foto und weinte.",
+              "translation": "Strappò la foto e pianse."
+            },
+            {
+              "text": "Der Hund hat meine Hose zerrissen.",
+              "translation": "Il cane mi ha strappato i pantaloni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entziehen",
+          "term": "entziehen",
+          "meaning": "sottrarre, togliere (a: dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "entzogen",
+          "preterite": "entzog",
+          "examples": [
+            {
+              "text": "Man hat ihm die Genehmigung entzogen.",
+              "translation": "Gli hanno tolto il permesso."
+            },
+            {
+              "text": "Salz entzieht dem Fleisch Wasser.",
+              "translation": "Il sale toglie acqua alla carne."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erwaermen",
+          "term": "erwärmen",
+          "meaning": "riscaldare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erwärmt",
+          "preterite": "erwärmte",
+          "examples": [
+            {
+              "text": "Der Ofen erwärmte die ganze Wohnung.",
+              "translation": "La stufa riscaldava tutto l'appartamento."
+            },
+            {
+              "text": "Man muss die Milch langsam erwärmen.",
+              "translation": "Bisogna riscaldare il latte lentamente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ermoeglichen",
+          "term": "ermöglichen",
+          "meaning": "rendere possibile",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "ermöglicht",
+          "preterite": "ermöglichte",
+          "examples": [
+            {
+              "text": "Das Geld ermöglichte ihr eine lange Reise.",
+              "translation": "I soldi le permisero un lungo viaggio."
+            },
+            {
+              "text": "Seine Eltern haben ihm das Studium ermöglicht.",
+              "translation": "I genitori gli hanno permesso di studiare."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vergiften",
+          "term": "vergiften",
+          "meaning": "avvelenare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vergiftet",
+          "preterite": "vergiftete",
+          "examples": [
+            {
+              "text": "Jemand hat den Hund vergiftet.",
+              "translation": "Qualcuno ha avvelenato il cane."
+            },
+            {
+              "text": "Der Rauch vergiftete die Luft in der Stadt.",
+              "translation": "Il fumo avvelenava l'aria della città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vertrocknen",
+          "term": "vertrocknen",
+          "meaning": "seccarsi",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "vertrocknet",
+          "preterite": "vertrocknete",
+          "examples": [
+            {
+              "text": "Ohne Wasser vertrocknen die Blumen.",
+              "translation": "Senza acqua i fiori si seccano."
+            },
+            {
+              "text": "In dem heißen Sommer vertrocknete der ganze Garten.",
+              "translation": "In quell'estate calda si seccò tutto il giardino."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bewaessern",
+          "term": "bewässern",
+          "meaning": "irrigare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bewässert",
+          "preterite": "bewässerte",
+          "examples": [
+            {
+              "text": "Die Bauern bewässern ihre Felder nachts.",
+              "translation": "I contadini irrigano i campi di notte."
+            },
+            {
+              "text": "Er bewässerte den Garten jeden Abend.",
+              "translation": "Irrigava il giardino ogni sera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bepflanzen",
+          "term": "bepflanzen",
+          "meaning": "coprire di piante (un terreno; con: mit)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bepflanzt",
+          "preterite": "bepflanzte",
+          "examples": [
+            {
+              "text": "Wir bepflanzen den Balkon mit Blumen.",
+              "translation": "Mettiamo dei fiori sul balcone."
+            },
+            {
+              "text": "Die Stadt hat den Platz mit Bäumen bepflanzt.",
+              "translation": "La città ha piantato degli alberi nella piazza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "fruchtbar",
+          "term": "fruchtbar",
+          "meaning": "fertile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Früher war das Land hier fruchtbar.",
+              "translation": "Una volta qui la terra era fertile."
+            },
+            {
+              "text": "Auf fruchtbarem Boden wächst fast alles.",
+              "translation": "Su un terreno fertile cresce quasi tutto."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "zerfallen"
+          ],
+          "explanation": "«zer-» non si stacca: il participio non ha «ge-». Come «fallen», «zerfallen» fa il Perfekt con «sein».",
+          "prompt": "«La terra secca si è disgregata.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Die trockene Erde ist gezerfallen.",
+            "Die trockene Erde hat zerfallen.",
+            "Die trockene Erde ist zerfallen.",
+            "Die trockene Erde ist zergefallen."
+          ],
+          "answer": 2,
+          "id": "wenn-alles-vertrocknet-c-zerfallen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "bepflanzen"
+          ],
+          "explanation": "«be-» resta attaccato: «er bepflanzt den Acker». Quello che si pianta si dice con «mit».",
+          "prompt": "Der Bauer ___ den Acker mit Kartoffeln. (bepflanzen)",
+          "answers": [
+            "bepflanzt"
+          ],
+          "full": "Der Bauer bepflanzt den Acker mit Kartoffeln.",
+          "id": "wenn-alles-vertrocknet-f-bepflanzen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "bepflanzen",
+            "bepflanze",
+            "bepflanzst"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "vertrocknen",
+            "wurzel"
+          ],
+          "explanation": "«vertrocknen» è un cambiamento: Perfekt con «sein», participio senza «ge-». In tedesco non c'è «sich».",
+          "prompt": "Le radici dell'albero si sono seccate.",
+          "answers": [
+            "Die Wurzeln des Baumes sind vertrocknet.",
+            "Die Wurzeln des Baumes vertrockneten.",
+            "Die Wurzeln des Baums sind vertrocknet.",
+            "Die Wurzeln des Baums vertrockneten.",
+            "Die Wurzeln vom Baum sind vertrocknet.",
+            "Die Wurzeln vom Baum vertrockneten.",
+            "Die Wurzeln von dem Baum sind vertrocknet.",
+            "Die Wurzeln von dem Baum vertrockneten."
+          ],
+          "full": "Die Wurzeln des Baumes sind vertrocknet.",
+          "id": "wenn-alles-vertrocknet-t-vertrocknen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "entziehen"
+          ],
+          "explanation": "«ent-» = via da. Chi perde qualcosa sta al dativo, la cosa tolta all'accusativo: «dem Boden Wasser entziehen».",
+          "prompt": "Quale verbo manca? «Diese Bäume ___ dem Boden zu viel Wasser.» (= sottraggono)",
+          "optionsIn": "learned",
+          "options": [
+            "entziehen",
+            "beziehen",
+            "erziehen",
+            "verziehen"
+          ],
+          "answer": 0,
+          "id": "wenn-alles-vertrocknet-c-entziehen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "zerlegen"
+          ],
+          "explanation": "«zerlegen»: participio «zerlegt», senza «ge-», in fondo alla frase.",
+          "prompt": "Per il trasloco abbiamo smontato il letto.",
+          "words": [
+            "haben",
+            "Bett",
+            "Für",
+            "den",
+            "das",
+            "Umzug",
+            "wir",
+            "zerlegt"
+          ],
+          "answer": [
+            "Für",
+            "den",
+            "Umzug",
+            "haben",
+            "wir",
+            "das",
+            "Bett",
+            "zerlegt"
+          ],
+          "orders": [
+            [
+              "wir",
+              "haben",
+              "das",
+              "Bett",
+              "Für",
+              "den",
+              "Umzug",
+              "zerlegt"
+            ],
+            [
+              "wir",
+              "haben",
+              "Für",
+              "den",
+              "Umzug",
+              "das",
+              "Bett",
+              "zerlegt"
+            ],
+            [
+              "das",
+              "Bett",
+              "haben",
+              "wir",
+              "Für",
+              "den",
+              "Umzug",
+              "zerlegt"
+            ]
+          ],
+          "id": "wenn-alles-vertrocknet-r-zerlegen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ermoeglichen"
+          ],
+          "explanation": "I verbi con «er-» fanno il participio senza «ge-»: «hat … ermöglicht».",
+          "prompt": "Der viele Regen hat eine gute Ernte ___. (ermöglichen)",
+          "answers": [
+            "ermöglicht"
+          ],
+          "full": "Der viele Regen hat eine gute Ernte ermöglicht.",
+          "id": "wenn-alles-vertrocknet-f-ermoeglichen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ermöglichen",
+            "ermöglichte",
+            "ermöglichst"
+          ],
+          "grammarTag": "perfect-without-ge"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bewaessern"
+          ],
+          "explanation": "Ipotesi non reale: «hätten» nella frase con «wenn», «würden … bewässern» nell'altra.",
+          "prompt": "Se avessimo più acqua, irrigheremmo il campo. (würde)",
+          "answers": [
+            "Wenn wir mehr Wasser hätten, würden wir das Feld bewässern.",
+            "Wenn wir mehr Wasser hätten, würden wir den Acker bewässern.",
+            "Wenn wir mehr Wasser hätten, dann würden wir das Feld bewässern.",
+            "Wenn wir mehr Wasser hätten, dann würden wir den Acker bewässern.",
+            "Hätten wir mehr Wasser, würden wir das Feld bewässern.",
+            "Hätten wir mehr Wasser, würden wir den Acker bewässern.",
+            "Hätten wir mehr Wasser, dann würden wir das Feld bewässern.",
+            "Hätten wir mehr Wasser, dann würden wir den Acker bewässern.",
+            "Wir würden das Feld bewässern, wenn wir mehr Wasser hätten.",
+            "Wir würden den Acker bewässern, wenn wir mehr Wasser hätten."
+          ],
+          "full": "Wenn wir mehr Wasser hätten, würden wir das Feld bewässern.",
+          "id": "wenn-alles-vertrocknet-t-bewaessern",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "conditional-unreal"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "zerreissen"
+          ],
+          "explanation": "«zer-» = a pezzi. «zerreißen, zerriss, hat zerrissen».",
+          "prompt": "«Er hat den Brief zerrissen.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Ha aperto la lettera.",
+            "Ha perso la lettera.",
+            "Ha riscritto la lettera.",
+            "Ha fatto a pezzi la lettera."
+          ],
+          "answer": 3,
+          "id": "wenn-alles-vertrocknet-c-zerreissen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "duenger"
+          ],
+          "explanation": "Ipotesi non reale: nella principale «wäre», subito dopo la virgola.",
+          "prompt": "Wenn der Bauer weniger Dünger benutzen würde, ___ der Fluss sauberer. (sein, Konjunktiv II)",
+          "answers": [
+            "wäre"
+          ],
+          "full": "Wenn der Bauer weniger Dünger benutzen würde, wäre der Fluss sauberer.",
+          "id": "wenn-alles-vertrocknet-f-duenger",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ist",
+            "war",
+            "sei"
+          ],
+          "grammarTag": "conditional-unreal"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "vergiften"
+          ],
+          "explanation": "«ver-» non si stacca: «vergiftet», senza «ge-». L'ausiliare è «haben».",
+          "prompt": "La fabbrica ha avvelenato il fiume.",
+          "answers": [
+            "Die Fabrik hat den Fluss vergiftet.",
+            "Die Fabrik vergiftete den Fluss.",
+            "Den Fluss hat die Fabrik vergiftet."
+          ],
+          "full": "Die Fabrik hat den Fluss vergiftet.",
+          "id": "wenn-alles-vertrocknet-t-vergiften",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "perfect-without-ge"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "erwaermen",
+            "fruchtbar"
+          ],
+          "explanation": "«erwärmen» ha l'accusativo: «den fruchtbaren Boden». «er-» resta attaccato al verbo.",
+          "prompt": "Il sole riscalda la terra fertile nella valle.",
+          "words": [
+            "erwärmt",
+            "Sonne",
+            "Boden",
+            "Tal",
+            "fruchtbaren",
+            "im",
+            "den",
+            "Die"
+          ],
+          "answer": [
+            "Die",
+            "Sonne",
+            "erwärmt",
+            "den",
+            "fruchtbaren",
+            "Boden",
+            "im",
+            "Tal"
+          ],
+          "orders": [
+            [
+              "den",
+              "fruchtbaren",
+              "Boden",
+              "im",
+              "Tal",
+              "erwärmt",
+              "Die",
+              "Sonne"
+            ],
+            [
+              "im",
+              "Tal",
+              "erwärmt",
+              "Die",
+              "Sonne",
+              "den",
+              "fruchtbaren",
+              "Boden"
+            ]
+          ],
+          "id": "wenn-alles-vertrocknet-r-erwaermen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "acker",
+            "gift",
+            "bepflanzen"
+          ],
+          "explanation": "«hat den Boden zerstört»: «zer-» = a pezzi, rovinato. Gli alberi verranno piantati adesso.",
+          "spoken": "Auf diesem Acker wächst seit Jahren nichts mehr. Das Gift aus der Fabrik hat den Boden zerstört. Jetzt will die Stadt ihn mit Bäumen bepflanzen.",
+          "options": [
+            "Il campo dà ogni anno buoni frutti.",
+            "Un veleno ha rovinato il terreno.",
+            "La città vuole costruire una fabbrica.",
+            "Gli alberi del campo sono malati."
+          ],
+          "answer": 1,
+          "id": "wenn-alles-vertrocknet-h-acker",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "vertrocknen",
+            "zerfallen"
+          ],
+          "explanation": "«ver-» e «zer-» non si staccano. «zerfallen» cambia la vocale come «fallen»: «er zerfällt».",
+          "spoken": "Ohne Regen vertrocknen die Pflanzen, und der Boden zerfällt.",
+          "answers": [
+            "Ohne Regen vertrocknen die Pflanzen, und der Boden zerfällt."
+          ],
+          "id": "wenn-alles-vertrocknet-d-vertrocknen",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "zum-schutz-der-arten",
+      "title": "Per proteggere le specie",
+      "canDo": "So spiegare lo scopo e le condizioni di un provvedimento.",
+      "topic": "public",
+      "grammar": "Cartelli, leggi e giornali preferiscono un nome a una frase intera. Lo scopo: «zum» / «zur» + nome, spesso con un genitivo. «zum Schutz der Bienen» = um die Bienen zu schützen; «zur Erhaltung des Waldes» = um den Wald zu erhalten. La condizione: «bei» + dativo = se, quando. «Bei Regen bleibt der Park geschlossen» = wenn es regnet. Quello che manca: «ohne» + accusativo, di solito senza articolo. «Ohne Hilfe schaffen wir das nicht» = wenn uns niemand hilft. Attenzione: qui l'italiano «per» non è «für». Non si dice «für den Schutz die Bienen», ma «zum Schutz der Bienen». Nel parlato si usa di più la frase con «um … zu» o «wenn».",
+      "grammarTag": "nominalisation-purpose-condition",
+      "intro": {
+        "text": "Scopo: «zum» / «zur» + nome (+ genitivo). Condizione: «bei» + dativo. Mancanza: «ohne» + accusativo, senza articolo.",
+        "examples": [
+          {
+            "text": "Zum Schutz der Vögel bleibt der Weg geschlossen.",
+            "translation": "Per proteggere gli uccelli il sentiero resta chiuso."
+          },
+          {
+            "text": "Bei starkem Regen fällt das Fest aus.",
+            "translation": "In caso di forte pioggia la festa non si fa."
+          },
+          {
+            "text": "Ohne Genehmigung darf man hier nicht bauen.",
+            "translation": "Senza permesso qui non si può costruire."
+          },
+          {
+            "text": "Zur Erholung fahren wir ans Meer.",
+            "translation": "Per riposarci andiamo al mare."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schutz",
+          "term": "Schutz",
+          "meaning": "protezione (senza plurale)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Schutz der Umwelt kostet Geld.",
+              "translation": "La protezione dell'ambiente costa."
+            },
+            {
+              "text": "Unter dem Baum fanden wir Schutz vor dem Regen.",
+              "translation": "Sotto l'albero trovammo riparo dalla pioggia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zweck",
+          "term": "Zweck",
+          "meaning": "scopo",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Zwecke",
+          "examples": [
+            {
+              "text": "Das Geld ist für einen guten Zweck.",
+              "translation": "I soldi sono per una buona causa."
+            },
+            {
+              "text": "Welchen Zweck hat diese Regel?",
+              "translation": "Che scopo ha questa regola?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "artenschutz",
+          "term": "Artenschutz",
+          "meaning": "tutela delle specie (senza plurale)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Für den Artenschutz gibt es strenge Gesetze.",
+              "translation": "Per la tutela delle specie ci sono leggi severe."
+            },
+            {
+              "text": "Der Verein tut viel für den Artenschutz.",
+              "translation": "L'associazione fa molto per la tutela delle specie."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "artenvielfalt",
+          "term": "Artenvielfalt",
+          "meaning": "biodiversità, varietà di specie (senza plurale)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "In diesem Wald ist die Artenvielfalt groß.",
+              "translation": "In questo bosco la varietà di specie è grande."
+            },
+            {
+              "text": "Der Klimawandel ist eine Gefahr für die Artenvielfalt.",
+              "translation": "Il cambiamento climatico è un pericolo per la biodiversità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "naturschutzgebiet",
+          "term": "Naturschutzgebiet",
+          "meaning": "riserva naturale",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Naturschutzgebiete",
+          "examples": [
+            {
+              "text": "Der See liegt in einem Naturschutzgebiet.",
+              "translation": "Il lago si trova in una riserva naturale."
+            },
+            {
+              "text": "Im Naturschutzgebiet darf man kein Feuer machen.",
+              "translation": "Nella riserva naturale non si possono accendere fuochi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lebensraum",
+          "term": "Lebensraum",
+          "meaning": "habitat, ambiente di vita",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Lebensräume",
+          "examples": [
+            {
+              "text": "Der Wald ist der Lebensraum vieler Tiere.",
+              "translation": "Il bosco è l'habitat di molti animali."
+            },
+            {
+              "text": "Am Fluss entstehen neue Lebensräume.",
+              "translation": "Lungo il fiume nascono nuovi habitat."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bestand",
+          "term": "Bestand",
+          "meaning": "popolazione (di animali); scorta",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Bestände",
+          "examples": [
+            {
+              "text": "Der Bestand an Vögeln wird jedes Jahr kleiner.",
+              "translation": "La popolazione di uccelli diventa ogni anno più piccola."
+            },
+            {
+              "text": "Unsere Bestände im Lager reichen bis Mai.",
+              "translation": "Le nostre scorte in magazzino bastano fino a maggio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erhaltung",
+          "term": "Erhaltung",
+          "meaning": "conservazione (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Erhaltung des Schlosses ist teuer.",
+              "translation": "La conservazione del castello è costosa."
+            },
+            {
+              "text": "Sie kämpfen für die Erhaltung des alten Waldes.",
+              "translation": "Lottano per conservare il vecchio bosco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "saeugetier",
+          "term": "Säugetier",
+          "meaning": "mammifero",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Säugetiere",
+          "examples": [
+            {
+              "text": "Auch der Mensch ist ein Säugetier.",
+              "translation": "Anche l'uomo è un mammifero."
+            },
+            {
+              "text": "Hunde und Katzen sind Säugetiere.",
+              "translation": "Cani e gatti sono mammiferi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "insekt",
+          "term": "Insekt",
+          "meaning": "insetto",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Insekten",
+          "examples": [
+            {
+              "text": "Ein Insekt hat sechs Beine.",
+              "translation": "Un insetto ha sei zampe."
+            },
+            {
+              "text": "Nachts kommen viele Insekten zum Licht.",
+              "translation": "Di notte molti insetti vengono verso la luce."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "biene",
+          "term": "Biene",
+          "meaning": "ape",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Bienen",
+          "examples": [
+            {
+              "text": "Die Bienen fliegen von Blume zu Blume.",
+              "translation": "Le api volano di fiore in fiore."
+            },
+            {
+              "text": "Auf meiner Hand saß eine Biene.",
+              "translation": "Sulla mia mano c'era un'ape."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zuechten",
+          "term": "züchten",
+          "meaning": "allevare (selezionando); selezionare (piante)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gezüchtet",
+          "preterite": "züchtete",
+          "examples": [
+            {
+              "text": "Mein Onkel züchtet Hunde.",
+              "translation": "Mio zio alleva cani."
+            },
+            {
+              "text": "Hier züchtet man besonders große Tomaten.",
+              "translation": "Qui si selezionano pomodori particolarmente grandi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "jagen",
+          "term": "jagen",
+          "meaning": "cacciare, dare la caccia a",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gejagt",
+          "preterite": "jagte",
+          "examples": [
+            {
+              "text": "Unsere Katze jagt nachts Mäuse.",
+              "translation": "Di notte il nostro gatto dà la caccia ai topi."
+            },
+            {
+              "text": "Früher jagte man hier Bären.",
+              "translation": "Una volta qui si cacciavano gli orsi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schonen",
+          "term": "schonen",
+          "meaning": "risparmiare, trattare con riguardo",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschont",
+          "preterite": "schonte",
+          "examples": [
+            {
+              "text": "Du musst dein Knie noch zwei Wochen schonen.",
+              "translation": "Devi tenere a riposo il ginocchio per altre due settimane."
+            },
+            {
+              "text": "Wer langsam fährt, schont das Auto.",
+              "translation": "Chi guida piano rovina meno la macchina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "bedroht",
+          "term": "bedroht",
+          "meaning": "minacciato (da: von)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Diese Vögel sind vom Klimawandel bedroht.",
+              "translation": "Questi uccelli sono minacciati dal cambiamento climatico."
+            },
+            {
+              "text": "Der Zoo hilft bedrohten Tieren.",
+              "translation": "Lo zoo aiuta gli animali minacciati."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "insekt"
+          ],
+          "explanation": "Scopo: «zum» + nome. Quello che si protegge sta al genitivo: «der Insekten».",
+          "prompt": "Come si dice «per proteggere gli insetti» con un nome?",
+          "optionsIn": "learned",
+          "options": [
+            "zum Schutz die Insekten",
+            "zum Schutz der Insekten",
+            "zu Schutz den Insekten",
+            "für Schutz die Insekten"
+          ],
+          "answer": 1,
+          "id": "zum-schutz-der-arten-c-insekt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schutz"
+          ],
+          "explanation": "«der Schutz» è maschile: «zu dem» = «zum». «Zum Schutz der Bienen» = um die Bienen zu schützen.",
+          "prompt": "___ Schutz der Bienen benutzt der Bauer kein Gift. (per: zu + articolo)",
+          "answers": [
+            "Zum"
+          ],
+          "full": "Zum Schutz der Bienen benutzt der Bauer kein Gift.",
+          "id": "zum-schutz-der-arten-f-schutz",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Zur",
+            "Zu",
+            "Beim"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bedroht",
+            "lebensraum"
+          ],
+          "explanation": "«ohne» + nome senza articolo = se manca. Dopo «Ohne Schutz» il verbo sta al secondo posto.",
+          "prompt": "Senza protezione gli animali minacciati perdono il loro habitat.",
+          "answers": [
+            "Ohne Schutz verlieren die bedrohten Tiere ihren Lebensraum.",
+            "Ohne Schutz verlieren bedrohte Tiere ihren Lebensraum.",
+            "Die bedrohten Tiere verlieren ohne Schutz ihren Lebensraum.",
+            "Bedrohte Tiere verlieren ohne Schutz ihren Lebensraum."
+          ],
+          "full": "Ohne Schutz verlieren die bedrohten Tiere ihren Lebensraum.",
+          "id": "zum-schutz-der-arten-t-bedroht",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "naturschutzgebiet"
+          ],
+          "explanation": "«bei Regen» = wenn es regnet. Qui «bei» indica una condizione, non un luogo.",
+          "prompt": "«Bei Regen bleibt das Naturschutzgebiet geschlossen.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "La riserva chiude prima della pioggia.",
+            "Anche se piove, la riserva è aperta.",
+            "La riserva è chiusa perché ieri è piovuto.",
+            "Se piove, la riserva è chiusa."
+          ],
+          "answer": 3,
+          "id": "zum-schutz-der-arten-c-naturschutzgebiet",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "saeugetier"
+          ],
+          "explanation": "«bei» + dativo senza articolo: «Bei großer Kälte» = quando fa molto freddo.",
+          "prompt": "Con il grande freddo alcuni mammiferi dormono molte settimane.",
+          "words": [
+            "großer",
+            "Bei",
+            "Kälte",
+            "Säugetiere",
+            "schlafen",
+            "manche",
+            "viele",
+            "Wochen"
+          ],
+          "answer": [
+            "Bei",
+            "großer",
+            "Kälte",
+            "schlafen",
+            "manche",
+            "Säugetiere",
+            "viele",
+            "Wochen"
+          ],
+          "orders": [
+            [
+              "manche",
+              "Säugetiere",
+              "schlafen",
+              "Bei",
+              "großer",
+              "Kälte",
+              "viele",
+              "Wochen"
+            ],
+            [
+              "viele",
+              "Wochen",
+              "schlafen",
+              "manche",
+              "Säugetiere",
+              "Bei",
+              "großer",
+              "Kälte"
+            ]
+          ],
+          "id": "zum-schutz-der-arten-r-saeugetier",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "jagen"
+          ],
+          "explanation": "Scopo con lo stesso soggetto: «um … zu» + infinito. «zu» sta subito prima del verbo.",
+          "prompt": "Die Katze wartet im Garten, um Mäuse ___ jagen. (per + infinito)",
+          "answers": [
+            "zu"
+          ],
+          "full": "Die Katze wartet im Garten, um Mäuse zu jagen.",
+          "id": "zum-schutz-der-arten-f-jagen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "für",
+            "zum",
+            "damit"
+          ],
+          "grammarTag": "final-um-zu"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "artenvielfalt",
+            "erhaltung"
+          ],
+          "explanation": "«die Erhaltung» è femminile: «zu der» = «zur». Poi il genitivo: «der Artenvielfalt». Anche «für die Erhaltung» è giusto.",
+          "prompt": "Per la conservazione della biodiversità ci vogliono soldi. (brauchen)",
+          "answers": [
+            "Zur Erhaltung der Artenvielfalt braucht man Geld.",
+            "Zur Erhaltung der Artenvielfalt braucht es Geld.",
+            "Zur Erhaltung der Artenvielfalt brauchen wir Geld.",
+            "Für die Erhaltung der Artenvielfalt braucht man Geld.",
+            "Für die Erhaltung der Artenvielfalt braucht es Geld.",
+            "Für die Erhaltung der Artenvielfalt brauchen wir Geld.",
+            "Man braucht Geld zur Erhaltung der Artenvielfalt.",
+            "Man braucht Geld für die Erhaltung der Artenvielfalt.",
+            "Es braucht Geld zur Erhaltung der Artenvielfalt.",
+            "Es braucht Geld für die Erhaltung der Artenvielfalt.",
+            "Wir brauchen Geld zur Erhaltung der Artenvielfalt.",
+            "Wir brauchen Geld für die Erhaltung der Artenvielfalt."
+          ],
+          "full": "Zur Erhaltung der Artenvielfalt braucht man Geld.",
+          "id": "zum-schutz-der-arten-t-artenvielfalt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "zweck"
+          ],
+          "explanation": "«zu welchem Zweck?» = a che scopo? La risposta può essere «zum Schutz der Tiere».",
+          "prompt": "«A che scopo contano gli uccelli?» Quale parola manca? «Zu welchem ___ zählen sie die Vögel?»",
+          "optionsIn": "learned",
+          "options": [
+            "Zweck",
+            "Bestand",
+            "Lebensraum",
+            "Ergebnis"
+          ],
+          "answer": 0,
+          "id": "zum-schutz-der-arten-c-zweck",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "bestand"
+          ],
+          "explanation": "Con un nome si usa «vor» + dativo: «vor dem Bau». «bevor» introduce una frase con il verbo.",
+          "prompt": "___ dem Bau der Straße war der Bestand an Vögeln größer. (prima di)",
+          "answers": [
+            "Vor"
+          ],
+          "full": "Vor dem Bau der Straße war der Bestand an Vögeln größer.",
+          "id": "zum-schutz-der-arten-f-bestand",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Bevor",
+            "Vorher",
+            "Nach"
+          ],
+          "grammarTag": "nominalisation-temporal"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "zuechten"
+          ],
+          "explanation": "Il soggetto è lo stesso: «um sie zu verkaufen». Il pronome «sie» sta subito dopo «um».",
+          "prompt": "Lui alleva cani per venderli. (um … zu)",
+          "answers": [
+            "Er züchtet Hunde, um sie zu verkaufen.",
+            "Um sie zu verkaufen, züchtet er Hunde."
+          ],
+          "full": "Er züchtet Hunde, um sie zu verkaufen.",
+          "id": "zum-schutz-der-arten-t-zuechten",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "final-um-zu"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "schonen"
+          ],
+          "explanation": "«nach der Operation» = nachdem sie operiert worden ist. «nach» vuole il dativo.",
+          "prompt": "Dopo l'operazione deve tenere a riposo la gamba.",
+          "words": [
+            "ihr",
+            "Nach",
+            "Bein",
+            "sie",
+            "der",
+            "schonen",
+            "Operation",
+            "muss"
+          ],
+          "answer": [
+            "Nach",
+            "der",
+            "Operation",
+            "muss",
+            "sie",
+            "ihr",
+            "Bein",
+            "schonen"
+          ],
+          "orders": [
+            [
+              "sie",
+              "muss",
+              "Nach",
+              "der",
+              "Operation",
+              "ihr",
+              "Bein",
+              "schonen"
+            ],
+            [
+              "sie",
+              "muss",
+              "ihr",
+              "Bein",
+              "Nach",
+              "der",
+              "Operation",
+              "schonen"
+            ],
+            [
+              "ihr",
+              "Bein",
+              "muss",
+              "sie",
+              "Nach",
+              "der",
+              "Operation",
+              "schonen"
+            ]
+          ],
+          "id": "zum-schutz-der-arten-r-schonen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "nominalisation-temporal"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "artenschutz"
+          ],
+          "explanation": "«Zum Schutz der Vögel» dice lo scopo. «bis Juli» = fino a luglio, poi il sentiero riapre.",
+          "spoken": "Zum Schutz der Vögel bleibt dieser Weg bis Juli geschlossen. Bitte kommen Sie nicht mit dem Hund hierher. Vielen Dank für Ihre Hilfe beim Artenschutz!",
+          "options": [
+            "Il sentiero è chiuso per lavori.",
+            "Con il cane si può passare.",
+            "Il sentiero è chiuso per proteggere gli uccelli.",
+            "Da luglio non si potrà più passare."
+          ],
+          "answer": 2,
+          "id": "zum-schutz-der-arten-h-artenschutz",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "biene"
+          ],
+          "explanation": "«Ohne Bienen» = se non ci fossero le api. Per questo il verbo è al Konjunktiv II: «gäbe».",
+          "spoken": "Ohne Bienen gäbe es weniger Obst und kaum Blumen.",
+          "answers": [
+            "Ohne Bienen gäbe es weniger Obst und kaum Blumen."
+          ],
+          "id": "zum-schutz-der-arten-d-biene",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "wie-sehr-wir-auch-sparen",
+      "title": "Per quanto risparmiamo",
+      "canDo": "So parlare di risorse limitate.",
+      "topic": "public",
+      "grammar": "«Qualunque cosa», «chiunque», «per quanto»: il tedesco usa una parola interrogativa + «auch» o «auch immer». «Was auch immer passiert, ich bleibe hier» = qualunque cosa succeda. «Wie sehr wir auch sparen, das Wasser reicht nicht» = per quanto risparmiamo. «auch immer» sta di solito subito dopo la parola interrogativa, «auch» da solo sta dopo il soggetto. Il verbo va in fondo e resta all'indicativo: niente congiuntivo come in italiano. Attenzione alla principale: dopo la virgola comincia da capo, con il soggetto o un'altra parola prima del verbo. «…, ich bleibe hier», non «…, bleibe ich hier». Nel parlato si sente anche «egal, was passiert».",
+      "grammarTag": "concessive-w-auch-immer",
+      "intro": {
+        "text": "W- + «auch (immer)» + verb in fondo, all'indicativo. Dopo la virgola la principale comincia da capo: «…, ich bleibe hier».",
+        "examples": [
+          {
+            "text": "Was auch immer passiert, ich bleibe hier.",
+            "translation": "Qualunque cosa succeda, io resto qui."
+          },
+          {
+            "text": "Wie sehr er sich auch beeilt, er kommt immer zu spät.",
+            "translation": "Per quanto si affretti, arriva sempre tardi."
+          },
+          {
+            "text": "Wer auch immer anruft, ich bin nicht da.",
+            "translation": "Chiunque telefoni, io non ci sono."
+          },
+          {
+            "text": "Wo du auch bist, schreib mir!",
+            "translation": "Dovunque tu sia, scrivimi!"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "was-auch-immer",
+          "term": "was auch immer",
+          "meaning": "qualunque cosa",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Was auch immer er sagt, glaub ihm nicht.",
+              "translation": "Qualunque cosa dica, non credergli."
+            },
+            {
+              "text": "Was auch immer du kochst, es schmeckt mir.",
+              "translation": "Qualunque cosa cucini, a me piace."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "wie-auch-immer",
+          "term": "wie auch immer",
+          "meaning": "comunque; in qualunque modo",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Wie auch immer, wir müssen jetzt gehen.",
+              "translation": "Comunque sia, adesso dobbiamo andare."
+            },
+            {
+              "text": "Wie auch immer du es machst, es wird schwer.",
+              "translation": "In qualunque modo tu lo faccia, sarà difficile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ressource",
+          "term": "Ressource",
+          "meaning": "risorsa",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Ressourcen",
+          "examples": [
+            {
+              "text": "Wasser ist eine wichtige Ressource.",
+              "translation": "L'acqua è una risorsa importante."
+            },
+            {
+              "text": "Wir verbrauchen zu viele Ressourcen.",
+              "translation": "Consumiamo troppe risorse."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "grundwasser",
+          "term": "Grundwasser",
+          "meaning": "acqua di falda (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Das Grundwasser liegt hier sehr tief.",
+              "translation": "Qui l'acqua di falda è molto profonda."
+            },
+            {
+              "text": "Der Dünger kommt bis ins Grundwasser.",
+              "translation": "Il concime arriva fino alla falda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "trinkwasser",
+          "term": "Trinkwasser",
+          "meaning": "acqua potabile (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Unser Trinkwasser kommt aus den Bergen.",
+              "translation": "La nostra acqua potabile viene dalle montagne."
+            },
+            {
+              "text": "Auf der Insel gibt es zu wenig Trinkwasser.",
+              "translation": "Sull'isola c'è troppo poca acqua potabile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "duerre",
+          "term": "Dürre",
+          "meaning": "siccità",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Dürren",
+          "examples": [
+            {
+              "text": "Nach der Dürre war das Gemüse teuer.",
+              "translation": "Dopo la siccità la verdura era cara."
+            },
+            {
+              "text": "Es war die schlimmste Dürre seit dreißig Jahren.",
+              "translation": "È stata la peggiore siccità degli ultimi trent'anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verzicht",
+          "term": "Verzicht",
+          "meaning": "rinuncia (a: auf + accusativo)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Verzichte",
+          "examples": [
+            {
+              "text": "Der Verzicht auf Fleisch fällt ihm leicht.",
+              "translation": "Rinunciare alla carne gli riesce facile."
+            },
+            {
+              "text": "Für viele ist weniger Auto kein Verzicht.",
+              "translation": "Per molti usare meno la macchina non è una rinuncia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "verschwendung",
+          "term": "Verschwendung",
+          "meaning": "spreco (quasi sempre al singolare)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "So viel Licht am Tag ist Verschwendung.",
+              "translation": "Tanta luce di giorno è uno spreco."
+            },
+            {
+              "text": "Die Stadt kämpft gegen die Verschwendung von Wasser.",
+              "translation": "La città lotta contro lo spreco d'acqua."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einsparen",
+          "term": "einsparen",
+          "meaning": "risparmiare, ridurre (consumi, costi)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingespart",
+          "preterite": "sparte ein",
+          "examples": [
+            {
+              "text": "Mit der neuen Heizung sparen wir viel Energie ein.",
+              "translation": "Con il nuovo riscaldamento risparmiamo molta energia."
+            },
+            {
+              "text": "Die Firma hat hundert Stellen eingespart.",
+              "translation": "L'azienda ha tagliato cento posti di lavoro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schwinden",
+          "term": "schwinden",
+          "meaning": "calare, svanire (per lo più scritto)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "geschwunden",
+          "preterite": "schwand",
+          "examples": [
+            {
+              "text": "Das Vertrauen in die Politik schwindet.",
+              "translation": "La fiducia nella politica cala."
+            },
+            {
+              "text": "Sein Interesse schwand schnell.",
+              "translation": "Il suo interesse svanì presto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "auffangen",
+          "term": "auffangen",
+          "meaning": "raccogliere (un liquido); prendere al volo",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "aufgefangen",
+          "preterite": "fing auf",
+          "present": {
+            "er": "fängt auf"
+          },
+          "examples": [
+            {
+              "text": "Er fing den Ball mit einer Hand auf.",
+              "translation": "Prese la palla al volo con una mano."
+            },
+            {
+              "text": "Wir haben das Wasser in einem Topf aufgefangen.",
+              "translation": "Abbiamo raccolto l'acqua in una pentola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "knapp",
+          "term": "knapp",
+          "meaning": "scarso; di misura",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Geld ist diesen Monat knapp.",
+              "translation": "Questo mese i soldi sono pochi."
+            },
+            {
+              "text": "Wir haben nur knapp gewonnen.",
+              "translation": "Abbiamo vinto solo di misura."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "begrenzt",
+          "term": "begrenzt",
+          "meaning": "limitato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Zahl der Plätze ist begrenzt.",
+              "translation": "Il numero dei posti è limitato."
+            },
+            {
+              "text": "Für die Prüfung hat man nur begrenzte Zeit.",
+              "translation": "Per l'esame si ha solo un tempo limitato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "nachhaltig",
+          "term": "nachhaltig",
+          "meaning": "sostenibile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Diese Kleidung ist nachhaltig produziert.",
+              "translation": "Questi vestiti sono prodotti in modo sostenibile."
+            },
+            {
+              "text": "Wir suchen eine nachhaltige Lösung.",
+              "translation": "Cerchiamo una soluzione sostenibile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "unerschoepflich",
+          "term": "unerschöpflich",
+          "meaning": "inesauribile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Thema ist unerschöpflich.",
+              "translation": "L'argomento è inesauribile."
+            },
+            {
+              "text": "Sie hat eine unerschöpfliche Geduld.",
+              "translation": "Ha una pazienza inesauribile."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "was-auch-immer"
+          ],
+          "explanation": "«Was auch immer» + verbo in fondo, all'indicativo. Dopo la virgola: soggetto e verbo, «wir bleiben».",
+          "prompt": "«Qualunque cosa succeda, noi restiamo.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Was passiert auch immer, wir bleiben.",
+            "Dass auch immer passiert, wir bleiben.",
+            "Was auch immer passiert, wir bleibt.",
+            "Was auch immer passiert, wir bleiben."
+          ],
+          "answer": 3,
+          "id": "wie-sehr-wir-auch-sparen-c-was-auch-immer",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "duerre"
+          ],
+          "explanation": "«Wie lange … auch» = per quanto tempo. «auch» sta dopo il soggetto, il verbo in fondo.",
+          "prompt": "Wie lange die Dürre ___ dauert, wir haben genug Wasser. (per quanto tempo)",
+          "answers": [
+            "auch"
+          ],
+          "full": "Wie lange die Dürre auch dauert, wir haben genug Wasser.",
+          "id": "wie-sehr-wir-auch-sparen-f-duerre",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "sehr",
+            "immer",
+            "so"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "nachhaltig"
+          ],
+          "explanation": "«was auch immer» + indicativo. La principale comincia da capo: «es muss …».",
+          "prompt": "Qualunque cosa compriamo, deve essere sostenibile.",
+          "answers": [
+            "Was auch immer wir kaufen, es muss nachhaltig sein.",
+            "Was auch immer wir kaufen, das muss nachhaltig sein.",
+            "Was wir auch kaufen, es muss nachhaltig sein.",
+            "Was wir auch kaufen, das muss nachhaltig sein.",
+            "Was immer wir kaufen, es muss nachhaltig sein.",
+            "Was immer wir kaufen, das muss nachhaltig sein.",
+            "Was wir auch immer kaufen, es muss nachhaltig sein.",
+            "Was wir auch immer kaufen, das muss nachhaltig sein.",
+            "Es muss nachhaltig sein, was auch immer wir kaufen.",
+            "Es muss nachhaltig sein, was wir auch kaufen.",
+            "Es muss nachhaltig sein, was immer wir kaufen.",
+            "Es muss nachhaltig sein, was wir auch immer kaufen."
+          ],
+          "full": "Was auch immer wir kaufen, es muss nachhaltig sein.",
+          "id": "wie-sehr-wir-auch-sparen-t-nachhaltig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "begrenzt",
+            "ressource"
+          ],
+          "explanation": "«Wie sehr … auch» = per quanto. Il risparmio non cambia il fatto della principale.",
+          "prompt": "«Wie sehr wir auch sparen, die Ressourcen sind begrenzt.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Se risparmiamo, le risorse basteranno per sempre.",
+            "Anche risparmiando molto, le risorse restano limitate.",
+            "Nessuno sa quanto dobbiamo risparmiare.",
+            "Risparmiamo perché le risorse sono tante."
+          ],
+          "answer": 1,
+          "id": "wie-sehr-wir-auch-sparen-c-begrenzt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "auffangen"
+          ],
+          "explanation": "«Wie wenig es auch regnet», poi la principale da capo: «wir fangen … auf», con il prefisso in fondo.",
+          "prompt": "Per quanto poco piova, noi raccogliamo la pioggia.",
+          "words": [
+            "wir",
+            "es",
+            "den",
+            "wenig",
+            "Regen",
+            "regnet",
+            "auch",
+            "fangen",
+            "Wie",
+            "auf"
+          ],
+          "answer": [
+            "Wie",
+            "wenig",
+            "es",
+            "auch",
+            "regnet",
+            "wir",
+            "fangen",
+            "den",
+            "Regen",
+            "auf"
+          ],
+          "orders": [
+            [
+              "wir",
+              "fangen",
+              "den",
+              "Regen",
+              "auf",
+              "Wie",
+              "wenig",
+              "es",
+              "auch",
+              "regnet"
+            ]
+          ],
+          "id": "wie-sehr-wir-auch-sparen-r-auffangen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "knapp"
+          ],
+          "explanation": "«auch wenn» = anche se. A differenza di «wie sehr … auch», qui la principale comincia con il verbo.",
+          "prompt": "Auch ___ das Geld knapp ist, kaufen wir gutes Obst. (anche se)",
+          "answers": [
+            "wenn"
+          ],
+          "full": "Auch wenn das Geld knapp ist, kaufen wir gutes Obst.",
+          "id": "wie-sehr-wir-auch-sparen-f-knapp",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "als",
+            "ob",
+            "dass"
+          ],
+          "grammarTag": "concessive-auch-wenn"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "schwinden"
+          ],
+          "explanation": "«Wie sehr er auch kämpft»: verbo in fondo. Poi «die Hoffnung schwindet», con il soggetto al primo posto.",
+          "prompt": "Per quanto lui lotti, la speranza svanisce.",
+          "answers": [
+            "Wie sehr er auch kämpft, die Hoffnung schwindet.",
+            "So sehr er auch kämpft, die Hoffnung schwindet.",
+            "Die Hoffnung schwindet, wie sehr er auch kämpft.",
+            "Die Hoffnung schwindet, so sehr er auch kämpft."
+          ],
+          "full": "Wie sehr er auch kämpft, die Hoffnung schwindet.",
+          "id": "wie-sehr-wir-auch-sparen-t-schwinden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "trinkwasser"
+          ],
+          "explanation": "Domanda indiretta: parola interrogativa all'inizio, verbo in fondo, «wie viel … es noch gibt».",
+          "prompt": "«Nessuno sa quanta acqua potabile c'è ancora.» Come finisce la frase? «Niemand weiß, ___.»",
+          "optionsIn": "learned",
+          "options": [
+            "wie viel Trinkwasser gibt es noch",
+            "wie viel gibt es noch Trinkwasser",
+            "wie viel Trinkwasser es noch gibt",
+            "ob viel Trinkwasser es noch gibt"
+          ],
+          "answer": 2,
+          "id": "wie-sehr-wir-auch-sparen-c-trinkwasser",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "indirect-question-w"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "einsparen",
+            "wie-auch-immer"
+          ],
+          "explanation": "«Wie auch immer» = in qualunque modo. Dopo la virgola il verbo sta al secondo posto: «mehr können wir …».",
+          "prompt": "In qualunque modo facciamo i conti, non possiamo risparmiare altro.",
+          "words": [
+            "mehr",
+            "immer",
+            "wir",
+            "auch",
+            "nicht",
+            "rechnen",
+            "wir",
+            "können",
+            "Wie",
+            "einsparen"
+          ],
+          "answer": [
+            "Wie",
+            "auch",
+            "immer",
+            "wir",
+            "rechnen",
+            "mehr",
+            "können",
+            "wir",
+            "nicht",
+            "einsparen"
+          ],
+          "orders": [
+            [
+              "wir",
+              "können",
+              "nicht",
+              "mehr",
+              "einsparen",
+              "Wie",
+              "auch",
+              "immer",
+              "wir",
+              "rechnen"
+            ],
+            [
+              "mehr",
+              "können",
+              "wir",
+              "nicht",
+              "einsparen",
+              "Wie",
+              "auch",
+              "immer",
+              "wir",
+              "rechnen"
+            ],
+            [
+              "Wie",
+              "auch",
+              "immer",
+              "wir",
+              "rechnen",
+              "wir",
+              "können",
+              "nicht",
+              "mehr",
+              "einsparen"
+            ]
+          ],
+          "id": "wie-sehr-wir-auch-sparen-r-einsparen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verschwendung"
+          ],
+          "explanation": "«auch wenn» + verbo in fondo. Poi la principale comincia con il verbo: «ist das …».",
+          "prompt": "Anche se abbiamo abbastanza acqua, questo è uno spreco.",
+          "answers": [
+            "Auch wenn wir genug Wasser haben, ist das eine Verschwendung.",
+            "Auch wenn wir genug Wasser haben, ist das Verschwendung.",
+            "Auch wenn wir genügend Wasser haben, ist das eine Verschwendung.",
+            "Auch wenn wir genügend Wasser haben, ist das Verschwendung.",
+            "Selbst wenn wir genug Wasser haben, ist das eine Verschwendung.",
+            "Selbst wenn wir genug Wasser haben, ist das Verschwendung.",
+            "Selbst wenn wir genügend Wasser haben, ist das eine Verschwendung.",
+            "Selbst wenn wir genügend Wasser haben, ist das Verschwendung.",
+            "Obwohl wir genug Wasser haben, ist das eine Verschwendung.",
+            "Obwohl wir genug Wasser haben, ist das Verschwendung.",
+            "Obwohl wir genügend Wasser haben, ist das eine Verschwendung.",
+            "Obwohl wir genügend Wasser haben, ist das Verschwendung.",
+            "Wenngleich wir genug Wasser haben, ist das eine Verschwendung.",
+            "Wenngleich wir genug Wasser haben, ist das Verschwendung.",
+            "Wenngleich wir genügend Wasser haben, ist das eine Verschwendung.",
+            "Wenngleich wir genügend Wasser haben, ist das Verschwendung.",
+            "Das ist eine Verschwendung, auch wenn wir genug Wasser haben.",
+            "Das ist eine Verschwendung, auch wenn wir genügend Wasser haben.",
+            "Das ist eine Verschwendung, selbst wenn wir genug Wasser haben.",
+            "Das ist eine Verschwendung, selbst wenn wir genügend Wasser haben.",
+            "Das ist eine Verschwendung, obwohl wir genug Wasser haben.",
+            "Das ist eine Verschwendung, obwohl wir genügend Wasser haben.",
+            "Das ist eine Verschwendung, wenngleich wir genug Wasser haben.",
+            "Das ist eine Verschwendung, wenngleich wir genügend Wasser haben.",
+            "Das ist Verschwendung, auch wenn wir genug Wasser haben.",
+            "Das ist Verschwendung, auch wenn wir genügend Wasser haben.",
+            "Das ist Verschwendung, selbst wenn wir genug Wasser haben.",
+            "Das ist Verschwendung, selbst wenn wir genügend Wasser haben.",
+            "Das ist Verschwendung, obwohl wir genug Wasser haben.",
+            "Das ist Verschwendung, obwohl wir genügend Wasser haben.",
+            "Das ist Verschwendung, wenngleich wir genug Wasser haben.",
+            "Das ist Verschwendung, wenngleich wir genügend Wasser haben."
+          ],
+          "full": "Auch wenn wir genug Wasser haben, ist das eine Verschwendung.",
+          "id": "wie-sehr-wir-auch-sparen-t-verschwendung",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "concessive-auch-wenn"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "grundwasser"
+          ],
+          "explanation": "«quanto» + aggettivo = «wie» + aggettivo: «wie tief». È una domanda indiretta, il verbo sta in fondo.",
+          "prompt": "Die Forscher wollen wissen, ___ tief das Grundwasser liegt. (quanto)",
+          "answers": [
+            "wie"
+          ],
+          "full": "Die Forscher wollen wissen, wie tief das Grundwasser liegt.",
+          "id": "wie-sehr-wir-auch-sparen-f-grundwasser",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "was",
+            "wo",
+            "ob"
+          ],
+          "grammarTag": "indirect-question-w"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "unerschoepflich",
+            "verzicht",
+            "ressource"
+          ],
+          "explanation": "«Wohin man auch fährt» = dovunque si vada. «Ohne Verzicht wird es nicht gehen» = senza rinunce non si può fare.",
+          "spoken": "Wohin man auch fährt, überall fehlt Wasser. Diese Ressource ist nicht unerschöpflich. Ohne Verzicht wird es nicht gehen.",
+          "options": [
+            "Bisogna rinunciare a qualcosa.",
+            "L'acqua manca soltanto in pochi posti.",
+            "Di acqua ce ne sarà sempre abbastanza.",
+            "Per fortuna non serve rinunciare a niente."
+          ],
+          "answer": 0,
+          "id": "wie-sehr-wir-auch-sparen-h-unerschoepflich",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "knapp"
+          ],
+          "explanation": "«Wie knapp … auch» = per quanto scarsa. La principale comincia con il soggetto «niemand».",
+          "spoken": "Wie knapp das Wasser auch ist, niemand will auf die Dusche am Morgen verzichten.",
+          "answers": [
+            "Wie knapp das Wasser auch ist, niemand will auf die Dusche am Morgen verzichten."
+          ],
+          "id": "wie-sehr-wir-auch-sparen-d-knapp",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "das-haben-wir-kommen-sehen",
+      "title": "L'avevamo visto arrivare",
+      "canDo": "So raccontare una catastrofe naturale e i soccorsi.",
+      "topic": "public",
+      "grammar": "Con un altro infinito, i modali, «lassen» e «sehen» al Perfekt non usano il participio ma l'infinito, e in fondo stanno due infiniti. «Wir haben warten müssen», non «gemusst». «Ich habe den Baum fallen sehen», «Sie hat das Haus evakuieren lassen». L'ordine è: prima l'azione, poi il modale. L'ausiliare è sempre «haben», anche con i verbi di movimento: «Ich habe gehen müssen». Nella secondaria «haben» sta prima dei due infiniti: «…, weil wir haben warten müssen». Nel parlato con i modali si preferisce il Präteritum, più corto: «wir mussten warten». Con «sehen» si sente anche il participio: «Ich habe ihn kommen gesehen», ma l'infinito è più comune.",
+      "grammarTag": "double-infinitive",
+      "intro": {
+        "text": "haben + infinito + müssen / können / lassen / sehen. Nella secondaria: «…, weil wir haben warten müssen».",
+        "examples": [
+          {
+            "text": "Wir haben zwei Stunden warten müssen.",
+            "translation": "Abbiamo dovuto aspettare due ore."
+          },
+          {
+            "text": "Ich habe den Baum fallen sehen.",
+            "translation": "Ho visto cadere l'albero."
+          },
+          {
+            "text": "Sie hat das Auto reparieren lassen.",
+            "translation": "Ha fatto riparare la macchina."
+          },
+          {
+            "text": "Er ist müde, weil er nicht hat schlafen können.",
+            "translation": "È stanco perché non ha potuto dormire."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lawine",
+          "term": "Lawine",
+          "meaning": "valanga",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Lawinen",
+          "examples": [
+            {
+              "text": "Eine Lawine hat die Straße zerstört.",
+              "translation": "Una valanga ha distrutto la strada."
+            },
+            {
+              "text": "Nach so viel Schnee kann es Lawinen geben.",
+              "translation": "Dopo tanta neve ci possono essere valanghe."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erdrutsch",
+          "term": "Erdrutsch",
+          "meaning": "frana",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Erdrutsche",
+          "examples": [
+            {
+              "text": "Nach dem Erdrutsch war das Dorf ohne Strom.",
+              "translation": "Dopo la frana il paese era senza corrente."
+            },
+            {
+              "text": "In den Bergen gab es mehrere Erdrutsche.",
+              "translation": "In montagna ci sono state diverse frane."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hochwasser",
+          "term": "Hochwasser",
+          "meaning": "piena, alluvione",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Hochwasser",
+          "examples": [
+            {
+              "text": "Bei Hochwasser bleibt die Brücke geschlossen.",
+              "translation": "In caso di piena il ponte resta chiuso."
+            },
+            {
+              "text": "Das Hochwasser kam mitten in der Nacht.",
+              "translation": "La piena arrivò nel cuore della notte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "deich",
+          "term": "Deich",
+          "meaning": "argine",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Deiche",
+          "examples": [
+            {
+              "text": "Der Deich ist vier Meter hoch.",
+              "translation": "L'argine è alto quattro metri."
+            },
+            {
+              "text": "Hinter den Deichen liegen fruchtbare Felder.",
+              "translation": "Dietro gli argini ci sono campi fertili."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vulkan",
+          "term": "Vulkan",
+          "meaning": "vulcano",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Vulkane",
+          "examples": [
+            {
+              "text": "Auf der Insel gibt es drei Vulkane.",
+              "translation": "Sull'isola ci sono tre vulcani."
+            },
+            {
+              "text": "Der Vulkan ist seit hundert Jahren ruhig.",
+              "translation": "Il vulcano è tranquillo da cento anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "evakuierung",
+          "term": "Evakuierung",
+          "meaning": "evacuazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Evakuierungen",
+          "examples": [
+            {
+              "text": "Die Evakuierung des Krankenhauses dauerte die ganze Nacht.",
+              "translation": "L'evacuazione dell'ospedale durò tutta la notte."
+            },
+            {
+              "text": "Der Bürgermeister hat die Evakuierung beschlossen.",
+              "translation": "Il sindaco ha deciso l'evacuazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "warnsignal",
+          "term": "Warnsignal",
+          "meaning": "segnale d'allarme",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Warnsignale",
+          "examples": [
+            {
+              "text": "Müdigkeit kann ein Warnsignal sein.",
+              "translation": "La stanchezza può essere un segnale d'allarme."
+            },
+            {
+              "text": "Niemand hat auf die Warnsignale geachtet.",
+              "translation": "Nessuno ha fatto attenzione ai segnali d'allarme."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "einsatzkraft",
+          "term": "Einsatzkraft",
+          "meaning": "soccorritore, membro di una squadra di intervento",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Einsatzkräfte",
+          "examples": [
+            {
+              "text": "Zweihundert Einsatzkräfte suchten nach den Kindern.",
+              "translation": "Duecento soccorritori cercarono i bambini."
+            },
+            {
+              "text": "Eine Einsatzkraft musste ins Krankenhaus.",
+              "translation": "Un soccorritore è dovuto andare in ospedale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausmass",
+          "term": "Ausmaß",
+          "meaning": "portata, dimensioni",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Ausmaße",
+          "examples": [
+            {
+              "text": "Das Ausmaß des Schadens kennt noch niemand.",
+              "translation": "La portata del danno non la conosce ancora nessuno."
+            },
+            {
+              "text": "Das Problem hat ein gefährliches Ausmaß erreicht.",
+              "translation": "Il problema ha raggiunto dimensioni pericolose."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "evakuieren",
+          "term": "evakuieren",
+          "meaning": "evacuare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "evakuiert",
+          "preterite": "evakuierte",
+          "examples": [
+            {
+              "text": "Die Polizei hat das ganze Viertel evakuiert.",
+              "translation": "La polizia ha evacuato tutto il quartiere."
+            },
+            {
+              "text": "Wegen des Feuers evakuierte man das Hotel.",
+              "translation": "A causa dell'incendio l'albergo fu evacuato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einstuerzen",
+          "term": "einstürzen",
+          "meaning": "crollare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "eingestürzt",
+          "preterite": "stürzte ein",
+          "examples": [
+            {
+              "text": "In der Nacht stürzte die Brücke ein.",
+              "translation": "Nella notte crollò il ponte."
+            },
+            {
+              "text": "Die alte Mauer ist eingestürzt.",
+              "translation": "Il vecchio muro è crollato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ueberschwemmen",
+          "term": "überschwemmen",
+          "meaning": "inondare, allagare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "überschwemmt",
+          "preterite": "überschwemmte",
+          "examples": [
+            {
+              "text": "Das Wasser überschwemmte alle Keller in der Straße.",
+              "translation": "L'acqua allagò tutte le cantine della via."
+            },
+            {
+              "text": "Der Fluss hat die Felder überschwemmt.",
+              "translation": "Il fiume ha inondato i campi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bergen",
+          "term": "bergen",
+          "meaning": "mettere in salvo, recuperare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geborgen",
+          "preterite": "barg",
+          "present": {
+            "er": "birgt"
+          },
+          "examples": [
+            {
+              "text": "Die Feuerwehr barg drei Menschen aus dem Haus.",
+              "translation": "I vigili del fuoco misero in salvo tre persone dalla casa."
+            },
+            {
+              "text": "Das Auto wurde aus dem See geborgen.",
+              "translation": "L'auto è stata recuperata dal lago."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "verheerend",
+          "term": "verheerend",
+          "meaning": "devastante",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Feuer hatte verheerende Folgen.",
+              "translation": "L'incendio ebbe conseguenze devastanti."
+            },
+            {
+              "text": "Der Sturm war verheerend.",
+              "translation": "La tempesta fu devastante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "machtlos",
+          "term": "machtlos",
+          "meaning": "impotente (contro: gegen + accusativo)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Gegen das Feuer waren sie machtlos.",
+              "translation": "Contro il fuoco erano impotenti."
+            },
+            {
+              "text": "Er fühlte sich allein und machtlos.",
+              "translation": "Si sentiva solo e impotente."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "lawine"
+          ],
+          "explanation": "In fondo due infiniti, prima l'azione e poi «sehen»: «kommen sehen». L'ausiliare è «haben».",
+          "prompt": "«Ho visto arrivare la valanga.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Ich habe die Lawine zu kommen sehen.",
+            "Ich habe die Lawine sehen kommen.",
+            "Ich habe die Lawine kommen sehen.",
+            "Ich bin die Lawine kommen sehen."
+          ],
+          "answer": 2,
+          "id": "das-haben-wir-kommen-sehen-c-lawine",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "evakuierung"
+          ],
+          "explanation": "Con un altro infinito il modale al Perfekt sta all'infinito: «haben … lassen müssen», non «gemusst».",
+          "prompt": "Bei der Evakuierung haben wir alles zu Hause lassen ___. (dovere)",
+          "answers": [
+            "müssen"
+          ],
+          "full": "Bei der Evakuierung haben wir alles zu Hause lassen müssen.",
+          "id": "das-haben-wir-kommen-sehen-f-evakuierung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "gemusst",
+            "mussten",
+            "müsst"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "erdrutsch"
+          ],
+          "explanation": "Perfekt con due infiniti: «haben … warten müssen». Più corto, e altrettanto giusto: «mussten … warten».",
+          "prompt": "Per la frana abbiamo dovuto aspettare tre ore.",
+          "answers": [
+            "Wegen des Erdrutsches haben wir drei Stunden warten müssen.",
+            "Wegen des Erdrutschs haben wir drei Stunden warten müssen.",
+            "Wegen dem Erdrutsch haben wir drei Stunden warten müssen.",
+            "Wegen des Erdrutsches mussten wir drei Stunden warten.",
+            "Wegen des Erdrutschs mussten wir drei Stunden warten.",
+            "Wegen dem Erdrutsch mussten wir drei Stunden warten.",
+            "Wir haben wegen des Erdrutsches drei Stunden warten müssen.",
+            "Wir haben wegen des Erdrutschs drei Stunden warten müssen.",
+            "Wir haben wegen dem Erdrutsch drei Stunden warten müssen.",
+            "Wir mussten wegen des Erdrutsches drei Stunden warten.",
+            "Wir mussten wegen des Erdrutschs drei Stunden warten.",
+            "Wir mussten wegen dem Erdrutsch drei Stunden warten."
+          ],
+          "full": "Wegen des Erdrutsches haben wir drei Stunden warten müssen.",
+          "id": "das-haben-wir-kommen-sehen-t-erdrutsch",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ausmass"
+          ],
+          "explanation": "Due infiniti in fondo: prima «vorhersehen», poi il modale «können».",
+          "prompt": "«Nessuno ha potuto prevedere la portata.» Come finisce la frase? «Niemand hat das Ausmaß ___.»",
+          "optionsIn": "learned",
+          "options": [
+            "vorhersehen können",
+            "vorhergesehen können",
+            "vorhersehen gekonnt",
+            "können vorhersehen"
+          ],
+          "answer": 0,
+          "id": "das-haben-wir-kommen-sehen-c-ausmass",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "einstuerzen"
+          ],
+          "explanation": "Con un altro infinito «sehen» resta all'infinito: «hat … einstürzen sehen».",
+          "prompt": "Lei ha visto crollare il tetto della casa.",
+          "words": [
+            "Dach",
+            "hat",
+            "Sie",
+            "einstürzen",
+            "des",
+            "Hauses",
+            "das",
+            "sehen"
+          ],
+          "answer": [
+            "Sie",
+            "hat",
+            "das",
+            "Dach",
+            "des",
+            "Hauses",
+            "einstürzen",
+            "sehen"
+          ],
+          "orders": [
+            [
+              "das",
+              "Dach",
+              "des",
+              "Hauses",
+              "hat",
+              "Sie",
+              "einstürzen",
+              "sehen"
+            ]
+          ],
+          "id": "das-haben-wir-kommen-sehen-r-einstuerzen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "deich"
+          ],
+          "explanation": "«bauen lassen» = far costruire. Due infiniti in fondo, senza «zu».",
+          "prompt": "Die Stadt will den Deich höher bauen ___. (far fare ad altri)",
+          "answers": [
+            "lassen"
+          ],
+          "full": "Die Stadt will den Deich höher bauen lassen.",
+          "id": "das-haben-wir-kommen-sehen-f-deich",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "machen",
+            "gelassen",
+            "lässt"
+          ],
+          "grammarTag": "infinitive-lassen"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "hochwasser"
+          ],
+          "explanation": "«hat … kommen sehen»: due infiniti in fondo. Si accetta anche «kommen gesehen», meno comune.",
+          "prompt": "Nessuno ha visto arrivare la piena.",
+          "answers": [
+            "Niemand hat das Hochwasser kommen sehen.",
+            "Niemand hat das Hochwasser kommen gesehen.",
+            "Keiner hat das Hochwasser kommen sehen.",
+            "Keiner hat das Hochwasser kommen gesehen.",
+            "Niemand sah das Hochwasser kommen.",
+            "Keiner sah das Hochwasser kommen.",
+            "Das Hochwasser hat niemand kommen sehen.",
+            "Das Hochwasser hat niemand kommen gesehen.",
+            "Das Hochwasser hat keiner kommen sehen.",
+            "Das Hochwasser hat keiner kommen gesehen."
+          ],
+          "full": "Niemand hat das Hochwasser kommen sehen.",
+          "id": "das-haben-wir-kommen-sehen-t-hochwasser",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "evakuieren"
+          ],
+          "explanation": "«lassen» + infinito = far fare qualcosa ad altri: «evakuieren lassen» = far evacuare.",
+          "prompt": "«Der Direktor ließ die Schule evakuieren.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "Ha lasciato la scuola prima degli altri.",
+            "Non ha permesso di evacuare la scuola.",
+            "Ha evacuato la scuola senza aiuto.",
+            "Ha dato l'ordine di evacuare la scuola."
+          ],
+          "answer": 3,
+          "id": "das-haben-wir-kommen-sehen-c-evakuieren",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "infinitive-lassen"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ueberschwemmen"
+          ],
+          "explanation": "«lassen» con un altro infinito: «hat … überschwemmen lassen», non «gelassen».",
+          "prompt": "Per salvare la città hanno fatto inondare i campi.",
+          "words": [
+            "hat",
+            "lassen",
+            "Stadt",
+            "retten",
+            "die",
+            "man",
+            "die",
+            "überschwemmen",
+            "Felder",
+            "Um",
+            "zu"
+          ],
+          "answer": [
+            "Um",
+            "die",
+            "Stadt",
+            "zu",
+            "retten",
+            "hat",
+            "man",
+            "die",
+            "Felder",
+            "überschwemmen",
+            "lassen"
+          ],
+          "orders": [
+            [
+              "man",
+              "hat",
+              "die",
+              "Felder",
+              "überschwemmen",
+              "lassen",
+              "Um",
+              "die",
+              "Stadt",
+              "zu",
+              "retten"
+            ],
+            [
+              "die",
+              "Felder",
+              "hat",
+              "man",
+              "überschwemmen",
+              "lassen",
+              "Um",
+              "die",
+              "Stadt",
+              "zu",
+              "retten"
+            ]
+          ],
+          "id": "das-haben-wir-kommen-sehen-r-ueberschwemmen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "einsatzkraft"
+          ],
+          "explanation": "Dopo «sehen» l'infinito sta senza «zu»: «sie sahen ihn schwimmen».",
+          "prompt": "Die Einsatzkräfte sahen den Mann im Wasser ___. (nuotare)",
+          "answers": [
+            "schwimmen"
+          ],
+          "full": "Die Einsatzkräfte sahen den Mann im Wasser schwimmen.",
+          "id": "das-haben-wir-kommen-sehen-f-einsatzkraft",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "geschwommen",
+            "schwamm",
+            "schwimmt"
+          ],
+          "grammarTag": "infinitive-without-zu"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bergen"
+          ],
+          "explanation": "«soltanto domani» = «erst morgen». Dopo «können» l'infinito sta in fondo, senza «zu».",
+          "prompt": "Possono recuperare la macchina soltanto domani. (Sie …)",
+          "answers": [
+            "Sie können das Auto erst morgen bergen.",
+            "Sie können den Wagen erst morgen bergen.",
+            "Das Auto können sie erst morgen bergen.",
+            "Den Wagen können sie erst morgen bergen.",
+            "Erst morgen können sie das Auto bergen.",
+            "Erst morgen können sie den Wagen bergen."
+          ],
+          "full": "Sie können das Auto erst morgen bergen.",
+          "id": "das-haben-wir-kommen-sehen-t-bergen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "infinitive-without-zu"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "warnsignal",
+            "vulkan"
+          ],
+          "explanation": "«haben … verlassen müssen» = hanno dovuto lasciare. «niemandem ist etwas passiert» = non è successo niente a nessuno.",
+          "spoken": "Als das Warnsignal kam, haben wir sofort die Insel verlassen müssen. Der Vulkan war schon seit Tagen nicht mehr ruhig. Zum Glück ist niemandem etwas passiert.",
+          "options": [
+            "Il vulcano ha ucciso molte persone.",
+            "Hanno dovuto lasciare l'isola in fretta.",
+            "Nessuno ha sentito il segnale.",
+            "Sono rimasti sull'isola per giorni."
+          ],
+          "answer": 1,
+          "id": "das-haben-wir-kommen-sehen-h-warnsignal",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "verheerend",
+            "machtlos"
+          ],
+          "explanation": "«haben … tun können»: due infiniti in fondo. «gegen» vuole l'accusativo.",
+          "spoken": "Gegen das verheerende Feuer haben sie nichts tun können. Sie waren machtlos.",
+          "answers": [
+            "Gegen das verheerende Feuer haben sie nichts tun können. Sie waren machtlos."
+          ],
+          "id": "das-haben-wir-kommen-sehen-d-verheerend",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "dem-menschen-nicht-gewachsen",
+      "title": "Non all'altezza dell'uomo",
+      "canDo": "So parlare del rapporto fra uomo e animale.",
+      "topic": "public",
+      "grammar": "Alcuni aggettivi vogliono una persona o una cosa al dativo, senza preposizione. Il dativo sta di solito prima dell'aggettivo: «Das ist mir bewusst» = ne sono consapevole; «Er ist dem Gegner unterlegen» = è inferiore all'avversario; «Sie ist der Aufgabe gewachsen» = è all'altezza del compito. L'italiano usa spesso «a» o «di», oppure gira la frase: «Das ist mir gleichgültig» = non me ne importa. Ne conosci già altri: «ähnlich», «fremd», «treu», «egal», «dankbar». Alcuni hanno anche una preposizione, con un altro senso: «Ich bin dir dankbar» (a chi), «dankbar für die Hilfe» (per che cosa).",
+      "grammarTag": "adjective-dative",
+      "intro": {
+        "text": "Dativo + aggettivo, senza preposizione: «Das ist mir bewusst», «Er ist dem Gegner unterlegen», «der Aufgabe gewachsen».",
+        "examples": [
+          {
+            "text": "Das Risiko ist mir bewusst.",
+            "translation": "Sono consapevole del rischio."
+          },
+          {
+            "text": "Sie ist der Aufgabe gewachsen.",
+            "translation": "È all'altezza del compito."
+          },
+          {
+            "text": "Die Stadt ist mir fremd.",
+            "translation": "La città mi è estranea."
+          },
+          {
+            "text": "Mein Hund ist mir treu.",
+            "translation": "Il mio cane mi è fedele."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gewachsen",
+          "term": "gewachsen",
+          "meaning": "all'altezza di (+ dativo)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er war dem Stress im Büro nicht gewachsen.",
+              "translation": "Non reggeva lo stress in ufficio."
+            },
+            {
+              "text": "Den Problemen bin ich gewachsen.",
+              "translation": "Sono all'altezza dei problemi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "unterlegen",
+          "term": "unterlegen",
+          "meaning": "inferiore, più debole (di: dativo)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Unsere Mannschaft war dem Gegner klar unterlegen.",
+              "translation": "La nostra squadra era chiaramente inferiore all'avversario."
+            },
+            {
+              "text": "Beim Schwimmen ist er seiner Tochter unterlegen.",
+              "translation": "Nel nuoto è più debole di sua figlia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "bewusst",
+          "term": "bewusst",
+          "meaning": "noto, chiaro (a qualcuno: dativo); consapevole",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Gefahr war ihm nicht bewusst.",
+              "translation": "Non era consapevole del pericolo."
+            },
+            {
+              "text": "Es war eine bewusste Entscheidung.",
+              "translation": "È stata una decisione consapevole."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "gleichgueltig",
+          "term": "gleichgültig",
+          "meaning": "indifferente (a: dativo)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Geld ist mir gleichgültig.",
+              "translation": "Il denaro mi è indifferente."
+            },
+            {
+              "text": "Es ist ihr gleichgültig, was die Nachbarn sagen.",
+              "translation": "Non le importa che cosa dicono i vicini."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "angeboren",
+          "term": "angeboren",
+          "meaning": "innato, congenito",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Seine Krankheit ist angeboren.",
+              "translation": "La sua malattia è congenita."
+            },
+            {
+              "text": "Die Angst vor dem Feuer ist vielen Tieren angeboren.",
+              "translation": "In molti animali la paura del fuoco è innata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "laestig",
+          "term": "lästig",
+          "meaning": "fastidioso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Anrufe waren uns lästig.",
+              "translation": "Le telefonate ci davano fastidio."
+            },
+            {
+              "text": "Er stellt immer lästige Fragen.",
+              "translation": "Fa sempre domande fastidiose."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "zugaenglich",
+          "term": "zugänglich",
+          "meaning": "accessibile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Bibliothek ist allen Bürgern zugänglich.",
+              "translation": "La biblioteca è accessibile a tutti i cittadini."
+            },
+            {
+              "text": "Das Dorf ist nur zu Fuß zugänglich.",
+              "translation": "Il paese è accessibile solo a piedi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lebewesen",
+          "term": "Lebewesen",
+          "meaning": "essere vivente",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Lebewesen",
+          "examples": [
+            {
+              "text": "Auch Pflanzen sind Lebewesen.",
+              "translation": "Anche le piante sono esseri viventi."
+            },
+            {
+              "text": "Im Meer gibt es Lebewesen, die niemand kennt.",
+              "translation": "Nel mare ci sono esseri viventi che nessuno conosce."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "instinkt",
+          "term": "Instinkt",
+          "meaning": "istinto",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Instinkte",
+          "examples": [
+            {
+              "text": "Sie folgte ihrem Instinkt.",
+              "translation": "Seguì il suo istinto."
+            },
+            {
+              "text": "Auch der Mensch hat Instinkte.",
+              "translation": "Anche l'uomo ha degli istinti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rudel",
+          "term": "Rudel",
+          "meaning": "branco (di lupi, di cervi)",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Rudel",
+          "examples": [
+            {
+              "text": "Wölfe leben meistens im Rudel.",
+              "translation": "I lupi vivono di solito in branco."
+            },
+            {
+              "text": "Das Rudel besteht aus sechs Tieren.",
+              "translation": "Il branco è formato da sei animali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "beute",
+          "term": "Beute",
+          "meaning": "preda; bottino (senza plurale)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Katze trug ihre Beute ins Haus.",
+              "translation": "Il gatto portò la preda in casa."
+            },
+            {
+              "text": "Die Diebe teilten die Beute im Auto.",
+              "translation": "I ladri si divisero il bottino in macchina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "raubtier",
+          "term": "Raubtier",
+          "meaning": "predatore",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Raubtiere",
+          "examples": [
+            {
+              "text": "Der Löwe ist ein Raubtier.",
+              "translation": "Il leone è un predatore."
+            },
+            {
+              "text": "Viele Raubtiere jagen nachts.",
+              "translation": "Molti predatori cacciano di notte."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "zaehmen",
+          "term": "zähmen",
+          "meaning": "domare, addomesticare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gezähmt",
+          "preterite": "zähmte",
+          "examples": [
+            {
+              "text": "Einen Wolf kann man nur schwer zähmen.",
+              "translation": "È difficile addomesticare un lupo."
+            },
+            {
+              "text": "Sie zähmte das Pferd mit viel Geduld.",
+              "translation": "Domò il cavallo con molta pazienza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "nachahmen",
+          "term": "nachahmen",
+          "meaning": "imitare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "nachgeahmt",
+          "preterite": "ahmte nach",
+          "examples": [
+            {
+              "text": "Kleine Kinder ahmen ihre Eltern nach.",
+              "translation": "I bambini piccoli imitano i genitori."
+            },
+            {
+              "text": "Er hat die Stimme des Chefs nachgeahmt.",
+              "translation": "Ha imitato la voce del capo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ausweichen",
+          "term": "ausweichen",
+          "meaning": "schivare, evitare (+ dativo)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "ausgewichen",
+          "preterite": "wich aus",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Er ist meiner Frage ausgewichen.",
+              "translation": "Ha evitato la mia domanda."
+            },
+            {
+              "text": "Das Auto wich dem Hund im letzten Moment aus.",
+              "translation": "L'auto schivò il cane all'ultimo momento."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "unterlegen"
+          ],
+          "explanation": "«unterlegen» vuole il dativo senza preposizione, prima dell'aggettivo: «dem Wolf unterlegen».",
+          "prompt": "«Il cane è inferiore al lupo.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Der Hund ist den Wolf unterlegen.",
+            "Der Hund ist dem Wolf unterlegen.",
+            "Der Hund ist des Wolfes unterlegen.",
+            "Der Hund ist unterlegen zu dem Wolf."
+          ],
+          "answer": 1,
+          "id": "dem-menschen-nicht-gewachsen-c-unterlegen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gewachsen",
+            "raubtier"
+          ],
+          "explanation": "«gewachsen sein» + dativo = essere all'altezza di. «das Raubtier» → «dem Raubtier».",
+          "prompt": "Der Mann war ___ Raubtier nicht gewachsen. (il)",
+          "answers": [
+            "dem"
+          ],
+          "full": "Der Mann war dem Raubtier nicht gewachsen.",
+          "id": "dem-menschen-nicht-gewachsen-f-gewachsen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "das",
+            "der",
+            "des"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bewusst"
+          ],
+          "explanation": "«Mir ist bewusst, dass …»: la persona sta al dativo. Si dice anche «Ich bin mir bewusst, dass …».",
+          "prompt": "Sono consapevole che è pericoloso. (bewusst)",
+          "answers": [
+            "Mir ist bewusst, dass es gefährlich ist.",
+            "Mir ist bewusst, dass das gefährlich ist.",
+            "Es ist mir bewusst, dass es gefährlich ist.",
+            "Es ist mir bewusst, dass das gefährlich ist.",
+            "Ich bin mir bewusst, dass es gefährlich ist.",
+            "Ich bin mir bewusst, dass das gefährlich ist.",
+            "Ich bin mir dessen bewusst, dass es gefährlich ist.",
+            "Ich bin mir dessen bewusst, dass das gefährlich ist.",
+            "Dass es gefährlich ist, ist mir bewusst.",
+            "Dass das gefährlich ist, ist mir bewusst."
+          ],
+          "full": "Mir ist bewusst, dass es gefährlich ist.",
+          "id": "dem-menschen-nicht-gewachsen-t-bewusst",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "gleichgueltig"
+          ],
+          "explanation": "«jemandem gleichgültig sein» = non importare a qualcuno. Con «nicht» il senso si rovescia: le importa.",
+          "prompt": "«Das Tier ist ihr nicht gleichgültig.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "L'animale non la riconosce.",
+            "A lei l'animale non interessa.",
+            "L'animale non è uguale agli altri.",
+            "A lei importa dell'animale."
+          ],
+          "answer": 3,
+          "id": "dem-menschen-nicht-gewachsen-c-gleichgueltig",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "nachahmen"
+          ],
+          "explanation": "«ihnen fremd»: anche «fremd» vuole il dativo. «nachahmen» si separa: «ahmen … nach».",
+          "prompt": "I bambini imitano anche cose che sono loro estranee.",
+          "words": [
+            "die",
+            "auch",
+            "fremd",
+            "ahmen",
+            "sind",
+            "nach",
+            "Dinge",
+            "ihnen",
+            "Kinder"
+          ],
+          "answer": [
+            "Kinder",
+            "ahmen",
+            "auch",
+            "Dinge",
+            "nach",
+            "die",
+            "ihnen",
+            "fremd",
+            "sind"
+          ],
+          "orders": [
+            [
+              "Kinder",
+              "ahmen",
+              "auch",
+              "Dinge",
+              "die",
+              "ihnen",
+              "fremd",
+              "sind",
+              "nach"
+            ]
+          ],
+          "id": "dem-menschen-nicht-gewachsen-r-nachahmen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "angeboren",
+            "instinkt"
+          ],
+          "explanation": "«angeboren» + dativo: «die Katze» → «der Katze».",
+          "prompt": "Dieser Instinkt ist ___ Katze angeboren. (la)",
+          "answers": [
+            "der"
+          ],
+          "full": "Dieser Instinkt ist der Katze angeboren.",
+          "id": "dem-menschen-nicht-gewachsen-f-angeboren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "die",
+            "den",
+            "dem"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "zugaenglich"
+          ],
+          "explanation": "«zugänglich» + dativo: «allen zugänglich». Si dice anche «für alle zugänglich».",
+          "prompt": "La spiaggia è accessibile a tutti.",
+          "answers": [
+            "Der Strand ist allen zugänglich.",
+            "Der Strand ist jedem zugänglich.",
+            "Der Strand ist für alle zugänglich.",
+            "Der Strand ist für jeden zugänglich."
+          ],
+          "full": "Der Strand ist allen zugänglich.",
+          "id": "dem-menschen-nicht-gewachsen-t-zugaenglich",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ausweichen"
+          ],
+          "explanation": "«ausweichen» vuole il dativo senza preposizione: «dem Auto ausweichen». Perfekt con «sein».",
+          "prompt": "«L'orso ha schivato la macchina.» Che cosa manca? «Der Bär ist ___ ausgewichen.»",
+          "optionsIn": "learned",
+          "options": [
+            "dem Auto",
+            "das Auto",
+            "des Autos",
+            "vom Auto"
+          ],
+          "answer": 0,
+          "id": "dem-menschen-nicht-gewachsen-c-ausweichen",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "verbs-dative-more"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zaehmen"
+          ],
+          "explanation": "«stolz auf» + accusativo: qui l'aggettivo ha una preposizione, non il dativo.",
+          "prompt": "Er ist stolz ___ den Vogel, den er gezähmt hat. (di)",
+          "answers": [
+            "auf"
+          ],
+          "full": "Er ist stolz auf den Vogel, den er gezähmt hat.",
+          "id": "dem-menschen-nicht-gewachsen-f-zaehmen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "über",
+            "für",
+            "an"
+          ],
+          "grammarTag": "adjective-preposition"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "beute",
+            "rudel"
+          ],
+          "explanation": "«zufrieden mit» + dativo: «mit der Beute».",
+          "prompt": "Il branco è soddisfatto della preda. (zufrieden)",
+          "answers": [
+            "Das Rudel ist mit der Beute zufrieden.",
+            "Das Rudel ist mit seiner Beute zufrieden.",
+            "Das Rudel ist zufrieden mit der Beute.",
+            "Das Rudel ist zufrieden mit seiner Beute.",
+            "Mit der Beute ist das Rudel zufrieden.",
+            "Mit seiner Beute ist das Rudel zufrieden."
+          ],
+          "full": "Das Rudel ist mit der Beute zufrieden.",
+          "id": "dem-menschen-nicht-gewachsen-t-beute",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "adjective-preposition"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "lebewesen"
+          ],
+          "explanation": "«schaden» vuole il dativo: «allen Lebewesen».",
+          "prompt": "Il veleno fa male a tutti gli esseri viventi nel fiume.",
+          "words": [
+            "Gift",
+            "im",
+            "schadet",
+            "Fluss",
+            "allen",
+            "Das",
+            "Lebewesen"
+          ],
+          "answer": [
+            "Das",
+            "Gift",
+            "schadet",
+            "allen",
+            "Lebewesen",
+            "im",
+            "Fluss"
+          ],
+          "orders": [
+            [
+              "allen",
+              "Lebewesen",
+              "im",
+              "Fluss",
+              "schadet",
+              "Das",
+              "Gift"
+            ],
+            [
+              "im",
+              "Fluss",
+              "schadet",
+              "Das",
+              "Gift",
+              "allen",
+              "Lebewesen"
+            ]
+          ],
+          "id": "dem-menschen-nicht-gewachsen-r-lebewesen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "verbs-dative-more"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "laestig",
+            "instinkt"
+          ],
+          "explanation": "«Mir sind sie nicht lästig»: il dativo «mir» dice per chi. L'opinione degli altri è diversa.",
+          "spoken": "Viele finden die Vögel auf unserem Platz lästig. Mir sind sie nicht lästig. Sie folgen nur ihrem Instinkt und suchen etwas zu essen.",
+          "options": [
+            "Chi parla ha paura degli uccelli.",
+            "Nella piazza non ci sono più uccelli.",
+            "A chi parla gli uccelli non danno fastidio.",
+            "Tutti amano gli uccelli della piazza."
+          ],
+          "answer": 2,
+          "id": "dem-menschen-nicht-gewachsen-h-laestig",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "rudel",
+            "ausweichen"
+          ],
+          "explanation": "Due dativi: «dem Bären … gewachsen» (aggettivo) e «wich ihm aus» (verbo). «der Bär» prende «-en».",
+          "spoken": "Das Rudel war dem Bären nicht gewachsen und wich ihm aus.",
+          "answers": [
+            "Das Rudel war dem Bären nicht gewachsen und wich ihm aus."
+          ],
+          "id": "dem-menschen-nicht-gewachsen-d-rudel",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "bewusst",
+            "gewachsen",
+            "rudel",
+            "gleichgueltig",
+            "schutz",
+            "ausweichen"
+          ],
+          "explanation": "Il testo è inventato. «dem Wolf nicht gewachsen» e «Ihr ist bewusst» hanno il dativo. «Wie sehr sie auch aufpasst» = per quanto stia attenta; dopo la virgola la principale comincia da capo. «hat … laufen sehen» ha due infiniti in fondo.",
+          "passage": "Dreißig Jahre lang gab es in unserem Tal keine Wölfe. Im letzten Winter hat ein Mann beim Wandern ein Rudel aus fünf Tieren gesehen. Seitdem spricht das ganze Dorf darüber. Drei Menschen sagen hier, was sie davon halten. Frau Moser hat vierzig Kühe. Im Mai hat sie zwei junge Tiere verloren. Wie sehr sie auch aufpasst, nachts ist sie dem Wolf nicht gewachsen. Ihr ist bewusst, dass er nur seinem Instinkt folgt. Aber auch Kühe sind Lebewesen, sagt sie. Zum Schutz ihrer Tiere hat sie jetzt zwei große Hunde gekauft. Herr Lang ist Forscher und zählt die Wölfe. Für ihn ist ihre Rückkehr eine gute Nachricht. Ohne Raubtiere leben im Wald immer mehr Hasen, und die jungen Bäume haben keine Chance. Dem Menschen weichen die Wölfe aus, sagt er. Trotzdem versteht er die Sorgen der Bauern. Der dritte ist Paul, der das Rudel gesehen hat. Er hat die Wölfe ganz ruhig über den Schnee laufen sehen. Angst hatte er keine, aber gleichgültig waren ihm die Tiere auch nicht. Seit diesem Tag geht er leiser durch den Wald. Eine einfache Lösung kennt keiner von ihnen. Was auch immer die Politik entscheidet, jemand wird unzufrieden sein. Im Herbst treffen sich alle im Dorf. Dann soll über höhere Mauern und mehr Geld für die Bauern gesprochen werden.",
+          "questions": [
+            {
+              "prompt": "Che cosa ha fatto la signora Moser per proteggere le mucche?",
+              "options": [
+                "Ha venduto gli animali giovani.",
+                "Ha comprato due cani.",
+                "Le chiude in casa anche di giorno."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Perché per Herr Lang il ritorno dei lupi è positivo?",
+              "options": [
+                "Perché così gli alberi giovani crescono meglio.",
+                "Perché i lupi portano turisti nella valle.",
+                "Perché i contadini avranno più mucche."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Come ha reagito Paul quando ha visto i lupi?",
+              "options": [
+                "È scappato per la paura.",
+                "Gli erano del tutto indifferenti.",
+                "Non ha avuto paura, ma è rimasto colpito."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa dice il testo sulla soluzione?",
+              "options": [
+                "I tre sono d'accordo.",
+                "Nessuno ne conosce una facile.",
+                "Il paese l'ha già trovata."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "dem-menschen-nicht-gewachsen-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

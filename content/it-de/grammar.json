@@ -1952,6 +1952,46 @@
         "n-declension",
         "relative-embedded"
       ]
+    },
+    {
+      "tag": "verb-prefix-inseparable",
+      "label": "be-, ent-, er-, ver-, zer-",
+      "dependsOn": [
+        "perfect-without-ge"
+      ]
+    },
+    {
+      "tag": "nominalisation-purpose-condition",
+      "label": "zum Schutz, bei Regen, ohne Hilfe",
+      "dependsOn": [
+        "nominalisation-temporal",
+        "final-um-zu"
+      ]
+    },
+    {
+      "tag": "concessive-w-auch-immer",
+      "label": "wie sehr ... auch, was auch immer",
+      "dependsOn": [
+        "concessive-auch-wenn",
+        "indirect-question-w"
+      ]
+    },
+    {
+      "tag": "double-infinitive",
+      "label": "hat kommen sehen, hat warten müssen",
+      "dependsOn": [
+        "infinitive-without-zu",
+        "infinitive-lassen",
+        "subordinate-verb-cluster"
+      ]
+    },
+    {
+      "tag": "adjective-dative",
+      "label": "mir bewusst, dem Gegner überlegen",
+      "dependsOn": [
+        "adjective-preposition",
+        "verbs-dative-more"
+      ]
     }
   ]
 }

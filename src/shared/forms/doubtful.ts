@@ -19,8 +19,8 @@ export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = 
     // Streiks / Streike, Schwäger / Schwager, Passwörter / Passworte, Labore / Labors, Abonnements / Abonnemente, Leitzinsen / Leitzinse.
     // `Mund` is asked: its other plurals are marked rare or poetic, and a second form counts only when a dictionary lists it unmarked.
     ...['Motor', 'Lager', 'Picknick', 'Briefkasten', 'Laden', 'Streik', 'Schwager', 'Passwort', 'Labor', 'Abonnement', 'Leitzins'],
-    // Nachlässe / Nachlasse, Vorworte / Vorwörter.
-    ...['Nachlass', 'Vorwort'],
+    // Nachlässe / Nachlasse, Vorworte / Vorwörter, Äcker / Acker (as a measure), Hochwasser / Hochwässer (Austria).
+    ...['Nachlass', 'Vorwort', 'Acker', 'Hochwasser'],
     // A second plural by region or in everyday speech: Jungen / Jungs, Dinge / Dinger, Cremes / Cremen, Wagen / Wägen (so Kinderwagen), Waggons / Waggone.
     ...['Junge', 'Ding', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Kinderwagen', 'Waggon'],
     // After a number the word stays as it is: `drei Euro`, `zwei Stück`, `zehn Grad`, `drei Paar Schuhe`, `zwei Bier`, `zwei Kaffee`, `zehn Prozent`.
@@ -58,6 +58,8 @@ export const EITHER_AUXILIARY: ReadonlySet<string> = new Set([
   ...['ausziehen', 'leer stehen'],
   // `Sie hat in der Zeitung geblättert` and `die Farbe ist von der Wand geblättert`.
   ...['blättern'],
+  // `Er hat den Brief zerrissen` and `das Seil ist zerrissen`, `er hat Hasen gejagt` and `er ist durch die Straßen gejagt`.
+  ...['zerreißen', 'jagen'],
 ])
 
 /**
