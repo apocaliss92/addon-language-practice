@@ -2022,6 +2022,36 @@
         "definite-article-gender",
         "profession-no-article"
       ]
+    },
+    {
+      "tag": "modal-subjective-past",
+      "label": "muss gewusst haben",
+      "dependsOn": [
+        "modal-subjective-certainty",
+        "infinitive-past"
+      ]
+    },
+    {
+      "tag": "passive-bekommen",
+      "label": "Er bekam es geschenkt",
+      "dependsOn": [
+        "passive-preterite",
+        "dative-indirect-object"
+      ]
+    },
+    {
+      "tag": "adjective-special-forms",
+      "label": "hohe, dunkle, lila, Berliner",
+      "dependsOn": [
+        "adjective-endings-dative"
+      ]
+    },
+    {
+      "tag": "word-formation-nouns-more",
+      "label": "-nis, -ling, -tum, -ismus, Ge-",
+      "dependsOn": [
+        "word-formation-nouns"
+      ]
     }
   ]
 }

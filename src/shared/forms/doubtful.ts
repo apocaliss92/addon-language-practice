@@ -90,6 +90,8 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Einweihung'],
   // Nearly always singular: the belonging, and the tone people take with each other.
   ...['Zugehörigkeit', 'Umgangston'],
+  // The plural is rare or means something else (Herrschaften: ladies and gentlemen).
+  ...['Erlaubnis', 'Wiedervereinigung', 'Herrschaft'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])

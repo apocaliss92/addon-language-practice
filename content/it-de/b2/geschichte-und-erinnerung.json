@@ -1,0 +1,3245 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B2",
+  "id": "geschichte-und-erinnerung",
+  "title": "Storia e memoria",
+  "lessons": [
+    {
+      "id": "sie-muss-es-gewusst-haben",
+      "title": "Doveva saperlo",
+      "canDo": "So fare supposizioni sul passato.",
+      "topic": "education",
+      "grammar": "Per fare un'ipotesi sul passato si usa un modale al presente con l'infinito passato (participio + «haben» o «sein»): «Er muss es gewusst haben» = deve averlo saputo. La scala è la solita: «muss» quasi certo, «dürfte» probabile, «kann» o «könnte» possibile, «kann nicht» escluso. Attenzione: «Er musste es wissen» parla di allora («doveva saperlo»), non è un'ipotesi di oggi. Con i verbi di movimento o di cambiamento si usa «sein»: «Sie muss früh gegangen sein».",
+      "grammarTag": "modal-subjective-past",
+      "intro": {
+        "text": "Modale al presente + participio + haben/sein: ipotesi sul passato.",
+        "examples": [
+          {
+            "text": "Das Grab muss sehr alt gewesen sein.",
+            "translation": "La tomba doveva essere molto antica."
+          },
+          {
+            "text": "Er kann die Münze nicht selbst gemacht haben.",
+            "translation": "Non può aver fatto la moneta lui stesso."
+          },
+          {
+            "text": "Die Leute dürften hier lange gelebt haben.",
+            "translation": "La gente probabilmente ha vissuto qui a lungo."
+          },
+          {
+            "text": "Sie könnte die Urkunde verloren haben.",
+            "translation": "Potrebbe aver perso il documento."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "historiker",
+          "term": "Historiker",
+          "meaning": "storico",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Historiker",
+          "examples": [
+            {
+              "text": "Der Historiker liest alte Briefe.",
+              "translation": "Lo storico legge vecchie lettere."
+            },
+            {
+              "text": "Zwei Historiker streiten über das Datum.",
+              "translation": "Due storici discutono sulla data."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zeitzeuge",
+          "term": "Zeitzeuge",
+          "meaning": "testimone dell'epoca",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Zeitzeugen",
+          "examples": [
+            {
+              "text": "Ein Zeitzeuge erzählt in der Schule von damals.",
+              "translation": "Un testimone dell'epoca racconta a scuola di quei tempi."
+            },
+            {
+              "text": "Es gibt nur noch wenige Zeitzeugen.",
+              "translation": "Restano solo pochi testimoni dell'epoca."
+            }
+          ],
+          "genitive": "Zeitzeugen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "urkunde",
+          "term": "Urkunde",
+          "meaning": "documento ufficiale, atto",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Urkunden",
+          "examples": [
+            {
+              "text": "Die Urkunde liegt im Archiv.",
+              "translation": "L'atto si trova in archivio."
+            },
+            {
+              "text": "Auf der Urkunde steht ein Datum.",
+              "translation": "Sul documento c'è una data."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fund",
+          "term": "Fund",
+          "meaning": "ritrovamento, reperto",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Funde",
+          "examples": [
+            {
+              "text": "Der Fund ist eine kleine Sensation.",
+              "translation": "Il ritrovamento è una piccola sensazione."
+            },
+            {
+              "text": "Die Funde kommen ins Museum.",
+              "translation": "I reperti vanno al museo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ausgrabung",
+          "term": "Ausgrabung",
+          "meaning": "scavo",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Ausgrabungen",
+          "examples": [
+            {
+              "text": "Die Ausgrabung dauert den ganzen Sommer.",
+              "translation": "Lo scavo dura tutta l'estate."
+            },
+            {
+              "text": "Bei Ausgrabungen fand man Gräber.",
+              "translation": "Durante gli scavi si trovarono delle tombe."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mittelalter",
+          "term": "Mittelalter",
+          "meaning": "Medioevo",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Kirche stammt aus dem Mittelalter.",
+              "translation": "La chiesa risale al Medioevo."
+            },
+            {
+              "text": "Im Mittelalter war die Stadt sehr reich.",
+              "translation": "Nel Medioevo la città era molto ricca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "antike",
+          "term": "Antike",
+          "meaning": "antichità (greca e romana)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Er interessiert sich für die Antike.",
+              "translation": "Si interessa all'antichità."
+            },
+            {
+              "text": "Schon in der Antike kannte man diese Technik.",
+              "translation": "Questa tecnica era nota già nell'antichità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "grab",
+          "term": "Grab",
+          "meaning": "tomba",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Gräber",
+          "examples": [
+            {
+              "text": "Unter der Kirche liegt ein altes Grab.",
+              "translation": "Sotto la chiesa c'è una tomba antica."
+            },
+            {
+              "text": "Sie legt Blumen auf das Grab.",
+              "translation": "Mette dei fiori sulla tomba."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "muenze",
+          "term": "Münze",
+          "meaning": "moneta",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Münzen",
+          "examples": [
+            {
+              "text": "Die Münze ist aus Silber.",
+              "translation": "La moneta è d'argento."
+            },
+            {
+              "text": "Er sammelt alte Münzen.",
+              "translation": "Colleziona monete antiche."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ausgraben",
+          "term": "ausgraben",
+          "meaning": "dissotterrare, portare alla luce",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "ausgegraben",
+          "preterite": "grub aus",
+          "present": {
+            "du": "gräbst aus",
+            "er": "gräbt aus"
+          },
+          "examples": [
+            {
+              "text": "Man hat eine alte Mauer ausgegraben.",
+              "translation": "È stato portato alla luce un vecchio muro."
+            },
+            {
+              "text": "Die Forscher graben das Grab vorsichtig aus.",
+              "translation": "I ricercatori dissotterrano la tomba con cautela."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "datieren",
+          "term": "datieren",
+          "meaning": "datare (auf + accusativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "datiert",
+          "preterite": "datierte",
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Man datiert die Münze auf das Jahr 800.",
+              "translation": "La moneta viene datata all'anno 800."
+            },
+            {
+              "text": "Die Urkunde ist nicht datiert.",
+              "translation": "L'atto non è datato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schlussfolgern",
+          "term": "schlussfolgern",
+          "meaning": "dedurre (aus + dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschlussfolgert",
+          "preterite": "schlussfolgerte",
+          "governs": {
+            "case": "dative",
+            "preposition": "aus"
+          },
+          "examples": [
+            {
+              "text": "Daraus kann man schlussfolgern, dass er reich war.",
+              "translation": "Se ne può dedurre che fosse ricco."
+            },
+            {
+              "text": "Sie schlussfolgert aus den Funden viel über den Alltag.",
+              "translation": "Dai reperti deduce molto sulla vita quotidiana."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "rekonstruieren",
+          "term": "rekonstruieren",
+          "meaning": "ricostruire (un fatto, un oggetto)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "rekonstruiert",
+          "preterite": "rekonstruierte",
+          "examples": [
+            {
+              "text": "Die Polizei rekonstruiert den Abend.",
+              "translation": "La polizia ricostruisce la serata."
+            },
+            {
+              "text": "Man hat das Haus am Computer rekonstruiert.",
+              "translation": "La casa è stata ricostruita al computer."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "antik",
+          "term": "antik",
+          "meaning": "antico (in particolare greco o romano); d'antiquariato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er hat einen antiken Schrank gekauft.",
+              "translation": "Ha comprato un armadio antico."
+            },
+            {
+              "text": "Die Stadt ist voller antiker Bauwerke.",
+              "translation": "La città è piena di edifici antichi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "vermeintlich",
+          "term": "vermeintlich",
+          "meaning": "creduto tale, presunto",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der vermeintliche Schatz war nur Müll.",
+              "translation": "Il presunto tesoro era solo spazzatura."
+            },
+            {
+              "text": "Das ist ein vermeintlich einfaches Problem.",
+              "translation": "È un problema solo in apparenza semplice."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "muenze"
+          ],
+          "explanation": "Ipotesi sul passato: modale al presente + participio + «haben». «Er hat … verlieren müssen» = è stato costretto a perderla.",
+          "prompt": "«Deve aver perso la moneta.» (ne sei quasi sicuro) Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Er musste die Münze verlieren.",
+            "Er muss die Münze verlieren.",
+            "Er muss die Münze verloren haben.",
+            "Er hat die Münze verlieren müssen."
+          ],
+          "answer": 2,
+          "id": "sie-muss-es-gewusst-haben-c-muenze",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "grab",
+            "antike"
+          ],
+          "explanation": "«kann nicht» + infinito passato: chi parla lo esclude.",
+          "prompt": "«Die Frau im Grab kann nicht in der Antike gelebt haben.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "È escluso che la donna della tomba sia vissuta nell'antichità.",
+            "La donna non aveva il permesso di vivere nell'antichità.",
+            "La donna forse è vissuta nell'antichità.",
+            "La donna non è riuscita a vivere nell'antichità."
+          ],
+          "answer": 0,
+          "id": "sie-muss-es-gewusst-haben-c-grab",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "modal-subjective-certainty"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "fund",
+            "historiker"
+          ],
+          "explanation": "«dürfte» = è probabile. «kennen» prende «haben».",
+          "prompt": "«È probabile che gli storici conoscessero già il ritrovamento.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Die Historiker dürfen den Fund schon kennen.",
+            "Die Historiker durften den Fund schon kennen.",
+            "Die Historiker dürften den Fund schon gekannt sein.",
+            "Die Historiker dürften den Fund schon gekannt haben."
+          ],
+          "answer": 3,
+          "id": "sie-muss-es-gewusst-haben-c-fund",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "modal-subjective-certainty"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "urkunde"
+          ],
+          "explanation": "«verloren gehen» ha «sein»: «muss … verloren gegangen sein».",
+          "prompt": "Die Urkunde ___ verloren gegangen sein. (dovere, quasi certo, presente)",
+          "answers": [
+            "muss"
+          ],
+          "full": "Die Urkunde muss verloren gegangen sein.",
+          "id": "sie-muss-es-gewusst-haben-f-urkunde",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "musste",
+            "müsste"
+          ],
+          "grammarTag": "infinitive-past"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zeitzeuge"
+          ],
+          "explanation": "«sein» ha «sein»: «gewesen sein».",
+          "prompt": "Der Zeitzeuge kann damals erst fünf Jahre alt gewesen ___. (infinito dell'ausiliare)",
+          "answers": [
+            "sein"
+          ],
+          "full": "Der Zeitzeuge kann damals erst fünf Jahre alt gewesen sein.",
+          "id": "sie-muss-es-gewusst-haben-f-zeitzeuge",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "haben"
+          ],
+          "grammarTag": "infinitive-past"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "datieren",
+            "muenze"
+          ],
+          "explanation": "«datieren auf» + accusativo.",
+          "prompt": "Die Forscher ___ die Münze auf das Jahr 1200. (datare, presente)",
+          "answers": [
+            "datieren"
+          ],
+          "full": "Die Forscher datieren die Münze auf das Jahr 1200.",
+          "id": "sie-muss-es-gewusst-haben-f-datieren",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ausgrabung",
+            "ausgraben"
+          ],
+          "explanation": "Soggetto generico: «man», oppure il passivo.",
+          "prompt": "Durante lo scavo hanno portato alla luce una tomba.",
+          "answers": [
+            "Bei der Ausgrabung hat man ein Grab ausgegraben.",
+            "Bei der Ausgrabung haben sie ein Grab ausgegraben.",
+            "Man hat bei der Ausgrabung ein Grab ausgegraben.",
+            "Sie haben bei der Ausgrabung ein Grab ausgegraben.",
+            "Bei der Ausgrabung wurde ein Grab ausgegraben."
+          ],
+          "full": "Bei der Ausgrabung hat man ein Grab ausgegraben.",
+          "id": "sie-muss-es-gewusst-haben-t-ausgrabung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "mittelalter"
+          ],
+          "explanation": "Ipotesi sul passato in forma passiva: «gebaut worden sein».",
+          "prompt": "La chiesa deve essere stata costruita nel Medioevo.",
+          "answers": [
+            "Die Kirche muss im Mittelalter gebaut worden sein.",
+            "Die Kirche muss im Mittelalter errichtet worden sein.",
+            "Im Mittelalter muss die Kirche gebaut worden sein.",
+            "Im Mittelalter muss die Kirche errichtet worden sein."
+          ],
+          "full": "Die Kirche muss im Mittelalter gebaut worden sein.",
+          "id": "sie-muss-es-gewusst-haben-t-mittelalter",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "schlussfolgern"
+          ],
+          "explanation": "«aus etwas schlussfolgern» (anche «schließen»).",
+          "prompt": "Da questo si può dedurre che la città era ricca.",
+          "answers": [
+            "Daraus kann man schlussfolgern, dass die Stadt reich war.",
+            "Daraus kann man schließen, dass die Stadt reich war.",
+            "Daraus kann man folgern, dass die Stadt reich war.",
+            "Man kann daraus schlussfolgern, dass die Stadt reich war.",
+            "Man kann daraus schließen, dass die Stadt reich war.",
+            "Man kann daraus folgern, dass die Stadt reich war.",
+            "Daraus lässt sich schlussfolgern, dass die Stadt reich war.",
+            "Daraus lässt sich schließen, dass die Stadt reich war.",
+            "Daraus lässt sich folgern, dass die Stadt reich war."
+          ],
+          "full": "Daraus kann man schlussfolgern, dass die Stadt reich war.",
+          "id": "sie-muss-es-gewusst-haben-t-schlussfolgern",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "vermeintlich",
+            "antik"
+          ],
+          "explanation": "«kann nicht … gewesen sein»: ipotesi esclusa. «vermeintlich» resta invariato davanti all'aggettivo.",
+          "prompt": "Il presunto vaso antico non può essere stato molto vecchio.",
+          "words": [
+            "Vase",
+            "Die",
+            "alt",
+            "gewesen",
+            "sehr",
+            "vermeintlich",
+            "nicht",
+            "antike",
+            "sein",
+            "kann"
+          ],
+          "answer": [
+            "Die",
+            "vermeintlich",
+            "antike",
+            "Vase",
+            "kann",
+            "nicht",
+            "sehr",
+            "alt",
+            "gewesen",
+            "sein"
+          ],
+          "id": "sie-muss-es-gewusst-haben-r-vermeintlich",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "rekonstruieren",
+            "historiker"
+          ],
+          "explanation": "Infinito passato in fondo: «rekonstruiert haben».",
+          "prompt": "Lo storico potrebbe aver ricostruito il corso degli eventi.",
+          "words": [
+            "haben",
+            "könnte",
+            "den",
+            "rekonstruiert",
+            "Ablauf",
+            "Der",
+            "Historiker"
+          ],
+          "answer": [
+            "Der",
+            "Historiker",
+            "könnte",
+            "den",
+            "Ablauf",
+            "rekonstruiert",
+            "haben"
+          ],
+          "orders": [
+            [
+              "Den",
+              "Ablauf",
+              "könnte",
+              "der",
+              "Historiker",
+              "rekonstruiert",
+              "haben"
+            ]
+          ],
+          "id": "sie-muss-es-gewusst-haben-r-rekonstruieren",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "zeitzeuge",
+            "urkunde"
+          ],
+          "explanation": "«sich geirrt haben»: il riflessivo ha «haben».",
+          "spoken": "Der Zeitzeuge muss sich geirrt haben, denn die Urkunde nennt ein anderes Jahr.",
+          "options": [
+            "Il testimone doveva sbagliarsi per fare un piacere allo storico che lo ascoltava.",
+            "Il testimone deve essersi sbagliato, perché il documento indica un altro anno.",
+            "Il testimone conferma l'anno scritto nel documento.",
+            "Il documento deve essere sbagliato, perché il testimone ricorda un altro anno."
+          ],
+          "answer": 1,
+          "id": "sie-muss-es-gewusst-haben-h-zeitzeuge",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "fund",
+            "ausgraben"
+          ],
+          "explanation": "La frase con «wer» occupa il primo posto; poi viene subito «muss».",
+          "spoken": "Wer den Fund ausgegraben hat, muss sehr vorsichtig gewesen sein.",
+          "answers": [
+            "Wer den Fund ausgegraben hat, muss sehr vorsichtig gewesen sein."
+          ],
+          "id": "sie-muss-es-gewusst-haben-d-fund",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "er-bekam-es-geschenkt",
+      "title": "Glielo regalarono",
+      "canDo": "So raccontare la storia di un oggetto di famiglia.",
+      "topic": "personal",
+      "grammar": "Con «bekommen» (nel parlato anche «kriegen») + participio il destinatario diventa soggetto: «Man schenkte ihm die Truhe» → «Er bekam die Truhe geschenkt». Si può fare solo con verbi che hanno una persona al dativo (schenken, leihen, vererben, verleihen). Nel passivo normale quella persona resta al dativo: «Die Truhe wurde ihm geschenkt». Il participio va in fondo: «Sie hat den Orden verliehen bekommen».",
+      "grammarTag": "passive-bekommen",
+      "intro": {
+        "text": "bekommen + participio: chi riceve è il soggetto.",
+        "examples": [
+          {
+            "text": "Ich bekam die Uhr von meinem Onkel geschenkt.",
+            "translation": "L'orologio me l'ha regalato mio zio."
+          },
+          {
+            "text": "Die Uhr wurde mir zum Geburtstag geschenkt.",
+            "translation": "L'orologio mi fu regalato per il compleanno."
+          },
+          {
+            "text": "Sie hat das Haus vererbt bekommen.",
+            "translation": "Ha ricevuto la casa in eredità."
+          },
+          {
+            "text": "Er kriegt die Fotos zugeschickt.",
+            "translation": "Le foto gli vengono spedite."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "orden",
+          "term": "Orden",
+          "meaning": "onorificenza; ordine (religioso)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Orden",
+          "examples": [
+            {
+              "text": "Er trägt einen Orden an der Jacke.",
+              "translation": "Porta un'onorificenza sulla giacca."
+            },
+            {
+              "text": "Sie lebt in einem Orden.",
+              "translation": "Vive in un ordine religioso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erbstueck",
+          "term": "Erbstück",
+          "meaning": "oggetto ereditato, oggetto di famiglia",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Erbstücke",
+          "examples": [
+            {
+              "text": "Der Ring ist ein altes Erbstück.",
+              "translation": "L'anello è un vecchio oggetto di famiglia."
+            },
+            {
+              "text": "Wir haben nur wenige Erbstücke.",
+              "translation": "Abbiamo pochi oggetti di famiglia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "truhe",
+          "term": "Truhe",
+          "meaning": "cassapanca, baule",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Truhen",
+          "examples": [
+            {
+              "text": "Die Truhe steht auf dem Dachboden.",
+              "translation": "La cassapanca è in soffitta."
+            },
+            {
+              "text": "In der Truhe lagen alte Briefe.",
+              "translation": "Nel baule c'erano vecchie lettere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nachkomme",
+          "term": "Nachkomme",
+          "meaning": "discendente",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Nachkommen",
+          "examples": [
+            {
+              "text": "Er ist ein Nachkomme dieser Familie.",
+              "translation": "È un discendente di questa famiglia."
+            },
+            {
+              "text": "Die Nachkommen leben heute in Kanada.",
+              "translation": "I discendenti oggi vivono in Canada."
+            }
+          ],
+          "genitive": "Nachkommen"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vorfahr",
+          "term": "Vorfahr",
+          "meaning": "antenato",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Vorfahren",
+          "examples": [
+            {
+              "text": "Unsere Vorfahren waren Bauern.",
+              "translation": "I nostri antenati erano contadini."
+            },
+            {
+              "text": "Einer meiner Vorfahren war Schmied.",
+              "translation": "Uno dei miei antenati era fabbro."
+            }
+          ],
+          "genitive": "Vorfahren"
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "herrschaft",
+          "term": "Herrschaft",
+          "meaning": "dominio, potere",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Herrschaften",
+          "examples": [
+            {
+              "text": "Die Herrschaft des Königs dauerte lange.",
+              "translation": "Il dominio del re durò a lungo."
+            },
+            {
+              "text": "Unter seiner Herrschaft wuchs die Stadt.",
+              "translation": "Sotto il suo dominio la città crebbe."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "adel",
+          "term": "Adel",
+          "meaning": "nobiltà",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Adel besaß viel Land.",
+              "translation": "La nobiltà possedeva molta terra."
+            },
+            {
+              "text": "Sie stammt aus altem Adel.",
+              "translation": "Viene da un'antica nobiltà."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "krone",
+          "term": "Krone",
+          "meaning": "corona",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Kronen",
+          "examples": [
+            {
+              "text": "Die Krone liegt in einer Vitrine.",
+              "translation": "La corona è in una vetrina."
+            },
+            {
+              "text": "Der König trug eine schwere Krone.",
+              "translation": "Il re portava una pesante corona."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "andenken",
+          "term": "Andenken",
+          "meaning": "ricordo (oggetto), souvenir",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Andenken",
+          "examples": [
+            {
+              "text": "Die Brosche ist ein Andenken an meine Tante.",
+              "translation": "La spilla è un ricordo di mia zia."
+            },
+            {
+              "text": "Er brachte kleine Andenken mit.",
+              "translation": "Ha portato dei piccoli souvenir."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verleihen",
+          "term": "verleihen",
+          "meaning": "conferire (un premio); dare in prestito (a: dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verliehen",
+          "preterite": "verlieh",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Die Stadt verlieh ihr einen Preis.",
+              "translation": "La città le conferì un premio."
+            },
+            {
+              "text": "Ich verleihe meine Bücher ungern.",
+              "translation": "Presto malvolentieri i miei libri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vererben",
+          "term": "vererben",
+          "meaning": "lasciare in eredità (a: dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vererbt",
+          "preterite": "vererbte",
+          "governs": {
+            "case": "dative"
+          },
+          "examples": [
+            {
+              "text": "Er vererbte seiner Nichte das Haus.",
+              "translation": "Lasciò la casa in eredità alla nipote."
+            },
+            {
+              "text": "Sie hat mir nur Schulden vererbt.",
+              "translation": "Mi ha lasciato in eredità solo debiti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ueberliefern",
+          "term": "überliefern",
+          "meaning": "tramandare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "überliefert",
+          "preterite": "überlieferte",
+          "examples": [
+            {
+              "text": "Die Geschichte wurde mündlich überliefert.",
+              "translation": "La storia fu tramandata oralmente."
+            },
+            {
+              "text": "Das Rezept ist uns nicht überliefert.",
+              "translation": "La ricetta non ci è stata tramandata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aufbewahren",
+          "term": "aufbewahren",
+          "meaning": "conservare, custodire",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "aufbewahrt",
+          "preterite": "bewahrte auf",
+          "examples": [
+            {
+              "text": "Sie bewahrt die Briefe in einer Schachtel auf.",
+              "translation": "Conserva le lettere in una scatola."
+            },
+            {
+              "text": "Medikamente sollte man kühl aufbewahren.",
+              "translation": "Le medicine vanno conservate al fresco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "adlig",
+          "term": "adlig",
+          "meaning": "nobile (di nascita)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er kommt aus einer adligen Familie.",
+              "translation": "Viene da una famiglia nobile."
+            },
+            {
+              "text": "Nicht jeder Reiche war adlig.",
+              "translation": "Non tutti i ricchi erano nobili."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "kostbar",
+          "term": "kostbar",
+          "meaning": "prezioso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Zeit ist kostbar.",
+              "translation": "Il tempo è prezioso."
+            },
+            {
+              "text": "Das ist ein kostbares Erbstück.",
+              "translation": "È un prezioso oggetto di famiglia."
+            }
+          ],
+          "comparative": "kostbarer",
+          "superlative": "am kostbarsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "truhe"
+          ],
+          "explanation": "Con «bekommen» il destinatario è al nominativo («ich») e la cosa all'accusativo.",
+          "prompt": "«Mi regalarono la cassapanca.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Mir bekam die Truhe geschenkt.",
+            "Ich bekam die Truhe geschenkt.",
+            "Ich wurde die Truhe geschenkt.",
+            "Ich bekam der Truhe geschenkt."
+          ],
+          "answer": 1,
+          "id": "er-bekam-es-geschenkt-c-truhe",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "orden",
+            "verleihen"
+          ],
+          "explanation": "Il dativo «dem Soldaten» diventa soggetto: «der Soldat».",
+          "prompt": "Quale frase dice la stessa cosa di «Man verlieh dem Soldaten einen Orden»?",
+          "optionsIn": "learned",
+          "options": [
+            "Dem Soldaten bekam ein Orden verliehen.",
+            "Der Orden bekam den Soldaten verliehen.",
+            "Der Soldat wurde einen Orden verliehen.",
+            "Der Soldat bekam einen Orden verliehen."
+          ],
+          "answer": 3,
+          "id": "er-bekam-es-geschenkt-c-orden",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "krone",
+            "herrschaft"
+          ],
+          "explanation": "«die Herrschaft» = il dominio, il potere.",
+          "prompt": "«Die Krone ist ein Zeichen der Herrschaft.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "La corona è un segno del potere.",
+            "La corona è un segno della nobiltà perduta.",
+            "Il potere è più importante della corona.",
+            "La corona apparteneva a una signora."
+          ],
+          "answer": 0,
+          "id": "er-bekam-es-geschenkt-c-krone",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "vererben",
+            "vorfahr"
+          ],
+          "explanation": "Nel passivo normale la persona resta al dativo: «meinem Vater».",
+          "prompt": "Die Uhr wurde ___ Vater von einem Vorfahren vererbt. (mio, al dativo)",
+          "answers": [
+            "meinem"
+          ],
+          "full": "Die Uhr wurde meinem Vater von einem Vorfahren vererbt.",
+          "id": "er-bekam-es-geschenkt-f-vererben",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "mein",
+            "meinen"
+          ],
+          "grammarTag": "dative-indirect-object"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "aufbewahren",
+            "erbstueck"
+          ],
+          "explanation": "Verbo separabile ma senza «ge»: «be-» è già un prefisso non separabile.",
+          "prompt": "Das Erbstück wird sorgfältig ___. (conservare, participio)",
+          "answers": [
+            "aufbewahrt"
+          ],
+          "full": "Das Erbstück wird sorgfältig aufbewahrt.",
+          "id": "er-bekam-es-geschenkt-f-aufbewahren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "aufgebewahrt"
+          ],
+          "grammarTag": "passive-preterite"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ueberliefern"
+          ],
+          "explanation": "«überliefern» è inseparabile: participio senza «ge».",
+          "prompt": "Diese Sage wurde nur mündlich ___. (tramandare)",
+          "answers": [
+            "überliefert"
+          ],
+          "full": "Diese Sage wurde nur mündlich überliefert.",
+          "id": "er-bekam-es-geschenkt-f-ueberliefern",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "passive-preterite"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "nachkomme"
+          ],
+          "explanation": "Due modi: «bekommen» + participio, oppure il passivo con la persona al dativo.",
+          "prompt": "Ai discendenti fu lasciata in eredità la casa.",
+          "answers": [
+            "Die Nachkommen bekamen das Haus vererbt.",
+            "Die Nachkommen haben das Haus vererbt bekommen.",
+            "Den Nachkommen wurde das Haus vererbt.",
+            "Das Haus wurde den Nachkommen vererbt."
+          ],
+          "full": "Die Nachkommen bekamen das Haus vererbt.",
+          "id": "er-bekam-es-geschenkt-t-nachkomme",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "andenken"
+          ],
+          "explanation": "«ein Andenken an» + accusativo = un ricordo di una persona.",
+          "prompt": "Ha ricevuto in regalo un ricordo di suo nonno. (lei)",
+          "answers": [
+            "Sie hat ein Andenken an ihren Großvater geschenkt bekommen.",
+            "Sie hat ein Andenken an ihren Großvater als Geschenk bekommen.",
+            "Sie bekam ein Andenken an ihren Großvater geschenkt.",
+            "Sie bekam ein Andenken an ihren Großvater als Geschenk.",
+            "Sie bekam ein Andenken an ihren Opa geschenkt.",
+            "Sie bekam ein Andenken an ihren Opa als Geschenk.",
+            "Sie hat ein Andenken an ihren Opa geschenkt bekommen.",
+            "Sie hat ein Andenken an ihren Opa als Geschenk bekommen.",
+            "Ihr wurde ein Andenken an ihren Großvater geschenkt.",
+            "Ihr wurde ein Andenken an ihren Opa geschenkt."
+          ],
+          "full": "Sie hat ein Andenken an ihren Großvater geschenkt bekommen.",
+          "id": "er-bekam-es-geschenkt-t-andenken",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "adel",
+            "adlig"
+          ],
+          "explanation": "«adlig» (anche «adelig»); «zum Adel gehören» = appartenere alla nobiltà.",
+          "prompt": "La mia famiglia non è nobile.",
+          "answers": [
+            "Meine Familie ist nicht adlig.",
+            "Meine Familie ist nicht adelig.",
+            "Meine Familie gehört nicht zum Adel."
+          ],
+          "full": "Meine Familie ist nicht adlig.",
+          "id": "er-bekam-es-geschenkt-t-adel",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "kostbar",
+            "erbstueck"
+          ],
+          "explanation": "«geschenkt bekommen» in fondo: prima il participio, poi «bekommen».",
+          "prompt": "Ha ricevuto in regalo dalla zia un oggetto prezioso. (lei)",
+          "words": [
+            "geschenkt",
+            "von",
+            "bekommen",
+            "Tante",
+            "Sie",
+            "Erbstück",
+            "hat",
+            "kostbares",
+            "ein",
+            "ihrer"
+          ],
+          "answer": [
+            "Sie",
+            "hat",
+            "von",
+            "ihrer",
+            "Tante",
+            "ein",
+            "kostbares",
+            "Erbstück",
+            "geschenkt",
+            "bekommen"
+          ],
+          "orders": [
+            [
+              "Von",
+              "ihrer",
+              "Tante",
+              "hat",
+              "sie",
+              "ein",
+              "kostbares",
+              "Erbstück",
+              "geschenkt",
+              "bekommen"
+            ]
+          ],
+          "id": "er-bekam-es-geschenkt-r-kostbar",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "vorfahr",
+            "nachkomme"
+          ],
+          "explanation": "Il dativo «den Nachkommen» resta tale nel passivo normale.",
+          "prompt": "Ai discendenti fu tramandata la storia di un antenato.",
+          "words": [
+            "eines",
+            "Den",
+            "Vorfahren",
+            "Geschichte",
+            "Nachkommen",
+            "überliefert",
+            "wurde",
+            "die"
+          ],
+          "answer": [
+            "Den",
+            "Nachkommen",
+            "wurde",
+            "die",
+            "Geschichte",
+            "eines",
+            "Vorfahren",
+            "überliefert"
+          ],
+          "orders": [
+            [
+              "Die",
+              "Geschichte",
+              "eines",
+              "Vorfahren",
+              "wurde",
+              "den",
+              "Nachkommen",
+              "überliefert"
+            ]
+          ],
+          "id": "er-bekam-es-geschenkt-r-vorfahr",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "dative-indirect-object"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "truhe",
+            "kostbar"
+          ],
+          "explanation": "«vererbt bekommen haben»: la nonna è la persona che l'ha lasciata.",
+          "spoken": "Die Truhe sieht einfach aus, aber für uns ist sie sehr kostbar, weil wir sie von Oma vererbt bekommen haben.",
+          "options": [
+            "La cassapanca costa molto e la nonna la vuole vendere.",
+            "La cassapanca sembra preziosa, ma per noi non vale niente.",
+            "La cassapanca sembra semplice, ma per noi è preziosa perché ce l'ha lasciata la nonna.",
+            "Abbiamo regalato la cassapanca alla nonna."
+          ],
+          "answer": 2,
+          "id": "er-bekam-es-geschenkt-h-truhe",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "andenken",
+            "erbstueck"
+          ],
+          "explanation": "«als Andenken» = per ricordo.",
+          "spoken": "Als Andenken habe ich dieses kleine Erbstück geschenkt bekommen.",
+          "answers": [
+            "Als Andenken habe ich dieses kleine Erbstück geschenkt bekommen."
+          ],
+          "id": "er-bekam-es-geschenkt-d-andenken",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "sie-erzaehlte-sie-sei-geflohen",
+      "title": "Raccontò di essere fuggita",
+      "canDo": "So riferire i ricordi di chi ha vissuto la guerra.",
+      "topic": "education",
+      "grammar": "Per riferire un racconto del passato si usa il Konjunktiv I passato: «habe» o «sei» + participio. «Ich habe gehungert» → «Sie sagte, sie habe gehungert»; «Wir sind geflohen» → «Er erzählte, sie seien geflohen». C'è una sola forma per tutti i passati del discorso diretto. Se la forma coincide con l'indicativo («sie haben»), si usa il Konjunktiv II: «sie hätten gehungert». La cornice del racconto resta al Präteritum.",
+      "grammarTag": "konjunktiv-1-past",
+      "intro": {
+        "text": "er habe …, sie sei …: il passato riferito.",
+        "examples": [
+          {
+            "text": "Meine Oma erzählte, sie habe wenig gegessen.",
+            "translation": "La nonna raccontava di aver mangiato poco."
+          },
+          {
+            "text": "Er sagte, er sei damals ein Kind gewesen.",
+            "translation": "Disse che allora era un bambino."
+          },
+          {
+            "text": "Die Nachbarn berichteten, sie hätten alles verloren.",
+            "translation": "I vicini raccontarono di aver perso tutto."
+          },
+          {
+            "text": "Sie schrieb, die Stadt sei stark zerstört worden.",
+            "translation": "Scrisse che la città era stata gravemente distrutta."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "nachkriegszeit",
+          "term": "Nachkriegszeit",
+          "meaning": "dopoguerra",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "In der Nachkriegszeit fehlte es an allem.",
+              "translation": "Nel dopoguerra mancava di tutto."
+            },
+            {
+              "text": "Er wuchs in der Nachkriegszeit auf.",
+              "translation": "È cresciuto nel dopoguerra."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "teilung",
+          "term": "Teilung",
+          "meaning": "divisione (di un paese)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Teilungen",
+          "examples": [
+            {
+              "text": "Die Teilung Deutschlands dauerte bis 1990.",
+              "translation": "La divisione della Germania durò fino al 1990."
+            },
+            {
+              "text": "Die Teilung trennte viele Familien.",
+              "translation": "La divisione separò molte famiglie."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wiedervereinigung",
+          "term": "Wiedervereinigung",
+          "meaning": "riunificazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Wiedervereinigungen",
+          "examples": [
+            {
+              "text": "Die Wiedervereinigung fand 1990 statt.",
+              "translation": "La riunificazione avvenne nel 1990."
+            },
+            {
+              "text": "Nach der Wiedervereinigung änderte sich viel.",
+              "translation": "Dopo la riunificazione cambiò molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "weltkrieg",
+          "term": "Weltkrieg",
+          "meaning": "guerra mondiale",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Weltkriege",
+          "examples": [
+            {
+              "text": "Der Zweite Weltkrieg endete 1945.",
+              "translation": "La seconda guerra mondiale finì nel 1945."
+            },
+            {
+              "text": "Im Weltkrieg wurde das Haus zerstört.",
+              "translation": "Durante la guerra mondiale la casa fu distrutta."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vertreibung",
+          "term": "Vertreibung",
+          "meaning": "espulsione (dalla propria terra)",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Vertreibungen",
+          "examples": [
+            {
+              "text": "Die Vertreibung traf Millionen Menschen.",
+              "translation": "L'espulsione colpì milioni di persone."
+            },
+            {
+              "text": "Er spricht selten über die Vertreibung.",
+              "translation": "Parla di rado dell'espulsione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wiederaufbau",
+          "term": "Wiederaufbau",
+          "meaning": "ricostruzione",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Wiederaufbau dauerte viele Jahre.",
+              "translation": "La ricostruzione durò molti anni."
+            },
+            {
+              "text": "Beim Wiederaufbau halfen alle mit.",
+              "translation": "Alla ricostruzione contribuirono tutti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "mauerfall",
+          "term": "Mauerfall",
+          "meaning": "caduta del Muro (di Berlino)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Mauerfall war im November 1989.",
+              "translation": "La caduta del Muro fu nel novembre del 1989."
+            },
+            {
+              "text": "Sie erinnert sich genau an den Mauerfall.",
+              "translation": "Ricorda esattamente la caduta del Muro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "truemmer",
+          "term": "Trümmer",
+          "meaning": "macerie",
+          "level": "B2",
+          "pluralOnly": true,
+          "examples": [
+            {
+              "text": "Die Stadt lag in Trümmern.",
+              "translation": "La città era in macerie."
+            },
+            {
+              "text": "Die Kinder spielten zwischen den Trümmern.",
+              "translation": "I bambini giocavano fra le macerie."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "not",
+          "term": "Not",
+          "meaning": "bisogno, miseria; necessità",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Nöte",
+          "examples": [
+            {
+              "text": "In der Not halfen die Nachbarn.",
+              "translation": "Nel bisogno i vicini aiutarono."
+            },
+            {
+              "text": "Die Familie lebte in großer Not.",
+              "translation": "La famiglia viveva in grande miseria."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "elend",
+          "term": "Elend",
+          "meaning": "miseria, sofferenza",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Er hat viel Elend gesehen.",
+              "translation": "Ha visto molta miseria."
+            },
+            {
+              "text": "Das Elend nach dem Krieg war groß.",
+              "translation": "La miseria dopo la guerra era grande."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "vertreiben",
+          "term": "vertreiben",
+          "meaning": "scacciare, cacciare via",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "vertrieben",
+          "preterite": "vertrieb",
+          "examples": [
+            {
+              "text": "Der Krieg vertrieb viele aus ihrer Heimat.",
+              "translation": "La guerra cacciò molti dalla loro terra."
+            },
+            {
+              "text": "Meine Großeltern wurden aus ihrem Dorf vertrieben.",
+              "translation": "I miei nonni furono cacciati dal loro villaggio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "besiegen",
+          "term": "besiegen",
+          "meaning": "sconfiggere",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "besiegt",
+          "preterite": "besiegte",
+          "examples": [
+            {
+              "text": "Die Armee wurde besiegt.",
+              "translation": "L'esercito fu sconfitto."
+            },
+            {
+              "text": "Er hat seine Angst besiegt.",
+              "translation": "Ha sconfitto la sua paura."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "hungern",
+          "term": "hungern",
+          "meaning": "soffrire la fame",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gehungert",
+          "preterite": "hungerte",
+          "examples": [
+            {
+              "text": "Nach dem Krieg haben viele gehungert.",
+              "translation": "Dopo la guerra molti hanno sofferto la fame."
+            },
+            {
+              "text": "Kein Kind sollte hungern.",
+              "translation": "Nessun bambino dovrebbe soffrire la fame."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "befreien",
+          "term": "befreien",
+          "meaning": "liberare (von + dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "befreit",
+          "preterite": "befreite",
+          "governs": {
+            "case": "dative",
+            "preposition": "von"
+          },
+          "examples": [
+            {
+              "text": "Die Soldaten befreiten die Stadt.",
+              "translation": "I soldati liberarono la città."
+            },
+            {
+              "text": "Er hat den Vogel aus dem Netz befreit.",
+              "translation": "Ha liberato l'uccello dalla rete."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "miterleben",
+          "term": "miterleben",
+          "meaning": "vivere in prima persona, assistere a",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "miterlebt",
+          "preterite": "erlebte mit",
+          "examples": [
+            {
+              "text": "Sie hat den Mauerfall miterlebt.",
+              "translation": "Ha vissuto in prima persona la caduta del Muro."
+            },
+            {
+              "text": "Diese Zeit habe ich selbst nicht miterlebt.",
+              "translation": "Quel periodo io non l'ho vissuto."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "hungern"
+          ],
+          "explanation": "«sie haben» coincide con l'indicativo: si usa «hätten».",
+          "prompt": "Opa sagt: «Wir haben gehungert.» Come si riferisce?",
+          "optionsIn": "learned",
+          "options": [
+            "Opa sagte, sie haben hungern.",
+            "Opa sagte, dass sie hätten gehungert.",
+            "Opa sagte, sie seien gehungert.",
+            "Opa sagte, sie hätten gehungert."
+          ],
+          "answer": 3,
+          "id": "sie-erzaehlte-sie-sei-geflohen-c-hungern",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "konjunktiv-1-substitute"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "mauerfall",
+            "miterleben"
+          ],
+          "explanation": "«habe» (terza persona) è diversa dall'indicativo «hat»: basta il Konjunktiv I.",
+          "prompt": "Tante Lisa sagt: «Ich habe den Mauerfall miterlebt.» Come si riferisce con il Konjunktiv?",
+          "optionsIn": "learned",
+          "options": [
+            "Sie sagte, sie hat den Mauerfall miterlebt haben.",
+            "Sie sagte, sie habe den Mauerfall miterlebt.",
+            "Sie sagte, sie hätte den Mauerfall miterleben.",
+            "Sie sagte, sie sei den Mauerfall miterlebt."
+          ],
+          "answer": 1,
+          "id": "sie-erzaehlte-sie-sei-geflohen-c-mauerfall",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "konjunktiv-1-substitute"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "truemmer",
+            "nachkriegszeit"
+          ],
+          "explanation": "«in Trümmern liegen» = essere in macerie.",
+          "prompt": "Che cosa vuol dire «In der Nachkriegszeit lag die Stadt in Trümmern»?",
+          "optionsIn": "known",
+          "options": [
+            "Prima della guerra la città era in rovina.",
+            "Nel dopoguerra la città fu spostata.",
+            "Nel dopoguerra la città era un cumulo di macerie.",
+            "Nel dopoguerra le macerie erano già sparite da un pezzo."
+          ],
+          "answer": 2,
+          "id": "sie-erzaehlte-sie-sei-geflohen-c-truemmer",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "vertreiben"
+          ],
+          "explanation": "Passivo nel Konjunktiv I passato: «sei … vertrieben worden».",
+          "prompt": "Sie erzählte, ihre Familie sei damals ___ worden. (cacciare, participio)",
+          "answers": [
+            "vertrieben"
+          ],
+          "full": "Sie erzählte, ihre Familie sei damals vertrieben worden.",
+          "id": "sie-erzaehlte-sie-sei-geflohen-f-vertreiben",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "vertreiben"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "befreien",
+            "weltkrieg"
+          ],
+          "explanation": "«sein» al Konjunktiv I: «sei».",
+          "prompt": "Er sagte, sein Dorf ___ erst gegen Ende des Weltkriegs befreit worden. (Konjunktiv I di «sein»)",
+          "answers": [
+            "sei"
+          ],
+          "full": "Er sagte, sein Dorf sei erst gegen Ende des Weltkriegs befreit worden.",
+          "id": "sie-erzaehlte-sie-sei-geflohen-f-befreien",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ist",
+            "habe",
+            "wäre"
+          ],
+          "grammarTag": "preterite-narration"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "besiegen"
+          ],
+          "explanation": "Passivo: «sei besiegt worden».",
+          "prompt": "Der Lehrer erklärte, das Land ___ 1945 besiegt worden. (Konjunktiv I di «sein»)",
+          "answers": [
+            "sei"
+          ],
+          "full": "Der Lehrer erklärte, das Land sei 1945 besiegt worden.",
+          "id": "sie-erzaehlte-sie-sei-geflohen-f-besiegen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "war",
+            "habe"
+          ],
+          "grammarTag": "preterite-narration"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "wiederaufbau"
+          ],
+          "explanation": "«habe gedauert»: Konjunktiv I passato.",
+          "prompt": "Disse che la ricostruzione era durata anni. (lui; Konjunktiv)",
+          "answers": [
+            "Er sagte, der Wiederaufbau habe Jahre gedauert.",
+            "Er sagte, der Wiederaufbau habe Jahre lang gedauert.",
+            "Er sagte, der Wiederaufbau habe jahrelang gedauert.",
+            "Er sagte, der Wiederaufbau habe viele Jahre gedauert.",
+            "Er sagte, dass der Wiederaufbau Jahre gedauert habe.",
+            "Er sagte, dass der Wiederaufbau Jahre lang gedauert habe.",
+            "Er sagte, dass der Wiederaufbau jahrelang gedauert habe.",
+            "Er sagte, dass der Wiederaufbau viele Jahre gedauert habe."
+          ],
+          "full": "Er sagte, der Wiederaufbau habe Jahre gedauert.",
+          "id": "sie-erzaehlte-sie-sei-geflohen-t-wiederaufbau",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "not",
+            "elend"
+          ],
+          "explanation": "«Not und Elend» è una coppia fissa.",
+          "prompt": "Nel dopoguerra c'erano bisogno e miseria.",
+          "answers": [
+            "In der Nachkriegszeit gab es Not und Elend.",
+            "In der Nachkriegszeit gab es Elend und Not.",
+            "Es gab in der Nachkriegszeit Not und Elend.",
+            "Es gab in der Nachkriegszeit Elend und Not.",
+            "In der Nachkriegszeit herrschten Not und Elend.",
+            "In der Nachkriegszeit herrschten Elend und Not.",
+            "In der Nachkriegszeit herrschte Not und Elend.",
+            "In der Nachkriegszeit herrschte Elend und Not.",
+            "Not und Elend gab es in der Nachkriegszeit.",
+            "Elend und Not gab es in der Nachkriegszeit."
+          ],
+          "full": "In der Nachkriegszeit gab es Not und Elend.",
+          "id": "sie-erzaehlte-sie-sei-geflohen-t-not",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "teilung",
+            "wiedervereinigung"
+          ],
+          "explanation": "«beenden» = mettere fine a.",
+          "prompt": "La riunificazione mise fine alla divisione.",
+          "answers": [
+            "Die Wiedervereinigung beendete die Teilung.",
+            "Die Wiedervereinigung hat die Teilung beendet."
+          ],
+          "full": "Die Wiedervereinigung beendete die Teilung.",
+          "id": "sie-erzaehlte-sie-sei-geflohen-t-teilung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "vertreibung"
+          ],
+          "explanation": "La frase intera: «Sie erzählte, sie habe die Vertreibung miterlebt.»",
+          "prompt": "Raccontò di aver vissuto l'espulsione. (lei)",
+          "words": [
+            "miterlebt",
+            "erzählte",
+            "Sie",
+            "Vertreibung",
+            "die",
+            "sie",
+            "habe"
+          ],
+          "answer": [
+            "Sie",
+            "erzählte",
+            "sie",
+            "habe",
+            "die",
+            "Vertreibung",
+            "miterlebt"
+          ],
+          "id": "sie-erzaehlte-sie-sei-geflohen-r-vertreibung",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "konjunktiv-1-past"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "weltkrieg",
+            "hungern"
+          ],
+          "explanation": "La frase intera: «Er sagte, die Familie habe im Weltkrieg gehungert.»",
+          "prompt": "Disse che durante la guerra mondiale la famiglia aveva sofferto la fame. (lui; Konjunktiv)",
+          "words": [
+            "die",
+            "sagte",
+            "im",
+            "gehungert",
+            "habe",
+            "Weltkrieg",
+            "Familie",
+            "Er"
+          ],
+          "answer": [
+            "Er",
+            "sagte",
+            "die",
+            "Familie",
+            "habe",
+            "im",
+            "Weltkrieg",
+            "gehungert"
+          ],
+          "orders": [
+            [
+              "Er",
+              "sagte",
+              "im",
+              "Weltkrieg",
+              "habe",
+              "die",
+              "Familie",
+              "gehungert"
+            ]
+          ],
+          "id": "sie-erzaehlte-sie-sei-geflohen-r-weltkrieg",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "nachkriegszeit",
+            "not"
+          ],
+          "explanation": "«habe … geholfen», «sei … gewesen»: parole riferite.",
+          "spoken": "Frau Keller erzählte, in der Nachkriegszeit habe jeder jedem geholfen, obwohl die Not groß gewesen sei.",
+          "options": [
+            "La signora Keller racconta che nel dopoguerra tutti si aiutavano, nonostante il grande bisogno.",
+            "La signora Keller racconta che nel dopoguerra nessuno aiutava il vicino, perché il bisogno era troppo grande per tutti.",
+            "La signora Keller dice che oggi c'è più bisogno di allora.",
+            "La signora Keller dice che nel dopoguerra il bisogno era piccolo."
+          ],
+          "answer": 0,
+          "id": "sie-erzaehlte-sie-sei-geflohen-h-nachkriegszeit",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "miterleben",
+            "mauerfall"
+          ],
+          "explanation": "«habe miterlebt»: separabile con «ge» assente, perché «er-» non si separa.",
+          "spoken": "Mein Vater sagt, er habe den Mauerfall im Fernsehen miterlebt.",
+          "answers": [
+            "Mein Vater sagt, er habe den Mauerfall im Fernsehen miterlebt."
+          ],
+          "id": "sie-erzaehlte-sie-sei-geflohen-d-miterleben",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "das-hohe-luebecker-tor",
+      "title": "L'alta porta di Lubecca",
+      "canDo": "So descrivere un centro storico e i suoi monumenti.",
+      "topic": "public",
+      "grammar": "Alcuni aggettivi cambiano forma quando prendono una desinenza. «hoch» perde la «c»: «ein hoher Turm», «das hohe Tor». Quelli in «-el» e «-er» di solito perdono una «e»: «dunkel → dunkle», «teuer → teure», «edel → edle». I colori presi da altre lingue, come «lila», restano di norma invariati: «ein lila Dach». Gli aggettivi di città in «-er» hanno la maiuscola e non cambiano: «der Berliner Dom», «im Lübecker Rathaus».",
+      "grammarTag": "adjective-special-forms",
+      "intro": {
+        "text": "hoch → hoh-, dunkel → dunkl-; lila e Berliner non cambiano.",
+        "examples": [
+          {
+            "text": "Der hohe Turm steht am Fluss.",
+            "translation": "La torre alta sta sul fiume."
+          },
+          {
+            "text": "Das dunkle Holz sieht sehr alt aus.",
+            "translation": "Il legno scuro sembra molto antico."
+          },
+          {
+            "text": "Wir besichtigen den Berliner Dom.",
+            "translation": "Visitiamo il duomo di Berlino."
+          },
+          {
+            "text": "Am lila Haus biegen wir ab.",
+            "translation": "Alla casa viola svoltiamo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wahrzeichen",
+          "term": "Wahrzeichen",
+          "meaning": "simbolo (di una città), monumento emblematico",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Wahrzeichen",
+          "examples": [
+            {
+              "text": "Der Turm ist das Wahrzeichen der Stadt.",
+              "translation": "La torre è il simbolo della città."
+            },
+            {
+              "text": "Viele Städte haben berühmte Wahrzeichen.",
+              "translation": "Molte città hanno monumenti emblematici famosi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stadttor",
+          "term": "Stadttor",
+          "meaning": "porta della città",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Stadttore",
+          "examples": [
+            {
+              "text": "Durch das Stadttor kommt man zum Markt.",
+              "translation": "Attraverso la porta della città si arriva al mercato."
+            },
+            {
+              "text": "Zwei alte Stadttore stehen noch.",
+              "translation": "Due vecchie porte della città sono ancora in piedi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "festung",
+          "term": "Festung",
+          "meaning": "fortezza",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Festungen",
+          "examples": [
+            {
+              "text": "Die Festung liegt auf einem Berg.",
+              "translation": "La fortezza è su un monte."
+            },
+            {
+              "text": "Die Festung wurde nie erobert.",
+              "translation": "La fortezza non fu mai conquistata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gewoelbe",
+          "term": "Gewölbe",
+          "meaning": "volta; sala a volte",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Gewölbe",
+          "examples": [
+            {
+              "text": "Das Gewölbe der Kirche ist sehr hoch.",
+              "translation": "La volta della chiesa è altissima."
+            },
+            {
+              "text": "Im alten Gewölbe ist es kühl.",
+              "translation": "Sotto la vecchia volta fa fresco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kuppel",
+          "term": "Kuppel",
+          "meaning": "cupola",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Kuppeln",
+          "examples": [
+            {
+              "text": "Die Kuppel glänzt in der Sonne.",
+              "translation": "La cupola brilla al sole."
+            },
+            {
+              "text": "Von der Kuppel sieht man die ganze Stadt.",
+              "translation": "Dalla cupola si vede tutta la città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "saeule",
+          "term": "Säule",
+          "meaning": "colonna",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Säulen",
+          "examples": [
+            {
+              "text": "Vier Säulen tragen das Dach.",
+              "translation": "Quattro colonne reggono il tetto."
+            },
+            {
+              "text": "Er lehnt sich an eine Säule.",
+              "translation": "Si appoggia a una colonna."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "baustil",
+          "term": "Baustil",
+          "meaning": "stile architettonico",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Baustile",
+          "examples": [
+            {
+              "text": "Welcher Baustil ist das?",
+              "translation": "Di che stile architettonico si tratta?"
+            },
+            {
+              "text": "Hier mischen sich verschiedene Baustile.",
+              "translation": "Qui si mescolano stili architettonici diversi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fachwerkhaus",
+          "term": "Fachwerkhaus",
+          "meaning": "casa a graticcio",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Fachwerkhäuser",
+          "examples": [
+            {
+              "text": "Das Fachwerkhaus ist mehrere hundert Jahre alt.",
+              "translation": "La casa a graticcio ha diversi secoli."
+            },
+            {
+              "text": "In der Altstadt stehen viele Fachwerkhäuser.",
+              "translation": "Nel centro storico ci sono molte case a graticcio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "restaurieren",
+          "term": "restaurieren",
+          "meaning": "restaurare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "restauriert",
+          "preterite": "restaurierte",
+          "examples": [
+            {
+              "text": "Man restauriert die Fassade.",
+              "translation": "Si sta restaurando la facciata."
+            },
+            {
+              "text": "Das Bild wurde sorgfältig restauriert.",
+              "translation": "Il quadro è stato restaurato con cura."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ragen",
+          "term": "ragen",
+          "meaning": "svettare, sporgere",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geragt",
+          "preterite": "ragte",
+          "examples": [
+            {
+              "text": "Der Turm ragt hoch in den Himmel.",
+              "translation": "La torre svetta alta nel cielo."
+            },
+            {
+              "text": "Ein Felsen ragte aus dem Wasser.",
+              "translation": "Uno scoglio sporgeva dall'acqua."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verfallen",
+          "term": "verfallen",
+          "meaning": "andare in rovina; scadere",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "ist",
+          "participle": "verfallen",
+          "preterite": "verfiel",
+          "present": {
+            "du": "verfällst",
+            "er": "verfällt"
+          },
+          "examples": [
+            {
+              "text": "Die alte Mühle verfällt langsam.",
+              "translation": "Il vecchio mulino va lentamente in rovina."
+            },
+            {
+              "text": "Der Gutschein ist schon verfallen.",
+              "translation": "Il buono è già scaduto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "edel",
+          "term": "edel",
+          "meaning": "nobile, pregiato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der Saal ist aus edlem Holz.",
+              "translation": "La sala è di legno pregiato."
+            },
+            {
+              "text": "Das war ein edler Gedanke.",
+              "translation": "È stato un nobile pensiero."
+            }
+          ],
+          "comparative": "edler",
+          "superlative": "am edelsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "lila",
+          "term": "lila",
+          "meaning": "viola (colore, invariabile)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sie trägt ein lila Kleid.",
+              "translation": "Porta un vestito viola."
+            },
+            {
+              "text": "Die Blumen sind lila.",
+              "translation": "I fiori sono viola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "mittelalterlich",
+          "term": "mittelalterlich",
+          "meaning": "medievale",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die mittelalterliche Mauer ist noch gut erhalten.",
+              "translation": "Il muro medievale è ancora ben conservato."
+            },
+            {
+              "text": "Das Fest wirkt richtig mittelalterlich.",
+              "translation": "La festa ha un'aria davvero medievale."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "praechtig",
+          "term": "prächtig",
+          "meaning": "sontuoso, magnifico",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Rathaus ist prächtig.",
+              "translation": "Il municipio è sontuoso."
+            },
+            {
+              "text": "Wir sahen einen prächtigen Saal.",
+              "translation": "Abbiamo visto una sala magnifica."
+            }
+          ],
+          "comparative": "prächtiger",
+          "superlative": "am prächtigsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "stadttor"
+          ],
+          "explanation": "«hoch» perde la «c» davanti a una desinenza.",
+          "prompt": "Quale frase è giusta? (la porta della città è alta)",
+          "optionsIn": "learned",
+          "options": [
+            "Das hoche Stadttor steht am Markt.",
+            "Das hoch Stadttor steht am Markt.",
+            "Das hohe Stadttor steht am Markt.",
+            "Das hohes Stadttor steht am Markt."
+          ],
+          "answer": 2,
+          "id": "das-hohe-luebecker-tor-c-stadttor",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "wahrzeichen",
+            "kuppel"
+          ],
+          "explanation": "Gli aggettivi di città in «-er» hanno la maiuscola e restano invariati.",
+          "prompt": "«La cupola di Berlino è un simbolo.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Die Berliner Kuppel ist ein Wahrzeichen.",
+            "Die Kuppel Berliner ist ein Wahrzeichen.",
+            "Die Berlinere Kuppel ist ein Wahrzeichen.",
+            "Die Berlinerne Kuppel ist ein Wahrzeichen."
+          ],
+          "answer": 0,
+          "id": "das-hohe-luebecker-tor-c-wahrzeichen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "verfallen",
+            "fachwerkhaus"
+          ],
+          "explanation": "«verfallen» con «sein» = andare in rovina.",
+          "prompt": "«Das Fachwerkhaus ist verfallen.» Che cosa vuol dire?",
+          "optionsIn": "known",
+          "options": [
+            "La casa a graticcio è stata restaurata.",
+            "La casa a graticcio è appena stata costruita.",
+            "La casa a graticcio è stata venduta.",
+            "La casa a graticcio è andata in rovina."
+          ],
+          "answer": 3,
+          "id": "das-hohe-luebecker-tor-c-verfallen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "edel"
+          ],
+          "explanation": "Senza articolo, desinenza forte del dativo neutro «-em», e «edel» perde una «e».",
+          "prompt": "Der Saal hat eine Decke aus ___ Holz. (edel, al dativo)",
+          "answers": [
+            "edlem"
+          ],
+          "full": "Der Saal hat eine Decke aus edlem Holz.",
+          "id": "das-hohe-luebecker-tor-f-edel",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "edelem",
+            "edlen",
+            "edles"
+          ],
+          "grammarTag": "adjective-endings-dative"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "lila",
+            "saeule"
+          ],
+          "explanation": "«lila» nello standard non prende desinenze.",
+          "prompt": "Vor dem Haus steht eine ___ Säule. (viola, l'aggettivo)",
+          "answers": [
+            "lila"
+          ],
+          "full": "Vor dem Haus steht eine lila Säule.",
+          "id": "das-hohe-luebecker-tor-f-lila",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "lilane",
+            "lilae"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "praechtig",
+            "saeule"
+          ],
+          "explanation": "Superlativo attributivo dopo «die» plurale: «-sten».",
+          "prompt": "Der Tempel hat die ___ Säulen der Stadt. (prächtig, superlativo)",
+          "answers": [
+            "prächtigsten"
+          ],
+          "full": "Der Tempel hat die prächtigsten Säulen der Stadt.",
+          "id": "das-hohe-luebecker-tor-f-praechtig",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "prächtigste",
+            "am prächtigsten"
+          ],
+          "grammarTag": "superlative-attributive"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "restaurieren",
+            "gewoelbe"
+          ],
+          "explanation": "«dunkel» perde la «e»: «das dunkle Gewölbe».",
+          "prompt": "La volta buia viene restaurata. (passivo)",
+          "answers": [
+            "Das dunkle Gewölbe wird restauriert."
+          ],
+          "full": "Das dunkle Gewölbe wird restauriert.",
+          "id": "das-hohe-luebecker-tor-t-restaurieren",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ragen",
+            "festung"
+          ],
+          "explanation": "«ragen» descrive qualcosa che sporge verso l'alto.",
+          "prompt": "La fortezza svetta alta sopra la città.",
+          "answers": [
+            "Die Festung ragt hoch über die Stadt.",
+            "Die Festung ragt hoch über der Stadt.",
+            "Hoch über die Stadt ragt die Festung.",
+            "Hoch über der Stadt ragt die Festung."
+          ],
+          "full": "Die Festung ragt hoch über die Stadt.",
+          "id": "das-hohe-luebecker-tor-t-ragen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "baustil",
+            "mittelalterlich"
+          ],
+          "explanation": "«typisch für» + accusativo.",
+          "prompt": "Questo stile architettonico è tipico delle città medievali.",
+          "answers": [
+            "Dieser Baustil ist typisch für mittelalterliche Städte.",
+            "Dieser Baustil ist typisch für die mittelalterlichen Städte.",
+            "Für mittelalterliche Städte ist dieser Baustil typisch.",
+            "Für die mittelalterlichen Städte ist dieser Baustil typisch."
+          ],
+          "full": "Dieser Baustil ist typisch für mittelalterliche Städte.",
+          "id": "das-hohe-luebecker-tor-t-baustil",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "gewoelbe"
+          ],
+          "explanation": "«hohes»: ancora senza «c».",
+          "prompt": "Nel vecchio municipio c'è una volta molto alta.",
+          "words": [
+            "gibt",
+            "sehr",
+            "es",
+            "Im",
+            "Gewölbe",
+            "alten",
+            "Rathaus",
+            "ein",
+            "hohes"
+          ],
+          "answer": [
+            "Im",
+            "alten",
+            "Rathaus",
+            "gibt",
+            "es",
+            "ein",
+            "sehr",
+            "hohes",
+            "Gewölbe"
+          ],
+          "orders": [
+            [
+              "Ein",
+              "sehr",
+              "hohes",
+              "Gewölbe",
+              "gibt",
+              "es",
+              "im",
+              "alten",
+              "Rathaus"
+            ],
+            [
+              "Es",
+              "gibt",
+              "im",
+              "alten",
+              "Rathaus",
+              "ein",
+              "sehr",
+              "hohes",
+              "Gewölbe"
+            ]
+          ],
+          "id": "das-hohe-luebecker-tor-r-gewoelbe",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "mittelalterlich",
+            "stadttor"
+          ],
+          "explanation": "«mit den hohen Mauern»: dativo plurale.",
+          "prompt": "Attraversiamo la porta medievale con i muri alti.",
+          "words": [
+            "mit",
+            "mittelalterliche",
+            "Wir",
+            "Mauern",
+            "gehen",
+            "das",
+            "durch",
+            "hohen",
+            "den",
+            "Stadttor"
+          ],
+          "answer": [
+            "Wir",
+            "gehen",
+            "durch",
+            "das",
+            "mittelalterliche",
+            "Stadttor",
+            "mit",
+            "den",
+            "hohen",
+            "Mauern"
+          ],
+          "orders": [
+            [
+              "Durch",
+              "das",
+              "mittelalterliche",
+              "Stadttor",
+              "mit",
+              "den",
+              "hohen",
+              "Mauern",
+              "gehen",
+              "wir"
+            ]
+          ],
+          "id": "das-hohe-luebecker-tor-r-mittelalterlich",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "adjective-endings-dative"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "kuppel",
+            "praechtig"
+          ],
+          "explanation": "«am prächtigsten» = il più sontuoso; «nicht …, sondern» corregge.",
+          "spoken": "Am prächtigsten finde ich nicht die Kuppel, sondern die alte Treppe darunter.",
+          "options": [
+            "La cupola è la parte più bella e la scala non mi piace.",
+            "Trovo che la cosa più bella non sia la cupola, ma la vecchia scala sotto.",
+            "La scala è brutta, ma la cupola è prestigiosa.",
+            "La cupola non è più quella di un tempo."
+          ],
+          "answer": 1,
+          "id": "das-hohe-luebecker-tor-h-kuppel",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "wahrzeichen",
+            "festung"
+          ],
+          "explanation": "«dunkle» senza «e»; «älteste» è il superlativo di «alt».",
+          "spoken": "Die dunkle Festung ist das älteste Wahrzeichen der Stadt.",
+          "answers": [
+            "Die dunkle Festung ist das älteste Wahrzeichen der Stadt."
+          ],
+          "id": "das-hohe-luebecker-tor-d-wahrzeichen",
+          "skill": "listening",
+          "activity": "listening",
+          "grammarTag": "superlative-attributive"
+        }
+      ]
+    },
+    {
+      "id": "geheimnis-wagnis-reichtum",
+      "title": "Segreto, azzardo, ricchezza",
+      "canDo": "So riconoscere il genere di un nome dalla sua fine.",
+      "topic": "education",
+      "grammar": "Alcune finali aiutano a sapere il genere. «-ling» e «-ismus» sono maschili: «der Lehrling», «der Optimismus». «-tum» è quasi sempre neutro («das Eigentum»; ma «der Reichtum»). I nomi collettivi con «Ge-» sono di solito neutri: «das Gebäck», «das Gelächter». «-nis» è neutro o femminile: «das Geheimnis», «die Erlaubnis»; il plurale raddoppia la «s»: «Geheimnisse».",
+      "grammarTag": "word-formation-nouns-more",
+      "intro": {
+        "text": "-ling, -ismus: der. -tum, Ge-: di solito das. -nis: das o die.",
+        "examples": [
+          {
+            "text": "Jedes Kind hat ein Geheimnis.",
+            "translation": "Ogni bambino ha un segreto."
+          },
+          {
+            "text": "Der Tourismus bringt Geld in die Region.",
+            "translation": "Il turismo porta denaro nella regione."
+          },
+          {
+            "text": "Das Haus ist sein Eigentum.",
+            "translation": "La casa è di sua proprietà."
+          },
+          {
+            "text": "Mit deiner Erlaubnis mache ich ein Foto.",
+            "translation": "Con il tuo permesso faccio una foto."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geheimnis",
+          "term": "Geheimnis",
+          "meaning": "segreto",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Geheimnisse",
+          "examples": [
+            {
+              "text": "Kannst du ein Geheimnis für dich behalten?",
+              "translation": "Sai tenere un segreto?"
+            },
+            {
+              "text": "Das Meer hat noch viele Geheimnisse.",
+              "translation": "Il mare ha ancora molti segreti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wagnis",
+          "term": "Wagnis",
+          "meaning": "azzardo, impresa rischiosa",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Wagnisse",
+          "examples": [
+            {
+              "text": "Die Reise war ein großes Wagnis.",
+              "translation": "Il viaggio è stato un grande azzardo."
+            },
+            {
+              "text": "Er geht gern Wagnisse ein.",
+              "translation": "Si butta volentieri in imprese rischiose."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hindernis",
+          "term": "Hindernis",
+          "meaning": "ostacolo, impedimento",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Hindernisse",
+          "examples": [
+            {
+              "text": "Das Geld ist kein Hindernis.",
+              "translation": "I soldi non sono un ostacolo."
+            },
+            {
+              "text": "Auf dem Weg gab es viele Hindernisse.",
+              "translation": "Lungo la strada c'erano molti ostacoli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "finsternis",
+          "term": "Finsternis",
+          "meaning": "oscurità; eclissi",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Finsternisse",
+          "examples": [
+            {
+              "text": "Draußen herrschte tiefe Finsternis.",
+              "translation": "Fuori regnava una fitta oscurità."
+            },
+            {
+              "text": "Die nächste Finsternis ist im Herbst.",
+              "translation": "La prossima eclissi è in autunno."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "erlaubnis",
+          "term": "Erlaubnis",
+          "meaning": "permesso",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Erlaubnisse",
+          "examples": [
+            {
+              "text": "Ohne Erlaubnis darf man hier nicht graben.",
+              "translation": "Qui non si può scavare senza permesso."
+            },
+            {
+              "text": "Sie bat um Erlaubnis.",
+              "translation": "Chiese il permesso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "feigling",
+          "term": "Feigling",
+          "meaning": "vigliacco",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Feiglinge",
+          "examples": [
+            {
+              "text": "Sei kein Feigling!",
+              "translation": "Non fare il vigliacco!"
+            },
+            {
+              "text": "Er will kein Feigling sein.",
+              "translation": "Non vuole essere un vigliacco."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lehrling",
+          "term": "Lehrling",
+          "meaning": "apprendista",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Lehrlinge",
+          "examples": [
+            {
+              "text": "Der Lehrling lernt beim Bäcker.",
+              "translation": "L'apprendista impara dal fornaio."
+            },
+            {
+              "text": "Die Firma sucht zwei Lehrlinge.",
+              "translation": "La ditta cerca due apprendisti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "saeugling",
+          "term": "Säugling",
+          "meaning": "lattante, neonato",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Säuglinge",
+          "examples": [
+            {
+              "text": "Der Säugling schläft ruhig.",
+              "translation": "Il lattante dorme tranquillo."
+            },
+            {
+              "text": "Die Beratung ist für Eltern von Säuglingen.",
+              "translation": "La consulenza è per genitori di neonati."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "eigentum",
+          "term": "Eigentum",
+          "meaning": "proprietà",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Das Grundstück ist privates Eigentum.",
+              "translation": "Il terreno è proprietà privata."
+            },
+            {
+              "text": "Er achtet fremdes Eigentum.",
+              "translation": "Rispetta la proprietà altrui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "tourismus",
+          "term": "Tourismus",
+          "meaning": "turismo",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Tourismus wächst jedes Jahr.",
+              "translation": "Il turismo cresce ogni anno."
+            },
+            {
+              "text": "Die Insel lebt vom Tourismus.",
+              "translation": "L'isola vive di turismo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "optimismus",
+          "term": "Optimismus",
+          "meaning": "ottimismo",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ihr Optimismus steckt alle an.",
+              "translation": "Il suo ottimismo contagia tutti."
+            },
+            {
+              "text": "Mit etwas Optimismus schaffen wir das.",
+              "translation": "Con un po' di ottimismo ce la facciamo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gebaeck",
+          "term": "Gebäck",
+          "meaning": "biscotti, pasticcini",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Zum Tee gibt es frisches Gebäck.",
+              "translation": "Con il tè ci sono pasticcini freschi."
+            },
+            {
+              "text": "Das Gebäck schmeckt nach Butter.",
+              "translation": "I biscotti sanno di burro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gelaechter",
+          "term": "Gelächter",
+          "meaning": "risata generale, risate",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Man hörte lautes Gelächter.",
+              "translation": "Si sentivano fragorose risate."
+            },
+            {
+              "text": "Sein Vorschlag sorgte für Gelächter.",
+              "translation": "La sua proposta provocò risate."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "erweisen",
+          "term": "erweisen",
+          "meaning": "sich erweisen: rivelarsi (als + nome o aggettivo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erwiesen",
+          "preterite": "erwies",
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Der Plan erwies sich als Fehler.",
+              "translation": "Il piano si rivelò un errore."
+            },
+            {
+              "text": "Die Sorge hat sich als unbegründet erwiesen.",
+              "translation": "La preoccupazione si è rivelata infondata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ueberraschen",
+          "term": "überraschen",
+          "meaning": "sorprendere",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "überrascht",
+          "preterite": "überraschte",
+          "examples": [
+            {
+              "text": "Die Nachricht überrascht mich nicht.",
+              "translation": "La notizia non mi sorprende."
+            },
+            {
+              "text": "Wir wurden vom Regen überrascht.",
+              "translation": "Fummo sorpresi dalla pioggia."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "gender",
+          "items": [
+            "geheimnis"
+          ],
+          "explanation": "«-nis»: neutro o femminile; qui «das Geheimnis».",
+          "noun": "Geheimnis",
+          "answer": "neuter",
+          "id": "geheimnis-wagnis-reichtum-g-geheimnis",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "gender",
+          "items": [
+            "erlaubnis"
+          ],
+          "explanation": "«die Erlaubnis»: fra i nomi in «-nis» alcuni sono femminili.",
+          "noun": "Erlaubnis",
+          "answer": "feminine",
+          "id": "geheimnis-wagnis-reichtum-g-erlaubnis",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "lehrling"
+          ],
+          "explanation": "«-ling» è maschile; qui è soggetto.",
+          "prompt": "Quale articolo va con i nomi in «-ling»? «___ Lehrling arbeitet in unserem Betrieb.»",
+          "optionsIn": "known",
+          "options": [
+            "Die",
+            "Der",
+            "Das",
+            "Den"
+          ],
+          "answer": 1,
+          "id": "geheimnis-wagnis-reichtum-c-lehrling",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "word-formation-nouns"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "wagnis",
+            "feigling"
+          ],
+          "explanation": "«das Wagnis», «der Feigling». «nicht unbedingt» = non per forza.",
+          "prompt": "«Chi non accetta nessun rischio non è per forza un vigliacco.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Wer keine Wagnis eingeht, ist nicht unbedingt ein Feigling.",
+            "Wer kein Wagnis eingeht, ist nicht unbedingt eine Feigling.",
+            "Wer kein Wagnis eingeht, ist unbedingt kein Feigling.",
+            "Wer kein Wagnis eingeht, ist nicht unbedingt ein Feigling."
+          ],
+          "answer": 3,
+          "id": "geheimnis-wagnis-reichtum-c-wagnis",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "word-formation-nouns"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "eigentum"
+          ],
+          "explanation": "«das Eigentum» è neutro: «sein» senza desinenza.",
+          "prompt": "Das Haus am See ist ___ Eigentum. (suo, di lui)",
+          "answers": [
+            "sein"
+          ],
+          "full": "Das Haus am See ist sein Eigentum.",
+          "id": "geheimnis-wagnis-reichtum-f-eigentum",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "seine",
+            "seinen",
+            "seiner"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "hindernis"
+          ],
+          "explanation": "Il plurale dei nomi in «-nis» raddoppia la «s».",
+          "prompt": "Auf dem Weg lagen viele ___. (Hindernis, plurale)",
+          "answers": [
+            "Hindernisse"
+          ],
+          "full": "Auf dem Weg lagen viele Hindernisse.",
+          "id": "geheimnis-wagnis-reichtum-f-hindernis",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Hindernise",
+            "Hindernis"
+          ],
+          "grammarTag": "noun-plurals"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "saeugling",
+            "finsternis"
+          ],
+          "explanation": "«die Finsternis»: dopo «vor» (di paura) va il dativo «der».",
+          "prompt": "Il lattante ha paura del buio. (Finsternis)",
+          "answers": [
+            "Der Säugling hat Angst vor der Finsternis."
+          ],
+          "full": "Der Säugling hat Angst vor der Finsternis.",
+          "id": "geheimnis-wagnis-reichtum-t-saeugling",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "tourismus",
+            "optimismus"
+          ],
+          "explanation": "«der Tourismus», «der Optimismus»: maschili.",
+          "prompt": "Con ottimismo il turismo tornerà.",
+          "answers": [
+            "Mit Optimismus wird der Tourismus zurückkommen.",
+            "Mit Optimismus kommt der Tourismus zurück.",
+            "Mit Optimismus wird der Tourismus wiederkommen.",
+            "Mit Optimismus kommt der Tourismus wieder.",
+            "Mit Optimismus wird der Tourismus zurückkehren.",
+            "Mit Optimismus kehrt der Tourismus zurück."
+          ],
+          "full": "Mit Optimismus wird der Tourismus zurückkommen.",
+          "id": "geheimnis-wagnis-reichtum-t-tourismus",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gelaechter",
+            "gebaeck"
+          ],
+          "explanation": "Due collettivi neutri con «Ge-».",
+          "prompt": "Si sentivano risate, e c'erano pasticcini per tutti.",
+          "answers": [
+            "Man hörte Gelächter, und es gab Gebäck für alle.",
+            "Es gab Gelächter, und es gab Gebäck für alle.",
+            "Man hörte Gelächter, und für alle gab es Gebäck.",
+            "Es gab Gelächter, und für alle gab es Gebäck."
+          ],
+          "full": "Man hörte Gelächter, und es gab Gebäck für alle.",
+          "id": "geheimnis-wagnis-reichtum-t-gelaechter",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "erweisen",
+            "geheimnis"
+          ],
+          "explanation": "«sich erweisen als» + nominativo.",
+          "prompt": "Il segreto si rivelò una bugia innocua.",
+          "words": [
+            "Geheimnis",
+            "Lüge",
+            "Das",
+            "harmlose",
+            "erwies",
+            "als",
+            "sich"
+          ],
+          "answer": [
+            "Das",
+            "Geheimnis",
+            "erwies",
+            "sich",
+            "als",
+            "harmlose",
+            "Lüge"
+          ],
+          "id": "geheimnis-wagnis-reichtum-r-erweisen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "word-formation-nouns"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ueberraschen",
+            "eigentum"
+          ],
+          "explanation": "La frase intera: «Es hat uns überrascht, dass das Haus Annas Eigentum ist.»",
+          "prompt": "Ci ha sorpreso che la casa fosse di proprietà di Anna.",
+          "words": [
+            "überrascht",
+            "Es",
+            "Annas",
+            "Eigentum",
+            "Haus",
+            "hat",
+            "das",
+            "uns",
+            "ist",
+            "dass"
+          ],
+          "answer": [
+            "Es",
+            "hat",
+            "uns",
+            "überrascht",
+            "dass",
+            "das",
+            "Haus",
+            "Annas",
+            "Eigentum",
+            "ist"
+          ],
+          "id": "geheimnis-wagnis-reichtum-r-ueberraschen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "tourismus",
+            "hindernis"
+          ],
+          "explanation": "«obwohl» = anche se.",
+          "spoken": "Der Tourismus wächst, obwohl die schlechten Straßen ein Hindernis sind.",
+          "options": [
+            "Il turismo cresce, anche se le cattive strade sono un ostacolo.",
+            "Il turismo cala di anno in anno, perché le strade del posto sono pessime.",
+            "Le strade sono migliorate grazie al turismo.",
+            "Il turismo cresce perché le strade sono buone."
+          ],
+          "answer": 0,
+          "id": "geheimnis-wagnis-reichtum-h-tourismus",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "ueberraschen",
+            "erlaubnis"
+          ],
+          "explanation": "«die Erlaubnis bekommen» = ottenere il permesso.",
+          "spoken": "Es wird dich überraschen, aber wir haben die Erlaubnis bekommen.",
+          "answers": [
+            "Es wird dich überraschen, aber wir haben die Erlaubnis bekommen."
+          ],
+          "id": "geheimnis-wagnis-reichtum-d-erlaubnis",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "geheimnis",
+            "eigentum"
+          ],
+          "explanation": "Testo inventato. «seien», «wisse», «habe», «lasse»: parole riferite al Konjunktiv I. «muss … gespart haben», «kann … gewesen sein»: supposizioni.",
+          "passage": "Die Münzen im Keller. Bei der Renovierung eines alten Fachwerkhauses haben Arbeiter eine Truhe gefunden. Darin lagen vierzig Münzen aus Silber und ein Blatt Papier, auf dem fast nichts mehr zu lesen ist. Seit diesem Tag rätselt die ganze Straße über das Geheimnis. Im Museum hat eine Historikerin die Funde untersucht. Die ältesten Münzen, sagt sie, seien ungefähr dreihundert Jahre alt. Mehr wisse man noch nicht sicher. Wer die Truhe versteckt habe, lasse sich vielleicht nie klären. Ihr Besitzer muss etwas Geld gespart haben, reich kann er aber kaum gewesen sein, denn alle Münzen zusammen waren damals nicht viel wert. Vermutlich wollte er sein Eigentum in einer unsicheren Zeit schützen. Ein Nachbar erzählt, seine Großmutter habe immer von einem Schatz gesprochen. Damals habe man nur gelacht. Die Münzen bekommt das Museum als Leihgabe, denn sie gehören der Familie, der heute das Haus gehört. Die Familie hat erklärt, sie wolle die Funde bald ausstellen lassen, damit auch andere sie sehen können. Bis dahin liegen sie in einem Schrank, und nur die Historikerin darf sie anfassen.",
+          "questions": [
+            {
+              "prompt": "Che cosa hanno trovato gli operai?",
+              "options": [
+                "Soltanto un foglio con un lungo elenco di nomi.",
+                "Una cassa con monete e un foglio.",
+                "Una cassa piena di gioielli e monete d'oro."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Che cosa sa di sicuro la storica?",
+              "options": [
+                "Il nome della persona che ha nascosto la cassa in cantina.",
+                "Che oggi le monete d'argento hanno un grandissimo valore.",
+                "Più o meno quanto sono antiche le monete più vecchie."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa si può dedurre sul proprietario di allora?",
+              "options": [
+                "Probabilmente non era ricco.",
+                "Era certamente un nobile con molte proprietà.",
+                "Era di sicuro un antenato del vicino."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "A chi appartengono le monete?",
+              "options": [
+                "Al museo.",
+                "Alla famiglia che oggi possiede la casa.",
+                "Agli operai che le hanno trovate."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "geheimnis-wagnis-reichtum-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}
