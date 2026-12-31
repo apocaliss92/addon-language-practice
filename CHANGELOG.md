@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Content
+
+- German B2, unit 52 «Arte e critica»: five lessons on «er soll genial gewesen sein» (what people say, what somebody claims), «das Schöne daran», «gefallen hat es mir nicht» (the word that counts comes first), «Frau Berger, die Leiterin», and «ein viel beachtetes Buch», with 12 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
+
 ## [0.12.0] - 2026-12-27
 
 ### For the learner

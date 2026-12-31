@@ -1919,6 +1919,39 @@
         "compound-nouns",
         "word-formation-nouns"
       ]
+    },
+    {
+      "tag": "modal-subjective-hearsay",
+      "label": "Er soll reich sein; sie will es gesehen haben",
+      "dependsOn": [
+        "modal-sollen",
+        "modal-wollen",
+        "infinitive-past"
+      ]
+    },
+    {
+      "tag": "adjective-nominal-neuter",
+      "label": "das Schöne daran, das Wichtigste",
+      "dependsOn": [
+        "adjective-as-noun",
+        "adjective-after-etwas"
+      ]
+    },
+    {
+      "tag": "word-order-emphasis",
+      "label": "Gefallen hat es mir nicht",
+      "dependsOn": [
+        "inversion-after-time",
+        "word-order-midfield"
+      ]
+    },
+    {
+      "tag": "apposition",
+      "label": "Frau Berger, die Leiterin, ...",
+      "dependsOn": [
+        "n-declension",
+        "relative-embedded"
+      ]
     }
   ]
 }

@@ -19,6 +19,8 @@ export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = 
     // Streiks / Streike, Schwäger / Schwager, Passwörter / Passworte, Labore / Labors, Abonnements / Abonnemente, Leitzinsen / Leitzinse.
     // `Mund` is asked: its other plurals are marked rare or poetic, and a second form counts only when a dictionary lists it unmarked.
     ...['Motor', 'Lager', 'Picknick', 'Briefkasten', 'Laden', 'Streik', 'Schwager', 'Passwort', 'Labor', 'Abonnement', 'Leitzins'],
+    // Nachlässe / Nachlasse, Vorworte / Vorwörter.
+    ...['Nachlass', 'Vorwort'],
     // A second plural by region or in everyday speech: Jungen / Jungs, Dinge / Dinger, Cremes / Cremen, Wagen / Wägen (so Kinderwagen), Waggons / Waggone.
     ...['Junge', 'Ding', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Kinderwagen', 'Waggon'],
     // After a number the word stays as it is: `drei Euro`, `zwei Stück`, `zehn Grad`, `drei Paar Schuhe`, `zwei Bier`, `zwei Kaffee`, `zehn Prozent`.
@@ -54,6 +56,8 @@ export const EITHER_AUXILIARY: ReadonlySet<string> = new Set([
   ...['heilen'],
   // `Er ist ausgezogen` (moved out) and `er hat den Mantel ausgezogen`; `hat` or, in the south, `ist leer gestanden`, like `stehen`.
   ...['ausziehen', 'leer stehen'],
+  // `Sie hat in der Zeitung geblättert` and `die Farbe ist von der Wand geblättert`.
+  ...['blättern'],
 ])
 
 /**
@@ -79,6 +83,7 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Einverständnis', 'Bundestag'],
   ...['Handhabung', 'Infrastruktur', 'Zubehör', 'Schadsoftware'],
   ...['Wohnraum', 'Stadtplanung', 'Nutzung', 'Stadtrand', 'Lebensqualität', 'Zuzug', 'Eigenbedarf'],
+  ...['Einweihung'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])
