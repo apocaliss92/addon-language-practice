@@ -2052,6 +2052,29 @@
       "dependsOn": [
         "word-formation-nouns"
       ]
+    },
+    {
+      "tag": "verb-preposition-meaning",
+      "label": "bestehen aus, auf, in",
+      "dependsOn": [
+        "verb-preposition-accusative",
+        "verb-preposition-dative"
+      ]
+    },
+    {
+      "tag": "connector-clarify",
+      "label": "das heißt, und zwar, bzw.",
+      "dependsOn": [
+        "connector-adverbs"
+      ]
+    },
+    {
+      "tag": "word-order-postfield",
+      "label": "mehr gelernt als gedacht",
+      "dependsOn": [
+        "comparison-clause",
+        "subordinate-verb-cluster"
+      ]
     }
   ]
 }

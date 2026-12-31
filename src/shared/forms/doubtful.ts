@@ -23,6 +23,8 @@ export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = 
     ...['Nachlass', 'Vorwort', 'Acker', 'Hochwasser'],
     // Stereotype / Stereotypen, Kommas / Kommata, Lexika / Lexiken, Kulturschocks / Kulturschocke.
     ...['Stereotyp', 'Komma', 'Lexikon', 'Kulturschock'],
+    // Fazits / Fazite.
+    ...['Fazit'],
     // A second plural by region or in everyday speech: Jungen / Jungs, Dinge / Dinger, Cremes / Cremen, Wagen / Wägen (so Kinderwagen), Waggons / Waggone.
     ...['Junge', 'Ding', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Kinderwagen', 'Waggon'],
     // After a number the word stays as it is: `drei Euro`, `zwei Stück`, `zehn Grad`, `drei Paar Schuhe`, `zwei Bier`, `zwei Kaffee`, `zehn Prozent`.
@@ -60,6 +62,8 @@ export const EITHER_AUXILIARY: ReadonlySet<string> = new Set([
   ...['ausziehen', 'leer stehen'],
   // `Sie hat in der Zeitung geblättert` and `die Farbe ist von der Wand geblättert`.
   ...['blättern'],
+  // `Wir haben auf das Jubiläum angestoßen` and `er ist mit dem Kopf angestoßen`.
+  ...['anstoßen'],
   // `Er hat den Brief zerrissen` and `das Seil ist zerrissen`, `er hat Hasen gejagt` and `er ist durch die Straßen gejagt`.
   ...['zerreißen', 'jagen'],
 ])
@@ -92,6 +96,8 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Zugehörigkeit', 'Umgangston'],
   // The plural is rare or means something else (Herrschaften: ladies and gentlemen).
   ...['Erlaubnis', 'Wiedervereinigung', 'Herrschaft'],
+  // Hardly ever said in the plural.
+  ...['Überblick', 'Abschied'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])

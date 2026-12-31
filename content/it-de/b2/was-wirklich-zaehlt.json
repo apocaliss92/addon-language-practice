@@ -1,0 +1,3369 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B2",
+  "id": "was-wirklich-zaehlt",
+  "title": "Quello che conta davvero",
+  "lessons": [
+    {
+      "id": "bestehen-aus-auf-in",
+      "title": "Un verbo, tre preposizioni",
+      "canDo": "So dire su quali principi mi baso.",
+      "topic": "personal",
+      "grammar": "Uno stesso verbo cambia senso con la preposizione. «bestehen aus» (+ dativo) = essere fatto di; «bestehen in» (+ dativo) = consistere in; «bestehen auf» (+ dativo) = insistere su. «sich freuen auf» (+ accusativo) guarda al futuro, «sich freuen über» a qualcosa che c'è già. «leiden an» si usa per una malattia, «leiden unter» per ciò che pesa. «halten für» = considerare; «halten von» = pensare di.",
+      "grammarTag": "verb-preposition-meaning",
+      "intro": {
+        "text": "Stesso verbo, altra preposizione, altro senso.",
+        "examples": [
+          {
+            "text": "Die Gruppe besteht aus zehn Personen.",
+            "translation": "Il gruppo è formato da dieci persone."
+          },
+          {
+            "text": "Er besteht auf seinem Recht.",
+            "translation": "Insiste sul suo diritto."
+          },
+          {
+            "text": "Ich freue mich auf den Urlaub.",
+            "translation": "Non vedo l'ora che arrivino le ferie."
+          },
+          {
+            "text": "Ich halte ihn für ehrlich.",
+            "translation": "Lo considero sincero."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "basieren",
+          "term": "basieren",
+          "meaning": "basarsi (auf + dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "basiert",
+          "preterite": "basierte",
+          "governs": {
+            "case": "dative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Der Film basiert auf einer wahren Geschichte.",
+              "translation": "Il film si basa su una storia vera."
+            },
+            {
+              "text": "Worauf basiert deine Meinung?",
+              "translation": "Su che cosa si basa la tua opinione?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beitragen",
+          "term": "beitragen",
+          "meaning": "contribuire (zu + dativo)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "beigetragen",
+          "preterite": "trug bei",
+          "present": {
+            "du": "trägst bei",
+            "er": "trägt bei"
+          },
+          "governs": {
+            "case": "dative",
+            "preposition": "zu"
+          },
+          "examples": [
+            {
+              "text": "Jeder kann etwas zum Frieden beitragen.",
+              "translation": "Ognuno può dare un contributo alla pace."
+            },
+            {
+              "text": "Sein Humor trägt zur guten Stimmung bei.",
+              "translation": "Il suo umorismo contribuisce al buon clima."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "orientieren",
+          "term": "orientieren",
+          "meaning": "sich orientieren: orientarsi, ispirarsi (an + dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "orientiert",
+          "preterite": "orientierte",
+          "reflexive": true,
+          "governs": {
+            "case": "dative",
+            "preposition": "an"
+          },
+          "examples": [
+            {
+              "text": "Ich orientiere mich an meinen Eltern.",
+              "translation": "Prendo a riferimento i miei genitori."
+            },
+            {
+              "text": "Die Schule orientiert sich an neuen Ideen.",
+              "translation": "La scuola si ispira a idee nuove."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beschraenken",
+          "term": "beschränken",
+          "meaning": "sich beschränken: limitarsi (auf + accusativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "beschränkt",
+          "preterite": "beschränkte",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Er beschränkt sich auf das Nötigste.",
+              "translation": "Si limita allo stretto necessario."
+            },
+            {
+              "text": "Ich habe mich auf zwei Punkte beschränkt.",
+              "translation": "Mi sono limitato a due punti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "bekennen",
+          "term": "bekennen",
+          "meaning": "sich bekennen: dichiararsi, professare (zu + dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bekannt",
+          "preterite": "bekannte",
+          "reflexive": true,
+          "governs": {
+            "case": "dative",
+            "preposition": "zu"
+          },
+          "examples": [
+            {
+              "text": "Sie bekennt sich zu ihren Fehlern.",
+              "translation": "Riconosce apertamente i propri errori."
+            },
+            {
+              "text": "Er hat sich zu seinem Glauben bekannt.",
+              "translation": "Ha professato la sua fede."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "streben",
+          "term": "streben",
+          "meaning": "aspirare (nach + dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gestrebt",
+          "preterite": "strebte",
+          "governs": {
+            "case": "dative",
+            "preposition": "nach"
+          },
+          "examples": [
+            {
+              "text": "Viele streben nach Glück.",
+              "translation": "Molti aspirano alla felicità."
+            },
+            {
+              "text": "Er strebte nie nach Macht.",
+              "translation": "Non ha mai aspirato al potere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abzielen",
+          "term": "abzielen",
+          "meaning": "mirare (auf + accusativo)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgezielt",
+          "preterite": "zielte ab",
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Die Werbung zielt auf junge Leute ab.",
+              "translation": "La pubblicità mira ai giovani."
+            },
+            {
+              "text": "Worauf zielt deine Frage ab?",
+              "translation": "Dove vuole arrivare la tua domanda?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "anknuepfen",
+          "term": "anknüpfen",
+          "meaning": "riallacciarsi (an + accusativo)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angeknüpft",
+          "preterite": "knüpfte an",
+          "governs": {
+            "case": "accusative",
+            "preposition": "an"
+          },
+          "examples": [
+            {
+              "text": "Ich möchte an Ihre Worte anknüpfen.",
+              "translation": "Vorrei riallacciarmi alle Sue parole."
+            },
+            {
+              "text": "Das neue Buch knüpft an das alte an.",
+              "translation": "Il nuovo libro si ricollega al precedente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "prinzip",
+          "term": "Prinzip",
+          "meaning": "principio",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Prinzipien",
+          "examples": [
+            {
+              "text": "Im Prinzip hast du recht.",
+              "translation": "In linea di principio hai ragione."
+            },
+            {
+              "text": "Er bleibt seinen Prinzipien treu.",
+              "translation": "Resta fedele ai suoi principi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ideal",
+          "term": "Ideal",
+          "meaning": "ideale",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Ideale",
+          "examples": [
+            {
+              "text": "Freiheit ist für sie ein Ideal.",
+              "translation": "La libertà per lei è un ideale."
+            },
+            {
+              "text": "Als junger Mensch hatte er hohe Ideale.",
+              "translation": "Da giovane aveva alti ideali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "massstab",
+          "term": "Maßstab",
+          "meaning": "criterio, metro di giudizio; scala (di una carta)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Maßstäbe",
+          "examples": [
+            {
+              "text": "Geld ist nicht der einzige Maßstab.",
+              "translation": "Il denaro non è l'unico criterio."
+            },
+            {
+              "text": "Die Karte hat einen großen Maßstab.",
+              "translation": "La carta è a grande scala."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gewissen",
+          "term": "Gewissen",
+          "meaning": "coscienza (morale)",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Ich habe ein gutes Gewissen.",
+              "translation": "Ho la coscienza pulita."
+            },
+            {
+              "text": "Sein Gewissen ließ ihn nicht schlafen.",
+              "translation": "La coscienza non lo lasciava dormire."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "moral",
+          "term": "Moral",
+          "meaning": "morale",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Geschichte hat eine klare Moral.",
+              "translation": "La storia ha una morale chiara."
+            },
+            {
+              "text": "Über Moral wird viel gestritten.",
+              "translation": "Sulla morale si discute molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "grundsaetzlich",
+          "term": "grundsätzlich",
+          "meaning": "di principio, fondamentale; in linea di massima",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ich bin grundsätzlich dafür.",
+              "translation": "In linea di massima sono favorevole."
+            },
+            {
+              "text": "Es gibt einen grundsätzlichen Unterschied.",
+              "translation": "C'è una differenza di fondo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "vorbildlich",
+          "term": "vorbildlich",
+          "meaning": "esemplare",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sein Verhalten war vorbildlich.",
+              "translation": "Il suo comportamento è stato esemplare."
+            },
+            {
+              "text": "Sie ist eine vorbildliche Kollegin.",
+              "translation": "È una collega esemplare."
+            }
+          ],
+          "comparative": "vorbildlicher",
+          "superlative": "am vorbildlichsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "prinzip"
+          ],
+          "explanation": "«bestehen auf» + dativo = insistere su.",
+          "prompt": "«Lui insiste sul suo principio.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Er besteht aus seinem Prinzip.",
+            "Er besteht in seinem Prinzip.",
+            "Er besteht auf seinem Prinzip.",
+            "Er besteht für sein Prinzip."
+          ],
+          "answer": 2,
+          "id": "bestehen-aus-auf-in-c-prinzip",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "ideal"
+          ],
+          "explanation": "«bestehen in» + dativo = consistere in; davanti a un infinito diventa «darin, … zu».",
+          "prompt": "«Il suo ideale consiste nell'aiutare gli altri.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Sein Ideal besteht darin, anderen zu helfen.",
+            "Sein Ideal besteht daraus, anderen zu helfen.",
+            "Sein Ideal besteht darauf, anderen zu helfen.",
+            "Sein Ideal besteht dafür, anderen zu helfen."
+          ],
+          "answer": 0,
+          "id": "bestehen-aus-auf-in-c-ideal",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "massstab"
+          ],
+          "explanation": "«viel halten von» = stimare, apprezzare.",
+          "prompt": "Che cosa vuol dire «Ich halte nicht viel von diesem Maßstab»?",
+          "optionsIn": "known",
+          "options": [
+            "Non considero questo criterio valido per tutti.",
+            "Non mi attengo mai a questo criterio.",
+            "Questo criterio non mi trattiene.",
+            "Non ho una grande opinione di questo criterio."
+          ],
+          "answer": 3,
+          "id": "bestehen-aus-auf-in-c-massstab",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "basieren",
+            "moral"
+          ],
+          "explanation": "«basieren auf» + dativo; senza articolo si vede solo la preposizione.",
+          "prompt": "Seine Moral basiert ___ Erfahrung. (preposizione)",
+          "answers": [
+            "auf"
+          ],
+          "full": "Seine Moral basiert auf Erfahrung.",
+          "id": "bestehen-aus-auf-in-f-basieren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "an",
+            "in",
+            "von"
+          ],
+          "grammarTag": "verb-preposition-dative"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "beitragen"
+          ],
+          "explanation": "«beitragen» è separabile: «tragen … bei».",
+          "prompt": "Kleine Gesten ___ viel zu einem guten Klima bei. (contribuire, presente)",
+          "answers": [
+            "tragen"
+          ],
+          "full": "Kleine Gesten tragen viel zu einem guten Klima bei.",
+          "id": "bestehen-aus-auf-in-f-beitragen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "beschraenken"
+          ],
+          "explanation": "«sich beschränken auf» + accusativo.",
+          "prompt": "Ich beschränke mich ___ das Wichtigste. (preposizione)",
+          "answers": [
+            "auf"
+          ],
+          "full": "Ich beschränke mich auf das Wichtigste.",
+          "id": "bestehen-aus-auf-in-f-beschraenken",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "an",
+            "in",
+            "für"
+          ],
+          "grammarTag": "verb-preposition-accusative"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "orientieren",
+            "vorbildlich"
+          ],
+          "explanation": "«sich orientieren an» + dativo: «an einer vorbildlichen Kollegin».",
+          "prompt": "Mi ispiro a una collega esemplare.",
+          "answers": [
+            "Ich orientiere mich an einer vorbildlichen Kollegin."
+          ],
+          "full": "Ich orientiere mich an einer vorbildlichen Kollegin.",
+          "id": "bestehen-aus-auf-in-t-orientieren",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "verb-preposition-dative"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "bekennen",
+            "prinzip"
+          ],
+          "explanation": "«sich bekennen zu» + dativo.",
+          "prompt": "Lei si professa apertamente fedele ai suoi principi.",
+          "answers": [
+            "Sie bekennt sich offen zu ihren Prinzipien.",
+            "Sie bekennt sich offen zu ihren Grundsätzen."
+          ],
+          "full": "Sie bekennt sich offen zu ihren Prinzipien.",
+          "id": "bestehen-aus-auf-in-t-bekennen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "gewissen",
+            "grundsaetzlich"
+          ],
+          "explanation": "«ein gutes Gewissen haben» = avere la coscienza pulita.",
+          "prompt": "In linea di massima ho la coscienza pulita.",
+          "answers": [
+            "Grundsätzlich habe ich ein gutes Gewissen.",
+            "Grundsätzlich habe ich ein reines Gewissen.",
+            "Ich habe grundsätzlich ein gutes Gewissen.",
+            "Ich habe grundsätzlich ein reines Gewissen.",
+            "Im Grunde habe ich ein gutes Gewissen.",
+            "Im Grunde habe ich ein reines Gewissen."
+          ],
+          "full": "Grundsätzlich habe ich ein gutes Gewissen.",
+          "id": "bestehen-aus-auf-in-t-gewissen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "streben",
+            "ideal"
+          ],
+          "explanation": "«streben nach» + dativo.",
+          "prompt": "Nessuno dovrebbe aspirare a un ideale irraggiungibile.",
+          "words": [
+            "unerreichbaren",
+            "Ideal",
+            "Niemand",
+            "streben",
+            "einem",
+            "nach",
+            "sollte"
+          ],
+          "answer": [
+            "Niemand",
+            "sollte",
+            "nach",
+            "einem",
+            "unerreichbaren",
+            "Ideal",
+            "streben"
+          ],
+          "orders": [
+            [
+              "Nach",
+              "einem",
+              "unerreichbaren",
+              "Ideal",
+              "sollte",
+              "niemand",
+              "streben"
+            ]
+          ],
+          "id": "bestehen-aus-auf-in-r-streben",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "anknuepfen"
+          ],
+          "explanation": "«anknüpfen an» + accusativo: «an die Worte».",
+          "prompt": "Vorrei riallacciarmi a ciò che ha detto il mio collega.",
+          "words": [
+            "möchte",
+            "Ich",
+            "an",
+            "meines",
+            "die",
+            "Worte",
+            "Kollegen",
+            "anknüpfen"
+          ],
+          "answer": [
+            "Ich",
+            "möchte",
+            "an",
+            "die",
+            "Worte",
+            "meines",
+            "Kollegen",
+            "anknüpfen"
+          ],
+          "orders": [
+            [
+              "An",
+              "die",
+              "Worte",
+              "meines",
+              "Kollegen",
+              "möchte",
+              "ich",
+              "anknüpfen"
+            ]
+          ],
+          "id": "bestehen-aus-auf-in-r-anknuepfen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "verb-preposition-accusative"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "abzielen",
+            "moral"
+          ],
+          "explanation": "«nicht auf …, sondern auf …» corregge la direzione.",
+          "spoken": "Seine Frage zielt nicht auf die Fakten ab, sondern auf die Moral.",
+          "options": [
+            "La sua domanda punta ai fatti e lascia stare la morale.",
+            "La sua domanda non punta ai fatti, ma alla morale.",
+            "La sua domanda non ha niente a che fare con la morale.",
+            "La sua domanda dimostra che i fatti sono morali."
+          ],
+          "answer": 1,
+          "id": "bestehen-aus-auf-in-h-abzielen",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "massstab",
+            "basieren"
+          ],
+          "explanation": "«etwas auf etwas basieren»: la base al dativo.",
+          "spoken": "Wir basieren unser Urteil auf einem neuen Maßstab.",
+          "answers": [
+            "Wir basieren unser Urteil auf einem neuen Maßstab."
+          ],
+          "id": "bestehen-aus-auf-in-d-massstab",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "das-heisst-und-zwar",
+      "title": "Cioè, e più precisamente",
+      "canDo": "So spiegare meglio un concetto astratto.",
+      "topic": "education",
+      "grammar": "Per chiarire un concetto: «das heißt» (abbreviato «d. h.») = cioè; «und zwar» aggiunge il dettaglio; «mit anderen Worten» = in altre parole; «beziehungsweise» («bzw.») = o meglio, oppure rispettivamente; «vielmehr» = piuttosto, dopo una negazione. Dopo «das heißt» può venire una frase normale. «und zwar» porta spesso solo un complemento: «Er kommt bald, und zwar am Freitag».",
+      "grammarTag": "connector-clarify",
+      "intro": {
+        "text": "das heißt, und zwar, bzw., vielmehr.",
+        "examples": [
+          {
+            "text": "Wir sind ausgebucht, das heißt, es gibt keine Plätze mehr.",
+            "translation": "Siamo al completo, cioè non ci sono più posti."
+          },
+          {
+            "text": "Ich komme morgen, und zwar früh.",
+            "translation": "Vengo domani, e precisamente presto."
+          },
+          {
+            "text": "Er ist nicht faul, vielmehr ist er müde.",
+            "translation": "Non è pigro, piuttosto è stanco."
+          },
+          {
+            "text": "Wir treffen uns am Montag bzw. am Dienstag.",
+            "translation": "Ci vediamo lunedì, o meglio martedì."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "das-heisst",
+          "term": "das heißt",
+          "meaning": "cioè",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er ist krank, das heißt, er kommt nicht.",
+              "translation": "È malato, cioè non viene."
+            },
+            {
+              "text": "Wir haben wenig Zeit, das heißt, wir müssen schnell sein.",
+              "translation": "Abbiamo poco tempo, cioè dobbiamo sbrigarci."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "und-zwar",
+          "term": "und zwar",
+          "meaning": "e precisamente",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Wir brauchen Hilfe, und zwar sofort.",
+              "translation": "Abbiamo bisogno di aiuto, e subito."
+            },
+            {
+              "text": "Er hat ein Ziel, und zwar ein großes.",
+              "translation": "Ha un obiettivo, e precisamente grande."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "mit-anderen-worten",
+          "term": "mit anderen Worten",
+          "meaning": "in altre parole",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Mit anderen Worten: Wir sind gescheitert.",
+              "translation": "In altre parole: abbiamo fallito."
+            },
+            {
+              "text": "Er hat, mit anderen Worten, keine Lust.",
+              "translation": "In altre parole, non ne ha voglia."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "conjunction",
+          "id": "beziehungsweise",
+          "term": "beziehungsweise",
+          "meaning": "o meglio; rispettivamente",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er ist Lehrer, beziehungsweise er war es.",
+              "translation": "È insegnante, o meglio lo era."
+            },
+            {
+              "text": "Anna und Marco sind zehn beziehungsweise zwölf Jahre alt.",
+              "translation": "Anna e Marco hanno rispettivamente dieci e dodici anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "vielmehr",
+          "term": "vielmehr",
+          "meaning": "piuttosto, anzi",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das ist keine Kritik, vielmehr ein Lob.",
+              "translation": "Non è una critica, anzi un complimento."
+            },
+            {
+              "text": "Ich bin nicht böse, vielmehr enttäuscht.",
+              "translation": "Non sono arrabbiato, piuttosto deluso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "begriff",
+          "term": "Begriff",
+          "meaning": "concetto, termine",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Begriffe",
+          "examples": [
+            {
+              "text": "«Freiheit» ist ein schwieriger Begriff.",
+              "translation": "«Libertà» è un concetto difficile."
+            },
+            {
+              "text": "Kannst du den Begriff erklären?",
+              "translation": "Puoi spiegare il termine?"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "definition",
+          "term": "Definition",
+          "meaning": "definizione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Definitionen",
+          "examples": [
+            {
+              "text": "Die Definition steht im Lexikon.",
+              "translation": "La definizione è nell'enciclopedia."
+            },
+            {
+              "text": "Es gibt viele Definitionen von Glück.",
+              "translation": "Esistono molte definizioni di felicità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sinn",
+          "term": "Sinn",
+          "meaning": "senso",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Sinne",
+          "examples": [
+            {
+              "text": "Das hat keinen Sinn.",
+              "translation": "Non ha senso."
+            },
+            {
+              "text": "In diesem Sinne: Viel Erfolg!",
+              "translation": "Con questo spirito: tanti auguri!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "weisheit",
+          "term": "Weisheit",
+          "meaning": "saggezza",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Weisheiten",
+          "examples": [
+            {
+              "text": "Mit dem Alter kommt nicht immer die Weisheit.",
+              "translation": "Con l'età non sempre arriva la saggezza."
+            },
+            {
+              "text": "Sie kennt viele alte Weisheiten.",
+              "translation": "Conosce molte antiche massime."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vernunft",
+          "term": "Vernunft",
+          "meaning": "ragione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Hier hilft nur die Vernunft.",
+              "translation": "Qui aiuta solo la ragione."
+            },
+            {
+              "text": "Er ist endlich zur Vernunft gekommen.",
+              "translation": "Finalmente è tornato ragionevole."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "definieren",
+          "term": "definieren",
+          "meaning": "definire",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "definiert",
+          "preterite": "definierte",
+          "examples": [
+            {
+              "text": "Wie definierst du Erfolg?",
+              "translation": "Come definisci il successo?"
+            },
+            {
+              "text": "Der Autor definiert das Wort genau.",
+              "translation": "L'autore definisce la parola con precisione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "veranschaulichen",
+          "term": "veranschaulichen",
+          "meaning": "illustrare, rendere chiaro",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "veranschaulicht",
+          "preterite": "veranschaulichte",
+          "examples": [
+            {
+              "text": "Ein Beispiel veranschaulicht die Regel.",
+              "translation": "Un esempio illustra la regola."
+            },
+            {
+              "text": "Die Grafik soll die Zahlen veranschaulichen.",
+              "translation": "Il grafico deve rendere chiari i numeri."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "beziehen",
+          "term": "beziehen",
+          "meaning": "sich beziehen: riferirsi (auf + accusativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "bezogen",
+          "preterite": "bezog",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "auf"
+          },
+          "examples": [
+            {
+              "text": "Meine Frage bezieht sich auf den ersten Satz.",
+              "translation": "La mia domanda si riferisce alla prima frase."
+            },
+            {
+              "text": "Er bezog sich auf einen alten Brief.",
+              "translation": "Si riferì a una vecchia lettera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "konkret",
+          "term": "konkret",
+          "meaning": "concreto",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Gib mir ein konkretes Beispiel!",
+              "translation": "Dammi un esempio concreto!"
+            },
+            {
+              "text": "Der Plan wird langsam konkret.",
+              "translation": "Il piano sta prendendo forma."
+            }
+          ],
+          "comparative": "konkreter",
+          "superlative": "am konkretesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "eindeutig",
+          "term": "eindeutig",
+          "meaning": "univoco, chiaro",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Antwort ist eindeutig.",
+              "translation": "La risposta è inequivocabile."
+            },
+            {
+              "text": "Die Regel ist nicht eindeutig formuliert.",
+              "translation": "La regola non è formulata in modo chiaro."
+            }
+          ],
+          "comparative": "eindeutiger",
+          "superlative": "am eindeutigsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "das-heisst",
+            "begriff"
+          ],
+          "explanation": "Dopo «das heißt» la frase mantiene il verbo al secondo posto.",
+          "prompt": "«Il termine è ambiguo, cioè ha più significati.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Der Begriff ist mehrdeutig, das bedeutet er heißt mehrere Bedeutungen.",
+            "Der Begriff ist mehrdeutig, das heißt, er hat mehrere Bedeutungen.",
+            "Der Begriff ist mehrdeutig, das heißt, hat er mehrere Bedeutungen.",
+            "Der Begriff ist mehrdeutig, was heißen, er mehrere Bedeutungen hat."
+          ],
+          "answer": 1,
+          "id": "das-heisst-und-zwar-c-das-heisst",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "vielmehr",
+            "weisheit"
+          ],
+          "explanation": "«vielmehr» è un avverbio: se apre la frase, il verbo viene subito dopo.",
+          "prompt": "«Non è fortuna, è piuttosto saggezza.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Das ist nicht Glück, sondern vielmehr es ist Weisheit.",
+            "Das ist nicht Glück, vielmehr es ist Weisheit.",
+            "Das ist kein Glück, mehr viel ist es Weisheit.",
+            "Das ist nicht Glück, vielmehr ist es Weisheit."
+          ],
+          "answer": 3,
+          "id": "das-heisst-und-zwar-c-vielmehr",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "connector-adverbs"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "beziehungsweise"
+          ],
+          "explanation": "Con due persone e due numeri «bzw.» li abbina in ordine.",
+          "prompt": "Che cosa vuol dire «Die beiden sind zehn beziehungsweise zwölf Jahre alt»?",
+          "optionsIn": "known",
+          "options": [
+            "Hanno rispettivamente dieci e dodici anni.",
+            "Hanno circa dieci o dodici anni, non si sa.",
+            "Hanno fra dieci e dodici anni ciascuno.",
+            "Uno dei due ha dieci anni, anzi dodici."
+          ],
+          "answer": 0,
+          "id": "das-heisst-und-zwar-c-beziehungsweise",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "und-zwar"
+          ],
+          "explanation": "«und zwar» introduce il dettaglio.",
+          "prompt": "Wir müssen handeln, und ___ sofort. (e precisamente)",
+          "answers": [
+            "zwar"
+          ],
+          "full": "Wir müssen handeln, und zwar sofort.",
+          "id": "das-heisst-und-zwar-f-und-zwar",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "beziehen"
+          ],
+          "explanation": "«sich beziehen auf» + accusativo.",
+          "prompt": "Meine Kritik bezieht sich ___ den letzten Absatz. (preposizione)",
+          "answers": [
+            "auf"
+          ],
+          "full": "Meine Kritik bezieht sich auf den letzten Absatz.",
+          "id": "das-heisst-und-zwar-f-beziehen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "an",
+            "zu",
+            "für"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "mit-anderen-worten",
+            "sinn"
+          ],
+          "explanation": "Dopo «mit anderen Worten» si può mettere i due punti; se è parte della frase, il verbo segue subito.",
+          "prompt": "In altre parole, tutto questo non ha senso.",
+          "answers": [
+            "Mit anderen Worten: das alles hat keinen Sinn.",
+            "Mit anderen Worten: das alles ist sinnlos.",
+            "Mit anderen Worten: all das hat keinen Sinn.",
+            "Mit anderen Worten: all das ist sinnlos.",
+            "Mit anderen Worten, das alles hat keinen Sinn.",
+            "Mit anderen Worten, das alles ist sinnlos.",
+            "Mit anderen Worten, all das hat keinen Sinn.",
+            "Mit anderen Worten, all das ist sinnlos.",
+            "Mit anderen Worten hat das alles keinen Sinn.",
+            "Mit anderen Worten hat all das keinen Sinn.",
+            "Mit anderen Worten ist das alles sinnlos."
+          ],
+          "full": "Mit anderen Worten: das alles hat keinen Sinn.",
+          "id": "das-heisst-und-zwar-t-mit-anderen-worten",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "connector-adverbs"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "veranschaulichen",
+            "konkret"
+          ],
+          "explanation": "«veranschaulichen» regge l'accusativo.",
+          "prompt": "Un esempio concreto illustra il concetto.",
+          "answers": [
+            "Ein konkretes Beispiel veranschaulicht den Begriff.",
+            "Ein konkretes Beispiel veranschaulicht das Konzept.",
+            "Den Begriff veranschaulicht ein konkretes Beispiel."
+          ],
+          "full": "Ein konkretes Beispiel veranschaulicht den Begriff.",
+          "id": "das-heisst-und-zwar-t-veranschaulichen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "vernunft"
+          ],
+          "explanation": "«siegen» = vincere.",
+          "prompt": "Alla fine ha vinto la ragione.",
+          "answers": [
+            "Am Ende hat die Vernunft gesiegt.",
+            "Am Ende siegte die Vernunft.",
+            "Schließlich hat die Vernunft gesiegt.",
+            "Schließlich siegte die Vernunft.",
+            "Die Vernunft hat am Ende gesiegt.",
+            "Die Vernunft hat schließlich gesiegt."
+          ],
+          "full": "Am Ende hat die Vernunft gesiegt.",
+          "id": "das-heisst-und-zwar-t-vernunft",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "definieren",
+            "begriff"
+          ],
+          "explanation": "Il concetto definito è all'accusativo, «der Freiheit» è genitivo.",
+          "prompt": "Come definisci il concetto di libertà?",
+          "words": [
+            "definierst",
+            "Wie",
+            "du",
+            "der",
+            "Freiheit",
+            "Begriff",
+            "den"
+          ],
+          "answer": [
+            "Wie",
+            "definierst",
+            "du",
+            "den",
+            "Begriff",
+            "der",
+            "Freiheit"
+          ],
+          "id": "das-heisst-und-zwar-r-definieren",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "definition",
+            "konkret"
+          ],
+          "explanation": "Dopo «das heißt» si può riprendere solo la parte che precisa. La frase intera: «Wir brauchen eine konkretere Definition, das heißt eine verständliche.»",
+          "prompt": "Ci serve una definizione più concreta, cioè una che tutti capiscono.",
+          "words": [
+            "eine",
+            "heißt",
+            "Wir",
+            "brauchen",
+            "das",
+            "Definition",
+            "konkretere",
+            "verständliche",
+            "eine"
+          ],
+          "answer": [
+            "Wir",
+            "brauchen",
+            "eine",
+            "konkretere",
+            "Definition",
+            "das",
+            "heißt",
+            "eine",
+            "verständliche"
+          ],
+          "id": "das-heisst-und-zwar-r-definition",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "sinn",
+            "vielmehr"
+          ],
+          "explanation": "«nicht …, vielmehr …» = non…, piuttosto….",
+          "spoken": "Er sucht nicht nach Reichtum, vielmehr nach dem Sinn seines Lebens.",
+          "options": [
+            "Cerca la ricchezza per dare un senso alla vita.",
+            "Non cerca nessun senso, vuole solo diventare ricco.",
+            "Non cerca la ricchezza, ma il senso della sua vita.",
+            "Ha già trovato il senso e ora cerca la ricchezza."
+          ],
+          "answer": 2,
+          "id": "das-heisst-und-zwar-h-sinn",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "weisheit",
+            "und-zwar"
+          ],
+          "explanation": "«und zwar» precisa da chi viene la massima.",
+          "spoken": "Er erzählte uns eine Weisheit, und zwar von seiner Großmutter.",
+          "answers": [
+            "Er erzählte uns eine Weisheit, und zwar von seiner Großmutter."
+          ],
+          "id": "das-heisst-und-zwar-d-weisheit",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "begriff",
+            "sinn"
+          ],
+          "explanation": "«der Begriff» è maschile: il relativo al genitivo è «dessen», e il nome che segue non ha articolo.",
+          "prompt": "Freiheit ist ein Begriff, ___ Sinn viele falsch verstehen. (di cui, relativo al genitivo)",
+          "answers": [
+            "dessen"
+          ],
+          "full": "Freiheit ist ein Begriff, dessen Sinn viele falsch verstehen.",
+          "id": "das-heisst-und-zwar-f-begriff",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "deren",
+            "den",
+            "das"
+          ],
+          "grammarTag": "relative-genitive"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "definition",
+            "eindeutig"
+          ],
+          "explanation": "«die Regel» è femminile: «deren».",
+          "prompt": "Das ist eine Regel, ___ Definition nicht eindeutig ist. (di cui)",
+          "answers": [
+            "deren"
+          ],
+          "full": "Das ist eine Regel, deren Definition nicht eindeutig ist.",
+          "id": "das-heisst-und-zwar-f-definition",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "dessen",
+            "der",
+            "die"
+          ],
+          "grammarTag": "relative-genitive"
+        }
+      ]
+    },
+    {
+      "id": "mehr-gelernt-als-gedacht",
+      "title": "Ho imparato più di quanto pensassi",
+      "canDo": "So dire che cosa mi rende soddisfatto e che cosa no.",
+      "topic": "personal",
+      "grammar": "Dopo il verbo che chiude la frase possono stare alcune parti lunghe: il paragone con «als» o «wie» («Ich habe mehr gelernt als gedacht»), una frase subordinata, o un elenco («Ich habe alles dabei gehabt: Zeit, Ruhe und Freunde»). Si dice «mehr gearbeitet als er», non «mehr als er gearbeitet» nello stile curato, anche se entrambe si sentono. Il verbo che chiude non lascia però fuori un complemento breve e necessario.",
+      "grammarTag": "word-order-postfield",
+      "intro": {
+        "text": "Paragone e frasi lunghe dopo il verbo finale.",
+        "examples": [
+          {
+            "text": "Ich habe mehr gelernt als gedacht.",
+            "translation": "Ho imparato più del previsto."
+          },
+          {
+            "text": "Er ist früher gegangen als sonst.",
+            "translation": "Se n'è andato prima del solito."
+          },
+          {
+            "text": "Sie hat so gelacht wie lange nicht mehr.",
+            "translation": "Ha riso come non faceva da tempo."
+          },
+          {
+            "text": "Ich bin zufrieden gewesen mit allem, was ich hatte.",
+            "translation": "Sono stato contento di tutto ciò che avevo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lebensziel",
+          "term": "Lebensziel",
+          "meaning": "scopo nella vita",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Lebensziele",
+          "examples": [
+            {
+              "text": "Mein Lebensziel ist nicht Reichtum.",
+              "translation": "Lo scopo della mia vita non è la ricchezza."
+            },
+            {
+              "text": "Er hat neue Lebensziele gefunden.",
+              "translation": "Ha trovato nuovi scopi nella vita."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zufriedenheit",
+          "term": "Zufriedenheit",
+          "meaning": "soddisfazione, contentezza",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Zufriedenheit kann man nicht kaufen.",
+              "translation": "La contentezza non si può comprare."
+            },
+            {
+              "text": "Er lächelte vor Zufriedenheit.",
+              "translation": "Sorrise per la soddisfazione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "selbstverwirklichung",
+          "term": "Selbstverwirklichung",
+          "meaning": "autorealizzazione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Für viele ist der Beruf ein Weg zur Selbstverwirklichung.",
+              "translation": "Per molti il lavoro è una via per realizzarsi."
+            },
+            {
+              "text": "Selbstverwirklichung braucht Zeit.",
+              "translation": "L'autorealizzazione richiede tempo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lebensfreude",
+          "term": "Lebensfreude",
+          "meaning": "gioia di vivere",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die alte Frau strahlt Lebensfreude aus.",
+              "translation": "L'anziana irradia gioia di vivere."
+            },
+            {
+              "text": "Musik gibt mir Lebensfreude.",
+              "translation": "La musica mi dà gioia di vivere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bescheidenheit",
+          "term": "Bescheidenheit",
+          "meaning": "modestia",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Seine Bescheidenheit ist echt.",
+              "translation": "La sua modestia è sincera."
+            },
+            {
+              "text": "Bescheidenheit ist nicht dasselbe wie Angst.",
+              "translation": "La modestia non è la stessa cosa della paura."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "dankbarkeit",
+          "term": "Dankbarkeit",
+          "meaning": "gratitudine",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Sie empfand große Dankbarkeit.",
+              "translation": "Provò grande gratitudine."
+            },
+            {
+              "text": "Aus Dankbarkeit schrieb er einen Brief.",
+              "translation": "Per gratitudine scrisse una lettera."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ueberfluss",
+          "term": "Überfluss",
+          "meaning": "abbondanza, sovrabbondanza",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Wir leben im Überfluss.",
+              "translation": "Viviamo nell'abbondanza."
+            },
+            {
+              "text": "Zeit hat er nicht im Überfluss.",
+              "translation": "Di tempo non ne ha d'avanzo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "prioritaet",
+          "term": "Priorität",
+          "meaning": "priorità",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Prioritäten",
+          "examples": [
+            {
+              "text": "Die Familie hat für ihn Priorität.",
+              "translation": "Per lui la famiglia ha la priorità."
+            },
+            {
+              "text": "Wir müssen Prioritäten setzen.",
+              "translation": "Dobbiamo stabilire delle priorità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "auskommen",
+          "term": "auskommen",
+          "meaning": "cavarsela, bastare; andare d'accordo (mit + dativo)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "ist",
+          "participle": "ausgekommen",
+          "preterite": "kam aus",
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          },
+          "examples": [
+            {
+              "text": "Sie kommt mit wenig Geld aus.",
+              "translation": "Se la cava con pochi soldi."
+            },
+            {
+              "text": "Mit meinem Bruder komme ich gut aus.",
+              "translation": "Vado d'accordo con mio fratello."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "schaetzen",
+          "term": "schätzen",
+          "meaning": "apprezzare; stimare (un valore)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geschätzt",
+          "preterite": "schätzte",
+          "examples": [
+            {
+              "text": "Ich schätze deine Ehrlichkeit.",
+              "translation": "Apprezzo la tua sincerità."
+            },
+            {
+              "text": "Man schätzt ihn auf vierzig.",
+              "translation": "Gli si danno quarant'anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "nachlassen",
+          "term": "nachlassen",
+          "meaning": "diminuire, calare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "nachgelassen",
+          "preterite": "ließ nach",
+          "present": {
+            "du": "lässt nach",
+            "er": "lässt nach"
+          },
+          "examples": [
+            {
+              "text": "Am Abend lässt der Regen nach.",
+              "translation": "Verso sera la pioggia diminuisce."
+            },
+            {
+              "text": "Sein Interesse hat nachgelassen.",
+              "translation": "Il suo interesse è calato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "begnuegen",
+          "term": "begnügen",
+          "meaning": "sich begnügen: accontentarsi (mit + dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "begnügt",
+          "preterite": "begnügte",
+          "reflexive": true,
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          },
+          "examples": [
+            {
+              "text": "Er begnügt sich mit einem kleinen Zimmer.",
+              "translation": "Si accontenta di una piccola stanza."
+            },
+            {
+              "text": "Ich kann mich damit nicht begnügen.",
+              "translation": "Non posso accontentarmi di questo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "bescheiden",
+          "term": "bescheiden",
+          "meaning": "modesto",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er lebt sehr bescheiden.",
+              "translation": "Vive in modo molto modesto."
+            },
+            {
+              "text": "Sie hat ein bescheidenes Zimmer.",
+              "translation": "Ha una stanza modesta."
+            }
+          ],
+          "comparative": "bescheidener",
+          "superlative": "am bescheidensten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "materiell",
+          "term": "materiell",
+          "meaning": "materiale",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Materielle Dinge sind nicht alles.",
+              "translation": "Le cose materiali non sono tutto."
+            },
+            {
+              "text": "Es geht ihm nicht um materielle Werte.",
+              "translation": "Non gli interessano i valori materiali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "erfuellt",
+          "term": "erfüllt",
+          "meaning": "appagato, pieno di senso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sie führt ein erfülltes Leben.",
+              "translation": "Conduce una vita appagante."
+            },
+            {
+              "text": "Nach dem Projekt fühlte er sich erfüllt.",
+              "translation": "Dopo il progetto si sentiva appagato."
+            }
+          ],
+          "comparative": "erfüllter",
+          "superlative": "am erfülltesten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "dankbarkeit"
+          ],
+          "explanation": "Il paragone con «als» può stare dopo il participio finale.",
+          "prompt": "Quale frase ha l'ordine più naturale? (Ho provato più gratitudine di quanto pensassi.)",
+          "optionsIn": "learned",
+          "options": [
+            "Ich habe mehr Dankbarkeit als gedacht empfunden haben.",
+            "Ich habe empfunden mehr Dankbarkeit als gedacht.",
+            "Ich habe als gedacht mehr Dankbarkeit empfunden.",
+            "Ich habe mehr Dankbarkeit empfunden als gedacht."
+          ],
+          "answer": 3,
+          "id": "mehr-gelernt-als-gedacht-c-dankbarkeit",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "lebensfreude",
+            "nachlassen"
+          ],
+          "explanation": "«nachlassen» fa il perfetto con «haben»; «die Lebensfreude» è femminile.",
+          "prompt": "«La sua gioia di vivere non è diminuita.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Seine Lebensfreude ist nicht nachgelassen.",
+            "Seine Lebensfreude hat nicht nachgelassen.",
+            "Seine Lebensfreude hat nicht nachlassen.",
+            "Sein Lebensfreude hat nicht nachgelassen."
+          ],
+          "answer": 1,
+          "id": "mehr-gelernt-als-gedacht-c-lebensfreude",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "auskommen"
+          ],
+          "explanation": "«mit jemandem auskommen» = andare d'accordo.",
+          "prompt": "Che cosa vuol dire «Mit meinen Nachbarn komme ich gut aus»?",
+          "optionsIn": "known",
+          "options": [
+            "Esco spesso con i vicini.",
+            "I vicini mi fanno uscire.",
+            "Vado d'accordo con i vicini.",
+            "Me la cavo senza i vicini."
+          ],
+          "answer": 2,
+          "id": "mehr-gelernt-als-gedacht-c-auskommen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "begnuegen"
+          ],
+          "explanation": "«sich begnügen mit» + dativo.",
+          "prompt": "Er begnügt sich ___ wenig. (preposizione)",
+          "answers": [
+            "mit"
+          ],
+          "full": "Er begnügt sich mit wenig.",
+          "id": "mehr-gelernt-als-gedacht-f-begnuegen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "auf",
+            "an",
+            "von"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schaetzen",
+            "bescheidenheit"
+          ],
+          "explanation": "Participio regolare: «geschätzt».",
+          "prompt": "Ich habe seine Bescheidenheit immer ___. (apprezzare, participio)",
+          "answers": [
+            "geschätzt"
+          ],
+          "full": "Ich habe seine Bescheidenheit immer geschätzt.",
+          "id": "mehr-gelernt-als-gedacht-f-schaetzen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "schätzt",
+            "geschätzen"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "erfuellt"
+          ],
+          "explanation": "«das Leben» è neutro, dopo «ein»: «-es».",
+          "prompt": "Sie führt ein ___ Leben. (erfüllt, con la desinenza)",
+          "answers": [
+            "erfülltes"
+          ],
+          "full": "Sie führt ein erfülltes Leben.",
+          "id": "mehr-gelernt-als-gedacht-f-erfuellt",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "erfüllte",
+            "erfülltem",
+            "erfüllten"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "zufriedenheit",
+            "materiell"
+          ],
+          "explanation": "«abhängen von» + dativo plurale: «von materiellen Dingen».",
+          "prompt": "La soddisfazione non dipende dalle cose materiali.",
+          "answers": [
+            "Zufriedenheit hängt nicht von materiellen Dingen ab.",
+            "Die Zufriedenheit hängt nicht von materiellen Dingen ab.",
+            "Die Zufriedenheit ist nicht von materiellen Dingen abhängig.",
+            "Zufriedenheit ist nicht von materiellen Dingen abhängig."
+          ],
+          "full": "Zufriedenheit hängt nicht von materiellen Dingen ab.",
+          "id": "mehr-gelernt-als-gedacht-t-zufriedenheit",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "prioritaet",
+            "lebensziel"
+          ],
+          "explanation": "«Priorität haben» = avere la precedenza.",
+          "prompt": "Il mio scopo nella vita ha la priorità.",
+          "answers": [
+            "Mein Lebensziel hat Priorität.",
+            "Mein Lebensziel hat die Priorität."
+          ],
+          "full": "Mein Lebensziel hat Priorität.",
+          "id": "mehr-gelernt-als-gedacht-t-prioritaet",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "selbstverwirklichung"
+          ],
+          "explanation": "Il secondo termine di paragone con «als» sta dopo il participio.",
+          "prompt": "Ha lavorato di più per la sua autorealizzazione che per i soldi. (lei)",
+          "answers": [
+            "Sie hat mehr für ihre Selbstverwirklichung gearbeitet als für das Geld.",
+            "Sie hat mehr für ihre Selbstverwirklichung gearbeitet als für Geld.",
+            "Sie hat für ihre Selbstverwirklichung mehr gearbeitet als für das Geld.",
+            "Sie hat für ihre Selbstverwirklichung mehr gearbeitet als für Geld."
+          ],
+          "full": "Sie hat mehr für ihre Selbstverwirklichung gearbeitet als für das Geld.",
+          "id": "mehr-gelernt-als-gedacht-t-selbstverwirklichung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ueberfluss",
+            "bescheiden"
+          ],
+          "explanation": "La concessiva chiude la frase, e il verbo «hat» va in fondo alla subordinata.",
+          "prompt": "Lui vive modestamente, sebbene abbia tutto in abbondanza.",
+          "words": [
+            "bescheiden",
+            "im",
+            "Er",
+            "lebt",
+            "alles",
+            "er",
+            "obwohl",
+            "hat",
+            "Überfluss"
+          ],
+          "answer": [
+            "Er",
+            "lebt",
+            "bescheiden",
+            "obwohl",
+            "er",
+            "alles",
+            "im",
+            "Überfluss",
+            "hat"
+          ],
+          "orders": [
+            [
+              "Obwohl",
+              "er",
+              "alles",
+              "im",
+              "Überfluss",
+              "hat",
+              "lebt",
+              "er",
+              "bescheiden"
+            ]
+          ],
+          "id": "mehr-gelernt-als-gedacht-r-ueberfluss",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "subordinate-verb-cluster"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "zufriedenheit"
+          ],
+          "explanation": "«als gedacht» segue il participio.",
+          "prompt": "La soddisfazione è arrivata prima di quanto pensassi.",
+          "words": [
+            "gedacht",
+            "ist",
+            "früher",
+            "Zufriedenheit",
+            "als",
+            "gekommen",
+            "Die"
+          ],
+          "answer": [
+            "Die",
+            "Zufriedenheit",
+            "ist",
+            "früher",
+            "gekommen",
+            "als",
+            "gedacht"
+          ],
+          "orders": [
+            [
+              "Früher",
+              "als",
+              "gedacht",
+              "ist",
+              "die",
+              "Zufriedenheit",
+              "gekommen"
+            ],
+            [
+              "Früher",
+              "ist",
+              "die",
+              "Zufriedenheit",
+              "gekommen",
+              "als",
+              "gedacht"
+            ]
+          ],
+          "id": "mehr-gelernt-als-gedacht-r-zufriedenheit",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "comparison-clause"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "ueberfluss",
+            "materiell"
+          ],
+          "explanation": "«mehr, als wir brauchen»: il paragone è una frase intera, con la virgola.",
+          "spoken": "Wir haben materiell mehr, als wir brauchen, aber Zeit haben wir nicht im Überfluss.",
+          "options": [
+            "Di cose materiali ne abbiamo più del necessario, ma il tempo non abbonda.",
+            "Abbiamo più tempo di quanto ci serva, ma pochi soldi e poche cose.",
+            "Non abbiamo né le cose né il tempo di cui abbiamo bisogno.",
+            "Il tempo è l'unica cosa che abbiamo in grande abbondanza."
+          ],
+          "answer": 0,
+          "id": "mehr-gelernt-als-gedacht-h-ueberfluss",
+          "skill": "listening",
+          "activity": "listening",
+          "grammarTag": "comparison-clause"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "bescheidenheit",
+            "dankbarkeit"
+          ],
+          "explanation": "«als gedacht» dopo il participio, poi un'aggiunta.",
+          "spoken": "Ich habe mehr Bescheidenheit gelernt als gedacht, und auch mehr Dankbarkeit.",
+          "answers": [
+            "Ich habe mehr Bescheidenheit gelernt als gedacht, und auch mehr Dankbarkeit."
+          ],
+          "id": "mehr-gelernt-als-gedacht-d-bescheidenheit",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "selbstverwirklichung"
+          ],
+          "explanation": "In subordinata con doppio infinito «hat» precede i due infiniti.",
+          "prompt": "Ich weiß, dass er die Selbstverwirklichung lange hat suchen ___. (dovere, doppio infinito)",
+          "answers": [
+            "müssen"
+          ],
+          "full": "Ich weiß, dass er die Selbstverwirklichung lange hat suchen müssen.",
+          "id": "mehr-gelernt-als-gedacht-f-selbstverwirklichung",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "gemusst",
+            "musste"
+          ],
+          "grammarTag": "subordinate-verb-cluster"
+        }
+      ]
+    },
+    {
+      "id": "die-rede-zum-abschied",
+      "title": "Il discorso d'addio",
+      "canDo": "So tenere un breve discorso in un'occasione solenne.",
+      "topic": "public",
+      "grammar": "Nei discorsi si usano espressioni fisse con preposizione e nome: «zum Ausdruck bringen» (esprimere), «in Erinnerung rufen» (richiamare alla memoria), «zum Abschluss kommen» (concludere). La preposizione e il nome non si cambiano; si coniuga solo il verbo. Ne conosci già altre: «zur Verfügung stehen», «in Betrieb nehmen». Il verbo semplice è spesso più informale.",
+      "grammarTag": "light-verb-prepositional",
+      "intro": {
+        "text": "zum Ausdruck bringen, in Erinnerung rufen, zum Abschluss kommen.",
+        "examples": [
+          {
+            "text": "Ich möchte meinen Dank zum Ausdruck bringen.",
+            "translation": "Desidero esprimere la mia gratitudine."
+          },
+          {
+            "text": "Zum Abschluss komme ich noch zu einer Geschichte.",
+            "translation": "Per concludere passo a una storia."
+          },
+          {
+            "text": "Er ruft uns die alten Zeiten in Erinnerung.",
+            "translation": "Ci richiama alla memoria i vecchi tempi."
+          },
+          {
+            "text": "Herrn Müller, unserem Chef, danken wir besonders.",
+            "translation": "Ringraziamo in particolare il signor Müller, il nostro capo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "zum-ausdruck-bringen",
+          "term": "zum Ausdruck bringen",
+          "meaning": "esprimere",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sie brachte ihre Freude zum Ausdruck.",
+              "translation": "Espresse la sua gioia."
+            },
+            {
+              "text": "Ich möchte unseren Dank zum Ausdruck bringen.",
+              "translation": "Vorrei esprimere la nostra riconoscenza."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "zum-abschluss-kommen",
+          "term": "zum Abschluss kommen",
+          "meaning": "giungere a conclusione",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ich komme jetzt zum Abschluss.",
+              "translation": "Ora concludo."
+            },
+            {
+              "text": "Das Projekt kommt bald zum Abschluss.",
+              "translation": "Il progetto si concluderà presto."
+            }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "id": "in-erinnerung-rufen",
+          "term": "in Erinnerung rufen",
+          "meaning": "richiamare alla memoria",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ich möchte euch diesen Tag in Erinnerung rufen.",
+              "translation": "Vorrei richiamarvi alla memoria quel giorno."
+            },
+            {
+              "text": "Das Foto ruft mir viel in Erinnerung.",
+              "translation": "La foto mi riporta alla memoria molte cose."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "rede",
+          "term": "Rede",
+          "meaning": "discorso",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Reden",
+          "examples": [
+            {
+              "text": "Er hält eine kurze Rede.",
+              "translation": "Tiene un breve discorso."
+            },
+            {
+              "text": "Ihre Rede hat alle bewegt.",
+              "translation": "Il suo discorso ha commosso tutti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "redner",
+          "term": "Redner",
+          "meaning": "oratore",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Redner",
+          "examples": [
+            {
+              "text": "Der Redner spricht ohne Zettel.",
+              "translation": "L'oratore parla senza appunti."
+            },
+            {
+              "text": "Alle Redner waren kurz.",
+              "translation": "Tutti gli oratori sono stati brevi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "abschied",
+          "term": "Abschied",
+          "meaning": "addio, congedo",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Abschiede",
+          "examples": [
+            {
+              "text": "Der Abschied fiel mir schwer.",
+              "translation": "Il congedo mi è stato difficile."
+            },
+            {
+              "text": "Zum Abschied gab es Blumen.",
+              "translation": "Per il commiato c'erano dei fiori."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "jubilaeum",
+          "term": "Jubiläum",
+          "meaning": "anniversario",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Jubiläen",
+          "examples": [
+            {
+              "text": "Die Firma feiert ihr Jubiläum.",
+              "translation": "La ditta festeggia il suo anniversario."
+            },
+            {
+              "text": "Zum Jubiläum kamen viele Gäste.",
+              "translation": "Per l'anniversario sono venuti molti ospiti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "anstossen",
+          "term": "anstoßen",
+          "meaning": "brindare (auf + accusativo); urtare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angestoßen",
+          "preterite": "stieß an",
+          "present": {
+            "du": "stößt an",
+            "er": "stößt an"
+          },
+          "examples": [
+            {
+              "text": "Wir stoßen auf das neue Jahr an.",
+              "translation": "Brindiamo all'anno nuovo."
+            },
+            {
+              "text": "Lasst uns auf die Freundschaft anstoßen!",
+              "translation": "Brindiamo all'amicizia!"
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ehren",
+          "term": "ehren",
+          "meaning": "onorare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geehrt",
+          "preterite": "ehrte",
+          "examples": [
+            {
+              "text": "Die Stadt ehrt ihre alten Bürger.",
+              "translation": "La città onora i suoi anziani."
+            },
+            {
+              "text": "Er wurde mit einem Preis geehrt.",
+              "translation": "Fu onorato con un premio."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "versammeln",
+          "term": "versammeln",
+          "meaning": "sich versammeln: riunirsi",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "versammelt",
+          "preterite": "versammelte",
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Die Familie versammelt sich im Garten.",
+              "translation": "La famiglia si riunisce in giardino."
+            },
+            {
+              "text": "Alle versammelten sich um den Tisch.",
+              "translation": "Tutti si riunirono intorno al tavolo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "gedenken",
+          "term": "gedenken",
+          "meaning": "commemorare (+ genitivo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gedacht",
+          "preterite": "gedachte",
+          "governs": {
+            "case": "genitive"
+          },
+          "examples": [
+            {
+              "text": "Wir gedenken der Toten.",
+              "translation": "Commemoriamo i defunti."
+            },
+            {
+              "text": "Man gedachte des Gründers.",
+              "translation": "Si commemorò il fondatore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "anwesend",
+          "term": "anwesend",
+          "meaning": "presente",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Alle Kollegen waren anwesend.",
+              "translation": "Erano presenti tutti i colleghi."
+            },
+            {
+              "text": "Die anwesenden Gäste klatschten.",
+              "translation": "Gli ospiti presenti applaudirono."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "feierlich",
+          "term": "feierlich",
+          "meaning": "solenne",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Stimmung war feierlich.",
+              "translation": "L'atmosfera era solenne."
+            },
+            {
+              "text": "Er sprach in feierlichem Ton.",
+              "translation": "Parlò in tono solenne."
+            }
+          ],
+          "comparative": "feierlicher",
+          "superlative": "am feierlichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "geruehrt",
+          "term": "gerührt",
+          "meaning": "commosso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sie war sehr gerührt.",
+              "translation": "Era molto commossa."
+            },
+            {
+              "text": "Mit gerührter Stimme dankte er.",
+              "translation": "Ringraziò con voce commossa."
+            }
+          ],
+          "comparative": "gerührter",
+          "superlative": "am gerührtesten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "unvergesslich",
+          "term": "unvergesslich",
+          "meaning": "indimenticabile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Es war ein unvergesslicher Abend.",
+              "translation": "È stata una serata indimenticabile."
+            },
+            {
+              "text": "Diese Reise bleibt unvergesslich.",
+              "translation": "Quel viaggio resta indimenticabile."
+            }
+          ],
+          "comparative": "unvergesslicher",
+          "superlative": "am unvergesslichsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "zum-ausdruck-bringen"
+          ],
+          "explanation": "L'espressione è fissa: «zum Ausdruck bringen», con la cosa all'accusativo.",
+          "prompt": "«Vorrei esprimere la mia gioia.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Ich möchte meine Freude in Ausdruck bringen.",
+            "Ich möchte meine Freude zum Ausdruck stellen.",
+            "Ich möchte meine Freude zum Ausdruck bringen.",
+            "Ich möchte meiner Freude zum Ausdruck bringen."
+          ],
+          "answer": 2,
+          "id": "die-rede-zum-abschied-c-zum-ausdruck-bringen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "redner"
+          ],
+          "explanation": "«zum Abschluss kommen» = giungere alla fine.",
+          "prompt": "«L'oratore sta per concludere.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Der Redner kommt jetzt zum Abschluss.",
+            "Der Redner kommt jetzt in Abschluss.",
+            "Der Redner bringt jetzt zum Abschluss.",
+            "Der Redner kommt jetzt zum Abschlusses."
+          ],
+          "answer": 0,
+          "id": "die-rede-zum-abschied-c-zum-abschluss-kommen",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "gedenken",
+            "anwesend"
+          ],
+          "explanation": "«gedenken» regge il genitivo e ha il preterito irregolare «gedachte».",
+          "prompt": "«I presenti commemorarono il collega.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Die Anwesenden gedachten den Kollegen.",
+            "Die Anwesenden gedachten dem Kollegen.",
+            "Die Anwesenden gedenkten des Kollegen.",
+            "Die Anwesenden gedachten des Kollegen."
+          ],
+          "answer": 3,
+          "id": "die-rede-zum-abschied-c-gedenken",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "n-declension"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "in-erinnerung-rufen"
+          ],
+          "explanation": "L'espressione è «in Erinnerung rufen».",
+          "prompt": "Darf ich euch diesen Sommer in Erinnerung ___? (infinito)",
+          "answers": [
+            "rufen"
+          ],
+          "full": "Darf ich euch diesen Sommer in Erinnerung rufen?",
+          "id": "die-rede-zum-abschied-f-in-erinnerung-rufen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "bringen",
+            "nehmen",
+            "setzen"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "anstossen",
+            "jubilaeum"
+          ],
+          "explanation": "«anstoßen auf» + accusativo.",
+          "prompt": "Lasst uns auf das Jubiläum ___! (brindare)",
+          "answers": [
+            "anstoßen"
+          ],
+          "full": "Lasst uns auf das Jubiläum anstoßen!",
+          "id": "die-rede-zum-abschied-f-anstossen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "stoßen"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ehren"
+          ],
+          "explanation": "L'apposizione prende il caso di «Herrn Braun» (accusativo); «der Kollege» è un nome debole.",
+          "prompt": "Heute ehren wir Herrn Braun, unseren langjährigen ___. (collega, apposizione)",
+          "answers": [
+            "Kollegen"
+          ],
+          "full": "Heute ehren wir Herrn Braun, unseren langjährigen Kollegen.",
+          "id": "die-rede-zum-abschied-f-ehren",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Kollege",
+            "Kollegin"
+          ],
+          "grammarTag": "n-declension"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "rede",
+            "geruehrt"
+          ],
+          "explanation": "«gerührt von» + dativo = commosso da.",
+          "prompt": "Tutti erano commossi per il suo discorso. (di lui)",
+          "answers": [
+            "Alle waren von seiner Rede gerührt.",
+            "Alle waren über seine Rede gerührt.",
+            "Von seiner Rede waren alle gerührt.",
+            "Über seine Rede waren alle gerührt."
+          ],
+          "full": "Alle waren von seiner Rede gerührt.",
+          "id": "die-rede-zum-abschied-t-rede",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "abschied",
+            "unvergesslich"
+          ],
+          "explanation": "«der Abschied» è maschile: «ein unvergesslicher».",
+          "prompt": "È stato un addio indimenticabile.",
+          "answers": [
+            "Es war ein unvergesslicher Abschied.",
+            "Das war ein unvergesslicher Abschied."
+          ],
+          "full": "Es war ein unvergesslicher Abschied.",
+          "id": "die-rede-zum-abschied-t-abschied",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "versammeln",
+            "feierlich"
+          ],
+          "explanation": "Senza articolo la desinenza è forte: «in feierlicher Stimmung».",
+          "prompt": "Tutti si riunirono in un'atmosfera solenne.",
+          "answers": [
+            "Alle versammelten sich in feierlicher Stimmung.",
+            "Alle versammelten sich in einer feierlichen Atmosphäre.",
+            "Alle versammelten sich in feierlicher Atmosphäre.",
+            "Alle haben sich in feierlicher Stimmung versammelt.",
+            "Alle haben sich in einer feierlichen Atmosphäre versammelt.",
+            "Alle haben sich in feierlicher Atmosphäre versammelt."
+          ],
+          "full": "Alle versammelten sich in feierlicher Stimmung.",
+          "id": "die-rede-zum-abschied-t-versammeln",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "jubilaeum",
+            "rede"
+          ],
+          "explanation": "Apposizione: «der Chef» ha lo stesso caso di «Herr Weber». La frase intera: «Beim Jubiläum hielt Herr Weber, der Chef, eine Rede.»",
+          "prompt": "Alla festa di anniversario il capo, il signor Weber, tenne un discorso.",
+          "words": [
+            "der",
+            "hielt",
+            "eine",
+            "Jubiläum",
+            "Rede",
+            "Weber",
+            "Herr",
+            "Chef",
+            "Beim"
+          ],
+          "answer": [
+            "Beim",
+            "Jubiläum",
+            "hielt",
+            "Herr",
+            "Weber",
+            "der",
+            "Chef",
+            "eine",
+            "Rede"
+          ],
+          "orders": [
+            [
+              "Herr",
+              "Weber",
+              "der",
+              "Chef",
+              "hielt",
+              "beim",
+              "Jubiläum",
+              "eine",
+              "Rede"
+            ]
+          ],
+          "id": "die-rede-zum-abschied-r-jubilaeum",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "apposition"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "redner"
+          ],
+          "explanation": "«danken» regge il dativo; l'apposizione ha lo stesso caso: «Herrn Weber, dem Kollegen».",
+          "prompt": "L'oratore ringraziò il signor Weber, il collega, per il suo lavoro.",
+          "words": [
+            "seine",
+            "Herrn",
+            "Redner",
+            "Weber",
+            "für",
+            "Der",
+            "Arbeit",
+            "Kollegen",
+            "dankte",
+            "dem"
+          ],
+          "answer": [
+            "Der",
+            "Redner",
+            "dankte",
+            "Herrn",
+            "Weber",
+            "dem",
+            "Kollegen",
+            "für",
+            "seine",
+            "Arbeit"
+          ],
+          "id": "die-rede-zum-abschied-r-redner",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "apposition"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "abschied",
+            "zum-abschluss-kommen"
+          ],
+          "explanation": "«bevor» = prima che; il verbo va in fondo.",
+          "spoken": "Bevor wir zum Abschluss kommen, möchte ich noch ein Wort zum Abschied sagen.",
+          "options": [
+            "Abbiamo concluso, quindi non dirò altro sul commiato.",
+            "Prima di concludere vorrei dire ancora una parola di commiato.",
+            "Dopo la conclusione dirò qualche parola di saluto.",
+            "Vorrei che il commiato fosse già concluso."
+          ],
+          "answer": 1,
+          "id": "die-rede-zum-abschied-h-abschied",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "in-erinnerung-rufen",
+            "abschied"
+          ],
+          "explanation": "«in Erinnerung» va in fondo, con il nome prima.",
+          "spoken": "Zum Abschied rufe ich euch unsere schönsten Tage in Erinnerung.",
+          "answers": [
+            "Zum Abschied rufe ich euch unsere schönsten Tage in Erinnerung."
+          ],
+          "id": "die-rede-zum-abschied-d-in-erinnerung-rufen",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "versammeln",
+            "redner"
+          ],
+          "explanation": "«sich versammeln» = riunirsi.",
+          "prompt": "Die Gäste versammeln ___ um den Redner. (pronome riflessivo)",
+          "answers": [
+            "sich"
+          ],
+          "full": "Die Gäste versammeln sich um den Redner.",
+          "id": "die-rede-zum-abschied-f-versammeln",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "ihn",
+            "sie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alles-in-allem",
+      "title": "Tutto sommato",
+      "canDo": "So scrivere una conclusione che pesa i pro e i contro.",
+      "topic": "education",
+      "grammar": "Per ordinare una conclusione: «zum einen …, zum anderen …», «außerdem», «darüber hinaus», «nicht zuletzt». Per concedere e poi tornare: «zwar …, aber», «dennoch», «trotzdem». Per chiudere: «alles in allem», «im Großen und Ganzen», «abschließend». Gli avverbi in prima posizione sono seguiti subito dal verbo: «Zum einen ist es billig, zum anderen dauert es lange».",
+      "grammarTag": "connector-enumerate",
+      "intro": {
+        "text": "zum einen …, zum anderen …; alles in allem.",
+        "examples": [
+          {
+            "text": "Zum einen spart man Geld, zum anderen Zeit.",
+            "translation": "Da un lato si risparmia denaro, dall'altro tempo."
+          },
+          {
+            "text": "Es gibt Probleme; dennoch lohnt es sich.",
+            "translation": "Ci sono problemi; ciononostante vale la pena."
+          },
+          {
+            "text": "Im Großen und Ganzen bin ich zufrieden.",
+            "translation": "Nel complesso sono soddisfatto."
+          },
+          {
+            "text": "Alles in allem war es ein gutes Jahr.",
+            "translation": "Tutto sommato è stato un buon anno."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "phrase",
+          "id": "im-grossen-und-ganzen",
+          "term": "im Großen und Ganzen",
+          "meaning": "nel complesso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Im Großen und Ganzen stimmt das.",
+              "translation": "Nel complesso è vero."
+            },
+            {
+              "text": "Der Urlaub war im Großen und Ganzen schön.",
+              "translation": "Le vacanze sono state belle nel complesso."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fazit",
+          "term": "Fazit",
+          "meaning": "conclusione, bilancio",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Fazits",
+          "examples": [
+            {
+              "text": "Mein Fazit ist positiv.",
+              "translation": "Il mio bilancio è positivo."
+            },
+            {
+              "text": "Am Ende zieht er ein Fazit.",
+              "translation": "Alla fine tira le somme."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zusammenfassung",
+          "term": "Zusammenfassung",
+          "meaning": "riassunto",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Zusammenfassungen",
+          "examples": [
+            {
+              "text": "Die Zusammenfassung ist sehr kurz.",
+              "translation": "Il riassunto è molto breve."
+            },
+            {
+              "text": "Bitte lies zuerst die Zusammenfassung.",
+              "translation": "Per favore leggi prima il riassunto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "schlussfolgerung",
+          "term": "Schlussfolgerung",
+          "meaning": "conclusione logica, deduzione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Schlussfolgerungen",
+          "examples": [
+            {
+              "text": "Deine Schlussfolgerung ist zu schnell.",
+              "translation": "La tua deduzione è troppo affrettata."
+            },
+            {
+              "text": "Daraus zieht er eine Schlussfolgerung.",
+              "translation": "Ne trae una conclusione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gesichtspunkt",
+          "term": "Gesichtspunkt",
+          "meaning": "aspetto, punto di vista",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Gesichtspunkte",
+          "examples": [
+            {
+              "text": "Unter diesem Gesichtspunkt hat er recht.",
+              "translation": "Sotto questo aspetto ha ragione."
+            },
+            {
+              "text": "Wir prüfen alle Gesichtspunkte.",
+              "translation": "Esaminiamo tutti gli aspetti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ueberblick",
+          "term": "Überblick",
+          "meaning": "visione d'insieme",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Überblicke",
+          "examples": [
+            {
+              "text": "Ich habe den Überblick verloren.",
+              "translation": "Ho perso la visione d'insieme."
+            },
+            {
+              "text": "Der Text gibt einen guten Überblick.",
+              "translation": "Il testo dà un buon quadro d'insieme."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "leitfaden",
+          "term": "Leitfaden",
+          "meaning": "guida pratica, linee guida",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Leitfäden",
+          "examples": [
+            {
+              "text": "Der Leitfaden erklärt jeden Schritt.",
+              "translation": "La guida spiega ogni passo."
+            },
+            {
+              "text": "Wir schreiben einen Leitfaden für Neue.",
+              "translation": "Scriviamo una guida per i nuovi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "denkanstoss",
+          "term": "Denkanstoß",
+          "meaning": "spunto di riflessione",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Denkanstöße",
+          "examples": [
+            {
+              "text": "Der Vortrag war ein guter Denkanstoß.",
+              "translation": "La conferenza è stata un buono spunto di riflessione."
+            },
+            {
+              "text": "Das gibt mir neue Denkanstöße.",
+              "translation": "Questo mi offre nuovi spunti di riflessione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abwaegen",
+          "term": "abwägen",
+          "meaning": "soppesare, valutare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgewogen",
+          "preterite": "wog ab",
+          "examples": [
+            {
+              "text": "Man muss die Vorteile und Nachteile abwägen.",
+              "translation": "Bisogna soppesare vantaggi e svantaggi."
+            },
+            {
+              "text": "Er wägt jedes Wort ab.",
+              "translation": "Soppesa ogni parola."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "abrunden",
+          "term": "abrunden",
+          "meaning": "completare, arrotondare",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "abgerundet",
+          "preterite": "rundete ab",
+          "examples": [
+            {
+              "text": "Ein Konzert rundet den Abend ab.",
+              "translation": "Un concerto completa la serata."
+            },
+            {
+              "text": "Er rundet die Summe auf zehn ab.",
+              "translation": "Arrotonda la somma a dieci."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "eroertern",
+          "term": "erörtern",
+          "meaning": "discutere a fondo",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "erörtert",
+          "preterite": "erörterte",
+          "examples": [
+            {
+              "text": "Wir müssen das Thema genau erörtern.",
+              "translation": "Dobbiamo discutere a fondo il tema."
+            },
+            {
+              "text": "Der Aufsatz erörtert zwei Meinungen.",
+              "translation": "Il saggio discute due opinioni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einbeziehen",
+          "term": "einbeziehen",
+          "meaning": "includere, coinvolgere (in + accusativo)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "einbezogen",
+          "preterite": "bezog ein",
+          "governs": {
+            "case": "accusative",
+            "preposition": "in"
+          },
+          "examples": [
+            {
+              "text": "Wir beziehen alle in die Planung ein.",
+              "translation": "Coinvolgiamo tutti nella pianificazione."
+            },
+            {
+              "text": "Er hat meine Meinung nicht einbezogen.",
+              "translation": "Non ha tenuto conto della mia opinione."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "abschliessend",
+          "term": "abschließend",
+          "meaning": "conclusivo; (avv.) per concludere",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Abschließend möchte ich danken.",
+              "translation": "Per concludere vorrei ringraziare."
+            },
+            {
+              "text": "Es gab eine abschließende Frage.",
+              "translation": "C'è stata un'ultima domanda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "ausgewogen",
+          "term": "ausgewogen",
+          "meaning": "equilibrato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der Bericht ist sehr ausgewogen.",
+              "translation": "La relazione è molto equilibrata."
+            },
+            {
+              "text": "Er isst eine ausgewogene Kost.",
+              "translation": "Segue un'alimentazione equilibrata."
+            }
+          ],
+          "comparative": "ausgewogener",
+          "superlative": "am ausgewogensten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "nachdenklich",
+          "term": "nachdenklich",
+          "meaning": "pensieroso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er sah mich nachdenklich an.",
+              "translation": "Mi guardò pensieroso."
+            },
+            {
+              "text": "Das Buch macht mich nachdenklich.",
+              "translation": "Il libro mi fa riflettere."
+            }
+          ],
+          "comparative": "nachdenklicher",
+          "superlative": "am nachdenklichsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "fazit"
+          ],
+          "explanation": "Dopo «zum einen» e «zum anderen» viene subito il verbo.",
+          "prompt": "«Da un lato il bilancio è buono, dall'altro mancano i soldi.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Zum einen das Fazit ist gut, zum anderen fehlt Geld.",
+            "Zum einen ist das Fazit gut, zum anderen fehlt Geld.",
+            "Zum einen ist das Fazit gut, zum anderen Geld fehlt.",
+            "Zum eins ist das Fazit gut, zum zwei fehlt Geld."
+          ],
+          "answer": 1,
+          "id": "alles-in-allem-c-fazit",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "gesichtspunkt",
+            "abwaegen"
+          ],
+          "explanation": "«dennoch» è un avverbio: dopo viene il verbo.",
+          "prompt": "«Il punto è difficile, tuttavia bisogna soppesare tutto.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Der Gesichtspunkt ist schwierig; dennoch man muss alles abwägen.",
+            "Der Gesichtspunkt ist schwierig; obwohl muss man alles abwägen.",
+            "Der Gesichtspunkt ist schwierig; trotz muss man alles abwägen.",
+            "Der Gesichtspunkt ist schwierig; dennoch muss man alles abwägen."
+          ],
+          "answer": 3,
+          "id": "alles-in-allem-c-gesichtspunkt",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "connector-concessive-adverbs"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "nachdenklich"
+          ],
+          "explanation": "«nachdenklich machen» = fare riflettere.",
+          "prompt": "Che cosa vuol dire «Alles in allem hat mich der Film nachdenklich gemacht»?",
+          "optionsIn": "known",
+          "options": [
+            "Tutto sommato il film mi ha fatto riflettere.",
+            "Tutto sommato il film mi ha annoiato.",
+            "Fra tutte le cose, solo il film mi ha fatto pensare.",
+            "Il film mi ha fatto pensare a tutto il resto."
+          ],
+          "answer": 0,
+          "id": "alles-in-allem-c-nachdenklich",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "einbeziehen"
+          ],
+          "explanation": "«einbeziehen» è separabile: «beziehen … ein».",
+          "prompt": "Wir ___ alle in die Entscheidung ein. (coinvolgere, presente)",
+          "answers": [
+            "beziehen"
+          ],
+          "full": "Wir beziehen alle in die Entscheidung ein.",
+          "id": "alles-in-allem-f-einbeziehen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "abrunden"
+          ],
+          "explanation": "Participio di un verbo separabile: «abgerundet».",
+          "prompt": "Ein kurzer Spaziergang hat den Tag ___. (completare, participio)",
+          "answers": [
+            "abgerundet"
+          ],
+          "full": "Ein kurzer Spaziergang hat den Tag abgerundet.",
+          "id": "alles-in-allem-f-abrunden",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "abrundet",
+            "gerundet"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "ausgewogen",
+            "zusammenfassung"
+          ],
+          "explanation": "«zum einen …, zum anderen …».",
+          "prompt": "Zum einen ist die Zusammenfassung kurz, zum ___ ausgewogen. (seconda parte dell'elenco)",
+          "answers": [
+            "anderen"
+          ],
+          "full": "Zum einen ist die Zusammenfassung kurz, zum anderen ausgewogen.",
+          "id": "alles-in-allem-f-ausgewogen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "andere",
+            "anderem",
+            "zweiten"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "schlussfolgerung",
+            "ueberblick"
+          ],
+          "explanation": "«dennoch» in prima posizione, poi il verbo.",
+          "prompt": "Ciononostante la conclusione è chiara: ci manca una visione d'insieme.",
+          "answers": [
+            "Dennoch ist die Schlussfolgerung klar: uns fehlt ein Überblick.",
+            "Dennoch ist die Schlussfolgerung klar: uns fehlt der Überblick.",
+            "Dennoch ist die Schlussfolgerung klar: wir haben keinen Überblick.",
+            "Dennoch ist die Schlussfolgerung klar; uns fehlt ein Überblick.",
+            "Dennoch ist die Schlussfolgerung klar; uns fehlt der Überblick.",
+            "Dennoch ist die Schlussfolgerung klar; wir haben keinen Überblick.",
+            "Trotzdem ist die Schlussfolgerung klar: uns fehlt ein Überblick.",
+            "Trotzdem ist die Schlussfolgerung klar: uns fehlt der Überblick.",
+            "Trotzdem ist die Schlussfolgerung klar: wir haben keinen Überblick.",
+            "Trotzdem ist die Schlussfolgerung klar; uns fehlt ein Überblick.",
+            "Trotzdem ist die Schlussfolgerung klar; uns fehlt der Überblick.",
+            "Trotzdem ist die Schlussfolgerung klar; wir haben keinen Überblick."
+          ],
+          "full": "Dennoch ist die Schlussfolgerung klar: uns fehlt ein Überblick.",
+          "id": "alles-in-allem-t-schlussfolgerung",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "connector-concessive-adverbs"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "leitfaden",
+            "denkanstoss"
+          ],
+          "explanation": "«kein …, sondern …» corregge.",
+          "prompt": "Il testo non è una guida, ma uno spunto di riflessione.",
+          "answers": [
+            "Der Text ist kein Leitfaden, sondern ein Denkanstoß.",
+            "Dieser Text ist kein Leitfaden, sondern ein Denkanstoß."
+          ],
+          "full": "Der Text ist kein Leitfaden, sondern ein Denkanstoß.",
+          "id": "alles-in-allem-t-leitfaden",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "eroertern",
+            "abschliessend"
+          ],
+          "explanation": "La causa in un nome: «aufgrund der Zeit», «aus Zeitgründen».",
+          "prompt": "Per motivi di tempo, in conclusione discutiamo a fondo un solo aspetto.",
+          "answers": [
+            "Aufgrund der Zeit erörtern wir abschließend nur einen Aspekt.",
+            "Aufgrund der Zeit erörtern wir abschließend nur einen Gesichtspunkt.",
+            "Wegen der Zeit erörtern wir abschließend nur einen Aspekt.",
+            "Wegen der Zeit erörtern wir abschließend nur einen Gesichtspunkt.",
+            "Abschließend erörtern wir aufgrund der Zeit nur einen Aspekt.",
+            "Abschließend erörtern wir aufgrund der Zeit nur einen Gesichtspunkt.",
+            "Abschließend erörtern wir wegen der Zeit nur einen Aspekt.",
+            "Abschließend erörtern wir wegen der Zeit nur einen Gesichtspunkt.",
+            "Aus Zeitgründen erörtern wir abschließend nur einen Aspekt.",
+            "Aus Zeitgründen erörtern wir abschließend nur einen Gesichtspunkt.",
+            "Abschließend erörtern wir aus Zeitgründen nur einen Aspekt.",
+            "Abschließend erörtern wir aus Zeitgründen nur einen Gesichtspunkt."
+          ],
+          "full": "Aufgrund der Zeit erörtern wir abschließend nur einen Aspekt.",
+          "id": "alles-in-allem-t-eroertern",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "nominalisation-cause-contrast"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "zusammenfassung",
+            "im-grossen-und-ganzen"
+          ],
+          "explanation": "Le parti fisse «im Großen und Ganzen» occupano il primo posto, poi il verbo.",
+          "prompt": "Nel complesso il riassunto è corretto, ma troppo breve.",
+          "words": [
+            "sie",
+            "ist",
+            "und",
+            "kurz",
+            "Im",
+            "Ganzen",
+            "Großen",
+            "Zusammenfassung",
+            "stimmt",
+            "zu",
+            "aber",
+            "die"
+          ],
+          "answer": [
+            "Im",
+            "Großen",
+            "und",
+            "Ganzen",
+            "stimmt",
+            "die",
+            "Zusammenfassung",
+            "aber",
+            "sie",
+            "ist",
+            "zu",
+            "kurz"
+          ],
+          "orders": [
+            [
+              "Die",
+              "Zusammenfassung",
+              "stimmt",
+              "im",
+              "Großen",
+              "und",
+              "Ganzen",
+              "aber",
+              "sie",
+              "ist",
+              "zu",
+              "kurz"
+            ]
+          ],
+          "id": "alles-in-allem-r-zusammenfassung",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "denkanstoss"
+          ],
+          "explanation": "«trotz» + genitivo: nominalizzazione della concessiva.",
+          "prompt": "Trotz delle difficoltà ci ha dato uno spunto di riflessione. (lui)",
+          "words": [
+            "einen",
+            "Trotz",
+            "hat",
+            "der",
+            "Schwierigkeiten",
+            "gegeben",
+            "uns",
+            "er",
+            "Denkanstoß"
+          ],
+          "answer": [
+            "Trotz",
+            "der",
+            "Schwierigkeiten",
+            "hat",
+            "er",
+            "uns",
+            "einen",
+            "Denkanstoß",
+            "gegeben"
+          ],
+          "orders": [
+            [
+              "Er",
+              "hat",
+              "uns",
+              "trotz",
+              "der",
+              "Schwierigkeiten",
+              "einen",
+              "Denkanstoß",
+              "gegeben"
+            ],
+            [
+              "Er",
+              "hat",
+              "uns",
+              "einen",
+              "Denkanstoß",
+              "trotz",
+              "der",
+              "Schwierigkeiten",
+              "gegeben"
+            ]
+          ],
+          "id": "alles-in-allem-r-denkanstoss",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "nominalisation-cause-contrast"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "ueberblick",
+            "fazit"
+          ],
+          "explanation": "«zwar …, aber …» concede e poi corregge.",
+          "spoken": "Mein Fazit: Zwar fehlt noch der Überblick, aber im Großen und Ganzen sind wir auf dem richtigen Weg.",
+          "options": [
+            "Abbiamo una visione d'insieme, ma stiamo sbagliando strada.",
+            "Non abbiamo né la visione d'insieme né la strada giusta.",
+            "La visione d'insieme manca ancora, ma nel complesso siamo sulla strada giusta.",
+            "Il mio bilancio è negativo perché ci siamo persi."
+          ],
+          "answer": 2,
+          "id": "alles-in-allem-h-ueberblick",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "abwaegen",
+            "gesichtspunkt"
+          ],
+          "explanation": "«nicht zuletzt» = non da ultimo.",
+          "spoken": "Nicht zuletzt muss man die Gesichtspunkte sorgfältig abwägen.",
+          "answers": [
+            "Nicht zuletzt muss man die Gesichtspunkte sorgfältig abwägen."
+          ],
+          "id": "alles-in-allem-d-abwaegen",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "abwaegen"
+          ],
+          "explanation": "Testo inventato. «zum einen …, zum anderen», «dennoch», «alles in allem» ordinano il ragionamento. «sie hätten … gemerkt» è Konjunktiv II al posto del Konjunktiv I.",
+          "passage": "Weniger besitzen, mehr leben? Immer mehr Menschen räumen ihre Wohnung aus und behalten nur, was sie wirklich brauchen. Zum einen klingt das vernünftig. Wer weniger besitzt, muss weniger putzen, suchen und bezahlen. Zum anderen bleibt mehr Zeit für Freunde, für die Familie oder für ein Ehrenamt. Manche sagen, sie hätten erst ohne die vollen Schränke gemerkt, was ihnen Freude macht. Dennoch darf man nicht vergessen, dass Verzicht leichter ist, wenn man wählen kann. Wer wenig Geld hat, lebt nicht freiwillig bescheiden. Außerdem kann auch das Aufräumen zum Wettbewerb werden: Dann zählt nicht mehr, wie man lebt, sondern wie leer das Zimmer aussieht. Und ein altes Erbstück, das Platz wegnimmt, ist vielleicht trotzdem kostbar, weil es an jemanden erinnert. Am Ende muss jeder selbst abwägen. Weniger Dinge machen nicht automatisch glücklich, aber sie können den Blick frei machen. Das Wichtigste ist wohl, sich ab und zu zu fragen, wozu man etwas behält. Alles in allem gilt: Es geht nicht um die Zahl der Sachen, sondern darum, was man aus der gewonnenen Zeit macht. Wer darauf keine Antwort hat, dem hilft auch ein leerer Schrank nicht.",
+          "questions": [
+            {
+              "prompt": "Quale vantaggio di avere meno cose nomina il testo?",
+              "options": [
+                "Si guadagnano più soldi con il lavoro.",
+                "Si ha più tempo per le persone e per il volontariato.",
+                "Si trova una casa più grande senza spendere."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Perché la rinuncia non è uguale per tutti?",
+              "options": [
+                "Perché chi ha pochi soldi non sceglie di vivere con poco.",
+                "Perché chi è ricco non riesce mai a rinunciare a nulla.",
+                "Perché gli oggetti vecchi non si possono buttare via."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa si può dedurre sui vecchi oggetti di famiglia?",
+              "options": [
+                "Vanno sempre tolti di mezzo per primi.",
+                "Costano sempre molto denaro da rivendere.",
+                "Possono valere per i ricordi, anche se occupano spazio."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Qual è la conclusione dell'autore?",
+              "options": [
+                "Conta il numero delle cose che si possiedono.",
+                "Conta che cosa si fa con il tempo guadagnato.",
+                "Chi ha l'armadio vuoto è per forza felice."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "alles-in-allem-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

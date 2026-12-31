@@ -138,7 +138,7 @@ describe('the it-de spine in the repository', () => {
 
   it('has the 59 points of the A1 syllabus and then the 10 of A2 batch 1, the 9 of batch 2 and the 10 of batch 3 and the 10 of batch 4 and the 10 of batch 5 and the 9 of batch 6 and the 9 of batch 7, then the 5 of B1 batch 1, each once, each after what it depends on', () => {
     const spine = GrammarSpineSchema.parse(raw)
-    expect(spine.points).toHaveLength(259)
+    expect(spine.points).toHaveLength(262)
     expect(spine.points.slice(59).map((p) => p.tag)).toEqual([
       'perfect-strong-participles', 'perfect-separable', 'perfect-without-ge', 'perfect-haben-or-sein', 'perfect-questions-negation',
       'subordinate-weil', 'subordinate-dass', 'subordinate-verb-cluster', 'subordinate-wenn', 'subordinate-first',
@@ -181,6 +181,7 @@ describe('the it-de spine in the repository', () => {
       'verb-prefix-inseparable', 'nominalisation-purpose-condition', 'concessive-w-auch-immer', 'double-infinitive', 'adjective-dative',
       'verb-prefix-variable', 'quantifiers-formal', 'loan-noun-plurals', 'article-use',
       'modal-subjective-past', 'passive-bekommen', 'adjective-special-forms', 'word-formation-nouns-more',
+      'verb-preposition-meaning', 'connector-clarify', 'word-order-postfield',
     ])
     const seen = new Set<string>()
     for (const p of spine.points) {

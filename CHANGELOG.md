@@ -6,6 +6,7 @@
 
 - German B2, unit 54 «Lingue e culture»: five lessons on «umfahren» and «umfahren» (verbs that separate or not, by stress), «etliche», «sämtliche», «jeglicher» and «lauter», the plurals «Zentren», «Lexika», «Klischees», the particles that set the tone, and the article that German leaves out, with 11 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
 - German B2, unit 55 «Storia e memoria»: five lessons on «sie muss es gewusst haben», «er bekam es geschenkt», reporting the past («sie sei geflohen»), adjectives that change shape («hoch», «dunkel», «lila», «Berliner»), and the gender of nouns by their ending, with 11 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
+- German B2, unit 56 «Quello che conta davvero»: five lessons on «bestehen aus / auf / in», «das heißt» and «und zwar», what may follow the closing verb («mehr gelernt als gedacht»), a farewell speech with fixed phrases, and a balanced conclusion, with 12 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
 
 ## [0.13.0] - 2026-12-31
 
