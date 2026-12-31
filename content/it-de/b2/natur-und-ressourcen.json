@@ -4,13 +4,19 @@
   "level": "B2",
   "id": "natur-und-ressourcen",
   "title": "Natura e risorse",
+  "review": {
+    "date": "2026-12-31",
+    "checker": "Second read by another language model (independent of the author); with the DWDS: «Ausmaß», «Beute», «Einsatzkraft», «Grundwasser», «Raubtier», «Ressource», «Rudel», «Verschwendung», «Verzicht», «angeboren», «auffangen», «bepflanzen», «bergen», «dritte», «einsparen», «entziehen», «schwinden», «zerlegen», «züchten», «gewachsen», «Biodiversität» and the phrase entries «ins Gras beißen», «zwei Fliegen mit einer Klappe schlagen», «sich fühlen wie ein Fisch im Wasser», «eine Schwalbe macht noch keinen Sommer», «Ruhe vor dem Sturm», «wie ein begossener Pudel», «wer Wind sät, wird Sturm ernten», «den Bock zum Gärtner machen», «nicht das Wasser reichen können», «da liegt der Hund begraben», «mit den Wölfen heulen»; with the Duden: «Verzicht», «dritte» (a capital as a noun) and the idioms under «Gras», «Fliege», «Fisch», «Ruhe», «Wind», «Wasser»; with Treccani: «pesce», «acqua», «lupo», «pecora», «cuoio», «cane»; with the De Mauro: «pesce», «cuoio»; the inseparable prefixes, «zum Schutz» and «bei Regen», «was auch immer», the double infinitive, the adjectives with the dative, the accepted answers, the wrong options, the translations and the other usages judged by the reader, no grammar page opened for them; not checked by a native speaker",
+    "fixed": 17,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "wenn-alles-vertrocknet",
       "title": "Quando tutto si secca",
       "canDo": "So spiegare che cosa succede a un terreno.",
       "topic": "public",
-      "grammar": "I prefissi «be-», «ent-», «er-», «ver-» e «zer-» non portano l'accento e non si staccano mai: «Der Boden vertrocknet», non «trocknet … ver». Per questo il participio non ha «ge-»: «vertrocknet», «zerfallen», «entzogen». Il prefisso cambia il significato. «zer-» = a pezzi: «zerreißen», «zerlegen». «ent-» = via da: «entziehen». «be-» porta l'azione su un oggetto all'accusativo: «Bäume pflanzen», ma «den Acker bepflanzen». «er-» indica spesso un risultato: «erwärmen» = rendere caldo, «ermöglichen» = rendere possibile. «ver-» indica spesso un cambiamento, non di rado in peggio: «vertrocknen», «vergiften». Sono tendenze, non regole: ogni verbo va imparato con il suo significato.",
+      "grammar": "I prefissi «be-», «ent-», «er-», «ver-» e «zer-» non portano l'accento e non si staccano mai: «Der Boden vertrocknet», non «trocknet … ver». Per questo il participio non ha «ge-»: «vertrocknet», «zerfallen», «entzogen». Il prefisso cambia il significato. «zer-» = a pezzi: «zerreißen», «zerlegen». «ent-» = via da: «entziehen». «be-» cambia spesso l'oggetto all'accusativo: in «Bäume pflanzen» sono gli alberi, in «den Acker bepflanzen» è il campo. «er-» indica spesso un risultato: «erwärmen» = rendere caldo, «ermöglichen» = rendere possibile. «ver-» indica spesso un cambiamento, non di rado in peggio: «vertrocknen», «vergiften». Sono tendenze, non regole: ogni verbo va imparato con il suo significato.",
       "grammarTag": "verb-prefix-inseparable",
       "intro": {
         "text": "be-, ent-, er-, ver-, zer-: mai staccati, mai «ge-». «zer-» = a pezzi, «ent-» = via, «be-» + accusativo.",
@@ -382,7 +388,7 @@
             "bepflanzen"
           ],
           "explanation": "«be-» resta attaccato: «er bepflanzt den Acker». Quello che si pianta si dice con «mit».",
-          "prompt": "Der Bauer ___ den Acker mit Kartoffeln. (bepflanzen)",
+          "prompt": "Der Bauer ___ den Acker mit Kartoffeln. (bepflanzen, presente)",
           "answers": [
             "bepflanzt"
           ],
@@ -412,7 +418,9 @@
             "Die Wurzeln vom Baum sind vertrocknet.",
             "Die Wurzeln vom Baum vertrockneten.",
             "Die Wurzeln von dem Baum sind vertrocknet.",
-            "Die Wurzeln von dem Baum vertrockneten."
+            "Die Wurzeln von dem Baum vertrockneten.",
+            "Die Baumwurzeln sind vertrocknet.",
+            "Die Baumwurzeln vertrockneten."
           ],
           "full": "Die Wurzeln des Baumes sind vertrocknet.",
           "id": "wenn-alles-vertrocknet-t-vertrocknen",
@@ -666,7 +674,7 @@
             "gift",
             "bepflanzen"
           ],
-          "explanation": "«hat den Boden zerstört»: «zer-» = a pezzi, rovinato. Gli alberi verranno piantati adesso.",
+          "explanation": "«hat den Boden zerstört»: «zer-» = a pezzi, rovinato. Gli alberi la città li vuole piantare adesso.",
           "spoken": "Auf diesem Acker wächst seit Jahren nichts mehr. Das Gift aus der Fabrik hat den Boden zerstört. Jetzt will die Stadt ihn mit Bäumen bepflanzen.",
           "options": [
             "Il campo dà ogni anno buoni frutti.",
@@ -701,7 +709,7 @@
       "title": "Per proteggere le specie",
       "canDo": "So spiegare lo scopo e le condizioni di un provvedimento.",
       "topic": "public",
-      "grammar": "Cartelli, leggi e giornali preferiscono un nome a una frase intera. Lo scopo: «zum» / «zur» + nome, spesso con un genitivo. «zum Schutz der Bienen» = um die Bienen zu schützen; «zur Erhaltung des Waldes» = um den Wald zu erhalten. La condizione: «bei» + dativo = se, quando. «Bei Regen bleibt der Park geschlossen» = wenn es regnet. Quello che manca: «ohne» + accusativo, di solito senza articolo. «Ohne Hilfe schaffen wir das nicht» = wenn uns niemand hilft. Attenzione: qui l'italiano «per» non è «für». Non si dice «für den Schutz die Bienen», ma «zum Schutz der Bienen». Nel parlato si usa di più la frase con «um … zu» o «wenn».",
+      "grammar": "Cartelli, leggi e giornali preferiscono un nome a una frase intera. Lo scopo: «zum» / «zur» + nome, spesso con un genitivo. «zum Schutz der Bienen» = um die Bienen zu schützen; «zur Erhaltung des Waldes» = um den Wald zu erhalten. La condizione: «bei» + dativo = se, quando. «Bei Regen bleibt der Park geschlossen» = wenn es regnet. Quello che manca: «ohne» + accusativo, di solito senza articolo. «Ohne Hilfe schaffen wir das nicht» = wenn uns niemand hilft. Per lo scopo si usa di solito «zum» / «zur»; anche «für den Schutz der Bienen» è giusto. In tutti e due i casi il secondo nome sta al genitivo: «der Bienen», non «die Bienen». Nel parlato si usa di più la frase con «um … zu» o «wenn».",
       "grammarTag": "nominalisation-purpose-condition",
       "intro": {
         "text": "Scopo: «zum» / «zur» + nome (+ genitivo). Condizione: «bei» + dativo. Mancanza: «ohne» + accusativo, senza articolo.",
@@ -1194,15 +1202,27 @@
             "Zur Erhaltung der Artenvielfalt braucht man Geld.",
             "Zur Erhaltung der Artenvielfalt braucht es Geld.",
             "Zur Erhaltung der Artenvielfalt brauchen wir Geld.",
+            "Zur Erhaltung der Biodiversität braucht man Geld.",
+            "Zur Erhaltung der Biodiversität braucht es Geld.",
+            "Zur Erhaltung der Biodiversität brauchen wir Geld.",
             "Für die Erhaltung der Artenvielfalt braucht man Geld.",
             "Für die Erhaltung der Artenvielfalt braucht es Geld.",
             "Für die Erhaltung der Artenvielfalt brauchen wir Geld.",
+            "Für die Erhaltung der Biodiversität braucht man Geld.",
+            "Für die Erhaltung der Biodiversität braucht es Geld.",
+            "Für die Erhaltung der Biodiversität brauchen wir Geld.",
             "Man braucht Geld zur Erhaltung der Artenvielfalt.",
+            "Man braucht Geld zur Erhaltung der Biodiversität.",
             "Man braucht Geld für die Erhaltung der Artenvielfalt.",
+            "Man braucht Geld für die Erhaltung der Biodiversität.",
             "Es braucht Geld zur Erhaltung der Artenvielfalt.",
+            "Es braucht Geld zur Erhaltung der Biodiversität.",
             "Es braucht Geld für die Erhaltung der Artenvielfalt.",
+            "Es braucht Geld für die Erhaltung der Biodiversität.",
             "Wir brauchen Geld zur Erhaltung der Artenvielfalt.",
-            "Wir brauchen Geld für die Erhaltung der Artenvielfalt."
+            "Wir brauchen Geld zur Erhaltung der Biodiversität.",
+            "Wir brauchen Geld für die Erhaltung der Artenvielfalt.",
+            "Wir brauchen Geld für die Erhaltung der Biodiversität."
           ],
           "full": "Zur Erhaltung der Artenvielfalt braucht man Geld.",
           "id": "zum-schutz-der-arten-t-artenvielfalt",
@@ -1215,7 +1235,7 @@
             "zweck"
           ],
           "explanation": "«zu welchem Zweck?» = a che scopo? La risposta può essere «zum Schutz der Tiere».",
-          "prompt": "«A che scopo contano gli uccelli?» Quale parola manca? «Zu welchem ___ zählen sie die Vögel?»",
+          "prompt": "«A che scopo si contano gli uccelli?» Quale parola manca? «Zu welchem ___ zählt man die Vögel?»",
           "optionsIn": "learned",
           "options": [
             "Zweck",
@@ -1372,7 +1392,7 @@
       "grammar": "«Qualunque cosa», «chiunque», «per quanto»: il tedesco usa una parola interrogativa + «auch» o «auch immer». «Was auch immer passiert, ich bleibe hier» = qualunque cosa succeda. «Wie sehr wir auch sparen, das Wasser reicht nicht» = per quanto risparmiamo. «auch immer» sta di solito subito dopo la parola interrogativa, «auch» da solo sta dopo il soggetto. Il verbo va in fondo e resta all'indicativo: niente congiuntivo come in italiano. Attenzione alla principale: dopo la virgola comincia da capo, con il soggetto o un'altra parola prima del verbo. «…, ich bleibe hier», non «…, bleibe ich hier». Nel parlato si sente anche «egal, was passiert».",
       "grammarTag": "concessive-w-auch-immer",
       "intro": {
-        "text": "W- + «auch (immer)» + verb in fondo, all'indicativo. Dopo la virgola la principale comincia da capo: «…, ich bleibe hier».",
+        "text": "W- + «auch (immer)» + verbo in fondo, all'indicativo. Dopo la virgola la principale comincia da capo: «…, ich bleibe hier».",
         "examples": [
           {
             "text": "Was auch immer passiert, ich bleibe hier.",
@@ -1725,7 +1745,7 @@
           "activity": "writing",
           "others": [
             "sehr",
-            "immer",
+            "aber",
             "so"
           ]
         },
@@ -1748,7 +1768,9 @@
             "Es muss nachhaltig sein, was auch immer wir kaufen.",
             "Es muss nachhaltig sein, was wir auch kaufen.",
             "Es muss nachhaltig sein, was immer wir kaufen.",
-            "Es muss nachhaltig sein, was wir auch immer kaufen."
+            "Es muss nachhaltig sein, was wir auch immer kaufen.",
+            "Egal, was wir kaufen, es muss nachhaltig sein.",
+            "Egal, was wir kaufen, das muss nachhaltig sein."
           ],
           "full": "Was auch immer wir kaufen, es muss nachhaltig sein.",
           "id": "wie-sehr-wir-auch-sparen-t-nachhaltig",
@@ -1856,7 +1878,8 @@
             "Wie sehr er auch kämpft, die Hoffnung schwindet.",
             "So sehr er auch kämpft, die Hoffnung schwindet.",
             "Die Hoffnung schwindet, wie sehr er auch kämpft.",
-            "Die Hoffnung schwindet, so sehr er auch kämpft."
+            "Die Hoffnung schwindet, so sehr er auch kämpft.",
+            "Egal, wie sehr er kämpft, die Hoffnung schwindet."
           ],
           "full": "Wie sehr er auch kämpft, die Hoffnung schwindet.",
           "id": "wie-sehr-wir-auch-sparen-t-schwinden",
@@ -2353,7 +2376,7 @@
           "examples": [
             {
               "text": "Die Feuerwehr barg drei Menschen aus dem Haus.",
-              "translation": "I vigili del fuoco misero in salvo tre persone dalla casa."
+              "translation": "I vigili del fuoco trassero in salvo tre persone dalla casa."
             },
             {
               "text": "Das Auto wurde aus dem See geborgen.",
@@ -2687,6 +2710,8 @@
           "answers": [
             "Sie können das Auto erst morgen bergen.",
             "Sie können den Wagen erst morgen bergen.",
+            "Sie können erst morgen das Auto bergen.",
+            "Sie können erst morgen den Wagen bergen.",
             "Das Auto können sie erst morgen bergen.",
             "Den Wagen können sie erst morgen bergen.",
             "Erst morgen können sie das Auto bergen.",
@@ -3183,6 +3208,17 @@
               "fremd",
               "sind",
               "nach"
+            ],
+            [
+              "auch",
+              "Dinge",
+              "die",
+              "ihnen",
+              "fremd",
+              "sind",
+              "ahmen",
+              "Kinder",
+              "nach"
             ]
           ],
           "id": "dem-menschen-nicht-gewachsen-r-nachahmen",
@@ -3386,7 +3422,7 @@
             "ausweichen"
           ],
           "explanation": "Il testo è inventato. «dem Wolf nicht gewachsen» e «Ihr ist bewusst» hanno il dativo. «Wie sehr sie auch aufpasst» = per quanto stia attenta; dopo la virgola la principale comincia da capo. «hat … laufen sehen» ha due infiniti in fondo.",
-          "passage": "Dreißig Jahre lang gab es in unserem Tal keine Wölfe. Im letzten Winter hat ein Mann beim Wandern ein Rudel aus fünf Tieren gesehen. Seitdem spricht das ganze Dorf darüber. Drei Menschen sagen hier, was sie davon halten. Frau Moser hat vierzig Kühe. Im Mai hat sie zwei junge Tiere verloren. Wie sehr sie auch aufpasst, nachts ist sie dem Wolf nicht gewachsen. Ihr ist bewusst, dass er nur seinem Instinkt folgt. Aber auch Kühe sind Lebewesen, sagt sie. Zum Schutz ihrer Tiere hat sie jetzt zwei große Hunde gekauft. Herr Lang ist Forscher und zählt die Wölfe. Für ihn ist ihre Rückkehr eine gute Nachricht. Ohne Raubtiere leben im Wald immer mehr Hasen, und die jungen Bäume haben keine Chance. Dem Menschen weichen die Wölfe aus, sagt er. Trotzdem versteht er die Sorgen der Bauern. Der dritte ist Paul, der das Rudel gesehen hat. Er hat die Wölfe ganz ruhig über den Schnee laufen sehen. Angst hatte er keine, aber gleichgültig waren ihm die Tiere auch nicht. Seit diesem Tag geht er leiser durch den Wald. Eine einfache Lösung kennt keiner von ihnen. Was auch immer die Politik entscheidet, jemand wird unzufrieden sein. Im Herbst treffen sich alle im Dorf. Dann soll über höhere Mauern und mehr Geld für die Bauern gesprochen werden.",
+          "passage": "Dreißig Jahre lang gab es in unserem Tal keine Wölfe. Im letzten Winter hat ein Mann beim Wandern ein Rudel aus fünf Tieren gesehen. Seitdem spricht das ganze Dorf darüber. Drei Menschen sagen hier, was sie davon halten. Frau Moser hat vierzig Kühe. Im Mai hat sie zwei junge Tiere verloren. Wie sehr sie auch aufpasst, nachts ist sie dem Wolf nicht gewachsen. Ihr ist bewusst, dass er nur seinem Instinkt folgt. Aber auch Kühe sind Lebewesen, sagt sie. Zum Schutz ihrer Tiere hat sie jetzt zwei große Hunde gekauft. Herr Lang ist Forscher und zählt die Wölfe. Für ihn ist ihre Rückkehr eine gute Nachricht. Ohne Raubtiere leben im Wald jedes Jahr mehr Tiere, und die jungen Bäume haben keine Chance. Dem Menschen weichen die Wölfe aus, sagt er. Trotzdem versteht er die Sorgen der Bauern. Der Dritte ist Paul, der das Rudel gesehen hat. Er hat die Wölfe ganz ruhig über den Schnee laufen sehen. Angst hatte er keine, aber gleichgültig waren ihm die Tiere auch nicht. Seit diesem Tag geht er leiser durch den Wald. Eine einfache Lösung kennt keiner von ihnen. Was auch immer die Politik entscheidet, jemand wird unzufrieden sein. Im Herbst treffen sich alle im Dorf. Dann soll über besseren Schutz und mehr Geld für die Bauern gesprochen werden.",
           "questions": [
             {
               "prompt": "Che cosa ha fatto la signora Moser per proteggere le mucche?",
@@ -3398,7 +3434,7 @@
               "answer": 1
             },
             {
-              "prompt": "Perché per Herr Lang il ritorno dei lupi è positivo?",
+              "prompt": "Perché per il signor Lang il ritorno dei lupi è positivo?",
               "options": [
                 "Perché così gli alberi giovani crescono meglio.",
                 "Perché i lupi portano turisti nella valle.",
