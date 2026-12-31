@@ -4,6 +4,12 @@
   "level": "B2",
   "id": "geschichte-und-erinnerung",
   "title": "Storia e memoria",
+  "review": {
+    "date": "2026-12-31",
+    "checker": "Self-review by the author model (a second pass, NOT an independent reader): every exercise solved without the key; noun genders, plurals, preterites and participles of the new words compared with the German Wiktionary; the register of «der Zahn der Zeit» corrected from it, other idiom registers only partly checked; usage, accepted answers, wrong options and translations judged by the same model; not checked by a native speaker",
+    "fixed": 10,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "sie-muss-es-gewusst-haben",
@@ -482,7 +488,14 @@
             "Bei der Ausgrabung haben sie ein Grab ausgegraben.",
             "Man hat bei der Ausgrabung ein Grab ausgegraben.",
             "Sie haben bei der Ausgrabung ein Grab ausgegraben.",
-            "Bei der Ausgrabung wurde ein Grab ausgegraben."
+            "Bei der Ausgrabung wurde ein Grab ausgegraben.",
+            "Während der Ausgrabung hat man ein Grab ausgegraben.",
+            "Während der Ausgrabung haben sie ein Grab ausgegraben.",
+            "Bei der Ausgrabung grub man ein Grab aus.",
+            "Bei den Ausgrabungen hat man ein Grab ausgegraben.",
+            "Bei den Ausgrabungen haben sie ein Grab ausgegraben.",
+            "Während den Ausgrabungen hat man ein Grab ausgegraben.",
+            "Während den Ausgrabungen haben sie ein Grab ausgegraben."
           ],
           "full": "Bei der Ausgrabung hat man ein Grab ausgegraben.",
           "id": "sie-muss-es-gewusst-haben-t-ausgrabung",
@@ -1115,7 +1128,9 @@
             "Die Nachkommen bekamen das Haus vererbt.",
             "Die Nachkommen haben das Haus vererbt bekommen.",
             "Den Nachkommen wurde das Haus vererbt.",
-            "Das Haus wurde den Nachkommen vererbt."
+            "Den Nachkommen ist das Haus vererbt worden.",
+            "Das Haus wurde den Nachkommen vererbt.",
+            "Das Haus ist den Nachkommen vererbt worden."
           ],
           "full": "Die Nachkommen bekamen das Haus vererbt.",
           "id": "er-bekam-es-geschenkt-t-nachkomme",
@@ -1139,7 +1154,21 @@
             "Sie hat ein Andenken an ihren Opa geschenkt bekommen.",
             "Sie hat ein Andenken an ihren Opa als Geschenk bekommen.",
             "Ihr wurde ein Andenken an ihren Großvater geschenkt.",
-            "Ihr wurde ein Andenken an ihren Opa geschenkt."
+            "Ihr wurde ein Andenken an ihren Opa geschenkt.",
+            "Ihr ist ein Andenken an ihren Großvater geschenkt worden.",
+            "Ihr ist ein Andenken an ihren Opa geschenkt worden.",
+            "Sie hat ein Andenken von ihrem Großvater geschenkt bekommen.",
+            "Sie hat ein Andenken von ihrem Großvater als Geschenk bekommen.",
+            "Sie hat ein Andenken von ihrem Opa geschenkt bekommen.",
+            "Sie hat ein Andenken von ihrem Opa als Geschenk bekommen.",
+            "Sie hat von ihrem Großvater ein Andenken geschenkt bekommen.",
+            "Sie hat von ihrem Großvater ein Andenken als Geschenk bekommen.",
+            "Sie hat von ihrem Opa ein Andenken geschenkt bekommen.",
+            "Sie hat von ihrem Opa ein Andenken als Geschenk bekommen.",
+            "Sie bekam ein Andenken von ihrem Großvater geschenkt.",
+            "Sie bekam ein Andenken von ihrem Großvater als Geschenk.",
+            "Sie bekam ein Andenken von ihrem Opa geschenkt.",
+            "Sie bekam ein Andenken von ihrem Opa als Geschenk."
           ],
           "full": "Sie hat ein Andenken an ihren Großvater geschenkt bekommen.",
           "id": "er-bekam-es-geschenkt-t-andenken",
@@ -1206,6 +1235,18 @@
               "ein",
               "kostbares",
               "Erbstück",
+              "geschenkt",
+              "bekommen"
+            ],
+            [
+              "Sie",
+              "hat",
+              "ein",
+              "kostbares",
+              "Erbstück",
+              "von",
+              "ihrer",
+              "Tante",
               "geschenkt",
               "bekommen"
             ]
@@ -1800,7 +1841,13 @@
             "In der Nachkriegszeit herrschte Not und Elend.",
             "In der Nachkriegszeit herrschte Elend und Not.",
             "Not und Elend gab es in der Nachkriegszeit.",
-            "Elend und Not gab es in der Nachkriegszeit."
+            "Elend und Not gab es in der Nachkriegszeit.",
+            "Nach dem Krieg gab es Not und Elend.",
+            "Nach dem Krieg gab es Elend und Not.",
+            "Nach dem Krieg herrschten Not und Elend.",
+            "Nach dem Krieg herrschten Elend und Not.",
+            "Nach dem Krieg herrschte Not und Elend.",
+            "Nach dem Krieg herrschte Elend und Not."
           ],
           "full": "In der Nachkriegszeit gab es Not und Elend.",
           "id": "sie-erzaehlte-sie-sei-geflohen-t-not",
@@ -1817,7 +1864,8 @@
           "prompt": "La riunificazione mise fine alla divisione.",
           "answers": [
             "Die Wiedervereinigung beendete die Teilung.",
-            "Die Wiedervereinigung hat die Teilung beendet."
+            "Die Wiedervereinigung hat die Teilung beendet.",
+            "Mit der Wiedervereinigung endete die Teilung."
           ],
           "full": "Die Wiedervereinigung beendete die Teilung.",
           "id": "sie-erzaehlte-sie-sei-geflohen-t-teilung",
@@ -2439,7 +2487,9 @@
             "Dieser Baustil ist typisch für mittelalterliche Städte.",
             "Dieser Baustil ist typisch für die mittelalterlichen Städte.",
             "Für mittelalterliche Städte ist dieser Baustil typisch.",
-            "Für die mittelalterlichen Städte ist dieser Baustil typisch."
+            "Für die mittelalterlichen Städte ist dieser Baustil typisch.",
+            "Dieser Baustil ist für mittelalterliche Städte typisch.",
+            "Dieser Baustil ist für die mittelalterlichen Städte typisch."
           ],
           "full": "Dieser Baustil ist typisch für mittelalterliche Städte.",
           "id": "das-hohe-luebecker-tor-t-baustil",
@@ -3114,6 +3164,17 @@
             "harmlose",
             "Lüge"
           ],
+          "orders": [
+            [
+              "Als",
+              "harmlose",
+              "Lüge",
+              "erwies",
+              "sich",
+              "das",
+              "Geheimnis"
+            ]
+          ],
           "id": "geheimnis-wagnis-reichtum-r-erweisen",
           "skill": "writing",
           "activity": "writing",
@@ -3196,7 +3257,7 @@
             "eigentum"
           ],
           "explanation": "Testo inventato. «seien», «wisse», «habe», «lasse»: parole riferite al Konjunktiv I. «muss … gespart haben», «kann … gewesen sein»: supposizioni.",
-          "passage": "Die Münzen im Keller. Bei der Renovierung eines alten Fachwerkhauses haben Arbeiter eine Truhe gefunden. Darin lagen vierzig Münzen aus Silber und ein Blatt Papier, auf dem fast nichts mehr zu lesen ist. Seit diesem Tag rätselt die ganze Straße über das Geheimnis. Im Museum hat eine Historikerin die Funde untersucht. Die ältesten Münzen, sagt sie, seien ungefähr dreihundert Jahre alt. Mehr wisse man noch nicht sicher. Wer die Truhe versteckt habe, lasse sich vielleicht nie klären. Ihr Besitzer muss etwas Geld gespart haben, reich kann er aber kaum gewesen sein, denn alle Münzen zusammen waren damals nicht viel wert. Vermutlich wollte er sein Eigentum in einer unsicheren Zeit schützen. Ein Nachbar erzählt, seine Großmutter habe immer von einem Schatz gesprochen. Damals habe man nur gelacht. Die Münzen bekommt das Museum als Leihgabe, denn sie gehören der Familie, der heute das Haus gehört. Die Familie hat erklärt, sie wolle die Funde bald ausstellen lassen, damit auch andere sie sehen können. Bis dahin liegen sie in einem Schrank, und nur die Historikerin darf sie anfassen.",
+          "passage": "Die Münzen im Keller. Bei der Renovierung eines alten Fachwerkhauses haben Arbeiter eine Truhe gefunden. Darin lagen vierzig Münzen aus Silber und ein Blatt Papier, auf dem fast nichts mehr zu lesen ist. Seit diesem Tag rätselt die ganze Straße über das Geheimnis. Die Besitzerin des Hauses war selbst überrascht, denn niemand in ihrer Familie hatte je von einer Truhe erzählt. Im Museum hat eine Historikerin die Funde untersucht. Die ältesten Münzen, sagt sie, seien ungefähr dreihundert Jahre alt. Mehr wisse man noch nicht sicher. Wer die Truhe versteckt habe, lasse sich vielleicht nie klären. Ihr Besitzer muss etwas Geld gespart haben. Reich kann er aber kaum gewesen sein, denn alle Münzen zusammen waren damals nicht viel wert. Vermutlich wollte er sein Eigentum in einer unsicheren Zeit schützen. Ein Nachbar erzählt, seine Großmutter habe immer von einem Schatz gesprochen. Damals habe man nur gelacht. Die Münzen bekommt das Museum als Leihgabe, denn sie gehören der Familie, der heute das Haus gehört. Die Familie hat erklärt, sie wolle die Funde bald ausstellen lassen, damit auch andere sie sehen können. Auch das Blatt soll noch einmal geprüft werden, vielleicht lässt sich darauf doch ein Name erkennen. Bis dahin liegen sie in einem Schrank, und nur die Historikerin darf sie anfassen.",
           "questions": [
             {
               "prompt": "Che cosa hanno trovato gli operai?",

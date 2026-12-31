@@ -4,6 +4,12 @@
   "level": "B2",
   "id": "was-wirklich-zaehlt",
   "title": "Quello che conta davvero",
+  "review": {
+    "date": "2026-12-31",
+    "checker": "Self-review by the author model (a second pass, NOT an independent reader): every exercise solved without the key; noun genders, plurals, preterites and participles of the new words compared with the German Wiktionary; the register of «mit Leib und Seele» corrected from it, other idiom registers only partly checked; usage, accepted answers, wrong options and translations judged by the same model; not checked by a native speaker",
+    "fixed": 22,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "bestehen-aus-auf-in",
@@ -452,7 +458,7 @@
             "basieren",
             "moral"
           ],
-          "explanation": "«basieren auf» + dativo; senza articolo si vede solo la preposizione.",
+          "explanation": "«basieren auf» + dativo.",
           "prompt": "Seine Moral basiert ___ Erfahrung. (preposizione)",
           "answers": [
             "auf"
@@ -531,7 +537,9 @@
           "prompt": "Lei si professa apertamente fedele ai suoi principi.",
           "answers": [
             "Sie bekennt sich offen zu ihren Prinzipien.",
-            "Sie bekennt sich offen zu ihren Grundsätzen."
+            "Sie bekennt sich offen zu ihren Grundsätzen.",
+            "Offen bekennt sie sich zu ihren Prinzipien.",
+            "Offen bekennt sie sich zu ihren Grundsätzen."
           ],
           "full": "Sie bekennt sich offen zu ihren Prinzipien.",
           "id": "bestehen-aus-auf-in-t-bekennen",
@@ -552,7 +560,13 @@
             "Ich habe grundsätzlich ein gutes Gewissen.",
             "Ich habe grundsätzlich ein reines Gewissen.",
             "Im Grunde habe ich ein gutes Gewissen.",
-            "Im Grunde habe ich ein reines Gewissen."
+            "Im Grunde habe ich ein reines Gewissen.",
+            "Im Prinzip habe ich ein gutes Gewissen.",
+            "Im Prinzip habe ich ein reines Gewissen.",
+            "Ich habe im Grunde ein gutes Gewissen.",
+            "Ich habe im Grunde ein reines Gewissen.",
+            "Ich habe im Prinzip ein gutes Gewissen.",
+            "Ich habe im Prinzip ein reines Gewissen."
           ],
           "full": "Grundsätzlich habe ich ein gutes Gewissen.",
           "id": "bestehen-aus-auf-in-t-gewissen",
@@ -1123,7 +1137,9 @@
             "Mit anderen Worten, all das ist sinnlos.",
             "Mit anderen Worten hat das alles keinen Sinn.",
             "Mit anderen Worten hat all das keinen Sinn.",
-            "Mit anderen Worten ist das alles sinnlos."
+            "Mit anderen Worten ist das alles sinnlos.",
+            "Das alles hat mit anderen Worten keinen Sinn.",
+            "All das hat mit anderen Worten keinen Sinn."
           ],
           "full": "Mit anderen Worten: das alles hat keinen Sinn.",
           "id": "das-heisst-und-zwar-t-mit-anderen-worten",
@@ -1162,7 +1178,10 @@
             "Schließlich hat die Vernunft gesiegt.",
             "Schließlich siegte die Vernunft.",
             "Die Vernunft hat am Ende gesiegt.",
-            "Die Vernunft hat schließlich gesiegt."
+            "Die Vernunft hat schließlich gesiegt.",
+            "Die Vernunft hat endlich gesiegt.",
+            "Endlich hat die Vernunft gesiegt.",
+            "Endlich siegte die Vernunft."
           ],
           "full": "Am Ende hat die Vernunft gesiegt.",
           "id": "das-heisst-und-zwar-t-vernunft",
@@ -1318,7 +1337,7 @@
       "title": "Ho imparato più di quanto pensassi",
       "canDo": "So dire che cosa mi rende soddisfatto e che cosa no.",
       "topic": "personal",
-      "grammar": "Dopo il verbo che chiude la frase possono stare alcune parti lunghe: il paragone con «als» o «wie» («Ich habe mehr gelernt als gedacht»), una frase subordinata, o un elenco («Ich habe alles dabei gehabt: Zeit, Ruhe und Freunde»). Si dice «mehr gearbeitet als er», non «mehr als er gearbeitet» nello stile curato, anche se entrambe si sentono. Il verbo che chiude non lascia però fuori un complemento breve e necessario.",
+      "grammar": "Dopo il verbo che chiude la frase possono stare alcune parti lunghe: il paragone con «als» o «wie» («Ich habe mehr gelernt als gedacht»), una frase subordinata, o un elenco («Ich habe alles dabei gehabt: Zeit, Ruhe und Freunde»). Di solito il paragone va dopo il verbo («mehr gearbeitet als er»), ma si dice anche «mehr als er gearbeitet». Un complemento breve e necessario, invece, resta prima del verbo.",
       "grammarTag": "word-order-postfield",
       "intro": {
         "text": "Paragone e frasi lunghe dopo il verbo finale.",
@@ -1657,9 +1676,7 @@
               "text": "Nach dem Projekt fühlte er sich erfüllt.",
               "translation": "Dopo il progetto si sentiva appagato."
             }
-          ],
-          "comparative": "erfüllter",
-          "superlative": "am erfülltesten"
+          ]
         }
       ],
       "exercises": [
@@ -1827,8 +1844,13 @@
           "answers": [
             "Sie hat mehr für ihre Selbstverwirklichung gearbeitet als für das Geld.",
             "Sie hat mehr für ihre Selbstverwirklichung gearbeitet als für Geld.",
+            "Sie hat mehr für ihre Selbstverwirklichung gearbeitet als fürs Geld.",
             "Sie hat für ihre Selbstverwirklichung mehr gearbeitet als für das Geld.",
-            "Sie hat für ihre Selbstverwirklichung mehr gearbeitet als für Geld."
+            "Sie hat für ihre Selbstverwirklichung mehr gearbeitet als für Geld.",
+            "Sie hat für ihre Selbstverwirklichung mehr gearbeitet als fürs Geld.",
+            "Sie hat für ihre Selbstverwirklichung mehr als für das Geld gearbeitet.",
+            "Sie hat für ihre Selbstverwirklichung mehr als für Geld gearbeitet.",
+            "Sie hat für ihre Selbstverwirklichung mehr als fürs Geld gearbeitet."
           ],
           "full": "Sie hat mehr für ihre Selbstverwirklichung gearbeitet als für das Geld.",
           "id": "mehr-gelernt-als-gedacht-t-selbstverwirklichung",
@@ -1909,6 +1931,15 @@
             "gedacht"
           ],
           "orders": [
+            [
+              "Die",
+              "Zufriedenheit",
+              "ist",
+              "früher",
+              "als",
+              "gedacht",
+              "gekommen"
+            ],
             [
               "Früher",
               "als",
@@ -2300,9 +2331,7 @@
               "text": "Mit gerührter Stimme dankte er.",
               "translation": "Ringraziò con voce commossa."
             }
-          ],
-          "comparative": "gerührter",
-          "superlative": "am gerührtesten"
+          ]
         },
         {
           "kind": "word",
@@ -2390,17 +2419,17 @@
           "items": [
             "in-erinnerung-rufen"
           ],
-          "explanation": "L'espressione è «in Erinnerung rufen».",
+          "explanation": "L'espressione è «in Erinnerung rufen»; si dice anche «in Erinnerung bringen».",
           "prompt": "Darf ich euch diesen Sommer in Erinnerung ___? (infinito)",
           "answers": [
-            "rufen"
+            "rufen",
+            "bringen"
           ],
           "full": "Darf ich euch diesen Sommer in Erinnerung rufen?",
           "id": "die-rede-zum-abschied-f-in-erinnerung-rufen",
           "skill": "writing",
           "activity": "writing",
           "others": [
-            "bringen",
             "nehmen",
             "setzen"
           ]
@@ -2456,7 +2485,10 @@
             "Alle waren von seiner Rede gerührt.",
             "Alle waren über seine Rede gerührt.",
             "Von seiner Rede waren alle gerührt.",
-            "Über seine Rede waren alle gerührt."
+            "Über seine Rede waren alle gerührt.",
+            "Alle waren gerührt von seiner Rede.",
+            "Alle waren gerührt über seine Rede.",
+            "Seine Rede hat alle gerührt."
           ],
           "full": "Alle waren von seiner Rede gerührt.",
           "id": "die-rede-zum-abschied-t-rede",
@@ -2490,9 +2522,11 @@
           "prompt": "Tutti si riunirono in un'atmosfera solenne.",
           "answers": [
             "Alle versammelten sich in feierlicher Stimmung.",
+            "Alle versammelten sich in einer feierlichen Stimmung.",
             "Alle versammelten sich in einer feierlichen Atmosphäre.",
             "Alle versammelten sich in feierlicher Atmosphäre.",
             "Alle haben sich in feierlicher Stimmung versammelt.",
+            "Alle haben sich in einer feierlichen Stimmung versammelt.",
             "Alle haben sich in einer feierlichen Atmosphäre versammelt.",
             "Alle haben sich in feierlicher Atmosphäre versammelt."
           ],
@@ -2579,6 +2613,20 @@
             "für",
             "seine",
             "Arbeit"
+          ],
+          "orders": [
+            [
+              "Herrn",
+              "Weber",
+              "dem",
+              "Kollegen",
+              "dankte",
+              "der",
+              "Redner",
+              "für",
+              "seine",
+              "Arbeit"
+            ]
           ],
           "id": "die-rede-zum-abschied-r-redner",
           "skill": "writing",
@@ -3001,17 +3049,16 @@
         {
           "type": "choice",
           "items": [
-            "gesichtspunkt",
-            "abwaegen"
+            "gesichtspunkt"
           ],
           "explanation": "«dennoch» è un avverbio: dopo viene il verbo.",
-          "prompt": "«Il punto è difficile, tuttavia bisogna soppesare tutto.» Quale frase è giusta?",
+          "prompt": "«Ogni aspetto è importante, tuttavia bisogna decidere.» Quale frase è giusta?",
           "optionsIn": "learned",
           "options": [
-            "Der Gesichtspunkt ist schwierig; dennoch man muss alles abwägen.",
-            "Der Gesichtspunkt ist schwierig; obwohl muss man alles abwägen.",
-            "Der Gesichtspunkt ist schwierig; trotz muss man alles abwägen.",
-            "Der Gesichtspunkt ist schwierig; dennoch muss man alles abwägen."
+            "Jeder Gesichtspunkt ist wichtig; dennoch man muss sich entscheiden.",
+            "Jeder Gesichtspunkt ist wichtig; obwohl muss man sich entscheiden.",
+            "Jeder Gesichtspunkt ist wichtig; trotz muss man sich entscheiden.",
+            "Jeder Gesichtspunkt ist wichtig; dennoch muss man sich entscheiden."
           ],
           "answer": 3,
           "id": "alles-in-allem-c-gesichtspunkt",
@@ -3105,15 +3152,15 @@
             "Dennoch ist die Schlussfolgerung klar: uns fehlt ein Überblick.",
             "Dennoch ist die Schlussfolgerung klar: uns fehlt der Überblick.",
             "Dennoch ist die Schlussfolgerung klar: wir haben keinen Überblick.",
-            "Dennoch ist die Schlussfolgerung klar; uns fehlt ein Überblick.",
-            "Dennoch ist die Schlussfolgerung klar; uns fehlt der Überblick.",
-            "Dennoch ist die Schlussfolgerung klar; wir haben keinen Überblick.",
+            "Dennoch ist die Schlussfolgerung klar: es fehlt uns ein Überblick.",
+            "Dennoch ist die Schlussfolgerung klar: es fehlt uns der Überblick.",
+            "Dennoch ist die Schlussfolgerung klar: der Überblick fehlt uns.",
             "Trotzdem ist die Schlussfolgerung klar: uns fehlt ein Überblick.",
             "Trotzdem ist die Schlussfolgerung klar: uns fehlt der Überblick.",
             "Trotzdem ist die Schlussfolgerung klar: wir haben keinen Überblick.",
-            "Trotzdem ist die Schlussfolgerung klar; uns fehlt ein Überblick.",
-            "Trotzdem ist die Schlussfolgerung klar; uns fehlt der Überblick.",
-            "Trotzdem ist die Schlussfolgerung klar; wir haben keinen Überblick."
+            "Trotzdem ist die Schlussfolgerung klar: es fehlt uns ein Überblick.",
+            "Trotzdem ist die Schlussfolgerung klar: es fehlt uns der Überblick.",
+            "Trotzdem ist die Schlussfolgerung klar: der Überblick fehlt uns."
           ],
           "full": "Dennoch ist die Schlussfolgerung klar: uns fehlt ein Überblick.",
           "id": "alles-in-allem-t-schlussfolgerung",
@@ -3157,6 +3204,12 @@
             "Abschließend erörtern wir wegen der Zeit nur einen Gesichtspunkt.",
             "Aus Zeitgründen erörtern wir abschließend nur einen Aspekt.",
             "Aus Zeitgründen erörtern wir abschließend nur einen Gesichtspunkt.",
+            "Aufgrund der Zeit erörtern wir zum Schluss nur einen Aspekt.",
+            "Aufgrund der Zeit erörtern wir zum Schluss nur einen Gesichtspunkt.",
+            "Wegen der Zeit erörtern wir zum Schluss nur einen Aspekt.",
+            "Wegen der Zeit erörtern wir zum Schluss nur einen Gesichtspunkt.",
+            "Zum Schluss erörtern wir aus Zeitgründen nur einen Aspekt.",
+            "Zum Schluss erörtern wir aus Zeitgründen nur einen Gesichtspunkt.",
             "Abschließend erörtern wir aus Zeitgründen nur einen Aspekt.",
             "Abschließend erörtern wir aus Zeitgründen nur einen Gesichtspunkt."
           ],
@@ -3228,7 +3281,7 @@
             "denkanstoss"
           ],
           "explanation": "«trotz» + genitivo: nominalizzazione della concessiva.",
-          "prompt": "Trotz delle difficoltà ci ha dato uno spunto di riflessione. (lui)",
+          "prompt": "Nonostante le difficoltà ci ha dato uno spunto di riflessione. (lui)",
           "words": [
             "einen",
             "Trotz",
@@ -3320,7 +3373,7 @@
             "abwaegen"
           ],
           "explanation": "Testo inventato. «zum einen …, zum anderen», «dennoch», «alles in allem» ordinano il ragionamento. «sie hätten … gemerkt» è Konjunktiv II al posto del Konjunktiv I.",
-          "passage": "Weniger besitzen, mehr leben? Immer mehr Menschen räumen ihre Wohnung aus und behalten nur, was sie wirklich brauchen. Zum einen klingt das vernünftig. Wer weniger besitzt, muss weniger putzen, suchen und bezahlen. Zum anderen bleibt mehr Zeit für Freunde, für die Familie oder für ein Ehrenamt. Manche sagen, sie hätten erst ohne die vollen Schränke gemerkt, was ihnen Freude macht. Dennoch darf man nicht vergessen, dass Verzicht leichter ist, wenn man wählen kann. Wer wenig Geld hat, lebt nicht freiwillig bescheiden. Außerdem kann auch das Aufräumen zum Wettbewerb werden: Dann zählt nicht mehr, wie man lebt, sondern wie leer das Zimmer aussieht. Und ein altes Erbstück, das Platz wegnimmt, ist vielleicht trotzdem kostbar, weil es an jemanden erinnert. Am Ende muss jeder selbst abwägen. Weniger Dinge machen nicht automatisch glücklich, aber sie können den Blick frei machen. Das Wichtigste ist wohl, sich ab und zu zu fragen, wozu man etwas behält. Alles in allem gilt: Es geht nicht um die Zahl der Sachen, sondern darum, was man aus der gewonnenen Zeit macht. Wer darauf keine Antwort hat, dem hilft auch ein leerer Schrank nicht.",
+          "passage": "Weniger besitzen, mehr leben? Immer mehr Menschen räumen ihre Wohnung aus und behalten nur, was sie wirklich brauchen. Zum einen klingt das vernünftig. Wer weniger besitzt, muss weniger putzen, suchen und bezahlen. Zum anderen bleibt mehr Zeit für Freunde, für die Familie oder für ein Ehrenamt. Manche sagen, sie hätten erst ohne die vollen Schränke gemerkt, was ihnen Freude macht. Andere berichten, sie schliefen besser, seit weniger Sachen herumliegen. Dennoch darf man nicht vergessen, dass Verzicht leichter ist, wenn man wählen kann. Wer wenig Geld hat, lebt nicht freiwillig bescheiden. Außerdem kann auch das Aufräumen zum Wettbewerb werden: Dann zählt nicht mehr, wie man lebt, sondern wie leer das Zimmer aussieht. In manchen Wohnungen wird sogar das letzte Bild von der Wand genommen, nur weil es nicht zum Stil passt. Und ein altes Erbstück, das Platz wegnimmt, ist vielleicht trotzdem kostbar, weil es an jemanden erinnert. Am Ende muss jeder selbst abwägen. Weniger Dinge machen nicht automatisch glücklich, aber sie können den Blick frei machen. Das Wichtigste ist wohl, sich ab und zu zu fragen, wozu man etwas behält. Alles in allem gilt: Es geht nicht um die Zahl der Sachen, sondern darum, was man aus der gewonnenen Zeit macht. Wer darauf keine Antwort hat, dem hilft auch ein leerer Schrank nicht.",
           "questions": [
             {
               "prompt": "Quale vantaggio di avere meno cose nomina il testo?",

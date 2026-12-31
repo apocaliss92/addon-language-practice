@@ -4,6 +4,12 @@
   "level": "B2",
   "id": "sprachen-und-kulturen",
   "title": "Lingue e culture",
+  "review": {
+    "date": "2026-12-31",
+    "checker": "Self-review by the author model (a second pass, NOT an independent reader): every exercise solved without the key; noun genders, plurals, preterites and participles of the new words compared with the German Wiktionary; idiom registers only partly checked there; usage, accepted answers, wrong options and translations judged by the same model; not checked by a native speaker",
+    "fixed": 20,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "umfahren-oder-umfahren",
@@ -342,9 +348,7 @@
               "text": "Ein mehrdeutiger Satz führt leicht zu Streit.",
               "translation": "Una frase ambigua porta facilmente a litigare."
             }
-          ],
-          "comparative": "mehrdeutiger",
-          "superlative": "am mehrdeutigsten"
+          ]
         },
         {
           "kind": "word",
@@ -411,7 +415,7 @@
             "vorsilbe"
           ],
           "explanation": "«wiederholen» = ripetere è inseparabile, anche se comincia con «wieder». «Sie holt den Ball wieder» vorrebbe dire che va a riprenderlo.",
-          "prompt": "«Ripete il testo ogni sera.» Che cosa completa «Sie ___ den Text jeden Abend», con la Vorsilbe «wieder»?",
+          "prompt": "Welches Verb mit der Vorsilbe «wieder» passt? «Sie ___ den Text jeden Abend.» (ripete)",
           "optionsIn": "learned",
           "options": [
             "holt wieder",
@@ -504,6 +508,7 @@
           "answers": [
             "Das Haus ist von Bäumen umgeben.",
             "Von Bäumen ist das Haus umgeben.",
+            "Das Haus ist mit Bäumen umgeben.",
             "Das Haus wird von Bäumen umgeben.",
             "Bäume umgeben das Haus."
           ],
@@ -565,6 +570,16 @@
               "Sender",
               "das",
               "Konzert",
+              "live"
+            ],
+            [
+              "Der",
+              "Sender",
+              "überträgt",
+              "das",
+              "Konzert",
+              "heute",
+              "Abend",
               "live"
             ],
             [
@@ -670,7 +685,7 @@
       "title": "Parecchi dialetti",
       "canDo": "So parlare di dialetti, accenti e parole straniere.",
       "topic": "public",
-      "grammar": "«etliche» (parecchi), «sämtliche» (tutti quanti), «jeglicher» (qualsiasi) e «lauter» (nient'altro che) sono quantificatori dello scritto. Dopo «etliche» l'aggettivo ha la desinenza forte: «etliche neue Wörter», «in etlichen kleinen Orten». Dopo «sämtliche» ha di solito quella debole: «sämtliche neuen Wörter». «jeglicher» si declina come «jeder» e si usa al singolare: «ohne jeglichen Akzent». «lauter» non cambia mai: «lauter alte Lieder».",
+      "grammar": "«etliche» (parecchi), «sämtliche» (tutti quanti), «jeglicher» (qualsiasi) e «lauter» (nient'altro che) sono quantificatori dello scritto. Dopo «etliche» l'aggettivo ha la desinenza forte: «etliche neue Wörter», «in etlichen kleinen Orten». Dopo «sämtliche» ha di solito quella debole: «sämtliche neuen Wörter». «jeglicher» si declina come «jeder» e si usa di solito al singolare: «ohne jeglichen Akzent». «lauter» non cambia mai: «lauter alte Lieder».",
       "grammarTag": "quantifiers-formal",
       "intro": {
         "text": "etliche + forte, sämtliche + debole, jeglicher come «jeder», lauter invariabile.",
@@ -914,8 +929,8 @@
               "translation": "Riusciamo a capirci bene."
             },
             {
-              "text": "Ich habe mich mit Händen mit ihm verständigt.",
-              "translation": "Ho comunicato con lui a gesti."
+              "text": "Ich habe mich mit ihm nur mit Gesten verständigt.",
+              "translation": "Ho comunicato con lui solo a gesti."
             }
           ]
         },
@@ -1068,7 +1083,7 @@
             "dialekt"
           ],
           "explanation": "«sämtliche» si declina come «alle»: all'accusativo plurale «sämtliche».",
-          "prompt": "Sie versteht ___ Dialekte dieser Gegend. (tutti quanti, con la desinenza)",
+          "prompt": "Sie versteht ___ Dialekte dieser Gegend. (forma di «sämtlich»)",
           "answers": [
             "sämtliche"
           ],
@@ -1103,7 +1118,8 @@
           "explanation": "«stammen aus» + dativo = provenire da.",
           "prompt": "Dieses Fremdwort ___ aus dem Französischen. (provenire, presente)",
           "answers": [
-            "stammt"
+            "stammt",
+            "kommt"
           ],
           "full": "Dieses Fremdwort stammt aus dem Französischen.",
           "id": "etliche-dialekte-f-stammen",
@@ -1141,8 +1157,16 @@
           "answers": [
             "Der Ursprung dieses Wortes ist nicht klar.",
             "Der Ursprung dieses Wortes ist unklar.",
+            "Der Ursprung dieses Worts ist nicht klar.",
+            "Der Ursprung dieses Worts ist unklar.",
             "Der Ursprung von diesem Wort ist nicht klar.",
-            "Der Ursprung von diesem Wort ist unklar."
+            "Der Ursprung von diesem Wort ist unklar.",
+            "Die Herkunft dieses Wortes ist nicht klar.",
+            "Die Herkunft dieses Wortes ist unklar.",
+            "Die Herkunft dieses Worts ist nicht klar.",
+            "Die Herkunft dieses Worts ist unklar.",
+            "Die Herkunft von diesem Wort ist nicht klar.",
+            "Die Herkunft von diesem Wort ist unklar."
           ],
           "full": "Der Ursprung dieses Wortes ist nicht klar.",
           "id": "etliche-dialekte-t-ursprung",
@@ -1162,6 +1186,8 @@
             "Das Deutsche hat viele Wörter vom Englischen entlehnt.",
             "Aus dem Englischen hat das Deutsche viele Wörter entlehnt.",
             "Vom Englischen hat das Deutsche viele Wörter entlehnt.",
+            "Das Deutsche hat aus dem Englischen viele Wörter entlehnt.",
+            "Das Deutsche hat vom Englischen viele Wörter entlehnt.",
             "Die deutsche Sprache hat viele Wörter aus dem Englischen entlehnt.",
             "Die deutsche Sprache hat viele Wörter vom Englischen entlehnt.",
             "Die deutsche Sprache hat viele Wörter aus der englischen Sprache entlehnt."
@@ -1212,6 +1238,15 @@
               "Dialekte",
               "spricht",
               "man",
+              "in",
+              "diesem",
+              "Tal"
+            ],
+            [
+              "Man",
+              "spricht",
+              "zahlreiche",
+              "Dialekte",
               "in",
               "diesem",
               "Tal"
@@ -1761,8 +1796,12 @@
           "answers": [
             "In diesem Satz fehlen zwei Kommas.",
             "In diesem Satz fehlen zwei Kommata.",
+            "In dem Satz fehlen zwei Kommas.",
+            "In dem Satz fehlen zwei Kommata.",
             "Diesem Satz fehlen zwei Kommas.",
-            "Diesem Satz fehlen zwei Kommata."
+            "Diesem Satz fehlen zwei Kommata.",
+            "Dem Satz fehlen zwei Kommas.",
+            "Dem Satz fehlen zwei Kommata."
           ],
           "full": "In diesem Satz fehlen zwei Kommas.",
           "id": "klischees-zentren-individuen-t-komma",
@@ -1784,7 +1823,15 @@
             "Sie hat sich allein ein gutes Deutsch angeeignet.",
             "Sie hat sich allein gutes Deutsch angeeignet.",
             "Sie hat sich selbst ein gutes Deutsch angeeignet.",
-            "Sie hat sich selbst gutes Deutsch angeeignet."
+            "Sie hat sich selbst gutes Deutsch angeeignet.",
+            "Er hat sich ein gutes Deutsch allein angeeignet.",
+            "Er hat sich ein gutes Deutsch selbst angeeignet.",
+            "Er hat sich gutes Deutsch allein angeeignet.",
+            "Er hat sich gutes Deutsch selbst angeeignet.",
+            "Sie hat sich ein gutes Deutsch allein angeeignet.",
+            "Sie hat sich ein gutes Deutsch selbst angeeignet.",
+            "Sie hat sich gutes Deutsch allein angeeignet.",
+            "Sie hat sich gutes Deutsch selbst angeeignet."
           ],
           "full": "Er hat sich allein ein gutes Deutsch angeeignet.",
           "id": "klischees-zentren-individuen-t-aneignen",
@@ -1801,7 +1848,9 @@
           "prompt": "La città è aperta al mondo e ha molte offerte culturali.",
           "answers": [
             "Die Stadt ist weltoffen und hat viele kulturelle Angebote.",
-            "Die Stadt ist weltoffen und bietet viele kulturelle Angebote."
+            "Die Stadt ist weltoffen und bietet viele kulturelle Angebote.",
+            "Die Stadt ist weltoffen und hat ein großes kulturelles Angebot.",
+            "Die Stadt ist weltoffen und bietet ein großes kulturelles Angebot."
           ],
           "full": "Die Stadt ist weltoffen und hat viele kulturelle Angebote.",
           "id": "klischees-zentren-individuen-t-weltoffen",
@@ -1842,42 +1891,45 @@
             "vielfaeltig",
             "typ"
           ],
-          "explanation": "«der Typ → die Typen». Il complemento di luogo sta di solito prima del predicato.",
-          "prompt": "I tipi di scuola in questo paese sono molto vari.",
+          "explanation": "«für jeden Typ» = per ogni tipo di persona. Il complemento di luogo sta di solito prima del predicato.",
+          "prompt": "In questa città le offerte per ogni tipo di persona sono molto varie.",
           "words": [
             "sehr",
             "vielfältig",
-            "diesem",
-            "von",
-            "Die",
-            "Schulen",
-            "Typen",
             "in",
+            "für",
+            "Die",
+            "jeden",
+            "Angebote",
             "sind",
-            "Land"
+            "Stadt",
+            "Typ",
+            "dieser"
           ],
           "answer": [
             "Die",
-            "Typen",
-            "von",
-            "Schulen",
+            "Angebote",
+            "für",
+            "jeden",
+            "Typ",
             "sind",
             "in",
-            "diesem",
-            "Land",
+            "dieser",
+            "Stadt",
             "sehr",
             "vielfältig"
           ],
           "orders": [
             [
               "In",
-              "diesem",
-              "Land",
+              "dieser",
+              "Stadt",
               "sind",
               "die",
-              "Typen",
-              "von",
-              "Schulen",
+              "Angebote",
+              "für",
+              "jeden",
+              "Typ",
               "sehr",
               "vielfältig"
             ]
@@ -2095,8 +2147,8 @@
           "plural": "Fettnäpfchen",
           "examples": [
             {
-              "text": "Ich habe schon wieder ein Fettnäpfchen erwischt.",
-              "translation": "Ho fatto di nuovo una gaffe."
+              "text": "Ich trete wirklich in jedes Fettnäpfchen.",
+              "translation": "Non mi perdo una gaffe."
             },
             {
               "text": "Im fremden Land lauern viele Fettnäpfchen.",
@@ -2455,6 +2507,28 @@
             "förmlich",
             "siezen"
           ],
+          "orders": [
+            [
+              "Du",
+              "musst",
+              "mich",
+              "nicht",
+              "wirklich",
+              "so",
+              "förmlich",
+              "siezen"
+            ],
+            [
+              "Mich",
+              "musst",
+              "du",
+              "wirklich",
+              "nicht",
+              "so",
+              "förmlich",
+              "siezen"
+            ]
+          ],
           "id": "das-ist-halt-so-r-foermlich",
           "skill": "writing",
           "activity": "writing"
@@ -2465,11 +2539,11 @@
             "geste",
             "locker"
           ],
-          "explanation": "Dopo «einer» l'aggettivo prende «-en». «zum Sitzen einladen» = invitare a sedersi.",
-          "prompt": "Con un gesto disinvolto ha invitato tutti a sedersi.",
+          "explanation": "Dopo «einer» l'aggettivo prende «-en».",
+          "prompt": "Con un gesto disinvolto ha invitato tutti a tavola.",
           "words": [
             "er",
-            "Sitzen",
+            "Essen",
             "Geste",
             "hat",
             "Mit",
@@ -2488,7 +2562,7 @@
             "er",
             "alle",
             "zum",
-            "Sitzen",
+            "Essen",
             "eingeladen"
           ],
           "orders": [
@@ -2501,7 +2575,7 @@
               "lockeren",
               "Geste",
               "zum",
-              "Sitzen",
+              "Essen",
               "eingeladen"
             ]
           ],
@@ -3070,7 +3144,9 @@
             "Der Kulturschock hat mich als Studentin stark geprägt.",
             "Der Kulturschock hat mich als Studentin geprägt.",
             "Als Student prägte mich der Kulturschock.",
-            "Als Studentin prägte mich der Kulturschock."
+            "Als Studentin prägte mich der Kulturschock.",
+            "Der Kulturschock prägte mich als Student.",
+            "Der Kulturschock prägte mich als Studentin."
           ],
           "full": "Als Student hat mich der Kulturschock sehr geprägt.",
           "id": "mit-oder-ohne-artikel-t-kulturschock",
@@ -3126,6 +3202,17 @@
           ],
           "orders": [
             [
+              "Sie",
+              "hat",
+              "sich",
+              "in",
+              "die",
+              "neue",
+              "Gruppe",
+              "schnell",
+              "eingefügt"
+            ],
+            [
               "Schnell",
               "hat",
               "sie",
@@ -3177,6 +3264,16 @@
               "ist",
               "der",
               "Dialekt",
+              "fest",
+              "verwurzelt"
+            ],
+            [
+              "Der",
+              "Dialekt",
+              "ist",
+              "in",
+              "seiner",
+              "Identität",
               "fest",
               "verwurzelt"
             ]
