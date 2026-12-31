@@ -4,6 +4,12 @@
   "level": "B2",
   "id": "kunst-und-kritik",
   "title": "Arte e critica",
+  "review": {
+    "date": "2026-12-31",
+    "checker": "Second read by another language model (independent of the author); with the DWDS: «Vernissage», «Nachlass», «Selbstbildnis», «Farbgebung», «erschaffen», «verreißen», «langatmig», «Intendant», «Leihgabe», «sauber machen» and the phrase entries «über den grünen Klee loben», «kein gutes Haar lassen», «aus dem Rahmen fallen», «ein Auge für etwas haben», «eine Rolle spielen», «unter die Haut gehen», «die Schau stehlen», «keine Kunst sein», «sich sehen lassen», «hinter den Kulissen», «in seinen Bann ziehen»; «bestverkauft» has no entry of its own there, only examples; with the Duden: «Vernissage», «verreißen» and the idioms under «Rahmen», «Auge», «Rolle», «Haut», «Schau», «Kunst», «sehen», «Kulisse»; with Treccani: «vernissage» (masculine in Italian), «prolisso», «appena»; «soll … gewesen sein», «das Schöne daran», the stressed first place, the apposition, the extended participle, the accepted answers, the wrong options, the translations and the other usages judged by the reader, no grammar page opened for them; not checked by a native speaker",
+    "fixed": 11,
+    "dropped": 0
+  },
   "lessons": [
     {
       "id": "er-soll-genial-gewesen-sein",
@@ -497,7 +503,11 @@
             "Schon als Kind soll die Malerin ein Genie gewesen sein.",
             "Schon als Kind soll die Künstlerin ein Genie gewesen sein.",
             "Bereits als Kind soll die Malerin ein Genie gewesen sein.",
-            "Bereits als Kind soll die Künstlerin ein Genie gewesen sein."
+            "Bereits als Kind soll die Künstlerin ein Genie gewesen sein.",
+            "Die Malerin soll als Kind schon ein Genie gewesen sein.",
+            "Die Malerin soll als Kind bereits ein Genie gewesen sein.",
+            "Die Künstlerin soll als Kind schon ein Genie gewesen sein.",
+            "Die Künstlerin soll als Kind bereits ein Genie gewesen sein."
           ],
           "full": "Die Malerin soll schon als Kind ein Genie gewesen sein.",
           "id": "er-soll-genial-gewesen-sein-t-genie",
@@ -554,52 +564,84 @@
           "prompt": "La pittrice ha detto che devo lavare i pennelli. (sollen)",
           "answers": [
             "Die Malerin hat gesagt, dass ich die Pinsel waschen soll.",
+            "Die Malerin hat gesagt, dass ich die Pinsel waschen solle.",
             "Die Malerin hat gesagt, dass ich die Pinsel auswaschen soll.",
+            "Die Malerin hat gesagt, dass ich die Pinsel auswaschen solle.",
             "Die Malerin hat gesagt, dass ich die Pinsel sauber machen soll.",
+            "Die Malerin hat gesagt, dass ich die Pinsel sauber machen solle.",
+            "Die Malerin hat gesagt, dass ich die Pinsel saubermachen soll.",
+            "Die Malerin hat gesagt, dass ich die Pinsel saubermachen solle.",
             "Die Malerin hat gesagt, dass ich die Pinsel reinigen soll.",
+            "Die Malerin hat gesagt, dass ich die Pinsel reinigen solle.",
             "Die Malerin sagte, dass ich die Pinsel waschen soll.",
+            "Die Malerin sagte, dass ich die Pinsel waschen solle.",
             "Die Malerin sagte, dass ich die Pinsel auswaschen soll.",
+            "Die Malerin sagte, dass ich die Pinsel auswaschen solle.",
             "Die Malerin sagte, dass ich die Pinsel sauber machen soll.",
+            "Die Malerin sagte, dass ich die Pinsel sauber machen solle.",
+            "Die Malerin sagte, dass ich die Pinsel saubermachen soll.",
+            "Die Malerin sagte, dass ich die Pinsel saubermachen solle.",
             "Die Malerin sagte, dass ich die Pinsel reinigen soll.",
+            "Die Malerin sagte, dass ich die Pinsel reinigen solle.",
             "Die Künstlerin hat gesagt, dass ich die Pinsel waschen soll.",
+            "Die Künstlerin hat gesagt, dass ich die Pinsel waschen solle.",
             "Die Künstlerin hat gesagt, dass ich die Pinsel auswaschen soll.",
+            "Die Künstlerin hat gesagt, dass ich die Pinsel auswaschen solle.",
             "Die Künstlerin hat gesagt, dass ich die Pinsel sauber machen soll.",
+            "Die Künstlerin hat gesagt, dass ich die Pinsel sauber machen solle.",
+            "Die Künstlerin hat gesagt, dass ich die Pinsel saubermachen soll.",
+            "Die Künstlerin hat gesagt, dass ich die Pinsel saubermachen solle.",
             "Die Künstlerin hat gesagt, dass ich die Pinsel reinigen soll.",
+            "Die Künstlerin hat gesagt, dass ich die Pinsel reinigen solle.",
             "Die Künstlerin sagte, dass ich die Pinsel waschen soll.",
+            "Die Künstlerin sagte, dass ich die Pinsel waschen solle.",
             "Die Künstlerin sagte, dass ich die Pinsel auswaschen soll.",
+            "Die Künstlerin sagte, dass ich die Pinsel auswaschen solle.",
             "Die Künstlerin sagte, dass ich die Pinsel sauber machen soll.",
+            "Die Künstlerin sagte, dass ich die Pinsel sauber machen solle.",
+            "Die Künstlerin sagte, dass ich die Pinsel saubermachen soll.",
+            "Die Künstlerin sagte, dass ich die Pinsel saubermachen solle.",
             "Die Künstlerin sagte, dass ich die Pinsel reinigen soll.",
+            "Die Künstlerin sagte, dass ich die Pinsel reinigen solle.",
             "Die Malerin hat gesagt, ich soll die Pinsel waschen.",
             "Die Malerin hat gesagt, ich soll die Pinsel auswaschen.",
             "Die Malerin hat gesagt, ich soll die Pinsel sauber machen.",
+            "Die Malerin hat gesagt, ich soll die Pinsel saubermachen.",
             "Die Malerin hat gesagt, ich soll die Pinsel reinigen.",
             "Die Malerin hat gesagt, ich solle die Pinsel waschen.",
             "Die Malerin hat gesagt, ich solle die Pinsel auswaschen.",
             "Die Malerin hat gesagt, ich solle die Pinsel sauber machen.",
+            "Die Malerin hat gesagt, ich solle die Pinsel saubermachen.",
             "Die Malerin hat gesagt, ich solle die Pinsel reinigen.",
             "Die Malerin sagte, ich soll die Pinsel waschen.",
             "Die Malerin sagte, ich soll die Pinsel auswaschen.",
             "Die Malerin sagte, ich soll die Pinsel sauber machen.",
+            "Die Malerin sagte, ich soll die Pinsel saubermachen.",
             "Die Malerin sagte, ich soll die Pinsel reinigen.",
             "Die Malerin sagte, ich solle die Pinsel waschen.",
             "Die Malerin sagte, ich solle die Pinsel auswaschen.",
             "Die Malerin sagte, ich solle die Pinsel sauber machen.",
+            "Die Malerin sagte, ich solle die Pinsel saubermachen.",
             "Die Malerin sagte, ich solle die Pinsel reinigen.",
             "Die Künstlerin hat gesagt, ich soll die Pinsel waschen.",
             "Die Künstlerin hat gesagt, ich soll die Pinsel auswaschen.",
             "Die Künstlerin hat gesagt, ich soll die Pinsel sauber machen.",
+            "Die Künstlerin hat gesagt, ich soll die Pinsel saubermachen.",
             "Die Künstlerin hat gesagt, ich soll die Pinsel reinigen.",
             "Die Künstlerin hat gesagt, ich solle die Pinsel waschen.",
             "Die Künstlerin hat gesagt, ich solle die Pinsel auswaschen.",
             "Die Künstlerin hat gesagt, ich solle die Pinsel sauber machen.",
+            "Die Künstlerin hat gesagt, ich solle die Pinsel saubermachen.",
             "Die Künstlerin hat gesagt, ich solle die Pinsel reinigen.",
             "Die Künstlerin sagte, ich soll die Pinsel waschen.",
             "Die Künstlerin sagte, ich soll die Pinsel auswaschen.",
             "Die Künstlerin sagte, ich soll die Pinsel sauber machen.",
+            "Die Künstlerin sagte, ich soll die Pinsel saubermachen.",
             "Die Künstlerin sagte, ich soll die Pinsel reinigen.",
             "Die Künstlerin sagte, ich solle die Pinsel waschen.",
             "Die Künstlerin sagte, ich solle die Pinsel auswaschen.",
             "Die Künstlerin sagte, ich solle die Pinsel sauber machen.",
+            "Die Künstlerin sagte, ich solle die Pinsel saubermachen.",
             "Die Künstlerin sagte, ich solle die Pinsel reinigen."
           ],
           "full": "Die Malerin hat gesagt, dass ich die Pinsel waschen soll.",
@@ -740,7 +782,7 @@
             },
             {
               "text": "Das Äußere des Hauses hat sich kaum verändert.",
-              "translation": "L'esterno della casa è cambiato appena."
+              "translation": "L'esterno della casa non è quasi cambiato."
             }
           ],
           "genitive": "Äußeren"
@@ -1208,7 +1250,7 @@
             "betrachter"
           ],
           "explanation": "Dopo «etwas», senza articolo, l'aggettivo ha «-es» e la maiuscola: «etwas Neues». Ma: «das Neue».",
-          "prompt": "Jeder Betrachter entdeckt in dem Bild etwas ___. (di nuovo: neu)",
+          "prompt": "Jeder Betrachter entdeckt in dem Bild etwas ___. (qualcosa di nuovo: neu)",
           "answers": [
             "Neues"
           ],
@@ -1738,7 +1780,13 @@
             "Das Bühnenbild gefiel mir, die Musik dagegen nicht.",
             "Mir hat das Bühnenbild gefallen, die Musik nicht.",
             "Mir gefiel das Bühnenbild, die Musik nicht.",
-            "Gefallen hat mir das Bühnenbild, die Musik nicht."
+            "Gefallen hat mir das Bühnenbild, die Musik nicht.",
+            "Mir hat das Bühnenbild gefallen, aber die Musik nicht.",
+            "Mir hat das Bühnenbild gefallen, die Musik aber nicht.",
+            "Mir gefiel das Bühnenbild, aber die Musik nicht.",
+            "Mir gefiel das Bühnenbild, die Musik aber nicht.",
+            "Gefallen hat mir das Bühnenbild, aber die Musik nicht.",
+            "Gefallen hat mir das Bühnenbild, die Musik aber nicht."
           ],
           "full": "Das Bühnenbild hat mir gefallen, die Musik nicht.",
           "id": "ueberzeugt-hat-er-mich-nicht-t-buehnenbild",
@@ -1953,7 +2001,9 @@
             "Ich habe gestern die Rezension an die Redaktion geschickt.",
             "Ich habe der Redaktion gestern die Rezension geschickt.",
             "Ich habe die Rezension gestern der Redaktion geschickt.",
-            "Ich habe die Rezension gestern an die Redaktion geschickt."
+            "Ich habe die Rezension gestern an die Redaktion geschickt.",
+            "Die Rezension habe ich gestern der Redaktion geschickt.",
+            "Die Rezension habe ich gestern an die Redaktion geschickt."
           ],
           "full": "Gestern habe ich der Redaktion die Rezension geschickt.",
           "id": "ueberzeugt-hat-er-mich-nicht-t-rezension",
@@ -2121,11 +2171,11 @@
           "examples": [
             {
               "text": "Zur Vernissage gab es Wein und Brot.",
-              "translation": "Alla vernissage c'erano vino e pane."
+              "translation": "Al vernissage c'erano vino e pane."
             },
             {
               "text": "Die Vernissage beginnt um acht Uhr abends.",
-              "translation": "La vernissage comincia alle otto di sera."
+              "translation": "Il vernissage comincia alle otto di sera."
             }
           ]
         },
@@ -3086,6 +3136,8 @@
           "answers": [
             "Die am meisten verkaufte Neuerscheinung kostet zwanzig Euro.",
             "Die meistverkaufte Neuerscheinung kostet zwanzig Euro.",
+            "Die am besten verkaufte Neuerscheinung kostet zwanzig Euro.",
+            "Die bestverkaufte Neuerscheinung kostet zwanzig Euro.",
             "Die Neuerscheinung, die am meisten verkauft wird, kostet zwanzig Euro.",
             "Die Neuerscheinung, die am meisten verkauft wurde, kostet zwanzig Euro.",
             "Die Neuerscheinung, die am meisten verkauft worden ist, kostet zwanzig Euro."
@@ -3268,7 +3320,11 @@
             "Von jedem Leser wird das Ende unterschiedlich interpretiert.",
             "Von jedem Leser wird das Ende verschieden interpretiert.",
             "Jeder Leser interpretiert das Ende anders.",
-            "Jeder Leser interpretiert das Ende unterschiedlich."
+            "Jeder Leser interpretiert das Ende unterschiedlich.",
+            "Jeder Leser interpretiert das Ende verschieden.",
+            "Jede Leserin interpretiert das Ende anders.",
+            "Jede Leserin interpretiert das Ende unterschiedlich.",
+            "Jede Leserin interpretiert das Ende verschieden."
           ],
           "full": "Das Ende wird von jedem Leser anders interpretiert.",
           "id": "ein-viel-beachtetes-buch-t-interpretieren",
@@ -3405,13 +3461,13 @@
               "prompt": "Che cosa si racconta di Elisa Kern?",
               "options": [
                 "Che dipingesse tutti i giorni.",
-                "Che dipinse soltanto da giovane.",
+                "Che abbia dipinto soltanto da giovane.",
                 "Che non amasse i musei."
               ],
               "answer": 0
             },
             {
-              "prompt": "Che cosa piace di più alla prima giornalista?",
+              "prompt": "Che cosa piace di più alla critica del primo giornale?",
               "options": [
                 "I testi alle pareti.",
                 "Il numero dei quadri.",
@@ -3420,7 +3476,7 @@
               "answer": 2
             },
             {
-              "prompt": "Che cosa critica il secondo giornalista?",
+              "prompt": "Che cosa non piace al critico del secondo giornale?",
               "options": [
                 "La pittrice non sapeva dipingere.",
                 "I quadri esposti sono troppi.",
