@@ -21,6 +21,8 @@ export const TWO_RIGHT_FORMS: Readonly<Record<FormKind, ReadonlySet<string>>> = 
     ...['Motor', 'Lager', 'Picknick', 'Briefkasten', 'Laden', 'Streik', 'Schwager', 'Passwort', 'Labor', 'Abonnement', 'Leitzins'],
     // Nachlässe / Nachlasse, Vorworte / Vorwörter, Äcker / Acker (as a measure), Hochwasser / Hochwässer (Austria).
     ...['Nachlass', 'Vorwort', 'Acker', 'Hochwasser'],
+    // Stereotype / Stereotypen, Kommas / Kommata, Lexika / Lexiken, Kulturschocks / Kulturschocke.
+    ...['Stereotyp', 'Komma', 'Lexikon', 'Kulturschock'],
     // A second plural by region or in everyday speech: Jungen / Jungs, Dinge / Dinger, Cremes / Cremen, Wagen / Wägen (so Kinderwagen), Waggons / Waggone.
     ...['Junge', 'Ding', 'Creme', 'Sonnencreme', 'Krankenwagen', 'Lastwagen', 'Kinderwagen', 'Waggon'],
     // After a number the word stays as it is: `drei Euro`, `zwei Stück`, `zehn Grad`, `drei Paar Schuhe`, `zwei Bier`, `zwei Kaffee`, `zehn Prozent`.
@@ -86,6 +88,8 @@ export const RARE_PLURALS: ReadonlySet<string> = new Set([
   ...['Handhabung', 'Infrastruktur', 'Zubehör', 'Schadsoftware'],
   ...['Wohnraum', 'Stadtplanung', 'Nutzung', 'Stadtrand', 'Lebensqualität', 'Zuzug', 'Eigenbedarf'],
   ...['Einweihung'],
+  // Nearly always singular: the belonging, and the tone people take with each other.
+  ...['Zugehörigkeit', 'Umgangston'],
   // The dictionary marks the plural rare: `Frühstücke`.
   'Frühstück',
 ])

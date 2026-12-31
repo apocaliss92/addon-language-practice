@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Content
+
+- German B2, unit 54 «Lingue e culture»: five lessons on «umfahren» and «umfahren» (verbs that separate or not, by stress), «etliche», «sämtliche», «jeglicher» and «lauter», the plurals «Zentren», «Lexika», «Klischees», the particles that set the tone, and the article that German leaves out, with 11 idioms and a reading. It does not ship before its second read is recorded (planning#1396).
+
 ## [0.13.0] - 2026-12-31
 
 ### For the learner

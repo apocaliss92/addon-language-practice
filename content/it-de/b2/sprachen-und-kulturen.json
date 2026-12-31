@@ -1,0 +1,3277 @@
+{
+  "schemaVersion": 2,
+  "pair": "it-de",
+  "level": "B2",
+  "id": "sprachen-und-kulturen",
+  "title": "Lingue e culture",
+  "lessons": [
+    {
+      "id": "umfahren-oder-umfahren",
+      "title": "Evitare o investire?",
+      "canDo": "So spiegare perché l'accento può cambiare il senso.",
+      "topic": "education",
+      "grammar": "Con «durch», «über», «um», «unter» e «wieder» uno stesso verbo può essere separabile o no. Se l'accento cade sul prefisso, il verbo si separa e prende «ge»: «ÚMfahren» = travolgere → «Er fährt das Schild um», «hat umgefahren». Se l'accento cade sul verbo, non si separa e non prende «ge»: «umFÁHren» = girare intorno → «Er umfährt das Schild», «hat umfahren». Il primo senso è spesso concreto, il secondo spesso figurato, ma non sempre.",
+      "grammarTag": "verb-prefix-variable",
+      "intro": {
+        "text": "Accento sul prefisso: si separa. Accento sul verbo: resta unito, senza «ge».",
+        "examples": [
+          {
+            "text": "Wir umfahren die Baustelle.",
+            "translation": "Giriamo intorno al cantiere."
+          },
+          {
+            "text": "Er hat beim Parken ein Schild umgefahren.",
+            "translation": "Parcheggiando ha abbattuto un cartello."
+          },
+          {
+            "text": "Kannst du das bitte wiederholen?",
+            "translation": "Puoi ripetere, per favore?"
+          },
+          {
+            "text": "Sie gibt mir morgen das Buch wieder.",
+            "translation": "Domani mi restituisce il libro."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "umfahren",
+          "term": "umfahren",
+          "meaning": "girare intorno a, evitare (con un veicolo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "umfahren",
+          "preterite": "umfuhr",
+          "present": {
+            "du": "umfährst",
+            "er": "umfährt"
+          },
+          "examples": [
+            {
+              "text": "Wir umfahren das Stadtzentrum.",
+              "translation": "Evitiamo il centro girandoci intorno."
+            },
+            {
+              "text": "Sie hat den Stau umfahren.",
+              "translation": "Ha aggirato la coda."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "wiedergeben",
+          "term": "wiedergeben",
+          "meaning": "riferire, rendere (un contenuto); restituire",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "wiedergegeben",
+          "preterite": "gab wieder",
+          "present": {
+            "du": "gibst wieder",
+            "er": "gibt wieder"
+          },
+          "examples": [
+            {
+              "text": "Er gibt das Gespräch genau wieder.",
+              "translation": "Riferisce il colloquio con esattezza."
+            },
+            {
+              "text": "Die Übersetzung gibt den Ton gut wieder.",
+              "translation": "La traduzione rende bene il tono."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "umgeben",
+          "term": "umgeben",
+          "meaning": "circondare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "umgeben",
+          "preterite": "umgab",
+          "present": {
+            "du": "umgibst",
+            "er": "umgibt"
+          },
+          "examples": [
+            {
+              "text": "Hohe Berge umgeben das Dorf.",
+              "translation": "Alte montagne circondano il paese."
+            },
+            {
+              "text": "Der Garten ist von einer Mauer umgeben.",
+              "translation": "Il giardino è circondato da un muro."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "umgehen",
+          "term": "umgehen",
+          "meaning": "aggirare (una regola, un ostacolo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "umgangen",
+          "preterite": "umging",
+          "examples": [
+            {
+              "text": "Manche Firmen umgehen diese Vorschrift.",
+              "translation": "Alcune aziende aggirano questa norma."
+            },
+            {
+              "text": "Er hat die Frage geschickt umgangen.",
+              "translation": "Ha aggirato la domanda con abilità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "unterstellen",
+          "term": "unterstellen",
+          "meaning": "insinuare, attribuire (a qualcuno: dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "unterstellt",
+          "preterite": "unterstellte",
+          "examples": [
+            {
+              "text": "Sie unterstellt mir böse Absichten.",
+              "translation": "Mi attribuisce cattive intenzioni."
+            },
+            {
+              "text": "Das habe ich dir nie unterstellt.",
+              "translation": "Non ti ho mai attribuito una cosa simile."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "durchschauen",
+          "term": "durchschauen",
+          "meaning": "capire il gioco di, smascherare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "durchschaut",
+          "preterite": "durchschaute",
+          "examples": [
+            {
+              "text": "Ich habe seinen Plan sofort durchschaut.",
+              "translation": "Ho capito subito il suo piano."
+            },
+            {
+              "text": "Kinder durchschauen solche Tricks schnell.",
+              "translation": "I bambini smascherano presto trucchi del genere."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "uebertragen",
+          "term": "übertragen",
+          "meaning": "trasmettere; tradurre, trasporre",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "übertragen",
+          "preterite": "übertrug",
+          "present": {
+            "du": "überträgst",
+            "er": "überträgt"
+          },
+          "examples": [
+            {
+              "text": "Der Sender überträgt das Spiel live.",
+              "translation": "L'emittente trasmette la partita in diretta."
+            },
+            {
+              "text": "Sie hat den Text ins Italienische übertragen.",
+              "translation": "Ha trasposto il testo in italiano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "dolmetschen",
+          "term": "dolmetschen",
+          "meaning": "fare da interprete",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gedolmetscht",
+          "preterite": "dolmetschte",
+          "examples": [
+            {
+              "text": "Meine Tochter dolmetscht beim Arzt für die Nachbarin.",
+              "translation": "Mia figlia fa da interprete alla vicina dal medico."
+            },
+            {
+              "text": "Bei der Konferenz hat er drei Stunden gedolmetscht.",
+              "translation": "Alla conferenza ha fatto l'interprete per tre ore."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "betonung",
+          "term": "Betonung",
+          "meaning": "accento (nella pronuncia), enfasi",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Betonungen",
+          "examples": [
+            {
+              "text": "Bei diesem Wort ändert die Betonung den Sinn.",
+              "translation": "In questa parola l'accento cambia il senso."
+            },
+            {
+              "text": "Die Betonung liegt auf der zweiten Silbe.",
+              "translation": "L'accento cade sulla seconda sillaba."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "silbe",
+          "term": "Silbe",
+          "meaning": "sillaba",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Silben",
+          "examples": [
+            {
+              "text": "Das Wort hat drei Silben.",
+              "translation": "La parola ha tre sillabe."
+            },
+            {
+              "text": "Sprich die erste Silbe lauter.",
+              "translation": "Pronuncia più forte la prima sillaba."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vorsilbe",
+          "term": "Vorsilbe",
+          "meaning": "prefisso",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Vorsilben",
+          "examples": [
+            {
+              "text": "Die Vorsilbe «ver» ist nie betont.",
+              "translation": "Il prefisso «ver» non è mai accentato."
+            },
+            {
+              "text": "Mit einer Vorsilbe bekommt das Verb einen neuen Sinn.",
+              "translation": "Con un prefisso il verbo prende un senso nuovo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "bedeutung",
+          "term": "Bedeutung",
+          "meaning": "significato; importanza",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Bedeutungen",
+          "examples": [
+            {
+              "text": "Dieses Verb hat zwei Bedeutungen.",
+              "translation": "Questo verbo ha due significati."
+            },
+            {
+              "text": "Die Frage ist für uns von großer Bedeutung.",
+              "translation": "La questione è per noi di grande importanza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "dolmetscher",
+          "term": "Dolmetscher",
+          "meaning": "interprete",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Dolmetscher",
+          "examples": [
+            {
+              "text": "Der Dolmetscher übersetzt jeden Satz sofort.",
+              "translation": "L'interprete traduce subito ogni frase."
+            },
+            {
+              "text": "Für das Treffen brauchen wir einen Dolmetscher.",
+              "translation": "Per l'incontro ci serve un interprete."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "mehrdeutig",
+          "term": "mehrdeutig",
+          "meaning": "ambiguo, con più significati",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Seine Antwort war mehrdeutig.",
+              "translation": "La sua risposta era ambigua."
+            },
+            {
+              "text": "Ein mehrdeutiger Satz führt leicht zu Streit.",
+              "translation": "Una frase ambigua porta facilmente a litigare."
+            }
+          ],
+          "comparative": "mehrdeutiger",
+          "superlative": "am mehrdeutigsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "sprachlich",
+          "term": "sprachlich",
+          "meaning": "linguistico",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Der Text ist sprachlich sehr gut.",
+              "translation": "Dal punto di vista linguistico il testo è ottimo."
+            },
+            {
+              "text": "Es gab nur ein sprachliches Missverständnis.",
+              "translation": "C'è stato solo un malinteso linguistico."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "umfahren"
+          ],
+          "explanation": "Girare intorno = «umFÁHren», inseparabile. «Wir fahren das Dorf um» sarebbe «travolgiamo il paese».",
+          "prompt": "«Giriamo intorno al paese.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Wir fahren das Dorf um.",
+            "Wir umfahren um das Dorf.",
+            "Wir umfahren das Dorf.",
+            "Wir haben das Dorf umgefahren."
+          ],
+          "answer": 2,
+          "id": "umfahren-oder-umfahren-c-umfahren",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "bedeutung"
+          ],
+          "explanation": "«umgefahren» ha «ge» dentro: è il verbo separabile, con l'accento sul prefisso.",
+          "prompt": "Welche Bedeutung hat «Er hat den Zaun umgefahren»?",
+          "optionsIn": "known",
+          "options": [
+            "Ha abbattuto il recinto con il veicolo.",
+            "Ha girato intorno al recinto.",
+            "Ha spostato il recinto altrove.",
+            "Ha evitato il recinto."
+          ],
+          "answer": 0,
+          "id": "umfahren-oder-umfahren-c-bedeutung",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "perfect-separable"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "vorsilbe"
+          ],
+          "explanation": "«wiederholen» = ripetere è inseparabile, anche se comincia con «wieder». «Sie holt den Ball wieder» vorrebbe dire che va a riprenderlo.",
+          "prompt": "«Ripete il testo ogni sera.» Che cosa completa «Sie ___ den Text jeden Abend», con la Vorsilbe «wieder»?",
+          "optionsIn": "learned",
+          "options": [
+            "holt wieder",
+            "wiederholt wieder",
+            "gewiederholt",
+            "wiederholt"
+          ],
+          "answer": 3,
+          "id": "umfahren-oder-umfahren-c-vorsilbe",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "verb-prefix-inseparable"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wiedergeben"
+          ],
+          "explanation": "«wiedergeben» si separa («er gibt … wieder»), perciò il «ge» sta in mezzo: «wiedergegeben».",
+          "prompt": "Er hat das Gespräch genau ___. (riferire, verbo con «wieder», participio)",
+          "answers": [
+            "wiedergegeben"
+          ],
+          "full": "Er hat das Gespräch genau wiedergegeben.",
+          "id": "umfahren-oder-umfahren-f-wiedergeben",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "wiedergeben"
+          ],
+          "grammarTag": "perfect-separable"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "unterstellen"
+          ],
+          "explanation": "In questo senso «unterstellen» è inseparabile: participio senza «ge». «untergestellt» viene dal verbo separabile (mettere al riparo).",
+          "prompt": "Er hat mir ___, dass ich lüge. (insinuare, verbo con «unter»)",
+          "answers": [
+            "unterstellt"
+          ],
+          "full": "Er hat mir unterstellt, dass ich lüge.",
+          "id": "umfahren-oder-umfahren-f-unterstellen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "durchschauen"
+          ],
+          "explanation": "Inseparabile: «hat durchschaut», senza «ge».",
+          "prompt": "Wir haben seinen Trick sofort ___. (smascherare, verbo con «durch»)",
+          "answers": [
+            "durchschaut"
+          ],
+          "full": "Wir haben seinen Trick sofort durchschaut.",
+          "id": "umfahren-oder-umfahren-f-durchschauen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "durchgeschaut"
+          ],
+          "grammarTag": "verb-prefix-inseparable"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "umgehen"
+          ],
+          "explanation": "«umgehen» nel senso di aggirare è inseparabile e prende l'accusativo. «Er geht mit dem Kind gut um» (tratta bene) è l'altro verbo, separabile.",
+          "prompt": "Questa azienda aggira la legge.",
+          "answers": [
+            "Diese Firma umgeht das Gesetz.",
+            "Dieses Unternehmen umgeht das Gesetz."
+          ],
+          "full": "Diese Firma umgeht das Gesetz.",
+          "id": "umfahren-oder-umfahren-t-umgehen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "umgeben"
+          ],
+          "explanation": "«umgeben» è inseparabile: il participio è uguale all'infinito. Si può dire anche all'attivo: «Bäume umgeben das Haus».",
+          "prompt": "La casa è circondata da alberi.",
+          "answers": [
+            "Das Haus ist von Bäumen umgeben.",
+            "Von Bäumen ist das Haus umgeben.",
+            "Das Haus wird von Bäumen umgeben.",
+            "Bäume umgeben das Haus."
+          ],
+          "full": "Das Haus ist von Bäumen umgeben.",
+          "id": "umfahren-oder-umfahren-t-umgeben",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "dolmetscher",
+            "dolmetschen"
+          ],
+          "explanation": "«dolmetschen» = tradurre a voce. «der Dolmetscher», al femminile «die Dolmetscherin».",
+          "prompt": "L'interprete è malato. Chi può fare da interprete?",
+          "answers": [
+            "Der Dolmetscher ist krank. Wer kann dolmetschen?",
+            "Die Dolmetscherin ist krank. Wer kann dolmetschen?"
+          ],
+          "full": "Der Dolmetscher ist krank. Wer kann dolmetschen?",
+          "id": "umfahren-oder-umfahren-t-dolmetschen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "uebertragen"
+          ],
+          "explanation": "«übertragen» nel senso di trasmettere non si separa: il verbo resta intero al secondo posto.",
+          "prompt": "L'emittente trasmette stasera il concerto in diretta.",
+          "words": [
+            "heute",
+            "Sender",
+            "Der",
+            "Konzert",
+            "Abend",
+            "das",
+            "überträgt",
+            "live"
+          ],
+          "answer": [
+            "Der",
+            "Sender",
+            "überträgt",
+            "heute",
+            "Abend",
+            "das",
+            "Konzert",
+            "live"
+          ],
+          "orders": [
+            [
+              "Heute",
+              "Abend",
+              "überträgt",
+              "der",
+              "Sender",
+              "das",
+              "Konzert",
+              "live"
+            ],
+            [
+              "Das",
+              "Konzert",
+              "überträgt",
+              "der",
+              "Sender",
+              "heute",
+              "Abend",
+              "live"
+            ]
+          ],
+          "id": "umfahren-oder-umfahren-r-uebertragen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "mehrdeutig",
+            "sprachlich"
+          ],
+          "explanation": "Qui «sprachlich» dice da che punto di vista la frase è ambigua.",
+          "prompt": "Questa frase è ambigua dal punto di vista linguistico.",
+          "words": [
+            "ist",
+            "Dieser",
+            "Satz",
+            "mehrdeutig",
+            "sprachlich"
+          ],
+          "answer": [
+            "Dieser",
+            "Satz",
+            "ist",
+            "sprachlich",
+            "mehrdeutig"
+          ],
+          "orders": [
+            [
+              "Sprachlich",
+              "ist",
+              "dieser",
+              "Satz",
+              "mehrdeutig"
+            ]
+          ],
+          "id": "umfahren-oder-umfahren-r-mehrdeutig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "silbe",
+            "betonung",
+            "vorsilbe"
+          ],
+          "explanation": "«nicht …, sondern …» corregge: non sul prefisso, ma sulla seconda sillaba.",
+          "spoken": "Bei diesem Verb liegt die Betonung nicht auf der Vorsilbe, sondern auf der zweiten Silbe.",
+          "options": [
+            "L'accento è sul prefisso e non sulla seconda sillaba.",
+            "L'accento non è sul prefisso ma sulla seconda sillaba.",
+            "Il verbo non ha prefisso e ha una sola sillaba.",
+            "La seconda sillaba non si pronuncia."
+          ],
+          "answer": 1,
+          "id": "umfahren-oder-umfahren-h-silbe",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "umfahren"
+          ],
+          "explanation": "La subordinata occupa il primo posto, poi viene subito il verbo «umfahren».",
+          "spoken": "Weil die Straße gesperrt ist, umfahren wir die Stadt.",
+          "answers": [
+            "Weil die Straße gesperrt ist, umfahren wir die Stadt."
+          ],
+          "id": "umfahren-oder-umfahren-d-umfahren",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "pronunciation",
+          "items": [
+            "umfahren"
+          ],
+          "explanation": "Il primo «umFÁHren» ha l'accento sul verbo (girare intorno), il secondo «ÚMfahren» sul prefisso (abbattere). Per iscritto sono uguali.",
+          "phrase": "Wir wollen das Schild umfahren, nicht umfahren.",
+          "meaning": "Vogliamo girare intorno al cartello, non abbatterlo.",
+          "id": "umfahren-oder-umfahren-p-betonung",
+          "skill": "speaking",
+          "activity": "speaking"
+        }
+      ]
+    },
+    {
+      "id": "etliche-dialekte",
+      "title": "Parecchi dialetti",
+      "canDo": "So parlare di dialetti, accenti e parole straniere.",
+      "topic": "public",
+      "grammar": "«etliche» (parecchi), «sämtliche» (tutti quanti), «jeglicher» (qualsiasi) e «lauter» (nient'altro che) sono quantificatori dello scritto. Dopo «etliche» l'aggettivo ha la desinenza forte: «etliche neue Wörter», «in etlichen kleinen Orten». Dopo «sämtliche» ha di solito quella debole: «sämtliche neuen Wörter». «jeglicher» si declina come «jeder» e si usa al singolare: «ohne jeglichen Akzent». «lauter» non cambia mai: «lauter alte Lieder».",
+      "grammarTag": "quantifiers-formal",
+      "intro": {
+        "text": "etliche + forte, sämtliche + debole, jeglicher come «jeder», lauter invariabile.",
+        "examples": [
+          {
+            "text": "Etliche junge Leute sprechen noch Dialekt.",
+            "translation": "Parecchi giovani parlano ancora dialetto."
+          },
+          {
+            "text": "Sämtliche wichtigen Texte sind übersetzt.",
+            "translation": "Tutti i testi importanti sono tradotti."
+          },
+          {
+            "text": "Er spricht ohne jeglichen Akzent.",
+            "translation": "Parla senza alcun accento."
+          },
+          {
+            "text": "Im Dorf wohnen lauter nette Menschen.",
+            "translation": "Nel paese abita solo gente simpatica."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "etliche",
+          "term": "etliche",
+          "meaning": "parecchi, diversi",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Etliche Wörter verstehe ich nicht.",
+              "translation": "Diverse parole non le capisco."
+            },
+            {
+              "text": "Das hat etliche Jahre gedauert.",
+              "translation": "Ci sono voluti parecchi anni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "saemtliche",
+          "term": "sämtliche",
+          "meaning": "tutti quanti, tutti senza eccezione",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sämtliche Plätze sind besetzt.",
+              "translation": "Tutti i posti sono occupati."
+            },
+            {
+              "text": "Sie kennt sämtliche alten Lieder.",
+              "translation": "Conosce tutte le vecchie canzoni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "pronoun",
+          "id": "jeglicher",
+          "term": "jeglicher",
+          "meaning": "qualsiasi, alcuno (in frasi negative)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ihm fehlt jegliches Interesse.",
+              "translation": "Gli manca qualsiasi interesse."
+            },
+            {
+              "text": "Das geschah ohne jeglichen Grund.",
+              "translation": "È successo senza alcun motivo."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "other",
+          "id": "lauter",
+          "term": "lauter",
+          "meaning": "nient'altro che, solo (invariabile)",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Auf dem Tisch liegen lauter alte Briefe.",
+              "translation": "Sul tavolo ci sono solo vecchie lettere."
+            },
+            {
+              "text": "Das sind lauter gute Ideen.",
+              "translation": "Sono tutte buone idee."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "dialekt",
+          "term": "Dialekt",
+          "meaning": "dialetto",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Dialekte",
+          "examples": [
+            {
+              "text": "Meine Großeltern sprechen nur Dialekt.",
+              "translation": "I miei nonni parlano solo dialetto."
+            },
+            {
+              "text": "In dieser Gegend gibt es viele Dialekte.",
+              "translation": "In questa zona ci sono molti dialetti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "sprachraum",
+          "term": "Sprachraum",
+          "meaning": "area linguistica",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Sprachräume",
+          "examples": [
+            {
+              "text": "Im deutschen Sprachraum sagt man das verschieden.",
+              "translation": "Nell'area di lingua tedesca lo si dice in modi diversi."
+            },
+            {
+              "text": "Das Wort kennt man im ganzen Sprachraum.",
+              "translation": "La parola è conosciuta in tutta l'area linguistica."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "akzent",
+          "term": "Akzent",
+          "meaning": "accento (modo di parlare; segno grafico)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Akzente",
+          "examples": [
+            {
+              "text": "Sie hat einen leichten französischen Akzent.",
+              "translation": "Ha un leggero accento francese."
+            },
+            {
+              "text": "An seinem Akzent erkennt man die Herkunft.",
+              "translation": "Dall'accento si riconosce la provenienza."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fremdwort",
+          "term": "Fremdwort",
+          "meaning": "parola straniera",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Fremdwörter",
+          "examples": [
+            {
+              "text": "Er benutzt gern Fremdwörter.",
+              "translation": "Usa volentieri parole straniere."
+            },
+            {
+              "text": "Dieses Fremdwort musste ich nachschlagen.",
+              "translation": "Questa parola straniera ho dovuto cercarla."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ursprung",
+          "term": "Ursprung",
+          "meaning": "origine",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Ursprünge",
+          "examples": [
+            {
+              "text": "Niemand kennt den Ursprung dieser Redensart.",
+              "translation": "Nessuno conosce l'origine di questo modo di dire."
+            },
+            {
+              "text": "Viele Wörter sind lateinischen Ursprungs.",
+              "translation": "Molte parole sono di origine latina."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "stammen",
+          "term": "stammen",
+          "meaning": "provenire, derivare (aus + dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gestammt",
+          "preterite": "stammte",
+          "governs": {
+            "case": "dative",
+            "preposition": "aus"
+          },
+          "examples": [
+            {
+              "text": "Dieses Wort stammt aus dem Arabischen.",
+              "translation": "Questa parola deriva dall'arabo."
+            },
+            {
+              "text": "Meine Nachbarin stammt aus dem Süden.",
+              "translation": "La mia vicina è originaria del sud."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verstaendigen",
+          "term": "verständigen",
+          "meaning": "sich verständigen: capirsi, comunicare (mit + dativo)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verständigt",
+          "preterite": "verständigte",
+          "reflexive": true,
+          "governs": {
+            "case": "dative",
+            "preposition": "mit"
+          },
+          "examples": [
+            {
+              "text": "Wir können uns gut verständigen.",
+              "translation": "Riusciamo a capirci bene."
+            },
+            {
+              "text": "Ich habe mich mit Händen mit ihm verständigt.",
+              "translation": "Ho comunicato con lui a gesti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "entlehnen",
+          "term": "entlehnen",
+          "meaning": "prendere in prestito (una parola)",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "entlehnt",
+          "preterite": "entlehnte",
+          "examples": [
+            {
+              "text": "Das Deutsche hat viele Wörter aus dem Latein entlehnt.",
+              "translation": "Il tedesco ha preso molte parole dal latino."
+            },
+            {
+              "text": "Der Begriff ist aus dem Englischen entlehnt.",
+              "translation": "Il termine è un prestito dall'inglese."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "zahlreich",
+          "term": "zahlreich",
+          "meaning": "numeroso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Zahlreiche Besucher kamen zum Vortrag.",
+              "translation": "Alla conferenza sono venuti numerosi visitatori."
+            },
+            {
+              "text": "Die Beispiele sind zahlreich.",
+              "translation": "Gli esempi sono numerosi."
+            }
+          ],
+          "comparative": "zahlreicher",
+          "superlative": "am zahlreichsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "zweisprachig",
+          "term": "zweisprachig",
+          "meaning": "bilingue",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ihre Kinder wachsen zweisprachig auf.",
+              "translation": "I suoi figli crescono bilingui."
+            },
+            {
+              "text": "Am Eingang hängt ein zweisprachiges Schild.",
+              "translation": "All'ingresso c'è un cartello bilingue."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "verbreitet",
+          "term": "verbreitet",
+          "meaning": "diffuso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Dieser Irrtum ist weit verbreitet.",
+              "translation": "Questo errore è molto diffuso."
+            },
+            {
+              "text": "Im Norden ist der Ausdruck wenig verbreitet.",
+              "translation": "Al nord l'espressione è poco diffusa."
+            }
+          ],
+          "comparative": "verbreiteter",
+          "superlative": "am verbreitetsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "etliche",
+            "dialekt"
+          ],
+          "explanation": "Dopo «etliche» l'aggettivo ha la desinenza forte, come senza articolo: «verschiedene».",
+          "prompt": "Quale frase sui dialetti è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Dort spricht man etliche verschiedenen Dialekte.",
+            "Dort spricht man etliche verschiedene Dialekte.",
+            "Dort spricht man etliche verschiedenem Dialekte.",
+            "Dort spricht man etlichen verschiedene Dialekte."
+          ],
+          "answer": 1,
+          "id": "etliche-dialekte-c-etliche",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "lauter",
+            "fremdwort"
+          ],
+          "explanation": "«lauter» = nient'altro che: resta invariato davanti al plurale.",
+          "prompt": "«Nel testo ci sono solo parole straniere.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Im Text stehen lautere Fremdwörter.",
+            "Im Text stehen lauten Fremdwörter.",
+            "Im Text stehen lauter Fremdwort.",
+            "Im Text stehen lauter Fremdwörter."
+          ],
+          "answer": 3,
+          "id": "etliche-dialekte-c-lauter",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "verbreitet",
+            "sprachraum"
+          ],
+          "explanation": "«verbreitet» = diffuso.",
+          "prompt": "Che cosa vuol dire «Das Wort ist im ganzen Sprachraum verbreitet»?",
+          "optionsIn": "known",
+          "options": [
+            "La parola si usa in tutta l'area linguistica.",
+            "La parola è sparita da quasi tutta l'area.",
+            "La parola è nata in un'area precisa.",
+            "La parola si usa solo fuori da quell'area."
+          ],
+          "answer": 0,
+          "id": "etliche-dialekte-c-verbreitet",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "saemtliche",
+            "dialekt"
+          ],
+          "explanation": "«sämtliche» si declina come «alle»: all'accusativo plurale «sämtliche».",
+          "prompt": "Sie versteht ___ Dialekte dieser Gegend. (tutti quanti, con la desinenza)",
+          "answers": [
+            "sämtliche"
+          ],
+          "full": "Sie versteht sämtliche Dialekte dieser Gegend.",
+          "id": "etliche-dialekte-f-saemtliche",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "quantifiers-plural"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "jeglicher",
+            "akzent"
+          ],
+          "explanation": "«ohne» vuole l'accusativo; «der Akzent» è maschile: «jeglichen», come «jeden».",
+          "prompt": "Sie spricht ohne ___ Akzent. (alcuno, forma di «jeglicher»)",
+          "answers": [
+            "jeglichen"
+          ],
+          "full": "Sie spricht ohne jeglichen Akzent.",
+          "id": "etliche-dialekte-f-jeglicher",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "stammen",
+            "fremdwort"
+          ],
+          "explanation": "«stammen aus» + dativo = provenire da.",
+          "prompt": "Dieses Fremdwort ___ aus dem Französischen. (provenire, presente)",
+          "answers": [
+            "stammt"
+          ],
+          "full": "Dieses Fremdwort stammt aus dem Französischen.",
+          "id": "etliche-dialekte-f-stammen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "verstaendigen",
+            "zweisprachig"
+          ],
+          "explanation": "«sich verständigen mit» + dativo = riuscire a comunicare con qualcuno: «mit allen».",
+          "prompt": "I miei vicini sono bilingui e si capiscono con tutti.",
+          "answers": [
+            "Meine Nachbarn sind zweisprachig und können sich mit allen verständigen.",
+            "Meine Nachbarn sind zweisprachig und können sich mit allen unterhalten.",
+            "Meine Nachbarn sind zweisprachig und können sich mit jedem verständigen.",
+            "Meine Nachbarn sind zweisprachig und können sich mit jedem unterhalten.",
+            "Meine Nachbarn sind zweisprachig und verständigen sich mit allen.",
+            "Meine Nachbarn sind zweisprachig und verständigen sich mit jedem."
+          ],
+          "full": "Meine Nachbarn sind zweisprachig und können sich mit allen verständigen.",
+          "id": "etliche-dialekte-t-verstaendigen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ursprung"
+          ],
+          "explanation": "«der Ursprung» = l'origine. Il possesso va al genitivo: «dieses Wortes».",
+          "prompt": "L'origine di questa parola non è chiara.",
+          "answers": [
+            "Der Ursprung dieses Wortes ist nicht klar.",
+            "Der Ursprung dieses Wortes ist unklar.",
+            "Der Ursprung von diesem Wort ist nicht klar.",
+            "Der Ursprung von diesem Wort ist unklar."
+          ],
+          "full": "Der Ursprung dieses Wortes ist nicht klar.",
+          "id": "etliche-dialekte-t-ursprung",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "adjective-endings-definite"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "entlehnen"
+          ],
+          "explanation": "«etwas aus einer Sprache entlehnen». Il participio va in fondo.",
+          "prompt": "Il tedesco ha preso in prestito molte parole dall'inglese.",
+          "answers": [
+            "Das Deutsche hat viele Wörter aus dem Englischen entlehnt.",
+            "Das Deutsche hat viele Wörter vom Englischen entlehnt.",
+            "Aus dem Englischen hat das Deutsche viele Wörter entlehnt.",
+            "Vom Englischen hat das Deutsche viele Wörter entlehnt.",
+            "Die deutsche Sprache hat viele Wörter aus dem Englischen entlehnt.",
+            "Die deutsche Sprache hat viele Wörter vom Englischen entlehnt.",
+            "Die deutsche Sprache hat viele Wörter aus der englischen Sprache entlehnt."
+          ],
+          "full": "Das Deutsche hat viele Wörter aus dem Englischen entlehnt.",
+          "id": "etliche-dialekte-t-entlehnen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "zahlreich",
+            "dialekt"
+          ],
+          "explanation": "Con «man» il verbo è al singolare; «zahlreiche Dialekte» ha la desinenza forte.",
+          "prompt": "In questa valle si parlano numerosi dialetti.",
+          "words": [
+            "diesem",
+            "zahlreiche",
+            "Tal",
+            "Dialekte",
+            "spricht",
+            "In",
+            "man"
+          ],
+          "answer": [
+            "In",
+            "diesem",
+            "Tal",
+            "spricht",
+            "man",
+            "zahlreiche",
+            "Dialekte"
+          ],
+          "orders": [
+            [
+              "Man",
+              "spricht",
+              "in",
+              "diesem",
+              "Tal",
+              "zahlreiche",
+              "Dialekte"
+            ],
+            [
+              "Zahlreiche",
+              "Dialekte",
+              "spricht",
+              "man",
+              "in",
+              "diesem",
+              "Tal"
+            ]
+          ],
+          "id": "etliche-dialekte-r-zahlreich",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "quantifiers-plural"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "lauter",
+            "zweisprachig"
+          ],
+          "explanation": "«lauter» non cambia; l'aggettivo ha la desinenza forte.",
+          "prompt": "In questa classe ci sono solo bambini bilingui.",
+          "words": [
+            "zweisprachige",
+            "Kinder",
+            "lauter",
+            "In",
+            "sind",
+            "dieser",
+            "Klasse"
+          ],
+          "answer": [
+            "In",
+            "dieser",
+            "Klasse",
+            "sind",
+            "lauter",
+            "zweisprachige",
+            "Kinder"
+          ],
+          "orders": [
+            [
+              "Lauter",
+              "zweisprachige",
+              "Kinder",
+              "sind",
+              "in",
+              "dieser",
+              "Klasse"
+            ]
+          ],
+          "id": "etliche-dialekte-r-lauter",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "quantifiers-plural"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "akzent",
+            "etliche"
+          ],
+          "explanation": "«obwohl» introduce un fatto che non ha l'effetto atteso.",
+          "spoken": "Obwohl er seit etlichen Jahren hier lebt, hört man seinen Akzent noch.",
+          "options": [
+            "Da quando vive qui non ha più alcun accento.",
+            "Vive qui da poco e ha un forte accento.",
+            "Vive qui da parecchi anni, ma l'accento si sente ancora.",
+            "Ha perso l'accento dopo un anno."
+          ],
+          "answer": 2,
+          "id": "etliche-dialekte-h-akzent",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "etliche",
+            "dialekt"
+          ],
+          "explanation": "«nicht mehr» = non più; «ihrer Großeltern» è genitivo.",
+          "spoken": "Etliche Kinder verstehen den alten Dialekt ihrer Großeltern nicht mehr.",
+          "answers": [
+            "Etliche Kinder verstehen den alten Dialekt ihrer Großeltern nicht mehr."
+          ],
+          "id": "etliche-dialekte-d-dialekt",
+          "skill": "listening",
+          "activity": "listening",
+          "grammarTag": "adjective-endings-definite"
+        }
+      ]
+    },
+    {
+      "id": "klischees-zentren-individuen",
+      "title": "Cliché, centri, individui",
+      "canDo": "So parlare di stereotipi senza generalizzare.",
+      "topic": "public",
+      "grammar": "Molti nomi di origine latina o greca tolgono la finale e prendono «-en»: «das Zentrum → die Zentren», «das Gymnasium → die Gymnasien», «das Individuum → die Individuen», «der Zyklus → die Zyklen». «das Lexikon» fa «die Lexika». Le parole dal francese o dall'inglese prendono spesso «-s»: «die Klischees». Altre seguono le regole tedesche: «die Typen», «die Rituale», «die Stereotype». Nel dativo plurale si aggiunge «n» solo dove si può: «in den Zentren», «mit den Ritualen».",
+      "grammarTag": "loan-noun-plurals",
+      "intro": {
+        "text": "-um, -us: spesso -en. Parole francesi e inglesi: -s.",
+        "examples": [
+          {
+            "text": "Unsere Städte haben neue Zentren.",
+            "translation": "Le nostre città hanno nuovi centri."
+          },
+          {
+            "text": "Solche Klischees hört man oft.",
+            "translation": "Cliché del genere si sentono spesso."
+          },
+          {
+            "text": "Beide Gymnasien liegen am Park.",
+            "translation": "Tutti e due i licei sono vicino al parco."
+          },
+          {
+            "text": "Jedes Land hat seine Rituale.",
+            "translation": "Ogni paese ha i suoi rituali."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zentrum",
+          "term": "Zentrum",
+          "meaning": "centro",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Zentren",
+          "examples": [
+            {
+              "text": "Wir treffen uns im Zentrum.",
+              "translation": "Ci vediamo in centro."
+            },
+            {
+              "text": "Die großen Städte sind Zentren der Forschung.",
+              "translation": "Le grandi città sono centri di ricerca."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gymnasium",
+          "term": "Gymnasium",
+          "meaning": "liceo",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Gymnasien",
+          "examples": [
+            {
+              "text": "Meine Schwester geht aufs Gymnasium.",
+              "translation": "Mia sorella va al liceo."
+            },
+            {
+              "text": "In unserer Stadt gibt es zwei Gymnasien.",
+              "translation": "Nella nostra città ci sono due licei."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "individuum",
+          "term": "Individuum",
+          "meaning": "individuo",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Individuen",
+          "examples": [
+            {
+              "text": "Jedes Individuum ist anders.",
+              "translation": "Ogni individuo è diverso."
+            },
+            {
+              "text": "Gruppen bestehen aus Individuen.",
+              "translation": "I gruppi sono fatti di individui."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "klischee",
+          "term": "Klischee",
+          "meaning": "cliché, luogo comune",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Klischees",
+          "examples": [
+            {
+              "text": "Das ist doch ein altes Klischee.",
+              "translation": "È il solito vecchio cliché."
+            },
+            {
+              "text": "Der Film spielt mit Klischees.",
+              "translation": "Il film gioca con i luoghi comuni."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "stereotyp",
+          "term": "Stereotyp",
+          "meaning": "stereotipo",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Stereotype",
+          "examples": [
+            {
+              "text": "Kinder lernen Stereotype sehr früh.",
+              "translation": "I bambini imparano gli stereotipi molto presto."
+            },
+            {
+              "text": "Dieses Stereotyp stimmt einfach nicht.",
+              "translation": "Questo stereotipo proprio non è vero."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "typ",
+          "term": "Typ",
+          "meaning": "tipo (genere; di una persona: tipo, carattere)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Typen",
+          "examples": [
+            {
+              "text": "Er ist nicht der Typ, der laut wird.",
+              "translation": "Non è il tipo che alza la voce."
+            },
+            {
+              "text": "Es gibt verschiedene Typen von Lernern.",
+              "translation": "Ci sono diversi tipi di persone che studiano."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zyklus",
+          "term": "Zyklus",
+          "meaning": "ciclo",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Zyklen",
+          "examples": [
+            {
+              "text": "Der Zyklus beginnt im Herbst.",
+              "translation": "Il ciclo comincia in autunno."
+            },
+            {
+              "text": "Die Natur kennt viele Zyklen.",
+              "translation": "La natura conosce molti cicli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "komma",
+          "term": "Komma",
+          "meaning": "virgola",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Kommas",
+          "examples": [
+            {
+              "text": "Vor «dass» steht ein Komma.",
+              "translation": "Prima di «dass» ci va una virgola."
+            },
+            {
+              "text": "In diesem Text fehlen drei Kommas.",
+              "translation": "In questo testo mancano tre virgole."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "lexikon",
+          "term": "Lexikon",
+          "meaning": "enciclopedia; dizionario specialistico",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Lexika",
+          "examples": [
+            {
+              "text": "Das steht in jedem Lexikon.",
+              "translation": "Questo si trova in ogni enciclopedia."
+            },
+            {
+              "text": "Im Regal stehen zwei dicke Lexika.",
+              "translation": "Sullo scaffale ci sono due grosse enciclopedie."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "ritual",
+          "term": "Ritual",
+          "meaning": "rituale",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Rituale",
+          "examples": [
+            {
+              "text": "Der Kaffee am Morgen ist für mich ein Ritual.",
+              "translation": "Il caffè del mattino per me è un rito."
+            },
+            {
+              "text": "Alte Rituale verschwinden langsam.",
+              "translation": "I vecchi rituali scompaiono lentamente."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "verallgemeinern",
+          "term": "verallgemeinern",
+          "meaning": "generalizzare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "verallgemeinert",
+          "preterite": "verallgemeinerte",
+          "examples": [
+            {
+              "text": "Man sollte nicht so schnell verallgemeinern.",
+              "translation": "Non si dovrebbe generalizzare così in fretta."
+            },
+            {
+              "text": "Aus einem Fall kann man nichts verallgemeinern.",
+              "translation": "Da un caso solo non si può generalizzare nulla."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "aneignen",
+          "term": "aneignen",
+          "meaning": "sich aneignen: acquisire, imparare; appropriarsi di (con «mir», «dir»)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angeeignet",
+          "preterite": "eignete an",
+          "reflexive": true,
+          "contrast": [
+            "pronome riflessivo al dativo"
+          ],
+          "examples": [
+            {
+              "text": "Ich habe mir viel Wissen angeeignet.",
+              "translation": "Ho acquisito molte conoscenze."
+            },
+            {
+              "text": "Kinder eignen sich neue Wörter schnell an.",
+              "translation": "I bambini imparano in fretta parole nuove."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "kulturell",
+          "term": "kulturell",
+          "meaning": "culturale",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Stadt hat ein reiches kulturelles Leben.",
+              "translation": "La città ha una ricca vita culturale."
+            },
+            {
+              "text": "Das sind kulturelle Unterschiede.",
+              "translation": "Sono differenze culturali."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "vielfaeltig",
+          "term": "vielfältig",
+          "meaning": "vario, molteplice",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das Angebot ist sehr vielfältig.",
+              "translation": "L'offerta è molto varia."
+            },
+            {
+              "text": "Die Gründe sind vielfältig.",
+              "translation": "I motivi sono molteplici."
+            }
+          ],
+          "comparative": "vielfältiger",
+          "superlative": "am vielfältigsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "weltoffen",
+          "term": "weltoffen",
+          "meaning": "aperto al mondo, cosmopolita",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Unsere Schule ist jung und weltoffen.",
+              "translation": "La nostra scuola è giovane e aperta al mondo."
+            },
+            {
+              "text": "Er hat weltoffene Eltern.",
+              "translation": "Ha genitori di mentalità aperta."
+            }
+          ],
+          "comparative": "weltoffener",
+          "superlative": "am weltoffensten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "zentrum"
+          ],
+          "explanation": "I nomi in «-um» tolgono «-um» e aggiungono «-en».",
+          "prompt": "Qual è il plurale giusto di «das Zentrum»?",
+          "optionsIn": "learned",
+          "options": [
+            "die Zentrums",
+            "die Zentrume",
+            "die Zentra",
+            "die Zentren"
+          ],
+          "answer": 3,
+          "id": "klischees-zentren-individuen-c-zentrum",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "gymnasium"
+          ],
+          "explanation": "«das Gymnasium → die Gymnasien»; per lo stato in luogo «in» vuole il dativo.",
+          "prompt": "«Nei licei si studiano due lingue.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "In den Gymnasiums lernt man zwei Sprachen.",
+            "In den Gymnasien lernt man zwei Sprachen.",
+            "In die Gymnasien lernt man zwei Sprachen.",
+            "In den Gymnasiumen lernt man zwei Sprachen."
+          ],
+          "answer": 1,
+          "id": "klischees-zentren-individuen-c-gymnasium",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "verallgemeinern",
+            "individuum"
+          ],
+          "explanation": "«man sollte nicht» = non si dovrebbe.",
+          "prompt": "«Ogni individuo è diverso, non bisogna generalizzare.» Quale frase lo dice?",
+          "optionsIn": "learned",
+          "options": [
+            "Alle Individuen sind gleich, man kann gut verallgemeinern.",
+            "Jedes Individuum ist anders, man muss immer verallgemeinern.",
+            "Jedes Individuum ist anders, man sollte nicht verallgemeinern.",
+            "Kein Individuum ist anders, man sollte nicht verallgemeinern."
+          ],
+          "answer": 2,
+          "id": "klischees-zentren-individuen-c-verallgemeinern",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "klischee"
+          ],
+          "explanation": "Parola dal francese: plurale in «-s». «den Touristen» è un nome debole.",
+          "prompt": "Über den Touristen gibt es viele ___. (Klischee, plurale)",
+          "answers": [
+            "Klischees"
+          ],
+          "full": "Über den Touristen gibt es viele Klischees.",
+          "id": "klischees-zentren-individuen-f-klischee",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Klischee"
+          ],
+          "grammarTag": "weak-nouns"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "lexikon"
+          ],
+          "explanation": "«das Lexikon → die Lexika»; si trova anche «Lexiken».",
+          "prompt": "Die alten ___ stehen im Keller. (Lexikon, plurale)",
+          "answers": [
+            "Lexika",
+            "Lexiken"
+          ],
+          "full": "Die alten Lexika stehen im Keller.",
+          "id": "klischees-zentren-individuen-f-lexikon",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "noun-plurals"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zyklus"
+          ],
+          "explanation": "«-us» diventa «-en».",
+          "prompt": "In diesem Buch geht es um die ___ der Natur. (Zyklus, plurale)",
+          "answers": [
+            "Zyklen"
+          ],
+          "full": "In diesem Buch geht es um die Zyklen der Natur.",
+          "id": "klischees-zentren-individuen-f-zyklus",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Zyklus"
+          ],
+          "grammarTag": "noun-plurals"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "komma"
+          ],
+          "explanation": "«das Komma» fa «die Kommas»; «Kommata» è più formale. «fehlen» concorda con ciò che manca.",
+          "prompt": "In questa frase mancano due virgole.",
+          "answers": [
+            "In diesem Satz fehlen zwei Kommas.",
+            "In diesem Satz fehlen zwei Kommata.",
+            "Diesem Satz fehlen zwei Kommas.",
+            "Diesem Satz fehlen zwei Kommata."
+          ],
+          "full": "In diesem Satz fehlen zwei Kommas.",
+          "id": "klischees-zentren-individuen-t-komma",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "aneignen"
+          ],
+          "explanation": "«sich etwas aneignen»: la cosa è all'accusativo, quindi il riflessivo sarebbe al dativo (alla terza persona resta «sich»).",
+          "prompt": "Ha acquisito da solo un buon tedesco.",
+          "answers": [
+            "Er hat sich allein ein gutes Deutsch angeeignet.",
+            "Er hat sich allein gutes Deutsch angeeignet.",
+            "Er hat sich selbst ein gutes Deutsch angeeignet.",
+            "Er hat sich selbst gutes Deutsch angeeignet.",
+            "Sie hat sich allein ein gutes Deutsch angeeignet.",
+            "Sie hat sich allein gutes Deutsch angeeignet.",
+            "Sie hat sich selbst ein gutes Deutsch angeeignet.",
+            "Sie hat sich selbst gutes Deutsch angeeignet."
+          ],
+          "full": "Er hat sich allein ein gutes Deutsch angeeignet.",
+          "id": "klischees-zentren-individuen-t-aneignen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "weltoffen",
+            "kulturell"
+          ],
+          "explanation": "Senza articolo l'aggettivo ha la desinenza forte: «viele kulturelle Angebote».",
+          "prompt": "La città è aperta al mondo e ha molte offerte culturali.",
+          "answers": [
+            "Die Stadt ist weltoffen und hat viele kulturelle Angebote.",
+            "Die Stadt ist weltoffen und bietet viele kulturelle Angebote."
+          ],
+          "full": "Die Stadt ist weltoffen und hat viele kulturelle Angebote.",
+          "id": "klischees-zentren-individuen-t-weltoffen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "ritual",
+            "kulturell"
+          ],
+          "explanation": "«das Ritual → die Rituale»: plurale in «-e».",
+          "prompt": "Questi rituali hanno un significato culturale.",
+          "words": [
+            "kulturelle",
+            "Diese",
+            "Bedeutung",
+            "eine",
+            "Rituale",
+            "haben"
+          ],
+          "answer": [
+            "Diese",
+            "Rituale",
+            "haben",
+            "eine",
+            "kulturelle",
+            "Bedeutung"
+          ],
+          "id": "klischees-zentren-individuen-r-ritual",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "vielfaeltig",
+            "typ"
+          ],
+          "explanation": "«der Typ → die Typen». Il complemento di luogo sta di solito prima del predicato.",
+          "prompt": "I tipi di scuola in questo paese sono molto vari.",
+          "words": [
+            "sehr",
+            "vielfältig",
+            "diesem",
+            "von",
+            "Die",
+            "Schulen",
+            "Typen",
+            "in",
+            "sind",
+            "Land"
+          ],
+          "answer": [
+            "Die",
+            "Typen",
+            "von",
+            "Schulen",
+            "sind",
+            "in",
+            "diesem",
+            "Land",
+            "sehr",
+            "vielfältig"
+          ],
+          "orders": [
+            [
+              "In",
+              "diesem",
+              "Land",
+              "sind",
+              "die",
+              "Typen",
+              "von",
+              "Schulen",
+              "sehr",
+              "vielfältig"
+            ]
+          ],
+          "id": "klischees-zentren-individuen-r-vielfaeltig",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "stereotyp",
+            "individuum"
+          ],
+          "explanation": "«aus … … machen» = trasformare in.",
+          "spoken": "Stereotype helfen nicht, denn sie machen aus vielen Individuen eine einzige Figur.",
+          "options": [
+            "Gli stereotipi non aiutano, perché riducono tante persone a una sola figura.",
+            "Gli stereotipi aiutano a capire ogni singola persona.",
+            "Gli stereotipi mostrano quanto le persone siano diverse.",
+            "Gli stereotipi riguardano sempre una sola persona."
+          ],
+          "answer": 0,
+          "id": "klischees-zentren-individuen-h-stereotyp",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "verallgemeinern",
+            "zentrum"
+          ],
+          "explanation": "«der Tourist» è un nome debole: «von einem Touristen».",
+          "spoken": "Von einem Touristen im Zentrum darf man nichts verallgemeinern.",
+          "answers": [
+            "Von einem Touristen im Zentrum darf man nichts verallgemeinern."
+          ],
+          "id": "klischees-zentren-individuen-d-verallgemeinern",
+          "skill": "listening",
+          "activity": "listening",
+          "grammarTag": "weak-nouns"
+        }
+      ]
+    },
+    {
+      "id": "das-ist-halt-so",
+      "title": "È così e basta",
+      "canDo": "So cogliere e usare il tono giusto in una conversazione.",
+      "topic": "personal",
+      "grammar": "Le particelle modali dicono l'atteggiamento di chi parla. «halt» e «eben»: è così, non si può cambiare. «eigentlich»: a dire il vero, addolcisce una domanda. «schon»: rassicura o concede («Das geht schon»). «bloß» e «nur» rafforzano un desiderio o un avvertimento («Sag das bloß nicht!»). «wohl»: probabilmente. Sono di solito senza accento e stanno a metà frase. Accanto a queste, gli avverbi «offenbar», «durchaus» o «gewissermaßen» sono più da scritto.",
+      "grammarTag": "modal-particles",
+      "intro": {
+        "text": "halt, eigentlich, schon, bloß, wohl: il tono della frase.",
+        "examples": [
+          {
+            "text": "Das ist halt so.",
+            "translation": "È così e basta."
+          },
+          {
+            "text": "Wie heißt du eigentlich?",
+            "translation": "A proposito, come ti chiami?"
+          },
+          {
+            "text": "Keine Sorge, das klappt schon.",
+            "translation": "Tranquillo, vedrai che funziona."
+          },
+          {
+            "text": "Vergiss bloß den Termin nicht!",
+            "translation": "Guai a te se dimentichi l'appuntamento!"
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "schlichtweg",
+          "term": "schlichtweg",
+          "meaning": "semplicemente, puramente",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das ist schlichtweg falsch.",
+              "translation": "È semplicemente falso."
+            },
+            {
+              "text": "Er hat es schlichtweg vergessen.",
+              "translation": "Se ne è semplicemente dimenticato."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "offenbar",
+          "term": "offenbar",
+          "meaning": "a quanto pare, evidentemente",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sie ist offenbar schon gegangen.",
+              "translation": "A quanto pare se n'è già andata."
+            },
+            {
+              "text": "Offenbar hat niemand die Mail gelesen.",
+              "translation": "Evidentemente nessuno ha letto la mail."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "gewissermassen",
+          "term": "gewissermaßen",
+          "meaning": "in un certo senso",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er ist gewissermaßen mein zweiter Vater.",
+              "translation": "In un certo senso è il mio secondo padre."
+            },
+            {
+              "text": "Das war gewissermaßen ein Test.",
+              "translation": "In un certo senso era una prova."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adverb",
+          "id": "durchaus",
+          "term": "durchaus",
+          "meaning": "senz'altro, eccome",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Das ist durchaus möglich.",
+              "translation": "È senz'altro possibile."
+            },
+            {
+              "text": "Ich kann das durchaus verstehen.",
+              "translation": "Lo capisco eccome."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umgangston",
+          "term": "Umgangston",
+          "meaning": "tono (nei rapporti fra le persone)",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Umgangstöne",
+          "examples": [
+            {
+              "text": "Im Büro herrscht ein freundlicher Umgangston.",
+              "translation": "In ufficio c'è un tono cordiale."
+            },
+            {
+              "text": "Der Umgangston ist dort eher rau.",
+              "translation": "Lì il tono è piuttosto ruvido."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "hoeflichkeit",
+          "term": "Höflichkeit",
+          "meaning": "cortesia",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Höflichkeiten",
+          "examples": [
+            {
+              "text": "Aus Höflichkeit sagte ich nichts.",
+              "translation": "Per cortesia non ho detto niente."
+            },
+            {
+              "text": "Sie tauschten nur Höflichkeiten aus.",
+              "translation": "Si sono scambiati solo convenevoli."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "geste",
+          "term": "Geste",
+          "meaning": "gesto",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Gesten",
+          "examples": [
+            {
+              "text": "Das war eine nette Geste.",
+              "translation": "È stato un gesto carino."
+            },
+            {
+              "text": "Er redet mit großen Gesten.",
+              "translation": "Parla con ampi gesti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "fettnaepfchen",
+          "term": "Fettnäpfchen",
+          "meaning": "gaffe (nel modo di dire: «ins Fettnäpfchen treten»)",
+          "level": "B2",
+          "gender": "neuter",
+          "plural": "Fettnäpfchen",
+          "examples": [
+            {
+              "text": "Ich habe schon wieder ein Fettnäpfchen erwischt.",
+              "translation": "Ho fatto di nuovo una gaffe."
+            },
+            {
+              "text": "Im fremden Land lauern viele Fettnäpfchen.",
+              "translation": "In un paese straniero si rischiano molte gaffe."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "umgang",
+          "term": "Umgang",
+          "meaning": "modo di trattare; frequentazione",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Der Umgang mit Kunden will gelernt sein.",
+              "translation": "Saper trattare con i clienti si impara."
+            },
+            {
+              "text": "Er pflegt Umgang mit vielen Künstlern.",
+              "translation": "Frequenta molti artisti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "duzen",
+          "term": "duzen",
+          "meaning": "dare del tu a",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geduzt",
+          "preterite": "duzte",
+          "examples": [
+            {
+              "text": "Darf ich dich duzen?",
+              "translation": "Posso darti del tu?"
+            },
+            {
+              "text": "In dieser Firma duzen sich alle.",
+              "translation": "In questa azienda si danno tutti del tu."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "siezen",
+          "term": "siezen",
+          "meaning": "dare del Lei a",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "gesiezt",
+          "preterite": "siezte",
+          "examples": [
+            {
+              "text": "Unbekannte Erwachsene sollte man siezen.",
+              "translation": "Agli adulti sconosciuti è meglio dare del Lei."
+            },
+            {
+              "text": "Er hat seinen Lehrer immer gesiezt.",
+              "translation": "Ha sempre dato del Lei al suo insegnante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "andeuten",
+          "term": "andeuten",
+          "meaning": "accennare, alludere a",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angedeutet",
+          "preterite": "deutete an",
+          "examples": [
+            {
+              "text": "Sie hat es nur angedeutet.",
+              "translation": "Lo ha solo accennato."
+            },
+            {
+              "text": "Er deutet an, dass er bald geht.",
+              "translation": "Lascia intendere che presto se ne andrà."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "ansprechen",
+          "term": "ansprechen",
+          "meaning": "rivolgere la parola a; affrontare (un tema)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "angesprochen",
+          "preterite": "sprach an",
+          "present": {
+            "du": "sprichst an",
+            "er": "spricht an"
+          },
+          "examples": [
+            {
+              "text": "Ein Fremder hat mich auf der Straße angesprochen.",
+              "translation": "Uno sconosciuto mi ha rivolto la parola per strada."
+            },
+            {
+              "text": "Wir müssen das Problem offen ansprechen.",
+              "translation": "Dobbiamo affrontare apertamente il problema."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "locker",
+          "term": "locker",
+          "meaning": "disinvolto, sciolto, rilassato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Die Stimmung war ganz locker.",
+              "translation": "L'atmosfera era molto rilassata."
+            },
+            {
+              "text": "Er geht mit Fehlern locker um.",
+              "translation": "Prende gli errori con disinvoltura."
+            }
+          ],
+          "comparative": "lockerer",
+          "superlative": "am lockersten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "foermlich",
+          "term": "förmlich",
+          "meaning": "formale",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Sein Brief klingt sehr förmlich.",
+              "translation": "La sua lettera suona molto formale."
+            },
+            {
+              "text": "Bitte nicht so förmlich!",
+              "translation": "Ti prego, non così formale!"
+            }
+          ],
+          "comparative": "förmlicher",
+          "superlative": "am förmlichsten"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "umgangston"
+          ],
+          "explanation": "«halt» = è così, rassegnazione. «eigentlich» fa una domanda, «bloß» un ordine deciso.",
+          "prompt": "«Lì il tono è ruvido, che ci vuoi fare.» Quale frase ha questo tono?",
+          "optionsIn": "learned",
+          "options": [
+            "Ist der Umgangston dort eigentlich rau?",
+            "Sei bloß nicht so rau im Umgangston!",
+            "Der Umgangston dort ist halt rau.",
+            "Der Umgangston dort wird schon besser."
+          ],
+          "answer": 2,
+          "id": "das-ist-halt-so-c-halt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "duzen"
+          ],
+          "explanation": "«eigentlich» introduce la domanda con leggerezza: «a proposito, …».",
+          "prompt": "Vuoi chiedere con garbo, cambiando argomento, se potete darvi del tu. Quale frase va meglio?",
+          "optionsIn": "learned",
+          "options": [
+            "Sollen wir uns eigentlich duzen?",
+            "Wir duzen uns halt!",
+            "Duz mich bloß nicht!",
+            "Wir duzen uns wohl nie."
+          ],
+          "answer": 0,
+          "id": "das-ist-halt-so-c-eigentlich",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "du-sie-register"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "offenbar",
+            "umgangston"
+          ],
+          "explanation": "«offenbar» = a quanto pare: chi parla lo deduce da ciò che vede.",
+          "prompt": "Che cosa vuol dire «Hier ist der Umgangston offenbar sehr locker»?",
+          "optionsIn": "known",
+          "options": [
+            "Qui il tono deve essere per forza rilassato.",
+            "Qui il tono non è mai rilassato.",
+            "Vorrei che qui il tono fosse rilassato.",
+            "A quanto pare qui il tono è molto rilassato."
+          ],
+          "answer": 3,
+          "id": "das-ist-halt-so-c-offenbar",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "schlichtweg"
+          ],
+          "explanation": "«schlichtweg» rafforza: proprio, del tutto. Nel parlato si dice più spesso «einfach».",
+          "prompt": "Was er erzählt, ist ___ falsch. (semplicemente, un solo avverbio)",
+          "answers": [
+            "schlichtweg",
+            "einfach",
+            "schlicht"
+          ],
+          "full": "Was er erzählt, ist schlichtweg falsch.",
+          "id": "das-ist-halt-so-f-schlichtweg",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "siezen"
+          ],
+          "explanation": "Con «deshalb» al primo posto il verbo viene prima del soggetto.",
+          "prompt": "Er ist mein Chef, deshalb ___ ich ihn. (dare del Lei, presente)",
+          "answers": [
+            "sieze"
+          ],
+          "full": "Er ist mein Chef, deshalb sieze ich ihn.",
+          "id": "das-ist-halt-so-f-siezen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "du-sie-register"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "fettnaepfchen"
+          ],
+          "explanation": "Ipotesi nel passato: «wäre … getreten», perché «treten» qui ha «sein».",
+          "prompt": "Ohne deinen Rat ___ ich ins Fettnäpfchen getreten. (essere, Konjunktiv II)",
+          "answers": [
+            "wäre"
+          ],
+          "full": "Ohne deinen Rat wäre ich ins Fettnäpfchen getreten.",
+          "id": "das-ist-halt-so-f-fettnaepfchen",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "war",
+            "hätte"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "hoeflichkeit"
+          ],
+          "explanation": "«könnte» + infinitivo: possibilità prudente.",
+          "prompt": "Potrebbe essere un gesto di cortesia.",
+          "answers": [
+            "Das könnte eine Geste der Höflichkeit sein.",
+            "Das könnte eine höfliche Geste sein.",
+            "Es könnte eine Geste der Höflichkeit sein.",
+            "Es könnte eine höfliche Geste sein.",
+            "Das könnte eine Höflichkeit sein.",
+            "Es könnte eine Höflichkeit sein."
+          ],
+          "full": "Das könnte eine Geste der Höflichkeit sein.",
+          "id": "das-ist-halt-so-t-hoeflichkeit",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "konjunktiv-koennte"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "durchaus",
+            "gewissermassen"
+          ],
+          "explanation": "«durchaus» rafforza senza esagerare; «gewissermaßen» limita.",
+          "prompt": "In un certo senso ha senz'altro ragione lei. (lei = terza persona, femminile)",
+          "answers": [
+            "Gewissermaßen hat sie durchaus recht.",
+            "In gewisser Weise hat sie durchaus recht.",
+            "Sie hat gewissermaßen durchaus recht.",
+            "Sie hat in gewisser Weise durchaus recht."
+          ],
+          "full": "Gewissermaßen hat sie durchaus recht.",
+          "id": "das-ist-halt-so-t-durchaus",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "ansprechen",
+            "umgang"
+          ],
+          "explanation": "«der Umgang mit» + dativo plurale: «mit den Kunden» o «mit Kunden».",
+          "prompt": "Potremmo affrontare il modo di trattare i clienti.",
+          "answers": [
+            "Wir könnten den Umgang mit den Kunden ansprechen.",
+            "Wir könnten den Umgang mit Kunden ansprechen."
+          ],
+          "full": "Wir könnten den Umgang mit den Kunden ansprechen.",
+          "id": "das-ist-halt-so-t-ansprechen",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "konjunktiv-koennte"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "foermlich",
+            "siezen"
+          ],
+          "explanation": "Fra amici «förmlich» suona distante. «wirklich» rafforza l'invito.",
+          "prompt": "Non serve essere così formali: non mi devi dare del Lei.",
+          "words": [
+            "mich",
+            "musst",
+            "so",
+            "siezen",
+            "nicht",
+            "förmlich",
+            "wirklich",
+            "Du"
+          ],
+          "answer": [
+            "Du",
+            "musst",
+            "mich",
+            "wirklich",
+            "nicht",
+            "so",
+            "förmlich",
+            "siezen"
+          ],
+          "id": "das-ist-halt-so-r-foermlich",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "geste",
+            "locker"
+          ],
+          "explanation": "Dopo «einer» l'aggettivo prende «-en». «zum Sitzen einladen» = invitare a sedersi.",
+          "prompt": "Con un gesto disinvolto ha invitato tutti a sedersi.",
+          "words": [
+            "er",
+            "Sitzen",
+            "Geste",
+            "hat",
+            "Mit",
+            "lockeren",
+            "alle",
+            "zum",
+            "einer",
+            "eingeladen"
+          ],
+          "answer": [
+            "Mit",
+            "einer",
+            "lockeren",
+            "Geste",
+            "hat",
+            "er",
+            "alle",
+            "zum",
+            "Sitzen",
+            "eingeladen"
+          ],
+          "orders": [
+            [
+              "Er",
+              "hat",
+              "alle",
+              "mit",
+              "einer",
+              "lockeren",
+              "Geste",
+              "zum",
+              "Sitzen",
+              "eingeladen"
+            ]
+          ],
+          "id": "das-ist-halt-so-r-geste",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "andeuten"
+          ],
+          "explanation": "Verbo separabile: nel participio il «ge» sta in mezzo.",
+          "spoken": "Er hat nur angedeutet, dass er bald geht.",
+          "answers": [
+            "Er hat nur angedeutet, dass er bald geht."
+          ],
+          "id": "das-ist-halt-so-d-andeuten",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "umgangston",
+            "foermlich"
+          ],
+          "explanation": "«ziemlich» = piuttosto; «halt» accetta la situazione.",
+          "spoken": "Der Umgangston ist hier ziemlich förmlich, aber das ist halt so.",
+          "options": [
+            "Qui il tono è molto rilassato e piace a tutti.",
+            "Qui il tono è piuttosto formale, ma è così e basta.",
+            "Qui il tono è formale, ma presto cambierà di certo.",
+            "Qui il tono non è formale come sembra."
+          ],
+          "answer": 1,
+          "id": "das-ist-halt-so-h-umgang",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "offenbar",
+            "duzen"
+          ],
+          "explanation": "«sich duzen» = darsi del tu a vicenda.",
+          "spoken": "Offenbar duzen sich hier schon alle.",
+          "answers": [
+            "Offenbar duzen sich hier schon alle."
+          ],
+          "id": "das-ist-halt-so-d-offenbar",
+          "skill": "listening",
+          "activity": "listening"
+        }
+      ]
+    },
+    {
+      "id": "mit-oder-ohne-artikel",
+      "title": "Con o senza articolo?",
+      "canDo": "So parlare di identità e appartenenza in termini generali.",
+      "topic": "personal",
+      "grammar": "Il tedesco non mette l'articolo davanti a un nome astratto o di materia preso in generale: «Vielfalt ist wichtig» (la varietà è importante), «Wasser ist kostbar». Lo stesso con la nazionalità e il mestiere («Sie ist Italienerin»), con quasi tutti i paesi («in Italien») e spesso dopo «als» («als Gast»). L'articolo torna quando la cosa è precisata: «die Vielfalt unserer Stadt». Alcuni paesi lo hanno sempre: «die Schweiz», «die Türkei».",
+      "grammarTag": "article-use",
+      "intro": {
+        "text": "Concetto in generale: senza articolo. Precisato: con l'articolo.",
+        "examples": [
+          {
+            "text": "Zugehörigkeit braucht Zeit.",
+            "translation": "Il senso di appartenenza richiede tempo."
+          },
+          {
+            "text": "Die Zugehörigkeit zu einer Gruppe kann helfen.",
+            "translation": "Appartenere a un gruppo può aiutare."
+          },
+          {
+            "text": "Als Kind wohnte sie in der Schweiz.",
+            "translation": "Da bambina abitava in Svizzera."
+          },
+          {
+            "text": "Er ist Italiener und lebt in Österreich.",
+            "translation": "È italiano e vive in Austria."
+          }
+        ]
+      },
+      "items": [
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "identitaet",
+          "term": "Identität",
+          "meaning": "identità",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Identitäten",
+          "examples": [
+            {
+              "text": "Sprache ist ein Teil der Identität.",
+              "translation": "La lingua è una parte dell'identità."
+            },
+            {
+              "text": "Viele Menschen haben mehrere Identitäten.",
+              "translation": "Molte persone hanno più identità."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "zugehoerigkeit",
+          "term": "Zugehörigkeit",
+          "meaning": "appartenenza",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Zugehörigkeiten",
+          "examples": [
+            {
+              "text": "Der Verein gibt ihm ein Gefühl der Zugehörigkeit.",
+              "translation": "L'associazione gli dà un senso di appartenenza."
+            },
+            {
+              "text": "Die Zugehörigkeit zu einer Partei ist privat.",
+              "translation": "L'appartenenza a un partito è privata."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "vielfalt",
+          "term": "Vielfalt",
+          "meaning": "varietà, molteplicità",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Die Vielfalt der Sprachen ist groß.",
+              "translation": "La varietà delle lingue è grande."
+            },
+            {
+              "text": "Vielfalt macht eine Stadt lebendig.",
+              "translation": "La varietà rende viva una città."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gemeinsamkeit",
+          "term": "Gemeinsamkeit",
+          "meaning": "punto in comune",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Gemeinsamkeiten",
+          "examples": [
+            {
+              "text": "Wir haben viele Gemeinsamkeiten entdeckt.",
+              "translation": "Abbiamo scoperto molti punti in comune."
+            },
+            {
+              "text": "Die Musik ist unsere einzige Gemeinsamkeit.",
+              "translation": "La musica è il nostro unico punto in comune."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "wahlheimat",
+          "term": "Wahlheimat",
+          "meaning": "patria d'adozione",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Österreich ist meine Wahlheimat geworden.",
+              "translation": "L'Austria è diventata la mia patria d'adozione."
+            },
+            {
+              "text": "In ihrer Wahlheimat fühlt sie sich wohl.",
+              "translation": "Nella sua patria d'adozione si trova bene."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "gastfamilie",
+          "term": "Gastfamilie",
+          "meaning": "famiglia ospitante",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Gastfamilien",
+          "examples": [
+            {
+              "text": "Meine Gastfamilie hat mich herzlich empfangen.",
+              "translation": "La mia famiglia ospitante mi ha accolto calorosamente."
+            },
+            {
+              "text": "Die Schüler wohnen bei Gastfamilien.",
+              "translation": "Gli studenti abitano presso famiglie ospitanti."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "kulturschock",
+          "term": "Kulturschock",
+          "meaning": "shock culturale",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": "Kulturschocks",
+          "examples": [
+            {
+              "text": "Am Anfang hatte ich einen Kulturschock.",
+              "translation": "All'inizio ho avuto uno shock culturale."
+            },
+            {
+              "text": "Der Kulturschock kommt oft erst später.",
+              "translation": "Lo shock culturale spesso arriva solo più tardi."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "weltanschauung",
+          "term": "Weltanschauung",
+          "meaning": "visione del mondo",
+          "level": "B2",
+          "gender": "feminine",
+          "plural": "Weltanschauungen",
+          "examples": [
+            {
+              "text": "Reisen kann die Weltanschauung ändern.",
+              "translation": "Viaggiare può cambiare la visione del mondo."
+            },
+            {
+              "text": "Sie haben ganz verschiedene Weltanschauungen.",
+              "translation": "Hanno visioni del mondo del tutto diverse."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "noun",
+          "id": "austausch",
+          "term": "Austausch",
+          "meaning": "scambio",
+          "level": "B2",
+          "gender": "masculine",
+          "plural": null,
+          "examples": [
+            {
+              "text": "Er war ein Jahr im Austausch in Spanien.",
+              "translation": "È stato un anno in Spagna per uno scambio."
+            },
+            {
+              "text": "Der Austausch von Ideen ist wichtig.",
+              "translation": "Lo scambio di idee è importante."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einleben",
+          "term": "einleben",
+          "meaning": "sich einleben: ambientarsi",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingelebt",
+          "preterite": "lebte ein",
+          "reflexive": true,
+          "examples": [
+            {
+              "text": "Ich habe mich schnell eingelebt.",
+              "translation": "Mi sono ambientato in fretta."
+            },
+            {
+              "text": "Die Kinder leben sich gut ein.",
+              "translation": "I bambini si stanno ambientando bene."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "praegen",
+          "term": "prägen",
+          "meaning": "segnare, plasmare",
+          "level": "B2",
+          "separable": false,
+          "auxiliary": "hat",
+          "participle": "geprägt",
+          "preterite": "prägte",
+          "examples": [
+            {
+              "text": "Die Kindheit prägt jeden Menschen.",
+              "translation": "L'infanzia segna ogni persona."
+            },
+            {
+              "text": "Dieses Jahr hat mich stark geprägt.",
+              "translation": "Quell'anno mi ha segnato molto."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "verb",
+          "id": "einfuegen",
+          "term": "einfügen",
+          "meaning": "sich einfügen: inserirsi (in + accusativo)",
+          "level": "B2",
+          "separable": true,
+          "auxiliary": "hat",
+          "participle": "eingefügt",
+          "preterite": "fügte ein",
+          "reflexive": true,
+          "governs": {
+            "case": "accusative",
+            "preposition": "in"
+          },
+          "examples": [
+            {
+              "text": "Er hat sich gut in das Team eingefügt.",
+              "translation": "Si è inserito bene nella squadra."
+            },
+            {
+              "text": "Das neue Haus fügt sich gut in die Straße ein.",
+              "translation": "La casa nuova si inserisce bene nella via."
+            }
+          ]
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "aufgeschlossen",
+          "term": "aufgeschlossen",
+          "meaning": "di mente aperta, disponibile",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Meine Kollegen sind sehr aufgeschlossen.",
+              "translation": "I miei colleghi sono di mente molto aperta."
+            },
+            {
+              "text": "Sie ist neuen Ideen gegenüber aufgeschlossen.",
+              "translation": "È aperta alle idee nuove."
+            }
+          ],
+          "comparative": "aufgeschlossener",
+          "superlative": "am aufgeschlossensten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "heimisch",
+          "term": "heimisch",
+          "meaning": "di casa; locale, del posto",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Ich fühle mich hier schon heimisch.",
+              "translation": "Qui mi sento già a casa."
+            },
+            {
+              "text": "Auf dem Markt gibt es heimisches Obst.",
+              "translation": "Al mercato c'è frutta locale."
+            }
+          ],
+          "comparative": "heimischer",
+          "superlative": "am heimischsten"
+        },
+        {
+          "kind": "word",
+          "pos": "adjective",
+          "id": "verwurzelt",
+          "term": "verwurzelt",
+          "meaning": "radicato",
+          "level": "B2",
+          "examples": [
+            {
+              "text": "Er ist tief in seinem Dorf verwurzelt.",
+              "translation": "È profondamente radicato nel suo paese."
+            },
+            {
+              "text": "Diese Sitte ist fest verwurzelt.",
+              "translation": "Questa usanza è ben radicata."
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "items": [
+            "vielfalt"
+          ],
+          "explanation": "La varietà è precisata («di questa città»), quindi vuole l'articolo. In generale si direbbe «Vielfalt ist wichtig».",
+          "prompt": "«___ Vielfalt dieser Stadt beeindruckt mich.» Che cosa manca?",
+          "optionsIn": "known",
+          "options": [
+            "Das",
+            "Die",
+            "Den",
+            "(nessun articolo)"
+          ],
+          "answer": 1,
+          "id": "mit-oder-ohne-artikel-c-vielfalt",
+          "skill": "reading",
+          "activity": "cards"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "weltanschauung"
+          ],
+          "explanation": "Il nome è precisato da «meiner Großmutter», quindi vuole l'articolo; «Weltanschauung» è femminile.",
+          "prompt": "«___ meiner Großmutter war sehr streng.» Che cosa manca?",
+          "optionsIn": "learned",
+          "options": [
+            "Weltanschauung",
+            "Das Weltanschauung",
+            "Den Weltanschauung",
+            "Die Weltanschauung"
+          ],
+          "answer": 3,
+          "id": "mit-oder-ohne-artikel-c-identitaet",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "definite-article-gender"
+        },
+        {
+          "type": "choice",
+          "items": [
+            "austausch",
+            "gastfamilie"
+          ],
+          "explanation": "Dopo «als» (in qualità di) di solito non c'è articolo.",
+          "prompt": "«Durante lo scambio ho vissuto da ospite in una famiglia.» Quale frase è giusta?",
+          "optionsIn": "learned",
+          "options": [
+            "Beim Austausch war ich als Gast bei einer Gastfamilie.",
+            "Beim Austausch war ich als der Gast bei einer Gastfamilie.",
+            "Beim Austausch war ich als den Gast bei einer Gastfamilie.",
+            "Beim Austausch war ich wie der Gast bei einer Gastfamilie."
+          ],
+          "answer": 0,
+          "id": "mit-oder-ohne-artikel-c-austausch",
+          "skill": "reading",
+          "activity": "cards",
+          "grammarTag": "profession-no-article"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "gemeinsamkeit"
+          ],
+          "explanation": "«die Gemeinsamkeit → die Gemeinsamkeiten».",
+          "prompt": "Zwischen den beiden Sprachen gibt es viele ___. (Gemeinsamkeit, plurale)",
+          "answers": [
+            "Gemeinsamkeiten"
+          ],
+          "full": "Zwischen den beiden Sprachen gibt es viele Gemeinsamkeiten.",
+          "id": "mit-oder-ohne-artikel-f-gemeinsamkeit",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "Gemeinsamkeit"
+          ]
+        },
+        {
+          "type": "fill",
+          "items": [
+            "wahlheimat"
+          ],
+          "explanation": "«die Schweiz» ha sempre l'articolo; dopo «in» per lo stato in luogo va il dativo: «der».",
+          "prompt": "Seit zehn Jahren lebt sie in ___ Schweiz, ihrer Wahlheimat. (articolo)",
+          "answers": [
+            "der"
+          ],
+          "full": "Seit zehn Jahren lebt sie in der Schweiz, ihrer Wahlheimat.",
+          "id": "mit-oder-ohne-artikel-f-wahlheimat",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "die",
+            "den"
+          ],
+          "grammarTag": "definite-article-gender"
+        },
+        {
+          "type": "fill",
+          "items": [
+            "zugehoerigkeit"
+          ],
+          "explanation": "«das Gefühl» è neutro: «ein Gefühl». «der Zugehörigkeit» è genitivo.",
+          "prompt": "Sprache schafft ___ Gefühl der Zugehörigkeit. (articolo indeterminativo)",
+          "answers": [
+            "ein"
+          ],
+          "full": "Sprache schafft ein Gefühl der Zugehörigkeit.",
+          "id": "mit-oder-ohne-artikel-f-zugehoerigkeit",
+          "skill": "writing",
+          "activity": "writing",
+          "others": [
+            "einen",
+            "eine"
+          ]
+        },
+        {
+          "type": "translate",
+          "items": [
+            "einleben",
+            "heimisch"
+          ],
+          "explanation": "«sich einleben» = ambientarsi; «sich heimisch fühlen» = sentirsi a casa.",
+          "prompt": "Si è ambientato e ora si sente a casa. (lui)",
+          "answers": [
+            "Er hat sich eingelebt und fühlt sich jetzt heimisch.",
+            "Er hat sich eingelebt und fühlt sich jetzt zu Hause.",
+            "Er hat sich eingelebt und fühlt sich jetzt zuhause.",
+            "Er hat sich eingelebt und fühlt sich jetzt wie zu Hause.",
+            "Er hat sich eingelebt und fühlt sich nun heimisch.",
+            "Er hat sich eingelebt und fühlt sich nun zu Hause.",
+            "Er hat sich eingelebt und fühlt sich nun zuhause.",
+            "Er hat sich eingelebt und fühlt sich nun wie zu Hause.",
+            "Er hat sich eingelebt und jetzt fühlt er sich heimisch.",
+            "Er hat sich eingelebt und jetzt fühlt er sich zu Hause.",
+            "Er hat sich eingelebt und jetzt fühlt er sich zuhause.",
+            "Er hat sich eingelebt und jetzt fühlt er sich wie zu Hause.",
+            "Er hat sich eingelebt und nun fühlt er sich heimisch.",
+            "Er hat sich eingelebt und nun fühlt er sich zu Hause.",
+            "Er hat sich eingelebt und nun fühlt er sich zuhause.",
+            "Er hat sich eingelebt und nun fühlt er sich wie zu Hause."
+          ],
+          "full": "Er hat sich eingelebt und fühlt sich jetzt heimisch.",
+          "id": "mit-oder-ohne-artikel-t-einleben",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "kulturschock",
+            "praegen"
+          ],
+          "explanation": "«prägen» = lasciare il segno: regge l'accusativo «mich».",
+          "prompt": "Da studente lo shock culturale mi ha segnato.",
+          "answers": [
+            "Als Student hat mich der Kulturschock sehr geprägt.",
+            "Als Student hat mich der Kulturschock stark geprägt.",
+            "Als Student hat mich der Kulturschock geprägt.",
+            "Als Studentin hat mich der Kulturschock sehr geprägt.",
+            "Als Studentin hat mich der Kulturschock stark geprägt.",
+            "Als Studentin hat mich der Kulturschock geprägt.",
+            "Der Kulturschock hat mich als Student sehr geprägt.",
+            "Der Kulturschock hat mich als Student stark geprägt.",
+            "Der Kulturschock hat mich als Student geprägt.",
+            "Der Kulturschock hat mich als Studentin sehr geprägt.",
+            "Der Kulturschock hat mich als Studentin stark geprägt.",
+            "Der Kulturschock hat mich als Studentin geprägt.",
+            "Als Student prägte mich der Kulturschock.",
+            "Als Studentin prägte mich der Kulturschock."
+          ],
+          "full": "Als Student hat mich der Kulturschock sehr geprägt.",
+          "id": "mit-oder-ohne-artikel-t-kulturschock",
+          "skill": "writing",
+          "activity": "writing",
+          "grammarTag": "profession-no-article"
+        },
+        {
+          "type": "translate",
+          "items": [
+            "aufgeschlossen"
+          ],
+          "explanation": "In generale si dice senza articolo: «Kinder», «Erwachsene».",
+          "prompt": "I bambini sono spesso più aperti degli adulti.",
+          "answers": [
+            "Kinder sind oft aufgeschlossener als Erwachsene.",
+            "Oft sind Kinder aufgeschlossener als Erwachsene.",
+            "Die Kinder sind oft aufgeschlossener als die Erwachsenen."
+          ],
+          "full": "Kinder sind oft aufgeschlossener als Erwachsene.",
+          "id": "mit-oder-ohne-artikel-t-aufgeschlossen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "einfuegen"
+          ],
+          "explanation": "«sich einfügen in» + accusativo.",
+          "prompt": "In poco tempo lei si è inserita nel nuovo gruppo.",
+          "words": [
+            "die",
+            "sich",
+            "Gruppe",
+            "hat",
+            "eingefügt",
+            "in",
+            "schnell",
+            "neue",
+            "Sie"
+          ],
+          "answer": [
+            "Sie",
+            "hat",
+            "sich",
+            "schnell",
+            "in",
+            "die",
+            "neue",
+            "Gruppe",
+            "eingefügt"
+          ],
+          "orders": [
+            [
+              "Schnell",
+              "hat",
+              "sie",
+              "sich",
+              "in",
+              "die",
+              "neue",
+              "Gruppe",
+              "eingefügt"
+            ]
+          ],
+          "id": "mit-oder-ohne-artikel-r-einfuegen",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "reorder",
+          "items": [
+            "verwurzelt",
+            "identitaet"
+          ],
+          "explanation": "«verwurzelt in» + dativo.",
+          "prompt": "Il dialetto è radicato nella sua identità. (di lui)",
+          "words": [
+            "Dialekt",
+            "Der",
+            "ist",
+            "seiner",
+            "fest",
+            "in",
+            "Identität",
+            "verwurzelt"
+          ],
+          "answer": [
+            "Der",
+            "Dialekt",
+            "ist",
+            "fest",
+            "in",
+            "seiner",
+            "Identität",
+            "verwurzelt"
+          ],
+          "orders": [
+            [
+              "In",
+              "seiner",
+              "Identität",
+              "ist",
+              "der",
+              "Dialekt",
+              "fest",
+              "verwurzelt"
+            ]
+          ],
+          "id": "mit-oder-ohne-artikel-r-verwurzelt",
+          "skill": "writing",
+          "activity": "writing"
+        },
+        {
+          "type": "listening",
+          "items": [
+            "gastfamilie",
+            "kulturschock"
+          ],
+          "explanation": "«kleiner als gedacht» = più piccolo di quanto si pensasse.",
+          "spoken": "Dank meiner Gastfamilie war der Kulturschock viel kleiner als gedacht.",
+          "options": [
+            "La famiglia ospitante ha reso lo shock culturale più forte.",
+            "Senza famiglia ospitante non ho avuto nessuno shock.",
+            "Grazie alla famiglia ospitante lo shock culturale è stato molto più lieve del previsto.",
+            "Lo shock culturale è stato proprio come pensavo."
+          ],
+          "answer": 2,
+          "id": "mit-oder-ohne-artikel-h-gastfamilie",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "dictation",
+          "items": [
+            "austausch",
+            "vielfalt"
+          ],
+          "explanation": "Nella domanda indiretta con «wie groß» il verbo va in fondo.",
+          "spoken": "Der Austausch hat mir gezeigt, wie groß die Vielfalt ist.",
+          "answers": [
+            "Der Austausch hat mir gezeigt, wie groß die Vielfalt ist."
+          ],
+          "id": "mit-oder-ohne-artikel-d-austausch",
+          "skill": "listening",
+          "activity": "listening"
+        },
+        {
+          "type": "reading",
+          "items": [
+            "wahlheimat",
+            "zugehoerigkeit",
+            "heimisch",
+            "identitaet"
+          ],
+          "explanation": "Testo inventato. «ich müsse» è Konjunktiv I: il pensiero di allora. «eben» = semplicemente, va così.",
+          "passage": "Zwischen zwei Sprachen. Als Kind habe ich zu Hause Italienisch und in der Schule Deutsch gesprochen. Deshalb werde ich oft gefragt, welche Sprache eigentlich meine ist. Eine einfache Antwort habe ich nicht. Wenn ich rechne, rechne ich auf Deutsch, weil ich die Zahlen in der Schule gelernt habe. Streiten kann ich nur auf Italienisch, da fallen mir sämtliche Wörter sofort ein. Auf Deutsch suche ich dann lange, und bis ich das richtige gefunden habe, ist der Streit vorbei. Meine Träume sind gemischt. In etlichen Träumen spricht meine Großmutter plötzlich Deutsch, obwohl sie es nie gelernt hat. Heute lebe ich in Österreich, meiner Wahlheimat. Die zwei Sprachen sind ein Teil meiner Identität. Früher dachte ich, ich müsse mich für eine Seite entscheiden. In der Klasse war ich die Italienerin, bei den Verwandten im Süden die Deutsche. Das hat mich lange geärgert. Heute sehe ich das anders. Für mich ist Zugehörigkeit kein Platz, den man nur einmal vergeben kann. Ich kann mich in beiden Sprachen heimisch fühlen, auch wenn ich in keiner alles weiß. Manchmal fange ich einen Satz in der einen Sprache an und beende ihn in der anderen. Meine Freunde, die auch zweisprachig sind, verstehen das sofort. Die anderen lachen, und ich übersetze eben.",
+          "questions": [
+            {
+              "prompt": "In quale lingua conta la narratrice?",
+              "options": [
+                "In italiano.",
+                "In tedesco.",
+                "In tutte e due allo stesso modo."
+              ],
+              "answer": 1
+            },
+            {
+              "prompt": "Perché spesso perde un litigio in tedesco?",
+              "options": [
+                "Perché trova la parola giusta troppo tardi.",
+                "Perché non le piace discutere.",
+                "Perché in tedesco non conosce insulti."
+              ],
+              "answer": 0
+            },
+            {
+              "prompt": "Che cosa si può dedurre sulla nonna?",
+              "options": [
+                "Ha studiato tedesco a scuola.",
+                "Parla tedesco anche da sveglia.",
+                "Da sveglia non parla tedesco."
+              ],
+              "answer": 2
+            },
+            {
+              "prompt": "Che cosa pensa oggi la narratrice dell'appartenenza?",
+              "options": [
+                "Che si debba scegliere una sola lingua.",
+                "Che si possa stare bene in due lingue.",
+                "Che non si senta a casa in nessuna."
+              ],
+              "answer": 1
+            }
+          ],
+          "id": "mit-oder-ohne-artikel-reading",
+          "skill": "reading",
+          "activity": "reading"
+        }
+      ]
+    }
+  ]
+}

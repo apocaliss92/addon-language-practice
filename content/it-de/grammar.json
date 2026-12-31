@@ -1992,6 +1992,36 @@
         "adjective-preposition",
         "verbs-dative-more"
       ]
+    },
+    {
+      "tag": "verb-prefix-variable",
+      "label": "umfahren, übersetzen: due verbi",
+      "dependsOn": [
+        "perfect-separable",
+        "verb-prefix-inseparable"
+      ]
+    },
+    {
+      "tag": "quantifiers-formal",
+      "label": "etliche, sämtliche, jeglicher",
+      "dependsOn": [
+        "quantifiers-plural"
+      ]
+    },
+    {
+      "tag": "loan-noun-plurals",
+      "label": "Zentren, Themen, Praktika",
+      "dependsOn": [
+        "noun-plurals"
+      ]
+    },
+    {
+      "tag": "article-use",
+      "label": "Con o senza articolo",
+      "dependsOn": [
+        "definite-article-gender",
+        "profession-no-article"
+      ]
     }
   ]
 }
