@@ -244,22 +244,22 @@ describe('the reminder as it is raised', () => {
     const notice = reminderNotice('it', { dueCount: 6, steps, learned: 'de' })
     const verdict = judgeNotificationContent(notice.content)
     expect(verdict).toMatchObject({ ok: true })
-    expect(notice.content.ask?.steps).toHaveLength(6)
-    expect(notice.content.ask?.end.titles).toHaveLength(7)
-    expect(notice.content.ask?.steps[0]).toMatchObject({ id: 's1', prompt: 'Che cosa significa?', progress: '1 di 6' })
+    expect(notice.content?.tree).toEqual({ kind: 'column', children: [] })
+    expect(notice.content?.ask?.steps).toHaveLength(6)
+    expect(notice.content?.ask?.end.titles).toHaveLength(7)
+    expect(notice.content?.ask?.steps[0]).toMatchObject({ id: 's1', prompt: 'Che cosa significa?', progress: '1 di 6' })
   })
 
   it('is plain, with no question, when nothing is asked', () => {
     const notice = reminderNotice('it', { dueCount: 2, steps: [], learned: 'de' })
-    expect(notice.content.ask).toBeUndefined()
-    expect(judgeNotificationContent(notice.content)).toMatchObject({ ok: true })
-    expect(notice).toMatchObject({ title: 'È ora di esercitarsi', body: '2 parole da ripassare' })
+    expect(notice.content).toBeUndefined()
+    expect(notice).toMatchObject({ title: 'È ora di esercitarsi', body: 'Tedesco · 2 parole da ripassare' })
   })
 
   it('says the first word in its body, which is all a phone without the buttons shows', () => {
     const steps = ask(COURSE, learner('hund'))
-    expect(reminderNotice('it', { dueCount: 1, steps, learned: 'de' }).body).toBe('1 parola da ripassare. Ricordi che cosa significa «der Hund»? Tocca per ripassare.')
-    expect(reminderNotice('en', { dueCount: 3, steps, learned: 'de' }).body).toBe('3 words are due for review. Do you remember what “der Hund” means? Tap to review.')
+    expect(reminderNotice('it', { dueCount: 1, steps, learned: 'de' }).body).toBe('Tedesco · 1 parola da ripassare. Ricordi che cosa significa «der Hund»? Tocca per ripassare.')
+    expect(reminderNotice('en', { dueCount: 3, steps, learned: 'de' }).body).toBe('German · 3 words are due for review. Do you remember what “der Hund” means? Tap to review.')
   })
 
   it('offers to be sent later, in words a button can hold', () => {

@@ -109,7 +109,7 @@ describe('runReminderTick', () => {
       open: { app: 'language-practice', target: 'review:today@it-de' },
       notAfter: MON_EVENING.getTime() + REMINDER_KEEP_MS,
     })
-    expect(raise?.body.startsWith('2 parole da ripassare. Ricordi che cosa significa «')).toBe(true)
+    expect(raise?.body.startsWith('Tedesco · 2 parole da ripassare. Ricordi che cosa significa «')).toBe(true)
     expect(raise?.translations).toBeUndefined()
     expect(raise?.content?.ask?.steps.map((s) => s.id)).toEqual(['s1', 's2'])
     expect(raise?.choices?.map((c) => c.id)).toEqual(['h1', 'tm'])
@@ -133,7 +133,7 @@ describe('runReminderTick', () => {
     const plain = fixture(one(setGuessWords(progress(), 0, MON_EVENING)))
     await runReminderTick(plain.tick, MON_EVENING)
     expect(plain.raises[0]?.content?.ask).toBeUndefined()
-    expect(plain.raises[0]).toMatchObject({ body: '2 parole da ripassare' })
+    expect(plain.raises[0]).toMatchObject({ body: 'Tedesco · 2 parole da ripassare' })
     expect(plain.raises[0]?.choices).toHaveLength(2)
     expect(plain.rows.get('u1|rem:u1:2026-03-09:0')?.steps).toEqual([])
   })
@@ -156,7 +156,7 @@ describe('runReminderTick', () => {
     expect(practised.raises).toEqual([])
   })
 
-  it('raises ONE reminder per learner per day across language pairs, counting the words of all of them', async () => {
+  it('raises ONE reminder per learner per day across language pairs, counting the words of all of them under no one language', async () => {
     const f = fixture([
       { userId: 'u1', progress: progress(true, 'it-de', [HUND, KATZE]), lastReminderDay: null },
       { userId: 'u1', progress: progress(true, 'en-it', ['c']), lastReminderDay: null },

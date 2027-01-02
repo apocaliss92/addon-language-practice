@@ -92,10 +92,18 @@ interface Sending {
   readonly candidate: ReminderCandidate
   /** The words due in every pair of the learner. */
   readonly due: number
+  /** All of them are of the candidate's pair. */
+  readonly oneCourse: boolean
   readonly occurrenceKey: string
   /** The learner's day it is the reminder of. */
   readonly day: string
   readonly seq: number
+}
+
+/** The words due in all the pairs, and whether they are all of the one that is asked about. */
+function dueOf(candidate: ReminderCandidate, candidates: readonly ReminderCandidate[], now: Date): Pick<Sending, 'due' | 'oneCourse'> {
+  const due = wordsDue(candidates, now)
+  return { due, oneCourse: wordsDue([candidate], now) === due }
 }
 
 const isSent = (r: NotificationRaiseResult): boolean => r.status === 'queued' || r.status === 'duplicate'
@@ -157,7 +165,7 @@ async function send(tick: ReminderTick, sending: Sending, now: Date): Promise<Ou
     source.reminders.putRaised({ userId, occurrenceKey, pair, day, raisedAt: now.toISOString(), seq, steps: steps.map(stepRow), postponed: null })
   const steps: readonly QuizStep[] = known?.steps ?? quizSteps({ modules: tick.course(pair), progress, now, occurrenceKey, count: guessWordsOf(progress) })
   if (known === null) await remember(steps)
-  const notice = (asked: readonly QuizStep[]) => reminderNotice(progress.reminder.locale, { dueCount: sending.due, steps: asked, learned: splitPair(pair)?.to ?? pair })
+  const notice = (asked: readonly QuizStep[]) => reminderNotice(progress.reminder.locale, { dueCount: sending.due, steps: asked, learned: sending.oneCourse && pair === progress.pair ? (splitPair(pair)?.to ?? pair) : null })
   const input = (asked: readonly QuizStep[], withContent: boolean): NotificationRaiseInput => {
     const { title, body, content, choices } = notice(asked)
     return {
@@ -168,7 +176,7 @@ async function send(tick: ReminderTick, sending: Sending, now: Date): Promise<Ou
       category: 'home',
       open: { app: APP_ID, target: reviewTargetOf(pair) },
       notAfter: now.getTime() + REMINDER_KEEP_MS,
-      ...(withContent ? { content } : {}),
+      ...(withContent && content !== undefined ? { content } : {}),
       ...(choices.length === 0 ? {} : { choices: [...choices] }),
     }
   }
@@ -270,7 +278,7 @@ async function sendDaily(tick: ReminderTick, { userId, candidates, last }: Learn
   if (candidate === undefined) return false
   const day = dayKey(now, candidate.progress.reminder.timeZone)
   if (postponed?.day === day) return false
-  const outcome = await attempt(tick, { userId, candidate, due: wordsDue(candidates, now), occurrenceKey: reminderKey(userId, day, 0), day, seq: 0 }, now)
+  const outcome = await attempt(tick, { userId, candidate, ...dueOf(candidate, candidates, now), occurrenceKey: reminderKey(userId, day, 0), day, seq: 0 }, now)
   if (outcome !== 'retry') await tick.source.markReminded(userId, day)
   return true
 }
@@ -278,7 +286,7 @@ async function sendDaily(tick: ReminderTick, { userId, candidates, last }: Learn
 /** Sends a postponed reminder when its time has come. False when the learner is left without one: it cannot be delivered. */
 async function sendPostponed(tick: ReminderTick, { postponement, candidate, day }: Standing, { userId, candidates, last }: Learner, now: Date): Promise<boolean> {
   if (!postponementDue(postponement, now, candidate.progress.reminder.timeZone)) return true
-  const sending = { userId, candidate, due: wordsDue(candidates, now), occurrenceKey: postponedKey(postponement.tappedKey), day, seq: postponement.seq + 1 }
+  const sending = { userId, candidate, ...dueOf(candidate, candidates, now), occurrenceKey: postponedKey(postponement.tappedKey), day, seq: postponement.seq + 1 }
   const outcome = await attempt(tick, sending, now)
   if (outcome === 'retry') return true
   // Marked before it is forgotten: if either fails it is raised again under the same key, which the centre knows.

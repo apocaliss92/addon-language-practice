@@ -78,13 +78,14 @@ export interface ReminderNoticeInput {
   readonly dueCount: number
   /** The questions (`quizSteps`); none for a plain reminder. */
   readonly steps: readonly QuizStep[]
-  /** The learned language of the pair that fired, by its code. */
-  readonly learned: string
+  /** The learned language of every word due, by its code; `null` when they are of more than one. */
+  readonly learned: string | null
 }
 
 /** A reminder as it is raised: words that stand alone, what the expanded notification shows, and the buttons that send it again later. */
 export interface ReminderNotice extends ReminderMessage {
-  readonly content: NotificationContentDraft
+  /** The questions; absent when none is asked: the words say all there is. */
+  readonly content?: NotificationContentDraft
   /** None when no word is due: a reminder is sent again only while words are, so a button would promise nothing. */
   readonly choices: readonly NotificationRaiseChoice[]
 }
@@ -96,6 +97,7 @@ export interface ReminderNotice extends ReminderMessage {
 export function reminderNotice(locale: string | undefined, { dueCount, steps, learned }: ReminderNoticeInput): ReminderNotice {
   const texts = textsFor(locale)
   const plain = reminderText(locale, dueCount)
+  const body = dueCount > 0 && learned !== null ? `${texts.languages[learned] ?? learned} · ${plain.body}` : plain.body
   const [first] = steps
   const total = steps.length
   const ask: NotificationContentDraft['ask'] =
@@ -117,12 +119,9 @@ export function reminderNotice(locale: string | undefined, { dueCount, steps, le
         }
   return {
     title: plain.title,
-    body: first === undefined ? plain.body : `${plain.body}. ${texts.first(first.subject)}`,
-    content: {
-      tree: { kind: 'column', children: [{ kind: 'text', bind: 'practice.due' }, { kind: 'text', bind: 'practice.course' }] },
-      data: { records: { practice: { due: { t: 'text', v: plain.body }, course: { t: 'text', v: texts.languages[learned] ?? learned } } }, collections: {} },
-      ...(ask === undefined ? {} : { ask }),
-    },
+    body: first === undefined ? body : `${body}. ${texts.first(first.subject)}`,
+    // The body already says the language and how many words: the tree draws nothing, and a phone hides a part with no height.
+    ...(ask === undefined ? {} : { content: { tree: { kind: 'column', children: [] }, data: { records: {}, collections: {} }, ask } }),
     choices:
       dueCount === 0
         ? []
