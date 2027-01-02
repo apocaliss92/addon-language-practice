@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.14.2] - 2027-01-02
+
+### For the learner
+
+- The practice reminder, opened, says the language and how many words are due, then asks: the first word is no longer asked twice.
+
 ## [0.14.1] - 2027-01-02
 
 ### For the learner

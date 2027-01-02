@@ -110,7 +110,7 @@ Once a minute the hub looks at every learner with the reminder on (`src/hub/remi
   - "In 1 hour" is the reminder of the day of the tap. A tap in the night is still of the evening before, so the next evening has its own. The night ends at 08:00, or at the learner's reminder time when that is earlier.
   - One that could not be sent on its day (the hub was down) is the reminder of the day it is sent. If the reminder of a later day went first, it is dropped.
 - **What the hub answers** decides whether the day is marked: sent or already held, yes; failed or held back, no, and it is raised again with the same questions, at the next tick or after the wait the hub asks for (the log says the first failure, each new reason, and when it is over); nowhere to deliver, yes, with a line in the log.
-- **The hub it needs.** The addon needs server 0.1.208 or later (`dominevo.requires.server` in `package.json`; a spec keeps this line equal to it): the first one that hands the answers over and takes the two "later" buttons. On a hub that does not know the call the log says so once, with that number, and nothing is sent; any other error is logged as it is.
+- **The hub it needs.** The addon needs server 0.1.287 or later (`dominevo.requires.server` in `package.json`; a spec keeps this line equal to it): the first one that takes the line above the questions; older ones refuse it. On a hub that does not know the call the log says so once, with that number, and nothing is sent; any other error is logged as it is.
 
 ## Known gaps (need work outside this repo)
 

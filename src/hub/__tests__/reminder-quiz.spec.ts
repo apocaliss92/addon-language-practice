@@ -245,6 +245,8 @@ describe('the reminder as it is raised', () => {
     const verdict = judgeNotificationContent(notice.content)
     expect(verdict).toMatchObject({ ok: true })
     expect(notice.content?.tree).toEqual({ kind: 'column', children: [] })
+    // Opened, the question stands on its own: the line above it does not ask the first word a second time.
+    expect(notice.content?.summary).toBe('Tedesco · 6 parole da ripassare')
     expect(notice.content?.ask?.steps).toHaveLength(6)
     expect(notice.content?.ask?.end.titles).toHaveLength(7)
     expect(notice.content?.ask?.steps[0]).toMatchObject({ id: 's1', prompt: 'Che cosa significa?', progress: '1 di 6' })

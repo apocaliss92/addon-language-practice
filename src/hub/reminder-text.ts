@@ -120,8 +120,9 @@ export function reminderNotice(locale: string | undefined, { dueCount, steps, le
   return {
     title: plain.title,
     body: first === undefined ? body : `${body}. ${texts.first(first.subject)}`,
-    // The body already says the language and how many words: the tree draws nothing, and a phone hides a part with no height.
-    ...(ask === undefined ? {} : { content: { tree: { kind: 'column', children: [] }, data: { records: {}, collections: {} }, ask } }),
+    // Opened, the notification asks the first word itself, so the line above it says only the language and how many words;
+    // the tree draws nothing, and a phone hides a part with no height.
+    ...(ask === undefined ? {} : { content: { summary: body, tree: { kind: 'column', children: [] }, data: { records: {}, collections: {} }, ask } }),
     choices:
       dueCount === 0
         ? []

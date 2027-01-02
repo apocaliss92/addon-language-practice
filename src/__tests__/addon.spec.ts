@@ -106,8 +106,8 @@ describe('the study reminder', () => {
   })
 
   it('names the hub server it needs from the manifest, the one place the number is written', () => {
-    // 0.1.208 is the first server that hands answers over (`notification-answers`) and takes the "later" buttons (`choices`).
-    expect(readRequiredServer(fileURLToPath(new URL('../..', import.meta.url)))).toBe('>=0.1.208')
+    // 0.1.287 is the first server that takes `content.summary`, the line above the questions; an older one refuses the unknown key.
+    expect(readRequiredServer(fileURLToPath(new URL('../..', import.meta.url)))).toBe('>=0.1.287')
     const bare = packageDirWithBundles(false)
     try {
       expect(readRequiredServer(bare)).toBeNull()

@@ -1,6 +1,6 @@
 {
   "name": "@apocaliss92/dominevo-addon-language-practice",
-  "version": "0.14.1",
+  "version": "0.14.2",
   "description": "Language practice app for Dominevo: lessons and spaced-repetition review from downloadable, offline-capable content modules",
   "keywords": [
     "dominevo",
@@ -23,7 +23,7 @@
   "dominevo": {
     "displayName": "Language Practice",
     "requires": {
-      "server": ">=0.1.208"
+      "server": ">=0.1.287"
     },
     "addons": [
       {
@@ -93,7 +93,7 @@
   },
   "devDependencies": {
     "@dominevo/develop": "^0.1.17",
-    "@dominevo/types": "^0.1.139",
+    "@dominevo/types": "^0.1.217",
     "@dominevo/viewer-kit": "^0.1.14",
     "@types/node": "^24.10.1",
     "@types/react": "^19.0.0",
