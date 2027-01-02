@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.14.1] - 2027-01-02
+
 ### For the learner
 
 - The practice reminder, opened, no longer repeats the number of words in a second box: the language and the words due are on one line, then the question. With words due in more than one language, the line says only how many.
